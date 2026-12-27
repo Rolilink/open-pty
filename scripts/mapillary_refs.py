@@ -125,6 +125,7 @@ def summarize(rows, limit):
                 "id": image_id,
                 "url": f"https://www.mapillary.com/app/?pKey={image_id}",
                 "distance_m": round(meters, 1),
+                "subject_verified": False,
                 "captured": captured_date(props.get("captured_at")),
                 "heading_deg": props.get("compass_angle"),
                 "panorama": props.get("is_pano"),
@@ -171,6 +172,8 @@ def sample(anchors, radius, limit, get_tile, bbox=None):
     for key, result in results.items():
         hits = result.pop("hits")
         result.update(summarize(hits, limit))
+        # Proximity alone cannot verify which subject is visible in an image.
+        result["subject_verified"] = False
         result["status"] = "incomplete" if result["errors"] else "observed" if hits else "inconclusive"
         if key == "control":
             result["known_image_found"] = KNOWN_IMAGE in hits

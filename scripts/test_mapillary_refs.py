@@ -43,6 +43,8 @@ class Coverage(unittest.TestCase):
         records = [(self.lat, self.lon, refs.KNOWN_IMAGE, "abc")]
         result = refs.sample([refs.CONTROL], 50, 1, lambda x, y: tile(x, y, records))["control"]
         self.assertTrue(result["known_image_found"])
+        self.assertIs(result["subject_verified"], False)
+        self.assertIs(result["examples"][0]["subject_verified"], False)
         example = result["examples"][0]
         self.assertLess(example["distance_m"], 0.6)
         self.assertEqual(example["captured"], "2020-08-05")
@@ -90,6 +92,7 @@ class Coverage(unittest.TestCase):
 
         data = refs.sample([refs.CONTROL], 10, 1, empty)["control"]
         self.assertEqual(data["status"], "inconclusive")
+        self.assertIs(data["subject_verified"], False)
         for get in (lambda x, y: tile(x, y, [], "water"), lambda x, y: b"broken"):
             data = refs.sample([refs.CONTROL], 10, 1, get)["control"]
             self.assertEqual(data["status"], "incomplete")
