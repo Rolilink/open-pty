@@ -1,0 +1,42 @@
+# Street references for Open PTY
+
+Use OpenStreetMap for mapped geometry. Use Mapillary for visual comparisons of the same street, bank or façade. A nearby camera can face the wrong way. Inspect the actual frame before describing what it shows.
+
+## Setup
+
+Only the optional reference tool needs these packages. The viewer and OSM build work independently.
+
+```sh
+uv venv --python 3.12 .cache/mly-tools
+uv pip install --python .cache/mly-tools/bin/python mapbox-vector-tile==2.3.0
+.cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_mapillary_refs.py'
+```
+
+The tests use synthetic data. For live queries, provide a Mapillary client token to the backend through the existing local file `~/.config/open-pty/mapillary.token` (mode 600) or the environment variable `MAPILLARY_ACCESS_TOKEN`. Never put a token in a command argument, frontend variable, source file, trace or output. The coverage endpoint takes a query credential over HTTPS. The helper keeps the request in memory, declines redirects and redacts transport errors. Keep HTTP debug logging off.
+
+## Start with a known image
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --control
+```
+
+The control checks whether [this San Felipe capture](https://www.mapillary.com/app/?pKey=516375032734243) occurs within 50 m of the supplied point, regardless of which examples are displayed. On 27 December 2026 the [coverage tile API](https://www.mapillary.com/developer/api-documentation/#coverage-tiles) included that ID even though an image search using the same client returned no rows. Treat empty search results as inconclusive. If the control fails, inspect the linked frame and service status before interpreting other results.
+
+## Inspect a work package
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.95262 -79.53495 --radius 175
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --bbox -79.537 8.950 -79.532 8.954
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --package Z2 --radius 175 --examples 4
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --packages --radius 175 --examples 2 > .cache/mly-samples.json
+```
+
+Use latitude then longitude for a point. A box takes west, south, east, north. Package modes read `packages.json` rows of the form `[code, name, latitude, longitude]`. Each anchor is one sample. Document additional viewpoints for dispersed packages such as the two bridge approaches, Arraiján Centro and Panamá Pacífico.
+
+The helper reads only the z14 image point layer from `mly1_public/2`. It requests each overlapping tile once per run and uses the Mapillary image property ID to deduplicate tile edges. Distances are spherical estimates to quantized capture points. Examples show the nearest capture in each of several sequences, with date and bearing when available. Package circles may overlap. Do not sum their counts or use them as a neighborhood completion score.
+
+- **Observed** means the sample returned at least one capture ID with no tile errors. Check orientation, capture date, obstructions and the visible subject manually.
+- **Inconclusive** means no ID fell within the sample. Recheck one relevant approach or widen to 500 m at most. A larger circle is weaker evidence.
+- **Incomplete** means some tiles could not be read or lacked the image layer. Even a positive partial count is a lower bound. The process exits with code 2 for incomplete samples or a missing control ID. Authorization failures and throttling stop the run. Honor the service limit and the local `.cache/PAUSE` switch.
+
+Record the source link, contributor, date, location and visible evidence for each view used, along with any uncertainty. Link to the original Mapillary viewer for attribution. The helper retrieves no photos. Keep temporary imagery, screenshots and raw responses out of Git. See [Mapillary terms](https://www.mapillary.com/terms) before reusing any imagery.
