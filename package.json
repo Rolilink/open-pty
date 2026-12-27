@@ -1,0 +1,19 @@
+{
+  "name": "open-pty",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "test": "node --test",
+    "preview": "vite preview --host 127.0.0.1",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.6"
+  }
+}

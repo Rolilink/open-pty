@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9f4f4">
+  <title>Open PTY · Panama City in 3D</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <canvas id="city" aria-label="Interactive 3D map of Panama City" tabindex="0"></canvas>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M0 22V12l7-4v14zm10 0V4l7-4v22zm10 0V9l7 4v9z"/></svg>OPEN PTY</div>
+    <h1>Panama City</h1>
+    <div id="status" role="status">Loading city…</div>
+  </header>
+  <aside>
+    <button id="north" title="Face north" aria-label="Face north"><span>N</span><svg viewBox="0 0 24 24"><path d="M12 1 4 22l8-5 8 5Z" fill="#e06945" stroke="none"/><path d="M12 1v16l8 5Z" fill="#a64531" stroke="none"/></svg></button>
+    <div class="group">
+      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+    </div>
+    <button id="info" title="Map guide and sources" aria-label="Map guide and sources">i</button>
+  </aside>
+  <article hidden><button aria-label="Close details">×</button><div id="details"></div></article>
+  <nav aria-label="Camera bookmarks"></nav>
+  <div class="picker">
+    <button id="prev" aria-label="Previous view">‹</button>
+    <select id="places" aria-label="Camera bookmarks"></select>
+    <button id="next" aria-label="Next view">›</button>
+  </div>
+  <footer><div id="scale"></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
