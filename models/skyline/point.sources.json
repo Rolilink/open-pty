@@ -1,0 +1,43 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Selected the building and checked neighboring outlines and part coverage. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "PH The Point · w336197255 v3",
+    "date": "2020-03-01",
+    "url": "https://www.openstreetmap.org/way/336197255/history/3",
+    "modifications": "Projected outline into local metres, inset and rounded for separation. Used height and level tags. Estimated architectural subdivisions."
+  },
+  {
+    "title": "Panama 08 2013 The Point 7030.jpg",
+    "creator": "Mariordo (Mario Roberto Durán Ortiz)",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Panama_08_2013_The_Point_7030.jpg&oldid=1322041659",
+    "date": "2013-08-20",
+    "authority": "Mariordo declared own work and uploaded the original on 25 August 2013. The file-specific grant at Commons revision 1322041659 is CC BY-SA 3.0 Unported. Original byte count and both digests checked.",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Panama 08 2013 The Point 7030.jpg, © 2013 Mariordo (Mario Roberto Durán Ortiz), Wikimedia Commons, CC BY-SA 3.0 Unported.",
+    "fileVersion": "2013-08-25 05:59 UTC, 1350 × 2980, 3178622 bytes",
+    "sha1": "42b21efa2744bd9714b0f0a58bf38d8e18813179",
+    "sha256": "881345f72dd684a0138f91a72df0d71fca1ee748e5e614375558e7b720bceb1b",
+    "modifications": "Resized and cropped in memory for visual observations only. No image-derived coordinates, tracing, copied pixels, or media distributed.",
+    "shareAlike": "Attribute the author, title and source, retain notices, link the licence and identify changes. Release photo adaptations under CC BY-SA 3.0 or a permitted compatible licence.",
+    "verified": true
+  }
+]

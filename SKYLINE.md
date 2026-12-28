@@ -349,3 +349,71 @@ peaked at 346,176 triangles there. Desktop #C4-arcos reached 716,007
 triangles and a 44.1 ms CPU submission sample, up from 22.1 ms in the
 baseline capture. Timing varies with load. These isolated samples
 cannot establish sustained frame rates or physical phone performance.
+
+## 21 · The Point
+
+[The Point](models/skyline/point.md) replaces one procedural site in
+Punta Paitilla. Select **High-rise districts** in the viewer or open
+[the bay view](http://127.0.0.1:4178/#sky-point),
+[the crown](http://127.0.0.1:4178/#sky-point-top),
+[the approach](http://127.0.0.1:4178/#street-point) or
+[the pair with Punta Roca](http://127.0.0.1:4178/#sky-paitilla).
+
+The pinned OSM extract contains one 12-corner, 2,818.38 m² apartment
+outline with the name PH The Point, 67 levels and a height of 266 m.
+There is no separate mapped shaft or podium in this lot. The
+[photo and map register](SOURCES.md#checkpoint-21) distinguishes
+observed form from estimated architectural detail.
+
+The [assembly record](models/native.json) places the origin at city
+XYZ (238, 0, −126) m, 0.67 m from the projected lot
+centroid. It reuses the existing Punta Roca grade. The zero is a
+model placement estimate. The elevation grid and shoreline stay
+unchanged. The original JS collection still builds its historical
+record, which is filtered before placement and has no footprint claim.
+
+With Blender Foundation bpy 5.3.1 installed in the project environment,
+rebuild and verify from the repository root with
+
+```sh
+.venv-blender/bin/python -B models/skyline/point.py
+.venv-blender/bin/python -B scripts/check_blender.py point
+.venv-blender/bin/python -B scripts/native_lod.py
+node scripts/check_sources.mjs
+npm test
+npm run build
+npm run preview -- --port 4178
+```
+
+In a second terminal capture the four views with
+`node scripts/inspect.mjs sky-point sky-point-top street-point sky-paitilla`.
+
+Blender 5.3.1 reopened 21 editable mesh parts in seven collections.
+The 819,432-byte GLB reimported with 11,348 matching triangles, four
+finish groups and zero measured vertex or area difference. The mid and
+far silhouettes use 6,572 and 364 triangles respectively. All three
+reach 266 m and fit the existing grade within 0.1 mm. The retired tower
+has no footprint claim. The scene still has 61 active landmarks.
+
+In plan the near model covers 96.01% of the lot and stays inside it.
+All nine pairings of The Point and Punta Roca at three detail levels
+gave at least 1.33 m separation. At the two road ends, standard pavement
+overhangs had crossed the low podium projection by 4.30 m² in total.
+The adjusted end edges keep the centerline tips. Along the first three
+segments of Calle Roberto Lewis a narrower estimated curb also clears
+w336197257. Projecting all model triangles with a vertex below 5.5 m
+onto both road meshes gave no overlap. All 546 Lewis and 990 Boyd
+centerline ray checks hit pavement at quarter-metre intervals.
+
+The 245 existing tests and the 103-record source gate passed. The gate
+retains 13 earlier native holds. Local Chrome checks covered four picks
+per viewport at 1280 × 800 and 390 × 844. The phone overview starts
+at medium detail to keep the crown clear of the controls. Use the
+crown view to request near detail. With GLBs blocked, both viewports
+kept a selectable medium model. Blocking its download too left the
+selectable far silhouette.
+
+At the unchanged #sky-paitilla viewpoint, desktop submissions rose
+from 883,869 to 900,785 triangles and phone submissions from 510,209
+to 517,573. A single desktop CPU submission took 29.9 ms. These are
+Chrome viewport samples. Physical phone performance remains untested.

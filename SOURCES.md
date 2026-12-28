@@ -199,3 +199,32 @@ or derived textures are distributed. Retain authors, source and licence
 links, notices and change descriptions on reuse. Distribute adaptations
 of MusikAnimal's photograph under the same or a compatible licence.
 Old procedural credits remain archived and confer no new clearance.
+
+## Checkpoint 21
+
+[The Point register](models/skyline/point.sources.json) records the
+individual evidence for the new Blender scene. The name PH The Point,
+266 m height, 67 levels and projected outline come from
+[w336197255 v3](https://www.openstreetmap.org/way/336197255/history/3)
+in the [26 December 2026 Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf),
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Credit
+produced works and offer publicly used derivative databases or qualifying
+changes under ODbL.
+
+[Panama 08 2013 The Point 7030.jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_08_2013_The_Point_7030.jpg&oldid=1322041659)
+by Mariordo (Mario Roberto Durán Ortiz), 20 August 2013, own work,
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+The original file was independently rechecked against its revision,
+author and grant. It informed an original architectural interpretation.
+No photographic pixels are distributed. Keep attribution, notices and
+licence links, identify changes and share any adaptations of the photo
+under the same or compatible terms. Earlier procedural credits stay
+archived. This clearance covers only the specified evidence.
+
+The two pavement ends use the same extract,
+[Calle Roberto Lewis w180575162 v4](https://www.openstreetmap.org/way/180575162/history/4)
+and [Calle Alberto Boyd w550788058 v5](https://www.openstreetmap.org/way/550788058/history/5).
+The centerlines and terminal nodes are mapped. The width, curb and
+angled pavement edges are rendering estimates. The same ODbL attribution
+and database obligations apply.

@@ -216,5 +216,15 @@
     "supersedes": "w388289618", "modelNote": "estimated height and gallery details. Static lock stages are illustrative.",
     "replaces": ["w388289618"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/388289618","https://www.openstreetmap.org/node/1538872772","https://commons.wikimedia.org/wiki/File:08-130Centro_de_Visitantes_-_Flickr_-_Salvador.C.jpg","https://commons.wikimedia.org/wiki/File:Miraflores_Visitors_Center_at_the_Panama_Canal.JPG"]
+  },
+  {
+    "id": "point", "name": "The Point",
+    "native": "models/skyline/point.blend", "export": "models/skyline/point.glb",
+    "generator": "models/skyline/point.py", "exportOnlyInSource": [],
+    "lat": 8.971139230206, "lon": -79.517835714351, "x": 238, "z": -126,
+    "groundM": 0, "heightM": 266, "heightBasis": "OSM height tag",
+    "supersedes": "w336197255", "modelNote": "67 OSM levels · podium, façade and crown dimensions estimated",
+    "replaces": ["w336197255"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/336197255/history/3","https://commons.wikimedia.org/w/index.php?title=File:Panama_08_2013_The_Point_7030.jpg&oldid=1322041659"]
   }
 ]

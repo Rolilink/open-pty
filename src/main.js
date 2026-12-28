@@ -177,6 +177,9 @@ const skylineViews=[
   ['sky-coco','Coco del Mar · shoreline',2482,-2485,432,49,16,74],
   ['street-coco','Coco del Mar · Le Mare',2429,-2481,116,-38,-8],
   ['sky-paitilla','Punta Paitilla · bay',272,-131,489,26,14,124],
+  ['sky-point','Punta Paitilla · The Point',238,-126,510,-51,12,127],
+  ['sky-point-top','The Point · Crown',237,-126,149,-74,21,239],
+  ['street-point','The Point · Approach',244,-138,58,136,-6],
   ['street-paitilla','Paitilla · Punta Roca',260,-142,37,146,-7],
   ['sky-costa','Costa del Este · Vitri',6197,-4487,514,16,11,150],
   ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
@@ -548,6 +551,11 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='H2-wing') move(x,z,405,rad(127),rad(40),immediate)
   else if(portrait && id==='H2-francisco') move(x,z,114,rad(b),rad(pitch),immediate)
   else if(portrait && (id==='Z3-upper'||id==='Z3-gates')) move(x,z,d*1.38,rad(b),rad(pitch),immediate)
+  else if(portrait && id==='sky-point') {
+    // Leave the stepped crown below the status line and the podium above navigation.
+    deckY=139
+    move(x,z,514,rad(b),rad(9),immediate)
+  }
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(portrait && avenueViews.includes(row)) {
     // Place the sloped crown below the menu on a narrow screen.

@@ -103,6 +103,34 @@ const streets=new Set([...twoLane,...threeLane,28878111,28878137,561329246,86020
   661585263,673890174,673890175,673890176,673890177,82306585,82306593,1257548739,
   82306605,619201450,619201451,1256641183,82306577,82306588,49155782])
 export function blockStreet(batch,id,points,width,y,ground) {
+  // The residential ribbons end at The Point. The default overshoot
+  // clips the podium, including where Boyd ends on a footprint node.
+  // Keep the centreline tips and skew only the two terminal edges.
+  if(id===550788058 || id===180575162) {
+    const boyd=id===550788058
+    const [[x,z],...rest]=boyd ? [...points].reverse() : points
+    const dx=rest[0][0]-x,dz=rest[0][1]-z,length=Math.hypot(dx,dz)
+    const at=(d,s)=>[x+(dx*d-dz*s)/length,z+(dz*d+dx*s)/length]
+    // Only 3.76 m from the Lewis axis to w336197257 at the bend.
+    // Keep the nominal lanes and use a narrow curb for the first three segments.
+    const curb=boyd ? width+2 : width+.24
+    for(const [w,h,color] of [[curb,y-.08,0xabaea6],[width,y,0xf4efe2]]) {
+      batch.tint(color)
+      const vertex=(d,s)=>{
+        const [u,v]=at(d,s)
+        return [u,ground(u,v)+h,v]
+      }
+      // Offsets are estimated in metres along the segment per metre across.
+      const skew=boyd ? -.12 : .22
+      const r=w/2
+      batch.quad(vertex(skew*r,r),vertex(5,r),vertex(5,-r),vertex(-skew*r,-r))
+      if(!boyd && w===curb && rest.length>3) {
+        batch.street([at(5,0),...rest.slice(0,3)],w,h,ground)
+        batch.street(rest.slice(2),width+2,h,ground)
+      } else batch.street([at(5,0),...rest],w,h,ground)
+    }
+    return true
+  }
   if(!streets.has(id)&&!surface.has(id)) return false
   width=carriagewayWidth(id,width)
   // Neutral curb, paving along the frontage, contrasting asphalt.

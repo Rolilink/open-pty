@@ -648,3 +648,19 @@ See the [terrain checks](TERRAIN.md#20--lago-miraflores) and
 [source register](SOURCES.md#checkpoint-20). No alternative terrain,
 unreferenced elevation points or unresolved photo sources entered this
 batch. The original 24 inspection areas and six regions remain in place.
+
+### 21 · Punta Paitilla waterfront
+
+[The Point](models/skyline/point.md) on w336197255 in tile `0_-1`
+replaces the procedural landmark. Inspect the full tower at #sky-point,
+the upper setbacks at #sky-point-top, the approach at #street-point and
+the pair with Punta Roca at #sky-paitilla. OSM tags give 266 m and 67
+levels. Podium, intermediate heights, glazing and crown details are
+estimates. See the [register](SOURCES.md#checkpoint-21) and
+[integration checks](SKYLINE.md#21--the-point).
+
+Next candidate for a compact skyline check is Ocean Two in Costa del
+Este, beside Vitri. First verify individual open evidence for the
+tower and mapped podium. Keep Ocean Sky in Coco del Mar on hold and
+Santa María east anonymous. Continue the historic and Canal work in
+[Next batches](#next-batches) if evidence is insufficient.
