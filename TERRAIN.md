@@ -90,7 +90,8 @@ These maxima are separate statistics for each surface, in metres.
 | Paitilla | 254, −110 | 61 | 15.65 | 5.1 |
 | Costa del Este | 6010, −4260 | 48 | 11.37 | 2.0 |
 
-Viewer grading raised four Balboa and seven Paitilla nodes more than
+As of checkpoint 20, viewer grading raised four Balboa, three Casco
+and seven Paitilla nodes more than
 1 cm above the filtered base. Keep checking pad and road extents at
 the coast. Do not use building tops to raise waterfront ground.
 
@@ -217,3 +218,74 @@ median CPU submission was 0.7–1.1 ms. Median animation frame intervals
 were still about 50 ms on desktop and 133 ms on the phone viewport in
 headless Chrome. These are local emulation results. Smooth performance
 on physical phones remains unverified.
+
+## 20 · Lago Miraflores
+
+The water texture used to follow the terrain. At the original 50 m
+grid nodes inside the lake, modeled ground ranged from 8.2 to 21.4 m.
+We now use a **static illustrative 16.82 m stage** between the modeled
+sills. This is neither a measured lake elevation nor an operating level.
+The two chamber groups retain their independent stages. The mapped
+shoreline and two island holes are from
+[OSM relation 2314152 v12](https://www.openstreetmap.org/relation/2314152/history/12).
+See the [credits and database terms](SOURCES.md#checkpoint-20).
+
+The original Copernicus GLO-30 DSM and the derived 50 m grid are
+unchanged. Their vertical reference is EGM2008 (EPSG:3855), in metres.
+The viewer estimates ground from that grid. No OSM `ele` points were
+used. Without `ele:datum`, their vertical reference is unresolved.
+
+The new mask sets vertices on a 10 m lattice to the model stage within
+15 m of the lake, then blends over 30 m on land. The extra margin
+covers intersecting triangles. This smooths small banks and islands.
+The flat interior retains 50 m cells. Existing 5 m refinements stay
+in use at the locks and the new visitor foundation. The Pedro Miguel
+water strips meet the lake over a recessed bed. Two short surfaces
+meet the Miraflores gate ends. Their small offsets suppress flicker.
+The visitor pad follows the eight-corner footprint with an 8 m margin
+and a further 13 m blend. The site elevation, gallery levels and
+estimated 32 m height are independent quantities.
+
+| Local verification | Result |
+| --- | --- |
+| Open lake, 5 m samples inside the relation | 56,496 at the model stage. Excluded 355 near the lock interfaces. |
+| Six transects per approach, every 0.5 m | 1,836 samples within 1.6 cm of the stage |
+| Miraflores chamber surfaces | All ten stages unchanged. Minimum gap to ground 0.70 m over 37,620 probes. This is visual clearance only. |
+| Pedro Miguel | 1,266 checks and 20 tow rail ties within 2 mm |
+| Terrain | 768 tiles, 1,465 shared edges and 47,542 refinement edge probes including endpoints passed. Another 2,255 local checks cover transitions between 5, 10 and 50 m spacing. |
+| Roads | 169,380 samples on 38 ways, minimum clearance 6.9 cm. Service way w1113747655 uses bank grade across its owner tile boundary. The eastern bend w85687069 uses shorter segments and 8 cm extra rendering lift. |
+
+The existing shore, bridge, Chagres, northern and eastern hill controls
+were rechecked. No service way was promoted to public access. Off-site
+steps remain separate and the chamber structures still require a new
+independent source review.
+
+From the project root with the pinned PBF and the documented Python
+and Blender 5.3.1 environments, reproduce the changes with
+
+```sh
+.cache/venv/bin/python -B scripts/lake.py
+.venv-blender/bin/python -B models/casco/mirador.py
+.venv-blender/bin/python -B scripts/check_blender.py mirador
+.venv-blender/bin/python -B scripts/native_lod.py
+node scripts/check_sources.mjs
+npm test
+npm run build
+npm run preview -- --port 4178
+```
+
+In a second terminal run
+`node scripts/inspect.mjs Z3-lake Z3-inlet Z3-outlet Z3-visitor Z3-gallery Z3-lock Z3-gates`.
+The new [editable visitor centre](models/casco/mirador.md) replaces
+only w388289618. Its 6,892 triangles matched the reopened Blender
+source with zero measured vertex or area difference. The older visitor
+record remains in the frozen collection but cannot render or claim
+the footprint. The active count stays at 61.
+
+The 245 existing tests, eight desktop and phone picks and four forced
+fallback picks passed. The final lake overview submitted 532,550
+triangles in 56 calls on desktop and 460,114 in 46 calls in the phone
+viewport. The latter rose by 6,164 triangles after the two road fixes.
+The largest single CPU submission sample in the final captures was
+13.6 ms on desktop. These captures use Chrome emulation and do not
+measure sustained frame rate or physical phone performance.

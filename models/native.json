@@ -206,5 +206,15 @@
     "supersedes": "w669457331", "modelNote": "estimated height, stonework and openings",
     "replaces": ["w669457331"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/669457331","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo.jpg","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo_-_55395250383.jpg","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo_-_55395119921.jpg"]
+  },
+  {
+    "id": "mirador", "name": "Centro de Visitantes de Miraflores",
+    "native": "models/casco/mirador.blend", "export": "models/casco/mirador.glb",
+    "generator": "models/casco/mirador.py", "exportOnlyInSource": [],
+    "lat": 8.997135280315572, "lon": -79.59106676152072, "x": -7814.998564, "z": -3001.189138,
+    "groundM": 7.86, "heightM": 32, "heightBasis": "Model estimate",
+    "supersedes": "w388289618", "modelNote": "estimated height and gallery details. Static lock stages are illustrative.",
+    "replaces": ["w388289618"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/388289618","https://www.openstreetmap.org/node/1538872772","https://commons.wikimedia.org/wiki/File:08-130Centro_de_Visitantes_-_Flickr_-_Salvador.C.jpg","https://commons.wikimedia.org/wiki/File:Miraflores_Visitors_Center_at_the_Panama_Canal.JPG"]
   }
 ]

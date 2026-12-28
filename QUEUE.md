@@ -567,11 +567,11 @@ or a district photo. [Rebuild and evidence](SKYLINE.md).
    its mapped 45-level shaft and eight-level podium while waiting.
    Keep Santa María east w960755372 unnamed. Check adjacent blocks in
    all six skyline districts for missed parts, overlaps and setbacks.
-2. Recheck both banks between Pedro Miguel and Miraflores, including
-   public access and changes in grade. Keep static water levels marked
-   illustrative. H2 San Francisco de Asís and the Z3 Pedro Miguel
-   chambers shipped in 18. Continue with adjacent San Felipe blocks
-   and the five remaining procedural neighbours at Panamá Viejo.
+2. Continue with adjacent San Felipe blocks and the five procedural
+   neighbours at Panamá Viejo. On the Canal, verify the Miraflores
+   chambers, approach paths and off-lot stairs independently before
+   further work. Keep service access distinct from public routes and
+   static water levels marked illustrative.
 3. Continue the six-region and terrain rechecks with the pinned DSM.
    The owner is checking alternative terrain data. Keep unresolved
    evidence on hold. Revisit adaptive loading only if startup, memory
@@ -636,3 +636,15 @@ unchanged. See the [integration and check record](TERRAIN.md#18--local-foundatio
 See the [checks and remaining limits](SKYLINE.md#19--mapped-levels-and-the-cathedral-lookout)
 and [open source register](SOURCES.md#checkpoint-19). The active landmark
 count remains 61. The next work is tracked in [Next batches](#next-batches).
+
+### 20 · Z3 Lago Miraflores and visitor centre
+
+| Area | Bookmarks | Evidence and interpretation |
+| --- | --- | --- |
+| Lake, Pedro Miguel to Miraflores | #Z3-lake · #Z3-inlet · #Z3-outlet | Both banks and two islands of OSM r2314152 v12. Static model stage 16.82 m between the two existing sills. Service grades checked on w1113747655 and w85687069. Access permissions unchanged. |
+| Miraflores east bank | #Z3-visitor · #Z3-gallery · #Z3-lock | [Native visitor centre](models/casco/mirador.md) on w388289618 only. Estimated 32 m above a 7.86 m model grade. The procedural chamber group still owns w516775942. Its historic evidence remains on hold. |
+
+See the [terrain checks](TERRAIN.md#20--lago-miraflores) and
+[source register](SOURCES.md#checkpoint-20). No alternative terrain,
+unreferenced elevation points or unresolved photo sources entered this
+batch. The original 24 inspection areas and six regions remain in place.

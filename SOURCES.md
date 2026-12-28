@@ -171,3 +171,31 @@ with [outer w960755371 v2](https://www.openstreetmap.org/way/960755371/history/2
 [w894389294 v3](https://www.openstreetmap.org/way/894389294/history/3),
 [w1363457686 v1](https://www.openstreetmap.org/way/1363457686/history/1)
 and [w1568321467 v1](https://www.openstreetmap.org/way/1568321467/history/1).
+
+## Checkpoint 20
+
+[Lago Miraflores r2314152 v12](https://www.openstreetmap.org/relation/2314152/history/12),
+[w388289618 v2](https://www.openstreetmap.org/way/388289618/history/2)
+and [n1538872772 v10](https://www.openstreetmap.org/node/1538872772/history/10)
+come from the pinned [26 December 2026 Geofabrik Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf),
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Projected the bank rings and islands into project metres and derived
+`models/lake.json` interpolation weights via `scripts/lake.py`.
+Keep credit visible and make the derivative database or qualifying
+changes available under ODbL. The static 16.82 m surface is a visual
+estimate tied to the two modeled sills. No OSM point elevations were used.
+
+The [visitor centre register](models/casco/mirador.sources.json)
+records exact versions, dates, authors, checksums and rights. Both
+originals matched SHA-1 and SHA-256. Verified Salvador.C's
+[26 June 2010 photograph](https://commons.wikimedia.org/w/index.php?title=File:08-130Centro_de_Visitantes_-_Flickr_-_Salvador.C.jpg&oldid=1216013512)
+under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) via
+the Flickr review and MusikAnimal's
+[9 February 2013 photograph](https://commons.wikimedia.org/w/index.php?title=File:Miraflores_Visitors_Center_at_the_Panama_Canal.JPG&oldid=1225450384)
+as own work under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Only aggregate tones informed the original materials. No photographs
+or derived textures are distributed. Retain authors, source and licence
+links, notices and change descriptions on reuse. Distribute adaptations
+of MusikAnimal's photograph under the same or a compatible licence.
+Old procedural credits remain archived and confer no new clearance.

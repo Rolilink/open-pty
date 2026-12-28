@@ -164,7 +164,7 @@ export function groundGeometry(x,z,size,elevation) {
     return id
   }
   for(let i=x;i<x+size;i+=50) for(let j=z;j<z+size;j+=50) {
-    const step=elevation.refined?.(i,j)?5:50
+    const step=elevation.step?.(i,j) ?? (elevation.refined?.(i,j)?5:50)
     for(let a=i;a<i+50;a+=step) for(let b=j;b<j+50;b+=step) {
       const nw=index(a,b),ne=index(a+step,b),sw=index(a,b+step),se=index(a+step,b+step)
       indices.push(nw,sw,ne,sw,se,ne)

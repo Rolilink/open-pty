@@ -1,3 +1,4 @@
+import {lakeStage,lakeGround} from './lake.js'
 import {alongLock,lockPoint,smooth} from './foundations.js'
 
 // Estimated embankment around the independent lock bed. Projected metres
@@ -10,7 +11,8 @@ function grade(u,v,y) {
   return t>=1 ? y : deck(u)+(y-deck(u))*smooth(t)
 }
 
-export function bankGround(ground,terrain) {
+export function bankGround(raw,terrain) {
+  const ground=lakeGround(raw)
   return (x,z)=>{
     if(x< -10450||x> -9900||z< -5450||z> -4900)return terrain(x,z)
     const [u,v]=alongLock(x,z)
@@ -18,13 +20,18 @@ export function bankGround(ground,terrain) {
   }
 }
 
-export function approaches(site,ground) {
+export function approaches(site,raw) {
+  const ground=lakeGround(raw)
   function vertex(u,v,water=false) {
-    const [x,z]=lockPoint(u,v)
+    // Tuck the first 3 cm below the native sill to cover independent
+    // centimetre rounding of the two baked meshes.
+    const lip=water && u===end
+    const [x,z]=lockPoint(lip?u-.03:u,v)
     const t=offset(u,v)
     // Sink the outer rim just below the adjacent grid, avoiding a
     // second coplanar surface. Water meets the native sills at t=0.
     const y=grade(u,v,ground(x,z))-.2*smooth((t-.85)/.15)
+    if(water && u>=end)return [x,lakeStage-(lip ? .003 : .014*smooth((t-.85)/.15)),z]
     return [x,water?y-2.5*(1-smooth(t)):y,z]
   }
   function strip(u,a,b,water=false) {
@@ -93,6 +100,32 @@ export function bankRail(site,id,width,points,ground) {
         const track=ends.map(([a,b])=>[a+(q-z)*side/len,b-(p-x)*side/len])
         site.street(track,.132,.15,ground,0,true)
       }
+    }
+  }
+}
+
+// Short static transition from the two mapped arms of r2314152 to the
+// existing mitred gate interfaces. u runs SE, v NE, in project metres.
+// Dry strips taper to the lake grade while the terrain recedes below.
+export function lakeOutlet(site) {
+  const point=(u,v,y)=>[-7859.26+.697165*u+.71691*v,y,-2924.85+.71691*u-.697165*v]
+  const top=u=>lakeStage+2.58*smooth((u+450)/56)
+  for(const [a,b] of [[-50,-41.9],[-8.38,8.38],[41.9,50]]) {
+    for(let u=-450;u< -394;u+=4) {
+      const end=u+4
+      const vertex=(t,v)=>point(t,v,top(t)-.12*(1-smooth((t+450)/12)))
+      site.tint(0xb4b2a6)
+      site.quad(vertex(u,a),vertex(end,a),vertex(end,b),vertex(u,b))
+      site.tint(0x84857c)
+      for(const [v,i,j] of [[a,u,end],[b,end,u]])
+        site.quad(vertex(i,v),point(i,v,5),point(j,v,5),vertex(j,v))
+    }
+  }
+  site.tint(0x417c82)
+  for(const mid of [-25.14,25.14]) {
+    for(const v of [mid-16.76,mid]) {
+      const at=t=>point(-379-Math.max(0,8.4-.5*Math.abs(t-mid)),t,lakeStage)
+      site.quad(point(-424,v,lakeStage-.025),at(v),at(v+16.76),point(-424,v+16.76,lakeStage-.025))
     }
   }
 }

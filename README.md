@@ -106,6 +106,7 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
 .cache/venv/bin/python -B scripts/skyline.py
+.cache/venv/bin/python -B scripts/lake.py
 node scripts/check_sources.mjs
 npm test
 ```
@@ -191,7 +192,7 @@ Centenario east samples are separate nodes on opposite carriageways.
 
 See the source and assumption notes for [Biomuseo](models/amador/README.md),
 [Panamá Pacífico](models/pacifico/README.md), [Arraiján](models/arraijan/README.md),
-[Miraflores](models/locks/README.md), [Tocumen](models/tocumen/README.md)
+[Miraflores chambers](models/locks/README.md), [visitor centre](models/casco/mirador.md), [Tocumen](models/tocumen/README.md)
 and [Panamá Viejo](models/viejo/README.md).
 
 ## Metro
@@ -238,7 +239,7 @@ The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
-`models/native.json`, `models/parts.json`,
+`models/native.json`, `models/parts.json`, `models/lake.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

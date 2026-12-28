@@ -1,7 +1,9 @@
+import {lakeGround,shoreline} from './lake.js'
 import {foundation,foundationCell} from "./foundations.js"
 // Adapt only 50 m terrain cells near the corridor. The 5 m subgrid and
 // scene queries use the same shared vertices and SW-to-NE diagonal.
-export function cutTerrain(base,ways) {
+export function cutTerrain(source,ways) {
+  const base=lakeGround(source)
   const urban=ways.some(w=>w.id===82220753)
   const cells=new Map(), heights=new Map()
   const key=(x,z)=>x*100000+z
@@ -89,7 +91,8 @@ export function cutTerrain(base,ways) {
     return a+b<1 ? sample(u,v)*(1-a-b)+ne*a+sw*b :
       sample(u+5,v+5)*(a+b-1)+ne*(1-b)+sw*(1-a)
   }
-  elevation.refined=refined
+  elevation.step=(x,z)=>refined(x,z)?5:shoreline(x,z)?10:50
+  elevation.refined=(x,z)=>elevation.step(x,z)<50
   elevation.vertex=sample
   return elevation
 }

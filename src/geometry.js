@@ -1,4 +1,4 @@
-import {approaches as lockBanks,bankGround,bankRail} from './banks.js'
+import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
@@ -117,6 +117,7 @@ const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
 export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const site = new Batch(), blocks = new Batch()
+  if(data.lakeOutlet)lakeOutlet(site)
   if(data.lockSite) {
     if(data.lockSite==='west')lockBanks(site,data.lockBase)
     elevation=bankGround(data.lockBase,elevation)
@@ -194,9 +195,13 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     }
     // At Gonzalillo both road ends are already near deck elevation.
     // Match their lift and add a shallow estimated crown over the span.
-    const roadGround=streetLevel(id,localRoad(id,elevation))
+    // The service way owned by -5_-2 crosses the Pedro Miguel bank
+    // in -6_-3. Use its visual bank surface rather than the lower bed.
+    const roadGround=data.lakeOutlet && id===1113747655 ?
+      bankGround(data.lockBase,elevation) : streetLevel(id,localRoad(id,elevation))
     const gonzalillo=id===858710466||id===1257919934
-    const y = bridge && !gonzalillo ? 4 : .32+width*.015
+    // An extra 8 cm of rendering clearance at the eastern shore bend.
+    const y = bridge && !gonzalillo ? 4 : .32+width*.015+(id===85687069 ? .08 : 0)
     // Follow the two retained ground paths onto the Villa Lucre
     // landings. The southeast one starts on Avenida Domingo Díaz.
     if(id===1324872926 || id===1324872929) {
@@ -268,7 +273,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,.18,y+.05,elevation)
       continue
     }
-    const dense=roadGround!==elevation || (data.lockSite &&
+    const dense=id===85687069 || roadGround!==elevation || (data.lockSite &&
       points.some(([x,z])=>Math.abs(x+10173)<300 && Math.abs(z+5178)<300))
     if (width>=7) {
       site.tint(0xabaea6)

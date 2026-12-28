@@ -312,8 +312,12 @@ const fieldViews = [
   ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
   ['Z3-gates','Pedro Miguel · Pacific end',-10028,-5049,135,70,30,20],
   ['Z3-upper','Pedro Miguel · Upper approach',-10314,-5304,179,-113,24,28],
+  ['Z3-lake','Lago Miraflores · Both banks',-9040,-4080,3310,134,52,16.82],
+  ['Z3-inlet','Lago Miraflores · Pedro Miguel',-9935,-4970,412,132,23,17],
+  ['Z3-outlet','Lago Miraflores · Miraflores',-8121,-3198,442,-42,23,17],
+  ['Z3-gallery','Miraflores · Viewing decks',-7815,-3001,138,-50,11,26],
   ['Z3-lock','Miraflores · Control',-7866,-2933,189,100,26],
-  ['Z3-visitor','Miraflores · Visitor center',-7803,-3016,143,113,23],
+  ['Z3-visitor','Miraflores · Visitor center',-7815,-3001,135,111,22,24],
   ['H1-control','Casco · Museo',-1536,2054,80,-95.9,1.6],
   ['Z2-town','Arraiján Centro',-14774,1830,210,-34,30],
   ['Z2-air','Howard',-8340,6100,1400,-70,34],
@@ -365,7 +369,9 @@ function updateTiles() {
     const wood=folder ? fetch('/'+folder+'/'+t.file).then(r=>r.json()) : null
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
+      data.lakeOutlet=key==='-5_-2'
       data.channel=streams[key]
+      if(data.lakeOutlet)data.lockBase=raw
       if(key==='-6_-3'||key==='-5_-3') {
         data.lockSite=key==='-6_-3'?'west':'east'
         data.lockBase=raw
@@ -509,6 +515,10 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
+  if(id.startsWith('Z3-')) {
+    $('#coverage').hidden=false
+    $('#coverage').textContent='Static water · illustrative stages'
+  }
   if(pacoraViews.includes(row) || northViews.includes(row) || /^C3-rivera|^S3-/.test(id) || /^N[234](?:-|$)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Tree cover estimated · ESA WorldCover 2021 and OSM'
@@ -529,6 +539,10 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && id==='Z3-lake') move(x,z,4540,rad(46),rad(57),immediate)
+  else if(portrait && (id==='Z3-visitor'||id==='Z3-gallery')) move(x,z,186,rad(b),rad(pitch),immediate)
+  else if(portrait && id==='Z3-inlet') move(x,z,490,rad(57),rad(32),immediate)
+  else if(portrait && id==='Z3-outlet') move(x,z,498,rad(-128),rad(31),immediate)
   else if(portrait && id==='Z3-pedro') move(x,z,660,rad(56),rad(54),immediate)
   else if(portrait && (id==='C4-torre'||id==='C4-arcos')) move(x,z,d,rad(b),rad(pitch),immediate)
   else if(portrait && id==='H2-wing') move(x,z,405,rad(127),rad(40),immediate)
@@ -710,6 +724,7 @@ function draw(now) {
   controls.update()
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
+  if(inspectionName==='Lago Miraflores · Both banks') scene.fog.density*=.65
   if(innerWidth<720) scene.fog.density+=.00038*(1-T.MathUtils.smoothstep(d,600,1400))
   const span = Math.min(2500,Math.max(400,d*.86))
   sun.position.set(-2750,3600,1650).add(target)
@@ -790,7 +805,7 @@ canvas.addEventListener('click',e=>{
     ],m.sources)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
-      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):'Original landmark reconstruction',
+      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):m.replaces.includes('w516775942')?'Static illustrative pools · estimated stages, not operational levels':'Original landmark reconstruction',
       ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.featureRef || m.name])],m.sources)
   }
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
