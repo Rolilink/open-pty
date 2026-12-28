@@ -32,7 +32,7 @@ axis intersects, independent of the base map's owner tile.
 This is a connectivity check of mapped motorway geometry. It does not
 test legal turns, payment requirements, live access, travel times or
 connections between the two highways. The endpoints describe the source
-ways. The two Sur tunnels w26488072 and w386415590 are traced only.
+ways. The [western extension](WEST.md) models both Sur tunnels w26488072 and w386415590 and the El Dorado interchange.
 Other stretches outside the detailed sections retain the generic streets.
 
 [The detailed layer](public/crossings.json) replaces 32 mainline ways

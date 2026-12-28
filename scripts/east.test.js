@@ -26,7 +26,7 @@ for(const m of sites) {
   m.object.updateMatrixWorld(true)
 }
 const roads=new Set(),buildings=new Set()
-for(const tile of meta.tiles.filter(t=>t.x>=3)) {
+for(const tile of meta.tiles) {
   const d=read('public/city/'+tile.file)
   for(const [id] of d.roads) roads.add(id)
   for(const [id] of d.buildings) buildings.add(id)
@@ -57,10 +57,10 @@ test('six directed traces stop at public junctions, terminal decks stay separate
   assert.equal(unique.size,all.length+34+read('public/centenario.json').ways.length)
 })
 
-test('Three.js loads actual GLBs at the three metre pads with unique replacements',()=>{
+test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
   const suppressed=new Set(landmarks(T).flatMap(m=>m.replaces))
-  let draws=0
   for(const m of sites) {
+    let draws=0
     assert.equal(m.url.pathname.endsWith('/'+m.export),true)
     assert.ok(Math.abs((m.lon+79.52)*109967-m.x)<.01)
     assert.ok(Math.abs((8.97-m.lat)*110601-m.z)<.01)
@@ -81,8 +81,8 @@ test('Three.js loads actual GLBs at the three metre pads with unique replacement
         assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
       }
     })
+    assert.ok(draws>0 && draws<=4)
   }
-  assert.equal(draws,3)
 })
 
 test('station train envelopes and level platforms fit both mapped tracks',()=>{
@@ -161,7 +161,7 @@ import {tour} from '../src/tour.js'
 test('one owner per site, obsolete requests cannot replace a new view and failures degrade in order',async()=>{
   const at=x=>new T.Vector3(x,0,0)
   for(const phone of [true,false]) for(const m of sites) {
-    assert.deepEqual([100,phone?1400:1900,4500].map(d=>levelFor(m,m.station?d:d===100?d:d===4500?d:2500,phone)),['near','mid','far'])
+    assert.deepEqual([100,phone?1400:1900,4500].map(d=>levelFor(m,m.id!=='t1'?d:d===100?d:d===4500?d:2500,phone)),['near','mid','far'])
   }
   const waiting=[],shown=[]
   const rows=sites.map(s=>({...s,object:{position:at(0)}}))
@@ -217,7 +217,9 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
       assert.ok(triangles>previous)
       previous=triangles
     }
-    assert.ok(previous<m.object.children[0].geometry.index.count/3)
+    let fullCount=0
+    m.object.traverse(o=>{if(o.isMesh) fullCount+=o.geometry.index.count/3})
+    assert.ok(previous<fullCount)
   }
 })
 

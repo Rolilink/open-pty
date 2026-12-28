@@ -11,6 +11,8 @@ const cards={
   w140348509:[.5,/Catedral Basílica.*w140348509/],
   w147612377:[.5,/Puente de las Américas.*117 m ASL.*w147612377/],
   w147612785:[.5,/Puente Centenario.*210 m ASL.*w147612785/],
+  'C2-megapolis':[.5,/Megapolis Hotel Panama.*230 m.*OSM height tag/],
+  'C3-dorado':[.5,/Supercentro El Dorado.*Model estimate/],
   'E3-dec': [.5,/24 de Diciembre.*Model estimate/],
   'E3-doors': [.5,/Terminal 1.*Model estimate/],
   'E1-stadium': [.5,/Rommel Fernández.*Model estimate/],
@@ -36,6 +38,7 @@ try {
       assert.match(id,/^[a-zA-Z0-9-]+$/)
       const path=directory+'/'+(mobile?'mobile':'desktop')+'-'+id+'.jpg'
       if(id.startsWith('w')) {
+        if(await page.locator('#exit-drive').isVisible()) await page.click('#exit-drive')
         if(page.url()==='about:blank') {
           await page.goto(base)
           await page.waitForSelector('canvas[data-ready=true]')
@@ -75,6 +78,7 @@ try {
       assert.deepEqual(errors,[])
     }
     if(ids.includes('Carew-park')) {
+      if(await page.locator('#exit-drive').isVisible()) await page.click('#exit-drive')
       if(mobile) for(const selector of ['#areas','#journey']) {
         const {height}=await page.locator(selector).boundingBox()
         assert.ok(height>=44,selector+' touch height '+height)
@@ -84,10 +88,10 @@ try {
       assert.equal(await options.count(),15)
       await page.selectOption('#areas','Carew-park')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Rod Carew.*43 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Rod Carew.*45 landmarks/)
       await page.selectOption('#areas','C4-estuary')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Río Abajo.*43 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Río Abajo.*45 landmarks/)
       assert.deepEqual(errors,[])
       console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }

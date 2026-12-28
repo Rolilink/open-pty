@@ -33,15 +33,21 @@ class Crossings(unittest.TestCase):
             self.assertTrue(river.disjoint(polygon(flat['rings'])))
 
     def test_exclusions(self):
+        self.check_woods(data,1028,-1402,-7640,325)
+
+    def test_dorado(self):
+        self.check_woods(read(OUT.parent/'west.json'),1015,-2338,-3957,405)
+
+    def check_woods(self,data,count,cx,cz,radius):
         wood=data['wood']
         trees=[]
         for key,rows in wood['tiles'].items():
             self.assertTrue(all(key==f'{x//SIZE}_{z//SIZE}' for x,z,r,h in rows))
             trees.extend(rows)
         x,z,r,h=np.array(trees).T
-        self.assertEqual(len(set(zip(x,z))),1028)
+        self.assertEqual(len(set(zip(x,z))),count)
         self.assertTrue(np.all((r>=35)&(r<=59)&(h>r)))
-        self.assertTrue(np.all(np.hypot(x+1402,z+7640)+r/10<=325))
+        self.assertTrue(np.all(np.hypot(x-cx,z-cz)+r/10<=radius))
         axes=points(x,z)
         index=STRtree(axes)
 

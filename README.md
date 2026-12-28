@@ -21,6 +21,10 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Paitilla and El Dorado** opens the [checkpoint 08 views](WEST.md),
+including the western Corredor Sur tunnel, La Amistad interchange,
+Megapolis Hotel Panama and Supercentro El Dorado.
+
 **Eastern Metro and airport** opens the [checkpoint 07 views](EAST.md)
 including Don Bosco, 24 de Diciembre, Tocumen Terminal 1, its T2 connection
 and Corredor Sur access. The [native asset ledger](models/native.json)
@@ -69,6 +73,7 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/centenario.py
 .cache/venv/bin/python scripts/corredores.py
 .cache/venv/bin/python scripts/east.py
+.cache/venv/bin/python scripts/west.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
@@ -195,7 +200,7 @@ Map database and derived tiles © [OpenStreetMap contributors](https://www.opens
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
-`public/east.json`, `east.json`, `models/native.json`,
+`public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
 `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

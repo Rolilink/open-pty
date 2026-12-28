@@ -54,7 +54,12 @@ function prepare(ways) {
       ends.get(k).push({road,start})
     }
   }
-  for (const pair of ends.values()) {
+  for (const arms of ends.values()) {
+    // At the Paitilla merge and fork the separate ramp has its own
+    // approach angle. Keep the two motorway halves on one common miter.
+    const pair=arms.length===3
+      ? arms.filter(({road})=>road.id!==1126499083 && road.id!==176099323)
+      : arms
     if (pair.length !== 2) continue // branch, dead end or separate bridge model
     for (let i = 0; i < 2; i++) {
       const {road,start} = pair[i]
@@ -220,7 +225,14 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       return [[-h,-0.3],[-h,0],[-w-0.09,0],[-w+0.09,0],[0,0],
         [w-0.09,0],[w+0.09,0],[h,0],[h,-0.3]]
     }
-    sweep(a,b,edges,[shadow,shoulder,road.one ? amber : white,pavement,pavement,white,shoulder,shadow])
+    // End branch edge stripes before they cross the through lanes.
+    const merge=(road.id===1126499083 && road.length-b.s<31) ||
+      (road.id===176099323 && a.s<25) ||
+      (road.id===49933117 && road.length-b.s<34) ||
+      ([49933119,152178380,82220751].includes(road.id) && a.s<45)
+    sweep(a,b,edges,merge
+      ? [shadow,pavement,pavement,pavement,pavement,pavement,pavement,shadow]
+      : [shadow,shoulder,road.one ? amber : white,pavement,pavement,white,shoulder,shadow])
     if (!road.bridge && !road.tunnel) {
       skirt(road,a,b,-1)
       skirt(road,a,b,1)
@@ -324,6 +336,43 @@ export function buildRoad(THREE, ways, obstacles=[]) {
     } else if (L > 70) {
       const n = Math.max(2,Math.ceil(L/42)-1)
       for (let i = 0; i < n; i++) bent(L*(i+0.5)/n,false)
+    }
+  }
+
+  // Paitilla. Follow the exact same mitered stations as the roadway.
+  // Concrete panels, transverse beams and twin rows of lights are
+  // interpreted from the street observations credited in WEST.md.
+  function lining(road,at) {
+    const rows=road.sections
+    for(let i=1;i<rows.length;i++) {
+      const a=rows[i-1],b=rows[i]
+      select(a)
+      sweep(a,b,h=>[[-h,6],[h,6],[h,5.89],[-h,5.89]],
+        [stone,stone,0x595858,stone])
+      for(const side of [-1,1]) {
+        const h=road.half
+        const wall=(offset,width,low,high,color)=>{
+          const mid=side*offset,l=mid-width/2,r=mid+width/2
+          sweep(a,b,()=>[[l,high],[r,high],[r,low],[l,low]],Array(4).fill(color))
+        }
+        wall(h+.23,.46,-.65,6,0x9d9c94)
+        wall(h-.015,.06,.08,.54,0x676962)
+        wall(h-.015,.06,3.22,3.26,0x70736e)
+      }
+    }
+    for(let s=3;s<road.length-2;s+=2.6) {
+      const a=at(s-.19),b=at(s+.19)
+      select(a)
+      sweep(a,b,h=>[[-h,5.91],[h,5.91],[h,5.54],[-h,5.54]],
+        [shadow,stone,0x929189,stone],true,true)
+    }
+    for(let s=3;s<road.length-2;s+=7.8) {
+      const a=at(s-.58),b=at(s+.58)
+      for(const sign of [-1,1]) {
+        const c=sign*(road.half-.23)
+        sweep(a,b,()=>[[c-.21,5.3],[c+.21,5.3],[c+.21,5.13],[c-.21,5.13]],
+          [shadow,white,white,white],true,true,white)
+      }
     }
   }
 
@@ -470,6 +519,7 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       if (road.bridge && !road.tunnel) viaduct(road,a,b)
     }
     if (road.tunnel) {
+      if (road.id===26488072 || road.id===386415590) lining(road,at)
       if (!road.prev?.road.tunnel) portal(road,at,true)
       if (!road.next?.road.tunnel) portal(road,at,false)
     } else if (road.bridge) {

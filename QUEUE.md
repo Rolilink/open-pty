@@ -197,6 +197,29 @@ Opus 5.6 and Fable 5.2 cleared publication after the native privacy scan,
 platform and portrait framing fixes. Use the separate access views to
 see the stair ends cropped in the two station close-ups on phones.
 
+### 08 · Western Corredor Sur and El Dorado
+
+Checkpoint 07 is on main at [c230968](https://github.com/Rolilink/open-pty/commit/c230968ede12845db2f928a6ea18de7b63565e81).
+The [08 evidence and rebuild](WEST.md) cover eight directed OSM traces,
+two new Blender landmarks, 15 views and two clickable height records.
+The owner separately reported matching imports of the three 07 exports
+in Godot 4.7.2 and Three r188 at 39,614 triangles and a maximum bounds
+difference of 0.839 mm. That comparison covers import and placement only.
+
+| Area | Checked in this batch | Remaining |
+| --- | --- | --- |
+| C1–C2 | West Sur tunnels w26488072 and w386415590, portal merges, streets above, Balboa viaducts, Megapolis tower and link | Beyond the western traces, check Cinta Costera ramp joins, sidewalk continuity and other connecting ways |
+| C3 | El Dorado retail hall, two garage wings, four ramp movements, toll canopies, Norte over La Amistad and 1,015 crowns on mapped woodland | Juan Pablo II and Juan Rivera Reyes upper crossings, northern feeder ramps and interchange street detail |
+
+The unchanged 768-tile grid passed its geometry audit. Native scenes
+reopened with matching GLBs. The 174 Node tests include across-width
+pavement checks at the two west portal junctions. The 13 Python tests
+include crown buffers, mapped exclusions and offline reference controls.
+The new sites retain named concrete, paint, glass and metal groups.
+Physical phone costs and the two new assets in other engines are unverified.
+Opus 5.6 and Fable 5.2 cleared publication after the west junction fixes,
+source notes, guide and mobile visibility checks. See WEST.md for residuals.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -214,7 +237,7 @@ replacement IDs, sources and declared heights.
 | Package | Anchor | Roads | Tag / levels / type | Modeled features | Open checks |
 | --- | --- | ---: | ---: | --- | --- |
 | C1 | [Avenida Balboa](https://www.openstreetmap.org/#map=17/8.97634/-79.52251) | 637 | 18 / 247 / 317 | BICSA w387006639 | La Exposición and promenade widths |
-| C2 | [Obarrio](https://www.openstreetmap.org/#map=17/8.98286/-79.5184) | 653 | 8 / 145 / 697 | F&F w383703904, JW w886544488, The Point w336197255 | Parque Omar, tower setbacks and podiums |
+| C2 | [Obarrio](https://www.openstreetmap.org/#map=17/8.98286/-79.5184) | 653 | 8 / 145 / 697 | F&F w383703904, JW w886544488, The Point w336197255, Megapolis w366748212, Sur tunnels | Parque Omar, tower setbacks and podiums |
 | H1 | [Plaza Mayor](https://www.openstreetmap.org/#map=17/8.95262/-79.53495) | 126 | 0 / 153 / 9 | Catedral w140348509, Municipal w301268537, Museo r2389829, Merced w301268556, San José w157401240 | Unmodeled façades, balconies and street widths |
 | H2 | [Teatro Nacional](https://www.openstreetmap.org/#map=17/8.95282/-79.5331) | 71 | 0 / 76 / 14 | Teatro and Palacio w140348512 | Las Garzas and San Francisco de Asís |
 | H3 | [Paseo Esteban Huertas](https://www.openstreetmap.org/#map=17/8.949594/-79.531938) | 9 | 0 / 15 / 0 | — | Sea wall, plaza extent and vaults |
@@ -224,7 +247,7 @@ replacement IDs, sources and declared heights.
 | Z2 | [Puente de las Américas](https://www.openstreetmap.org/#map=17/8.943/-79.5655) | 63 | 0 / 46 / 73 | Américas w147612377 + w863696429, Howard w573290163 and four hangars, Arraiján w604103611 and four neighbors | Road restrictions, sidewalks and Farfán |
 | Z3 | [Miraflores](https://www.openstreetmap.org/#map=17/8.9961/-79.5918) | 124 | 0 / 7 / 107 | Miraflores w388289618 + w516775942 | Lock water levels, Clayton and Pedro Miguel |
 | Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785, [corridor](CENTENARIO.md) | Gamboa road, Summit and deck elevations |
-| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks and two loop roads | Other interchanges and El Dorado |
+| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks, El Dorado interchange and mall w152179816 | Other interchanges, central approaches |
 | C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón, Santo Domingo, lower Río Abajo and Sur viaducts | Riverbank continuity and missing ruins |
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | Don Bosco w684874791 and covered crossing | Pedregal access and sidewalks |
 | E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T1 r17981614, T2 w553554329 + annex w1311648675, 24 de Diciembre w684868238 | Airport spur and station approaches, Nuevo Tocumen |
@@ -374,14 +397,12 @@ before expanding the pilot.
 
 ### Next batches
 
-1. Batch 08, western Sur tunnel gaps w26488072 and w386415590,
-   then remaining C3 interchanges. Check portals, grade and access before
-   treating the motorway as continuous in 3D. Bring adjoining blocks into
-   the work with mapped paths, locally observed sidewalk and roof details.
-   Keep glass, painted surfaces, concrete and metal distinct in the next
-   Blender exports. Check draw and transfer costs on both viewports.
-2. S1–S4 and N1. Compare elevated transit profiles to street references,
-   preserve grade separation and verify station access.
+1. Batch 09, S1–S4 and N1 transit. Compare elevated profiles to street
+   references, check overpasses and station access. Prioritize distinctive
+   native station entrances, block frontages and collision tests. Continue
+   C3 crossing checks where they meet transit. Keep the bounded adaptive
+   pilot separate from production and compare the 72 baseline stops.
+2. Follow up the remaining C1–C3 ramp connections and canopy checks above.
 3. N2–N4 and E4. Follow both Colón approaches and inspect hills, shoreline
    and forest edges. Keep supplemental pins separate from package anchors.
 4. Revisit historic core and both Canal banks for missing details above.

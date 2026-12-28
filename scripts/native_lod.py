@@ -7,6 +7,8 @@ import bpy
 def keep(site,name,far):
     # Retain complete parts, including structural supports and access
     # decks. Omit fine trim that becomes subpixel at district scale.
+    if site not in ('t1','diciembre','donbosco'):
+        return not name.startswith(('Near ','Mid ') if far else 'Near ')
     if site=='t1':
         if far:
             return any(k in name for k in ('envelope','Control tower','w885494031','flat portico','radial cap'))

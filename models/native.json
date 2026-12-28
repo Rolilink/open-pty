@@ -28,5 +28,23 @@
     "replaces": ["r17981614","w255540287","w255540289","w255540285","w255540290","w255540286","w309951624"],
     "suppressedRoads": [885494031],
     "sources": ["https://www.openstreetmap.org/relation/17981614","https://www.openstreetmap.org/way/255540287","https://commons.wikimedia.org/wiki/File:Fachada_Principal_-_Tocumen_Panama.JPG","https://commons.wikimedia.org/wiki/File:Muelle_Norte_-_Tocumen_Panama.JPG"]
+  },
+  {
+    "id": "megapolis", "name": "Megapolis Hotel Panama",
+    "native": "models/skyline/megapolis.blend", "export": "models/skyline/megapolis.glb",
+    "generator": "models/skyline/megapolis.py", "exportOnlyInSource": [],
+    "lat": 8.9774464, "lon": -79.51775005, "x": 247.420, "z": -823.579,
+    "groundM": 6.95, "heightM": 230, "heightBasis": "OSM height tag", "pad": [107,141],
+    "replaces": ["w366748212"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/366748212","https://commons.wikimedia.org/wiki/File:Megapolis_Tower_1.jpg","https://commons.wikimedia.org/wiki/File:Megapolis_Tower_1_2.jpg","https://www.mapillary.com/app/?pKey=928258411282821"]
+  },
+  {
+    "id": "dorado", "name": "Supercentro El Dorado",
+    "native": "models/casco/dorado.blend", "export": "models/casco/dorado.glb",
+    "generator": "models/casco/dorado.py", "exportOnlyInSource": [],
+    "lat": 9.008839839, "lon": -79.535471187, "x": -1701.320, "z": -4295.725,
+    "groundM": 45.34, "heightM": 15.6, "heightBasis": "Model estimate", "pad": [246,305],
+    "replaces": ["w152179816","w1280672116","w1280672120"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/152179816","https://www.openstreetmap.org/way/1280672116","https://www.openstreetmap.org/way/1280672120","https://www.openstreetmap.org/node/12195578380","https://www.mapillary.com/app/?pKey=1298855031074514","https://www.mapillary.com/app/?pKey=689027206747472"]
   }
 ]

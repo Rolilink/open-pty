@@ -1,3 +1,4 @@
+import {streetLevel,blockStreet,shopfronts} from './west.js'
 import {localRoad} from './centenario.js'
 import * as T from 'three'
 import {viaduct,platform,platformIds,roadClearance} from './metro.js'
@@ -43,7 +44,7 @@ class Batch {
       const size = Math.hypot(u-x,v-z)
       if (!size) continue
       const dx = (u-x)*width/(size*2), dz = (v-z)*width/(size*2)
-      const detail=dense && Math.hypot(x+14672,z-895)<300
+      const detail=dense
       const count=Math.ceil(size/(detail?3:12))
       const edge=(f,side)=>vertex(x+(u-x)*f-side*dz,z+(v-z)*f+side*dx)
       for(let k=0;k<count;k++) {
@@ -99,9 +100,10 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     if (bridges.has(id)) continue
     // At Gonzalillo both road ends are already near deck elevation.
     // Match their lift and add a shallow estimated crown over the span.
-    const roadGround=localRoad(id,elevation)
+    const roadGround=streetLevel(id,localRoad(id,elevation))
     const gonzalillo=id===858710466
     const y = bridge && !gonzalillo ? 4 : .32+width*.015
+    if(blockStreet(site,id,points,width,y,roadGround)) continue
     if(gonzalillo) {
       const [a,b]=[points[0],points.at(-1)]
       const dx=b[0]-a[0],dz=b[1]-a[1]
@@ -172,18 +174,41 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     // bases below the waterline rather than leaving a gap underneath.
     // OSM building=roof, layer=1. Keep the space over both Norte
     // links open, with posts only on the outer corners of the canopy.
-    const canopy=ref==='w179141198'
-    if(canopy) {
-      const top=60.5
+    const toll=ref==='w179183849'||ref==='w360123295'
+    const canopy=ref==='w179141198'||toll
+    const walk=ref==='w661612253'
+    if(canopy||walk) {
+      const top=walk?6.95+h:toll?(ref==='w179183849'?47.6:47.1):60.5
       blocks.tint(0x617881)
       blocks.polygon(rings,top,top-.65,0xe0eeee)
       const [a,b,c,d]=rings[0]
       blocks.quad([a[0],top-.65,a[1]],[d[0],top-.65,d[1]],[c[0],top-.65,c[1]],[b[0],top-.65,b[1]])
-      for(const [u,v] of rings[0])
+      if(walk) {
+        // Elevated hotel link. Leave the road and lobby threshold open.
+        for(const [u,v] of [[b,a],[d,c]]) {
+          blocks.tint(0x53768a)
+          blocks.quad([u[0],top-2.8,u[1]],[u[0],top-.65,u[1]],[v[0],top-.65,v[1]],[v[0],top-2.8,v[1]])
+        }
+        blocks.tint(0xc3c7c1)
+        blocks.polygon(rings,top-2.8,top-3)
+        // Keep abutment faces and glazing rhythm visible at street scale.
+        for(let j=0;j<=11;j++) {
+          const f=j/11
+          const z=a[1]+f*(b[1]-a[1])
+          for(const x of [a[0],c[0]]) {
+            const r=j===0||j===11?.18:.08
+            blocks.polygon([[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]]],top-.61,top-2.85)
+          }
+        }
+      } else for(const [u,v] of rings[0])
         blocks.polygon([[[u-.18,v-.18],[u+.18,v-.18],[u+.18,v+.18],[u-.18,v+.18]]],top-.5,low-.4)
-    } else blocks.polygon(rings,Math.max(high+.4,(high+low)/2+h),low<1 ? -2 : low-.35,roof)
+    } else {
+      const top=Math.max(high+.4,(high+low)/2+h)
+      blocks.polygon(rings,top,low<1 ? -2 : low-.35,roof)
+      shopfronts(blocks,ref,rings,low,top)
+    }
     while (blocks.bases.length<blocks.position.length/3) blocks.bases.push(low)
-    blocks.records.push({end:blocks.position.length/9,ref,h:canopy?7:h,source:canopy?'canopy':source})
+    blocks.records.push({end:blocks.position.length/9,ref,h:toll?6.6:canopy?7:h,source:canopy?'canopy':source})
   }
   const buildings = blocks.mesh(facade)
   buildings.castShadow = true

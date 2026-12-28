@@ -1,6 +1,7 @@
 // Adapt only 50 m terrain cells near the corridor. The 5 m subgrid and
 // scene queries use the same shared vertices and SW-to-NE diagonal.
 export function cutTerrain(base,ways) {
+  const urban=ways.some(w=>w.id===82220753)
   const cells=new Map(), heights=new Map()
   const key=(x,z)=>x*100000+z
   for(const w of ways) {
@@ -47,6 +48,18 @@ export function cutTerrain(base,ways) {
     if(distance<213) {
       const taper=Math.min(1,Math.max(0,(213-distance)/130))
       grade+=taper*(116.65-grade)
+    }
+    // La Amistad runs obliquely under Norte. The 50 m DSM averages
+    // both levels. Keep the lower strip flat under the full pair of decks.
+    if(urban && x>-2390 && x< -2290 && z> -4010 && z< -3910) {
+      const along=x+2337, across=z+3965+.235*along
+      const t=Math.max(0,Math.min(1,(41-Math.abs(along))/18,(28-Math.abs(across))/11))
+      grade+=(31.35-grade)*t
+    }
+    if(urban && x>300 && x<460 && z> -1050 && z< -820) {
+      // Lower Balboa links pass under both descending Sur approaches.
+      const t=Math.max(0,Math.min(1,(z+1045)/22,(-z-820)/16,(x-300)/22,(460-x)/22))
+      grade+=Math.min(0,8.1-grade)*t
     }
     const y=Math.min(grade,ceiling)
     heights.set(k,y)

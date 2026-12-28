@@ -1,3 +1,4 @@
+import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
 import {buildRoad} from '../models/skyline/centenario.js'
 import {buildWoodland} from '../models/casco/woodland.js'
@@ -69,18 +70,20 @@ const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const route=await (await fetch('/centenario.json')).json()
 const roadwayY=driveHeight(route)
 const crossings=await (await fetch('/crossings.json')).json()
+const west=await (await fetch('/west.json')).json()
 const east=await (await fetch('/east.json')).json()
 // The existing Terminal 2 mesh owns its covered departure curb.
 bridgeRoads.add(883757255)
 const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways,...east.ways])
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways,...east.ways,...west.ways])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
-for(const w of [...route.ways,...east.ways,...east.curbs]) {
+for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs]) {
   bridgeRoads.add(w.id)
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
   w.elevation=elevation
 }
+scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
 const replaced = new Set(models.flatMap(m=>m.replaces || []))
@@ -155,6 +158,23 @@ const crossingViews = [
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
+const westViews=[
+  ['C2-megapolis','Megapolis · Tower',247,-824,492,20,13,109],
+  ['C2-grid','Megapolis · Crown',247,-824,236,-154,21,207],
+  ['C2-link','Megapolis · Walkway',234,-797,80,91,3.5,11.5],
+  ['C3-dorado','El Dorado · Mall',-1701,-4296,478,110,49,50],
+  ['C3-entry','El Dorado · Entrance',-1589,-4318,91,104,7,51],
+  ['C3-west','El Dorado · West arcade',-1793,-4317,86,-75,36,54],
+  ['C2-cut','Corredor Sur · Paitilla',489,-1123,543,32,52,12],
+  ['C2-west','Sur · West mouth',433,-1176,94,-69,6,6.8],
+  ['C2-east','Sur · East mouth',614,-1110,95,61.4,3,8.25],
+  ['C2-tube','Sur · Tunnel',568,-1124,85,-118.6,0,8.8],
+  ['C2-israel','Avenida Israel',451,-1170,177,162,32,13.5],
+  ['C2-balboa','Balboa · Sur viaduct',376,-925,265,137,33,11],
+  ['C3-amistad','Norte · La Amistad',-2340,-3960,370,47,36,36],
+  ['C3-under','La Amistad · Underpass',-2337,-3965,83,-76,1.2,33.6],
+  ['C3-toll','El Dorado · Ramps',-2390,-3851,227,13,36,40],
+]
 const eastViews=[
   ['E2-close','Don Bosco · Station',10955,-10298,179,12,21],
   ['E2-steps','Don Bosco · Access',10914,-10265,113,-95,18],
@@ -175,7 +195,7 @@ const eastViews=[
   ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
 ]
 const fieldViews = [
-  ...tour,...eastViews,...crossingViews,
+  ...tour,...westViews,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -210,12 +230,18 @@ const rad = T.MathUtils.degToRad
 function updateTiles() {
   const range = Math.min(6400,2800+controls.getDistance())
   const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
+  // Keep the existing request grid and cached tiles. On narrow screens
+  // cull distant detail by its full bounds, including long owner ways.
+  const streetView=innerWidth<720?1-T.MathUtils.smoothstep(controls.getDistance(),600,1400):0
   const native=updateSites(camera.position,innerWidth<720)
   canvas.dataset.levels=native.levels.join(',')
   canvas.dataset.swap=String(+native.changed)
   const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
   for (const [t,meshes] of tiles) {
     if(meshes.canopy) meshes.canopy.visible=distance(t)<3300
+    for(const m of meshes) if(m.userData.detailBounds) {
+      m.visible=!streetView || m.userData.detailBounds.distanceToPoint(target)<1600/streetView
+    }
     if(distance(t)>range+size*1.25) {
       for (const m of meshes) {
         scene.remove(m)
@@ -236,7 +262,7 @@ function updateTiles() {
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
       data.verges=route.forest.verges[t.x+'_'+t.z]
-      const extra=crossings.wood.tiles[t.x+'_'+t.z]
+      const extra=crossings.wood.tiles[t.x+'_'+t.z] || west.wood.tiles[t.x+'_'+t.z]
       if(extra) trees=trees?trees.concat(extra):extra
       data.trees=trees
       data.offTrack=offTrack
@@ -244,6 +270,11 @@ function updateTiles() {
       data.corridors=(corridors[t.x+"_"+t.z] || []).filter(([,id])=>!flatIds.has(id))
       data.river=crossings.outlet.tiles[t.x+'_'+t.z]
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
+      for(const m of meshes) {
+        m.geometry.computeBoundingBox()
+        m.userData.detailBounds=m.geometry.boundingBox
+        m.visible=!streetView || m.userData.detailBounds.distanceToPoint(target)<1600/streetView
+      }
       meshes.push(terrainMesh(data,t,size,elevation))
       if(trees) {
         meshes.canopy=buildWoodland(T,trees.map(([x,z,r,h])=>[x,z,r/10,h/10]),elevation)
@@ -368,7 +399,10 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
-  else if(portrait && eastViews.includes(row)) {
+  else if(portrait && westViews.includes(row)) {
+    const factor=({'C2-tube':1,'C2-west':1,'C2-east':1,'C3-under':1,'C2-megapolis':1.13,'C3-dorado':2.16,'C3-entry':1.08,'C2-link':1.38,'C3-west':1.2})[id]??1.65
+    move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  } else if(portrait && eastViews.includes(row)) {
     const factor=({'E2-close':2.34,'E2-steps':2.55,'E3-dec':1.78,'E3-stairs':1.59})[id]??1.72
     move(x,z,d*factor,rad(b),rad(pitch),immediate)
   } else if(portrait && crossingViews.includes(row)) {
@@ -485,13 +519,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for(const [label,rows] of [['Panama City tour',tour],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+for(const [label,rows] of [['Panama City tour',tour],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
   const group=document.createElement('optgroup')
   group.label=label
   for(const [code,name] of rows) group.append(new Option(name,code))
   $('#areas').append(group)
 }
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+eastViews.length+crossingViews.length)]) {
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+westViews.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -518,6 +552,7 @@ function draw(now) {
   controls.update()
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
+  if(innerWidth<720) scene.fog.density+=.00038*(1-T.MathUtils.smoothstep(d,600,1400))
   const span = Math.min(2500,Math.max(400,d*.86))
   sun.position.set(-2750,3600,1650).add(target)
   sun.target.position.copy(target)
@@ -570,7 +605,7 @@ $('#info').onclick = ()=>details('Map guide',[
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
   'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
-  'Eastern roads follow OSM. Airport service decks are for context only. Native Blender models use estimated heights.',
+  'Eastern roads follow OSM. Airport service decks are for context only. Megapolis uses its OSM height tag. Other Blender heights are estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   grid.credit
@@ -579,7 +614,7 @@ canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()
   ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),camera)
-  const hit = ray.intersectObjects(scene.children,true)[0]
+  const hit = ray.intersectObjects(scene.children,true).find(h=>h.object.visible)
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {

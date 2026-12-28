@@ -1,15 +1,17 @@
 import sites from '../models/native.json' with {type:'json'}
 
-// Keep the legacy registry synchronous. Vite resolves the three local GLBs
+// Keep the legacy registry synchronous. Vite resolves local GLBs
 // to hashed assets without bundling the authoring scenes or runtime bytes.
 const urls={
+  megapolis:new URL('../models/skyline/megapolis.glb',import.meta.url),
+  dorado:new URL('../models/casco/dorado.glb',import.meta.url),
   diciembre:new URL('../models/diciembre/station.glb',import.meta.url),
   donbosco:new URL('../models/casco/donbosco.glb',import.meta.url),
   t1:new URL('../models/skyline/t1.glb',import.meta.url)
 }
 
 export function nativeSites() {
-  return sites.map(site=>({...site,url:urls[site.id],heightBasis:'Model estimate'}))
+  return sites.map(site=>({...site,url:urls[site.id],heightBasis:site.heightBasis??'Model estimate'}))
 }
 
 export async function loadSite(site,bytes) {
@@ -43,10 +45,12 @@ export function silhouette([points,palette,faces]) {
   return new Mesh(g,new MeshStandardMaterial({vertexColors:true,roughness:.78}))
 }
 
-export function levelFor(m,distance,phone) {
+export function levelFor(m,distance,phone,current) {
   const large=m.id==='t1'
-  if(distance<(large?1650:phone?510:700)) return 'near'
-  return distance<(large?3450:phone?1450:2050)?'mid':'far'
+  // Retain visible geometry for a short outward reversal at each boundary.
+  const near=(large?1650:phone?510:700)*(current==='near'?1.08:1)
+  const mid=(large?3450:phone?1450:2050)*(current==='mid'?1.08:1)
+  return distance<near?'near':distance<mid?'mid':'far'
 }
 
 async function request(m,level) {
@@ -67,7 +71,7 @@ export function controller(sites,swap,wake,fetchModel=request) {
     const ranked=rows.map(row=>({row,d:camera.distanceTo(row.site.object.position)})).sort((a,b)=>a.d-b.d)
     for(const {row,d} of ranked) {
       const {site,cache,failed}=row
-      let level=levelFor(site,d,phone)
+      let level=levelFor(site,d,phone,row.current)
       if(failed.has(level)) {
         degraded=true
         level=level==='near' && !failed.has('mid')?'mid':'far'
