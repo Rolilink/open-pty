@@ -1,9 +1,18 @@
 // Offline structural gate. Separately inspect the original and applicable terms.
+import {createHash} from 'node:crypto'
 import {globSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const held=new Set('diciembre/station casco/donbosco skyline/t1 skyline/megapolis casco/dorado skyline/andes casco/lucre casco/transistmica skyline/chagres skyline/pacora casco/senora casco/azucar skyline/yacht'.split(' ').map(s=>'models/'+s))
+const frozen=json('models/held.json')
+const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
+for(const [file,hash] of Object.entries(frozen)) {
+  assert.equal(digest(file),hash,file+' changed. Replace or independently clear its sources before removing its hold.')
+}
+for(const file of globSync('models/**/*.js')){
+  assert(file.endsWith('.test.js')||file in frozen,file+' requires native authoring and source review')
+}
 const registry=json('models/native.json')
 const roots=new Set(registry.map(r=>r.native.replace(/\.blend$/,'')))
 for(const file of globSync('models/**/*.{blend,glb,sources.json}'))roots.add(file.replace(/\.(blend|glb|sources\.json)$/,''))
@@ -27,8 +36,7 @@ function validate(r) {
   assert([...u.searchParams.keys()].every(k=>['title','oldid','pKey'].includes(k)))
   if(r.license==='ODbL-1.0'){
     assert(/^https:\/\/(www\.)?openstreetmap\.org\/(way|node|relation)\/\d+(\/history\/\d+)?$/.test(r.url)||
-      (r.url==='https://download.geofabrik.de/central-america/panama-latest.osm.pbf'&&r.title.includes('ec2c00cc32f5bfdd2272a3be7dab1752'))||
-      r.url==='https://download.geofabrik.de/central-america/panama.html'||r.url==='https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf')
+      r.url==='https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf')
     assert(/OpenStreetMap/i.test(r.attribution))
     return
   }
@@ -44,7 +52,11 @@ function validate(r) {
   }
 }
 for(const root of roots){
-  if(held.has(root))continue
+  if(held.has(root)){
+    assert(frozen[root+'.blend']&&frozen[root+'.glb'])
+    continue
+  }
+  for(const ext of ['.blend','.py','.glb'])assert(readFileSync(root+ext).length,root+ext)
   const file=root+'.sources.json'
   const records=json(file)
   assert(Array.isArray(records)&&records.length,file)
@@ -55,6 +67,7 @@ for(const root of roots){
   const urls=new Set(records.map(r=>r.url))
   assert.equal(urls.size,records.length,file+' duplicate')
   for(const site of registry.filter(r=>r.native===root+'.blend')){
+    assert(site.export===root+'.glb'&&site.generator===root+'.py')
     for(const url of site.sources)assert(urls.has(url),site.id+' unregistered reference')
     const osm=new Set([...urls].map(url=>url.replace(/\/history\/\d+$/,'')))
     for(const ref of site.replaces)assert(osm.has('https://www.openstreetmap.org/'+({w:'way',r:'relation'})[ref[0]]+'/'+ref.slice(1)),site.id+' missing footprint evidence')

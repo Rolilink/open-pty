@@ -1,0 +1,66 @@
+[
+  {
+    "title": "P.H. Punta Roca, OpenStreetMap way 336197254",
+    "url": "https://www.openstreetmap.org/way/336197254",
+    "date": "2026-01-24",
+    "fileVersion": "https://www.openstreetmap.org/way/336197254/history/4",
+    "modifications": "Projected the v4 way to local metres. Used the footprint and levels to design an inset podium and estimate floor spacing.",
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit the database on public Produced Works. Public use of a Derivative Database requires ODbL and an offer of the derivative database or the changes in machine-readable form.",
+    "verified": true
+  },
+  {
+    "title": "Panama OpenStreetMap extract, Geofabrik, 2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "fileVersion": "2026-12-26T21:21:21Z",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Used the local snapshot for the parcel geometry, street alignment and adjacent building clearance.",
+    "creator": "OpenStreetMap contributors, extract by Geofabrik GmbH",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit the database on public Produced Works. Public use of a Derivative Database requires ODbL and an offer of the derivative database or the changes in machine-readable form.",
+    "verified": true
+  },
+  {
+    "title": "Condominio Punta Roca",
+    "url": "https://es.wikipedia.org/w/index.php?title=Condominio_Punta_Roca&oldid=176452251",
+    "date": "2026-11-25",
+    "fileVersion": "176452251",
+    "creator": "Spanish Wikipedia contributors",
+    "attribution": "Condominio Punta Roca, Spanish Wikipedia contributors, revision 176452251, CC BY-SA 4.0. See credited page and its history for authors.",
+    "modifications": "Used the reported roof and tip elevations above grade, floor count and coordinates as facts only. No article content adapted.",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "shareAlike": "Retain credit, notices, source and licence links and indicate changes. Share distributed adaptations under CC BY-SA 4.0 or a compatible licence without further restrictions. No media or text reproduced.",
+    "verified": true
+  },
+  {
+    "title": "Condominio Punta Roca.jpg",
+    "creator": "123Hollic",
+    "url": "https://commons.wikimedia.org/wiki/File:Condominio_Punta_Roca.jpg",
+    "date": "2008-12-03",
+    "fileVersion": "2011-12-18T06:29:00Z, Rotatebot orientation correction, 274 × 492 pixels",
+    "descriptionRevision": "https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=1139855481",
+    "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Condominio_Punta_Roca.jpg",
+    "sha1": "e642d578317dd84779088f46ce74cc839be150e6",
+    "sha256": "88fd9418b0b89ec61366274db08592f4cad1f12a9566fa7edfda3ec7697a46b9",
+    "original": {
+      "declaration": "https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=18008263",
+      "fileVersion": "2009-01-29T02:58:16Z, uploaded as own work by 123Hollic, 492 × 274 pixels",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/archive/1/1c/20111218062859%21Condominio_Punta_Roca.jpg",
+      "sha1": "43ce1cf3e84a7234f880e99201af44e14985fa2c",
+      "sha256": "10739e809001a16faca33ec8e7dba2bd38c16a216a7bc1d305b67c0909e4539c"
+    },
+    "attribution": "Condominio Punta Roca.jpg by 123Hollic via Wikimedia Commons, 3 December 2008, rotated by Rotatebot in 2011. CC BY-SA 4.0 as offered on the file page.",
+    "modifications": "Visual observations of the upper silhouette, colours and repetition only. No tracing, reproduction, texturing or distribution of the photograph.",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "shareAlike": "Retain credit, notices, source and licence links and indicate changes. Share distributed adaptations under CC BY-SA 4.0 or a compatible licence without further restrictions. No media or text reproduced.",
+    "verified": true
+  }
+]

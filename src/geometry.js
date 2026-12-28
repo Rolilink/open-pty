@@ -1,3 +1,4 @@
+import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
 import {localRoad} from './centenario.js'
@@ -94,6 +95,7 @@ facade.onBeforeCompile = shader => {
     }
   `)
 }
+export const coveredOutlines=parts.omit
 const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
 export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
@@ -273,6 +275,25 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       const y=elevation(px,pz)
       low=Math.min(y,low)
       high=Math.max(y,high)
+    }
+    // The child shells share a datum, with no generic parent behind them.
+    // Each exposed edge runs from the roof next door or the local ground.
+    const shells=parts.sites[ref]
+    if(shells) {
+      const datum=(high+low)/2
+      const children=[]
+      for(const [id,height,source,minimum,caps,walls] of shells) {
+        blocks.tint(palette[Number(id.slice(1))%palette.length])
+        for(const cap of caps) blocks.polygon(cap,datum+height,null,0xe3e4df)
+        for(const [a,b,c,d,from,to] of walls) {
+          const y=from ? datum+from : low<1 ? -2 : low-.35
+          blocks.quad([a,y,b],[a,datum+to,b],[c,datum+to,d],[c,y,d])
+        }
+        while(blocks.bases.length<blocks.position.length/3) blocks.bases.push(datum)
+        children.push({end:blocks.position.length/9,ref:id,h:height,source,minimum,parent:ref})
+      }
+      blocks.records.push({end:blocks.position.length/9,ref,h,source,children})
+      continue
     }
     // A few waterfront structures have offshore footprints. Carry their
     // bases below the waterline rather than leaving a gap underneath.

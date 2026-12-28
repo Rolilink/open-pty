@@ -105,3 +105,15 @@ records alone cannot establish these. Never store imagery, tokens or
 private data. Treat aggregate observations, measurements and artistic
 estimates separately. Do not inherit a photograph's licence for unrelated
 code or assume rights to objects depicted.
+
+## Checkpoint 14
+
+The four [site registers](SKYLINE.md) document the individual sources.
+The part table uses the pinned ODbL database only. [Held fingerprints](models/held.json)
+cover the inherited Blender, GLB, model generators and procedural model
+code. The gate rejects silent changes to those assets and additional JS
+model files. For an upgrade, re-establish the evidence, document any
+replacement and have the hold change reviewed. Keep older credits.
+The hold is about evidence. It is not a finding of infringement.
+The checks do not police all external URLs or establish an overall
+licence for original project code.

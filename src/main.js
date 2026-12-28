@@ -10,7 +10,7 @@ import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
-import {tileMeshes,ocean} from './geometry.js'
+import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
 import {nativeSites,silhouette,controller} from './native.js'
 import far from '../models/far.json'
 import {tour} from './tour.js'
@@ -97,7 +97,7 @@ scene.add(buildRoad(T,north.ways),buildRoad(T,pacora.ways),buildRoad(T,avenidas.
 scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
-const replaced = new Set(models.flatMap(m=>m.replaces || []))
+const replaced = new Set([...coveredOutlines,...models.flatMap(m=>m.replaces || [])])
 // These two mapped storey layers share their roof elevation. Keep the
 // larger envelope in the scene and both source rows in the database.
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
@@ -168,6 +168,20 @@ const crossingViews = [
   ['E1-access','Costa del Este · Overpass',4955,-5052,422,36,36],
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
+]
+const skylineViews=[
+  ['sky-balboa','Avenida Balboa · YOO',-385,-716,448,-10,9,131],
+  ['street-balboa','Balboa · frontage',-385,-716,110,38,-8],
+  ['sky-calle50','Calle 50 · Obarrio',364,-1556,370,110,21,92],
+  ['street-calle50','Calle 50 · Global Bank',364,-1556,116,-71,-8],
+  ['sky-coco','Coco del Mar · shoreline',2482,-2485,432,49,16,74],
+  ['street-coco','Coco del Mar · Le Mare',2429,-2481,116,-38,-8],
+  ['sky-paitilla','Punta Paitilla · bay',272,-131,489,26,14,124],
+  ['street-paitilla','Paitilla · Punta Roca',260,-142,37,146,-7],
+  ['sky-costa','Costa del Este · Vitri',6197,-4487,514,16,11,150],
+  ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
+  ['sky-santa','Santa María · east',8331,-6617,442,51,19,93],
+  ['street-santa','Santa María · podium',8331,-6617,116,55,-8]
 ]
 const avenueViews=[
   ['C1-yacht','P.H. Yacht Club',-1139,-194,359,93,14,92],
@@ -259,7 +273,7 @@ const eastViews=[
   ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
 ]
 const fieldViews = [
-  ...tour,...avenueViews,...pacoraViews,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
+  ...tour,...skylineViews,...avenueViews,...pacoraViews,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -448,12 +462,17 @@ canvas.addEventListener('pointermove',event=>{
 controls.addEventListener('change',()=>{dirty = true})
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=id==='S3-steps'?12:80
+  controls.minDistance=id==='S3-steps'||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
-  controls.maxPolarAngle=Math.PI*(deckY==null ? .465 : .499)
+  if(id.startsWith('street-')) {
+    const radius=d*Math.cos(rad(pitch))
+    const eye=elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+4
+    deckY=eye-d*Math.sin(rad(pitch))
+  }
+  controls.maxPolarAngle=Math.PI*(id.startsWith('street-') ? .64 : deckY==null ? .465 : .499)
   const area=inspections[id.split('-')[0]]
   inspectionName=label
   const sample=area && /^[A-Z]\d(-[12])?$/.test(id)
@@ -481,6 +500,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(portrait && avenueViews.includes(row)) {
     // Place the sloped crown below the menu on a narrow screen.
     if(id==='C1-yacht') deckY=122
@@ -623,13 +643,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for(const [label,rows] of [['Panama City tour',tour],['Avenues and transfers',avenueViews],['Pacora and Cerro Azul',pacoraViews],['Chagres and the north',northViews],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+for(const [label,rows] of [['Panama City tour',tour],['High-rise districts',skylineViews],['Avenues and transfers',avenueViews],['Pacora and Cerro Azul',pacoraViews],['Chagres and the north',northViews],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
   const group=document.createElement('optgroup')
   group.label=label
   for(const [code,name] of rows) group.append(new Option(name,code))
   $('#areas').append(group)
 }
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+avenueViews.length+pacoraViews.length+northViews.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+skylineViews.length+avenueViews.length+pacoraViews.length+northViews.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -709,7 +729,7 @@ $('#info').onclick = ()=>details('Map guide',[
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
   'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
-  'Eastern roads follow OSM. Airport service decks are for context only. Megapolis and Yacht Club use OSM height tags. Other Blender heights are estimates.',
+  'Eastern roads follow OSM. Airport service decks are for context only. Tap landmarks and building parts to distinguish height tags, published figures and estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   'Canopy estimates in the north, east, Rivera and Pan de Azúcar supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
@@ -735,8 +755,12 @@ canvas.addEventListener('click',e=>{
       station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · estimated dimensions':'Original landmark reconstruction',
       ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.name])],m.sources)
   }
-  const b = item?.records?.find(r=>r.end>hit.faceIndex)
+  const owner = item?.records?.find(r=>r.end>hit.faceIndex)
+  const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner
   if(!b) { $('article').hidden = true; return }
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
-  details(b.h+' m',[basis[b.source],b.ref],['https://www.openstreetmap.org/'+(b.ref[0]==='w'?'way/':'relation/')+b.ref.slice(1)])
+  const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
+  const lines=[basis[b.source],refs.join(' · ')]
+  if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
+  details(b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
 })

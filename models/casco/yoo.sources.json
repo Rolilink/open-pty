@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Yoo Panama, OpenStreetMap way 387006638, version 4",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/387006638",
+    "date": "2023-10-04",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "Plan and building data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "modifications": "Reprojected the four corners into local metres. Used the tagged 247 m and 78 levels. Added original estimated architectural geometry.",
+    "shareAlike": "Credit OpenStreetMap and link the licence for the Produced Work. Publicly used adapted databases must remain available under ODbL 1.0 or a compatible licence, including the applicable access offer. The licence does not require licensing the rendered model itself under ODbL.",
+    "verified": true
+  },
+  {
+    "title": "Panamá OpenStreetMap extract, replication timestamp 2026-12-26T21:21:21Z",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "creator": "OpenStreetMap contributors, extract by Geofabrik",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors. Panamá PBF distributed by Geofabrik. https://www.openstreetmap.org/copyright",
+    "modifications": "Read the local extract for the building, nearby footprints and recorded parts. Calculated plan distances. No PBF or surrounding buildings are packaged.",
+    "shareAlike": "Preserve attribution and the ODbL notice. If an adapted database is used publicly, provide it or an allowable alteration file under ODbL 1.0 or a compatible licence.",
+    "verified": true
+  },
+  {
+    "title": "Yoo & Art Tower en el 2013.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Yoo_%26_Art_Tower_en_el_2013.jpg",
+    "creator": "Panamá (Wikimedia Commons user Stefanlop)",
+    "authority": "Own work declaration and copyright-holder grant on the file page. The structured creator field identifies Panamá as the author name of account Stefanlop, also the uploader in the original file history.",
+    "url": "https://commons.wikimedia.org/wiki/File:Yoo_%26_Art_Tower_en_el_2013.jpg",
+    "date": "2015-12-16",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "“Yoo & Art Tower en el 2013.jpg” by Panamá (Stefanlop), Wikimedia Commons, 16 December 2015, CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Yoo_%26_Art_Tower_en_el_2013.jpg",
+    "modifications": "Checked the original file in memory for tonal structure, silhouette and façade rhythm. No tracing, image reproduction or texture use. Building surfaces and geometry are original.",
+    "shareAlike": "If sharing the photograph or an adaptation, credit the creator, preserve notices, link the source and licence and indicate changes. Share adapted material under CC BY-SA 4.0 or a permitted compatible licence with no added restrictions. No photographic material is distributed here.",
+    "verified": true,
+    "revision": "https://commons.wikimedia.org/w/index.php?title=File:Yoo_%26_Art_Tower_en_el_2013.jpg&oldid=1213026637",
+    "fileVersion": "2015-12-16 16:37 UTC, 750 × 1115, 277954 bytes",
+    "sha1": "cb0e871f294eeb3d4310e9ba4378bb1b79c8cd12"
+  },
+  {
+    "title": "Arts Tower, Spanish Wikipedia revision 176573654",
+    "creator": "Spanish Wikipedia contributors",
+    "url": "https://es.wikipedia.org/w/index.php?title=Arts_Tower&oldid=176573654",
+    "date": "2026-12-03",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Arts Tower, Spanish Wikipedia contributors, revision 176573654, 3 December 2026, CC BY-SA 4.0. https://es.wikipedia.org/w/index.php?title=Arts_Tower&oldid=176573654",
+    "modifications": "Cross-checked height, level count and bay/city residential orientation. No text, figures or images reproduced.",
+    "shareAlike": "For reuse of licensed text, credit contributors, link the revision and licence, preserve notices and indicate changes. Distribute adapted text under CC BY-SA 4.0 or a permitted compatible licence. Only facts used here.",
+    "verified": true
+  }
+]

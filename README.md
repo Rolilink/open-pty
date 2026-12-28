@@ -34,6 +34,10 @@ of the eastern Panamericana, Las Garzas, Calle San Martín and the highlands.
 at the Transístmica and Autopista Panamá–Colón bridges, Cinta Norteña,
 Calzada Larga and a sample of the southern Lake Alajuela shore.
 
+**High-rise districts** opens [six paired street and skyline views](SKYLINE.md).
+Inspect YOO, Global Bank, Punta Roca and Vitri or select a mapped tower
+and its podium separately in Coco del Mar and eastern Santa María.
+
 **San Miguelito and hillsides** opens the [checkpoint 09 views](TRANSIT.md)
 at Los Andes and Villa Lucre stations and the mapped Samaria stairways.
 
@@ -101,6 +105,8 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
+.cache/venv/bin/python -B scripts/skyline.py
+node scripts/check_sources.mjs
 npm test
 ```
 
@@ -132,8 +138,8 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   prefix denotes a way and r a relation. The centroid assigns the tile.
   Explicit height tags in metres or feet take precedence, then
   building:levels × 3.2 m, then type defaults in scripts/city.py (6 m
-  for unknown types). OSM tags may themselves be estimates. Extrusions
-  omit parts, setbacks and roof shapes. The terrain grid sets the base.
+  for unknown types). OSM tags may themselves be estimates. The [part compiler](SKYLINE.md)
+  refines 109 outlines. Other generic extrusions omit setbacks and roof shapes. The terrain grid sets the base.
 - The viewer suppresses the union of landmark replacement IDs. Independent
   [skyline](models/skyline/README.md) and [Casco](models/casco/README.md)
   modules export build(THREE) with ground-centred Groups, WGS84 coordinates,
@@ -225,7 +231,8 @@ available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
-`public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
+`public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
+`models/native.json`, `models/parts.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

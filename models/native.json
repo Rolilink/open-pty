@@ -120,5 +120,41 @@
     "groundM": 6.03, "heightM": 196, "heightBasis": "OSM height tag", "pad": [88,130],
     "replaces": ["w146641906"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/146641906","https://www.openstreetmap.org/way/1573432472","https://www.openstreetmap.org/way/1573432473","https://commons.wikimedia.org/wiki/File:Yct%28rear%29.JPG","https://commons.wikimedia.org/wiki/File:Yacht_Club_Tower_001.jpg","https://es.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=157287434","https://en.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=1371303014","https://www.mapillary.com/app/?pKey=719827640391587"]
+  },
+  {
+    "id": "yoo", "name": "YOO Panamá",
+    "native": "models/casco/yoo.blend", "export": "models/casco/yoo.glb",
+    "generator": "models/casco/yoo.py", "exportOnlyInSource": [],
+    "lat": 8.97647278633964, "lon": -79.52350474464468, "x": -385.406254, "z": -715.896642,
+    "groundM": 5.1, "heightM": 247, "heightBasis": "OSM height tag", "pad": [108,145],
+    "replaces": ["w387006638"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/387006638","https://commons.wikimedia.org/wiki/File:Yoo_%26_Art_Tower_en_el_2013.jpg","https://es.wikipedia.org/w/index.php?title=Arts_Tower&oldid=176573654"]
+  },
+  {
+    "id": "vitri", "name": "P.H. Vitri",
+    "native": "models/skyline/vitri.blend", "export": "models/skyline/vitri.glb",
+    "generator": "models/skyline/vitri.py", "exportOnlyInSource": [],
+    "lat": 9.01078435, "lon": -79.4637359, "x": 6187.194, "z": -4510.790,
+    "groundM": 6.59, "heightM": 280.7, "heightBasis": "OSM height tag", "pad": [108,145],
+    "replaces": ["w482165280"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/482165280/history/5","https://www.openstreetmap.org/way/1317933094/history/2","https://www.openstreetmap.org/way/1317933095/history/1","https://commons.wikimedia.org/w/index.php?title=File:Torre_Vitri_centro.jpg&oldid=1207644032"]
+  },
+  {
+    "id": "roca", "name": "Condominio Punta Roca",
+    "native": "models/casco/roca.blend", "export": "models/casco/roca.glb",
+    "generator": "models/casco/roca.py", "exportOnlyInSource": [],
+    "lat": 8.971181746484897, "lon": -79.51752949430094, "x": 271.6741, "z": -130.70234,
+    "groundM": 0, "heightM": 138, "heightBasis": "Published height · Wikipedia", "pad": [83,115],
+    "replaces": ["w336197254"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/336197254","https://es.wikipedia.org/w/index.php?title=Condominio_Punta_Roca&oldid=176452251","https://commons.wikimedia.org/wiki/File:Condominio_Punta_Roca.jpg"]
+  },
+  {
+    "id": "globalbank", "name": "Torre Global Bank",
+    "native": "models/skyline/globalbank.blend", "export": "models/skyline/globalbank.glb",
+    "generator": "models/skyline/globalbank.py", "exportOnlyInSource": [],
+    "lat": 8.9838012804, "lon": -79.5165356881, "x": 380.96, "z": -1526.435,
+    "groundM": 8.41, "heightM": 176, "heightBasis": "OSM height tag", "pad": [119,158],
+    "replaces": ["w894389293","w385324956"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/894389293/history/1","https://www.openstreetmap.org/way/385324956/history/4","https://commons.wikimedia.org/w/index.php?title=File:Global_bank_Panam%C3%A1.jpg&oldid=1204738593","https://commons.wikimedia.org/w/index.php?title=File:F%26F_Tower_and_Soho_Mall_reflected_from_the_Global_Bank_windows.jpg&oldid=1238330073"]
   }
 ]

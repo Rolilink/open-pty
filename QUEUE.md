@@ -506,34 +506,47 @@ settled in 7.03 s vs 1.91 s, emulated phone in 10.45 s vs 1.56 s.
 Keep the production grid. Future experiments should separate caching
 and encoding gains before subdividing and bound rebuilds per frame.
 
+### 14 · Central and eastern skyline
+
+[Geometry, evidence and limitations](SKYLINE.md) · [Native source ledger](models/native.json).
+For image reports, use both `#sky-SUFFIX` and `#street-SUFFIX`.
+Windows are editorial samples in X east, Z south metres. They are
+not district boundaries. All twelve views were inspected before and
+after on desktop and emulated phone. Counts refer to refined generic
+parents only. Each named Blender site replaces its overlapping shells.
+
+| Area · suffix | West, north, east, south | Refined parents | Evidence and remaining gaps |
+| --- | --- | ---: | --- |
+| Avenida Balboa · balboa | −2500, −1130, −200, 960 | 38 | YOO Panamá w387006638, OSM 247 m and 78 levels. Balcony and pedestal dimensions estimated. Rivage w146809911 now steps to its eight-level base. |
+| Calle 50 · calle50 | −900, −2400, 1350, −1130 | 14 | Global Bank w894389293 and w385324956, OSM 176 m. Garage height estimated. Tower Financial Center w1580838300 now 57 levels, estimated 182.4 m. Plaza Banco General w1363457686 tagged 122 m, remaining parcel schematic. |
+| Coco del Mar · coco | 2030, −3440, 3460, −1500 | 12 | Le Mare, Windrose and Ocean Sky shafts now separate from lower podiums. All three heights estimated from 50, 48 and 45 levels at 160, 153.6 and 144 m. No verified metric roof survey. |
+| Punta Paitilla · paitilla | −100, −680, 790, 600 | 0 | Punta Roca w336197254 beside The Point, published 138 m tip and 129 m roof. 46 reported floors vs 44 mapped levels. Remaining neighbors lack sufficient usable parts. |
+| Costa del Este · costa | 4340, −5560, 7300, −3450 | 44 | Vitri w482165280 tagged 280.7 m, 74 levels with a nine-level base part. Crown estimated. Top Towers w453595897 and Paseo del Mar w1333282769 both have paired 45-level shafts, estimated 144 m. |
+| Santa María east · santa | 7440, −7740, 10100, −5200 | 1 | At (8331, −6617) w960755372 is tagged 186 m and 53 levels, r13200452 tagged 15 m and four levels. Replaces the 6 m default on w960755371. No verified name. Hotel w886550175 south-west of this site remains a separate 6 m type estimate. |
+
+All 109 parent roof unions match the rounded source plans. Ten have
+a child peak at least 20 m above the generic parent's base extrusion.
+Of 251 emitted sections, 243 use levels, seven use metric tags and one
+uses a type estimate. These are mapping checks, not field measurements.
+Four new native and GLB pairs passed reopen and import checks. See
+[the licensing audit](SOURCES.md) for evidence held out of new work.
+
 ### Next batches
 
-1. Batch 14 and following skyline passes take priority. See the six
-   corridors below. Keep other city work in the queue.
-2. Revisit historic core and both Canal banks for missing details above.
-   Every package still needs individual reference comparisons at the
-   overview and both road axes. Recheck changes on both viewport sizes.
-
-
-### Skyline priority after the loading pilot
-
-Use street and skyline comparisons on desktop and phone for all six
-corridors. The table distinguishes prior models from the new audit.
-These are working areas for the image reports, not administrative boundaries.
-Do not extrapolate tower heights from the neighborhood. Keep mapped parts,
-podium heights and roof elevations separate. Preserve the generic shells
-until a tested replacement owns each footprint.
-
-| Area | Initial audit extent | Evidence before batch 14 | Next work |
-| --- | --- | --- | --- |
-| Avenida Balboa | La Exposición to Paitilla waterfront | Yacht Club 196 m OSM, BICSA 267 m published | YOO w387006638, tagged 247 m and 78 levels. Blender work in progress |
-| Calle 50 | Bella Vista through Obarrio to San Francisco | F&F 242.9 m published | Adjacent towers and street frontage |
-| Coco del Mar | Coastal San Francisco east to Panamá Viejo | Le Mare, Windrose, Ocean Sky at 50, 48, 45 levels. All metric heights estimated | Slender coastal towers, parts and setbacks |
-| Punta Paitilla | Pacific-facing peninsula and Balboa entry | The Point 266 m published | Neighbouring crowns and residential clusters |
-| Costa del Este | Seafront and Avenida Paseo del Mar | Ocean Two 245.7 m and Pearl 242 m published | Vitri w482165280, tagged 280.7 m and 74 levels, 9-level podium part. Blender work in progress |
-| Santa María | East around w886550175 at (7598, −6365) | Base footprints with mixed estimates | Hotel is a 6 m type default. Verify actual heights and missing outlines |
-
-No new tower is verified by this planning entry. Require per-file open
-reference credits with author, date, source and licence. Keep all imagery
-outside the repository. Mark height tags, published dimensions, estimates
-and remaining gaps separately.
+1. Continue high-rise work across the same six areas. First verify open
+   visual evidence for Coco del Mar and the east Santa María cluster.
+   The wider screen (first vertex X −3300 to 11000, Z −8500 to 1500)
+   found 24 more tall parts on 14 parents outside these windows. These
+   are floor-derived candidates at least 68 m tall and 20 m above
+   baseline, using 99% containment. Start with Century Tower r17956954,
+   Pacific Hills w1318234249 and Condado Gardens w1275450344. Verify
+   full coverage and screen for duplicates before rendering.
+   Preserve independent podium shapes and audit neighboring access roads.
+   No unverified alternative datasets or inferred neighborhood heights.
+2. Retain the historic core and both Canal banks. Check H2 San Francisco
+   de Asís w157401241 with its eastern wing beside the Teatro and
+   Palacio. Check Z3 Pedro Miguel w472165622 and w472165625 with the
+   lock gates. Establish open evidence for levels and bank access first.
+3. Continue the six-region rechecks. Keep previous references on hold
+   until individually reviewed. Revisit the loading trial only if cold
+   startup, memory and frame costs improve without coverage regressions.
