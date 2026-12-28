@@ -739,11 +739,12 @@ $('#info').onclick = ()=>details('Map guide',[
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
   'Eastern roads follow OSM. Airport service decks are for context only. Tap landmarks and building parts to distinguish height tags, published figures and estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
-  'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
+  'Terrain estimated from Copernicus GLO-30 surface data on a 50 m grid. Elevations use EGM2008. Decks and water levels are model estimates. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   'Canopy estimates in the north, east, Rivera and Pan de Azúcar supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
   north.cover.credit,
-  grid.credit
-],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/',north.cover.doi,north.cover.license])
+  grid.credit,
+  grid.disclaimer
+],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html',grid.license,north.cover.doi,north.cover.license])
 canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()

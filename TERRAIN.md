@@ -1,0 +1,160 @@
+# Elevation map and terrain checks · 16
+
+The complete 70 × 54 km base map is available in [grid.json](public/relief/grid.json)
+and [heights.bin](public/relief/heights.bin). OpenStreetMap supplies feature
+locations. A separate surface model supplies elevation. Building heights
+are relative to each site's base unless a source specifies otherwise.
+
+## Read the map
+
+From the repository root with the [pipeline dependencies](README.md),
+export a GIS raster offline. This only needs the published grid and the
+Python environment. It does not download imagery or change viewer assets.
+
+```sh
+.cache/venv/bin/python -B scripts/terrain.py --geotiff
+```
+
+The ignored output `.cache/open-pty-estimated-ground-50m.tif` has one float32 band
+in metres, WGS 84 + EGM2008 height (EPSG:9518). Pixel centres are the
+original grid nodes. The exporter checks the binary digest, CRS, opposite
+corner centres and all 1,514,481 decimetre values after reopening. The map
+precedes road cuts, platforms, decks and lock geometry. Zero is valid.
+It carries source URLs, hashes, credits, licence and processing metadata.
+
+To reproduce the published grid from both pinned source cells, run
+`.cache/venv/bin/python -B scripts/terrain.py` without the flag.
+The 16 rebuild reproduced SHA-256
+`5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e`.
+The peak rounded estimate is 986 m.
+
+* [Copernicus DEM GLO-30](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM)
+  is a digital surface model (DSM). N09 W080 and N08 W080 have a
+  one arc-second point spacing here, roughly 31 m. Their horizontal CRS
+  is WGS 84 (EPSG:4326). Heights are orthometric metres relative to the
+  EGM2008 geoid (EPSG:3855). This is distinct from a tide gauge or local
+  engineering datum. The reader checks registration on both sides of 9° N.
+* The local approximation uses X east = (longitude + 79.52) × 109967
+  and Z south = (8.97 − latitude) × 110601. From X −24000 and Z −42000
+  there are 1401 columns east and 1081 rows south at 50 m spacing.
+  Read unsigned little-endian 16-bit decimetres, row by row.
+* Each node takes the fifth lowest of 25 DSM samples around the nearest
+  source point. Smooth the result with separable 1:2:1 weights on the
+  grid. Where the source neighbourhood spans less than 0.2 m or the
+  centre is zero, keep the centre. Clamp negatives to zero and round.
+  This reduces roof and canopy returns but can lower genuine ridges,
+  blur banks and retain some structures. Decimetres describe storage
+  precision. There is no claim of decimetre accuracy or bare-earth survey.
+  Future DTM candidates need verified open terms, ground classification,
+  coverage, epoch and a documented transformation into the same datum.
+
+## Viewer checks
+
+Run `npm test` and follow the [inspection instructions](README.md#terrain-and-canal-crossings).
+Use the same model pads, bridge ends, water anchors and ordered corridors
+as [main.js](src/main.js) with [makeTerrain](src/relief.js) and
+[cutTerrain](src/centenario.js). Fine 5 m cells interpolate edited ground.
+They add no new measured detail. The following are checkpoint measurements.
+
+* Compare every emitted terrain vertex with its elevation query. On 768
+  tiles, all 1,922,205 vertices including repeats agreed within 0.01 mm.
+  The earlier Balboa–Sur cut left 18 disagreements of up to 3.18 m near
+  X 450, Z −1040 to −955. The fine cells now cover both urban blend areas.
+* Compare edge heights by linear interpolation from both adjoining meshes
+  every 5 m. The 1,465 shared edges gave 587,465 comparisons within
+  0.01 mm. Another 43,010 checks on internal fine-to-coarse transitions
+  agreed within the same tolerance. This measures consistency alone.
+* These hill samples use the final viewer elevation at the centre and
+  every 50 m on a square extending 500 m each way. All values are metres.
+
+| Area | X, Z | Centre | Range |
+| --- | --- | ---: | ---: |
+| Samaria, San Miguelito | 2827, −8969 | 60.32 | 25.96–72.53 |
+| Panamá Norte | −334, −13327 | 65.09 | 63.63–113.82 |
+| Caimitillo | −3071, −21302 | 110.47 | 105.69–121.26 |
+| Cerro Azul foothills | 13771, −18722 | 325.93 | 235.42–430.60 |
+| Cerro Azul | 12322, −23644 | 705.13 | 581.34–734.22 |
+| Altos de Cerro Azul | 13036, −27683 | 768.00 | 744.46–843.44 |
+
+### Coast and Canal
+
+Sample land edges every 15 m, skip tile boundaries and keep unique
+nearest grid nodes within 800 m per window. Windows can overlap and
+include armoured shores. The median filtered height was zero in each.
+These maxima are separate statistics for each surface, in metres.
+
+| Shore | X, Z | Nodes | DSM maximum | Base map maximum |
+| --- | --- | ---: | ---: | ---: |
+| Balboa | −670, −99 | 84 | 7.00 | 2.9 |
+| Casco | −1650, 1960 | 109 | 13.17 | 5.5 |
+| Paitilla | 254, −110 | 61 | 15.65 | 5.1 |
+| Costa del Este | 6010, −4260 | 48 | 11.37 | 2.0 |
+
+Viewer grading raised four Balboa and seven Paitilla nodes more than
+1 cm above the filtered base. Keep checking pad and road extents at
+the coast. Do not use building tops to raise waterfront ground.
+
+Interior grid samples in the clipped OSM Gatún polygon r1410768 include
+canal reaches toward the Pacific. Its 2,152 points range from 7 to 28.8 m
+with median 25 m. A single forced lake level would erase the descent.
+Lago Miraflores r2314152 has median 15.5 m across 352 points. Alajuela
+r1236001 has median 72.5 m across 9,826. At the two Río Chagres crossings
+the 25.68 and 26.17 m base samples become 26 m in the viewer.
+
+At Miraflores the two lanes each use five illustrative water surfaces.
+From a 5.769 m anchor they descend from 16.82 to 6.40 m with different
+intermediate offsets. Across 37,620 probes the smallest separation from
+the edited terrain was 0.701 m. This check detects ground breaking through
+the water. It gives no operating stages, water depth or freeboard.
+
+### Crossings from Arraiján
+
+* **Américas** · `#Z2-west`, `#Z2-east`, `#Z2-channel`. Terrain at the
+  west and east joins plus a 0.515 m road lift meets the estimated 36 and
+  29 m deck ends within 1 mm. Adjacent ways 863696428 and 82106837
+  reached sampled grades of 9.89% and 11.03%. These remain schematic.
+  Downward rays at five positions across the 14.9 m pavement, within
+  1 mm of each edge and at intervals up to 1 m along each segment,
+  hit all 1,595 times with at least 0.33 m above edited ground.
+  At X −4939.12, Z 2960.62 the modeled central soffit is 63.20 m above
+  nominal zero and pavement 67 m. The visual ocean offset of −1.4 m
+  leaves a 64.6 m display gap.
+* **Centenario** · `#Z4-west`, `#Z4-east`, `#Z4-channel`. Four ties reach
+  104 m exactly. On 147612759, 160390032, 147613374 and 147613375 sample
+  five lateral positions edge to edge at intervals up to 1 m per segment.
+  All 6,395 probes kept the road at least 0.76 m above edited ground.
+  Maximum modeled segment grade was 6.52% rounded upward. At the midpoint
+  of the first carriageway endpoint chord the model has a 106.49 m
+  soffit and 110.49 m pavement. This gives 80.49 m above the assumed
+  design water reference of 26 m. Water shading follows the 25.04 m
+  terrain at this sample, giving a different visual gap of 81.45 m.
+
+The following ground heights in metres show how much the filtering and
+the viewer model differ. The base column already includes DSM filtering.
+Bridge deck elevations remain independent of the terrain underneath.
+
+| Join | Filtered base | Edited ground | Pavement |
+| --- | ---: | ---: | ---: |
+| Américas west | 17.57 | 35.485 | 36 |
+| Américas east | 12.20 | 28.485 | 29 |
+| Centenario west pair | 98.57 / 97.85 | 102.70 / 102.63 | 104 |
+| Centenario east pair | 83.96 / 87.29 | 102.74 / 102.49 | 104 |
+
+These are checks of a visualization. Neither crossing has surveyed
+clearance or tide information for navigation.
+
+## Validation record
+
+The production build, 245 JavaScript tests, 13 geographic pipeline tests
+and seven offline reference tests passed. Inspection covered 24 cameras
+on desktop and in phone emulation. Single-frame timings cannot establish
+a performance trend. Recheck the Américas bank objects and tidal flats
+against open feature geometry before changing the shoreline.
+
+## Credits
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+[Product licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf)
+and [source register](SOURCES.md). Feature geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+ODbL 1.0 via the 2026-12-26 Geofabrik Panama extract.

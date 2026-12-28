@@ -112,9 +112,9 @@ npm test
 
 The downloader reuses one ignored Panama PBF, checks the provider's MD5
 before replacing it on `--refresh`, limits downloads to 100 MiB and
-reserves that space against a 512 MiB cache cap. The public
-[Geofabrik extract](https://download.geofabrik.de/central-america/panama.html)
-changes daily. Match the SHA-256 and replication timestamp in
+reserves that space against a 512 MiB cache cap. The live extract changes
+daily. The [dated Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+is recorded in the [source register](SOURCES.md). Match the SHA-256 and replication timestamp in
 [the ledger](public/city/manifest.json) for the same input. A newer PBF
 will produce different data. Recheck replacements and coast before publishing.
 
@@ -148,6 +148,9 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   city engine or checkout is required.
 
 ## Terrain and Canal crossings
+
+[Export the complete 50 m elevation map](TERRAIN.md) and see the EGM2008
+datum, shoreline checks, modelled grades and bridge clearance limits.
 
 Use **City tour & districts** for the package overviews, two road-axis views
 per sample, and special inspections. Open a direct link with

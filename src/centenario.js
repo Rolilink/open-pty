@@ -74,6 +74,10 @@ export function cutTerrain(base,ways) {
   // every intersecting cell, including across both ownership boundaries.
   const refined=(x,z)=>{
     const a=Math.floor(x/50),b=Math.floor(z/50)
+    // Include the full blend even beyond the road-index halo. Otherwise
+    // a coarse edge can span a depression formed on its fine neighbour.
+    if(urban && ((a>=6 && a<=9 && b>=-21 && b<=-17) ||
+                 (a>=-48 && a<=-46 && b>=-81 && b<=-79))) return true
     return cells.has(key(a,b)) || Math.hypot(a*50+25+14672,b*50+25-895)<213+36
   }
   function elevation(x,z) {

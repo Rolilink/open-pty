@@ -1,4 +1,5 @@
 """Resample the two public Copernicus GLO-30 cells to a shared 50 m grid."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -17,6 +18,10 @@ NOTICE = ('Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Ai
           'Defence and Space GmbH 2014-2018 provided under COPERNICUS by the '
           'European Union and ESA; all rights reserved.')
 STEP = 50
+TERMS = ('https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/'
+         'Data/DEM/resources/license/License-COPDEM-30.pdf')
+DISCLAIMER = ('The organisations in charge of the Copernicus programme by law or by delegation '
+              'do not incur any liability for any use of the Copernicus WorldDEM-30.')
 
 
 def cell(n):
@@ -37,6 +42,12 @@ def cell(n):
     with rasterio.open(path) as src:
         if src.shape != (3600,3600) or src.crs.to_epsg()!=4326:
             raise ValueError('Unexpected grid')
+        # Sample indices below refer to pixel centres, including the
+        # N09/N08 transition at exactly 9 degrees north.
+        if (src.tags().get('AREA_OR_POINT')!='Point' or
+                not np.allclose(src.xy(0,0),(-80,n+1),rtol=0,atol=1e-9) or
+                not np.allclose(src.xy(1,1),(-80+1/3600,n+1-1/3600),rtol=0,atol=1e-9)):
+            raise ValueError('Unexpected source registration')
         return src.read(1), dict(url=url,sha256=HASHES[n])
 
 
@@ -70,10 +81,60 @@ def build_terrain(folder=OUT):
     (root/'heights.bin').write_bytes(binary)
     info = dict(bounds=bounds,step=STEP,columns=len(x),rows=len(z),
                 format='little-endian uint16 decimetres, north to south',
+                input='Copernicus DEM GLO-30 DSM',sourceSpacingArcSeconds=1,
+                horizontal='WGS 84 (EPSG:4326)',vertical='EGM2008 height (EPSG:3855), metres',
+                originLonLat=[LON,LAT],metresPerDegree=[EAST,NORTH],
+                sampleOrigin='northwest grid point, X east, Z south',
+                processing='Ground estimate before viewer pads, road cuts and structures',
+                license=TERMS,disclaimer=DISCLAIMER,
                 sources=sources,credit=NOTICE,sha256=hashlib.sha256(binary).hexdigest())
     (root/'grid.json').write_text(json.dumps(info,indent=2,ensure_ascii=False)+'\n')
     print('Terrain',grid.shape,round(float(grid.max()),1),'m peak',len(binary),'bytes')
 
 
+def export_geotiff(folder=OUT):
+    """Export the complete base map from the checked viewer bytes, offline."""
+    root = folder.parent/'relief'
+    info = json.loads((root/'grid.json').read_text())
+    data = (root/'heights.bin').read_bytes()
+    if hashlib.sha256(data).hexdigest()!=info['sha256']:
+        raise ValueError('Terrain bytes disagree with grid.json')
+    grid = np.frombuffer(data,dtype='<u2').reshape(info['rows'],info['columns'])
+    west,north,east,south = info['bounds']
+    lon,lat = info['originLonLat']
+    sx,sz = info['metresPerDegree']
+    step = info['step']
+    dx,dz = step/sx,step/sz
+    # GDAL uses the outer pixel corner even for PixelIsPoint rasters.
+    transform = rasterio.transform.from_origin(lon+west/sx-dx/2,lat-north/sz+dz/2,dx,dz)
+    cache = Path('.cache')
+    cache.mkdir(exist_ok=True)
+    target = cache/'open-pty-estimated-ground-50m.tif'
+    if sum(f.stat().st_size for f in cache.rglob('*') if f.is_file())+grid.size*5 > 512*1024**2:
+        raise ValueError('Cache budget reached')
+    with rasterio.open(target,'w',driver='GTiff',width=info['columns'],height=info['rows'],
+                       count=1,dtype='float32',crs='EPSG:9518',transform=transform,
+                       compress='deflate',predictor=3,tiled=True) as dst:
+        dst.write(grid.astype('float32')/10,1)
+        dst.set_band_description(1,'Estimated ground before viewer edits')
+        dst.set_band_unit(1,'m')
+        dst.update_tags(AREA_OR_POINT='Point',source=info['input'],credit=info['credit'],
+                        terms=info['license'],disclaimer=info['disclaimer'],vertical=info['vertical'],
+                        grid_sha256=info['sha256'],inputs=json.dumps(info['sources']),
+                        changes='Low surface percentile, smoothing, flat-water preservation, zero floor, decimetre rounding')
+    with rasterio.open(target) as src:
+        if src.crs.to_epsg()!=9518 or not np.array_equal(np.rint(src.read(1)*10),grid):
+            raise ValueError('GeoTIFF round trip mismatch')
+        for row,col,x,z in [(0,0,west,north),(src.height-1,src.width-1,east,south)]:
+            if not np.allclose(src.xy(row,col),(lon+x/sx,lat-z/sz),rtol=0,atol=1e-9):
+                raise ValueError('GeoTIFF shifted')
+    print(target,grid.size,'points checked, WGS 84 + EGM2008 height')
+
+
 if __name__=='__main__':
-    build_terrain()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--geotiff',action='store_true',help='Export the published grid locally without fetching the DSM')
+    if parser.parse_args().geotiff:
+        export_geotiff()
+    else:
+        build_terrain()

@@ -47,5 +47,5 @@ Gatún and Río Chagres, lock steps, Cerro Azul, Panamá Norte and San
 Miguelito. Verify both banks and grade continuity at Puente de las
 Américas and Puente Centenario, including separation from water and
 roads below. Compare any alternative DTM against the pinned baseline
-only after clearing its exact version, licence and datum. Keep the
-owner's external terrain maps and films outside this repository.
+only after clearing its exact version, licence and datum. Keep external
+terrain maps and films outside this repository.

@@ -9,6 +9,22 @@
   "columns": 1401,
   "rows": 1081,
   "format": "little-endian uint16 decimetres, north to south",
+  "input": "Copernicus DEM GLO-30 DSM",
+  "sourceSpacingArcSeconds": 1,
+  "horizontal": "WGS 84 (EPSG:4326)",
+  "vertical": "EGM2008 height (EPSG:3855), metres",
+  "originLonLat": [
+    -79.52,
+    8.97
+  ],
+  "metresPerDegree": [
+    109967,
+    110601
+  ],
+  "sampleOrigin": "northwest grid point, X east, Z south",
+  "processing": "Ground estimate before viewer pads, road cuts and structures",
+  "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+  "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
   "sources": [
     {
       "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",

@@ -585,3 +585,11 @@ San Miguelito hills, and both Arraiján crossings including the approach
 grades and clearance under each bridge. Distinguish surface data, model
 ground and structure elevations. Only evaluate open, documented terrain
 alternatives. Preserve the independent terrain reporting workflow.
+
+[Checkpoint 16 measurements and GIS export](TERRAIN.md) cover 1,514,481
+grid nodes. The ground bytes stayed unchanged. Repaired the Balboa–Sur
+fine grid edge and checked 1,465 shared edges, urban transitions, shore
+windows, Canal water, hill profiles and both crossings. Keep Américas
+approach slopes and waterfront grading on the recheck list. The ocean
+offset and lock stages are illustrative. Preserve this terrain track
+through the next skyline, historic core and Canal work.
