@@ -1,0 +1,107 @@
+# Open sources and release gate
+
+Apply [AGENTS.md](AGENTS.md) to every contribution. Default to hold.
+Public visibility and a working download do not establish rights.
+
+## Cleared geographic inputs
+
+The following checks apply to these versions and transformations only.
+Checksums are SHA-256 over the downloaded bytes, rechecked 2026-12-28.
+The public credit and liability notices in [README](README.md) travel
+with the data. Do not remove them from redistributions.
+
+* © OpenStreetMap contributors, [copyright and attribution](https://www.openstreetmap.org/copyright),
+  [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), [Geofabrik Panama
+  2026-12-26](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf).
+  Projected, selected, simplified, tiled and annotated. Some elevations
+  and heights are estimates. Keep attribution on produced works. Keep
+  adapted databases available under ODbL with source or qualifying changes.
+  This permission covers the database, not external media linked in tags.
+  Hash `1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55`.
+* Copernicus WorldDEM-30, DLR e.V. 2010–2014 and Airbus Defence and Space
+  GmbH 2014–2018, EU and ESA, [COP-DEM-GLO-30-F terms](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf).
+  [N08 W080](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif)
+  `a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c`
+  and [N09 W080](https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif)
+  `3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215`.
+  Resampled, smoothed and locally adjusted. Retain the modified-product
+  attribution, licence information and disclaimer. No share-alike term
+  for the model. Do not extend this clearance to higher resolutions.
+* Zanaga et al., ESA WorldCover consortium, [2021 v200](https://doi.org/10.5281/zenodo.7254221)
+  [N09W081](https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09W081_Map.tif)
+  `5499be8460bd54605192bd75adc122c243b76c0abfec3d04e0acf0ba51149e59`.
+  [ESA terms](https://esa-worldcover.org/en/data-access) and
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  Sampled and filtered for cover. Credit the dataset and indicate
+  modifications. No share-alike term.
+
+## Evidence held out of new work
+
+The audit baseline is `013fadab0b5d4f3f6c0257f60883d534b2157fde`.
+**Hold every earlier external reference except the exact cleared inputs
+above.** This includes all pre-register landmark references, unlinked
+observations, analogues, unpinned text, photographs and supplemental
+satellite samples. Existing geometry and historical credits remain for
+continuity. They carry unresolved evidence gaps. Do not reuse them as
+verified inputs or treat this inventory as clearance of existing models
+for redistribution. Recheck sources individually or replace their
+contribution using cleared evidence before further modelling from them.
+Code dependencies retain their own notices and licences.
+
+The inventory below locates earlier links by host in model and viewer
+source, model metadata and project notes. It excludes the OSM and
+Geofabrik hosts, licence hosts, loopback, tests and generated data.
+Some links are documentation only. A host listing never approves or
+rejects a file by itself. Check the credited original and exact version.
+
+| Host | Historical locations |
+| --- | --- |
+| commons.wikimedia.org | `TRANSIT.md`, `models/amador/README.md`, `models/amador/index.js`, `models/arraijan/README.md`, `models/arraijan/index.js`, `models/casco/README.md`, `models/casco/azucar.md`, `models/casco/beisbol.js`, `models/casco/beisbol.md`, `models/casco/bridge.js`, `models/casco/donbosco.md`, `models/casco/dorado.md`, `models/casco/index.js`, `models/casco/lucre.md`, `models/casco/station.js`, `models/casco/station.md`, `models/locks/README.md`, `models/locks/index.js`, `models/native.json`, `models/pacifico/README.md`, `models/pacifico/index.js`, `models/skyline/README.md`, `models/skyline/andes.md`, `models/skyline/bridge.js`, `models/skyline/estadio.js`, `models/skyline/estadio.md`, `models/skyline/index.js`, `models/skyline/megapolis.md`, `models/skyline/station.js`, `models/skyline/station.md`, `models/skyline/t1.md`, `models/skyline/yacht.md`, `models/tocumen/README.md`, `models/tocumen/index.js`, `models/viejo/README.md`, `models/viejo/index.js` |
+| copernicus-dem-30m.s3.amazonaws.com | `README.md` |
+| dataspace.copernicus.eu | `README.md` |
+| de.wikipedia.org | `models/casco/bridge.js` |
+| doi.org | `NORTH.md`, `PACORA.md`, `README.md`, `models/skyline/bridge.js` |
+| dpu.mupa.gob.pa | `NEIGHBORHOODS.md` |
+| earth-search.aws.element84.com | `models/casco/dorado.md` |
+| en.wikipedia.org | `models/casco/beisbol.js`, `models/casco/beisbol.md`, `models/casco/bridge.js`, `models/native.json`, `models/skyline/README.md`, `models/skyline/bridge.js`, `models/skyline/index.js`, `models/skyline/yacht.md` |
+| es.wikipedia.org | `models/casco/README.md`, `models/casco/donbosco.md`, `models/casco/index.js`, `models/casco/lucre.md`, `models/casco/station.js`, `models/casco/station.md`, `models/native.json`, `models/skyline/README.md`, `models/skyline/estadio.js`, `models/skyline/estadio.md`, `models/skyline/yacht.md` |
+| files.sicultura.gob.pa | `models/arraijan/README.md`, `models/arraijan/index.js` |
+| github.com | `EAST.md`, `QUEUE.md` |
+| help.mapillary.com | `models/casco/dorado.md`, `models/casco/lucre.md` |
+| manglar.uninorte.edu.co | `models/viejo/README.md`, `models/viejo/index.js` |
+| pancanal.com | `NEIGHBORHOODS.md`, `models/locks/README.md`, `models/locks/index.js` |
+| registry.opendata.aws | `models/casco/dorado.md`, `models/locks/README.md`, `src/main.js` |
+| worldcover2021.esa.int | `NORTH.md` |
+| www.bomberos.gob.pa | `models/arraijan/README.md`, `models/arraijan/index.js` |
+| www.dvidshub.net | `models/pacifico/README.md`, `models/pacifico/index.js` |
+| www.gacetaoficial.gob.pa | `models/arraijan/README.md`, `models/arraijan/index.js` |
+| www.govinfo.gov | `models/skyline/bridge.js` |
+| www.grupoaluman.com | `models/tocumen/README.md`, `models/tocumen/index.js` |
+| www.mapillary.com | `AVENIDAS.md`, `CENTENARIO.md`, `CORREDORES.md`, `EAST.md`, `MAPILLARY.md`, `NORTH.md`, `PACORA.md`, `QUEUE.md`, `TRANSIT.md`, `WEST.md`, `models/casco/azucar.md`, `models/casco/dorado.md`, `models/casco/lucre.md`, `models/casco/senora.md`, `models/casco/transistmica.md`, `models/diciembre/README.md`, `models/native.json`, `models/skyline/andes.md`, `models/skyline/bridge.js`, `models/skyline/centenario.md`, `models/skyline/chagres.md`, `models/skyline/megapolis.md`, `models/skyline/pacora.md`, `models/skyline/station.md`, `models/skyline/t1.md`, `models/skyline/yacht.md` |
+| www.minsa.gob.pa | `NEIGHBORHOODS.md` |
+| www.patronatopanamaviejo.org | `models/viejo/README.md`, `models/viejo/index.js` |
+| www.post-tensioning.org | `models/tocumen/README.md`, `models/tocumen/index.js` |
+| www.prensa.com | `models/tocumen/README.md` |
+| www.tvn-2.com | `models/arraijan/README.md`, `models/arraijan/index.js` |
+| zeta.com.pa | `models/tocumen/README.md`, `models/tocumen/index.js` |
+
+## New evidence
+
+Run `node scripts/check_sources.mjs` before review. Each new native
+source must have a sibling register. Include dates, immutable revision or
+file fingerprint, source and terms links, creator, required credit,
+modifications, share-alike obligations and an explicit verification.
+Read the original file page and the actual licence. Metadata validation
+cannot verify authority, accuracy, compatibility or the content viewed.
+Add new source families only after documenting the exact check.
+
+[Mapillary's May 12, 2025 notice](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data)
+links [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Keep earlier observations on hold. For each new capture independently
+check the viewer ID, actual subject, contributor, capture date, applicable
+terms and intended use. Credit the creator, link the image and terms,
+identify changes and preserve share-alike for adaptations. Discovery
+records alone cannot establish these. Never store imagery, tokens or
+private data. Treat aggregate observations, measurements and artistic
+estimates separately. Do not inherit a photograph's licence for unrelated
+code or assume rights to objects depicted.

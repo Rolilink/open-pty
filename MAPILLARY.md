@@ -1,5 +1,7 @@
 # Street references for Open PTY
 
+**Source hold.** Follow [source clearance](SOURCES.md) first. Discovery is metadata only. Document the individual capture, author, date, terms, changes, attribution and obligations before any use. The older observations below grant no clearance.
+
 Use OpenStreetMap for mapped geometry. Use Mapillary for visual comparisons of the same street, bank or façade. A nearby camera can face the wrong way. Inspect the actual frame before describing what it shows.
 
 ## Setup

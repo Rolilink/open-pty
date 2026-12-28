@@ -1,0 +1,33 @@
+# Open PTY contributor rules
+
+**Always use verified open licences.** This applies to research and
+visual references as well as distributed material, map data, imagery,
+textures, elevation and land cover, code, .blend scenes and 3D exports.
+Check the individual file or exact dataset version and the terms at the
+original source before use. Public access, search snippets, previews,
+category pages, nearby image IDs and an uploader's name do not establish
+permission. Exclude unknown, NC, ND, proprietary and incompatible terms.
+Never use Google or Street View. Do not use Mapillary imagery unless
+the specific capture and intended use are demonstrably open and compatible.
+
+1. Prefer public domain, CC0 and CC BY for visual evidence. Record creator,
+   title, exact source link, date, file revision or digest, licence name
+   and version, terms link, required attribution, changes, and share-alike
+   obligations. Check that the uploader can actually grant the licence.
+   Keep open factual observations distinct from copied or adapted media.
+   Apply BY-SA to adaptations as required. Keep ODbL database provenance
+   and attribution separate. Never assume one licence covers every layer.
+2. Read [the source register](SOURCES.md) before building. Quarantine
+   unresolved inputs from new use. Preserve historical credit and flag
+   affected work for evidence replacement. Do not rewrite history or
+   infer clearance from an older release. Never commit reference images,
+   credentials, browser data, cache files, .blend1 backups or test outputs.
+3. For every new landmark, supply original named, editable Blender geometry,
+   generator, optimized self-contained GLB, notes and a sibling
+   `<id>.sources.json` register. Run `node scripts/check_sources.mjs`.
+   Metadata checks supplement manual verification of the actual source.
+   Record tagged heights, published dimensions and estimates separately.
+4. Work only in the independent Rolilink/open-pty checkout on the Mac mini.
+   Preserve pause markers, cache limits and the standing review process.
+   Do not change watchers or schedules. Read QUEUE.md before choosing work.
+   Publish only reviewed changes to verified main with existing authorization.

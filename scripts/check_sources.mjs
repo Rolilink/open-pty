@@ -1,0 +1,63 @@
+// Offline structural gate. Separately inspect the original and applicable terms.
+import {globSync,readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+
+const json=file=>JSON.parse(readFileSync(file,'utf8'))
+const held=new Set('diciembre/station casco/donbosco skyline/t1 skyline/megapolis casco/dorado skyline/andes casco/lucre casco/transistmica skyline/chagres skyline/pacora casco/senora casco/azucar skyline/yacht'.split(' ').map(s=>'models/'+s))
+const registry=json('models/native.json')
+const roots=new Set(registry.map(r=>r.native.replace(/\.blend$/,'')))
+for(const file of globSync('models/**/*.{blend,glb,sources.json}'))roots.add(file.replace(/\.(blend|glb|sources\.json)$/,''))
+let checked=0
+function terms(id) {
+  if(id==='ODbL-1.0')return 'https://opendatacommons.org/licenses/odbl/1-0/'
+  if(id==='CC0-1.0')return 'https://creativecommons.org/publicdomain/zero/1.0/'
+  const m=/^CC-(BY(?:-SA)?)-(2\.0|2\.5|3\.0|4\.0)$/.exec(id)
+  assert(m,'Unreviewed licence')
+  return 'https://creativecommons.org/licenses/'+m[1].toLowerCase()+'/'+m[2]+'/'
+}
+function validate(r) {
+  for(const k of ['title','creator','url','date','license','licenseUrl','attribution','modifications','shareAlike']){
+    assert(typeof r[k]==='string'&&r[k].trim()&&!/^(unknown|pending|todo|tbd|n\/a)$/i.test(r[k].trim()),k)
+  }
+  assert.equal(r.verified,true)
+  assert.equal(new Date(r.date).toISOString().slice(0,10),r.date)
+  assert.equal(r.licenseUrl.replace(/\/?$/,'/'),terms(r.license))
+  const u=new URL(r.url)
+  assert(u.protocol==='https:'&&!u.username&&!u.password&&!u.port)
+  assert([...u.searchParams.keys()].every(k=>['title','oldid','pKey'].includes(k)))
+  if(r.license==='ODbL-1.0'){
+    assert(/^https:\/\/(www\.)?openstreetmap\.org\/(way|node|relation)\/\d+(\/history\/\d+)?$/.test(r.url)||
+      (r.url==='https://download.geofabrik.de/central-america/panama-latest.osm.pbf'&&r.title.includes('ec2c00cc32f5bfdd2272a3be7dab1752'))||
+      r.url==='https://download.geofabrik.de/central-america/panama.html'||r.url==='https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf')
+    assert(/OpenStreetMap/i.test(r.attribution))
+    return
+  }
+  if(u.hostname==='commons.wikimedia.org'){
+    assert(u.pathname.startsWith('/wiki/File:')||
+      (u.pathname==='/w/index.php'&&/^\d+$/.test(u.searchParams.get('oldid'))&&u.searchParams.get('title')?.startsWith('File:')))
+    assert(r.fileVersion||/^[a-f0-9]{40}$/i.test(r.sha1)||/^[a-f0-9]{64}$/i.test(r.sha256),'Exact file version required')
+  }else if(/^[a-z]+\.wikipedia\.org$/.test(u.hostname)){
+    assert(u.pathname==='/w/index.php'&&/^\d+$/.test(u.searchParams.get('oldid'))&&u.searchParams.get('title'))
+    assert.equal(r.license,'CC-BY-SA-4.0')
+  }else{
+    assert.fail('Source family requires individual terms review and a new rule')
+  }
+}
+for(const root of roots){
+  if(held.has(root))continue
+  const file=root+'.sources.json'
+  const records=json(file)
+  assert(Array.isArray(records)&&records.length,file)
+  for(const [i,r] of records.entries()){
+    try{validate(r)}catch(e){throw Error(file+' entry '+(i+1)+' failed source check',{cause:e})}
+    checked++
+  }
+  const urls=new Set(records.map(r=>r.url))
+  assert.equal(urls.size,records.length,file+' duplicate')
+  for(const site of registry.filter(r=>r.native===root+'.blend')){
+    for(const url of site.sources)assert(urls.has(url),site.id+' unregistered reference')
+    const osm=new Set([...urls].map(url=>url.replace(/\/history\/\d+$/,'')))
+    for(const ref of site.replaces)assert(osm.has('https://www.openstreetmap.org/'+({w:'way',r:'relation'})[ref[0]]+'/'+ref.slice(1)),site.id+' missing footprint evidence')
+  }
+}
+console.log(checked,'source records structurally checked.',held.size,'earlier native sites on evidence hold.')

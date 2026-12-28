@@ -1,5 +1,7 @@
 # Open PTY
 
+Read [contributor rules](AGENTS.md) and [source clearance](SOURCES.md) before using any references. The [adaptive trial](PILOT.md) remains isolated.
+
 See [the six-bucket plan](NEIGHBORHOODS.md), [coverage and work queue](QUEUE.md) and [Mapillary reference guide](MAPILLARY.md).
 
 Explore Panama City in a standalone Three.js map. Start over the bay, then

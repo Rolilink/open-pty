@@ -1,5 +1,7 @@
 # Open PTY coverage and work queue
 
+**Always use verified open licences.** See [contributor rules](AGENTS.md) and [source clearance](SOURCES.md). Historical observations and published measurements remain historical claims until individually cleared.
+
 Each checkpoint uses the December 26, 2026 Geofabrik Panama extract.
 Bounds are [west, north, east, south] in local metres. Tile counts exclude
 empty sea cells. Counts refer to source polygons before landmark replacement,
@@ -494,13 +496,44 @@ archive. It establishes neither runtime gains nor parity for later models.
    p95 frame work and missed frames. Require continuous coverage and no
    homepage regression before proposing any wider change.
 
+### 13 · Adaptive loading trial on 013fada
+
+The [isolated comparison](PILOT.md) covered 336 visits across two loaders
+and two viewport sizes. Whole-feature recovery fixed the long control.
+83 of 84 stops per profile matched counts. Cold savings were only 1.05%
+with 505 extra requests and an additional startup index. Desktop home
+settled in 7.03 s vs 1.91 s, emulated phone in 10.45 s vs 1.56 s.
+Keep the production grid. Future experiments should separate caching
+and encoding gains before subdividing and bound rebuilds per frame.
+
 ### Next batches
 
-1. Batch 13. Run the bounded adaptive pilot above independently of production.
-   Include the C3 Line 1 high triangle count, Pan de Azúcar, the growing
-   native bakes and streets extending beyond their parent cells. Use
-   w467678477 as a long control. Include S1, S4 and E2 at boundaries.
-   Keep multiple parts of one OSM ID distinct until explicitly grouped.
+1. Batch 14 and following skyline passes take priority. See the six
+   corridors below. Keep other city work in the queue.
 2. Revisit historic core and both Canal banks for missing details above.
    Every package still needs individual reference comparisons at the
    overview and both road axes. Recheck changes on both viewport sizes.
+
+
+### Skyline priority after the loading pilot
+
+Use street and skyline comparisons on desktop and phone for all six
+corridors. The table distinguishes prior models from the new audit.
+These are working areas for the image reports, not administrative boundaries.
+Do not extrapolate tower heights from the neighborhood. Keep mapped parts,
+podium heights and roof elevations separate. Preserve the generic shells
+until a tested replacement owns each footprint.
+
+| Area | Initial audit extent | Evidence before batch 14 | Next work |
+| --- | --- | --- | --- |
+| Avenida Balboa | La Exposición to Paitilla waterfront | Yacht Club 196 m OSM, BICSA 267 m published | YOO w387006638, tagged 247 m and 78 levels. Blender work in progress |
+| Calle 50 | Bella Vista through Obarrio to San Francisco | F&F 242.9 m published | Adjacent towers and street frontage |
+| Coco del Mar | Coastal San Francisco east to Panamá Viejo | Le Mare, Windrose, Ocean Sky at 50, 48, 45 levels. All metric heights estimated | Slender coastal towers, parts and setbacks |
+| Punta Paitilla | Pacific-facing peninsula and Balboa entry | The Point 266 m published | Neighbouring crowns and residential clusters |
+| Costa del Este | Seafront and Avenida Paseo del Mar | Ocean Two 245.7 m and Pearl 242 m published | Vitri w482165280, tagged 280.7 m and 74 levels, 9-level podium part. Blender work in progress |
+| Santa María | East around w886550175 at (7598, −6365) | Base footprints with mixed estimates | Hotel is a 6 m type default. Verify actual heights and missing outlines |
+
+No new tower is verified by this planning entry. Require per-file open
+reference credits with author, date, source and licence. Keep all imagery
+outside the repository. Mark height tags, published dimensions, estimates
+and remaining gaps separately.
