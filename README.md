@@ -118,6 +118,38 @@ See the source and assumption notes for [Biomuseo](models/amador/README.md),
 [Miraflores](models/locks/README.md), [Tocumen](models/tocumen/README.md)
 and [Panamá Viejo](models/viejo/README.md).
 
+## Metro
+
+Visit `/#S1-transfer`, `/#S1-viaduct` and `/#N1-station` for the two
+custom sites. The [San Miguelito](models/skyline/station.md) and
+[Villa Zaita](models/casco/station.md) notes credit the reference material.
+Run `node scripts/inspect.mjs S1-transfer S1-viaduct N1-station S1-1 N1-1
+S3-line E2-line E2-close E2-pedregal C3-line E3-rail N2-1 N2-2` against the preview for a
+targeted desktop and phone check.
+
+The corridor generator preserves mapped track vertices at switches and
+omits tunnels and negative layers. It marks subway ways tagged as bridges
+for elevation. [The renderer](src/metro.js) shares heights at coincident
+vertices, smooths terrain samples and limits modeled grades to 4.5% by
+raising low points. Line 1 crosses the lower yard at San Miguelito.
+The two station pads use estimated rail tops 12 m above local grade,
+increasing to 19 m for Line 1 at San Miguelito. Decks are 3.35 m wide
+per track. Nearby parallel tracks can share a pier. The nominal spacing
+is 32 m, with cuts and junctions affecting the intervals. If a generated
+shaft overlaps a same-tile road at least 4 m wide, the viewer shifts it,
+spans the street or omits that support. The check uses estimated road
+widths. It omits footpaths, crossing traffic and neighboring tile geometry.
+
+The 21 additional platform and roof outlines use station building
+polygons crossed by both tracks. The Pedregal roof retains its OSM
+15 m height tag. Its estimated track is 8.2 m above local grade with a
+245 m transition. Elsewhere the renderer adds the level or type estimate
+and 2.1 m for the roof assembly above the estimated guideway.
+The tiles retain the original building estimates. Grades, supports,
+steps and clearances are illustrative. Their positions can overlap
+streets or buildings. The viewer cannot establish accessibility or
+travel routes.
+
 ## Coverage and attribution
 
 See [the batch log](QUEUE.md) for checks and remaining gaps. Unmapped areas

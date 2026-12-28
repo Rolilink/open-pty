@@ -4,6 +4,7 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
 import {tileMeshes,ocean} from './geometry.js'
+import {stationPads,prepareMetro} from './metro.js'
 
 const $ = selector => document.querySelector(selector)
 const canvas = $('#city')
@@ -44,7 +45,7 @@ const grid=await (await fetch('/relief/grid.json')).json()
 const samples=await (await fetch('/relief/heights.bin')).arrayBuffer()
 const raw=makeTerrain(grid,samples)
 // Estimate flat apron grades from the local grid under the terminals.
-const platforms=[[14230,-10250,raw(14230,-10250),385,500]]
+const platforms=[[14230,-10250,raw(14230,-10250),385,500],...stationPads(raw)]
 for(const m of models) {
   const [x,z]=project(m.lon,m.lat)
   if(x< -8200 && x> -8500 && z>5500 && z<6450) platforms.push([x,z,raw(x,z),85,135])
@@ -57,6 +58,7 @@ for(const m of models) {
 // Road lift prevents z-fighting elsewhere.
 const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const elevation=makeTerrain(grid,samples,[...platforms,...ties])
+const offTrack=prepareMetro(corridors,elevation)
 const replaced = new Set(models.flatMap(m=>m.replaces || []))
 // These two mapped storey layers share their roof elevation. Keep the
 // larger envelope in the scene and both source rows in the database.
@@ -105,6 +107,15 @@ for (const [code,item] of Object.entries(inspections)) {
   })
 }
 const fieldViews = [
+  ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
+  ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
+  ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
+  ['S3-line','Los Andes · Line 1',1232,-8760,470,-27,22],
+  ['E2-pedregal','Pedregal · Line 2',9977,-9939,231,57,19],
+  ['E2-close','Don Bosco · Platform',10939,-10292,177,-14,15],
+  ['E2-line','Don Bosco · Line 2',10954,-10292,421,40,21],
+  ['E3-rail','Airport · Metro',14292,-10614,605,-88,27],
+  ['C3-line','12 de Octubre · Line 1',288,-5176,415,44,24],
   ['Z2-east','Américas · East',-4838,2918,1120,112.7,13],
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
   ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
@@ -152,6 +163,7 @@ function updateTiles() {
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
     load(t.file).then(data=>{
+      data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
       data.corridors=corridors[t.x+"_"+t.z] || []
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
@@ -259,7 +271,10 @@ function inspect(id,immediate=true) {
   $('article').hidden=true
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
   $('#places').selectedIndex=views.length
-  move(x,z,d,rad(b),rad(pitch),immediate)
+  const portrait=innerWidth/innerHeight<.75
+  if(portrait && id==='N1-station') move(x,z,345,rad(101),rad(24),immediate)
+  else if(portrait && id==='S1-transfer') move(1557,-6673,490,rad(125),rad(34),immediate)
+  else move(x,z,d,rad(b),rad(pitch),immediate)
 }
 function visit() {
   const id=location.hash.slice(1)
@@ -342,6 +357,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape') $('article').hidden=t
 $('#info').onclick = ()=>details('Map guide',[
   'Drag to pan. Right-drag or use two fingers to orbit. Scroll or pinch to zoom. Tap a building for its height source.',
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
+  'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   grid.credit
 ],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/'])
@@ -354,9 +370,14 @@ canvas.addEventListener('click',e=>{
   const hit = ray.intersectObjects(scene.children,true)[0]
   const item = hit?.object.userData
   const m = item?.landmark
-  if(m) return details(m.name,[(m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM)+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),'Original landmark reconstruction'],m.sources)
+  if(m) {
+    const station=m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
+    const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
+    return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
+      station?'Estimated platform, roof, rail and support heights.':'Original landmark reconstruction'],m.sources)
+  }
   const b = item?.records?.find(r=>r.end>hit.faceIndex)
   if(!b) { $('article').hidden = true; return }
-  const basis = {height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
+  const basis = {station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   details(b.h+' m',[basis[b.source],b.ref],['https://www.openstreetmap.org/'+(b.ref[0]==='w'?'way/':'relation/')+b.ref.slice(1)])
 })

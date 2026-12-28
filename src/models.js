@@ -1,4 +1,6 @@
 // Explicit registry. Pending model folders are never imported by wildcard.
+import {build as sanMiguelito} from '../models/skyline/station.js'
+import {build as villaZaita} from '../models/casco/station.js'
 import {build as skyline} from '../models/skyline/index.js'
 import {build as casco} from '../models/casco/index.js'
 import {build as americas} from '../models/skyline/bridge.js'
@@ -11,7 +13,7 @@ import {build as viejo} from '../models/viejo/index.js'
 import {build as tocumen} from '../models/tocumen/index.js'
 
 export function landmarks(THREE) {
-  return [skyline,casco,americas,centenario,amador,pacifico,arraijan,locks,viejo,tocumen]
+  return [skyline,casco,americas,centenario,amador,pacifico,arraijan,locks,viejo,tocumen,villaZaita,sanMiguelito]
     .flatMap(build=>build(THREE).map(m=>({...m,
       heightBasis:m.heightBasis ?? (build===skyline?'Published height · Wikipedia':'Model estimate'),
       replaces:m.replaces || [],

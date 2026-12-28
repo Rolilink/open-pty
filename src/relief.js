@@ -58,7 +58,7 @@ export function terrainMesh(data,tile,size,elevation) {
   fill(data.water,'#419ba8')
   // Runways and taxiways follow the terrain and apron mask.
   for(const [kind,,width,shape] of data.corridors) {
-    if(!width || kind==='rail') continue
+    if(!width || !['runway','taxiway'].includes(kind)) continue
     ctx.lineWidth=width
     ctx.strokeStyle=kind==='runway'?'#687777':'#8b928c'
     ctx.beginPath()

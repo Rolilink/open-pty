@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {viaduct,platform,platformIds,roadClearance} from './metro.js'
 
 // Batch by material, keeping the feature at the end of each triangle range
 // for picking. Points are [east, south] throughout.
@@ -34,7 +35,7 @@ class Batch {
       }
     })
   }
-  street(points,width,y,elevation) {
+  street(points,width,y,elevation,overlap=.09) {
     const vertex=(x,z)=>[x,elevation(x,z)+y,z]
     for (let i=1;i<points.length;i++) {
       const [x,z] = points[i-1], [u,v] = points[i]
@@ -44,8 +45,8 @@ class Batch {
       const count=Math.ceil(size/12)
       const edge=(f,side)=>vertex(x+(u-x)*f-side*dz,z+(v-z)*f+side*dx)
       for(let k=0;k<count;k++) {
-        const from=k/count-(k===0 ? width*.09/size : 0)
-        const to=(k+1)/count+(k===count-1 ? width*.09/size : 0)
+        const from=k/count-(k===0 ? width*overlap/size : 0)
+        const to=(k+1)/count+(k===count-1 ? width*overlap/size : 0)
         this.quad(edge(from,1),edge(to,1),edge(to,-1),edge(from,-1))
       }
     }
@@ -88,7 +89,24 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const site = new Batch(), blocks = new Batch()
   for (const [id,width,bridge,points] of data.roads) {
     if (bridges.has(id)) continue
-    const y = bridge ? 4 : .32+width*.015
+    // At Gonzalillo both road ends are already near deck elevation.
+    // Match their lift and add a shallow estimated crown over the span.
+    const gonzalillo=id===858710466
+    const y = bridge && !gonzalillo ? 4 : .32+width*.015
+    if(gonzalillo) {
+      const [a,b]=[points[0],points.at(-1)]
+      const dx=b[0]-a[0],dz=b[1]-a[1]
+      const start=elevation(...a),end=elevation(...b)
+      const deck=(x,z)=>{
+        const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)))
+        return start+(end-start)*t+2*t*(1-t)
+      }
+      site.tint(0xabaea6)
+      site.street(points,width+2,y-.08,deck,0)
+      site.tint(0xfff6da)
+      site.street(points,width,y,deck,0)
+      continue
+    }
     if (approaches.has(id)) {
       site.tint(0x696d70)
       site.street(points,width+(width===13?1.9:1),y,elevation)
@@ -103,7 +121,14 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
     site.street(points,width,y,elevation)
   }
-  for(const [kind,,width,points] of data.corridors||[]) {
+  const transit=data.corridors?.some(([kind])=>kind.startsWith('metro')) ||
+    data.buildings.some(([ref])=>platformIds.has(ref))
+  const clear=transit ? roadClearance(data.roads) : null
+  for(const [kind,,width,points,profile] of data.corridors||[]) {
+    if(kind.startsWith('metro')) {
+      viaduct(site,width,profile,clear,elevation)
+      continue
+    }
     if(kind!=='rail') continue
     site.tint(0x697071)
     site.street(points,width,.68,elevation)
@@ -112,6 +137,12 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   }
   for (const [ref,h,source,rings] of data.buildings) {
     if (replaced.has(ref)) continue
+    if(platformIds.has(ref)) {
+      const height=platform(blocks,rings,elevation,h,source,clear,data.offTrack)
+      while(blocks.bases.length<blocks.position.length/3) blocks.bases.push(0)
+      blocks.records.push({end:blocks.position.length/9,ref,h:height,source:source==='height'?source:'station'})
+      continue
+    }
     blocks.tint(palette[Number(ref.slice(1))%palette.length])
     // Warm roof palette in the old town, illustrative only.
     const [x,z] = rings[0][0]

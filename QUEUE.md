@@ -57,6 +57,48 @@ ID. The western approach and Gamboa were inspected at #Z2-edge and
 #Z4-gamboa. [Route checks](routes.json) trace both banks and the airport
 access. The Centenario return through w1329174232 is underground.
 
+### 04 · Elevated Metro and Gonzalillo crossing
+
+The regional base for all 24 rows was reviewed and published at
+[3d6c1be](https://github.com/Rolilink/open-pty/commit/3d6c1be).
+The counts in the table remain the source counts before replacement.
+Checkpoint 04 adds two modeled sites and 21 generic elevated stations.
+It retains the regional extract. The 88 bridge-tagged subway ways span
+128 clipped pieces. They total 68.57 km **of track**, counting each
+direction separately, yard tracks, switches and the airport branch.
+The source tags do not establish viaduct heights.
+
+| Sample | Change | Evidence | Still open |
+| --- | --- | --- | --- |
+| S1 | Two lines, transfer passage, stairs and connecting spur | [San Miguelito](models/skyline/station.md), #S1-transfer, #S1-viaduct, #S1-1 | Entrances, heights and clearance |
+| N1 | Station shell, access stairs and covered crossing | [Villa Zaita](models/casco/station.md), #N1-station, #N1-1 | Terminal and interchange |
+| C3, S3 | Line 1 toward Los Andes | #C3-line and #S3-line | Station façades and approach grades |
+| E2, E3 | Line 2 and airport branch | #E2-line and #E3-rail | ITSE and airport access |
+| N2 | Replaced the nominal 4 m step with an estimated 0.5 m crown along [w858710466](https://www.openstreetmap.org/way/858710466) | #N2-1 and #N2-2, deck-end ray tests | River clearance and actual grade |
+
+[Integration tests](scripts/metro.test.js) check connected elevations,
+station pads, rail clearance samples, station replacement IDs, finite
+meshes, both ramps and the N2 crossing. Rays check all 21 generic
+canopies after slope adjustments, and the Don Bosco deck against roofs
+w1324864534 and w383894110. See #E2-close and #E2-pedregal. The road
+mask moved 176 pier sites, used paired supports at 105 and omitted 72
+of 1,089 candidates. Some spans remain unsupported. The projected station plans and
+pier positions are estimates. The initial S1 and N1 public photos below
+informed these changes. Other streets still need reference checks.
+
+Opus 5.6 and Fable 5.2 cleared checkpoint 04 after corrections. All 98
+tests passed and a separate extraction matched the corridor data byte for
+byte. Chrome checked 20 targeted views and all 16 bookmarks on desktop
+and emulated mobile, including taps or clicks on the four Metro cards at
+#S1-viaduct, #N1-station, #E2-close and #E2-pedregal. No physical phone
+test was performed. The JS bundle measured 942 kB before gzip.
+
+The visual review flagged three apparent pier conflicts near the traffic
+island in #S1-viaduct. The centres at approximately (1440, −6536),
+(1429, −6506) and (1419, −6476) sit at least 2.09 m from the estimated
+road edges of w673876311 and w1328255080. Perspective and actual road
+widths need a closer comparison. The Don Bosco canopy remains schematic.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -88,11 +130,11 @@ replacement IDs, sources and declared heights.
 | C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón and Santo Domingo | Riverbank continuity and missing ruins |
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | — | Line 2 viaducts and Pedregal access |
 | E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T2 w553554329 + annex w1311648675 | T1 details and airport Metro branch |
-| S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | — | Hillside access and interchange levels |
+| S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | San Miguelito w581769337 and r19661996 | Hillside access and interchange levels |
 | S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | — | Sparse housing, stairs and grades |
 | S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | — | Line 1 stations and hillside blocks |
 | S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | — | Sparse housing and Brisas del Golf |
-| N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | — | Sparse housing and lake edges |
+| N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | Villa Zaita w1286623293 | Sparse housing and lake edges |
 | N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | — | Very few mapped buildings at Calle Gonzalillo |
 | N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | — | Very few buildings, Colón boundary and slopes |
 | N4 | [Caimitillo](https://www.openstreetmap.org/#map=17/9.16104/-79.54192) | 127 | 0 / 0 / 321 | — | Lake Alajuela shoreline and forest limits |
@@ -112,8 +154,8 @@ replacement IDs, sources and declared heights.
   Production Chrome exercised 16 bookmarks at 1440 × 900 and 390 × 844
   with picking, compass, zoom and pan. The 24 inspection sets used
   1280 × 800 and 390 × 844. The JS bundle is about 922 kB before gzip.
-- S1-1, S3-1, H2-1 and H3-1 now have clear sight lines. Investigate road
-  visibility over grades in N2-1 and N2-2. Other limits include the generic
+- S1-1, S3-1, H2-1 and H3-1 now have clear sight lines. The N2-1 and N2-2
+  road gaps were corrected in checkpoint 04. Other limits include the generic
   block beside Miraflores, screen and stay shimmer, soft riverbanks and
   schematic street materials. C4 retains the mapped tidal channel edges.
 - Keep all uninspected streets and missing buildings open. H4 uses a
@@ -197,15 +239,15 @@ No imagery or viewer tiles are included.
   shows teal glass, a white façade grid and palms at the drive. The model
   simplifies those features. This older view may predate nearby construction.
 - S1 [stephanieev, 2020-03-12](https://www.mapillary.com/app/?pKey=1468881286794473)
-  shows elevated twin Metro guideways and piers. The current alignment
-  sits on the ground and lacks stations and columns.
+  shows elevated twin Metro guideways and piers. Checkpoint 04 adds
+  estimated viaducts and station geometry to the original ground alignment.
 - N1 [edward, 2026-05-27](https://www.mapillary.com/app/?pKey=1026141433307126)
-  shows elevated rail and pedestrian stairs on piers missing near Villa Zaita.
+  shows elevated rail and pedestrian stairs on piers near Villa Zaita.
+  The station model now includes these features.
 
 ### Next batches
 
-1. C3–C4 and E1–E3. Check Metro viaducts, station locations and the two
-   Corredores. Investigate the Río Abajo mouth where angular mapped
+1. C3–C4 and E1–E3. Check interchange levels, access and both Corredores. Investigate the Río Abajo mouth where angular mapped
    tidal-flat edges w1478721556 and w1478721557 frame a narrow channel.
 2. S1–S4 and N1. Compare elevated transit profiles to street references,
    preserve grade separation and verify station access.

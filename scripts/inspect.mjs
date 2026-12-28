@@ -5,6 +5,12 @@ import assert from 'node:assert/strict'
 const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
+const cards={
+  'S1-viaduct': [.42,/San Miguelito.*Model estimate.*Estimated platform/],
+  'N1-station': [.42,/Villa Zaita.*Model estimate.*Estimated platform/],
+  'E2-close': [.38,/Estimated station roof.*w684874791/],
+  'E2-pedregal': [.42,/15 m.*OSM height tag.*w684868244/]
+}
 const ids=process.argv.length>2 ? process.argv.slice(2) :
   Object.keys(list).flatMap(k=>[k,k+'-1',k+'-2'])
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
@@ -28,6 +34,15 @@ try {
       assert.ok(status.includes('landmarks') && !status.includes('Explore'))
       if (id in list) assert.ok(status.startsWith(list[id].name))
       await page.screenshot({path,quality:86,type:'jpeg'})
+      if(cards[id]) {
+        const [ratio,expected]=cards[id]
+        const point=[viewport.width/2,viewport.height*ratio]
+        if(mobile) await page.touchscreen.tap(...point)
+        else await page.mouse.click(...point)
+        await page.locator('article').waitFor({timeout:3000})
+        assert.match(await page.locator('#details').textContent(),expected)
+        await page.click('article button')
+      }
       console.log(path,status,await page.locator('canvas').getAttribute('data-stats'))
       assert.deepEqual(errors,[])
     }

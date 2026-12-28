@@ -20,8 +20,18 @@ def build():
         t=w.tags
         kind=t.get('aeroway')
         if kind not in ('runway','taxiway','apron'):
-            if t.get('railway') in ('rail','subway','light_rail') and t.get('tunnel')!='yes':
+            if t.get('railway') in ('rail','subway','light_rail'):
+                if t.get('tunnel')=='yes' or t.get('layer','').startswith('-'):
+                    continue
                 kind='rail'
+                if t.get('railway')=='subway' and t.get('bridge')=='yes':
+                    # Preserve way IDs and separate the two levels at San Miguelito.
+                    if w.id==692257188:
+                        kind='metroLink'
+                    elif t.get('name')=='Línea 1' or w.id==1434179922:
+                        kind='metro1'
+                    else:
+                        kind='metro2'
             elif t.get('natural') in ('mud','wetland') or t.get('wetland') in ('tidalflat','mangrove'):
                 kind='mangrove' if t.get('wetland')=='mangrove' else 'wetland'
             else:
@@ -35,14 +45,14 @@ def build():
             ref=('w' if w.from_way() else 'r')+str(w.orig_id())
             width=0
         else:
-            if kind not in ('rail','runway','taxiway') or t.get('area')=='yes':
+            if kind not in ('rail','metro1','metro2','metroLink','runway','taxiway') or t.get('area')=='yes':
                 continue
             pts=[xy(n.lon,n.lat) for n in w.nodes if n.location.valid()]
             if len(pts)<2:
                 continue
             geoms=[LineString(pts)]
             ref='w'+str(w.id)
-            width={'rail':3,'runway':45,'taxiway':19}[kind]
+            width={'rail':3,'runway':45,'taxiway':19}.get(kind,3.35)
             tag=t.get('width','')
             if tag.isdigit() and 2<=int(tag)<=70:
                 width=int(tag)
@@ -58,7 +68,11 @@ def build():
                     for part in get_parts(clipped) if width else polygons(clipped):
                         if part.is_empty or (width and (part.geom_type!='LineString' or part.length<.2)):
                             continue
-                        shape=coords(part.simplify(.3)) if width else rings(part.simplify(.8))
+                        # Retain every Metro switch, including collinear junctions.
+                        if kind.startswith('metro'):
+                            shape=coords(part)
+                        else:
+                            shape=coords(part.simplify(.3)) if width else rings(part.simplify(.8))
                         rows[f'{i}_{j}'].append([kind,ref,width,shape])
                         features[kind]+=1
     (OUT.parent/'corridors.json').write_text(json.dumps(rows,separators=(',',':'))+'\n')
