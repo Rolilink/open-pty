@@ -31,3 +31,21 @@ the specific capture and intended use are demonstrably open and compatible.
    Preserve pause markers, cache limits and the standing review process.
    Do not change watchers or schedules. Read QUEUE.md before choosing work.
    Publish only reviewed changes to verified main with existing authorization.
+
+## Standing elevation requirement
+
+Preserve complete terrain and elevation coverage alongside all modelling.
+Keep OSM for feature geometry. Retain verified open height data, exact
+horizontal and vertical references, sample spacing, original notices and
+processing history. Never present a surface model as bare earth. Label
+estimated ground, edited grades, water levels and engineered deck heights
+separately. Check for roof returns lifting waterfront terrain. Do not
+turn a landmark's height into a terrain or bridge elevation.
+
+Before changing terrain, audit adjacent tile edges, coast and canal,
+Gatún and Río Chagres, lock steps, Cerro Azul, Panamá Norte and San
+Miguelito. Verify both banks and grade continuity at Puente de las
+Américas and Puente Centenario, including separation from water and
+roads below. Compare any alternative DTM against the pinned baseline
+only after clearing its exact version, licence and datum. Keep the
+owner's external terrain maps and films outside this repository.

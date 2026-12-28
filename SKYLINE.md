@@ -110,7 +110,7 @@ the existing distance and swap limits. The final comparison includes
 the revised Calle 50 bearing and the 50 mm clearance correction between
 Vitri's garage screens and piers.
 
-Local checks compared all 109 roof unions with the rounded input
+At checkpoint 14 local checks compared all 109 roof unions with the rounded input
 polygons and found no area differences, 2,408 non-empty exposed wall
 intervals and no duplicated roof area. Twelve selections across the
 two viewport sizes reached the four Blender towers, Le Mare's 19.2 m
@@ -125,3 +125,43 @@ selectable at middle detail. Blocking middle geometry as well kept the
 far silhouette selectable. All 16 fallback selections returned the
 expected footprint ID. These were local browser checks. No simulated
 failure, diagnostic screenshot or individual test fixture ships.
+
+## 15 · Wider coverage
+
+The same rebuild command now checks a wider window after the six
+district samples. It admits only additional parents whose tallest
+eligible part reaches at least 68 m and exceeds the previous generic
+height by at least 20 m. Fourteen more parents passed the geometric
+checks. The 24 tall sections and 17 lower sections use levels × 3.2 m.
+None has photo confirmation or a metric survey in this pass. Seven
+bookmarks shorten OSM parent names. North · paired blocks is a
+descriptive label for two unnamed mapped outlines.
+The uncovered remainder of w1318234252 retains a 15 m building-type
+estimate. No metric tags were inferred. Source and terms remain the
+same [pinned Panama PBF](SOURCES.md), © OpenStreetMap contributors,
+ODbL 1.0. No other database or imagery was used to generate these parts.
+
+The combined table contains 123 parents and 293 selectable sections.
+Recompilation produced identical bytes. The earlier 109 records did
+not change. New roof unions deviated by at most 0.028 m² per parent
+after centimetre rounding. No other emitted building overlapped a
+new parent by more than 0.5 m² in the original unsimplified plans.
+A near-collinear Condado Gardens roof triangle reversed when converted
+to GPU precision. Triangulating at float32 precision corrected it. All
+10,790 resulting triangles have positive area, with upward roof faces.
+
+Compare the additional views against e654392 with identical cameras.
+With a local preview on port 4178, run
+
+```sh
+node scripts/inspect.mjs sky-century sky-hills sky-condado sky-north sky-lefevre sky-alba sky-vivendi sky-sabana
+```
+
+The eight stops averaged 44 desktop and 27 phone draw calls both
+before and after. Mean triangles rose from 1,024,038 to 1,026,145 on
+desktop and 723,116 to 724,608 on emulated phone. Peak sampled mobile
+geometry was 827,816 triangles. The table now takes 246,636 bytes,
+about 50 kB gzip. Six additional part selections passed on each
+viewport along with the earlier six. Street-level and skyline
+comparisons for checkpoint 14 were revisited. The new sites have
+overview checks only. No physical phone or field verification.

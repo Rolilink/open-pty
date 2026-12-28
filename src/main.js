@@ -181,7 +181,15 @@ const skylineViews=[
   ['sky-costa','Costa del Este · Vitri',6197,-4487,514,16,11,150],
   ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
   ['sky-santa','Santa María · east',8331,-6617,442,51,19,93],
-  ['street-santa','Santa María · podium',8331,-6617,116,55,-8]
+  ['street-santa','Santa María · podium',8331,-6617,116,55,-8],
+  ['sky-century','Century Tower',-1386,-3681,245,51,23,74],
+  ['sky-hills','Pacific Hills',-1653,-3721,383,4,22,87],
+  ['sky-condado','Condado Gardens',-676,-6293,344,24,19,102],
+  ['sky-north','North · paired blocks',-765,-7227,481,82,37,86],
+  ['sky-lefevre','Lefevre 75',2667,-5098,263,74,22,69],
+  ['sky-alba','Torres de Alba',-983,-1632,288,14,27,68],
+  ['sky-vivendi','Vivendi Green',-1203,-2840,316,-39,24,85],
+  ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70]
 ]
 const avenueViews=[
   ['C1-yacht','P.H. Yacht Club',-1139,-194,359,93,14,92],

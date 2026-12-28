@@ -531,17 +531,42 @@ uses a type estimate. These are mapping checks, not field measurements.
 Four new native and GLB pairs passed reopen and import checks. See
 [the licensing audit](SOURCES.md) for evidence held out of new work.
 
+### 15 · Wider skyline omissions
+
+Additional search window [−3300, −8500, 11000, 1500] outside the
+six earlier samples. Fourteen parents gained 42 separate sections.
+All 24 tall gaps use estimated heights based on OSM levels. Earlier
+109 parent records remain identical. No new Blender sites in this pass.
+The following eight new overview bookmarks were compared before and
+after on desktop and emulated phone. Other changes in the table received
+geometry checks. All measurements are local model metres.
+
+| Overview or area | OSM parent | Updated upper volumes |
+| --- | --- | --- |
+| #sky-century | r17956954 | 76.8 m |
+| #sky-hills | w1318234249 | Three at 96 m |
+| #sky-condado | w1275450344 | 134.4 and 115.2 m |
+| #sky-north | w1344912884 and w1344912886 | Four and three at 76.8 m |
+| #sky-lefevre | w477028219 | Two at 89.6 m |
+| #sky-alba | w383833365 | 83.2 m above a stepped base |
+| #sky-vivendi | w1318592793 | 115.2 m |
+| #sky-sabana | w1343837284 | 80 m |
+| Around Pacific Hills | w1318234252, w1318464112, w1309516171 | 112 m, 112 m, 76.8 and 80 m |
+| Green Park and Atlantis | w1309410881, w1349030396 | 70.4 m each |
+
+No independent photo identification for the eastern Santa María shaft
+or individual Coco del Mar façades was established in this pass.
+Keep both as OSM geometry pending stronger evidence. The current
+Santa María part has no name tag. Do not infer its name from the hotel
+or a district photo. [Rebuild and evidence](SKYLINE.md).
+
 ### Next batches
 
-1. Continue high-rise work across the same six areas. First verify open
-   visual evidence for Coco del Mar and the east Santa María cluster.
-   The wider screen (first vertex X −3300 to 11000, Z −8500 to 1500)
-   found 24 more tall parts on 14 parents outside these windows. These
-   are floor-derived candidates at least 68 m tall and 20 m above
-   baseline, using 99% containment. Start with Century Tower r17956954,
-   Pacific Hills w1318234249 and Condado Gardens w1275450344. Verify
-   full coverage and screen for duplicates before rendering.
-   Preserve independent podium shapes and audit neighboring access roads.
+1. Keep the central and eastern skyline priority. Revisit Ocean Sky
+   w1340173419 and the Santa María cluster when open, site-specific
+   evidence is available. Continue auditing adjacent towers with verified
+   individual sources. Avoid duplicating the mapped tower and podium
+   layers. Preserve the other high-rise street and bay comparisons.
    No unverified alternative datasets or inferred neighborhood heights.
 2. Retain the historic core and both Canal banks. Check H2 San Francisco
    de Asís w157401241 with its eastern wing beside the Teatro and
@@ -550,3 +575,13 @@ Four new native and GLB pairs passed reopen and import checks. See
 3. Continue the six-region rechecks. Keep previous references on hold
    until individually reviewed. Revisit the loading trial only if cold
    startup, memory and frame costs improve without coverage regressions.
+
+### Standing terrain track · checkpoint 16
+
+Retain the complete 70 × 54 km elevation grid alongside the skyline.
+Audit the vertical datum, surface returns and coastal bias, grid and
+tile seams, Gatún, Chagres, lock levels, Cerro Azul, the northern and
+San Miguelito hills, and both Arraiján crossings including the approach
+grades and clearance under each bridge. Distinguish surface data, model
+ground and structure elevations. Only evaluate open, documented terrain
+alternatives. Preserve the independent terrain reporting workflow.

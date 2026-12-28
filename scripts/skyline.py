@@ -14,7 +14,9 @@ from city import PBF, OUT, SHA256, xy, height, rings
 WINDOWS = {
     'Balboa': (-2500,-1130,-200,960), 'Calle50': (-900,-2400,1350,-1130),
     'Coco': (2030,-3440,3460,-1500), 'Paitilla': (-100,-680,790,600),
-    'Costa': (4340,-5560,7300,-3450), 'Santa': (7440,-7740,10100,-5200)
+    'Costa': (4340,-5560,7300,-3450), 'Santa': (7440,-7740,10100,-5200),
+    # Evaluate last, only for conspicuous omissions outside the six samples.
+    'Wider': (-3300,-8500,11000,1500)
 }
 TARGET = Path('models/parts.json')
 PROTECTED = {'w386075633','w548994115','w383703904','w886544488','w336197255','w387006639'}
@@ -174,14 +176,18 @@ def build(rows):
             continue
         surfaces=shells(row,sub)
         if surfaces:
+            rise=max(r[1] for r in surfaces)-height(row[1])[0]
+            if zone=='Wider' and rise<20:
+                continue
             out[ref]=surfaces
             stats[zone]['refined']+=1
-            if max(r[1] for r in surfaces)-height(row[1])[0]>=20:
+            if rise>=20:
                 stats[zone]['raised20']+=1
     for name in WINDOWS:
         print(name,dict(stats[name]))
     expected={'w960755371','w1333282769','w453595897','w336197244','w336197245',
-              'w1317288324','w1317288320','w1340173419'}
+              'w1317288324','w1317288320','w1340173419','r17956954',
+              'w1318234249','w1275450344','w1344912884','w1344912886'}
     if not expected<=out.keys():
         raise ValueError(expected-out.keys())
     TARGET.write_text(json.dumps(dict(sites=out,omit=sorted(nested)),separators=(',',':'))+'\n')

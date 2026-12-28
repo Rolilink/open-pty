@@ -34,7 +34,7 @@ of the eastern Panamericana, Las Garzas, Calle San Martín and the highlands.
 at the Transístmica and Autopista Panamá–Colón bridges, Cinta Norteña,
 Calzada Larga and a sample of the southern Lake Alajuela shore.
 
-**High-rise districts** opens [six paired street and skyline views](SKYLINE.md).
+**High-rise districts** opens [six paired street and skyline views plus eight wider views](SKYLINE.md).
 Inspect YOO, Global Bank, Punta Roca and Vitri or select a mapped tower
 and its podium separately in Coco del Mar and eastern Santa María.
 
@@ -139,7 +139,7 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   Explicit height tags in metres or feet take precedence, then
   building:levels × 3.2 m, then type defaults in scripts/city.py (6 m
   for unknown types). OSM tags may themselves be estimates. The [part compiler](SKYLINE.md)
-  refines 109 outlines. Other generic extrusions omit setbacks and roof shapes. The terrain grid sets the base.
+  refines 123 outlines across checkpoints 14 and 15. Other generic extrusions omit setbacks and roof shapes. The terrain grid sets the base.
 - The viewer suppresses the union of landmark replacement IDs. Independent
   [skyline](models/skyline/README.md) and [Casco](models/casco/README.md)
   modules export build(THREE) with ground-centred Groups, WGS84 coordinates,

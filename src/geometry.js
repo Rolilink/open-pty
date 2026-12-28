@@ -284,7 +284,12 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       const children=[]
       for(const [id,height,source,minimum,caps,walls] of shells) {
         blocks.tint(palette[Number(id.slice(1))%palette.length])
-        for(const cap of caps) blocks.polygon(cap,datum+height,null,0xe3e4df)
+        // Triangulate the coordinates that reach the GPU. At Condado
+        // Gardens float32 rounding flips a nearly collinear roof triangle.
+        for(const cap of caps) {
+          const plan=cap.map(ring=>ring.map(([x,z])=>[Math.fround(x),Math.fround(z)]))
+          blocks.polygon(plan,datum+height,null,0xe3e4df)
+        }
         for(const [a,b,c,d,from,to] of walls) {
           const y=from ? datum+from : low<1 ? -2 : low-.35
           blocks.quad([a,y,b],[a,datum+to,b],[c,datum+to,d],[c,y,d])
