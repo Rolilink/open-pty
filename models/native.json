@@ -196,5 +196,15 @@
     "replaces": [], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "featureRef": "w472165622 · w472165625", "modelNote": "Measured from the modeled bed at 15 m. Estimated top 42 m above model zero. Water stages and equipment are illustrative.",
     "sources": ["https://www.openstreetmap.org/way/472165622/history/3","https://www.openstreetmap.org/way/472165625/history/4","https://www.openstreetmap.org/relation/11382235/history/4","https://www.openstreetmap.org/relation/11711879/history/2","https://commons.wikimedia.org/w/index.php?title=File:Canal_de_Panama_-_Esclusas_de_Pedro_Miguel_-_CJRD.JPG&oldid=1224451224"]
+  },
+  {
+    "id": "viejotorre", "name": "Mirador de la Torre · Catedral de Panamá Viejo",
+    "native": "models/casco/viejotorre.blend", "export": "models/casco/viejotorre.glb",
+    "generator": "models/casco/viejotorre.py", "exportOnlyInSource": [],
+    "lat": 9.006701071087436, "lon": -79.48525558235049, "x": 3820.739376, "z": -4059.175163,
+    "groundM": 7.32, "heightM": 30, "heightBasis": "Model estimate",
+    "supersedes": "w669457331", "modelNote": "estimated height, stonework and openings",
+    "replaces": ["w669457331"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/669457331","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo.jpg","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo_-_55395250383.jpg","https://commons.wikimedia.org/wiki/File:Panam%C3%A1_Viejo_-_55395119921.jpg"]
   }
 ]

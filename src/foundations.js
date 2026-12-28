@@ -26,10 +26,15 @@ function outside(x,z) {
 // Whole 50 m cells. End the blend inside these bounds and preserve
 // the original heights at every fine-to-coarse transition.
 export function foundationCell(x,z) {
-  return (x>=-1500&&x< -1300&&z>=1800&&z<1950) ||
+  return (x>=3800&&x<3850&&z>=-4100&&z< -4000) ||
+         (x>=-1500&&x< -1300&&z>=1800&&z<1950) ||
          (x>=-10450&&x< -9900&&z>=-5450&&z< -4900)
 }
 export function foundation(x,z,y) {
+  // Panamá Viejo. Blend within the two cells around the tower, leaving
+  // neighbouring foundations and every coarse boundary untouched.
+  if(x>=3800&&x<=3850&&z>=-4100&&z<=-4000)
+    return 7.32+(y-7.32)*smooth((Math.hypot(x-3820.739376,z+4059.175163)-13)/7)
   if(x>=-1500&&x<=-1300&&z>=1800&&z<=1950)
     return 4+(y-4)*smooth((outside(x,z)-8)/13)
   if(x>=-10450&&x<=-9900&&z>=-5450&&z<=-4900) {

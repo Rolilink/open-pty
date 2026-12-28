@@ -141,3 +141,33 @@ No imagery was embedded. Retain credit and link the source and terms,
 identify changes and share adaptations of the photo under the same or
 compatible terms. Host banks and grade transitions are estimated using
 the same mapped features and previously cleared elevation grid.
+
+## Checkpoint 19
+
+The [tower ledger](models/casco/viejotorre.sources.json) records the
+individual file versions, Flickr sources, digests and attribution for
+[Panamá Viejo](https://commons.wikimedia.org/?curid=199077669),
+[Panamá Viejo – 55395250383](https://commons.wikimedia.org/?curid=199077690)
+and [Panamá Viejo – 55395119921](https://commons.wikimedia.org/?curid=199077694)
+by xiquinhosilva, 26 January 2026, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+All three originals matched the recorded byte sizes and SHA-1 hashes.
+Their Commons revisions 1306786725, 1306786684 and 1306786679 respectively
+record the Flickr licence reviews. Aggregate tones and repeated dark
+spans informed original geometry. No photographs or textures are
+distributed. Retain attribution and indicate changes on reuse. The
+historic JS tower is excluded from the scene. Its old credits and the
+holds on neighbouring work remain in place.
+
+The level-count layer uses [Geofabrik Panama](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf),
+26 December 2026, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Attribute
+produced works and share publicly used derivative databases or
+qualifying changes under ODbL. The compiler joins the tags to existing
+projected surfaces. The six source versions are
+[w960755372 v2](https://www.openstreetmap.org/way/960755372/history/2),
+[r13200452 v1](https://www.openstreetmap.org/relation/13200452/history/1)
+with [outer w960755371 v2](https://www.openstreetmap.org/way/960755371/history/2),
+[w894389291 v3](https://www.openstreetmap.org/way/894389291/history/3),
+[w894389294 v3](https://www.openstreetmap.org/way/894389294/history/3),
+[w1363457686 v1](https://www.openstreetmap.org/way/1363457686/history/1)
+and [w1568321467 v1](https://www.openstreetmap.org/way/1568321467/history/1).

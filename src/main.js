@@ -51,7 +51,7 @@ const manifest = await load('manifest.json')
 const corridors=await (await fetch('/corridors.json')).json()
 const sites=nativeSites()
 for(const m of sites) m.object=silhouette(far[m.id])
-const models = [...landmarks(T),...sites]
+const models = [...landmarks(T).filter(m=>!m.retired),...sites]
 const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
 const endpoints=models.flatMap(m=>(m.deckEnds||[]).map(([lon,lat,y])=>[...project(lon,lat),y]))
 const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
@@ -180,6 +180,7 @@ const skylineViews=[
   ['street-paitilla','Paitilla · Punta Roca',260,-142,37,146,-7],
   ['sky-costa','Costa del Este · Vitri',6197,-4487,514,16,11,150],
   ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
+  ['sky-podium','Santa María · Terrace',8358,-6615,88,57,7,15],
   ['sky-santa','Santa María · east',8331,-6617,442,51,19,93],
   ['street-santa','Santa María · podium',8331,-6617,116,55,-8],
   ['sky-rivage','Balboa · Rivage',-1489,311,428,35,13,123],
@@ -304,6 +305,8 @@ const fieldViews = [
   ['Z4-west','Centenario · West',-12669,-6739,1150,-41,15],
   ['Z4-deck','Centenario · Deck',-12591,-6821,110,-41.7,1.3],
   ['Z4-channel','Centenario · Channel',-12669,-6790,730,48.5,10],
+  ['C4-torre','Panamá Viejo · Mirador',3820.74,-4059.18,85,-105,10,22],
+  ['C4-arcos','Panamá Viejo · Campanario',3820.74,-4059.18,107,39,26,21],
   ['H2-francisco','San Francisco de Asís · Plaza',-1448,1853,92,-96,12,18],
   ['H2-wing','San Francisco de Asís · Coast',-1402,1860,188,138,35,10],
   ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
@@ -527,6 +530,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
   else if(portrait && id==='Z3-pedro') move(x,z,660,rad(56),rad(54),immediate)
+  else if(portrait && (id==='C4-torre'||id==='C4-arcos')) move(x,z,d,rad(b),rad(pitch),immediate)
   else if(portrait && id==='H2-wing') move(x,z,405,rad(127),rad(40),immediate)
   else if(portrait && id==='H2-francisco') move(x,z,114,rad(b),rad(pitch),immediate)
   else if(portrait && (id==='Z3-upper'||id==='Z3-gates')) move(x,z,d*1.38,rad(b),rad(pitch),immediate)
@@ -795,6 +799,7 @@ canvas.addEventListener('click',e=>{
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
   const lines=[basis[b.source],refs.join(' · ')]
+  if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
   details(b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
 })

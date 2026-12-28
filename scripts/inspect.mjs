@@ -5,8 +5,8 @@ import assert from 'node:assert/strict'
 const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
-// The legacy landmark set is fixed during incremental Blender additions.
-const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).length
+// A native upgrade takes the place of a legacy landmark.
+const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).filter(s=>!s.supersedes).length
 const cards={
   'S3-azucar':[.5,/Pan de Azúcar.*Model estimate/],
   'C1-yacht':[.5,/Yacht Club.*196 m.*OSM height tag/],

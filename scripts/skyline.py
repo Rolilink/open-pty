@@ -192,7 +192,12 @@ def build(rows):
               'w1318234249','w1275450344','w1344912884','w1344912886'}
     if not expected<=out.keys():
         raise ValueError(expected-out.keys())
-    TARGET.write_text(json.dumps(dict(sites=out,omit=sorted(nested)),separators=(',',':'))+'\n')
+    # Preserve independent level counts where OSM also supplies metres.
+    # Keep the roof/wall arrays identical for downstream geometry readers.
+    measured={r for site in out.values() for r,_,basis,*_ in site if basis=='height'}
+    storeys={r:int(t['building:levels']) for r,t,_ in rows
+             if r in measured and re.fullmatch(r'[1-9]\d*',t.get('building:levels',''))}
+    TARGET.write_text(json.dumps(dict(sites=out,omit=sorted(nested),storeys=storeys),separators=(',',':'))+'\n')
     print(len(out),'parents',sum(map(len,out.values())),'surfaces',TARGET.stat().st_size,'bytes')
 
 

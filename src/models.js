@@ -1,3 +1,4 @@
+import registry from '../models/native.json' with {type:'json'}
 import {build as baseball} from '../models/casco/beisbol.js'
 import {build as football} from '../models/skyline/estadio.js'
 // Explicit registry. Pending model folders are never imported by wildcard.
@@ -14,11 +15,15 @@ import {build as locks} from '../models/locks/index.js'
 import {build as viejo} from '../models/viejo/index.js'
 import {build as tocumen} from '../models/tocumen/index.js'
 
+// The frozen collections are also used for historical checks. Retired
+// records cannot claim a footprint or enter the live scene.
+const superseded=new Set(registry.map(s=>s.supersedes).filter(Boolean))
 export function landmarks(THREE) {
   return [skyline,casco,americas,centenario,amador,pacifico,arraijan,locks,viejo,tocumen,villaZaita,sanMiguelito,baseball,football]
     .flatMap(build=>build(THREE).map(m=>({...m,
       heightBasis:m.heightBasis ?? (build===skyline?'Published height · Wikipedia':'Model estimate'),
-      replaces:m.replaces || [],
+      retired:m.replaces?.some(id=>superseded.has(id)) ?? false,
+      replaces:(m.replaces||[]).filter(id=>!superseded.has(id)),
       suppressedRoads:[...m.replacesRoads||[],...m.replacesFootways||[]]
     })))
 }

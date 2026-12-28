@@ -272,3 +272,80 @@ Across 400 and 700 perimeter probes the largest changes were 0.714 and
 0.655 m. All 400 Yacht Club perimeter samples and 302 shore samples
 stayed unchanged. The [terrain checks](TERRAIN.md) still passed for
 all 1,465 shared tile edges and 43,010 internal transition samples.
+
+## 19 · Mapped levels and the cathedral lookout
+
+The [dated source register](SOURCES.md#checkpoint-19) lists each file
+and feature version. In Santa María east the 186 m shaft and the 15 m
+podium already existed in the viewer. Their tags specify 53 and four
+levels respectively. The podium has a hole for the shaft. Above the
+terrace the rendering distributes 49 bands across 171 m. Window spacing,
+colours and the assumption of common lower floors are illustrative.
+Use #sky-santa and #sky-podium to pick the two records separately.
+Keep the site unnamed pending confirmation.
+
+The same compiler check retains independent metric and level tags on
+four more parts. Ways 894389291, 894389294, 1363457686 and 1568321467
+have 25, 50, 32 and 32 levels respectively. The shader interpolates
+courses only where both tags exist. It adds a second float to the
+existing base attribute in affected building batches. Other tiles keep
+their scalar attribute and default spacing. A comparison against
+7e621c5 found identical surface and omission arrays, 172 sites, 410
+selectable sections, 14,092 nondegenerate triangles and 480 wall
+vertices with the added course data.
+
+At Panamá Viejo the [new editable tower](models/casco/viejotorre.md)
+takes over w669457331 at X 3820.739, Y 7.32, Z −4059.175 m. The
+[registry](models/native.json) contains the WGS84 origin and paths.
+The frozen legacy collection still constructs its old record at startup.
+It loses its footprint claim and is filtered before placement, picking
+and rendering. All detail levels use the new Blender geometry, including
+when downloads fail. Five procedural neighbours remain under review.
+
+The 30 m summit is an estimate above the modeled foot. A 13 m level
+radius blends back over 7 m inside two refined grid cells. The
+50 m EGM2008 DSM-derived raster stays unchanged. Across 768 tiles
+there were no mismatches over 1 mm on 1,465 shared edges or 43,714
+fine/coarse probes including endpoints. All 43,496 vertex projections
+across the three tower meshes met the pad within 1 mm. At each detail
+level, cast at 25.5 m above grade along the wall normals, at lateral
+offsets 0 and ±1.61 m for the openings and ±0.805 m for the separating
+piers. All 60 checks passed. Repeating the three-opening motif on
+every face is an interpretation.
+
+### Reproduction
+
+Use the pinned PBF, project Python environments and Blender Foundation
+bpy 5.3.1 from the repository root.
+
+```sh
+.cache/venv/bin/python -B scripts/skyline.py
+.venv-blender/bin/python -B models/casco/viejotorre.py
+.venv-blender/bin/python -B scripts/check_blender.py viejotorre
+.venv-blender/bin/python -B scripts/native_lod.py
+node scripts/check_sources.mjs
+npm test
+npm run build
+npm run preview -- --port 4178
+```
+
+In a second terminal use the existing Chrome inspection harness.
+
+```sh
+node scripts/inspect.mjs sky-santa sky-podium street-santa C4-torre C4-arcos
+```
+
+Blender reopened the source and reimported 14,548 triangles with zero
+measured vertex and area difference. The source gate checked 95 records
+and retained 13 earlier native holds. All 245 existing tests passed.
+Additional local checks compared five views before and after at
+1280 × 800 and 390 × 844 in Chrome. The eight tower and podium picks
+and four forced fallback picks returned their expected IDs.
+
+The three Santa María views had unchanged triangle and draw counts.
+In both close lookout views the new geometry and terrain added 19,104
+submitted triangles and six calls per capture. The phone simulation
+peaked at 346,176 triangles there. Desktop #C4-arcos reached 716,007
+triangles and a 44.1 ms CPU submission sample, up from 22.1 ms in the
+baseline capture. Timing varies with load. These isolated samples
+cannot establish sustained frame rates or physical phone performance.

@@ -13,6 +13,7 @@ class Batch {
   color = []
   records = []
   bases = []
+  courses = []
   tint(hex) { this.rgb = new T.Color(hex).toArray() }
   triangle(a,b,c) {
     this.position.push(...a,...b,...c)
@@ -65,7 +66,19 @@ class Batch {
     const geometry = new T.BufferGeometry()
     geometry.setAttribute('position',new T.Float32BufferAttribute(this.position,3))
     geometry.setAttribute('color',new T.Float32BufferAttribute(this.color,3))
-    if (this.bases.length) geometry.setAttribute('baseY',new T.Float32BufferAttribute(this.bases,1))
+    // Only tiles with measured storeys need the second component. WebGL
+    // supplies zero for the missing y of a scalar vertex attribute.
+    if (this.courses.length) {
+      const data=new Float32Array(this.bases.length*2)
+      this.bases.forEach((y,i)=>{data[2*i]=y})
+      for(const [start,base,top,first,last] of this.courses) {
+        for(let i=start;i<start+6;i++) {
+          const t=(this.position[3*i+1]-base)/(top-base)
+          data[2*i+1]=1+first+t*(last-first)
+        }
+      }
+      geometry.setAttribute('baseY',new T.BufferAttribute(data,2))
+    } else if (this.bases.length) geometry.setAttribute('baseY',new T.Float32BufferAttribute(this.bases,1))
     geometry.computeVertexNormals()
     const mesh = new T.Mesh(geometry,material)
     mesh.receiveShadow = true
@@ -84,13 +97,14 @@ const facade = new T.MeshLambertMaterial({vertexColors:true})
 facade.onBeforeCompile = shader => {
   // The Lambert vNormal is in camera space. Classify the untransformed
   // faces so a high viewing angle cannot shift glazing onto a roof.
-  shader.vertexShader = 'attribute float baseY; varying vec3 local; varying float wall;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-    '#include <begin_vertex>\nlocal=position;local.y-=baseY;wall=1.-abs(normal.y);')
-  shader.fragmentShader = 'varying vec3 local; varying float wall;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+  const varyings='varying vec3 local; varying float wall; varying float course;\n'
+  shader.vertexShader = 'attribute vec2 baseY; '+varyings+shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nlocal=position;local.y-=baseY.x;course=baseY.y;wall=1.-abs(normal.y);')
+  shader.fragmentShader = varyings+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     if(wall>0.5) {
-      float high = smoothstep(4.,18.,local.y);
-      float floorY = local.y/3.2;
+      float floorY = course>0. ? course-1. : local.y/3.2;
+      float high = course>0. ? smoothstep(0.,.75,floorY) : smoothstep(4.,18.,local.y);
       float bands = smoothstep(.14,.2,fract(floorY))*(1.-smoothstep(.83,.9,fract(floorY)));
       float glass = mix(bands,.67,smoothstep(.16,.44,length(vec2(dFdx(floorY),dFdy(floorY)))));
       diffuseColor.rgb *= mix(vec3(1.),vec3(.29,.56,.68),glass*high);
@@ -313,6 +327,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       const datum=(high+low)/2
       const children=[]
       for(const [id,height,source,minimum,caps,walls] of shells) {
+        const levels=parts.storeys[id]
         blocks.tint(palette[Number(id.slice(1))%palette.length])
         // Triangulate the coordinates that reach the GPU. At Condado
         // Gardens float32 rounding flips a nearly collinear roof triangle.
@@ -322,10 +337,18 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
         }
         for(const [a,b,c,d,from,to] of walls) {
           const y=from ? datum+from : low<1 ? -2 : low-.35
+          if(levels) {
+            // At a tagged terrace start the visible shaft above the podium
+            // courses. Counts are mapped, uniform spacing is illustrative.
+            const lower=shells.find(([ref,h])=>h===from && parts.storeys[ref])
+            const first=lower ? parts.storeys[lower[0]] : from*levels/height
+            const start=blocks.position.length/3
+            blocks.courses.push([start,y,datum+to,first,levels])
+          }
           blocks.quad([a,y,b],[a,datum+to,b],[c,datum+to,d],[c,y,d])
         }
         while(blocks.bases.length<blocks.position.length/3) blocks.bases.push(datum)
-        children.push({end:blocks.position.length/9,ref:id,h:height,source,minimum,parent:ref})
+        children.push({end:blocks.position.length/9,ref:id,h:height,source,minimum,parent:ref,levels})
       }
       blocks.records.push({end:blocks.position.length/9,ref,h,source,children})
       continue

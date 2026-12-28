@@ -562,19 +562,20 @@ or a district photo. [Rebuild and evidence](SKYLINE.md).
 
 ### Next batches
 
-1. Keep the central and eastern skyline priority. Revisit Ocean Sky
-   w1340173419 and the Santa María cluster when open, site-specific
-   evidence is available. Continue auditing adjacent towers with verified
-   individual sources. Avoid duplicating the mapped tower and podium
-   layers. Preserve the other high-rise street and bay comparisons.
-   No unverified alternative datasets or inferred neighborhood heights.
-2. Retain the historic core and both Canal banks. Check H2 San Francisco
-   de Asís w157401241 with its eastern wing beside the Teatro and
-   Palacio. Check Z3 Pedro Miguel w472165622 and w472165625 with the
-   lock gates. Establish open evidence for levels and bank access first.
-3. Continue the six-region rechecks. Keep previous references on hold
-   until individually reviewed. Revisit the loading trial only if cold
-   startup, memory and frame costs improve without coverage regressions.
+1. Prioritize the eastern skyline when a verified site reference adds
+   information. The owner is checking Ocean Sky w1340173419. Preserve
+   its mapped 45-level shaft and eight-level podium while waiting.
+   Keep Santa María east w960755372 unnamed. Check adjacent blocks in
+   all six skyline districts for missed parts, overlaps and setbacks.
+2. Recheck both banks between Pedro Miguel and Miraflores, including
+   public access and changes in grade. Keep static water levels marked
+   illustrative. H2 San Francisco de Asís and the Z3 Pedro Miguel
+   chambers shipped in 18. Continue with adjacent San Felipe blocks
+   and the five remaining procedural neighbours at Panamá Viejo.
+3. Continue the six-region and terrain rechecks with the pinned DSM.
+   The owner is checking alternative terrain data. Keep unresolved
+   evidence on hold. Revisit adaptive loading only if startup, memory
+   and frame costs improve without coverage regressions.
 
 ### Standing terrain track · checkpoint 16
 
@@ -615,11 +616,6 @@ Paitilla or Santa María east. Keep the earlier geometry there. Hold
 Waters on the Bay for better site identification. Do not transfer
 photographic details between neighbouring buildings.
 
-Next up are H2 San Francisco de Asís and the Z3 Pedro Miguel lock
-approaches and banks. Keep site-specific open evidence as the threshold
-for detailed modelling. Continue district rechecks and the terrain
-checks with the pinned base. See [the skyline notes](SKYLINE.md).
-
 ### 18 · Historic waterfront and Canal banks
 
 | Package | Bookmarks | What changed |
@@ -629,7 +625,14 @@ checks with the pinned base. See [the skyline notes](SKYLINE.md).
 
 Both are new editable Blender scenes. The existing elevation raster is
 unchanged. See the [integration and check record](TERRAIN.md#18--local-foundations).
-Next, recheck the transition between Pedro Miguel and Miraflores, both
-banks and public connections. Survey adjacent H2 blocks from open data.
-Keep unresolved skyline identifications and new terrain sources on hold
-until each has documented evidence and the required checks.
+
+### 19 · Santa María east and Panamá Viejo
+
+| Area | Bookmarks | Evidence and interpretation |
+| --- | --- | --- |
+| Santa María east, tile 4_-4 | #sky-santa · #sky-podium · #street-santa | At X 8331, Z −6617, w960755372 has 186 m and 53 levels. The surrounding r13200452 podium has 15 m and four levels. Preserve the shared cutout and show the counts on selection. Band spacing and finish are illustrative. No verified tower name or façade photograph. |
+| C4 Panamá Viejo, tile 1_-3 | #C4-torre · #C4-arcos | [Cathedral lookout](models/casco/viejotorre.md), a new Blender model replacing the procedural tower on w669457331. Estimated 30 m above a modeled 7.32 m grade. Mapped footprint and individually credited photo evidence. No camera geolocation. |
+
+See the [checks and remaining limits](SKYLINE.md#19--mapped-levels-and-the-cathedral-lookout)
+and [open source register](SOURCES.md#checkpoint-19). The active landmark
+count remains 61. The next work is tracked in [Next batches](#next-batches).
