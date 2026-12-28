@@ -21,6 +21,9 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Pacora and Cerro Azul** opens the [checkpoint 11 views](PACORA.md)
+of the eastern Panamericana, Las Garzas, Calle San Martín and the highlands.
+
 **Chagres and the north** opens the [checkpoint 10 views](NORTH.md)
 at the Transístmica and Autopista Panamá–Colón bridges, Cinta Norteña,
 Calzada Larga and a sample of the southern Lake Alajuela shore.
@@ -85,6 +88,8 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/worldcover.py
 .cache/venv/bin/python scripts/north.py
 .cache/venv/bin/python scripts/test_north.py
+.cache/venv/bin/python scripts/pacora.py
+.cache/venv/bin/python scripts/test_pacora.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
@@ -211,12 +216,13 @@ Map database and derived tiles © [OpenStreetMap contributors](https://www.opens
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
+`public/pacora.json`, `public/pacora/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.
 
-Northern canopy estimates combine OSM woodland with the tree class in
+Northern and eastern canopy estimates combine OSM woodland with the tree class in
 Zanaga et al., [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.

@@ -41,12 +41,12 @@ def split_tail(line,ref,width,tiles):
         start=end
 
 
-def water_levels(meta):
+def water_levels(meta,sites=None):
     # Median interior GLO-30 samples on each of these mapped water
     # surfaces. Taper corrections over dry land and the outer boundary.
     raw=terrain()
     anchors=[]
-    for x,z,level,radius in [(-14579,-24658,26,480),(-11697,-25922,26,420),(-5250,-25190,72.5,880)]:
+    for x,z,level,radius in sites or [(-14579,-24658,26,480),(-11697,-25922,26,420),(-5250,-25190,72.5,880)]:
         area=Point(x,z).buffer(radius)
         shapes=[]
         for t in meta['tiles']:

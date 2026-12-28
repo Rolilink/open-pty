@@ -84,5 +84,23 @@
     "groundM": 25, "heightM": 12.05, "heightBasis": "Model estimate", "bridge": true,
     "replaces": [], "suppressedRoads": [299929521,299929522], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/299929521","https://www.openstreetmap.org/way/299929522","https://www.mapillary.com/app/?pKey=251862277954350"]
+  },
+  {
+    "id": "pacora", "name": "Carretera Panamericana · Río Pacora",
+    "native": "models/skyline/pacora.blend", "export": "models/skyline/pacora.glb",
+    "generator": "models/skyline/pacora.py", "exportOnlyInSource": [],
+    "lat": 9.101723356931673, "lon": -79.27739844680677, "x": 26678.165, "z": -14568.735,
+    "groundM": 6, "heightM": 8.4, "heightBasis": "Model estimate", "bridge": true,
+    "replaces": [], "suppressedRoads": [173470530,473924313,1454375273], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/173470530","https://www.openstreetmap.org/way/473924313","https://www.openstreetmap.org/way/1454375273","https://www.mapillary.com/app/?pKey=998453264954477"]
+  },
+  {
+    "id": "senora", "name": "Carretera Panamericana · Río Señora",
+    "native": "models/casco/senora.blend", "export": "models/casco/senora.glb",
+    "generator": "models/casco/senora.py", "exportOnlyInSource": [],
+    "lat": 9.123397121183354, "lon": -79.22661880382296, "x": 32262.25, "z": -16965.875,
+    "groundM": 18, "heightM": 8.15, "heightBasis": "Model estimate", "bridge": true,
+    "replaces": [], "suppressedRoads": [603137820], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/603137820","https://www.mapillary.com/app/?pKey=845165569691620"]
   }
 ]

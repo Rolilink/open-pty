@@ -15,21 +15,26 @@ def polygon(rings):
 
 
 class NorthernChecks(unittest.TestCase):
+    region='north'
+    cache=CACHE
+    frame=None
+    count=27481
+
     def test_cover_and_clearance(self):
-        data=json.loads((OUT.parent/'north.json').read_text())
+        data=json.loads((OUT.parent/(self.region+'.json')).read_text())
         self.assertEqual(data['cover'],SOURCE)
-        sha,rows=json.loads(CACHE.read_text())
+        sha,rows=json.loads(self.cache.read_text())
         self.assertEqual(sha,data['source']['sha256'])
         wood=data['wood']
         trees=[]
         for key,count in wood['tiles'].items():
-            tile=json.loads((OUT.parent/'north'/(key+'.json')).read_text())
+            tile=json.loads((OUT.parent/self.region/(key+'.json')).read_text())
             self.assertEqual(len(tile),count)
             self.assertTrue(all(key==f'{x//SIZE}_{z//SIZE}' for x,z,r,h in tile))
             trees.extend(tile)
         x,z,r,h=np.array(trees).T
         self.assertEqual(len(set(zip(x,z))),len(trees))
-        self.assertEqual(len(trees),27481)
+        self.assertEqual(len(trees),self.count)
         self.assertTrue(np.all((r>=35)&(r<=59)&(h>r)))
         axes=points(x,z)
         index=STRtree(axes)
@@ -40,7 +45,7 @@ class NorthernChecks(unittest.TestCase):
                 gaps=distance(g,axes[near])-r[near]/10-width/2
                 self.assertGreaterEqual(gaps.min(),0)
 
-        trees=tree_cover()
+        trees=tree_cover(self.frame)
         osm=unary_union([from_wkb(g) for kind,ref,g in rows if kind=='wood' and ref in wood['sources']])
         allowed=osm.union(trees)
         self.assertTrue(np.all(contains_xy(allowed,x,z)))
@@ -49,9 +54,10 @@ class NorthernChecks(unittest.TestCase):
         for kind,ref,g in rows:
             if kind=='clear':
                 clear(from_wkb(g))
-        clear(LineString(data['stream']['points']),data['stream']['width'])
+        for stream in [data['stream']] if 'stream' in data else data['streams'].values():
+            clear(LineString(stream['points']),stream['width']+6)
         for way in data['ways']:
-            clear(LineString([(u,v) for u,_,v in way['points']]),way['deckWidth'])
+            clear(LineString([(u,v) for u,_,v in way['points']]),way.get('deckWidth',way['width']))
         for tile in json.loads((OUT/'manifest.json').read_text())['tiles']:
             content=json.loads((OUT/tile['file']).read_text())
             for _,width,_,path in content['roads']:
@@ -65,8 +71,10 @@ class NorthernChecks(unittest.TestCase):
                 clear(LineString(path) if width else polygon(path),width)
 
     def test_no_ownership_collisions(self):
-        keys=set(json.loads((OUT.parent/'north.json').read_text())['wood']['tiles'])
-        for name,k in [('west','wood'),('crossings','wood'),('centenario','forest')]:
+        keys=set(json.loads((OUT.parent/(self.region+'.json')).read_text())['wood']['tiles'])
+        for name,k in [('north','wood'),('pacora','wood'),('west','wood'),('crossings','wood'),('centenario','forest')]:
+            if name==self.region:
+                continue
             prior=json.loads((OUT.parent/(name+'.json')).read_text())
             self.assertTrue(keys.isdisjoint(prior[k]['tiles']))
 

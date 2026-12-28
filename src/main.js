@@ -74,21 +74,24 @@ const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const route=await (await fetch('/centenario.json')).json()
 const roadwayY=driveHeight(route)
 const crossings=await (await fetch('/crossings.json')).json()
-const [west,east,north]=await Promise.all(['west','east','north'].map(name=>
+const [west,east,north,pacora]=await Promise.all(['west','east','north','pacora'].map(name=>
   fetch('/'+name+'.json').then(response=>response.json())))
 // The existing Terminal 2 mesh owns its covered departure curb.
 bridgeRoads.add(883757255)
 const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
-const lasLajas=channel(north.stream)
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties,...north.waterLevels]),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,lasLajas])
+const streams={'-1_-7':channel(north.stream)}
+for(const [tile,river] of Object.entries(pacora.streams)) streams[tile]=channel(river)
+const hillside=new Set(pacora.slopes.ways)
+const paths=new Map(pacora.walks.map(w=>[w.id,w]))
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties,...north.waterLevels,...pacora.waterLevels,...pacora.slopes.anchors]),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,...pacora.ways,...Object.values(streams)])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
-for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways]) {
+for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways,...pacora.ways]) {
   bridgeRoads.add(w.id)
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
   w.elevation=elevation
 }
-scene.add(buildRoad(T,north.ways))
+scene.add(buildRoad(T,north.ways),buildRoad(T,pacora.ways))
 scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
@@ -164,6 +167,19 @@ const crossingViews = [
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
+const pacoraViews=[
+  ['E4-pacora','Panamericana · Río Pacora',26678.3,-14565.6,176,17,29,12],
+  ['E4-path','Río Pacora · Footway',26680,-14560,75,113,5,13.2],
+  ['E4-west','Río Pacora · West bank',26620,-14547,85,-65,14,12],
+  ['E4-east','Río Pacora · East bank',26729,-14595,97,114,14,13],
+  ['E4-senora','Panamericana · Río Señora',32262.25,-16965.88,103,146,29,24],
+  ['E4-asphalt','Río Señora · Approach',32262.25,-16965.88,78,-65,6.5,25.5],
+  ['E4-garzas','Las Garzas',29401,-16370,406,127,42],
+  ['E4-cabobre','Calle San Martín · Río Cabobre',24980,-20150,139,60,29,42],
+  ['E4-foot','Cerro Azul · Foothills',13771,-18722,575,132,41],
+  ['E4-azul','Cerro Azul · Highlands',12322,-23644,810,171,34],
+  ['E4-altos','Altos de Cerro Azul',13036,-27683,715,91,41]
+]
 const northViews=[
   ['N3-older','Transístmica · Chagres',-11696.58,-25921.8,284,109,28,32],
   ['N3-south','Transístmica · South bank',-11704,-25827,126,-176,9,34],
@@ -225,7 +241,7 @@ const eastViews=[
   ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
 ]
 const fieldViews = [
-  ...tour,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
+  ...tour,...pacoraViews,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -289,12 +305,14 @@ function updateTiles() {
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
     const key=t.x+'_'+t.z
-    const folder=north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
+    const folder=pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
     const wood=folder ? fetch('/'+folder+'/'+t.file).then(r=>r.json()) : null
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
-      if(key==='-1_-7') data.channel=lasLajas
-      data.tails=north.tails[t.x+'_'+t.z]
+      data.channel=streams[key]
+      data.paths=paths
+      data.hillside=hillside
+      data.tails=north.tails[key] || pacora.tails[key]
       data.verges=route.forest.verges[t.x+'_'+t.z]
       const extra=crossings.wood.tiles[t.x+'_'+t.z] || west.wood.tiles[t.x+'_'+t.z]
       if(extra) trees=trees?trees.concat(extra):extra
@@ -422,7 +440,7 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
-  if(northViews.includes(row) || /^N[234](?:-|$)/.test(id)) {
+  if(pacoraViews.includes(row) || northViews.includes(row) || /^N[234](?:-|$)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Tree cover estimated · ESA WorldCover 2021 and OSM'
   }
@@ -442,6 +460,11 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && id==='E4-pacora') move(x,z,323,rad(139),rad(35),immediate)
+  else if(portrait && pacoraViews.includes(row)) {
+    const factor=({'E4-asphalt':1,'E4-path':1,'E4-cabobre':1.65,'E4-senora':1.8})[id]??1.23
+    move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  }
   else if(portrait && northViews.includes(row)) {
     if(id==='N3-pair') return move(x,z,699,rad(39),rad(34),immediate)
     if(id==='N3-older') return move(x,z,452,rad(140),rad(28),immediate)
@@ -573,13 +596,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for(const [label,rows] of [['Panama City tour',tour],['Chagres and the north',northViews],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+for(const [label,rows] of [['Panama City tour',tour],['Pacora and Cerro Azul',pacoraViews],['Chagres and the north',northViews],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
   const group=document.createElement('optgroup')
   group.label=label
   for(const [code,name] of rows) group.append(new Option(name,code))
   $('#areas').append(group)
 }
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+northViews.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+pacoraViews.length+northViews.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -662,7 +685,7 @@ $('#info').onclick = ()=>details('Map guide',[
   'Eastern roads follow OSM. Airport service decks are for context only. Megapolis uses its OSM height tag. Other Blender heights are estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
-  'Northern canopy estimates supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
+  'Northern and eastern canopy estimates supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
   north.cover.credit,
   grid.credit
 ],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/',north.cover.doi,north.cover.license])

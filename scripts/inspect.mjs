@@ -5,7 +5,11 @@ import assert from 'node:assert/strict'
 const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
+// The legacy landmark set is fixed during incremental Blender additions.
+const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).length
 const cards={
+  'E4-pacora':[.5,/Río Pacora.*Model estimate.*w173470530/],
+  'E4-senora':[.5,/Río Señora.*Model estimate.*w603137820/],
   'N3-older':[.5,/Transístmica.*Model estimate.*w177689218/],
   'N3-pair':[.5,/Autopista Panamá.*Model estimate.*w299929521/],
   'S3-andes':[.5,/Los Andes.*Model estimate/],
@@ -97,10 +101,10 @@ try {
       assert.equal(await options.count(),15)
       await page.selectOption('#areas','Carew-park')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Rod Carew.*49 landmarks/)
+      assert.match(await page.locator('#status').textContent(),new RegExp('Rod Carew.*'+landmarkCount+' landmarks'))
       await page.selectOption('#areas','C4-estuary')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Río Abajo.*49 landmarks/)
+      assert.match(await page.locator('#status').textContent(),new RegExp('Río Abajo.*'+landmarkCount+' landmarks'))
       assert.deepEqual(errors,[])
       console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }

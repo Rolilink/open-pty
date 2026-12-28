@@ -16,7 +16,7 @@ const lasLajas=channel(stream)
 const raw=makeTerrain(read('public/relief/grid.json'),readFileSync('public/relief/heights.bin').buffer,waterLevels)
 const ground=cutTerrain(raw,[...ways,lasLajas])
 const models=new Map()
-for(const m of nativeSites().filter(m=>m.bridge)) {
+for(const m of nativeSites().filter(m=>m.bridge && data.ends.some(([id])=>m.suppressedRoads.includes(id)))) {
   const b=readFileSync(m.export)
   const o=await loadSite(m,b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength))
   o.position.set(m.x,m.groundM,m.z)

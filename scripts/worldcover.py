@@ -22,19 +22,32 @@ SOURCE=dict(
 )
 
 
-def tree_cover():
+def tree_cover(frame=None):
     if sha256(FILE.read_bytes()).hexdigest()!=SOURCE['sha256']:
         raise ValueError('Check WorldCover input version')
     with rasterio.open(FILE) as src:
         assert src.crs.to_epsg()==4326 and src.shape==(36000,36000)
-        # Only the northern work area. The native affine transform
+        # Default to the northern work area. The native affine transform
         # maps pixel corners to longitude and latitude.
         win=Window.from_slices((33100,35100),(15600,18100))
-        t=src.window_transform(win)
-        local=rasterio.Affine(t.a*EAST,0,(t.c-LON)*EAST,0,-t.e*NORTH,(LAT-t.f)*NORTH)
-        mask=src.read(1,window=win)==10
-        return unary_union([shape(g) for g,v in features.shapes(mask.astype('uint8'),mask=mask,transform=local)
-                            if v==1])
+        if frame is not None:
+            # Clip to individual sample bounds before vectorizing dense forest.
+            from shapely import get_parts
+            from rasterio.features import geometry_window
+            from shapely.affinity import affine_transform
+            def read(g):
+                ll=affine_transform(g,[1/EAST,0,0,-1/NORTH,LON,LAT])
+                return polygons(src,geometry_window(src,[ll],pad_x=1,pad_y=1)).intersection(g)
+            return unary_union([read(g) for g in get_parts(frame)])
+        return polygons(src,win)
+
+
+def polygons(src,win):
+    t=src.window_transform(win)
+    local=rasterio.Affine(t.a*EAST,0,(t.c-LON)*EAST,0,-t.e*NORTH,(LAT-t.f)*NORTH)
+    mask=src.read(1,window=win)==10
+    return unary_union([shape(g) for g,v in features.shapes(mask.astype('uint8'),mask=mask,transform=local)
+                        if v==1])
 
 
 if __name__=='__main__':

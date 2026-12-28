@@ -119,6 +119,39 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   }
   for (const [id,width,bridge,points] of data.roads) {
     if (bridges.has(id)) continue
+    if(data.hillside?.has(id)) {
+      // Keep cross slopes and subdivide through the 50 m triangle seams.
+      site.tint(0xb4ab96)
+      site.street(points,width+.9,.29,elevation,.08,true)
+      site.tint(0x898782)
+      site.street(points,width,.37,elevation,.085,true)
+      continue
+    }
+    if(data.paths?.has(id)) {
+      // The native slab includes the skewed corner triangles that
+      // connect each 2 m path to the footway and the road shoulder.
+      const {points:[[x,z],[u,v]],axis:[[a,b],[c,d]],top,deckAtStart}=data.paths.get(id)
+      const dx=u-x,dz=v-z,len=Math.hypot(dx,dz)
+      const roadLength=Math.hypot(c-a,d-b)
+      const lateral=(X,Z)=>((Z-b)*(c-a)-(X-a)*(d-b))/roadLength
+      const edge=(t,side,drop=0)=>{
+        const s=side*width/2/len
+        const X=x-s*dz,Z=z+s*dx
+        const r=lateral(X,Z)
+        const toe=(3.89-r)/(lateral(X+dx,Z+dz)-r)
+        const atDeck=deckAtStart ? t===0 : t===1
+        const f=atDeck?t:toe
+        return [X+f*dx,top-(atDeck?0:.12)-drop,Z+f*dz]
+      }
+      site.tint(0xc3bcad)
+      site.quad(edge(0,1),edge(1,1),edge(1,-1),edge(0,-1))
+      site.tint(0x817768)
+      for(const side of [-1,1]) {
+        const t=side===1?0:1
+        site.quad(edge(t,side),edge(t,side,1.3),edge(1-t,side,1.3),edge(1-t,side))
+      }
+      continue
+    }
     // At Gonzalillo both road ends are already near deck elevation.
     // Match their lift and add a shallow estimated crown over the span.
     const roadGround=streetLevel(id,localRoad(id,elevation))

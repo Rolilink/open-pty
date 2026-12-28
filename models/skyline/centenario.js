@@ -42,7 +42,7 @@ function prepare(ways) {
     }
     if (rows.length < 2) continue
     if (Number.isFinite(id)) seen.add(id)
-    const road = {id, rows, deckAtStart:way.deckAtStart, deckAxis:way.deckAxis, deckWidth:way.deckWidth, length:rows.at(-1).s, half:way.width/2,
+    const road = {id, rows, whiteEdges:way.whiteEdges, deckAtStart:way.deckAtStart, deckAxis:way.deckAxis, deckWidth:way.deckWidth, length:rows.at(-1).s, half:way.width/2,
       lanes:Math.max(1,Math.min(10,Math.round(way.lanes) || 1)),piers:way.piers,openRail:way.openRail,
       bridge:!!way.bridge, tunnel:!!way.tunnel, one:way.oneway !== false,
       elevation:typeof way.elevation === 'function' ? way.elevation : null,
@@ -243,7 +243,7 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       ([49933119,152178380,82220751].includes(road.id) && a.s<45)
     sweep(a,b,edges,merge
       ? [shadow,pavement,pavement,pavement,pavement,pavement,pavement,shadow]
-      : [shadow,shoulder,road.one && !road.deckWidth ? amber : white,pavement,pavement,white,shoulder,shadow])
+      : [shadow,shoulder,road.one && !road.deckWidth && !road.whiteEdges ? amber : white,pavement,pavement,white,shoulder,shadow])
     if (!road.bridge && !road.tunnel) {
       skirt(road,a,b,-1)
       skirt(road,a,b,1)

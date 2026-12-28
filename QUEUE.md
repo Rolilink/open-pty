@@ -265,6 +265,26 @@ three detail levels on both viewports. The regression pass covered
 All 206 Node and 15 Python tests passed. Opus 5.6 and Fable 5.2 cleared
 publication after the credit, marking, bank and detail-level rechecks.
 
+### 11 · Eastern river crossings and highlands
+
+Checkpoint 10 is on main at [6d1b416](https://github.com/Rolilink/open-pty/commit/6d1b416f607c91bfe84887a95a5765ab28f50292).
+The [E4 evidence and rebuild](PACORA.md) cover two new editable Blender
+scenes and a generic Calle San Martín span. Pacora, the two Panamericana
+crossings, Las Garzas and the three highland locations remain distinct.
+All four terrain samples fit inside the original regional bounds.
+The adjusted Cerro Azul peak is still about 30% and needs field evidence.
+The [native ledger](models/native.json) now lists eleven assets.
+
+All 224 Node and 17 Python tests passed, with geometry checks across
+768 base tiles. Chrome covered 28 E4 frames and four bridge picks,
+46 regression views, 32 homepage captures and three levels on six sites
+at desktop and emulated phone sizes. The phone zoom trial recorded
+21.6 ms p95 CPU submission. Physical device and GPU costs are unknown.
+Opus 5.6 and Fable 5.2 cleared the release after both Pacora footway
+landings were cut back to the shoulders, the approach stripes were
+aligned and the portrait view was reframed. A new regression samples
+8,018 positions across the two pedestrian links.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -304,7 +324,7 @@ replacement IDs, sources and declared heights.
 | N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | Cinta Norteña w858710466 and Río Las Lajas | Very few mapped buildings at Calle Gonzalillo |
 | N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | Supplemental Chagres w177689218 and w299929521/522 | Very few buildings, Colón boundary and slopes |
 | N4 | [Caimitillo](https://www.openstreetmap.org/#map=17/9.16104/-79.54192) | 127 | 0 / 0 / 321 | Calzada Larga w1257919934 and separate lake sample | Seasonal shoreline and forest limits |
-| E4 | [Pacora](https://www.openstreetmap.org/#map=17/9.08298/-79.29037) | 272 | 6 / 2494 / 4 | — | Pacora river, Las Garzas and Cerro Azul slopes |
+| E4 | [Pacora](https://www.openstreetmap.org/#map=17/9.08298/-79.29037) | 272 | 6 / 2494 / 4 | Panamericana w173470530/473924313, w1454375273 and w603137820, Cabobre w147076695 | Las Garzas housing and Cerro Azul grades |
 
 ### Reviews and publication
 
@@ -425,6 +445,15 @@ aggregate requested gzip bytes by 61% at 500 m. Median requests rose
 from three to seven. These are payload estimates. Check actual loading
 before expanding the pilot.
 
+The owner's separate Mac mini checkpoint 07 archive also measured 3D
+membership. Godot 4.7.2 and Three r188 loaded the same 1,517 GLBs
+with 8,339,777 triangles and 14,192,007 vertices. Maximum world bounds
+difference was 0.84 mm. At 500 m over 72 cameras, selection saved
+34.8% of compressed bytes and 32.2% of triangles. Keep Tocumen airport
+(3.86 MB either way) and Puente Centenario (2.91 MB either way) as
+zero-savings controls. This comparison uses the owner's checkpoint 07
+archive. It establishes neither runtime gains nor parity for later models.
+
 1. Recursively try 1 km, 500 m and 250 m cells at those thresholds.
    Store each whole feature once by stable ID. Index padded bounds across
    every intersected cell. Retain WGS84 anchors, local metres and the
@@ -443,13 +472,10 @@ before expanding the pilot.
 
 ### Next batches
 
-1. Batch 11, E4. Inspect the Pacora river and Las Garzas approaches.
-   Check the Cerro Azul slopes and coverage boundary separately. Keep the
-   supplemental pin distinct from Pacora and document remaining gaps.
-2. Finish C1–C3 ramp connections, canopy checks, Juan Rivera Reyes
+1. Batch 12. Finish C1–C3 ramp connections, canopy checks, Juan Rivera Reyes
    w179183837 and Juan Pablo II. Recheck the S3 south approach.
-3. Run the bounded adaptive pilot above independently of production.
+2. Run the bounded adaptive pilot above independently of production.
    Include the C3 Line 1 high triangle count and growing native bakes.
-4. Revisit historic core and both Canal banks for missing details above.
+3. Revisit historic core and both Canal banks for missing details above.
    Every package still needs individual reference comparisons at the
    overview and both road axes. Recheck changes on both viewport sizes.
