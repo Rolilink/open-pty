@@ -172,6 +172,31 @@ Opus 5.6 and Fable 5.2 cleared the recheck after the Norte roof and
 camera corrections. The mobile gate view leaves foreground space to
 keep both towers visible. The tidal channel retains angular edges.
 
+### 07 · Don Bosco, Tocumen airport and 24 de Diciembre
+
+Checkpoint 06 was published at
+[f4d7de7](https://github.com/Rolilink/open-pty/commit/f4d7de7a0b54ecd211f2b98f00f7fa538869a00a).
+See [east-side evidence and rebuild](EAST.md), [directed approaches](east.json)
+and the [native asset ledger](models/native.json). The six regions, 24 samples
+and 768 source tiles are unchanged. See the loading pilot below.
+
+| Package | Added and tested | Remaining |
+| --- | --- | --- |
+| E2 | Don Bosco station and entrances, Domingo Díaz decks over the roundabout and the Corredor interchange | Pedregal approaches, street trees, roof and sidewalk detail |
+| E3 | T1 and connection to T2, departure curbs, ITSE and airport track, eastern Sur ramps, Panamericana, 24 de Diciembre station and both stairs | Airport approaches beyond the checks, ground-floor detail, sparse building outlines in the suburb |
+| Tour | F&F Tower, JW Marriott, Catedral, Américas and Centenario selected by OSM way, clicked on desktop and tapped in phone emulation | Additional district stops after site reviews |
+
+All 157 Node checks passed, including the six traces, two rail envelopes,
+four terminal ramp ties, road grade bounds, native silhouette comparison
+and deck versus structure height. Blender 5.3.1 reopened all three
+authoring scenes and reimported each export. Seven street-level
+observations are credited in EAST.md. Access levels, road profiles,
+heights and finishes remain estimates. Testing used local Chrome.
+The 12 Python regressions passed and the base check covered 768 tiles.
+Opus 5.6 and Fable 5.2 cleared publication after the native privacy scan,
+platform and portrait framing fixes. Use the separate access views to
+see the stair ends cropped in the two station close-ups on phones.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -201,8 +226,8 @@ replacement IDs, sources and declared heights.
 | Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785, [corridor](CENTENARIO.md) | Gamboa road, Summit and deck elevations |
 | C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks and two loop roads | Other interchanges and El Dorado |
 | C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón, Santo Domingo, lower Río Abajo and Sur viaducts | Riverbank continuity and missing ruins |
-| E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | — | Line 2 viaducts and Pedregal access |
-| E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T2 w553554329 + annex w1311648675 | T1 details and airport Metro branch |
+| E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | Don Bosco w684874791 and covered crossing | Pedregal access and sidewalks |
+| E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T1 r17981614, T2 w553554329 + annex w1311648675, 24 de Diciembre w684868238 | Airport spur and station approaches, Nuevo Tocumen |
 | S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | San Miguelito w581769337 and r19661996 | Hillside access and interchange levels |
 | S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | — | Sparse housing, stairs and grades |
 | S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | — | Line 1 stations and hillside blocks |
@@ -318,11 +343,43 @@ No imagery or viewer tiles are included.
   shows elevated rail and pedestrian stairs on piers near Villa Zaita.
   The station model now includes these features.
 
+### Adaptive loading pilot after 07
+
+Keep the six regions and 24 work areas as editorial groups. Test a separate
+asset index on a dense downtown parent, a station district, an adjacent
+sparse parent and a long road across their boundaries. Keep the original
+grid, terrain sampling, URLs and default homepage in production during the pilot.
+
+The owner's prototype used 768 tiles and 72 cameras. Splitting 62 parents
+above 64 KiB of raw streets and footprints or 256 footprints reduced
+aggregate requested gzip bytes by 61% at 500 m. Median requests rose
+from three to seven. These are payload estimates. Check actual loading
+before expanding the pilot.
+
+1. Recursively try 1 km, 500 m and 250 m cells at those thresholds.
+   Store each whole feature once by stable ID. Index padded bounds across
+   every intersected cell. Retain WGS84 anchors, local metres and the
+   same Blender and GLB asset records for either engine.
+2. Start with two concurrent requests, nearest visible cells first,
+   one mesh upload per frame and a byte-bounded LRU cache. Cancel stale
+   requests, ignore stale completions and keep a coarse parent visible
+   until replacement coverage is ready. Exercise failure and retry.
+3. Compare IDs with the unsplit baseline at edges, corners and negative
+   coordinates. Check terrain, curbs, crossing roads, landmark ownership
+   and taps. Test rapid reversals, cold and warm cache and zoom thresholds.
+4. Compare 72 stops at 500 m plus the homepage on desktop and emulated
+   phone. Record bytes, requests, memory, time to first useful frame,
+   p95 frame work and missed frames. Require continuous coverage and no
+   homepage regression before proposing any wider change.
+
 ### Next batches
 
-1. Batch 07, E2–E3. Check eastern Corredor Sur access, Tocumen T1,
-   airport Metro branch and the connection to T2. Then close the western
-   Sur tunnel gaps w26488072 and w386415590 and revisit C3 interchanges.
+1. Batch 08, western Sur tunnel gaps w26488072 and w386415590,
+   then remaining C3 interchanges. Check portals, grade and access before
+   treating the motorway as continuous in 3D. Bring adjoining blocks into
+   the work with mapped paths, locally observed sidewalk and roof details.
+   Keep glass, painted surfaces, concrete and metal distinct in the next
+   Blender exports. Check draw and transfer costs on both viewports.
 2. S1–S4 and N1. Compare elevated transit profiles to street references,
    preserve grade separation and verify station access.
 3. N2–N4 and E4. Follow both Colón approaches and inspect hills, shoreline

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "diciembre", "name": "24 de Diciembre",
+    "native": "models/diciembre/station.blend", "export": "models/diciembre/station.glb",
+    "generator": "models/diciembre/station.py", "exportOnlyInSource": [],
+    "lat": 9.1033809821, "lon": -79.3709649258, "x": 16388.94, "z": -14752.07,
+    "groundM": 24.72, "heightM": 22.83, "pad": [151, 243], "station": true,
+    "replaces": ["w684868238","w1324874842","w1324874844","w1324874845"],
+    "suppressedRoads": [1324874839,1324874840,1324874843],
+    "sources": ["https://www.openstreetmap.org/way/684868238","https://www.openstreetmap.org/way/1324874839","https://www.mapillary.com/app/?pKey=970511538146032","https://www.mapillary.com/app/?pKey=1726844454519704"]
+  },
+  {
+    "id": "donbosco", "name": "Don Bosco",
+    "native": "models/casco/donbosco.blend", "export": "models/casco/donbosco.glb",
+    "generator": "models/casco/donbosco.py", "exportOnlyInSource": [],
+    "lat": 9.0631074, "lon": -79.4203761, "x": 10955.34, "z": -10297.77,
+    "groundM": 31.98, "heightM": 22.65, "pad": [135,235], "station": true,
+    "replaces": ["w684874791","w1324864534","w1324864535","w1324864536"],
+    "suppressedRoads": [1264154357,1324864531,1324864532,1264154355,1324864533],
+    "sources": ["https://www.openstreetmap.org/way/684874791","https://www.openstreetmap.org/way/1324864534","https://es.wikipedia.org/wiki/Don_Bosco_%28estaci%C3%B3n%29"]
+  },
+  {
+    "id": "t1", "name": "Aeropuerto Internacional de Tocumen · Terminal 1",
+    "native": "models/skyline/t1.blend", "export": "models/skyline/t1.glb",
+    "generator": "models/skyline/t1.py", "exportOnlyInSource": [],
+    "lat": 9.06808629, "lon": -79.38713736, "x": 14610.506, "z": -10848.442,
+    "groundM": 10.65, "heightM": 48.2, "pad": [510,630], "station": false,
+    "replaces": ["r17981614","w255540287","w255540289","w255540285","w255540290","w255540286","w309951624"],
+    "suppressedRoads": [885494031],
+    "sources": ["https://www.openstreetmap.org/relation/17981614","https://www.openstreetmap.org/way/255540287","https://commons.wikimedia.org/wiki/File:Fachada_Principal_-_Tocumen_Panama.JPG","https://commons.wikimedia.org/wiki/File:Muelle_Norte_-_Tocumen_Panama.JPG"]
+  }
+]

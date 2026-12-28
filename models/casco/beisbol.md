@@ -82,7 +82,7 @@ the stadium perimeter and no internal holes. With the local terrain,
 stadium pads and road cuts, ground samples at all vertices were level at
 68.38 m. This sampled value stays in the viewer.
 
-Use the following integrated views in Explore districts. Each targets
+Use the following integrated views in City tour & districts. Each targets
 X −2794, Z −7914 on the level pad. The final column gives the camera
 distance at 390 × 844. Distances are in metres.
 

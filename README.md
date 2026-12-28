@@ -9,12 +9,29 @@ or use two to orbit and pinch. Select a building for its height basis and
 source. The compass faces north on click. The scale approximates horizontal
 distance at the camera target.
 
+Open **City tour & districts → Panama City tour** to visit five sights
+in order. The links use stable OSM way IDs. Click the tower, façade or
+deck to inspect its height basis and source.
+
+| Stop | Direct link |
+| --- | --- |
+| F&F Tower | `/#w383703904` |
+| JW Marriott Panama | `/#w886544488` |
+| Catedral Basílica | `/#w140348509` |
+| Puente de las Américas | `/#w147612377` |
+| Puente Centenario | `/#w147612785` |
+
+**Eastern Metro and airport** opens the [checkpoint 07 views](EAST.md)
+including Don Bosco, 24 de Diciembre, Tocumen Terminal 1, its T2 connection
+and Corredor Sur access. The [native asset ledger](models/native.json)
+gives Blender and GLB paths, anchors, heights and footprint ownership.
+
 Select **Vía Centenario** to follow the road from Arraiján Centro into
 Panamá. Choose La Paz for the through overpass or Tumba Muerto for the
 actual interchange ramps. Both directions have a road view, an overview
 and a distance slider. See [corridor bookmarks and evidence](CENTENARIO.md).
 
-Open **Explore districts → Stadiums and crossings** to see the two
+Open **City tour & districts → Stadiums and crossings** to see the two
 stadiums, the lower Río Abajo, the Corredor Sur viaduct and an interchange
 on Corredor Norte. [Coverage, sources and view IDs](CORREDORES.md)
 distinguish the detailed sections from the full motorway traces.
@@ -51,6 +68,7 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/routes.py
 .cache/venv/bin/python scripts/centenario.py
 .cache/venv/bin/python scripts/corredores.py
+.cache/venv/bin/python scripts/east.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
@@ -96,7 +114,7 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
 
 ## Terrain and Canal crossings
 
-Use **Explore districts** for the package overviews, two road-axis views
+Use **City tour & districts** for the package overviews, two road-axis views
 per sample, and special inspections. Open a direct link with
 `/#Z2-deck`, `/#Z4-channel`, `/#S4-1` or `/#view-8`. For the full inspection
 run `npm run build`, then `npm run preview -- --port 4178 --strictPort`.
@@ -137,7 +155,7 @@ and [Panamá Viejo](models/viejo/README.md).
 
 ## Metro
 
-Visit `/#S1-transfer`, `/#S1-viaduct` and `/#N1-station` for the two
+Visit `/#S1-transfer`, `/#S1-viaduct` and `/#N1-station` for the first two
 custom sites. The [San Miguelito](models/skyline/station.md) and
 [Villa Zaita](models/casco/station.md) notes credit the reference material.
 Run `node scripts/inspect.mjs S1-transfer S1-viaduct N1-station S1-1 N1-1
@@ -149,7 +167,7 @@ omits tunnels and negative layers. It marks subway ways tagged as bridges
 for elevation. [The renderer](src/metro.js) shares heights at coincident
 vertices, smooths terrain samples and limits modeled grades to 4.5% by
 raising low points. Line 1 crosses the lower yard at San Miguelito.
-The two station pads use estimated rail tops 12 m above local grade,
+The four station pads use estimated rail tops 12 m above local grade,
 increasing to 19 m for Line 1 at San Miguelito. Decks are 3.35 m wide
 per track. Nearby parallel tracks can share a pier. The nominal spacing
 is 32 m, with cuts and junctions affecting the intervals. If a generated
@@ -157,8 +175,8 @@ shaft overlaps a same-tile road at least 4 m wide, the viewer shifts it,
 spans the street or omits that support. The check uses estimated road
 widths. It omits footpaths, crossing traffic and neighboring tile geometry.
 
-The 21 additional platform and roof outlines use station building
-polygons crossed by both tracks. The Pedregal roof retains its OSM
+The 20 additional platform and roof outlines use station building
+polygons intersecting the guideways, including the single-track airport terminus. The Pedregal roof retains its OSM
 15 m height tag. Its estimated track is 8.2 m above local grade with a
 245 m transition. Elsewhere the renderer adds the level or type estimate
 and 2.1 m for the roof assembly above the estimated guideway.
@@ -177,6 +195,7 @@ Map database and derived tiles © [OpenStreetMap contributors](https://www.opens
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
+`public/east.json`, `east.json`, `models/native.json`,
 `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

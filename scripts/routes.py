@@ -21,7 +21,8 @@ def public(t):
 
 
 class Network:
-    def __init__(self):
+    def __init__(self,bounds=(-79.74,8.89,-79.51,9.16)):
+        west,south,east,north=bounds
         self.edges=defaultdict(list)
         self.nodes={}
         self.ways={}
@@ -52,7 +53,7 @@ class Network:
                 if kind.split('_')[0] not in {'trunk','motorway','primary','secondary','tertiary','residential','unclassified'}:
                     continue
                 first=w.nodes[0]
-                if not -79.74<first.lon<-79.51 or not 8.89<first.lat<9.16 or not public(t):
+                if not west<first.lon<east or not south<first.lat<north or not public(t):
                     continue
                 oneway=t.get('oneway','yes' if kind=='motorway' or t.get('junction')=='roundabout' else 'no')
                 nodes=[n.ref for n in w.nodes]

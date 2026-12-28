@@ -1,0 +1,92 @@
+import sites from '../models/native.json' with {type:'json'}
+
+// Keep the legacy registry synchronous. Vite resolves the three local GLBs
+// to hashed assets without bundling the authoring scenes or runtime bytes.
+const urls={
+  diciembre:new URL('../models/diciembre/station.glb',import.meta.url),
+  donbosco:new URL('../models/casco/donbosco.glb',import.meta.url),
+  t1:new URL('../models/skyline/t1.glb',import.meta.url)
+}
+
+export function nativeSites() {
+  return sites.map(site=>({...site,url:urls[site.id],heightBasis:'Model estimate'}))
+}
+
+export async function loadSite(site,bytes) {
+  const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
+  const loader=new GLTFLoader()
+  if(bytes) return (await loader.parseAsync(bytes,'')).scene
+  return (await loader.loadAsync(site.url.href)).scene
+}
+
+// Geometry is baked from whole Blender parts. Coordinates are local
+// centimetres, followed by a palette and flat [a,b,c,paint] triangles.
+import {BufferGeometry,Float32BufferAttribute,Uint8BufferAttribute,Mesh,MeshStandardMaterial} from 'three'
+export function silhouette([points,palette,faces]) {
+  const positions=new Float32Array(faces.length/4*9)
+  const colors=new Uint8Array(positions.length)
+  let j=0
+  for(let i=0;i<faces.length;i+=4) {
+    const rgb=palette[faces[i+3]]
+    for(let v=0;v<3;v++) {
+      const p=points[faces[i+v]]
+      for(let k=0;k<3;k++,j++) {
+        positions[j]=p[k]/100
+        colors[j]=rgb[k]
+      }
+    }
+  }
+  const g=new BufferGeometry()
+  g.setAttribute('position',new Float32BufferAttribute(positions,3))
+  g.setAttribute('color',new Uint8BufferAttribute(colors,3,true))
+  g.computeVertexNormals()
+  return new Mesh(g,new MeshStandardMaterial({vertexColors:true,roughness:.78}))
+}
+
+export function levelFor(m,distance,phone) {
+  const large=m.id==='t1'
+  if(distance<(large?1650:phone?510:700)) return 'near'
+  return distance<(large?3450:phone?1450:2050)?'mid':'far'
+}
+
+async function request(m,level) {
+  if(level==='near') return loadSite(m)
+  const res=await fetch('/'+m.id+'-mid.json')
+  if(!res.ok) throw Error('Missing intermediate geometry')
+  return silhouette(await res.json())
+}
+
+// One request at a time, one committed swap per animation frame.
+// Completions can populate the bounded cache but never touch the scene.
+// A fresh distance check at display time wins over old requests.
+export function controller(sites,swap,wake,fetchModel=request) {
+  const rows=sites.map(site=>({site,current:'far',cache:{far:site.object},failed:new Set()}))
+  let busy=false
+  return function tick(camera,phone) {
+    let changed=false,waiting=false,degraded=false
+    const ranked=rows.map(row=>({row,d:camera.distanceTo(row.site.object.position)})).sort((a,b)=>a.d-b.d)
+    for(const {row,d} of ranked) {
+      const {site,cache,failed}=row
+      let level=levelFor(site,d,phone)
+      if(failed.has(level)) {
+        degraded=true
+        level=level==='near' && !failed.has('mid')?'mid':'far'
+      }
+      if(row.current===level) continue
+      if(cache[level] && !changed) {
+        swap(site,cache[level])
+        row.current=level
+        changed=true
+        continue
+      }
+      waiting=true
+      if(!busy && !cache[level]) {
+        busy=true
+        fetchModel(site,level).then(model=>{cache[level]=model})
+          .catch(()=>failed.add(level)).finally(()=>{busy=false;wake()})
+      }
+    }
+    if(waiting && changed) wake()
+    return {waiting,degraded,changed,levels:rows.map(r=>r.current)}
+  }
+}

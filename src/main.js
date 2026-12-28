@@ -8,7 +8,10 @@ import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
 import {tileMeshes,ocean} from './geometry.js'
-import {stationPads,prepareMetro} from './metro.js'
+import {nativeSites,silhouette,controller} from './native.js'
+import far from '../models/far.json'
+import {tour} from './tour.js'
+import {stationPads,nativePads,prepareMetro} from './metro.js'
 
 const $ = selector => document.querySelector(selector)
 const canvas = $('#city')
@@ -41,7 +44,9 @@ async function load(file) {
 }
 const manifest = await load('manifest.json')
 const corridors=await (await fetch('/corridors.json')).json()
-const models = landmarks(T)
+const sites=nativeSites()
+for(const m of sites) m.object=silhouette(far[m.id])
+const models = [...landmarks(T),...sites]
 const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
 const endpoints=models.flatMap(m=>(m.deckEnds||[]).map(([lon,lat,y])=>[...project(lon,lat),y]))
 const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
@@ -49,7 +54,7 @@ const grid=await (await fetch('/relief/grid.json')).json()
 const samples=await (await fetch('/relief/heights.bin')).arrayBuffer()
 const raw=makeTerrain(grid,samples)
 // Estimate flat apron grades from the local grid under the terminals.
-const platforms=[[14230,-10250,raw(14230,-10250),385,500],...stationPads(raw),...stadiumPads(raw)]
+const platforms=[...nativePads(),...stationPads(raw),...stadiumPads(raw)]
 for(const m of models) {
   const [x,z]=project(m.lon,m.lat)
   if(x< -8200 && x> -8500 && z>5500 && z<6450) platforms.push([x,z,raw(x,z),85,135])
@@ -64,24 +69,27 @@ const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const route=await (await fetch('/centenario.json')).json()
 const roadwayY=driveHeight(route)
 const crossings=await (await fetch('/crossings.json')).json()
+const east=await (await fetch('/east.json')).json()
+// The existing Terminal 2 mesh owns its covered departure curb.
+bridgeRoads.add(883757255)
 const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways])
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways,...east.ways])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
-for(const w of route.ways) {
+for(const w of [...route.ways,...east.ways,...east.curbs]) {
   bridgeRoads.add(w.id)
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
   w.elevation=elevation
 }
-scene.add(buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
+scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
 const replaced = new Set(models.flatMap(m=>m.replaces || []))
 // These two mapped storey layers share their roof elevation. Keep the
 // larger envelope in the scene and both source rows in the database.
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
-for (const m of models) {
+function place(m) {
   const [x,z]=project(m.lon,m.lat)
-  m.object.position.set(x,m.replacesRoads ? 0 : elevation(x,z),z)
+  m.object.position.set(x,m.deckEnds ? 0 : elevation(x,z),z)
   m.object.traverse(child=>{
     if(child.isMesh) {
       child.receiveShadow = true
@@ -91,6 +99,14 @@ for (const m of models) {
   })
   scene.add(m.object)
 }
+
+for(const m of models) if(m.object) place(m)
+
+const updateSites=controller(sites,(m,incoming)=>{
+  scene.remove(m.object)
+  m.object=incoming
+  place(m)
+},()=>requestAnimationFrame(()=>{lastUpdate=-Infinity;dirty=true}))
 
 const views = [
   ['Bayfront',-575,-818,1840,22,22],
@@ -139,16 +155,32 @@ const crossingViews = [
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
+const eastViews=[
+  ['E2-close','Don Bosco · Station',10955,-10298,179,12,21],
+  ['E2-steps','Don Bosco · Access',10914,-10265,113,-95,18],
+  ['E2-line','Don Bosco · Line 2',10954,-10292,421,40,21],
+  ['E2-below','Don Bosco · Roundabout',11240,-10410,167,-157,25],
+  ['E2-turn','Domingo Díaz · Crossing',12770,-11003,427,32,40],
+  ['E3-ramal','Airport branch · ITSE',13314,-10989,313,-38,28],
+  ['E3-rail','Airport · Metro',14292,-10614,395,-54,25],
+  ['E3-sur','Corredor Sur · Airport exit',12965,-9380,564,133,42],
+  ['E3-circle','Calle Aeropuerto',13407,-9860,296,-53,31],
+  ['E3-t1','Tocumen · Terminal 1',14610,-10849,928,65,44],
+  ['E3-doors','T1 · Departures',14562,-10708,155,-118,12],
+  ['E3-link','T1 · T2 link',14391,-10551,264,92,36],
+  ['E3-campus','Tocumen · Both terminals',14490,-10582,1570,-91,50],
+  ['E3-dec','24 de Diciembre · Station',16389,-14752,203,34,24],
+  ['E3-stairs','24 de Diciembre · Access',16439,-14730,118,68,12],
+  ['E3-pan','Panamericana · Line 2',16518,-14744,552,-31,32],
+  ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
+]
 const fieldViews = [
-  ...crossingViews,
+  ...tour,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
   ['S3-line','Los Andes · Line 1',1232,-8760,470,-27,22],
   ['E2-pedregal','Pedregal · Line 2',9977,-9939,231,57,19],
-  ['E2-close','Don Bosco · Platform',10939,-10292,177,-14,15],
-  ['E2-line','Don Bosco · Line 2',10954,-10292,421,40,21],
-  ['E3-rail','Airport · Metro',14292,-10614,605,-88,27],
   ['C3-line','12 de Octubre · Line 1',288,-5176,415,44,24],
   ['Z2-east','Américas · East',-4838,2918,1120,112.7,13],
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
@@ -178,6 +210,9 @@ const rad = T.MathUtils.degToRad
 function updateTiles() {
   const range = Math.min(6400,2800+controls.getDistance())
   const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
+  const native=updateSites(camera.position,innerWidth<720)
+  canvas.dataset.levels=native.levels.join(',')
+  canvas.dataset.swap=String(+native.changed)
   const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
   for (const [t,meshes] of tiles) {
     if(meshes.canopy) meshes.canopy.visible=distance(t)<3300
@@ -222,10 +257,10 @@ function updateTiles() {
       dirty = true
     })
   }
-  const ready = !pending.size && !flight && !failed.size
+  const ready = !native.waiting && !pending.size && !flight && !failed.size
   canvas.dataset.ready = String(ready)
   $('#status').textContent = failed.size ? 'Some tiles unavailable' :
-    (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' landmarks' : 'Loading city…')
+    (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' landmarks'+(native.degraded?' · Simplified':'') : 'Loading city…')
 }
 
 function move(x,z,d,bearing,pitch,immediate=false) {
@@ -289,8 +324,14 @@ function resize() {
 }
 window.addEventListener('resize',resize)
 resize()
-controls.addEventListener('start',()=>{
-  flight = null
+controls.addEventListener('start',()=>{flight=null})
+// A tap must pick the view the user saw. Changing target elevation on
+// pointerdown can move the city between a touch and its synthesized click.
+let start
+canvas.addEventListener('pointerdown',event=>{start=[event.clientX,event.clientY]})
+canvas.addEventListener('pointermove',event=>{
+  if(!start || !event.buttons || Math.hypot(event.clientX-start[0],event.clientY-start[1])<=6) return
+  start=null
   if(!document.body.classList.contains('travelling')) deckY=undefined
   controls.maxPolarAngle=Math.PI*.465
   $('#coverage').hidden=true
@@ -306,12 +347,12 @@ function inspect(id,immediate=true) {
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
-  deckY=({'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
+  deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   controls.maxPolarAngle=Math.PI*(deckY==null ? .465 : .499)
   const area=inspections[id.split('-')[0]]
   inspectionName=label
   const sample=area && /^[A-Z]\d(-[12])?$/.test(id)
-  $('#coverage').hidden=!sample && !id.startsWith('N3-')
+  $('#coverage').hidden=!sample && id!=='E3-town' && !id.startsWith('N3-')
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
@@ -320,7 +361,17 @@ function inspect(id,immediate=true) {
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
   $('#places').selectedIndex=views.length
   const portrait=innerWidth/innerHeight<.75
-  if(portrait && crossingViews.includes(row)) {
+  // View along the approaches to fit both pylons in the narrow frame.
+  if(portrait && id==='w147612785') move(x,z,1290,rad(-9),rad(19),immediate)
+  else if(portrait && id==='w147612377') move(x,z,1540,rad(-58),rad(16),immediate)
+  else if(portrait && tour.includes(row)) move(x,z,d*(id==='w140348509'?1.5:1.14),rad(b),rad(pitch),immediate)
+  else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
+  else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
+  else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && eastViews.includes(row)) {
+    const factor=({'E2-close':2.34,'E2-steps':2.55,'E3-dec':1.78,'E3-stairs':1.59})[id]??1.72
+    move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  } else if(portrait && crossingViews.includes(row)) {
     const factor=({'E1-bowl':1,'E1-gate':2.88,'C4-road':1,'C4-bay':.8,'C4-estuary':1.28,'C3-norte':1.73,'C3-deck':1.33,
       'E1-stadium':1.87,'Carew-park':1.96,'Carew-stands':2.36})[id]??1.82
     if(id==='C3-norte') move(x+34,z+21,d*factor,rad(b),rad(pitch),immediate)
@@ -434,11 +485,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-const group=document.createElement('optgroup')
-group.label='Stadiums and crossings'
-for(const [code,name] of crossingViews) group.append(new Option(name,code))
-$('#areas').append(group)
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(crossingViews.length)]) {
+for(const [label,rows] of [['Panama City tour',tour],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+  const group=document.createElement('optgroup')
+  group.label=label
+  for(const [code,name] of rows) group.append(new Option(name,code))
+  $('#areas').append(group)
+}
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -476,12 +529,15 @@ function draw(now) {
   const scale = [5,10,20,50,100,200,500,1000].find(n=>n/meters>=50) || 1000
   $('#scale').style.width = scale/meters+'px'
   $('#scale').textContent = scale+' m'
+  const started=performance.now()
+  canvas.dataset.swap='0'
   if (!scrubbing && (now-lastUpdate>150 || !flight)) {
     updateTiles()
     lastUpdate=now
   }
+  const updateMs=performance.now()-started
   renderer.render(scene,camera)
-  canvas.dataset.stats = JSON.stringify({calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size})
+  canvas.dataset.stats = JSON.stringify({updateMs:+updateMs.toFixed(2),submitMs:+(performance.now()-started).toFixed(2),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size})
   dirty = false
 }
 requestAnimationFrame(draw)
@@ -514,12 +570,11 @@ $('#info').onclick = ()=>details('Map guide',[
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
   'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
+  'Eastern roads follow OSM. Airport service decks are for context only. Native Blender models use estimated heights.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   grid.credit
 ],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/'])
-let start
-canvas.addEventListener('pointerdown',event=>{start=[event.clientX,event.clientY]})
 canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()
@@ -528,10 +583,11 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    const station=m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
+    const station=m.station || m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
-      station?'Estimated platform, roof, rail and support heights.':'Original landmark reconstruction'],m.sources)
+      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · estimated dimensions':'Original landmark reconstruction',
+      ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.name])],m.sources)
   }
   const b = item?.records?.find(r=>r.end>hit.faceIndex)
   if(!b) { $('article').hidden = true; return }

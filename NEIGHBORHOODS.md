@@ -81,3 +81,18 @@ Each bridge needs a dedicated model, verified deck profile and bank connections.
 
 [Municipal district plan](https://dpu.mupa.gob.pa/wp-content/uploads/2025/08/2-ANEXO-1-TOMO-1-PED-marzo-2021.pdf#page=35) · [San Miguelito district profile](https://www.minsa.gob.pa/sites/default/files/publicacion-general/analisis_de_situacion_de_salud_sm_region_de_salud_de_san_miguelito_2024_6.pdf#page=6) · [Panama Canal Authority corridor description](https://pancanal.com/se-inaugura-corredor-logistico-del-canal/).
 
+
+## Landmark authoring from checkpoint 07
+
+Build each new landmark in local headless Blender with a reproducible
+`bpy` generator. Keep the editable `.blend`, named parts, collections,
+materials and the optimized viewer export together. Work in metres
+with X east, Y north, Z up and the origin at the ground anchor. Export
+Y up so Three.js receives X east, Y up, Z south. Preserve source IDs,
+credits, estimated dimensions and the public access distinctions.
+
+Reopen the saved native scene and compare its geometry to the export
+and the integrated viewer. Reviewers check authorship, rights, placement,
+visual fit and cost. The 40 landmarks through checkpoint 06 remain
+legacy procedural models pending gradual rework. Record format-only
+conversions separately from Blender-authored additions and upgrades.

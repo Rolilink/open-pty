@@ -1,6 +1,11 @@
+import sites from '../models/native.json' with {type:'json'}
 // Approximate profiles in metres. Only the axes, bridge tags and relative
 // layer order at the San Miguelito crossing come from OSM.
 const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
+
+export function nativePads() {
+  return [[14230,-10250,10.65,385,500],...sites.map(m=>[m.x,m.z,m.groundM,...m.pad])]
+}
 const distance=(x,z,[u,v])=>Math.hypot(x-u,z-v)
 const clamp=t=>Math.max(0,Math.min(1,t))
 function smooth(t) {
@@ -24,6 +29,8 @@ function trackHeight(kind,x,z,ground) {
   // Fit the 15 m tagged roof at Pedregal (w684868244). Use a level
   // track through the platform and a smooth transition on both sides.
   if(kind==='metro2') {
+    for(const station of sites) if(station.station &&
+      Math.hypot(x-station.x,z-station.z)<75) return station.groundM+12
     const t=smooth((distance(x,z,[9977,-9939])-70)/245)
     if(t<1) return (ground(9977,-9939)+8.2)*(1-t)+(base+12)*t
   }
@@ -60,7 +67,7 @@ function assignPiers(rows,ground) {
       const t=(length-next)/d
       next+=32
       const x=b.x-dx*t,z=b.z-dz*t,y=b.y+(a.y-b.y)*t
-      if([interchange,east,villa].some(p=>distance(x,z,p)<55)) continue
+      if([interchange,east,villa].some(p=>distance(x,z,p)<55)||sites.some(m=>m.station && Math.hypot(m.x-x,m.z-z)<58)) continue
       let span=8,px=x,pz=z,top=y
       for(let u=-24;u<=24;u+=24) for(let v=-24;v<=24;v+=24) {
         for(const [p,q] of cells.get(cell(x+u,z+v))||[]) {
@@ -234,9 +241,9 @@ export function viaduct(batch,width,samples,clear,ground) {
 // footprints. Keep full landmark models separate from generic platforms.
 export const platformIds=new Set([
   533186421,581765112,581774546,581776360,666341239,684868231,
-  684868238,684868239,684868240,684868241,684868242,684868244,
+  684868239,684868240,684868241,684868242,684868244,
   684868245,684868246,684868247,684868248,684868252,684868253,
-  684874791,684889038,1157739243
+  684889038,1157739243,1157741206
 ].map(id=>'w'+id))
 
 export function platform(batch,rings,ground,height,basis,clear,offTrack) {

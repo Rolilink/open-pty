@@ -11,3 +11,6 @@ models/**/*.webp
 models/**/*.html
 models/**/survey.json
 models/**/*.tif
+
+*.blend[0-9]*
+*.blend@

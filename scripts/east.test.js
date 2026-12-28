@@ -1,0 +1,288 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import * as T from 'three'
+import {nativeSites,loadSite} from '../src/native.js'
+import {landmarks} from '../src/models.js'
+import {makeTerrain} from '../src/relief.js'
+import {nativePads,prepareMetro,stationPads} from '../src/metro.js'
+import {cutTerrain} from '../src/centenario.js'
+import {buildRoad} from '../models/skyline/centenario.js'
+
+const read=f=>JSON.parse(readFileSync(f))
+const grid=read('public/relief/grid.json'),buffer=readFileSync('public/relief/heights.bin').buffer
+const raw=makeTerrain(grid,buffer)
+const meta=read('public/city/manifest.json')
+const data=read('public/east.json'),{ways,curbs}=data
+const ground=cutTerrain(makeTerrain(grid,buffer,[...nativePads(),...stationPads(raw)]),ways)
+const layers=read('public/corridors.json')
+prepareMetro(layers,ground)
+const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2')
+const sites=nativeSites()
+for(const m of sites) {
+  const bytes=readFileSync(m.url)
+  m.object=await loadSite(m,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength))
+  m.object.position.set(m.x,m.groundM,m.z)
+  m.object.updateMatrixWorld(true)
+}
+const roads=new Set(),buildings=new Set()
+for(const tile of meta.tiles.filter(t=>t.x>=3)) {
+  const d=read('public/city/'+tile.file)
+  for(const [id] of d.roads) roads.add(id)
+  for(const [id] of d.buildings) buildings.add(id)
+}
+const ray=(x,y,z,dy=1)=>new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(0,dy,0))
+const all=[...ways,...curbs]
+for(const w of all) {
+  w.elevation=ground
+  w.groundY=w.points.map(([x,,z])=>ground(x,z))
+}
+
+test('six directed traces stop at public junctions, terminal decks stay separate',()=>{
+  const {routes,source}=read('east.json')
+  assert.deepEqual(source,data.source)
+  assert.equal(source.sha256,meta.sha256)
+  assert.deepEqual(Object.values(routes).map(r=>r.lengthM),[4977.75,5022,4698.27,5280.5,10359.39,9893.51])
+  const ids=new Set(ways.map(w=>w.id))
+  assert.equal(ids.size,131)
+  for(const r of Object.values(routes)) {
+    assert.ok(r.ways.every(i=>ids.has(i)))
+    assert.ok(!r.underground.length)
+  }
+  assert.ok(routes.donToDiciembre.ways.includes(557065761))
+  assert.ok(routes.diciembreToDon.ways.includes(387252345))
+  assert.ok(curbs.every(w=>!ids.has(w.id)))
+  assert.ok(all.every(w=>roads.has(w.id)))
+  const unique=new Set([...all,...read('public/crossings.json').ways,...read('public/centenario.json').ways].map(w=>w.id))
+  assert.equal(unique.size,all.length+34+read('public/centenario.json').ways.length)
+})
+
+test('Three.js loads actual GLBs at the three metre pads with unique replacements',()=>{
+  const suppressed=new Set(landmarks(T).flatMap(m=>m.replaces))
+  let draws=0
+  for(const m of sites) {
+    assert.equal(m.url.pathname.endsWith('/'+m.export),true)
+    assert.ok(Math.abs((m.lon+79.52)*109967-m.x)<.01)
+    assert.ok(Math.abs((8.97-m.lat)*110601-m.z)<.01)
+    for(const id of m.replaces) {
+      assert.ok(buildings.has(id)&&!suppressed.has(id),id)
+      suppressed.add(id)
+    }
+    const bounds=new T.Box3().setFromObject(m.object)
+    assert.ok(Math.abs(bounds.min.y-m.groundM)<.002)
+    assert.ok(Math.abs(bounds.max.y-m.groundM-m.heightM)<.015)
+    m.object.traverse(obj=>{
+      if(!obj.isMesh) return
+      draws++
+      const p=obj.geometry.attributes.position
+      assert.ok(obj.geometry.index && obj.geometry.attributes.color)
+      for(let j=0;j<p.count;j++) {
+        const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(obj.matrixWorld)
+        assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
+      }
+    })
+  }
+  assert.equal(draws,3)
+})
+
+test('station train envelopes and level platforms fit both mapped tracks',()=>{
+  for(const m of sites.filter(s=>s.station)) {
+    const seen=new Set()
+    m.object.traverse(obj=>{if(obj.isMesh)obj.material.side=T.DoubleSide})
+    for(const [,id,,,samples] of tracks) {
+      for(let i=1;i<samples.length;i++) {
+        const a=samples[i-1],b=samples[i],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)
+        if(Math.hypot(a.x-m.x,a.z-m.z)>72) continue
+        for(let j=0;j<8;j++) for(const offset of [-1.65,0,1.65]) {
+          const x=a.x+dx*j/8-offset*dz/len,z=a.z+dz*j/8+offset*dx/len,y=a.y+(b.y-a.y)*j/8
+          if(Math.hypot(x-m.x,z-m.z)>59) continue
+          seen.add(id)
+          assert.ok(Math.abs(y-m.groundM-12)<.015,m.name+' level '+y)
+          const hit=ray(x,y,z).intersectObject(m.object)[0]
+          assert.ok(!hit||hit.distance>=5.3,m.name+' '+id+' '+[x,z,offset,hit?.distance])
+        }
+      }
+    }
+    assert.equal(seen.size,2)
+  }
+})
+
+test('eastern road grades and adaptive terrain clear all detailed lanes',()=>{
+  const ends=new Map()
+  for(const w of all) {
+    const {id,nodes,points,width}=w
+    for(const k of [0,-1]) {
+      if(ends.has(nodes.at(k))) assert.deepEqual(points.at(k),ends.get(nodes.at(k)))
+      ends.set(nodes.at(k),points.at(k))
+    }
+    for(let i=1;i<points.length;i++) {
+      const [x,y,z]=points[i-1],[a,h,b]=points[i],dx=a-x,dz=b-z,len=Math.hypot(dx,dz)
+      assert.ok(Math.abs(h-y)<.065*len+.002,'grade '+id)
+      for(let j=0;j<=6;j++) for(const lateral of [-.5,0,.5]) {
+        const t=j/6,side=width*lateral/len
+        assert.ok(ground(x+dx*t-dz*side,z+dz*t+dx*side)<y+(h-y)*t,'terrain '+id+' '+i)
+      }
+    }
+  }
+})
+
+test('all six upper decks clear their lower crossings and T1 curb meets both ramps',()=>{
+  const spanIds=[387201931,387201932,29408991,29408994,485792834,493362384]
+  const decks=buildRoad(T,ways.filter(w=>spanIds.includes(w.id)))
+  for(const id of [387201934,29408929,560058458,1257967807,1257967809]) {
+    const p=ways.find(w=>w.id===id).points
+    let hits=0
+    for(let i=1;i<p.length;i++) {
+      const [x,y,z]=p[i-1],[u,h,v]=p[i]
+      for(let j=0;j<12;j++) {
+        const f=j/12
+        const hit=ray(x+f*(u-x),y+f*(h-y)+.05,z+f*(v-z)).intersectObject(decks)[0]
+        if(hit) {
+          hits++
+          assert.ok(hit.distance>4.5,id+' '+hit.distance)
+        }
+      }
+    }
+    assert.ok(hits>14,id)
+  }
+  const t1=sites.find(m=>m.id==='t1')
+  for(const [id,k] of [[391300887,-1],[885494030,0]]) {
+    const [x,y,z]=curbs.find(w=>w.id===id).points.at(k)
+    // Probe 2 cm into the terminal surface to avoid a Float32 border miss.
+    const step=k===0 ? -.02:.02
+    const p=ray(x+step*.484,y+.2,z-step*.875,-1).intersectObject(t1.object)[0]
+    assert.ok(p && Math.abs(p.point.y-y)<.02,'T1 curb '+id+' '+p?.point.y)
+  }
+})
+
+import {controller,silhouette,levelFor} from '../src/native.js'
+import {tour} from '../src/tour.js'
+
+test('one owner per site, obsolete requests cannot replace a new view and failures degrade in order',async()=>{
+  const at=x=>new T.Vector3(x,0,0)
+  for(const phone of [true,false]) for(const m of sites) {
+    assert.deepEqual([100,phone?1400:1900,4500].map(d=>levelFor(m,m.station?d:d===100?d:d===4500?d:2500,phone)),['near','mid','far'])
+  }
+  const waiting=[],shown=[]
+  const rows=sites.map(s=>({...s,object:{position:at(0)}}))
+  const tick=controller(rows,(m,obj)=>shown.push([m.id,obj.name]),()=>{},
+    (m,level)=>new Promise((resolve,reject)=>waiting.push({level,resolve,reject})))
+  tick(at(50),false)
+  tick(at(50),false)
+  assert.equal(waiting.length,1)
+  waiting.shift().resolve({name:'near'})
+  await new Promise(resolve=>setImmediate(resolve))
+  tick(at(9000),false)
+  assert.equal(shown.length,0)
+  tick(at(40),false)
+  assert.deepEqual(shown,[['diciembre','near']])
+  for(const level of ['near','mid']) {
+    assert.equal(waiting[0].level,level)
+    waiting.shift().reject()
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.equal(tick(at(40),false).degraded,true)
+  }
+  assert.ok(shown.every(([id])=>id!=='donbosco'))
+  tick(at(9000),false)
+  assert.equal(shown.length,2)
+})
+
+test('each lighter Blender bake preserves the roof silhouette and stays inside native bounds',()=>{
+  const far=read('models/far.json')
+  for(const m of sites) {
+    const full=new T.Box3().setFromObject(m.object)
+    const height=m.groundM+m.heightM
+    const sample=(mesh)=>{
+      const p=new Set()
+      for(let i=0;i<24;i++) for(let j=0;j<24;j++) {
+        const x=full.min.x+(i+.5)*(full.max.x-full.min.x)/24
+        const z=full.min.z+(j+.5)*(full.max.z-full.min.z)/24
+        if(ray(x,height+2,z,-1).intersectObject(mesh)[0]) p.add(i*24+j)
+      }
+      return p
+    }
+    const roof=sample(m.object)
+    let previous=0
+    for(const data of [far[m.id],read('public/'+m.id+'-mid.json')]) {
+      const model=silhouette(data)
+      model.position.copy(m.object.position)
+      model.updateMatrixWorld()
+      const box=new T.Box3().setFromObject(model)
+      assert.ok(full.clone().expandByScalar(.02).containsBox(box))
+      assert.ok(Math.abs(box.max.y-height)<1.1)
+      const footprint=sample(model)
+      const coverage=[...roof].filter(k=>footprint.has(k)).length/roof.size
+      assert.ok(coverage>.65,m.id+' '+coverage)
+      const triangles=model.geometry.attributes.position.count/3
+      assert.ok(triangles>previous)
+      previous=triangles
+    }
+    assert.ok(previous<m.object.children[0].geometry.index.count/3)
+  }
+})
+
+test('tour selects five unique OSM sites and hits road decks below both crowns',()=>{
+  const legacy=landmarks(T)
+  assert.equal(new Set(tour.map(r=>r[0])).size,5)
+  for(const [ref,name,x,z,,,,target] of tour) {
+    const owners=legacy.filter(m=>m.replaces.includes(ref)||m.replacesRoads?.includes(Number(ref.slice(1))))
+    assert.equal(owners.length,1,ref)
+    const m=owners[0]
+    assert.ok(m.name.startsWith(name))
+    if(!m.deckEnds) continue
+    m.object.position.set((m.lon+79.52)*109967,0,(8.97-m.lat)*110601)
+    m.object.updateMatrixWorld(true)
+    const y=ray(x,target+2,z,-1).intersectObject(m.object)[0]?.point.y
+    assert.ok(Math.abs(target-y)<1.5 && m.heightM-y>45,ref+' deck '+y)
+  }
+})
+
+test('both departure decks match the approach edges and ground transitions',()=>{
+  const t1=sites.find(m=>m.id==='t1')
+  const t2=landmarks(T).find(m=>m.replaces.includes('w553554329'))
+  t2.object.position.set((t2.lon+79.52)*109967,t1.groundM,(8.97-t2.lat)*110601)
+  t2.object.updateMatrixWorld(true)
+  const ramps=buildRoad(T,curbs)
+  for(const {id,points} of curbs) {
+    const arrival=points[0][1]<points.at(-1)[1]
+    const first=id===391300887 || id===885494030
+    const deck=first?t1:t2
+    const [x,y,z]=points.at(arrival?-1:0)
+    const [u,h,v]=points.at(arrival?0:-1)
+    assert.ok(Math.abs(h-ground(u,v)-.38)<.01,id+' ground end')
+    const angle=(first?61.08:60.4)*Math.PI/180
+    for(const side of [-3.8,-1.75,1.75,3.8]) {
+      const a=x+side*Math.sin(angle),b=z+side*Math.cos(angle)
+      for(const t of [-.12,0,.12]) {
+        const r=ray(a+t*Math.cos(angle),y+.35,b-t*Math.sin(angle),-1)
+        const top=r.intersectObjects([ramps,deck.object])[0]?.point.y
+        assert.ok(Math.abs(top-y)<.07,id+' lane '+side+' step '+(top-y))
+      }
+    }
+  }
+})
+
+test('24 de Diciembre stair feet reach grade and the crossing clears both through roads',()=>{
+  const site=sites.find(s=>s.id==='diciembre')
+  for(const [x,z] of [[16476.8,-14725.3],[16414.1,-14775.4]]) {
+    const h=ground(x,z)
+    const hit=ray(x,h+1,z,-1).intersectObject(site.object)[0]
+    assert.ok(hit && Math.abs(hit.point.y-h)<.5,'stair toe '+x+' '+hit?.point.y)
+  }
+  for(const id of [387252345,557065761]) {
+    let hitCount=0
+    const pts=ways.find(w=>w.id===id).points
+    for(let i=1;i<pts.length;i++) {
+      const [x,y,z]=pts[i-1],[u,h,v]=pts[i],len=Math.hypot(u-x,v-z)
+      if(Math.hypot(x-site.x,z-site.z)>105) continue
+      for(let d=0;d<len;d+=2) for(const lateral of [-3.6,0,3.6]) {
+        const r=ray(x+(u-x)*d/len-(v-z)*lateral/len,y+(h-y)*d/len,z+(v-z)*d/len+(u-x)*lateral/len)
+        const hit=r.intersectObject(site.object)[0]
+        if(!hit) continue
+        hitCount++
+        assert.ok(hit.distance>=4.5,id+' '+hit.distance)
+      }
+    }
+    assert.ok(hitCount>45)
+  }
+})

@@ -1,6 +1,6 @@
 # Corredor Norte and Sur, Río Abajo and two stadiums
 
-In **Explore districts**, use the first group to open any of these views.
+In **City tour & districts**, use **Stadiums and crossings** to open any of these views.
 A direct link such as `/#C4-bay` works on either local server. The district
 codes identify work packages. They do not define administrative boundaries.
 
