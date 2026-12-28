@@ -156,5 +156,25 @@
     "groundM": 8.41, "heightM": 176, "heightBasis": "OSM height tag", "pad": [119,158],
     "replaces": ["w894389293","w385324956"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/894389293/history/1","https://www.openstreetmap.org/way/385324956/history/4","https://commons.wikimedia.org/w/index.php?title=File:Global_bank_Panam%C3%A1.jpg&oldid=1204738593","https://commons.wikimedia.org/w/index.php?title=File:F%26F_Tower_and_Soho_Mall_reflected_from_the_Global_Bank_windows.jpg&oldid=1238330073"]
+  },
+  {
+    "id": "rivage", "name": "P.H. Rivage",
+    "native": "models/skyline/rivage.blend", "export": "models/skyline/rivage.glb",
+    "generator": "models/skyline/rivage.py", "exportOnlyInSource": [],
+    "lat": 8.96730275, "lon": -79.5337388, "x": -1510.815, "z": 298.319,
+    "groundM": 6.08, "heightM": 233, "heightBasis": "OSM height tag", "pad": [102,130],
+    "replaces": ["w146809911"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "modelNote": "70 levels · Eight-level base. Crown and façade estimated from 2017 views by Guillaume Baviere (CC BY-SA 2.0).",
+    "sources": ["https://www.openstreetmap.org/way/146809911/history/5","https://www.openstreetmap.org/way/1571457449/history/1","https://www.openstreetmap.org/way/1571457448/history/2","https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055","https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802"]
+  },
+  {
+    "id": "white", "name": "White Tower",
+    "native": "models/casco/white.blend", "export": "models/casco/white.glb",
+    "generator": "models/casco/white.py", "exportOnlyInSource": [],
+    "lat": 8.973355023443514, "lon": -79.52949173846517, "x": -1043.778004, "z": -371.068948,
+    "groundM": 6.75, "heightM": 218, "heightBasis": "OSM height tag", "pad": [82,110],
+    "replaces": ["w146655142"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "modelNote": "62 levels · Nine-level base. Shaft follows a mapped building part. Façade and crown are illustrative.",
+    "sources": ["https://www.openstreetmap.org/way/146655142","https://www.openstreetmap.org/way/1568657957","https://www.openstreetmap.org/way/1568657958","https://en.wikipedia.org/w/index.php?title=White_Tower_(Panama_City)&oldid=1371303602"]
   }
 ]

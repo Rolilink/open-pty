@@ -65,7 +65,7 @@ node scripts/inspect.mjs sky-balboa street-balboa sky-calle50 street-calle50 sky
 [The compiler](scripts/skyline.py) checks the PBF digest and uses the
 same projection as the tile generator. It reads both way and relation
 parts, retaining interior holes. It only refines single rendered parents
-in the six windows with a child at least 68 m tall, excluding reserved
+in the six windows with a child at least 32 m tall (68 m in 14 and 15), excluding reserved
 landmarks and ambiguous ownership. A candidate needs its interior point
 and 99.99% of its area within the outline. Lower child peaks, missing
 heights or levels, and unsupported vertical gaps stay out. Coverage is
@@ -165,3 +165,110 @@ about 50 kB gzip. Six additional part selections passed on each
 viewport along with the earlier six. Street-level and skyline
 comparisons for checkpoint 14 were revisited. The new sites have
 overview checks only. No physical phone or field verification.
+
+## 17 · Balboa and nearby blocks
+
+| Site | Assembly XYZ in metres | Height | Footprint owner |
+| --- | --- | --- | --- |
+| [P.H. Rivage](models/skyline/rivage.md) · [register](models/skyline/rivage.sources.json) | −1510.815, 6.08, 298.319 | 233 m tagged, 70 levels | w146809911 |
+| [White Tower](models/casco/white.md) · [register](models/casco/white.sources.json) | −1043.778, 6.75, −371.069 | 218 m tagged, 62 levels | w146655142 |
+
+Rivage takes over the previously generated sections w1571457448 and
+w1571457449. White Tower uses the existing 14-corner part w1568657957
+and the nine-level w1568657958. Its assigned shaft height follows the
+parent. Both models use original editable Blender geometry. Treat pool
+placement, trim, balcony spacing and entries as estimates.
+
+For Rivage, two 2017 photographs by Guillaume Baviere support the
+skyline interpretation. [View one](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_%2833861734570%29.jpg&oldid=1195159055)
+and [view two](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_%2834226616836%29.jpg&oldid=932743802)
+are [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+White Tower uses mapped plans and [published factual context](https://en.wikipedia.org/w/index.php?title=White_Tower_%28Panama_City%29&oldid=1371303602)
+from English Wikipedia contributors. Only metadata and checksums were
+checked for [123Hollic's White Tower file](https://commons.wikimedia.org/wiki/File:White_Tower_Panam%C3%A1_2017.jpg).
+Both are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+No photo pixels are included. Credit creators and source versions,
+identify changes and apply the relevant share-alike terms to adaptations.
+For full notices and individual uses see the two registers. OSM parts
+retain the [existing ODbL credit and terms](SOURCES.md).
+
+The six district windows now admit stepped outlines with a tallest
+eligible part of at least 32 m. The wider screen still requires 68 m
+and at least 20 m of additional height. Of 50 new outlines, 44 retain
+their previous peaks with a smaller upper footprint or distinct lower
+sections. Six gain a taller part. These use levels × 3.2 m throughout.
+
+| Parent | Previous generic peak | Part | New estimated peak |
+| --- | ---: | --- | ---: |
+| w237881174 | 16 m | w1243313750 | 60.8 m |
+| w605386930 | 6 m | w1311096298 | 38.4 m |
+| w382561036 | 6 m | w1347462750 | 51.2 m |
+| w383842675 | 6 m | w1349622509 | 32 m |
+| w907778683 | 6 m | w1348153452 | 44.8 m |
+| w1230797454 | 9.6 m | w1230797455 | 57.6 m |
+
+Generic façades now classify walls in the original model coordinates.
+The previous view-space normal could erase floor bands on steep
+overviews and apply glazing to horizontal roofs. The material still
+uses illustrative colours and band spacing. No extra draw per building.
+
+Use the same environment and regeneration precautions as above.
+
+```sh
+.venv-blender/bin/python -B models/skyline/rivage.py
+.venv-blender/bin/python -B models/casco/white.py
+.venv-blender/bin/python -B scripts/check_blender.py rivage white
+.venv-blender/bin/python -B scripts/native_lod.py
+.cache/venv/bin/python -B scripts/skyline.py
+node scripts/check_sources.mjs
+npm test
+npm run build
+```
+
+With the production preview at port 4178, repeat the six original
+comparisons and these additional cameras.
+
+```sh
+node scripts/inspect.mjs sky-rivage street-rivage sky-white street-white sky-steps sky-terraces sky-coco-block sky-costa-block
+```
+
+### Validation and cost
+
+Both bpy 5.3.1 scenes reopened and reimported with matching oriented
+triangles, colours and zero vertex and area deltas. The three detail
+levels retain 233 and 218 m respectively. Rivage uses 738 / 4,052 /
+8,768 triangles and White Tower uses 496 / 4,460 / 13,052. Each GLB
+has four finish groups. All 12 detail transitions or selections and
+eight fallback picks passed across the two viewports, including failed
+GLB loads and failed middle levels.
+
+The PBF rebuild reproduced the part table byte for byte. The table now
+contains 172 parent sites and 410 selectable sections. Of the previous
+123 sites, 122 remain identical. All 119 added sections use level
+estimates. Each new roof union matches its centimetre-rounded parent
+plan. No other emitted outline intersected any new plan by more than
+0.5 m² in the unsimplified source. All 14,092 triangles in the combined
+part layer have positive area. The table takes 323,543 bytes, about
+66 kB gzip, up from about 50 kB gzip.
+
+| 20 matching cameras on each viewport | Baseline 8da8030 | Checkpoint 17 |
+| --- | ---: | ---: |
+| Desktop mean draw calls | 49.5 | 51.3 |
+| Desktop mean triangles | 767,209 | 774,450 |
+| Phone mean draw calls | 28.1 | 29.35 |
+| Phone mean triangles | 448,038 | 454,116 |
+| Phone peak triangles | 705,390 | 721,866 |
+
+The comparison used 1280 × 800 and emulated 390 × 844 in local Chrome.
+The earlier geometry used the same cameras, including the eight new
+ones. All 28 desktop and phone pick checks returned the expected site
+or part. Mean sampled CPU submission rose from 1.76 to 2.52 ms on
+desktop and 2.21 to 2.46 ms in phone emulation. These are single-run
+frame samples, not a hardware benchmark or sustained frame rate.
+
+The published DSM-derived grid digest is unchanged. Viewer pads taper
+from 102 to 130 m radius at Rivage and 82 to 110 m at White Tower.
+Across 400 and 700 perimeter probes the largest changes were 0.714 and
+0.655 m. All 400 Yacht Club perimeter samples and 302 shore samples
+stayed unchanged. The [terrain checks](TERRAIN.md) still passed for
+all 1,465 shared tile edges and 43,010 internal transition samples.

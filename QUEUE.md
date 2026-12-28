@@ -593,3 +593,29 @@ windows, Canal water, hill profiles and both crossings. Keep Américas
 approach slopes and waterfront grading on the recheck list. The ocean
 offset and lock stages are illustrative. Preserve this terrain track
 through the next skyline, historic core and Canal work.
+
+### 17 · Avenida Balboa towers and neighbouring blocks
+
+Keep the existing GLO-30 grid. Any comparison with additional ground
+surveys is separate and pending vertical-datum confirmation. No alternate
+terrain input enters this build.
+
+| Window | Inspection stops | Evidence and scope |
+| --- | --- | --- |
+| Avenida Balboa | #sky-rivage · #street-rivage | P.H. Rivage w146809911, OSM 233 m, 70 levels, separate shaft and eight-level part. New Blender model. |
+| Avenida Balboa | #sky-white · #street-white | White Tower w146655142, OSM 218 m and 62 levels, nine-level base and separate shaft plan. New Blender model. Façade and crown illustrative. |
+| Balboa window | #sky-steps | 25 additional outlines, 61 height sections. w237881174 gains a 60.8 m upper section. |
+| Calle 50 window | #sky-terraces | 15 additional outlines, 32 sections. w382561036 gains a 51.2 m upper section. |
+| Coco del Mar | #sky-coco-block | Three additional outlines, eight sections. Paired roofs at w1319998967 and w1319998971. |
+| Costa del Este | #sky-costa-block | Seven additional outlines, 18 sections. w386063819 steps from 19.2 to 64 m. |
+
+All 119 additional generic section heights use mapped levels × 3.2 m.
+The named towers use metric tags. No new height evidence in Punta
+Paitilla or Santa María east. Keep the earlier geometry there. Hold
+Waters on the Bay for better site identification. Do not transfer
+photographic details between neighbouring buildings.
+
+Next up are H2 San Francisco de Asís and the Z3 Pedro Miguel lock
+approaches and banks. Keep site-specific open evidence as the threshold
+for detailed modelling. Continue district rechecks and the terrain
+checks with the pinned base. See [the skyline notes](SKYLINE.md).

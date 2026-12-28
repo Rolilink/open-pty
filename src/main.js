@@ -182,6 +182,14 @@ const skylineViews=[
   ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
   ['sky-santa','Santa María · east',8331,-6617,442,51,19,93],
   ['street-santa','Santa María · podium',8331,-6617,116,55,-8],
+  ['sky-rivage','Balboa · Rivage',-1489,311,428,35,13,123],
+  ['street-rivage','Rivage · frontage',-1489,311,87,54,-8],
+  ['sky-white','Balboa · White Tower',-1044,-371,392,26,12,115],
+  ['street-white','White Tower · frontage',-1019,-364,59,46,-6],
+  ['sky-steps','Balboa · stepped block',-973,-1017,173,20,46,33],
+  ['sky-coco-block','Coco del Mar · paired roofs',2212,-2732,168,-4,46,32],
+  ['sky-costa-block','Costa del Este · setbacks',4943,-4394,174,129,48,28],
+  ['sky-terraces','Calle 50 area · stepped block',-229,-2269,152,-20,52,25],
   ['sky-century','Century Tower',-1386,-3681,245,51,23,74],
   ['sky-hills','Pacific Hills',-1653,-3721,383,4,22,87],
   ['sky-condado','Condado Gardens',-676,-6293,344,24,19,102],
@@ -725,7 +733,10 @@ function details(title,body,links=[]) {
     a.href = url
     a.target = '_blank'
     a.rel = 'noopener'
-    a.textContent = (i?' · ':'')+new URL(url,location.href).hostname.replace('www.','')+' ↗'
+    const source=new URL(url,location.href)
+    const osm=source.hostname==='www.openstreetmap.org' && source.pathname.match(/^\/(way|node|relation)\/(\d+)/)
+    const label=osm ? 'OSM '+osm[1][0]+osm[2] : source.hostname.replace('www.','')
+    a.textContent = (i?' · ':'')+label+' ↗'
     el.append(a)
   })
   $('article').hidden = false
@@ -761,7 +772,7 @@ canvas.addEventListener('click',e=>{
     ],m.sources)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
-      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · estimated dimensions':'Original landmark reconstruction',
+      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):'Original landmark reconstruction',
       ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.name])],m.sources)
   }
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)

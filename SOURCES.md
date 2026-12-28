@@ -117,3 +117,15 @@ replacement and have the hold change reviewed. Keep older credits.
 The hold is about evidence. It is not a finding of infringement.
 The checks do not police all external URLs or establish an overall
 licence for original project code.
+
+## Checkpoint 17
+
+[P.H. Rivage](models/skyline/rivage.sources.json) and
+[White Tower](models/casco/white.sources.json) have separate evidence
+registers. Only the two Guillaume Baviere views contributed photographic
+observations to Rivage. The ProtoplasmaKid view was inconclusive.
+The White Tower photo record is metadata only. Its file licence and
+digest do not verify an architectural detail. The [model notes](SKYLINE.md#17--balboa-and-nearby-blocks)
+separate the source records, mapped tags and interpretations.
+The 50 additional generic sites use the cleared Panama PBF only.
+No change to the earlier evidence holds or to the elevation dataset.

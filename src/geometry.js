@@ -81,11 +81,13 @@ const treadMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSi
 const ground = new T.MeshLambertMaterial({vertexColors:true})
 const facade = new T.MeshLambertMaterial({vertexColors:true})
 facade.onBeforeCompile = shader => {
-  shader.vertexShader = 'attribute float baseY; varying vec3 local;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-    '#include <begin_vertex>\nlocal=position;local.y-=baseY;')
-  shader.fragmentShader = 'varying vec3 local;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+  // The Lambert vNormal is in camera space. Classify the untransformed
+  // faces so a high viewing angle cannot shift glazing onto a roof.
+  shader.vertexShader = 'attribute float baseY; varying vec3 local; varying float wall;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nlocal=position;local.y-=baseY;wall=1.-abs(normal.y);')
+  shader.fragmentShader = 'varying vec3 local; varying float wall;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
-    if(abs(normalize(vNormal).y)<0.5) {
+    if(wall>0.5) {
       float high = smoothstep(4.,18.,local.y);
       float floorY = local.y/3.2;
       float bands = smoothstep(.14,.2,fract(floorY))*(1.-smoothstep(.83,.9,fract(floorY)));

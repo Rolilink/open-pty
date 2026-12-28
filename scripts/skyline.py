@@ -61,7 +61,7 @@ def minimum(t):
     return round(3.2*float(level),2)
 
 
-def shells(parent,children):
+def shells(parent,children,threshold):
     # Node boundaries once. On every planar face keep only visible roof
     # and wall intervals. A stepped tower may overlap its entire podium.
     ref,t,outline = parent
@@ -74,7 +74,7 @@ def shells(parent,children):
             return
         data[key]=(top,source,bottom,g.intersection(outline))
     peak = max(v[0] for v in data.values())
-    if peak<68 or peak<h:
+    if peak<threshold or peak<h:
         return
     # Only infer uncovered low remainder where the parent supplies a
     # lower baseline. Never spread a tower height onto a blank parcel.
@@ -174,7 +174,9 @@ def build(rows):
     for ref,(row,sub,zone) in sorted(groups.items()):
         if any(owners[k]!=1 for k,_,_ in sub):
             continue
-        surfaces=shells(row,sub)
+        # Include the stepped mid-rise neighbours (ten estimated levels)
+        # in the six skyline windows only. Keep the wider screen unchanged.
+        surfaces=shells(row,sub,68 if zone=='Wider' else 32)
         if surfaces:
             rise=max(r[1] for r in surfaces)-height(row[1])[0]
             if zone=='Wider' and rise<20:
