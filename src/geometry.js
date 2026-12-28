@@ -6,6 +6,7 @@ class Batch {
   position = []
   color = []
   records = []
+  bases = []
   tint(hex) { this.rgb = new T.Color(hex).toArray() }
   triangle(a,b,c) {
     this.position.push(...a,...b,...c)
@@ -33,20 +34,27 @@ class Batch {
       }
     })
   }
-  street(points,width,y) {
+  street(points,width,y,elevation) {
+    const vertex=(x,z)=>[x,elevation(x,z)+y,z]
     for (let i=1;i<points.length;i++) {
       const [x,z] = points[i-1], [u,v] = points[i]
       const size = Math.hypot(u-x,v-z)
       if (!size) continue
       const dx = (u-x)*width/(size*2), dz = (v-z)*width/(size*2)
-      this.quad([x-dz-dx*.24,y,z+dx-dz*.24],[u-dz+dx*.24,y,v+dx+dz*.24],
-                [u+dz+dx*.24,y,v-dx+dz*.24],[x+dz-dx*.24,y,z-dx-dz*.24])
+      const count=Math.ceil(size/12)
+      const edge=(f,side)=>vertex(x+(u-x)*f-side*dz,z+(v-z)*f+side*dx)
+      for(let k=0;k<count;k++) {
+        const from=k/count-(k===0 ? width*.09/size : 0)
+        const to=(k+1)/count+(k===count-1 ? width*.09/size : 0)
+        this.quad(edge(from,1),edge(to,1),edge(to,-1),edge(from,-1))
+      }
     }
   }
   mesh(material) {
     const geometry = new T.BufferGeometry()
     geometry.setAttribute('position',new T.Float32BufferAttribute(this.position,3))
     geometry.setAttribute('color',new T.Float32BufferAttribute(this.color,3))
+    if (this.bases.length) geometry.setAttribute('baseY',new T.Float32BufferAttribute(this.bases,1))
     geometry.computeVertexNormals()
     const mesh = new T.Mesh(geometry,material)
     mesh.receiveShadow = true
@@ -55,11 +63,13 @@ class Batch {
   }
 }
 
+// Approach way IDs adjoining the mapped bridge endpoints.
+const approaches=new Set([147612759,160390032,147613374,147613375,82106837,863696428])
 const ground = new T.MeshLambertMaterial({vertexColors:true})
 const facade = new T.MeshLambertMaterial({vertexColors:true})
 facade.onBeforeCompile = shader => {
-  shader.vertexShader = 'varying vec3 local;\n'+shader.vertexShader.replace('#include <begin_vertex>',
-    '#include <begin_vertex>\nlocal=position;')
+  shader.vertexShader = 'attribute float baseY; varying vec3 local;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+    '#include <begin_vertex>\nlocal=position;local.y-=baseY;')
   shader.fragmentShader = 'varying vec3 local;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
     if(abs(normalize(vNormal).y)<0.5) {
@@ -74,22 +84,31 @@ facade.onBeforeCompile = shader => {
 }
 const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
-export function tileMeshes(data,replaced) {
+export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const site = new Batch(), blocks = new Batch()
-  site.tint(0xc6caba)
-  data.land.forEach(r=>site.polygon(r,0,-3))
-  site.tint(0x83b58b)
-  data.green.forEach(r=>site.polygon(r,.12))
-  site.tint(0x419ba8)
-  data.water.forEach(r=>site.polygon(r,.2))
-  for (const [,width,bridge,points] of data.roads) {
+  for (const [id,width,bridge,points] of data.roads) {
+    if (bridges.has(id)) continue
     const y = bridge ? 4 : .32+width*.015
+    if (approaches.has(id)) {
+      site.tint(0x696d70)
+      site.street(points,width+(width===13?1.9:1),y,elevation)
+      site.tint(0xf4efe2)
+      site.street(points,.18,y+.05,elevation)
+      continue
+    }
     if (width>=7) {
       site.tint(0xabaea6)
-      site.street(points,width+2,y-.08)
+      site.street(points,width+2,y-.08,elevation)
     }
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
-    site.street(points,width,y)
+    site.street(points,width,y,elevation)
+  }
+  for(const [kind,,width,points] of data.corridors||[]) {
+    if(kind!=='rail') continue
+    site.tint(0x697071)
+    site.street(points,width,.68,elevation)
+    site.tint(0xcdd1c8)
+    site.street(points,width*.45,.72,elevation)
   }
   for (const [ref,h,source,rings] of data.buildings) {
     if (replaced.has(ref)) continue
@@ -98,7 +117,16 @@ export function tileMeshes(data,replaced) {
     const [x,z] = rings[0][0]
     const casco = x>-2140 && x< -1230 && z>1710 && z<2320 && h<25
     const roof = casco ? [0xcc8870,0xc68b75,0xe6b89e,0xe2b499][Number(ref.slice(1))%4] : null
-    blocks.polygon(rings,h,0,roof)
+    let low=Infinity,high=-Infinity
+    for (const [px,pz] of rings[0]) {
+      const y=elevation(px,pz)
+      low=Math.min(y,low)
+      high=Math.max(y,high)
+    }
+    // A few waterfront structures have offshore footprints. Carry their
+    // bases below the waterline rather than leaving a gap underneath.
+    blocks.polygon(rings,Math.max(high+.4,(high+low)/2+h),low<1 ? -2 : low-.35,roof)
+    while (blocks.bases.length<blocks.position.length/3) blocks.bases.push(low)
     blocks.records.push({end:blocks.position.length/9,ref,h,source})
   }
   const buildings = blocks.mesh(facade)
@@ -128,7 +156,7 @@ export function ocean() {
         #include <colorspace_fragment>
       }`
   })
-  const mesh = new T.Mesh(new T.PlaneGeometry(90000,90000),material)
+  const mesh = new T.Mesh(new T.PlaneGeometry(180000,180000),material)
   mesh.rotation.x = -Math.PI/2
   mesh.position.y = -1.4
   return mesh

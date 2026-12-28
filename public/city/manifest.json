@@ -1,7 +1,7 @@
 {
   "source": "https://download.geofabrik.de/central-america/panama-latest.osm.pbf",
   "md5": "ec2c00cc32f5bfdd2272a3be7dab1752",
-  "batch": "bay",
+  "batch": "regional",
   "origin": [
     -79.52,
     8.97
@@ -12,19 +12,1714 @@
   ],
   "size": 2000,
   "bounds": [
-    -12000.0,
-    -8000.0,
-    14000.0,
-    10000.0
+    -24000.0,
+    -42000.0,
+    46000.0,
+    12000.0
   ],
   "tiles": [
+    {
+      "file": "-12_-21.json",
+      "x": -12,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-20.json",
+      "x": -12,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-19.json",
+      "x": -12,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-18.json",
+      "x": -12,
+      "z": -18,
+      "counts": {
+        "roads": 22,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-17.json",
+      "x": -12,
+      "z": -17,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-16.json",
+      "x": -12,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-15.json",
+      "x": -12,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-14.json",
+      "x": -12,
+      "z": -14,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-13.json",
+      "x": -12,
+      "z": -13,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-12.json",
+      "x": -12,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-11.json",
+      "x": -12,
+      "z": -11,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-10.json",
+      "x": -12,
+      "z": -10,
+      "counts": {
+        "type": 1,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-9.json",
+      "x": -12,
+      "z": -9,
+      "counts": {
+        "levels": 1,
+        "type": 1,
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-8.json",
+      "x": -12,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-7.json",
+      "x": -12,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-6.json",
+      "x": -12,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-5.json",
+      "x": -12,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-4.json",
+      "x": -12,
+      "z": -4,
+      "counts": {
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-3.json",
+      "x": -12,
+      "z": -3,
+      "counts": {
+        "type": 5,
+        "roads": 25,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-2.json",
+      "x": -12,
+      "z": -2,
+      "counts": {
+        "roads": 128,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_-1.json",
+      "x": -12,
+      "z": -1,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_0.json",
+      "x": -12,
+      "z": 0,
+      "counts": {
+        "roads": 30,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_1.json",
+      "x": -12,
+      "z": 1,
+      "counts": {
+        "type": 4,
+        "levels": 12,
+        "roads": 303,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_2.json",
+      "x": -12,
+      "z": 2,
+      "counts": {
+        "type": 60,
+        "levels": 12,
+        "roads": 327,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_3.json",
+      "x": -12,
+      "z": 3,
+      "counts": {
+        "roads": 69,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_4.json",
+      "x": -12,
+      "z": 4,
+      "counts": {
+        "roads": 52,
+        "land": 1
+      }
+    },
+    {
+      "file": "-12_5.json",
+      "x": -12,
+      "z": 5,
+      "counts": {
+        "type": 212,
+        "levels": 48,
+        "roads": 144,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-21.json",
+      "x": -11,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-20.json",
+      "x": -11,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-19.json",
+      "x": -11,
+      "z": -19,
+      "counts": {
+        "roads": 15,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-18.json",
+      "x": -11,
+      "z": -18,
+      "counts": {
+        "roads": 35,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-17.json",
+      "x": -11,
+      "z": -17,
+      "counts": {
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-16.json",
+      "x": -11,
+      "z": -16,
+      "counts": {
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-15.json",
+      "x": -11,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-14.json",
+      "x": -11,
+      "z": -14,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-13.json",
+      "x": -11,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-12.json",
+      "x": -11,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-11.json",
+      "x": -11,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-10.json",
+      "x": -11,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-9.json",
+      "x": -11,
+      "z": -9,
+      "counts": {
+        "height": 16,
+        "type": 51,
+        "levels": 1,
+        "roads": 52,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-8.json",
+      "x": -11,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-7.json",
+      "x": -11,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-6.json",
+      "x": -11,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-5.json",
+      "x": -11,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-4.json",
+      "x": -11,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-3.json",
+      "x": -11,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-2.json",
+      "x": -11,
+      "z": -2,
+      "counts": {
+        "type": 21,
+        "roads": 29,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_-1.json",
+      "x": -11,
+      "z": -1,
+      "counts": {
+        "type": 232,
+        "roads": 194,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_0.json",
+      "x": -11,
+      "z": 0,
+      "counts": {
+        "roads": 186,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_1.json",
+      "x": -11,
+      "z": 1,
+      "counts": {
+        "roads": 168,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_2.json",
+      "x": -11,
+      "z": 2,
+      "counts": {
+        "type": 106,
+        "levels": 31,
+        "roads": 411,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_3.json",
+      "x": -11,
+      "z": 3,
+      "counts": {
+        "type": 530,
+        "levels": 3,
+        "roads": 417,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_4.json",
+      "x": -11,
+      "z": 4,
+      "counts": {
+        "type": 31,
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "-11_5.json",
+      "x": -11,
+      "z": 5,
+      "counts": {
+        "type": 1003,
+        "roads": 100,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-21.json",
+      "x": -10,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-20.json",
+      "x": -10,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-19.json",
+      "x": -10,
+      "z": -19,
+      "counts": {
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-18.json",
+      "x": -10,
+      "z": -18,
+      "counts": {
+        "roads": 34,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-17.json",
+      "x": -10,
+      "z": -17,
+      "counts": {
+        "type": 10,
+        "roads": 77,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-16.json",
+      "x": -10,
+      "z": -16,
+      "counts": {
+        "height": 7,
+        "roads": 20,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-15.json",
+      "x": -10,
+      "z": -15,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-14.json",
+      "x": -10,
+      "z": -14,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-13.json",
+      "x": -10,
+      "z": -13,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-12.json",
+      "x": -10,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-11.json",
+      "x": -10,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-10.json",
+      "x": -10,
+      "z": -10,
+      "counts": {
+        "type": 45,
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-9.json",
+      "x": -10,
+      "z": -9,
+      "counts": {
+        "height": 30,
+        "type": 128,
+        "levels": 1,
+        "roads": 63,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-8.json",
+      "x": -10,
+      "z": -8,
+      "counts": {
+        "type": 26,
+        "roads": 40,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-7.json",
+      "x": -10,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-6.json",
+      "x": -10,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-5.json",
+      "x": -10,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-4.json",
+      "x": -10,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-3.json",
+      "x": -10,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-2.json",
+      "x": -10,
+      "z": -2,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_-1.json",
+      "x": -10,
+      "z": -1,
+      "counts": {
+        "type": 4,
+        "roads": 83,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_0.json",
+      "x": -10,
+      "z": 0,
+      "counts": {
+        "type": 42,
+        "roads": 200,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_1.json",
+      "x": -10,
+      "z": 1,
+      "counts": {
+        "type": 19,
+        "levels": 2,
+        "roads": 132,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_2.json",
+      "x": -10,
+      "z": 2,
+      "counts": {
+        "type": 36,
+        "levels": 13,
+        "roads": 342,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_3.json",
+      "x": -10,
+      "z": 3,
+      "counts": {
+        "type": 423,
+        "levels": 7,
+        "roads": 285,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_4.json",
+      "x": -10,
+      "z": 4,
+      "counts": {
+        "type": 33,
+        "roads": 36,
+        "land": 1
+      }
+    },
+    {
+      "file": "-10_5.json",
+      "x": -10,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-21.json",
+      "x": -9,
+      "z": -21,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-20.json",
+      "x": -9,
+      "z": -20,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-19.json",
+      "x": -9,
+      "z": -19,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-18.json",
+      "x": -9,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-17.json",
+      "x": -9,
+      "z": -17,
+      "counts": {
+        "type": 2,
+        "roads": 23,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-16.json",
+      "x": -9,
+      "z": -16,
+      "counts": {
+        "type": 1,
+        "roads": 26,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-15.json",
+      "x": -9,
+      "z": -15,
+      "counts": {
+        "roads": 15,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-14.json",
+      "x": -9,
+      "z": -14,
+      "counts": {
+        "roads": 16,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-13.json",
+      "x": -9,
+      "z": -13,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-12.json",
+      "x": -9,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-11.json",
+      "x": -9,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-10.json",
+      "x": -9,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-9.json",
+      "x": -9,
+      "z": -9,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-8.json",
+      "x": -9,
+      "z": -8,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-7.json",
+      "x": -9,
+      "z": -7,
+      "counts": {
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-6.json",
+      "x": -9,
+      "z": -6,
+      "counts": {
+        "type": 1,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-5.json",
+      "x": -9,
+      "z": -5,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-4.json",
+      "x": -9,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-3.json",
+      "x": -9,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-2.json",
+      "x": -9,
+      "z": -2,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_-1.json",
+      "x": -9,
+      "z": -1,
+      "counts": {
+        "roads": 101,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_0.json",
+      "x": -9,
+      "z": 0,
+      "counts": {
+        "type": 2,
+        "roads": 182,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_1.json",
+      "x": -9,
+      "z": 1,
+      "counts": {
+        "type": 45,
+        "levels": 8,
+        "roads": 191,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_2.json",
+      "x": -9,
+      "z": 2,
+      "counts": {
+        "type": 1,
+        "roads": 46,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_3.json",
+      "x": -9,
+      "z": 3,
+      "counts": {
+        "type": 7,
+        "roads": 25,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_4.json",
+      "x": -9,
+      "z": 4,
+      "counts": {
+        "type": 35,
+        "levels": 6,
+        "roads": 107,
+        "land": 1
+      }
+    },
+    {
+      "file": "-9_5.json",
+      "x": -9,
+      "z": 5,
+      "counts": {
+        "type": 29,
+        "levels": 1,
+        "roads": 33,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-21.json",
+      "x": -8,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-20.json",
+      "x": -8,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-19.json",
+      "x": -8,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-18.json",
+      "x": -8,
+      "z": -18,
+      "counts": {
+        "type": 3,
+        "roads": 12,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-17.json",
+      "x": -8,
+      "z": -17,
+      "counts": {
+        "type": 1,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-16.json",
+      "x": -8,
+      "z": -16,
+      "counts": {
+        "type": 2,
+        "roads": 43,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-15.json",
+      "x": -8,
+      "z": -15,
+      "counts": {
+        "roads": 21,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-14.json",
+      "x": -8,
+      "z": -14,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-13.json",
+      "x": -8,
+      "z": -13,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-12.json",
+      "x": -8,
+      "z": -12,
+      "counts": {
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-11.json",
+      "x": -8,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-10.json",
+      "x": -8,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-9.json",
+      "x": -8,
+      "z": -9,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-8.json",
+      "x": -8,
+      "z": -8,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-7.json",
+      "x": -8,
+      "z": -7,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-6.json",
+      "x": -8,
+      "z": -6,
+      "counts": {
+        "type": 10,
+        "roads": 23,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-5.json",
+      "x": -8,
+      "z": -5,
+      "counts": {
+        "type": 19,
+        "roads": 12,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-4.json",
+      "x": -8,
+      "z": -4,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-3.json",
+      "x": -8,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-2.json",
+      "x": -8,
+      "z": -2,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_-1.json",
+      "x": -8,
+      "z": -1,
+      "counts": {
+        "roads": 44,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_0.json",
+      "x": -8,
+      "z": 0,
+      "counts": {
+        "type": 42,
+        "roads": 311,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_1.json",
+      "x": -8,
+      "z": 1,
+      "counts": {
+        "type": 14,
+        "levels": 13,
+        "roads": 130,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_2.json",
+      "x": -8,
+      "z": 2,
+      "counts": {
+        "roads": 36,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_3.json",
+      "x": -8,
+      "z": 3,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-8_4.json",
+      "x": -8,
+      "z": 4,
+      "counts": {
+        "type": 5,
+        "roads": 18,
+        "land": 2
+      }
+    },
+    {
+      "file": "-8_5.json",
+      "x": -8,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-21.json",
+      "x": -7,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-20.json",
+      "x": -7,
+      "z": -20,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-19.json",
+      "x": -7,
+      "z": -19,
+      "counts": {
+        "roads": 12,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-18.json",
+      "x": -7,
+      "z": -18,
+      "counts": {
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-17.json",
+      "x": -7,
+      "z": -17,
+      "counts": {
+        "type": 6,
+        "roads": 19,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-16.json",
+      "x": -7,
+      "z": -16,
+      "counts": {
+        "type": 1,
+        "roads": 30,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-15.json",
+      "x": -7,
+      "z": -15,
+      "counts": {
+        "roads": 44,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-14.json",
+      "x": -7,
+      "z": -14,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-13.json",
+      "x": -7,
+      "z": -13,
+      "counts": {
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-12.json",
+      "x": -7,
+      "z": -12,
+      "counts": {
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-11.json",
+      "x": -7,
+      "z": -11,
+      "counts": {
+        "type": 5,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-10.json",
+      "x": -7,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-9.json",
+      "x": -7,
+      "z": -9,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-8.json",
+      "x": -7,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-7.json",
+      "x": -7,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-6.json",
+      "x": -7,
+      "z": -6,
+      "counts": {
+        "type": 10,
+        "levels": 10,
+        "roads": 27,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-5.json",
+      "x": -7,
+      "z": -5,
+      "counts": {
+        "type": 10,
+        "levels": 12,
+        "roads": 67,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-4.json",
+      "x": -7,
+      "z": -4,
+      "counts": {
+        "type": 10,
+        "roads": 45,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-3.json",
+      "x": -7,
+      "z": -3,
+      "counts": {
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-2.json",
+      "x": -7,
+      "z": -2,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_-1.json",
+      "x": -7,
+      "z": -1,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_0.json",
+      "x": -7,
+      "z": 0,
+      "counts": {
+        "type": 18,
+        "roads": 29,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_1.json",
+      "x": -7,
+      "z": 1,
+      "counts": {
+        "type": 73,
+        "levels": 38,
+        "roads": 216,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_2.json",
+      "x": -7,
+      "z": 2,
+      "counts": {
+        "type": 61,
+        "roads": 115,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_3.json",
+      "x": -7,
+      "z": 3,
+      "counts": {
+        "type": 3,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_4.json",
+      "x": -7,
+      "z": 4,
+      "counts": {
+        "type": 44,
+        "height": 2,
+        "roads": 45,
+        "land": 1
+      }
+    },
+    {
+      "file": "-7_5.json",
+      "x": -7,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-21.json",
+      "x": -6,
+      "z": -21,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-20.json",
+      "x": -6,
+      "z": -20,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-19.json",
+      "x": -6,
+      "z": -19,
+      "counts": {
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-18.json",
+      "x": -6,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-17.json",
+      "x": -6,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-16.json",
+      "x": -6,
+      "z": -16,
+      "counts": {
+        "roads": 16,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-15.json",
+      "x": -6,
+      "z": -15,
+      "counts": {
+        "type": 14,
+        "levels": 12,
+        "roads": 65,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-14.json",
+      "x": -6,
+      "z": -14,
+      "counts": {
+        "type": 6,
+        "roads": 14,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-13.json",
+      "x": -6,
+      "z": -13,
+      "counts": {
+        "type": 1,
+        "roads": 67,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-12.json",
+      "x": -6,
+      "z": -12,
+      "counts": {
+        "type": 3,
+        "roads": 65,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-11.json",
+      "x": -6,
+      "z": -11,
+      "counts": {
+        "type": 31,
+        "levels": 3,
+        "roads": 105,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-10.json",
+      "x": -6,
+      "z": -10,
+      "counts": {
+        "levels": 1,
+        "type": 16,
+        "roads": 111,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-9.json",
+      "x": -6,
+      "z": -9,
+      "counts": {
+        "type": 18,
+        "levels": 1,
+        "roads": 75,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-8.json",
+      "x": -6,
+      "z": -8,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-7.json",
+      "x": -6,
+      "z": -7,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-6.json",
+      "x": -6,
+      "z": -6,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-6_-5.json",
+      "x": -6,
+      "z": -5,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
     {
       "file": "-6_-4.json",
       "x": -6,
       "z": -4,
       "counts": {
         "type": 157,
-        "roads": 54,
+        "roads": 52,
         "land": 1
       }
     },
@@ -62,7 +1757,7 @@
       "x": -6,
       "z": 0,
       "counts": {
-        "roads": 20,
+        "roads": 16,
         "land": 1
       }
     },
@@ -71,7 +1766,7 @@
       "x": -6,
       "z": 1,
       "counts": {
-        "roads": 4,
+        "roads": 2,
         "land": 1
       }
     },
@@ -81,7 +1776,7 @@
       "z": 2,
       "counts": {
         "type": 2,
-        "roads": 33,
+        "roads": 20,
         "land": 1
       }
     },
@@ -91,7 +1786,7 @@
       "z": 3,
       "counts": {
         "type": 4,
-        "roads": 68,
+        "roads": 66,
         "land": 1
       }
     },
@@ -101,7 +1796,167 @@
       "z": 4,
       "counts": {
         "type": 30,
-        "roads": 107,
+        "roads": 104,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-21.json",
+      "x": -5,
+      "z": -21,
+      "counts": {
+        "type": 1,
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-20.json",
+      "x": -5,
+      "z": -20,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-19.json",
+      "x": -5,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-18.json",
+      "x": -5,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-17.json",
+      "x": -5,
+      "z": -17,
+      "counts": {
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-16.json",
+      "x": -5,
+      "z": -16,
+      "counts": {
+        "type": 19,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-15.json",
+      "x": -5,
+      "z": -15,
+      "counts": {
+        "type": 82,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-14.json",
+      "x": -5,
+      "z": -14,
+      "counts": {
+        "type": 3,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-13.json",
+      "x": -5,
+      "z": -13,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-12.json",
+      "x": -5,
+      "z": -12,
+      "counts": {
+        "type": 3,
+        "roads": 50,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-11.json",
+      "x": -5,
+      "z": -11,
+      "counts": {
+        "roads": 16,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-10.json",
+      "x": -5,
+      "z": -10,
+      "counts": {
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-9.json",
+      "x": -5,
+      "z": -9,
+      "counts": {
+        "type": 21,
+        "roads": 130,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-8.json",
+      "x": -5,
+      "z": -8,
+      "counts": {
+        "type": 10,
+        "roads": 30,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-7.json",
+      "x": -5,
+      "z": -7,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-6.json",
+      "x": -5,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-5_-5.json",
+      "x": -5,
+      "z": -5,
+      "counts": {
+        "roads": 1,
         "land": 1
       }
     },
@@ -197,6 +2052,171 @@
       }
     },
     {
+      "file": "-5_5.json",
+      "x": -5,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 2
+      }
+    },
+    {
+      "file": "-4_-21.json",
+      "x": -4,
+      "z": -21,
+      "counts": {
+        "type": 15,
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-20.json",
+      "x": -4,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-19.json",
+      "x": -4,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-18.json",
+      "x": -4,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-17.json",
+      "x": -4,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-16.json",
+      "x": -4,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-15.json",
+      "x": -4,
+      "z": -15,
+      "counts": {
+        "type": 18,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-14.json",
+      "x": -4,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-13.json",
+      "x": -4,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-12.json",
+      "x": -4,
+      "z": -12,
+      "counts": {
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-11.json",
+      "x": -4,
+      "z": -11,
+      "counts": {
+        "roads": 23,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-10.json",
+      "x": -4,
+      "z": -10,
+      "counts": {
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-9.json",
+      "x": -4,
+      "z": -9,
+      "counts": {
+        "type": 28,
+        "roads": 175,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-8.json",
+      "x": -4,
+      "z": -8,
+      "counts": {
+        "roads": 46,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-7.json",
+      "x": -4,
+      "z": -7,
+      "counts": {
+        "roads": 29,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-6.json",
+      "x": -4,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-4_-5.json",
+      "x": -4,
+      "z": -5,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
       "file": "-4_-4.json",
       "x": -4,
       "z": -4,
@@ -204,7 +2224,7 @@
         "levels": 27,
         "height": 3,
         "type": 9,
-        "roads": 172,
+        "roads": 171,
         "land": 1
       }
     },
@@ -300,11 +2320,183 @@
       }
     },
     {
+      "file": "-4_5.json",
+      "x": -4,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-21.json",
+      "x": -3,
+      "z": -21,
+      "counts": {
+        "type": 5,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-20.json",
+      "x": -3,
+      "z": -20,
+      "counts": {
+        "type": 14,
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-19.json",
+      "x": -3,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-18.json",
+      "x": -3,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-17.json",
+      "x": -3,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-16.json",
+      "x": -3,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-15.json",
+      "x": -3,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-14.json",
+      "x": -3,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-13.json",
+      "x": -3,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-12.json",
+      "x": -3,
+      "z": -12,
+      "counts": {
+        "roads": 46,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-11.json",
+      "x": -3,
+      "z": -11,
+      "counts": {
+        "roads": 10,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-10.json",
+      "x": -3,
+      "z": -10,
+      "counts": {
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-9.json",
+      "x": -3,
+      "z": -9,
+      "counts": {
+        "type": 71,
+        "roads": 129,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-8.json",
+      "x": -3,
+      "z": -8,
+      "counts": {
+        "levels": 1,
+        "height": 19,
+        "type": 186,
+        "roads": 254,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-7.json",
+      "x": -3,
+      "z": -7,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-6.json",
+      "x": -3,
+      "z": -6,
+      "counts": {
+        "type": 430,
+        "roads": 173,
+        "land": 1
+      }
+    },
+    {
+      "file": "-3_-5.json",
+      "x": -3,
+      "z": -5,
+      "counts": {
+        "type": 350,
+        "levels": 2,
+        "height": 3,
+        "roads": 70,
+        "land": 1
+      }
+    },
+    {
       "file": "-3_-4.json",
       "x": -3,
       "z": -4,
       "counts": {
-        "roads": 5,
+        "roads": 6,
         "land": 1
       }
     },
@@ -397,6 +2589,184 @@
       }
     },
     {
+      "file": "-3_5.json",
+      "x": -3,
+      "z": 5,
+      "counts": {
+        "roads": 0,
+        "land": 2
+      }
+    },
+    {
+      "file": "-2_-21.json",
+      "x": -2,
+      "z": -21,
+      "counts": {
+        "type": 2,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-20.json",
+      "x": -2,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-19.json",
+      "x": -2,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-18.json",
+      "x": -2,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-17.json",
+      "x": -2,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-16.json",
+      "x": -2,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-15.json",
+      "x": -2,
+      "z": -15,
+      "counts": {
+        "type": 2,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-14.json",
+      "x": -2,
+      "z": -14,
+      "counts": {
+        "type": 3,
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-13.json",
+      "x": -2,
+      "z": -13,
+      "counts": {
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-12.json",
+      "x": -2,
+      "z": -12,
+      "counts": {
+        "roads": 54,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-11.json",
+      "x": -2,
+      "z": -11,
+      "counts": {
+        "type": 320,
+        "roads": 177,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-10.json",
+      "x": -2,
+      "z": -10,
+      "counts": {
+        "type": 1,
+        "levels": 1,
+        "roads": 184,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-9.json",
+      "x": -2,
+      "z": -9,
+      "counts": {
+        "levels": 6,
+        "type": 52,
+        "height": 8,
+        "roads": 144,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-8.json",
+      "x": -2,
+      "z": -8,
+      "counts": {
+        "type": 18,
+        "levels": 1,
+        "roads": 99,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-7.json",
+      "x": -2,
+      "z": -7,
+      "counts": {
+        "type": 17,
+        "roads": 41,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-6.json",
+      "x": -2,
+      "z": -6,
+      "counts": {
+        "type": 492,
+        "roads": 44,
+        "land": 1
+      }
+    },
+    {
+      "file": "-2_-5.json",
+      "x": -2,
+      "z": -5,
+      "counts": {
+        "type": 228,
+        "levels": 8,
+        "height": 89,
+        "roads": 72,
+        "land": 1
+      }
+    },
+    {
       "file": "-2_-4.json",
       "x": -2,
       "z": -4,
@@ -404,7 +2774,7 @@
         "levels": 176,
         "height": 22,
         "type": 15,
-        "roads": 78,
+        "roads": 73,
         "land": 1
       }
     },
@@ -487,6 +2857,172 @@
       }
     },
     {
+      "file": "-1_-21.json",
+      "x": -1,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-20.json",
+      "x": -1,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-19.json",
+      "x": -1,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-18.json",
+      "x": -1,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-17.json",
+      "x": -1,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-16.json",
+      "x": -1,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-15.json",
+      "x": -1,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-14.json",
+      "x": -1,
+      "z": -14,
+      "counts": {
+        "roads": 10,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-13.json",
+      "x": -1,
+      "z": -13,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-12.json",
+      "x": -1,
+      "z": -12,
+      "counts": {
+        "levels": 10,
+        "roads": 14,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-11.json",
+      "x": -1,
+      "z": -11,
+      "counts": {
+        "type": 51,
+        "levels": 5,
+        "roads": 39,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-10.json",
+      "x": -1,
+      "z": -10,
+      "counts": {
+        "type": 20,
+        "roads": 183,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-9.json",
+      "x": -1,
+      "z": -9,
+      "counts": {
+        "type": 21,
+        "roads": 177,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-8.json",
+      "x": -1,
+      "z": -8,
+      "counts": {
+        "type": 4,
+        "levels": 9,
+        "roads": 310,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-7.json",
+      "x": -1,
+      "z": -7,
+      "counts": {
+        "type": 17,
+        "levels": 1,
+        "roads": 272,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-6.json",
+      "x": -1,
+      "z": -6,
+      "counts": {
+        "type": 29,
+        "levels": 1,
+        "roads": 170,
+        "land": 1
+      }
+    },
+    {
+      "file": "-1_-5.json",
+      "x": -1,
+      "z": -5,
+      "counts": {
+        "type": 11,
+        "levels": 876,
+        "roads": 124,
+        "land": 1
+      }
+    },
+    {
       "file": "-1_-4.json",
       "x": -1,
       "z": -4,
@@ -494,7 +3030,7 @@
         "levels": 2609,
         "type": 63,
         "height": 102,
-        "roads": 942,
+        "roads": 927,
         "land": 1
       }
     },
@@ -582,6 +3118,170 @@
       }
     },
     {
+      "file": "0_-21.json",
+      "x": 0,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-20.json",
+      "x": 0,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-19.json",
+      "x": 0,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-18.json",
+      "x": 0,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-17.json",
+      "x": 0,
+      "z": -17,
+      "counts": {
+        "type": 16,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-16.json",
+      "x": 0,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-15.json",
+      "x": 0,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-14.json",
+      "x": 0,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-13.json",
+      "x": 0,
+      "z": -13,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-12.json",
+      "x": 0,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-11.json",
+      "x": 0,
+      "z": -11,
+      "counts": {
+        "type": 161,
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-10.json",
+      "x": 0,
+      "z": -10,
+      "counts": {
+        "type": 53,
+        "roads": 19,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-9.json",
+      "x": 0,
+      "z": -9,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-8.json",
+      "x": 0,
+      "z": -8,
+      "counts": {
+        "roads": 205,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-7.json",
+      "x": 0,
+      "z": -7,
+      "counts": {
+        "type": 33,
+        "levels": 4,
+        "roads": 506,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-6.json",
+      "x": 0,
+      "z": -6,
+      "counts": {
+        "type": 103,
+        "levels": 56,
+        "height": 1,
+        "roads": 559,
+        "land": 1
+      }
+    },
+    {
+      "file": "0_-5.json",
+      "x": 0,
+      "z": -5,
+      "counts": {
+        "type": 313,
+        "levels": 367,
+        "height": 2,
+        "roads": 649,
+        "land": 1
+      }
+    },
+    {
       "file": "0_-4.json",
       "x": 0,
       "z": -4,
@@ -589,7 +3289,7 @@
         "type": 704,
         "levels": 1452,
         "height": 15,
-        "roads": 838,
+        "roads": 825,
         "land": 1
       }
     },
@@ -662,6 +3362,165 @@
       }
     },
     {
+      "file": "1_-21.json",
+      "x": 1,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-20.json",
+      "x": 1,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-19.json",
+      "x": 1,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-18.json",
+      "x": 1,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-17.json",
+      "x": 1,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-16.json",
+      "x": 1,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-15.json",
+      "x": 1,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-14.json",
+      "x": 1,
+      "z": -14,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-13.json",
+      "x": 1,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-12.json",
+      "x": 1,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-11.json",
+      "x": 1,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-10.json",
+      "x": 1,
+      "z": -10,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-9.json",
+      "x": 1,
+      "z": -9,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-8.json",
+      "x": 1,
+      "z": -8,
+      "counts": {
+        "type": 1,
+        "roads": 132,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-7.json",
+      "x": 1,
+      "z": -7,
+      "counts": {
+        "type": 3,
+        "roads": 418,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-6.json",
+      "x": 1,
+      "z": -6,
+      "counts": {
+        "type": 612,
+        "roads": 605,
+        "land": 1
+      }
+    },
+    {
+      "file": "1_-5.json",
+      "x": 1,
+      "z": -5,
+      "counts": {
+        "type": 679,
+        "levels": 12,
+        "height": 3,
+        "roads": 642,
+        "land": 1
+      }
+    },
+    {
       "file": "1_-4.json",
       "x": 1,
       "z": -4,
@@ -669,7 +3528,7 @@
         "levels": 1995,
         "type": 119,
         "height": 3,
-        "roads": 718,
+        "roads": 704,
         "land": 1
       }
     },
@@ -719,6 +3578,167 @@
       }
     },
     {
+      "file": "2_-21.json",
+      "x": 2,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-20.json",
+      "x": 2,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-19.json",
+      "x": 2,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-18.json",
+      "x": 2,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-17.json",
+      "x": 2,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-16.json",
+      "x": 2,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-15.json",
+      "x": 2,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-14.json",
+      "x": 2,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-13.json",
+      "x": 2,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-12.json",
+      "x": 2,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-11.json",
+      "x": 2,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-10.json",
+      "x": 2,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-9.json",
+      "x": 2,
+      "z": -9,
+      "counts": {
+        "roads": 13,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-8.json",
+      "x": 2,
+      "z": -8,
+      "counts": {
+        "roads": 22,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-7.json",
+      "x": 2,
+      "z": -7,
+      "counts": {
+        "levels": 37,
+        "type": 12,
+        "roads": 191,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-6.json",
+      "x": 2,
+      "z": -6,
+      "counts": {
+        "type": 2177,
+        "levels": 46,
+        "height": 3,
+        "roads": 373,
+        "land": 1
+      }
+    },
+    {
+      "file": "2_-5.json",
+      "x": 2,
+      "z": -5,
+      "counts": {
+        "type": 323,
+        "levels": 135,
+        "height": 15,
+        "roads": 518,
+        "land": 1
+      }
+    },
+    {
       "file": "2_-4.json",
       "x": 2,
       "z": -4,
@@ -726,7 +3746,7 @@
         "levels": 334,
         "type": 256,
         "height": 33,
-        "roads": 818,
+        "roads": 807,
         "land": 1
       }
     },
@@ -752,6 +3772,166 @@
       }
     },
     {
+      "file": "3_-21.json",
+      "x": 3,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-20.json",
+      "x": 3,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-19.json",
+      "x": 3,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-18.json",
+      "x": 3,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-17.json",
+      "x": 3,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-16.json",
+      "x": 3,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-15.json",
+      "x": 3,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-14.json",
+      "x": 3,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-13.json",
+      "x": 3,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-12.json",
+      "x": 3,
+      "z": -12,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-11.json",
+      "x": 3,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-10.json",
+      "x": 3,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-9.json",
+      "x": 3,
+      "z": -9,
+      "counts": {
+        "roads": 28,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-8.json",
+      "x": 3,
+      "z": -8,
+      "counts": {
+        "type": 1,
+        "roads": 106,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-7.json",
+      "x": 3,
+      "z": -7,
+      "counts": {
+        "type": 6,
+        "levels": 42,
+        "roads": 321,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-6.json",
+      "x": 3,
+      "z": -6,
+      "counts": {
+        "type": 143,
+        "roads": 468,
+        "land": 1
+      }
+    },
+    {
+      "file": "3_-5.json",
+      "x": 3,
+      "z": -5,
+      "counts": {
+        "levels": 50,
+        "type": 151,
+        "height": 1,
+        "roads": 900,
+        "land": 1
+      }
+    },
+    {
       "file": "3_-4.json",
       "x": 3,
       "z": -4,
@@ -759,7 +3939,7 @@
         "type": 196,
         "levels": 121,
         "height": 9,
-        "roads": 547,
+        "roads": 535,
         "land": 1
       }
     },
@@ -776,6 +3956,169 @@
       }
     },
     {
+      "file": "4_-21.json",
+      "x": 4,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-20.json",
+      "x": 4,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-19.json",
+      "x": 4,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-18.json",
+      "x": 4,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-17.json",
+      "x": 4,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-16.json",
+      "x": 4,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-15.json",
+      "x": 4,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-14.json",
+      "x": 4,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-13.json",
+      "x": 4,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-12.json",
+      "x": 4,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-11.json",
+      "x": 4,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-10.json",
+      "x": 4,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-9.json",
+      "x": 4,
+      "z": -9,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-8.json",
+      "x": 4,
+      "z": -8,
+      "counts": {
+        "type": 3,
+        "levels": 1,
+        "roads": 80,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-7.json",
+      "x": 4,
+      "z": -7,
+      "counts": {
+        "type": 15,
+        "levels": 4,
+        "roads": 234,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-6.json",
+      "x": 4,
+      "z": -6,
+      "counts": {
+        "type": 1795,
+        "height": 11,
+        "levels": 619,
+        "roads": 524,
+        "land": 1
+      }
+    },
+    {
+      "file": "4_-5.json",
+      "x": 4,
+      "z": -5,
+      "counts": {
+        "levels": 604,
+        "type": 209,
+        "height": 7,
+        "roads": 525,
+        "land": 1
+      }
+    },
+    {
       "file": "4_-4.json",
       "x": 4,
       "z": -4,
@@ -783,7 +4126,7 @@
         "levels": 729,
         "type": 107,
         "height": 4,
-        "roads": 285,
+        "roads": 270,
         "land": 1
       }
     },
@@ -800,6 +4143,171 @@
       }
     },
     {
+      "file": "5_-21.json",
+      "x": 5,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-20.json",
+      "x": 5,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-19.json",
+      "x": 5,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-18.json",
+      "x": 5,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-17.json",
+      "x": 5,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-16.json",
+      "x": 5,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-15.json",
+      "x": 5,
+      "z": -15,
+      "counts": {
+        "type": 1,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-14.json",
+      "x": 5,
+      "z": -14,
+      "counts": {
+        "roads": 19,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-13.json",
+      "x": 5,
+      "z": -13,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-12.json",
+      "x": 5,
+      "z": -12,
+      "counts": {
+        "height": 5,
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-11.json",
+      "x": 5,
+      "z": -11,
+      "counts": {
+        "height": 4,
+        "type": 7,
+        "roads": 13,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-10.json",
+      "x": 5,
+      "z": -10,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-9.json",
+      "x": 5,
+      "z": -9,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-8.json",
+      "x": 5,
+      "z": -8,
+      "counts": {
+        "type": 32,
+        "roads": 91,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-7.json",
+      "x": 5,
+      "z": -7,
+      "counts": {
+        "type": 42,
+        "roads": 173,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-6.json",
+      "x": 5,
+      "z": -6,
+      "counts": {
+        "levels": 133,
+        "type": 436,
+        "height": 3,
+        "roads": 479,
+        "land": 1
+      }
+    },
+    {
+      "file": "5_-5.json",
+      "x": 5,
+      "z": -5,
+      "counts": {
+        "height": 23,
+        "levels": 330,
+        "type": 563,
+        "roads": 640,
+        "land": 1
+      }
+    },
+    {
       "file": "5_-4.json",
       "x": 5,
       "z": -4,
@@ -807,7 +4315,7 @@
         "type": 123,
         "levels": 568,
         "height": 2,
-        "roads": 404,
+        "roads": 388,
         "land": 1
       }
     },
@@ -821,13 +4329,181 @@
       }
     },
     {
+      "file": "6_-21.json",
+      "x": 6,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-20.json",
+      "x": 6,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-19.json",
+      "x": 6,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-18.json",
+      "x": 6,
+      "z": -18,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-17.json",
+      "x": 6,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-16.json",
+      "x": 6,
+      "z": -16,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-15.json",
+      "x": 6,
+      "z": -15,
+      "counts": {
+        "type": 1,
+        "roads": 11,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-14.json",
+      "x": 6,
+      "z": -14,
+      "counts": {
+        "height": 1,
+        "type": 3,
+        "roads": 40,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-13.json",
+      "x": 6,
+      "z": -13,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-12.json",
+      "x": 6,
+      "z": -12,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-11.json",
+      "x": 6,
+      "z": -11,
+      "counts": {
+        "type": 63,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-10.json",
+      "x": 6,
+      "z": -10,
+      "counts": {
+        "type": 5,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-9.json",
+      "x": 6,
+      "z": -9,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-8.json",
+      "x": 6,
+      "z": -8,
+      "counts": {
+        "type": 8,
+        "levels": 2,
+        "roads": 353,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-7.json",
+      "x": 6,
+      "z": -7,
+      "counts": {
+        "levels": 51,
+        "type": 38,
+        "roads": 559,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-6.json",
+      "x": 6,
+      "z": -6,
+      "counts": {
+        "levels": 149,
+        "type": 79,
+        "height": 3,
+        "roads": 514,
+        "land": 1
+      }
+    },
+    {
+      "file": "6_-5.json",
+      "x": 6,
+      "z": -5,
+      "counts": {
+        "levels": 103,
+        "height": 3,
+        "type": 13,
+        "roads": 216,
+        "land": 1
+      }
+    },
+    {
       "file": "6_-4.json",
       "x": 6,
       "z": -4,
       "counts": {
         "levels": 19,
         "type": 2,
-        "roads": 71,
+        "roads": 60,
         "land": 1
       }
     },
@@ -839,6 +4515,2888 @@
         "roads": 0,
         "land": 1
       }
+    },
+    {
+      "file": "7_-21.json",
+      "x": 7,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-20.json",
+      "x": 7,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-19.json",
+      "x": 7,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-18.json",
+      "x": 7,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-17.json",
+      "x": 7,
+      "z": -17,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-16.json",
+      "x": 7,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-15.json",
+      "x": 7,
+      "z": -15,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-14.json",
+      "x": 7,
+      "z": -14,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-13.json",
+      "x": 7,
+      "z": -13,
+      "counts": {
+        "type": 1,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-12.json",
+      "x": 7,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-11.json",
+      "x": 7,
+      "z": -11,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-10.json",
+      "x": 7,
+      "z": -10,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-9.json",
+      "x": 7,
+      "z": -9,
+      "counts": {
+        "type": 1,
+        "roads": 15,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-8.json",
+      "x": 7,
+      "z": -8,
+      "counts": {
+        "type": 77,
+        "levels": 2,
+        "roads": 311,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-7.json",
+      "x": 7,
+      "z": -7,
+      "counts": {
+        "levels": 19,
+        "type": 36,
+        "roads": 388,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-6.json",
+      "x": 7,
+      "z": -6,
+      "counts": {
+        "levels": 21,
+        "type": 32,
+        "height": 1,
+        "roads": 326,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-5.json",
+      "x": 7,
+      "z": -5,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-4.json",
+      "x": 7,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "7_-3.json",
+      "x": 7,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-21.json",
+      "x": 8,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-20.json",
+      "x": 8,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-19.json",
+      "x": 8,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-18.json",
+      "x": 8,
+      "z": -18,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-17.json",
+      "x": 8,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-16.json",
+      "x": 8,
+      "z": -16,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-15.json",
+      "x": 8,
+      "z": -15,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-14.json",
+      "x": 8,
+      "z": -14,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-13.json",
+      "x": 8,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-12.json",
+      "x": 8,
+      "z": -12,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-11.json",
+      "x": 8,
+      "z": -11,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-10.json",
+      "x": 8,
+      "z": -10,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-9.json",
+      "x": 8,
+      "z": -9,
+      "counts": {
+        "height": 6,
+        "type": 13,
+        "levels": 8,
+        "roads": 171,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-8.json",
+      "x": 8,
+      "z": -8,
+      "counts": {
+        "levels": 18,
+        "type": 94,
+        "height": 2,
+        "roads": 586,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-7.json",
+      "x": 8,
+      "z": -7,
+      "counts": {
+        "type": 92,
+        "levels": 926,
+        "height": 2,
+        "roads": 460,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-6.json",
+      "x": 8,
+      "z": -6,
+      "counts": {
+        "levels": 4245,
+        "type": 5,
+        "height": 1,
+        "roads": 339,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-5.json",
+      "x": 8,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-4.json",
+      "x": 8,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "8_-3.json",
+      "x": 8,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-21.json",
+      "x": 9,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-20.json",
+      "x": 9,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-19.json",
+      "x": 9,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-18.json",
+      "x": 9,
+      "z": -18,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-17.json",
+      "x": 9,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-16.json",
+      "x": 9,
+      "z": -16,
+      "counts": {
+        "type": 30,
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-15.json",
+      "x": 9,
+      "z": -15,
+      "counts": {
+        "type": 23,
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-14.json",
+      "x": 9,
+      "z": -14,
+      "counts": {
+        "type": 1,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-13.json",
+      "x": 9,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-12.json",
+      "x": 9,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-11.json",
+      "x": 9,
+      "z": -11,
+      "counts": {
+        "type": 6,
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-10.json",
+      "x": 9,
+      "z": -10,
+      "counts": {
+        "type": 6,
+        "roads": 16,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-9.json",
+      "x": 9,
+      "z": -9,
+      "counts": {
+        "type": 18,
+        "roads": 197,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-8.json",
+      "x": 9,
+      "z": -8,
+      "counts": {
+        "type": 60,
+        "levels": 826,
+        "height": 1,
+        "roads": 407,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-7.json",
+      "x": 9,
+      "z": -7,
+      "counts": {
+        "levels": 1293,
+        "type": 117,
+        "roads": 567,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-6.json",
+      "x": 9,
+      "z": -6,
+      "counts": {
+        "levels": 1471,
+        "roads": 59,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-5.json",
+      "x": 9,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-4.json",
+      "x": 9,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "9_-3.json",
+      "x": 9,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 2
+      }
+    },
+    {
+      "file": "10_-21.json",
+      "x": 10,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-20.json",
+      "x": 10,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-19.json",
+      "x": 10,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-18.json",
+      "x": 10,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-17.json",
+      "x": 10,
+      "z": -17,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-16.json",
+      "x": 10,
+      "z": -16,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-15.json",
+      "x": 10,
+      "z": -15,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-14.json",
+      "x": 10,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-13.json",
+      "x": 10,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-12.json",
+      "x": 10,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-11.json",
+      "x": 10,
+      "z": -11,
+      "counts": {
+        "roads": 21,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-10.json",
+      "x": 10,
+      "z": -10,
+      "counts": {
+        "type": 1,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-9.json",
+      "x": 10,
+      "z": -9,
+      "counts": {
+        "type": 6,
+        "roads": 324,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-8.json",
+      "x": 10,
+      "z": -8,
+      "counts": {
+        "type": 154,
+        "levels": 36,
+        "roads": 595,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-7.json",
+      "x": 10,
+      "z": -7,
+      "counts": {
+        "levels": 12,
+        "type": 3,
+        "roads": 51,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-6.json",
+      "x": 10,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-5.json",
+      "x": 10,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-4.json",
+      "x": 10,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "10_-3.json",
+      "x": 10,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-21.json",
+      "x": 11,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-20.json",
+      "x": 11,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-19.json",
+      "x": 11,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-18.json",
+      "x": 11,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-17.json",
+      "x": 11,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-16.json",
+      "x": 11,
+      "z": -16,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-15.json",
+      "x": 11,
+      "z": -15,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-14.json",
+      "x": 11,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-13.json",
+      "x": 11,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-12.json",
+      "x": 11,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-11.json",
+      "x": 11,
+      "z": -11,
+      "counts": {
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-10.json",
+      "x": 11,
+      "z": -10,
+      "counts": {
+        "roads": 7,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-9.json",
+      "x": 11,
+      "z": -9,
+      "counts": {
+        "type": 10,
+        "roads": 186,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-8.json",
+      "x": 11,
+      "z": -8,
+      "counts": {
+        "type": 20,
+        "levels": 127,
+        "roads": 200,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-7.json",
+      "x": 11,
+      "z": -7,
+      "counts": {
+        "type": 80,
+        "levels": 442,
+        "roads": 193,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-6.json",
+      "x": 11,
+      "z": -6,
+      "counts": {
+        "levels": 25,
+        "height": 1,
+        "type": 2,
+        "roads": 36,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-5.json",
+      "x": 11,
+      "z": -5,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-4.json",
+      "x": 11,
+      "z": -4,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "11_-3.json",
+      "x": 11,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-21.json",
+      "x": 12,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-20.json",
+      "x": 12,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-19.json",
+      "x": 12,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-18.json",
+      "x": 12,
+      "z": -18,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-17.json",
+      "x": 12,
+      "z": -17,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-16.json",
+      "x": 12,
+      "z": -16,
+      "counts": {
+        "type": 12,
+        "roads": 9,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-15.json",
+      "x": 12,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-14.json",
+      "x": 12,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-13.json",
+      "x": 12,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-12.json",
+      "x": 12,
+      "z": -12,
+      "counts": {
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-11.json",
+      "x": 12,
+      "z": -11,
+      "counts": {
+        "type": 2,
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-10.json",
+      "x": 12,
+      "z": -10,
+      "counts": {
+        "roads": 29,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-9.json",
+      "x": 12,
+      "z": -9,
+      "counts": {
+        "type": 203,
+        "roads": 141,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-8.json",
+      "x": 12,
+      "z": -8,
+      "counts": {
+        "levels": 24,
+        "type": 135,
+        "height": 1,
+        "roads": 205,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-7.json",
+      "x": 12,
+      "z": -7,
+      "counts": {
+        "levels": 3126,
+        "type": 18,
+        "height": 6,
+        "roads": 302,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-6.json",
+      "x": 12,
+      "z": -6,
+      "counts": {
+        "type": 2,
+        "levels": 301,
+        "roads": 59,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-5.json",
+      "x": 12,
+      "z": -5,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "12_-4.json",
+      "x": 12,
+      "z": -4,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-21.json",
+      "x": 13,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-20.json",
+      "x": 13,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-19.json",
+      "x": 13,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-18.json",
+      "x": 13,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-17.json",
+      "x": 13,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-16.json",
+      "x": 13,
+      "z": -16,
+      "counts": {
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-15.json",
+      "x": 13,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-14.json",
+      "x": 13,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-13.json",
+      "x": 13,
+      "z": -13,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-12.json",
+      "x": 13,
+      "z": -12,
+      "counts": {
+        "type": 9,
+        "roads": 37,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-11.json",
+      "x": 13,
+      "z": -11,
+      "counts": {
+        "type": 11,
+        "roads": 25,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-10.json",
+      "x": 13,
+      "z": -10,
+      "counts": {
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-9.json",
+      "x": 13,
+      "z": -9,
+      "counts": {
+        "type": 22,
+        "roads": 42,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-8.json",
+      "x": 13,
+      "z": -8,
+      "counts": {
+        "type": 14,
+        "levels": 48,
+        "roads": 116,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-7.json",
+      "x": 13,
+      "z": -7,
+      "counts": {
+        "levels": 54,
+        "type": 117,
+        "roads": 62,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-6.json",
+      "x": 13,
+      "z": -6,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-5.json",
+      "x": 13,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-4.json",
+      "x": 13,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "13_-3.json",
+      "x": 13,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-21.json",
+      "x": 14,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-20.json",
+      "x": 14,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-19.json",
+      "x": 14,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-18.json",
+      "x": 14,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-17.json",
+      "x": 14,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-16.json",
+      "x": 14,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-15.json",
+      "x": 14,
+      "z": -15,
+      "counts": {
+        "type": 31,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-14.json",
+      "x": 14,
+      "z": -14,
+      "counts": {
+        "type": 19,
+        "roads": 12,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-13.json",
+      "x": 14,
+      "z": -13,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-12.json",
+      "x": 14,
+      "z": -12,
+      "counts": {
+        "roads": 33,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-11.json",
+      "x": 14,
+      "z": -11,
+      "counts": {
+        "type": 2,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-10.json",
+      "x": 14,
+      "z": -10,
+      "counts": {
+        "type": 2,
+        "roads": 73,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-9.json",
+      "x": 14,
+      "z": -9,
+      "counts": {
+        "type": 55,
+        "levels": 2,
+        "roads": 269,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-8.json",
+      "x": 14,
+      "z": -8,
+      "counts": {
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-7.json",
+      "x": 14,
+      "z": -7,
+      "counts": {
+        "roads": 88,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-6.json",
+      "x": 14,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-5.json",
+      "x": 14,
+      "z": -5,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-4.json",
+      "x": 14,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "14_-3.json",
+      "x": 14,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-21.json",
+      "x": 15,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-20.json",
+      "x": 15,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-19.json",
+      "x": 15,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-18.json",
+      "x": 15,
+      "z": -18,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-17.json",
+      "x": 15,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-16.json",
+      "x": 15,
+      "z": -16,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-15.json",
+      "x": 15,
+      "z": -15,
+      "counts": {
+        "type": 1,
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-14.json",
+      "x": 15,
+      "z": -14,
+      "counts": {
+        "roads": 8,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-13.json",
+      "x": 15,
+      "z": -13,
+      "counts": {
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-12.json",
+      "x": 15,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-11.json",
+      "x": 15,
+      "z": -11,
+      "counts": {
+        "levels": 22,
+        "type": 6,
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-10.json",
+      "x": 15,
+      "z": -10,
+      "counts": {
+        "levels": 85,
+        "type": 5,
+        "roads": 53,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-9.json",
+      "x": 15,
+      "z": -9,
+      "counts": {
+        "type": 2,
+        "roads": 155,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-8.json",
+      "x": 15,
+      "z": -8,
+      "counts": {
+        "levels": 1,
+        "type": 44,
+        "roads": 55,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-7.json",
+      "x": 15,
+      "z": -7,
+      "counts": {
+        "roads": 35,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-6.json",
+      "x": 15,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-5.json",
+      "x": 15,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-4.json",
+      "x": 15,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "15_-3.json",
+      "x": 15,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-21.json",
+      "x": 16,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-20.json",
+      "x": 16,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-19.json",
+      "x": 16,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-18.json",
+      "x": 16,
+      "z": -18,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-17.json",
+      "x": 16,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-16.json",
+      "x": 16,
+      "z": -16,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-15.json",
+      "x": 16,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-14.json",
+      "x": 16,
+      "z": -14,
+      "counts": {
+        "type": 1,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-13.json",
+      "x": 16,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-12.json",
+      "x": 16,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-11.json",
+      "x": 16,
+      "z": -11,
+      "counts": {
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-10.json",
+      "x": 16,
+      "z": -10,
+      "counts": {
+        "roads": 80,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-9.json",
+      "x": 16,
+      "z": -9,
+      "counts": {
+        "type": 4,
+        "levels": 7,
+        "height": 1,
+        "roads": 86,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-8.json",
+      "x": 16,
+      "z": -8,
+      "counts": {
+        "roads": 10,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-7.json",
+      "x": 16,
+      "z": -7,
+      "counts": {
+        "roads": 16,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-6.json",
+      "x": 16,
+      "z": -6,
+      "counts": {
+        "type": 5,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-5.json",
+      "x": 16,
+      "z": -5,
+      "counts": {
+        "type": 3,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-4.json",
+      "x": 16,
+      "z": -4,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "16_-3.json",
+      "x": 16,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-21.json",
+      "x": 17,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-20.json",
+      "x": 17,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-19.json",
+      "x": 17,
+      "z": -19,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-18.json",
+      "x": 17,
+      "z": -18,
+      "counts": {
+        "type": 8,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-17.json",
+      "x": 17,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-16.json",
+      "x": 17,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-15.json",
+      "x": 17,
+      "z": -15,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-14.json",
+      "x": 17,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-13.json",
+      "x": 17,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-12.json",
+      "x": 17,
+      "z": -12,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-11.json",
+      "x": 17,
+      "z": -11,
+      "counts": {
+        "roads": 10,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-10.json",
+      "x": 17,
+      "z": -10,
+      "counts": {
+        "roads": 12,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-9.json",
+      "x": 17,
+      "z": -9,
+      "counts": {
+        "type": 5,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-8.json",
+      "x": 17,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-7.json",
+      "x": 17,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-6.json",
+      "x": 17,
+      "z": -6,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-5.json",
+      "x": 17,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-4.json",
+      "x": 17,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "17_-3.json",
+      "x": 17,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-21.json",
+      "x": 18,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-20.json",
+      "x": 18,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-19.json",
+      "x": 18,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-18.json",
+      "x": 18,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-17.json",
+      "x": 18,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-16.json",
+      "x": 18,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-15.json",
+      "x": 18,
+      "z": -15,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-14.json",
+      "x": 18,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-13.json",
+      "x": 18,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-12.json",
+      "x": 18,
+      "z": -12,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-11.json",
+      "x": 18,
+      "z": -11,
+      "counts": {
+        "levels": 1,
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-10.json",
+      "x": 18,
+      "z": -10,
+      "counts": {
+        "levels": 8,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-9.json",
+      "x": 18,
+      "z": -9,
+      "counts": {
+        "type": 11,
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-8.json",
+      "x": 18,
+      "z": -8,
+      "counts": {
+        "levels": 4,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-7.json",
+      "x": 18,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-6.json",
+      "x": 18,
+      "z": -6,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-5.json",
+      "x": 18,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-4.json",
+      "x": 18,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "18_-3.json",
+      "x": 18,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-21.json",
+      "x": 19,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-20.json",
+      "x": 19,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-19.json",
+      "x": 19,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-18.json",
+      "x": 19,
+      "z": -18,
+      "counts": {
+        "type": 5,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-17.json",
+      "x": 19,
+      "z": -17,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-16.json",
+      "x": 19,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-15.json",
+      "x": 19,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-14.json",
+      "x": 19,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-13.json",
+      "x": 19,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-12.json",
+      "x": 19,
+      "z": -12,
+      "counts": {
+        "levels": 7,
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-11.json",
+      "x": 19,
+      "z": -11,
+      "counts": {
+        "type": 21,
+        "levels": 1,
+        "roads": 106,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-10.json",
+      "x": 19,
+      "z": -10,
+      "counts": {
+        "type": 3,
+        "levels": 1,
+        "roads": 15,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-9.json",
+      "x": 19,
+      "z": -9,
+      "counts": {
+        "levels": 1,
+        "roads": 4,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-8.json",
+      "x": 19,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-7.json",
+      "x": 19,
+      "z": -7,
+      "counts": {
+        "type": 3,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-6.json",
+      "x": 19,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-5.json",
+      "x": 19,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-4.json",
+      "x": 19,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "19_-3.json",
+      "x": 19,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-21.json",
+      "x": 20,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-20.json",
+      "x": 20,
+      "z": -20,
+      "counts": {
+        "type": 9,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-19.json",
+      "x": 20,
+      "z": -19,
+      "counts": {
+        "type": 8,
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-18.json",
+      "x": 20,
+      "z": -18,
+      "counts": {
+        "type": 2,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-17.json",
+      "x": 20,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-16.json",
+      "x": 20,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-15.json",
+      "x": 20,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-14.json",
+      "x": 20,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-13.json",
+      "x": 20,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-12.json",
+      "x": 20,
+      "z": -12,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-11.json",
+      "x": 20,
+      "z": -11,
+      "counts": {
+        "type": 12,
+        "levels": 14,
+        "roads": 17,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-10.json",
+      "x": 20,
+      "z": -10,
+      "counts": {
+        "type": 5,
+        "levels": 1,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-9.json",
+      "x": 20,
+      "z": -9,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-8.json",
+      "x": 20,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-7.json",
+      "x": 20,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-6.json",
+      "x": 20,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-5.json",
+      "x": 20,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-4.json",
+      "x": 20,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "20_-3.json",
+      "x": 20,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-21.json",
+      "x": 21,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-20.json",
+      "x": 21,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-19.json",
+      "x": 21,
+      "z": -19,
+      "counts": {
+        "type": 7,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-18.json",
+      "x": 21,
+      "z": -18,
+      "counts": {
+        "type": 2,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-17.json",
+      "x": 21,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-16.json",
+      "x": 21,
+      "z": -16,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-15.json",
+      "x": 21,
+      "z": -15,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-14.json",
+      "x": 21,
+      "z": -14,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-13.json",
+      "x": 21,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-12.json",
+      "x": 21,
+      "z": -12,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-11.json",
+      "x": 21,
+      "z": -11,
+      "counts": {
+        "levels": 5,
+        "type": 3,
+        "roads": 6,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-10.json",
+      "x": 21,
+      "z": -10,
+      "counts": {
+        "levels": 1,
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-9.json",
+      "x": 21,
+      "z": -9,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-8.json",
+      "x": 21,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-7.json",
+      "x": 21,
+      "z": -7,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-6.json",
+      "x": 21,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-5.json",
+      "x": 21,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-4.json",
+      "x": 21,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-3.json",
+      "x": 21,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_-2.json",
+      "x": 21,
+      "z": -2,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_0.json",
+      "x": 21,
+      "z": 0,
+      "counts": {
+        "type": 1,
+        "roads": 3,
+        "land": 1
+      }
+    },
+    {
+      "file": "21_1.json",
+      "x": 21,
+      "z": 1,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-21.json",
+      "x": 22,
+      "z": -21,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-20.json",
+      "x": 22,
+      "z": -20,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-19.json",
+      "x": 22,
+      "z": -19,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-18.json",
+      "x": 22,
+      "z": -18,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-17.json",
+      "x": 22,
+      "z": -17,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-16.json",
+      "x": 22,
+      "z": -16,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-15.json",
+      "x": 22,
+      "z": -15,
+      "counts": {
+        "roads": 2,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-14.json",
+      "x": 22,
+      "z": -14,
+      "counts": {
+        "roads": 5,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-13.json",
+      "x": 22,
+      "z": -13,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-12.json",
+      "x": 22,
+      "z": -12,
+      "counts": {
+        "height": 5,
+        "type": 5,
+        "levels": 13,
+        "roads": 18,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-11.json",
+      "x": 22,
+      "z": -11,
+      "counts": {
+        "type": 18,
+        "levels": 7,
+        "height": 173,
+        "roads": 89,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-10.json",
+      "x": 22,
+      "z": -10,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-9.json",
+      "x": 22,
+      "z": -9,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-8.json",
+      "x": 22,
+      "z": -8,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-7.json",
+      "x": 22,
+      "z": -7,
+      "counts": {
+        "roads": 1,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-6.json",
+      "x": 22,
+      "z": -6,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-5.json",
+      "x": 22,
+      "z": -5,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-4.json",
+      "x": 22,
+      "z": -4,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-3.json",
+      "x": 22,
+      "z": -3,
+      "counts": {
+        "roads": 0,
+        "land": 1
+      }
+    },
+    {
+      "file": "22_-2.json",
+      "x": 22,
+      "z": -2,
+      "counts": {
+        "type": 1,
+        "roads": 0,
+        "land": 1
+      }
     }
   ],
   "license": "ODbL 1.0 \u00a9 OpenStreetMap contributors",
@@ -847,10 +7405,10 @@
   "retrieved": "2026-12-27",
   "datedSource": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
   "counts": {
-    "type": 8398,
-    "roads": 19351,
-    "land": 117,
-    "levels": 30766,
-    "height": 498
+    "roads": 48656,
+    "land": 814,
+    "type": 24356,
+    "levels": 47873,
+    "height": 957
   }
 }

@@ -5,3 +5,9 @@ node_modules/
 .cache/
 dist/
 __pycache__/
+models/**/*.[jJ][pP]*[gG]
+models/**/*.[pP][nN][gG]
+models/**/*.webp
+models/**/*.html
+models/**/survey.json
+models/**/*.tif

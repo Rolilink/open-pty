@@ -1,5 +1,8 @@
+import {landmarks} from './models.js'
+import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
+import {makeTerrain,terrainMesh} from './relief.js'
 import {tileMeshes,ocean} from './geometry.js'
 
 const $ = selector => document.querySelector(selector)
@@ -32,19 +35,39 @@ async function load(file) {
   return res.json()
 }
 const manifest = await load('manifest.json')
-const models = Object.entries(import.meta.glob('../models/*/index.js',{eager:true}))
-  .flatMap(([path,module])=>module.build(T).map(m=>({...m,
-    heightBasis:path.includes('/casco/')?'Model estimate':'Published height · Wikipedia'})))
+const corridors=await (await fetch('/corridors.json')).json()
+const models = landmarks(T)
+const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
+const endpoints=models.flatMap(m=>(m.deckEnds||[]).map(([lon,lat,y])=>[...project(lon,lat),y]))
+const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
+const grid=await (await fetch('/relief/grid.json')).json()
+const samples=await (await fetch('/relief/heights.bin')).arrayBuffer()
+const raw=makeTerrain(grid,samples)
+// Estimate flat apron grades from the local grid under the terminals.
+const platforms=[[14230,-10250,raw(14230,-10250),385,500]]
+for(const m of models) {
+  const [x,z]=project(m.lon,m.lat)
+  if(x< -8200 && x> -8500 && z>5500 && z<6450) platforms.push([x,z,raw(x,z),85,135])
+  if(m.name==='Biomuseo') platforms.push([x,z,raw(x,z),90,130])
+  if (x < -14000 || (x>3700 && x<4000)) {
+    platforms.push([x,z,raw(x,z),32,110])
+  }
+}
+// Match the two carriageway surfaces to the ends of the modeled decks.
+// Road lift prevents z-fighting elsewhere.
+const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
+const elevation=makeTerrain(grid,samples,[...platforms,...ties])
 const replaced = new Set(models.flatMap(m=>m.replaces || []))
 // These two mapped storey layers share their roof elevation. Keep the
 // larger envelope in the scene and both source rows in the database.
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
 for (const m of models) {
-  m.object.position.set((m.lon-manifest.origin[0])*manifest.scale[0],0,
-                       (manifest.origin[1]-m.lat)*manifest.scale[1])
+  const [x,z]=project(m.lon,m.lat)
+  m.object.position.set(x,m.replacesRoads ? 0 : elevation(x,z),z)
   m.object.traverse(child=>{
     if(child.isMesh) {
-      child.castShadow = child.receiveShadow = true
+      child.receiveShadow = true
+      child.castShadow = !m.deckEnds
       child.userData.landmark = m
     }
   })
@@ -60,20 +83,67 @@ const views = [
   ['Costa del Este',5975,-4810,1110,15,25],
   ['San Felipe',-1815,1978,315,-93,40],
   ['Teatro',-1440,1935,186,143,34],
+  ['Las Américas',-4957,2860,1040,32,14],
+  ['Centenario',-12670,-6820,1260,67,15],
+  ['Biomuseo',-2725,4204,229,-68,21],
+  ['Panamá Pacífico',-8255,5570,181,95,23],
+  ['Arraiján',-14665,2033,214,19,32],
+  ['Miraflores',-7866,-2933,296,100,26],
+  ['Panamá Viejo',3825,-4070,210,-74,27],
+  ['Tocumen',14240,-10230,1170,65,39],
+]
+const inspectionViews = []
+for (const [code,item] of Object.entries(inspections)) {
+  const [lat,lon]=item.at
+  const [x,z]=project(lon,lat)
+  inspectionViews.push([code,item.name,x,z,item.radius*1.8,18,45])
+  item.streets.forEach(({at:[lat,lon],bearing},j)=>{
+    const [eyeX,eyeZ]=project(lon,lat)
+    const heading=bearing*Math.PI/180
+    inspectionViews.push([code+'-'+(j+1),item.name+' · '+(j+1),
+      eyeX+Math.sin(heading)*80,eyeZ-Math.cos(heading)*80,80,-bearing,7])
+  })
+}
+const fieldViews = [
+  ['Z2-east','Américas · East',-4838,2918,1120,112.7,13],
+  ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
+  ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
+  ['Z2-channel','Américas · Channel',-4933,2930,570,22.6,7],
+  ['Z4-east','Centenario · East',-12669,-6739,1150,139,15],
+  ['Z4-west','Centenario · West',-12669,-6739,1150,-41,15],
+  ['Z4-deck','Centenario · Deck',-12591,-6821,110,-41.7,1.3],
+  ['Z4-channel','Centenario · Channel',-12669,-6790,730,48.5,10],
+  ['Z3-lock','Miraflores · Control',-7866,-2933,189,100,26],
+  ['Z3-visitor','Miraflores · Visitor center',-7803,-3016,143,113,23],
+  ['H1-control','Casco · Museo',-1536,2054,80,-95.9,1.6],
+  ['Z2-town','Arraiján Centro',-14774,1830,210,-34,30],
+  ['Z2-air','Howard',-8340,6100,1400,-70,34],
+  ['Z2-edge','Western approach',-11850,1470,1320,48,43],
+  ['Z4-gamboa','Gamboa',-19828,-16380,2020,25,42],
+  ['N3-trans','Transístmica · Colón',...project(-79.62634976,9.20455868),690,16,37],
+  ['N3-auto','Autopista · Colón',...project(-79.65254474,9.19298878),840,14,42]
 ]
 const pending = new Map(), tiles = new Map(), failed = new Set()
 const target = controls.target
 const {bounds,size} = manifest
-let dirty = true, flight, active = 0, lastUpdate = -Infinity
+let deckY
+let dirty = true, flight, active = 0, lastUpdate = -Infinity, inspectionName
 const rad = T.MathUtils.degToRad
 
 function updateTiles() {
-  const range = Math.min(6400,3000+controls.getDistance())
+  const range = Math.min(6400,2800+controls.getDistance())
   const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
   const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
   for (const [t,meshes] of tiles) {
     if(distance(t)>range+size*1.25) {
-      for (const m of meshes) { scene.remove(m); m.geometry.dispose() }
+      for (const m of meshes) {
+        scene.remove(m)
+        m.geometry.dispose()
+        if (m.userData.surface) {
+          m.material.map.dispose()
+          m.material.dispose()
+        }
+      }
       tiles.delete(t)
     }
   }
@@ -82,7 +152,10 @@ function updateTiles() {
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
     load(t.file).then(data=>{
-      const meshes = tileMeshes(data,replaced)
+      data.bridgeRoads=bridgeRoads
+      data.corridors=corridors[t.x+"_"+t.z] || []
+      const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
+      meshes.push(terrainMesh(data,t,size,elevation))
       tiles.set(t,meshes)
       scene.add(...meshes)
     }).catch(e=>{failed.add(t); console.error(e)}).finally(()=>{
@@ -94,12 +167,12 @@ function updateTiles() {
   const ready = !pending.size && !flight && !failed.size
   canvas.dataset.ready = String(ready)
   $('#status').textContent = failed.size ? 'Some tiles unavailable' :
-    (ready ? (active<0 ? 'Explore' : views[active][0])+'  ·  '+models.length+' landmarks' : 'Loading city…')
+    (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' landmarks' : 'Loading city…')
 }
 
-function move(x,z,d,bearing,elevation,immediate=false) {
-  const to = new T.Vector3(x,0,z)
-  const offset = new T.Vector3().setFromSphericalCoords(d,Math.PI/2-elevation,bearing)
+function move(x,z,d,bearing,pitch,immediate=false) {
+  const to = new T.Vector3(x,deckY ?? elevation(x,z),z)
+  const offset = new T.Vector3().setFromSphericalCoords(d,Math.PI/2-pitch,bearing)
   if(immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     flight = null
     target.copy(to)
@@ -112,10 +185,16 @@ function move(x,z,d,bearing,elevation,immediate=false) {
   canvas.dataset.ready = 'false'
 }
 function select(i,immediate=false) {
+  deckY=undefined
+  controls.maxPolarAngle=Math.PI*.465
+  $('#coverage').hidden=true
+  inspectionName=null
   active = i
   const [,x,z,d,b,e] = views[i]
   const portrait = innerWidth/innerHeight < .75
-  if (portrait && i===6) move(-1800,1911,224,rad(-99),rad(38),immediate)
+  if (portrait && i===8) move(x,z,1190,rad(67),rad(14),immediate)
+  else if (portrait && i===9) move(x,z,1420,rad(97),rad(16),immediate)
+  else if (portrait && i===6) move(-1800,1911,224,rad(-99),rad(38),immediate)
   else if (portrait && i===7) move(-1451,1923,245,rad(143),rad(34),immediate)
   else move(x,z,d*(portrait?1.24:1),rad(b),rad(e),immediate)
   for(const [j,el] of [...$('nav').children].entries()) el.setAttribute('aria-pressed',i===j)
@@ -153,13 +232,49 @@ window.addEventListener('resize',resize)
 resize()
 controls.addEventListener('start',()=>{
   flight = null
+  deckY=undefined
+  controls.maxPolarAngle=Math.PI*.465
+  $('#coverage').hidden=true
+  inspectionName=null
   active = -1
   $('#places').selectedIndex = views.length
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-select(0,true)
+function inspect(id,immediate=true) {
+  const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
+  if(!row) return select(0,true)
+  const [,label,x,z,d,b,pitch]=row
+  deckY=({'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
+  controls.maxPolarAngle=Math.PI*(deckY==null ? .465 : .499)
+  const area=inspections[id.split('-')[0]]
+  inspectionName=label
+  const sample=area && /^[A-Z]\d(-[12])?$/.test(id)
+  $('#coverage').hidden=!sample && !id.startsWith('N3-')
+  $('#coverage').textContent=sample ?
+    'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
+    'OSM building coverage varies'
+  active=-1
+  $('article').hidden=true
+  for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
+  $('#places').selectedIndex=views.length
+  move(x,z,d,rad(b),rad(pitch),immediate)
+}
+function visit() {
+  const id=location.hash.slice(1)
+  if(/^view-\d+$/.test(id) && views[+id.slice(5)]) select(+id.slice(5),true)
+  else inspect(id)
+}
+visit()
+window.addEventListener('hashchange',visit)
+for (const [code,name] of [...inspectionViews,...fieldViews]) {
+  $('#areas').add(new Option(code+' · '+name,code))
+}
+$('#areas').onchange=e=>{
+  inspect(e.target.value)
+  e.target.value=''
+}
 
 function draw(now) {
   requestAnimationFrame(draw)
@@ -174,7 +289,9 @@ function draw(now) {
   const previous = target.clone()
   target.set(T.MathUtils.clamp(target.x,bounds[0]+200,bounds[2]-200),0,
              T.MathUtils.clamp(target.z,bounds[1]+200,bounds[3]-200))
+  target.y=deckY ?? elevation(target.x,target.z)
   camera.position.add(target).sub(previous)
+  camera.position.y=Math.max(camera.position.y,elevation(camera.position.x,camera.position.z)+3)
   controls.update()
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
@@ -225,8 +342,9 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape') $('article').hidden=t
 $('#info').onclick = ()=>details('Map guide',[
   'Drag to pan. Right-drag or use two fingers to orbit. Scroll or pinch to zoom. Tap a building for its height source.',
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
-  'Flat ground. Heights use OSM tags, levels × 3.2 m or type estimates. Tower heights follow Wikipedia. Casco landmark heights are model estimates. Coverage ends at the extract frame.'
-],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html'])
+  'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
+  grid.credit
+],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/'])
 let start
 canvas.addEventListener('pointerdown',event=>{start=[event.clientX,event.clientY]})
 canvas.addEventListener('click',e=>{
@@ -236,7 +354,7 @@ canvas.addEventListener('click',e=>{
   const hit = ray.intersectObjects(scene.children,true)[0]
   const item = hit?.object.userData
   const m = item?.landmark
-  if(m) return details(m.name,[(m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM)+' m · '+m.heightBasis,'Original landmark reconstruction'],m.sources)
+  if(m) return details(m.name,[(m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM)+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),'Original landmark reconstruction'],m.sources)
   const b = item?.records?.find(r=>r.end>hit.faceIndex)
   if(!b) { $('article').hidden = true; return }
   const basis = {height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}

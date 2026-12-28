@@ -27,7 +27,7 @@ Final views 5–7 cover Costa del Este, San Felipe and Teatro Nacional.
 Amador and Panamá Viejo were visually checked during review. They remain
 navigable, with bookmarks deferred until their landmarks are modeled.
 The extension adds Ocean Two, Pearl Tower, La Merced and San José. Automated
-checks cover all 75 tiles. The western edge is uninspected. Opus 5.6 passed
+checks cover all 75 tiles. The western edge was uninspected at this checkpoint. Opus 5.6 passed
 the combined geographic recheck. The dated extract URL returned HTTP 200.
 Fable 5.2 passed all four framing fixes on recheck. The Avenida Balboa
 and Punta Pacífica cameras now show BICSA and JW Marriott from base to crown.
@@ -38,12 +38,179 @@ No physical phone or street-level survey has been tested.
 
 ## Queue
 
-1. Expand to the metro frame and inspect northern and eastern districts
-   through Tocumen. Verify coverage edges and scale drift.
-2. Check mapped wetland and tidal areas, construction and roof tags, bridge
-   approaches, and split towers from podiums, especially w482165280.
-3. Investigate compatible open terrain and improve vegetation and public
-   spaces. Keep unknown heights explicit and preserve flat-ground export.
+The [owner’s six-bucket plan](NEIGHBORHOODS.md) defines the order and completion
+criteria. These are overlapping work packages. Sample areas do not assert
+administrative boundaries. Start with the existing core, continue with Z1–Z4,
+then C3–C4, E1–E3 and S1–S4, followed by N1–N4 and E4.
 
-For each batch record bounds, height counts, desktop and mobile camera
-checks, both independent reviews, corrections and remaining gaps.
+### 03 · Metro audit and regional expansion
+
+| Candidate | Local bounds | Tiles | Height tag | Levels estimate | Type estimate | Road segments |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Metro | −12000, −16000, 28000, 10000 | 168 | 699 | 47426 | 19038 | 37361 |
+| Regional | −24000, −42000, 46000, 12000 | 768 | 957 | 47873 | 24356 | 48656 |
+
+Metro retained every bay building polygon and road ID. It changed 214 road
+segments as boundary clipping moved. Centenario and Arraiján Centro lay
+outside that candidate. Regional retained every metro road and building
+ID. The western approach and Gamboa were inspected at #Z2-edge and
+#Z4-gamboa. [Route checks](routes.json) trace both banks and the airport
+access. The Centenario return through w1329174232 is underground.
+
+### Package status and sampled evidence
+
+All 24 are planned and have generated samples. The counts below use centroid
+inclusion for buildings and intersecting ways for roads within 170 m in H
+and 850 m elsewhere. Do not add overlapping windows. Each anchor has one
+overview and two road views tested on desktop and emulated phone, 144
+renders. No physical device was tested. The [inspection records](inspections.json)
+give coordinates, headings, tile IDs, road IDs and counts. Open a view
+with #H1, #H1-1 or #H1-2, substituting any package ID. Each row lists
+building polygons by explicit OSM height tag, levels estimate and type
+estimate. None are independently surveyed. Blank model entries have only
+generic geometry. The [model registry](src/models.js) links to exact
+replacement IDs, sources and declared heights.
+
+| Package | Anchor | Roads | Tag / levels / type | Modeled features | Open checks |
+| --- | --- | ---: | ---: | --- | --- |
+| C1 | [Avenida Balboa](https://www.openstreetmap.org/#map=17/8.97634/-79.52251) | 637 | 18 / 247 / 317 | BICSA w387006639 | La Exposición and promenade widths |
+| C2 | [Obarrio](https://www.openstreetmap.org/#map=17/8.98286/-79.5184) | 653 | 8 / 145 / 697 | F&F w383703904, JW w886544488, The Point w336197255 | Parque Omar, tower setbacks and podiums |
+| H1 | [Plaza Mayor](https://www.openstreetmap.org/#map=17/8.95262/-79.53495) | 126 | 0 / 153 / 9 | Catedral w140348509, Municipal w301268537, Museo r2389829, Merced w301268556, San José w157401240 | Unmodeled façades, balconies and street widths |
+| H2 | [Teatro Nacional](https://www.openstreetmap.org/#map=17/8.95282/-79.5331) | 71 | 0 / 76 / 14 | Teatro and Palacio w140348512 | Las Garzas and San Francisco de Asís |
+| H3 | [Paseo Esteban Huertas](https://www.openstreetmap.org/#map=17/8.949594/-79.531938) | 9 | 0 / 15 / 0 | — | Sea wall, plaza extent and vaults |
+| H4 | [5 de Mayo · Calidonia](https://www.openstreetmap.org/#map=17/8.9627/-79.539403) | 76 | 3 / 56 / 9 | — | Santa Ana to El Chorrillo transition |
+| E1 | [Costa del Este](https://www.openstreetmap.org/#map=17/9.01069/-79.46425) | 476 | 5 / 266 / 20 | Ocean Two w386075633, Pearl w548994115 | Tidal channels, stadium and Santa María |
+| Z1 | [Amador](https://www.openstreetmap.org/#map=17/8.93176/-79.54448) | 119 | 2 / 10 / 14 | Biomuseo w74450873 | Ancón port and Amador island detail |
+| Z2 | [Puente de las Américas](https://www.openstreetmap.org/#map=17/8.943/-79.5655) | 63 | 0 / 46 / 73 | Américas w147612377 + w863696429, Howard w573290163 and four hangars, Arraiján w604103611 and four neighbors | Road restrictions, sidewalks and Farfán |
+| Z3 | [Miraflores](https://www.openstreetmap.org/#map=17/8.9961/-79.5918) | 124 | 0 / 7 / 107 | Miraflores w388289618 + w516775942 | Lock water levels, Clayton and Pedro Miguel |
+| Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785 | Gamboa road, Summit and deck elevations |
+| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | — | Northern interchanges and El Dorado |
+| C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón and Santo Domingo | Riverbank continuity and missing ruins |
+| E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | — | Line 2 viaducts and Pedregal access |
+| E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T2 w553554329 + annex w1311648675 | T1 details and airport Metro branch |
+| S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | — | Hillside access and interchange levels |
+| S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | — | Sparse housing, stairs and grades |
+| S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | — | Line 1 stations and hillside blocks |
+| S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | — | Sparse housing and Brisas del Golf |
+| N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | — | Sparse housing and lake edges |
+| N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | — | Very few mapped buildings at Calle Gonzalillo |
+| N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | — | Very few buildings, Colón boundary and slopes |
+| N4 | [Caimitillo](https://www.openstreetmap.org/#map=17/9.16104/-79.54192) | 127 | 0 / 0 / 321 | — | Lake Alajuela shoreline and forest limits |
+| E4 | [Pacora](https://www.openstreetmap.org/#map=17/9.08298/-79.29037) | 272 | 6 / 2494 / 4 | — | Pacora river, Las Garzas and Cerro Azul slopes |
+
+### Reviews and publication
+
+- 92a0aff published reviewed samples in C1, C2, H1, H2 and E1.
+- Checkpoint 03 passed geographic review by Opus 5.6 with packages.json
+  included. Fable 5.2 cleared publication of the sampled views after the
+  sparse coverage notice, mobile picker, camera and bridge changes.
+  The council reviewed the regional evidence and selected corrections.
+  Each package still has open checks above. Publication of generated
+  geography does not close any package.
+- 82 tests passed. A separate generation from the cached sources matched
+  772 map files byte for byte, including the manifest, terrain and corridors.
+  Production Chrome exercised 16 bookmarks at 1440 × 900 and 390 × 844
+  with picking, compass, zoom and pan. The 24 inspection sets used
+  1280 × 800 and 390 × 844. The JS bundle is about 922 kB before gzip.
+- S1-1, S3-1, H2-1 and H3-1 now have clear sight lines. Investigate road
+  visibility over grades in N2-1 and N2-2. Other limits include the generic
+  block beside Miraflores, screen and stay shimmer, soft riverbanks and
+  schematic street materials. C4 retains the mapped tidal channel edges.
+- Keep all uninspected streets and missing buildings open. H4 uses a
+  Calidonia transition at 5 de Mayo. H3 is on the mapped Paseo Esteban
+  Huertas w141627731. S4 uses Villa Lucre node 4701742032.
+
+### Reference checks
+
+The [Mapillary workflow](MAPILLARY.md) supplies metadata. On 2026-12-27
+the owner found vicinity image IDs at 20 anchors within 175 m and at
+four more within 500 m. The table uses the smaller sample where available. Metadata alone
+does not establish a visual match. Inconclusive lookups and changed
+anchors remain unverified. Counts indicate unique IDs and sequences
+in the individual search circle. Original imagery stays outside Git.
+
+| Sample | Public example | Images / sequences |
+| --- | --- | ---: |
+| C1 | [Viewer 2024-01-08](https://www.mapillary.com/app/?pKey=388332420450819) · 175 m | 2835 / 90 |
+| C2 | [Viewer 2015-11-17](https://www.mapillary.com/app/?pKey=2998912957004361) · 175 m | 3141 / 74 |
+| H1 | [Viewer 2015-11-13](https://www.mapillary.com/app/?pKey=2917625625150813) · 175 m | 4992 / 62 |
+| H2 | [Viewer 2020-07-15](https://www.mapillary.com/app/?pKey=4084870004913848) · 175 m | 2758 / 31 |
+| H3 | [Viewer 2017-06-23](https://www.mapillary.com/app/?pKey=812021529407584) · 175 m | 382 / 10 |
+| H4 | [Viewer 2020-07-15](https://www.mapillary.com/app/?pKey=983349832201773) · 175 m | 5756 / 137 |
+| E1 | [Viewer 2015-11-15](https://www.mapillary.com/app/?pKey=1027791821084914) · 175 m | 1525 / 41 |
+| Z1 | [Viewer 2024-01-07](https://www.mapillary.com/app/?pKey=734637625266154) · 175 m | 1372 / 36 |
+| Z2 | [Viewer 2024-01-07](https://www.mapillary.com/app/?pKey=906973281017491) · 175 m | 646 / 34 |
+| Z3 | [Viewer 2021-01-19](https://www.mapillary.com/app/?pKey=1114163859059410) · 500 m | 436 / 4 |
+| Z4 | [Viewer 2024-01-10](https://www.mapillary.com/app/?pKey=1922165014867906) · 175 m | 407 / 22 |
+| C3 | [Viewer 2024-01-06](https://www.mapillary.com/app/?pKey=444315371554469) · 175 m | 860 / 20 |
+| C4 | [Viewer 2024-01-08](https://www.mapillary.com/app/?pKey=909557703913953) · 500 m | 4147 / 70 |
+| E2 | [Viewer 2024-01-08](https://www.mapillary.com/app/?pKey=1499441987327076) · 175 m | 852 / 20 |
+| E3 | [Viewer 2014-07-03](https://www.mapillary.com/app/?pKey=270770684741152) · 175 m | 1122 / 31 |
+| S1 | [Viewer 2020-03-12](https://www.mapillary.com/app/?pKey=1468881286794473) · 175 m | 5626 / 128 |
+| S2 | [Viewer 2024-01-05](https://www.mapillary.com/app/?pKey=1107260843645444) · 175 m | 184 / 9 |
+| S3 | [Viewer 2021-05-27](https://www.mapillary.com/app/?pKey=3903219213120872) · 175 m | 1968 / 55 |
+| S4 | [Viewer 2023-01-25](https://www.mapillary.com/app/?pKey=516345117298228) · 175 m | 326 / 8 |
+| N1 | [Viewer 2026-05-27](https://www.mapillary.com/app/?pKey=1026141433307126) · 175 m | 1872 / 56 |
+| N2 | [Viewer 2024-01-08](https://www.mapillary.com/app/?pKey=1594115138104958) · 175 m | 747 / 15 |
+| N3 | [Viewer 2024-01-09](https://www.mapillary.com/app/?pKey=699762745684962) · 500 m | 4207 / 65 |
+| N4 | [Viewer 2024-01-07](https://www.mapillary.com/app/?pKey=7104618416282745) · 500 m | 1601 / 29 |
+| E4 | [Viewer 2018-09-04](https://www.mapillary.com/app/?pKey=514483006399602) · 175 m | 686 / 9 |
+
+The separate Cerro Azul pin remains inconclusive. No conclusion about
+imagery absence follows from a missing layer or an empty Graph response.
+Z2 supplemental samples include [Arraiján Centro](https://www.mapillary.com/app/?pKey=899546175004137)
+at 8.9516364, −79.65336865 and [Panamá Pacífico](https://www.mapillary.com/app/?pKey=314020154475718)
+at 8.91961691, −79.59505311. These links establish proximity only.
+
+#### N3 border research
+
+The owner confirmed captures within 175 m of both supplemental points.
+The road alignment test checks the points against the mapped centerlines
+within 2 cm in projected coordinates. This checks conversion precision only.
+The border itself and imagery subjects remain unverified. Both views were
+rendered at desktop and phone sizes. Nearby structures are sparse.
+
+| View | Latitude, longitude | Tile | Mapped crossing |
+| --- | --- | --- | --- |
+| #N3-trans | 9.20455868, −79.62634976 | -6_-13 | [Transístmica](https://www.openstreetmap.org/way/177689218) |
+| #N3-auto | 9.19298878, −79.65254474 | -8_-13 | [Autopista](https://www.openstreetmap.org/way/299929521) |
+
+#### Manual comparisons
+
+I inspected seven public viewer images. Images are credited to their
+contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+No imagery or viewer tiles are included.
+
+- H1 [jorge12, 2020-08-05](https://www.mapillary.com/app/?pKey=516375032734243)
+  shows a narrow street with raised sidewalks and balconies. The camera
+  point falls inside the Museo footprint, so #H1-control shifts about
+  9 m onto w49696342. The model lacks the observed paving and façades.
+- Z2 [kaart_2, January 2024](https://www.mapillary.com/app/?pKey=906973281017491)
+  shows truss cross bracing, suspended members and a divided center marking.
+  #Z2-deck represents those elements. Side fencing is simplified.
+- Z4 [kaart_1, 2024-01-10](https://www.mapillary.com/app/?pKey=1922165014867906)
+  shows central stays to the left of the northeast carriageway. #Z4-deck
+  checks that arrangement. Lighting, barriers and cable widths are approximate.
+- C1 [kaart_2, 2024-01-08](https://www.mapillary.com/app/?pKey=388332420450819)
+  shows lane markings, shade trees and setbacks missing by BICSA.
+- E1 [kaartcam for Kaart, 2015-11-15](https://www.mapillary.com/app/?pKey=1027791821084914)
+  shows teal glass, a white façade grid and palms at the drive. The model
+  simplifies those features. This older view may predate nearby construction.
+- S1 [stephanieev, 2020-03-12](https://www.mapillary.com/app/?pKey=1468881286794473)
+  shows elevated twin Metro guideways and piers. The current alignment
+  sits on the ground and lacks stations and columns.
+- N1 [edward, 2026-05-27](https://www.mapillary.com/app/?pKey=1026141433307126)
+  shows elevated rail and pedestrian stairs on piers missing near Villa Zaita.
+
+### Next batches
+
+1. C3–C4 and E1–E3. Check Metro viaducts, station locations and the two
+   Corredores. Investigate the Río Abajo mouth where angular mapped
+   tidal-flat edges w1478721556 and w1478721557 frame a narrow channel.
+2. S1–S4 and N1. Compare elevated transit profiles to street references,
+   preserve grade separation and verify station access.
+3. N2–N4 and E4. Follow both Colón approaches and inspect hills, shoreline
+   and forest edges. Keep supplemental pins separate from package anchors.
+4. Revisit historic core and both Canal banks for missing details above.
+   Every package still needs individual reference comparisons at the
+   overview and both road axes. Recheck changes on both viewport sizes.

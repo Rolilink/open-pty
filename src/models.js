@@ -1,0 +1,20 @@
+// Explicit registry. Pending model folders are never imported by wildcard.
+import {build as skyline} from '../models/skyline/index.js'
+import {build as casco} from '../models/casco/index.js'
+import {build as americas} from '../models/skyline/bridge.js'
+import {build as centenario} from '../models/casco/bridge.js'
+import {build as amador} from '../models/amador/index.js'
+import {build as pacifico} from '../models/pacifico/index.js'
+import {build as arraijan} from '../models/arraijan/index.js'
+import {build as locks} from '../models/locks/index.js'
+import {build as viejo} from '../models/viejo/index.js'
+import {build as tocumen} from '../models/tocumen/index.js'
+
+export function landmarks(THREE) {
+  return [skyline,casco,americas,centenario,amador,pacifico,arraijan,locks,viejo,tocumen]
+    .flatMap(build=>build(THREE).map(m=>({...m,
+      heightBasis:m.heightBasis ?? (build===skyline?'Published height · Wikipedia':'Model estimate'),
+      replaces:m.replaces || [],
+      suppressedRoads:[...m.replacesRoads||[],...m.replacesFootways||[]]
+    })))
+}

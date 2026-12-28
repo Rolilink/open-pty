@@ -17,7 +17,7 @@ OUT = Path('public/city')
 LON, LAT, EAST, NORTH = -79.52, 8.97, 109967, 110601
 SIZE = 2000
 BATCHES = {'core': (-3, -3, 4, 3), 'bay': (-6, -4, 7, 5),
-           'metro': (-6, -8, 14, 5)}
+           'metro': (-6, -8, 14, 5), 'regional': (-12, -21, 23, 6)}
 WIDTH = dict(motorway=14, trunk=13, primary=11, secondary=10, tertiary=9,
              residential=7, unclassified=7, living_street=5, service=4,
              pedestrian=5, footway=2, cycleway=2, path=1.8)

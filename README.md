@@ -1,5 +1,7 @@
 # Open PTY
 
+See [the six-bucket plan](NEIGHBORHOODS.md), [coverage and work queue](QUEUE.md) and [Mapillary reference guide](MAPILLARY.md).
+
 Explore Panama City in a standalone Three.js map. Start over the bay, then
 visit Plaza Mayor, Avenida Balboa, downtown or Punta Pacífica. Drag to pan,
 right-drag to orbit and scroll to zoom. On touchscreens drag with one finger
@@ -32,7 +34,11 @@ Use Python 3.12 and uv. Run from the repo root.
 uv venv --python 3.12 .cache/venv
 uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/download.py
-.cache/venv/bin/python scripts/city.py bay
+.cache/venv/bin/python scripts/city.py regional
+.cache/venv/bin/python scripts/terrain.py
+.cache/venv/bin/python scripts/corridors.py
+.cache/venv/bin/python scripts/inspection.py
+.cache/venv/bin/python scripts/routes.py
 .cache/venv/bin/python scripts/check.py
 npm test
 ```
@@ -47,7 +53,8 @@ will produce different data. Recheck replacements and coast before publishing.
 
 Each tile covers 2 km × 2 km. The origin is WGS84 longitude −79.52,
 latitude 8.97. X = (lon + 79.52) × 109967, Z = (8.97 − lat) × 110601.
-Y is height above flat ground, in metres. This local approximation is
+Y is up, in metres. Buildings use relative heights and the bridges use
+estimated elevations above sea level. This local approximation is
 intended for visualization. Longitude scale varies away from the origin.
 Tile coordinates floor X and Z divided by 2000. Polygon rings are open
 arrays of [X, Z] in global metres, exterior first followed by holes.
@@ -57,19 +64,59 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   tagged areas. These three layers are clipped to the grid.
 - Roads store [way ID, approximate class width, bridge flag, points].
   Tunnels tagged yes and highway areas are skipped. Bridge decks use a
-  nominal elevation. Street widths, junctions and grade separation are schematic.
+  nominal elevation except at the two modeled Canal crossings. Street widths, junctions and grade separation are schematic.
 - Buildings store [OSM reference, height in metres, basis, rings]. A w
   prefix denotes a way and r a relation. The centroid assigns the tile.
   Explicit height tags in metres or feet take precedence, then
   building:levels × 3.2 m, then type defaults in scripts/city.py (6 m
   for unknown types). OSM tags may themselves be estimates. Extrusions
-  omit parts, setbacks, roof shapes and terrain.
+  omit parts, setbacks and roof shapes. The terrain grid sets the base.
 - The viewer suppresses the union of landmark replacement IDs. Independent
   [skyline](models/skyline/README.md) and [Casco](models/casco/README.md)
   modules export build(THREE) with ground-centred Groups, WGS84 coordinates,
   height and references. These are interpretive models. Reuse this interface
   or invert the coordinate formulas for a future exporter. No external
   city engine or checkout is required.
+
+## Terrain and Canal crossings
+
+Use **Explore districts** for the package overviews, two road-axis views
+per sample, and special inspections. Open a direct link with
+`/#Z2-deck`, `/#Z4-channel`, `/#S4-1` or `/#view-8`. For the full inspection
+run `npm run build`, then `npm run preview -- --port 4178 --strictPort`.
+In another terminal run `node scripts/inspect.mjs` or specify individual
+views, for example `node scripts/inspect.mjs Z2-deck Z4-deck`.
+Captures are local and use an emulated mobile viewport.
+
+Two [Copernicus GLO-30 cells](https://copernicus-dem-30m.s3.amazonaws.com/readme.html)
+cover the region. [Source URLs, SHA-256 and grid dimensions](public/relief/grid.json)
+are recorded with the resampled grid. The source is a surface model.
+A low percentile over 5 × 5 source pixels and weighted smoothing reduce
+rooftops and vegetation. Flat water is preserved where detectable. The 50 m
+grid stores unsigned decimetres and is interpolated on shared triangle edges.
+Trees, roofs and cuts still affect the relief. Estimated airport and landmark
+pads and a 240 m transition at deck endpoints adjust it in the viewer.
+A separate OSM layer in public/corridors.json contains airport surfaces,
+above-ground rail alignments, wetland and mangrove polygons.
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+[Copernicus DEM terms and product description](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM).
+The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
+
+The [Las Américas](models/skyline/bridge.js) and
+[Centenario](models/casco/bridge.js) sources document reconstructed spans,
+deck grades and estimated tide or canal levels. Render each bridge once on
+the sea datum. The [registry](src/models.js) suppresses the corresponding
+road and footway ways. The rendered ground and water approximate a fixed
+state. They cannot establish clearances, tidal conditions or safe routes.
+[Connectivity checks](routes.json) use OSM nodes, directions and access
+tags. They omit turn restrictions, barriers and live conditions. The
+Centenario east samples are separate nodes on opposite carriageways.
+
+See the source and assumption notes for [Biomuseo](models/amador/README.md),
+[Panamá Pacífico](models/pacifico/README.md), [Arraiján](models/arraijan/README.md),
+[Miraflores](models/locks/README.md), [Tocumen](models/tocumen/README.md)
+and [Panamá Viejo](models/viejo/README.md).
 
 ## Coverage and attribution
 
@@ -79,7 +126,9 @@ model and cannot establish building dimensions or navigable water.
 
 Map database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
-The editable derived database is in `public/city/`. Keep the attribution
+The editable derived database includes `public/city/`, `public/corridors.json`,
+`routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
+Keep the attribution
 visible and the database available under the same licence when sharing.
 The model directories credit individual Wikipedia and Commons references.
 No reference photos are distributed. Three.js is MIT licensed.
