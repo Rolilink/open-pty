@@ -61,3 +61,23 @@ nav button{padding-inline:13px}
 .picker select{width:190px;padding-right:14px}
 .picker:after{right:64px}
 @media(max-width:420px){#areas{max-width:170px}#coverage{max-width:170px;font-size:11px}}
+
+#journey{display:block;pointer-events:auto;margin-top:6px;padding:8px 12px;border-radius:9px;font:650 13px system-ui;background:#087973;color:white;box-shadow:var(--shadow)}
+#drive,.travelling :is(nav,.picker,#journey,#areas){display:none}
+.travelling #drive{display:grid;gap:4px;position:fixed;bottom:calc(34px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(510px,calc(100vw - 32px));padding:8px;background:var(--paper);box-shadow:var(--shadow);border-radius:19px;font-size:13px;font-weight:650}
+#drive div{display:flex;gap:3px;align-items:center}
+#direction,#distance{flex:1;min-width:0}
+#direction,#drive button{height:36px;border:none;border-radius:10px;cursor:pointer;font:inherit;padding:0 4px}
+#direction{color:white;background:#103f43;padding-left:9px}
+#exit-drive{width:34px;font-size:22px!important}
+#zoom-road{color:#076b64;background:#d9ebe4;min-width:75px}
+#stops button{flex:1}
+#stops button:hover,#exit-drive:hover{background:#d9ebe4}
+#stops button[aria-pressed=true]{background:#087973;color:white}
+#distance{accent-color:#087973;cursor:pointer;height:23px;margin:0 7px}
+#km{font-size:12px;font-variant-numeric:tabular-nums;margin-right:6px}
+@media(max-width:380px){.travelling #drive{font-size:11px}}
+@media(max-height:500px){.travelling h1,.travelling .brand{display:none}.travelling #drive{width:min(455px,72vw);bottom:26px;gap:0}}
+@media(pointer:coarse) and (min-height:550px){
+ #drive button,#drive #direction,#drive #distance{height:44px}
+}

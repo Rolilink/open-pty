@@ -1,3 +1,6 @@
+import {buildRoad} from '../models/skyline/centenario.js'
+import {buildWoodland} from '../models/casco/woodland.js'
+import {cutTerrain,tunnelRoofs,locate,driveHeight} from './centenario.js'
 import {landmarks} from './models.js'
 import inspections from '../inspections.json'
 import * as T from 'three'
@@ -57,7 +60,15 @@ for(const m of models) {
 // Match the two carriageway surfaces to the ends of the modeled decks.
 // Road lift prevents z-fighting elsewhere.
 const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
-const elevation=makeTerrain(grid,samples,[...platforms,...ties])
+const route=await (await fetch('/centenario.json')).json()
+const roadwayY=driveHeight(route)
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),route.ways)
+for(const w of route.ways) {
+  bridgeRoads.add(w.id)
+  w.groundY=w.points.map(([x,,z])=>elevation(x,z))
+  w.elevation=elevation
+}
+scene.add(buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
 const replaced = new Set(models.flatMap(m=>m.replaces || []))
 // These two mapped storey layers share their roof elevation. Keep the
@@ -146,6 +157,7 @@ function updateTiles() {
   const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
   const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
   for (const [t,meshes] of tiles) {
+    if(meshes.canopy) meshes.canopy.visible=distance(t)<3300
     if(distance(t)>range+size*1.25) {
       for (const m of meshes) {
         scene.remove(m)
@@ -162,12 +174,20 @@ function updateTiles() {
     if(pending.size>=3) break
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
-    load(t.file).then(data=>{
+    const wood=route.forest.tiles[t.x+'_'+t.z] ? fetch('/woodland/'+t.file).then(r=>r.json()) : null
+    Promise.all([load(t.file),wood]).then(([data,trees])=>{
+      if(scrubbing || distance(t)>range+size*1.25) return
+      data.verges=route.forest.verges[t.x+'_'+t.z]
+      data.trees=trees
       data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
       data.corridors=corridors[t.x+"_"+t.z] || []
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
       meshes.push(terrainMesh(data,t,size,elevation))
+      if(trees) {
+        meshes.canopy=buildWoodland(T,trees.map(([x,z,r,h])=>[x,z,r/10,h/10]),elevation)
+        meshes.push(meshes.canopy)
+      }
       tiles.set(t,meshes)
       scene.add(...meshes)
     }).catch(e=>{failed.add(t); console.error(e)}).finally(()=>{
@@ -197,6 +217,7 @@ function move(x,z,d,bearing,pitch,immediate=false) {
   canvas.dataset.ready = 'false'
 }
 function select(i,immediate=false) {
+  closeDrive()
   deckY=undefined
   controls.maxPolarAngle=Math.PI*.465
   $('#coverage').hidden=true
@@ -244,7 +265,7 @@ window.addEventListener('resize',resize)
 resize()
 controls.addEventListener('start',()=>{
   flight = null
-  deckY=undefined
+  if(!document.body.classList.contains('travelling')) deckY=undefined
   controls.maxPolarAngle=Math.PI*.465
   $('#coverage').hidden=true
   inspectionName=null
@@ -255,6 +276,7 @@ controls.addEventListener('start',()=>{
 })
 controls.addEventListener('change',()=>{dirty = true})
 function inspect(id,immediate=true) {
+  closeDrive()
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -276,8 +298,106 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='S1-transfer') move(1557,-6673,490,rad(125),rad(34),immediate)
   else move(x,z,d,rad(b),rad(pitch),immediate)
 }
+// Pairs of distances along the independent, directed centre lines. Returns
+// use a different interchange and cannot just reverse the outbound samples.
+const stops={start:[160,26560],tunnel:[1730,22921],west:[5677,19031],
+             bridge:[10806,13890],east:[15100,9620],city:[24636,54]}
+let stop,wide,chainage,driveHash,scrubbing=false,scrubTimer
+function writeHash(hash) {
+  if(location.hash===hash) return
+  try {history.replaceState(null,'',hash||location.pathname+location.search)}
+  catch(error) {if(error.name!=='SecurityError') throw error}
+}
+function settle() {
+  clearTimeout(scrubTimer)
+  scrubbing=false
+  renderer.shadowMap.autoUpdate=true
+  dirty=true
+  lastUpdate=-Infinity
+}
+function closeDrive() {
+  if(!document.body.classList.contains('travelling')) return
+  document.body.classList.remove('travelling')
+  settle()
+  controls.minDistance=80
+  if(location.hash.startsWith('#drive-')) writeHash('')
+}
+function drive(id,metres,preview=false) {
+  if(!preview) settle()
+  const key=$('#direction').value, path=route.paths[key],length=path.at(-1)[2]
+  const back=key==='west'||key==='fromAlfaro', alfaro=key==='toAlfaro'||key==='fromAlfaro'
+  stop=id
+  if(metres==null) {
+    metres=stops[id][back?1:0]+(key==='fromAlfaro'?357:0)
+    if(alfaro && id==='city') metres=back?178:24639
+  }
+  const d=chainage=Math.round(Math.min(length,Math.max(0,metres)))
+  document.body.classList.add('travelling')
+  $('#stops').style.flexDirection=back?'row-reverse':'row'
+  for(const btn of $('#stops').children) btn.setAttribute('aria-pressed',id===btn.value)
+  $('#distance').max=Math.round(length)
+  $('#distance').value=d
+  $('#km').value=((d===Math.round(length)?length:d)/1000).toFixed(2)+' / '+(length/1000).toFixed(2)+' km'
+  $('#zoom-road').textContent=wide?'Road':'Overview'
+  $('#zoom-road').setAttribute('aria-label',wide?'Switch to road view':'Switch to overview')
+  driveHash='#drive-'+(id||d)+(wide?'-wide':'')+(back?'-back':'')+(alfaro?'-alfaro':'')
+  if(!preview) writeHash(driveHash)
+  const [x,z]=locate(path,d)
+
+  deckY=roadwayY(key,d,x,z)
+  const portrait=innerWidth/innerHeight<.75
+  const bridge=id==='bridge',portal=id==='tunnel',town=id==='start'
+  const ramp=alfaro && id==='city'
+  let pitch=wide?(bridge?16:39):portal?5:bridge?5:town?24:ramp?19:10
+  let dist=wide?(bridge?1050:1030)*(portrait?1.22:1):116
+  let bearing
+  if(wide) {
+    const [a,b]=locate(path,d-52),[u,v]=locate(path,d+16)
+    bearing=bridge?rad(portrait?106:63):Math.atan2(a-u,b-v)+rad(portrait?15:38)
+  } else {
+    // Keep the eye over the directed alignment at curves and split ramps.
+    const reach=portal?54:bridge?(portrait?260:185):town?123:ramp?51:112
+    const [a,b]=locate(path,Math.max(0,d-reach))
+    const [u,v]=locate(path,Math.max(32,d))
+    const chord=Math.hypot(a-u,b-v)
+    if(chord<.9*Math.min(d,reach)) pitch=Math.max(pitch,24)
+    bearing=Math.atan2(a-u,b-v)
+    dist=Math.max(28,chord)/Math.cos(rad(pitch))
+  }
+  controls.minDistance=24
+  active=-1
+  inspectionName='Vía Centenario'
+  $('#coverage').hidden=$('article').hidden=true
+  controls.maxPolarAngle=Math.PI*.495
+  move(x,z,dist,bearing,rad(pitch),true)
+}
+$('#journey').onclick=()=>{$('#direction').value='east';wide=true;drive('bridge')}
+$('#exit-drive').onclick=()=>{
+  closeDrive()
+  $('#places').selectedIndex=views.length
+  for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
+}
+$('#stops').onclick=e=>{if(e.target.value) drive(e.target.value)}
+$('#direction').onchange=()=>drive(stop||'bridge')
+$('#zoom-road').onclick=()=>{wide=!wide;drive(stop,chainage)}
+$('#distance').oninput=e=>{
+  clearTimeout(scrubTimer)
+  scrubbing=true
+  renderer.shadowMap.autoUpdate=false
+  drive(null,+e.target.value,true)
+  scrubTimer=setTimeout(settle,130)
+}
+$('#distance').onchange=()=>{settle();writeHash(driveHash)}
+$('#distance').onkeydown=e=>e.stopPropagation()
 function visit() {
   const id=location.hash.slice(1)
+  const trip=/^drive-(start|tunnel|west|bridge|east|city|[0-9]+)(-wide)?(-back)?(-alfaro)?$/.exec(id)
+  if(trip) {
+    const [,point,overview,back,alfaro]=trip
+    $('#direction').value=alfaro?(back?'fromAlfaro':'toAlfaro'):(back?'west':'east')
+    wide=!!overview
+    return point in stops?drive(point):drive(null,+point)
+  }
   if(/^view-\d+$/.test(id) && views[+id.slice(5)]) select(+id.slice(5),true)
   else inspect(id)
 }
@@ -321,7 +441,7 @@ function draw(now) {
   const scale = [5,10,20,50,100,200,500,1000].find(n=>n/meters>=50) || 1000
   $('#scale').style.width = scale/meters+'px'
   $('#scale').textContent = scale+' m'
-  if (now-lastUpdate>150 || !flight) {
+  if (!scrubbing && (now-lastUpdate>150 || !flight)) {
     updateTiles()
     lastUpdate=now
   }
@@ -357,6 +477,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape') $('article').hidden=t
 $('#info').onclick = ()=>details('Map guide',[
   'Drag to pan. Right-drag or use two fingers to orbit. Scroll or pinch to zoom. Tap a building for its height source.',
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
+  'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   grid.credit

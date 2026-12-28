@@ -15,6 +15,7 @@
     <h1>Panama City</h1>
     <div id="status" role="status">Loading city…</div>
     <select id="areas" aria-label="Explore the 24 survey areas"><option value="">Explore districts</option></select>
+    <button id="journey">Vía Centenario ↗</button>
     <div hidden id="coverage"></div>
   </header>
   <aside>
@@ -32,6 +33,24 @@
     <select id="places" aria-label="Camera bookmarks"></select>
     <button id="next" aria-label="Next view">›</button>
   </div>
+  <section id="drive" aria-label="Vía Centenario corridor">
+    <div>
+      <select id="direction" aria-label="Route and direction">
+        <option value="east">Arraiján → La Paz</option>
+        <option value="west">La Paz → Arraiján</option>
+        <option value="toAlfaro">Arraiján → Tumba Muerto</option>
+        <option value="fromAlfaro">Tumba Muerto → Arraiján</option>
+      </select>
+      <button id="zoom-road" aria-label="Switch between road and overview"></button>
+      <button id="exit-drive" aria-label="Exit corridor">×</button>
+    </div>
+    <div id="stops">
+      <button value="start">Town</button><button value="tunnel">Tunnel</button>
+      <button value="west">West</button><button value="bridge">Bridge</button>
+      <button value="east">East</button><button value="city">City</button>
+    </div>
+    <div><input type="range" aria-label="Distance along route in metres" id="distance" min="0" step="1"><output for="distance" id="km"></output></div>
+  </section>
   <footer><div id="scale"></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
   <script type="module" src="/src/main.js"></script>
 </body>

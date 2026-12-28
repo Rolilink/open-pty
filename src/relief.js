@@ -48,7 +48,25 @@ export function terrainMesh(data,tile,size,elevation) {
     }
   }
   fill(data.land,'#c6caba')
+  if(data.verges) fill(data.verges,'#a4bb80')
   fill(data.green,'#83b58b')
+  if(data.trees) {
+    // Bake ambient shade into the ground once per tile, with no shadow
+    // pass or additional texture on the canopy mesh.
+    const stamp=document.createElement('canvas')
+    stamp.width=stamp.height=24
+    const c=stamp.getContext('2d')
+    const grad=c.createRadialGradient(12,12,0,12,12,12)
+    grad.addColorStop(0,'#123721af')
+    grad.addColorStop(.53,'#25533783')
+    grad.addColorStop(1,'#295b3800')
+    c.fillStyle=grad
+    c.fillRect(0,0,24,24)
+    for(const [x,z,r] of data.trees) {
+      const d=r*.165
+      ctx.drawImage(stamp,x-d+1.6,z-d-1,d*2,d*2)
+    }
+  }
   const colors={apron:'#a6aca5',mangrove:'#529378',wetland:'#55959b'}
   for(const layer of ['wetland','mangrove','apron']) {
     for(const [kind,,width,shape] of data.corridors) {
@@ -88,14 +106,36 @@ export function terrainMesh(data,tile,size,elevation) {
   const map = new T.CanvasTexture(surface)
   map.colorSpace=T.SRGBColorSpace
   const material=new T.MeshLambertMaterial({map,alphaTest:.45})
-  const geometry=new T.PlaneGeometry(size,size,size/50,size/50)
-  geometry.rotateX(-Math.PI/2)
-  geometry.translate(x+size/2,0,z+size/2)
-  const points=geometry.attributes.position
-  for(let i=0;i<points.count;i++) points.setY(i,elevation(points.getX(i),points.getZ(i)))
-  geometry.computeVertexNormals()
+  const geometry=groundGeometry(x,z,size,elevation)
   const mesh=new T.Mesh(geometry,material)
   mesh.receiveShadow=true
   mesh.userData.surface=true
   return mesh
+}
+
+// Replace cells locally without paying for a dense grid over entire tiles.
+export function groundGeometry(x,z,size,elevation) {
+  const pos=[],uv=[],indices=[],ids=new Map()
+  function index(a,b) {
+    const key=(a-x)*(size+1)+(b-z)
+    if(ids.has(key)) return ids.get(key)
+    const id=pos.length/3
+    ids.set(key,id)
+    pos.push(a,elevation.vertex?elevation.vertex(a,b):elevation(a,b),b)
+    uv.push((a-x)/size,1-(b-z)/size)
+    return id
+  }
+  for(let i=x;i<x+size;i+=50) for(let j=z;j<z+size;j+=50) {
+    const step=elevation.refined?.(i,j)?5:50
+    for(let a=i;a<i+50;a+=step) for(let b=j;b<j+50;b+=step) {
+      const nw=index(a,b),ne=index(a+step,b),sw=index(a,b+step),se=index(a+step,b+step)
+      indices.push(nw,sw,ne,sw,se,ne)
+    }
+  }
+  const g=new T.BufferGeometry()
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3))
+  g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+  g.setIndex(indices)
+  g.computeVertexNormals()
+  return g
 }

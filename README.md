@@ -9,6 +9,11 @@ or use two to orbit and pinch. Select a building for its height basis and
 source. The compass faces north on click. The scale approximates horizontal
 distance at the camera target.
 
+Select **Vía Centenario** to follow the road from Arraiján Centro into
+Panamá. Choose La Paz for the through overpass or Tumba Muerto for the
+actual interchange ramps. Both directions have a road view, an overview
+and a distance slider. See [corridor bookmarks and evidence](CENTENARIO.md).
+
 ## Run locally
 
 Use Node 24 with npm and a WebGL 2 browser. The generated map is included.
@@ -39,6 +44,8 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/corridors.py
 .cache/venv/bin/python scripts/inspection.py
 .cache/venv/bin/python scripts/routes.py
+.cache/venv/bin/python scripts/centenario.py
+.cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/check.py
 npm test
 ```
@@ -110,7 +117,8 @@ the sea datum. The [registry](src/models.js) suppresses the corresponding
 road and footway ways. The rendered ground and water approximate a fixed
 state. They cannot establish clearances, tidal conditions or safe routes.
 [Connectivity checks](routes.json) use OSM nodes, directions and access
-tags. They omit turn restrictions, barriers and live conditions. The
+tags. They check static turn restrictions and exclude gated or restricted
+segments. They cannot account for live conditions or all conditional rules. The
 Centenario east samples are separate nodes on opposite carriageways.
 
 See the source and assumption notes for [Biomuseo](models/amador/README.md),
@@ -159,6 +167,7 @@ model and cannot establish building dimensions or navigable water.
 Map database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
+`public/centenario.json`, `public/woodland/`,
 `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

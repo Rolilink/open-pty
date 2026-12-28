@@ -1,3 +1,4 @@
+import {localRoad} from './centenario.js'
 import * as T from 'three'
 import {viaduct,platform,platformIds,roadClearance} from './metro.js'
 
@@ -35,19 +36,24 @@ class Batch {
       }
     })
   }
-  street(points,width,y,elevation,overlap=.09) {
+  street(points,width,y,elevation,overlap=.09,dense=false) {
     const vertex=(x,z)=>[x,elevation(x,z)+y,z]
     for (let i=1;i<points.length;i++) {
       const [x,z] = points[i-1], [u,v] = points[i]
       const size = Math.hypot(u-x,v-z)
       if (!size) continue
       const dx = (u-x)*width/(size*2), dz = (v-z)*width/(size*2)
-      const count=Math.ceil(size/12)
+      const detail=dense && Math.hypot(x+14672,z-895)<300
+      const count=Math.ceil(size/(detail?3:12))
       const edge=(f,side)=>vertex(x+(u-x)*f-side*dz,z+(v-z)*f+side*dx)
       for(let k=0;k<count;k++) {
         const from=k/count-(k===0 ? width*overlap/size : 0)
         const to=(k+1)/count+(k===count-1 ? width*overlap/size : 0)
-        this.quad(edge(from,1),edge(to,1),edge(to,-1),edge(from,-1))
+        const bands=detail?Math.ceil(width/3):1
+        for(let j=0;j<bands;j++) {
+          const left=1-2*j/bands,right=1-2*(j+1)/bands
+          this.quad(edge(from,left),edge(to,left),edge(to,right),edge(from,right))
+        }
       }
     }
   }
@@ -91,6 +97,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     if (bridges.has(id)) continue
     // At Gonzalillo both road ends are already near deck elevation.
     // Match their lift and add a shallow estimated crown over the span.
+    const roadGround=localRoad(id,elevation)
     const gonzalillo=id===858710466
     const y = bridge && !gonzalillo ? 4 : .32+width*.015
     if(gonzalillo) {
@@ -116,10 +123,10 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     }
     if (width>=7) {
       site.tint(0xabaea6)
-      site.street(points,width+2,y-.08,elevation)
+      site.street(points,width+2,y-.08,roadGround,.09,roadGround!==elevation)
     }
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
-    site.street(points,width,y,elevation)
+    site.street(points,width,y,roadGround,.09,roadGround!==elevation)
   }
   const transit=data.corridors?.some(([kind])=>kind.startsWith('metro')) ||
     data.buildings.some(([ref])=>platformIds.has(ref))

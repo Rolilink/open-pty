@@ -32,6 +32,13 @@ try {
       assert.equal(await page.locator('canvas').evaluate(c=>c.clientWidth),viewport.width)
       const status=await page.locator('#status').textContent()
       assert.ok(status.includes('landmarks') && !status.includes('Explore'))
+      if(id.startsWith('drive-')) {
+        assert.ok(status.startsWith('Vía Centenario'))
+        const bounds=await page.locator('#drive').boundingBox()
+        assert.ok(bounds.x>=0 && bounds.x+bounds.width<=viewport.width)
+        assert.equal(await page.locator('#drive').evaluate(el=>el.scrollWidth<=el.clientWidth),true)
+        assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
+      }
       if (id in list) assert.ok(status.startsWith(list[id].name))
       await page.screenshot({path,quality:86,type:'jpeg'})
       if(cards[id]) {
@@ -45,6 +52,37 @@ try {
       }
       console.log(path,status,await page.locator('canvas').getAttribute('data-stats'))
       assert.deepEqual(errors,[])
+    }
+    if(ids.some(id=>id.startsWith('drive-'))) {
+      const ready=()=>page.waitForSelector('canvas[data-ready=true]')
+      await page.goto(base+'#view-12')
+      await ready()
+      await page.click('#journey')
+      await page.click('#stops [value=city]')
+      await page.click('#zoom-road')
+      const scrub=await page.locator('#distance').evaluate(slider=>{
+        const start=location.hash
+        for(let i=1;i<=160;i++) {
+          slider.value=i*100
+          slider.dispatchEvent(new Event('input'))
+        }
+        const stable=start===location.hash
+        slider.dispatchEvent(new Event('change'))
+        return stable && location.hash==='#drive-16000'
+      })
+      assert.equal(scrub,true)
+      for(const [name,km] of [['east','24.75'],['west','26.74'],['toAlfaro','25.95'],['fromAlfaro','27.10']]) {
+        await page.selectOption('#direction',name)
+        await page.locator('#distance').press('End')
+        await ready()
+        assert.equal(await page.locator('#km').textContent(),km+' / '+km+' km')
+        await page.locator('#distance').press('Home')
+        assert.equal(await page.locator('#km').textContent(),'0.00 / '+km+' km')
+      }
+      await page.click('#exit-drive')
+      await page.locator('#journey').waitFor()
+      assert.deepEqual(errors,[])
+      console.log(mobile?'mobile':'desktop','corridor interaction checks passed')
     }
     await page.close()
   }

@@ -55,7 +55,7 @@ segments as boundary clipping moved. Centenario and Arraiján Centro lay
 outside that candidate. Regional retained every metro road and building
 ID. The western approach and Gamboa were inspected at #Z2-edge and
 #Z4-gamboa. [Route checks](routes.json) trace both banks and the airport
-access. The Centenario return through w1329174232 is underground.
+access. The Centenario outbound bore is w1329174232. The return uses w1329174229.
 
 ### 04 · Elevated Metro and Gonzalillo crossing
 
@@ -99,6 +99,45 @@ island in #S1-viaduct. The centres at approximately (1440, −6536),
 road edges of w673876311 and w1328255080. Perspective and actual road
 widths need a closer comparison. The Don Bosco canopy remains schematic.
 
+### 05 · Arraiján Centro to Panamá via Puente Centenario
+
+Checkpoint 04 was published at
+[c6fab13](https://github.com/Rolilink/open-pty/commit/c6fab1307221ab108b371e0f14e4a9020128c95d).
+Checkpoint 05 follows the [priority road corridor](CENTENARIO.md) from
+Arraiján Centro through Z4 to La Paz and the Tumba Muerto ramps. This is
+a cross-package connection. It leaves the 24 sampling windows intact.
+The La Paz trips measure 24.75 and 26.74 km. The
+Alfaro alternatives cover 25.95 and 27.10 km.
+
+- 137 full road ways plus the two carriageways of the existing bridge.
+  The four traces match an independent check of 1,989 directed edges.
+  The model covers two bores, both portals of each, approach cuts, 30
+  bridge-tagged feeder and mainline ways, and 40,837 estimated trees on
+  17 tiles. The [reference table](CENTENARIO.md#representative-checks-and-attribution)
+  covers five public views. No road-wide survey is implied.
+- Repeated generation matched the route ledger, geometry and 17 tree
+  files byte for byte. All 120 Node tests and three Python corridor tests
+  passed. Independent local ray checks sampled 418,145 route positions
+  at 0.25 m intervals and 514,215 centre and lateral positions on detailed
+  ways. The maximum route height discrepancy was under 1.4 cm against
+  the modeled pavement. These are internal consistency checks.
+- Production Chrome checked road and overview views on both sides and
+  over the Canal, the portals, town and both city connections. The viewer
+  uses the active way at crossings. The corrected terrain covers the
+  full portal blend. Inward parapets stop at shared pavement and the
+  slider waits until release to write browser history.
+- Open issues include a few merge paint fragments, the transition to
+  generic cream streets near the Alfaro loop, a jagged kerb at the fork,
+  pale cut slopes, angular source bends and
+  the planting boundary. No physical phone or Safari check was performed.
+  Continue C3–C4 and E1–E3 next with the existing modeler pair.
+
+Opus 5.6 and Fable 5.2 cleared checkpoint 05 after the tunnel, slider,
+camera and fork corrections. The final production check covered 25
+views each at 1280 × 800 and 390 × 844, plus the four route selectors,
+slider endpoints and a 160-input scrub on both. Build output was 962 kB
+of JavaScript before gzip. Hardware frame times remain unmeasured.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -125,7 +164,7 @@ replacement IDs, sources and declared heights.
 | Z1 | [Amador](https://www.openstreetmap.org/#map=17/8.93176/-79.54448) | 119 | 2 / 10 / 14 | Biomuseo w74450873 | Ancón port and Amador island detail |
 | Z2 | [Puente de las Américas](https://www.openstreetmap.org/#map=17/8.943/-79.5655) | 63 | 0 / 46 / 73 | Américas w147612377 + w863696429, Howard w573290163 and four hangars, Arraiján w604103611 and four neighbors | Road restrictions, sidewalks and Farfán |
 | Z3 | [Miraflores](https://www.openstreetmap.org/#map=17/8.9961/-79.5918) | 124 | 0 / 7 / 107 | Miraflores w388289618 + w516775942 | Lock water levels, Clayton and Pedro Miguel |
-| Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785 | Gamboa road, Summit and deck elevations |
+| Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785, [corridor](CENTENARIO.md) | Gamboa road, Summit and deck elevations |
 | C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | — | Northern interchanges and El Dorado |
 | C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón and Santo Domingo | Riverbank continuity and missing ruins |
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | — | Line 2 viaducts and Pedregal access |
