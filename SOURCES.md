@@ -228,3 +228,24 @@ and [Calle Alberto Boyd w550788058 v5](https://www.openstreetmap.org/way/5507880
 The centerlines and terminal nodes are mapped. The width, curb and
 angled pavement edges are rendering estimates. The same ODbL attribution
 and database obligations apply.
+
+## Checkpoint 22
+
+The [Ocean Two register](models/skyline/ocean.sources.json) pins the
+[26 December 2026 extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+and three OSM versions for the [parent](https://www.openstreetmap.org/way/386075633/history/7),
+[shaft](https://www.openstreetmap.org/way/1317933093/history/2) and
+[podium](https://www.openstreetmap.org/way/1317933096/history/1).
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Attribute
+produced works and offer publicly used derivative databases or qualifying
+changes under ODbL. Plans were projected, rotated and simplified.
+
+[Ocean two.jpg](https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238)
+by 123Hollic, own work dated 5 November 2009. We chose the
+[CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+grant. The original matched the supplied SHA-256. The design uses
+observations during construction. No photograph, tracing or texture
+is included. Credit the creator and source, retain notices, link the
+licence, mark changes and share any adaptations of the photo under
+the same or compatible terms. This review excludes other legacy images.

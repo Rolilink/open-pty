@@ -1,0 +1,67 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Selected the building and checked neighboring outlines and part coverage. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "O2 Ocean Two · w386075633 v7",
+    "date": "2026-06-15",
+    "url": "https://www.openstreetmap.org/way/386075633/history/7",
+    "modifications": "Used 246 m height and 73 levels, rotated the projected perimeter and inset edges."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "73-level shaft · w1317933093 v2",
+    "date": "2026-06-15",
+    "url": "https://www.openstreetmap.org/way/1317933093/history/2",
+    "modifications": "Rounded the 28 projected corners, recessed the sea frontage and estimated upper setbacks."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Credit produced works under §4.3. Offer publicly used derivative databases under ODbL with source or qualifying changes under §§4.4 and 4.6.",
+    "verified": true,
+    "title": "Six-level podium · w1317933096 v1",
+    "date": "2024-09-24",
+    "url": "https://www.openstreetmap.org/way/1317933096/history/1",
+    "modifications": "Combined with the shaft base for the lower six levels and estimated floor heights."
+  },
+  {
+    "title": "Ocean two.jpg",
+    "creator": "123Hollic",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238",
+    "date": "2009-11-05",
+    "authority": "123Hollic declared own work and uploaded the file. Selected the CC BY-SA 4.0 International grant from Commons revision 1088705238. Original bytes and digests checked in memory.",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Ocean two.jpg, © 2009 123Hollic, Wikimedia Commons, CC BY-SA 4.0 International.",
+    "fileVersion": "2009-12-18 21:39 UTC, 559 × 800, 110222 bytes",
+    "sha1": "6b0c5cba007721eb5e66da76d42a58104407f8b8",
+    "sha256": "45580660afed2755abc781d2a2192ce182246a7fd1ea1b022d23c0f5ae7a5341",
+    "modifications": "Owner observations of window bands, angular balconies and receding stages during construction only. No tracing, image modifications, retained media or textures.",
+    "shareAlike": "Credit author, title and source, retain notices, link licence and indicate changes. Release any shared photo adaptations under CC BY-SA 4.0 or a permitted compatible licence.",
+    "verified": true
+  }
+]

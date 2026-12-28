@@ -35,8 +35,9 @@ at the Transístmica and Autopista Panamá–Colón bridges, Cinta Norteña,
 Calzada Larga and a sample of the southern Lake Alajuela shore.
 
 **High-rise districts** opens [six paired street and skyline views plus eight wider views](SKYLINE.md).
-Inspect [The Point beside Punta Roca](SKYLINE.md#21--the-point),
-YOO, Global Bank and Vitri or select a mapped tower
+Inspect [Ocean Two beside Vitri](SKYLINE.md#22--ocean-two),
+[The Point beside Punta Roca](SKYLINE.md#21--the-point),
+YOO and Global Bank or select a mapped tower
 and its podium separately in Coco del Mar and eastern Santa María.
 
 **San Miguelito and hillsides** opens the [checkpoint 09 views](TRANSIT.md)

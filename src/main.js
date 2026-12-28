@@ -97,7 +97,7 @@ scene.add(buildRoad(T,north.ways),buildRoad(T,pacora.ways),buildRoad(T,avenidas.
 scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
-const replaced = new Set([...coveredOutlines,...models.flatMap(m=>m.replaces || [])])
+const replaced = new Set([...coveredOutlines,...models.flatMap(m=>m.replaces || []),...models.flatMap(m=>m.coveredParts || [])])
 // These two mapped storey layers share their roof elevation. Keep the
 // larger envelope in the scene and both source rows in the database.
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
@@ -181,6 +181,9 @@ const skylineViews=[
   ['sky-point-top','The Point · Crown',237,-126,149,-74,21,239],
   ['street-point','The Point · Approach',244,-138,58,136,-6],
   ['street-paitilla','Paitilla · Punta Roca',260,-142,37,146,-7],
+  ['sky-ocean','Costa del Este · Ocean Two',6134,-4472,486,-12,11,122],
+  ['sky-ocean-top','Ocean Two · Setbacks',6134,-4472,128,-22,18,225],
+  ['street-ocean','Ocean Two · Entrance',6136,-4463,54,16,-5],
   ['sky-costa','Costa del Este · Vitri',6197,-4487,514,16,11,150],
   ['street-costa','Costa del Este · frontage',6197,-4487,117,80,-8],
   ['sky-podium','Santa María · Terrace',8358,-6615,88,57,7,15],
@@ -551,7 +554,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='H2-wing') move(x,z,405,rad(127),rad(40),immediate)
   else if(portrait && id==='H2-francisco') move(x,z,114,rad(b),rad(pitch),immediate)
   else if(portrait && (id==='Z3-upper'||id==='Z3-gates')) move(x,z,d*1.38,rad(b),rad(pitch),immediate)
-  else if(portrait && id==='sky-point') {
+  else if(portrait && (id==='sky-point'||id==='sky-ocean')) {
     // Leave the stepped crown below the status line and the podium above navigation.
     deckY=139
     move(x,z,514,rad(b),rad(9),immediate)

@@ -659,8 +659,16 @@ levels. Podium, intermediate heights, glazing and crown details are
 estimates. See the [register](SOURCES.md#checkpoint-21) and
 [integration checks](SKYLINE.md#21--the-point).
 
-Next candidate for a compact skyline check is Ocean Two in Costa del
-Este, beside Vitri. First verify individual open evidence for the
-tower and mapped podium. Keep Ocean Sky in Coco del Mar on hold and
-Santa María east anonymous. Continue the historic and Canal work in
-[Next batches](#next-batches) if evidence is insufficient.
+### 22 · Costa del Este waterfront
+
+E1, tile `3_-3`. [Ocean Two](models/skyline/ocean.md) now replaces the
+procedural tower on w386075633. The PBF gives 246 m, 73 levels and
+distinct shaft and six-level podium footprints. Blue glazing and white
+angular balconies follow a construction-era observation. Their sizes,
+the setbacks and entrance are estimates. Vitri and Murano retain their
+own sites. Use #sky-ocean, #sky-ocean-top and #street-ocean for reports.
+See the [checks](SKYLINE.md#22--ocean-two) and [credits](SOURCES.md#checkpoint-22).
+
+Stop here per owner request. On resumption check a neighbouring block
+for overlooked OSM parts under [Next batches](#next-batches). Keep
+Ocean Sky on hold and Santa María east anonymous.

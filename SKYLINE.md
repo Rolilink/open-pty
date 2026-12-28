@@ -417,3 +417,27 @@ At the unchanged #sky-paitilla viewpoint, desktop submissions rose
 from 883,869 to 900,785 triangles and phone submissions from 510,209
 to 517,573. A single desktop CPU submission took 29.9 ms. These are
 Chrome viewport samples. Physical phone performance remains untested.
+
+## 22 · Ocean Two
+
+[Ocean Two](models/skyline/ocean.md) is a new Blender scene beside Vitri.
+Use `/#sky-ocean` for the waterfront pair, `/#sky-ocean-top` for the
+setbacks and `/#street-ocean` for the estimated entrance. The original
+245.7 m procedural model retires along with its part claims. The new
+record owns the single emitted parent w386075633 and lists its two
+mapped parts separately. The site count stays at 61.
+
+The near model projects onto 97.28% of the lot and stays inside it.
+Across all nine model-detail pairings the smallest gap to Vitri is
+0.91 m. Murano's generic outline stays 0.44 m clear. The low mass
+clears the nominal buffered w1259176240 by 7.52 m or more. These are
+model-space checks. Small real-world gaps remain uncertain.
+
+The native source reopened and matched all 10,812 triangles with zero
+vertex and area delta. The 757,028-byte GLB takes four draws and the
+two lower levels take one each. The 245 tests and 108-record source
+gate passed. Thirteen inherited evidence holds remain. Chrome at
+1280 × 800 and 390 × 844 passed eight picks including #sky-costa.
+Both viewport sizes retained a selectable fallback when blocking the
+GLB and again when blocking the medium download too. Overview draws
+totalled 61 and 28 respectively. Phone checks used viewport emulation.

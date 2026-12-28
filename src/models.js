@@ -23,7 +23,7 @@ export function landmarks(THREE) {
     .flatMap(build=>build(THREE).map(m=>({...m,
       heightBasis:m.heightBasis ?? (build===skyline?'Published height · Wikipedia':'Model estimate'),
       retired:m.replaces?.some(id=>superseded.has(id)) ?? false,
-      replaces:(m.replaces||[]).filter(id=>!superseded.has(id)),
+      replaces:m.replaces?.some(id=>superseded.has(id)) ? [] : m.replaces||[],
       suppressedRoads:[...m.replacesRoads||[],...m.replacesFootways||[]]
     })))
 }

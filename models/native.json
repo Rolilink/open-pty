@@ -226,5 +226,16 @@
     "supersedes": "w336197255", "modelNote": "67 OSM levels · podium, façade and crown dimensions estimated",
     "replaces": ["w336197255"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/336197255/history/3","https://commons.wikimedia.org/w/index.php?title=File:Panama_08_2013_The_Point_7030.jpg&oldid=1322041659"]
+  },
+  {
+    "id": "ocean", "name": "Ocean Two",
+    "native": "models/skyline/ocean.blend", "export": "models/skyline/ocean.glb",
+    "generator": "models/skyline/ocean.py", "exportOnlyInSource": [],
+    "lat": 9.01069298925, "lon": -79.46424981809, "x": 6130.680254, "z": -4500.685304,
+    "groundM": 6.59, "heightM": 246, "heightBasis": "OSM height tag", "pad": [95,110],
+    "supersedes": "w386075633", "modelNote": "73 OSM levels · six-level podium · façade and crown estimated",
+    "coveredParts": ["w1317933093","w1317933096"],
+    "replaces": ["w386075633"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/386075633/history/7","https://www.openstreetmap.org/way/1317933093/history/2","https://www.openstreetmap.org/way/1317933096/history/1","https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238"]
   }
 ]

@@ -402,7 +402,7 @@ def export(triangles):
     active()
     for obj in bpy.context.scene.objects:
         obj.select_set(False)
-    mesh=bpy.data.meshes.new("The Point | grouped finishes")
+    mesh=bpy.data.meshes.new(TITLE+" | grouped finishes")
     coords={}
     faces=[tuple(coords.setdefault(p,len(coords)) for p in pts) for pts,*_ in triangles]
     mesh.from_pydata(list(coords),[],faces)
