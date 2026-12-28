@@ -1,3 +1,4 @@
+import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
 import {buildRoad} from '../models/skyline/centenario.js'
 import {buildWoodland} from '../models/casco/woodland.js'
 import {cutTerrain,tunnelRoofs,locate,driveHeight} from './centenario.js'
@@ -32,7 +33,7 @@ sun.castShadow = true
 sun.shadow.mapSize.set(2048,2048)
 sun.shadow.normalBias = 1
 sun.shadow.bias = -.00018
-scene.add(sun,sun.target,new T.HemisphereLight(0xf1faff,0xb5c7d2,1.75),ocean())
+scene.add(sun,sun.target,new T.HemisphereLight(0xf1faff,0xb5c7d2,1.75))
 async function load(file) {
   const res = await fetch('/city/'+file)
   if (!res.ok) throw Error(file)
@@ -48,7 +49,7 @@ const grid=await (await fetch('/relief/grid.json')).json()
 const samples=await (await fetch('/relief/heights.bin')).arrayBuffer()
 const raw=makeTerrain(grid,samples)
 // Estimate flat apron grades from the local grid under the terminals.
-const platforms=[[14230,-10250,raw(14230,-10250),385,500],...stationPads(raw)]
+const platforms=[[14230,-10250,raw(14230,-10250),385,500],...stationPads(raw),...stadiumPads(raw)]
 for(const m of models) {
   const [x,z]=project(m.lon,m.lat)
   if(x< -8200 && x> -8500 && z>5500 && z<6450) platforms.push([x,z,raw(x,z),85,135])
@@ -62,7 +63,11 @@ for(const m of models) {
 const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const route=await (await fetch('/centenario.json')).json()
 const roadwayY=driveHeight(route)
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),route.ways)
+const crossings=await (await fetch('/crossings.json')).json()
+const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways])
+for(const w of crossings.ways) bridgeRoads.add(w.id)
+scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
 for(const w of route.ways) {
   bridgeRoads.add(w.id)
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
@@ -117,7 +122,25 @@ for (const [code,item] of Object.entries(inspections)) {
       eyeX+Math.sin(heading)*80,eyeZ-Math.cos(heading)*80,80,-bearing,7])
   })
 }
+const crossingViews = [
+  ['E1-stadium','Rommel Fernández',5557,-7285,405,148,39],
+  ['E1-gate','Rommel · Entrance',5470,-7288,94,-92,3],
+  ['E1-bowl','Rommel · Stands',5556,-7303,80,18,5],
+  ['E1-pitch','Rommel · Pitch',5557,-7285,132,-5,26],
+  ['Carew-park','Rod Carew',-2794,-7914,410,-27,42],
+  ['Carew-stands','Rod Carew · Stands',-2794,-7914,320,154.5,36],
+  ['Carew-diamond','Rod Carew · Diamond',-2794,-7914,153,-22,24],
+  ['C4-estuary','Río Abajo · Estuary',4140,-4210,1120,10,51],
+  ['C4-river','Río Abajo · Banks',3960,-4730,452,49,38],
+  ['C4-bay','Corredor Sur · Viaduct',3630,-3420,807,-7,15],
+  ['C4-road','Corredor Sur · Eastbound',3700,-3475,100,-54.84,4],
+  ['E1-shore','Costa del Este · Approach',4480,-4206,393,-31,12],
+  ['E1-access','Costa del Este · Overpass',4955,-5052,422,36,36],
+  ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
+  ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
+]
 const fieldViews = [
+  ...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -178,10 +201,13 @@ function updateTiles() {
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
       data.verges=route.forest.verges[t.x+'_'+t.z]
+      const extra=crossings.wood.tiles[t.x+'_'+t.z]
+      if(extra) trees=trees?trees.concat(extra):extra
       data.trees=trees
       data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
-      data.corridors=corridors[t.x+"_"+t.z] || []
+      data.corridors=(corridors[t.x+"_"+t.z] || []).filter(([,id])=>!flatIds.has(id))
+      data.river=crossings.outlet.tiles[t.x+'_'+t.z]
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
       meshes.push(terrainMesh(data,t,size,elevation))
       if(trees) {
@@ -280,7 +306,7 @@ function inspect(id,immediate=true) {
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
-  deckY=({'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
+  deckY=({'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   controls.maxPolarAngle=Math.PI*(deckY==null ? .465 : .499)
   const area=inspections[id.split('-')[0]]
   inspectionName=label
@@ -294,7 +320,12 @@ function inspect(id,immediate=true) {
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
   $('#places').selectedIndex=views.length
   const portrait=innerWidth/innerHeight<.75
-  if(portrait && id==='N1-station') move(x,z,345,rad(101),rad(24),immediate)
+  if(portrait && crossingViews.includes(row)) {
+    const factor=({'E1-bowl':1,'E1-gate':2.88,'C4-road':1,'C4-bay':.8,'C4-estuary':1.28,'C3-norte':1.73,'C3-deck':1.33,
+      'E1-stadium':1.87,'Carew-park':1.96,'Carew-stands':2.36})[id]??1.82
+    if(id==='C3-norte') move(x+34,z+21,d*factor,rad(b),rad(pitch),immediate)
+    else move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  } else if(portrait && id==='N1-station') move(x,z,345,rad(101),rad(24),immediate)
   else if(portrait && id==='S1-transfer') move(1557,-6673,490,rad(125),rad(34),immediate)
   else move(x,z,d,rad(b),rad(pitch),immediate)
 }
@@ -403,7 +434,11 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for (const [code,name] of [...inspectionViews,...fieldViews]) {
+const group=document.createElement('optgroup')
+group.label='Stadiums and crossings'
+for(const [code,name] of crossingViews) group.append(new Option(name,code))
+$('#areas').append(group)
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -478,6 +513,7 @@ $('#info').onclick = ()=>details('Map guide',[
   'Drag to pan. Right-drag or use two fingers to orbit. Scroll or pinch to zoom. Tap a building for its height source.',
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
   'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
+  'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   grid.credit
@@ -499,6 +535,6 @@ canvas.addEventListener('click',e=>{
   }
   const b = item?.records?.find(r=>r.end>hit.faceIndex)
   if(!b) { $('article').hidden = true; return }
-  const basis = {station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
+  const basis = {canopy:'Estimated open roof above ramp level',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   details(b.h+' m',[basis[b.source],b.ref],['https://www.openstreetmap.org/'+(b.ref[0]==='w'?'way/':'relation/')+b.ref.slice(1)])
 })

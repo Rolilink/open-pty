@@ -43,7 +43,7 @@ function prepare(ways) {
     if (rows.length < 2) continue
     if (Number.isFinite(id)) seen.add(id)
     const road = {id, rows, length:rows.at(-1).s, half:way.width/2,
-      lanes:Math.max(1,Math.min(10,Math.round(way.lanes) || 1)),
+      lanes:Math.max(1,Math.min(10,Math.round(way.lanes) || 1)),piers:way.piers,openRail:way.openRail,
       bridge:!!way.bridge, tunnel:!!way.tunnel, one:way.oneway !== false,
       elevation:typeof way.elevation === 'function' ? way.elevation : null,
       median:way.median === true, lights:way.lights === true}
@@ -264,6 +264,18 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       const offset = h => side*h + side*0.21
       sweep(a,b,h => [[offset(h)-0.21,-0.56],[offset(h)-0.21,0.16],
         [offset(h)+0.21,0.16],[offset(h)+0.21,-0.56]],[stone,trim,stone,shadow],first,last)
+      if (road.openRail) {
+        const rail=0xd79e54
+        for(const y of [.48,.89]) sweep(a,b,h => [[offset(h)-.08,y],[offset(h)-.08,y+.13],
+          [offset(h)+.08,y+.13],[offset(h)+.08,y]],[rail,rail,rail,shadow],first,last)
+        const n=Math.ceil((b.s-a.s)/3.5)
+        for (let i=0;i<n;i++) {
+          const s=a.s+(i+.5)*(b.s-a.s)/n
+          sweep(between(a,b,s-.08),between(a,b,s+.08),h=>[[offset(h)-.08,.16],[offset(h)-.08,1],
+            [offset(h)+.08,1],[offset(h)+.08,.16]],[rail,rail,rail,shadow],true,true,rail)
+        }
+        continue
+      }
       sweep(a,b,h => [[offset(h)-0.19,0.16],[offset(h)-0.1,0.92],
         [offset(h)+0.1,0.92],[offset(h)+0.19,0.16]],[stone,trim,stone,shadow],first,last)
     }
@@ -307,7 +319,9 @@ export function buildRoad(THREE, ways, obstacles=[]) {
     if (L < 5) return
     if (!road.prev?.road.bridge) bent(0.8,true)
     if (!road.next?.road.bridge) bent(L-0.8,true)
-    if (L > 70) {
+    if (road.piers) {
+      for (const s of road.piers) bent(s,false)
+    } else if (L > 70) {
       const n = Math.max(2,Math.ceil(L/42)-1)
       for (let i = 0; i < n; i++) bent(L*(i+0.5)/n,false)
     }
@@ -460,7 +474,7 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       if (!road.next?.road.tunnel) portal(road,at,false)
     } else if (road.bridge) {
       supports(road,at)
-      reflectors(road,at)
+      if (!road.openRail) reflectors(road,at)
     } else if (eligible(road)) furniture(road,at,nearby)
   }
   const material = new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.88})

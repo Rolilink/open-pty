@@ -138,6 +138,40 @@ views each at 1280 × 800 and 390 × 844, plus the four route selectors,
 slider endpoints and a 160-input scrub on both. Build output was 962 kB
 of JavaScript before gzip. Hardware frame times remain unmeasured.
 
+### 06 · Corredores, Río Abajo and the stadiums
+
+Checkpoint 05 was published at
+[fcdf40c](https://github.com/Rolilink/open-pty/commit/fcdf40c8bfc441d70c9308f6a5851ea6e9e1306f).
+The [new ledger](corredores.json) traces all 169 named motorway ways
+on Corredor Norte and Sur in both directions. Only 32 of these ways
+and two additional loop roads have detailed pavement. See the
+[coverage table, source credits and reproduction steps](CORREDORES.md).
+
+| Sample | Detailed geometry and evidence | Still open |
+| --- | --- | --- |
+| C3 access | #C3-norte and #C3-deck. Two decks over paired loops, open roof w179141198 and 1,028 crowns inside mapped wood | Remaining approaches and transitions onto generic roads |
+| C4 coast | #C4-bay and #C4-estuary. Both marine decks, 1.4 km of Río Abajo and two OSM tidal flats | Bank detail, measured widths and tide level |
+| E1 | #E1-access and #E1-stadium. Costa del Este overpass, Rommel Fernández stadium and track | Palms, ramp levels, eastward road connections |
+| Supplemental | #Carew-park and #Carew-stands. Estadio Nacional Rod Carew near Vía Centenario, outside C3 and S3 sample circles | Stadium height and surrounding fields |
+| E2–E3 | Motorway continuity only in this batch | Airport branch and terminal access |
+
+The five new [Mapillary comparisons](CORREDORES.md#evidence) include
+one roadside view near Rod Carew that does not verify the stadium.
+The outlet has proximity evidence only. Both stadium heights and road
+profiles are estimates. The two Sur tunnels remain gaps in the rendered
+street network. The corridor checks do not establish legal routing.
+
+All 137 Node tests passed. The two corridor generators reproduced their
+outputs byte for byte. Python checks cover the river seam, tree clearance
+and the earlier Centenario corridor. Production Chrome exercised 15 new
+views at 1280 × 800 and 390 × 844, both stadium cards and the district
+menu. The production JavaScript bundle is 984 kB before gzip. Phone
+checks used emulation. Physical device performance remains unmeasured.
+
+Opus 5.6 and Fable 5.2 cleared the recheck after the Norte roof and
+camera corrections. The mobile gate view leaves foreground space to
+keep both towers visible. The tidal channel retains angular edges.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -160,13 +194,13 @@ replacement IDs, sources and declared heights.
 | H2 | [Teatro Nacional](https://www.openstreetmap.org/#map=17/8.95282/-79.5331) | 71 | 0 / 76 / 14 | Teatro and Palacio w140348512 | Las Garzas and San Francisco de Asís |
 | H3 | [Paseo Esteban Huertas](https://www.openstreetmap.org/#map=17/8.949594/-79.531938) | 9 | 0 / 15 / 0 | — | Sea wall, plaza extent and vaults |
 | H4 | [5 de Mayo · Calidonia](https://www.openstreetmap.org/#map=17/8.9627/-79.539403) | 76 | 3 / 56 / 9 | — | Santa Ana to El Chorrillo transition |
-| E1 | [Costa del Este](https://www.openstreetmap.org/#map=17/9.01069/-79.46425) | 476 | 5 / 266 / 20 | Ocean Two w386075633, Pearl w548994115 | Tidal channels, stadium and Santa María |
+| E1 | [Costa del Este](https://www.openstreetmap.org/#map=17/9.01069/-79.46425) | 476 | 5 / 266 / 20 | Ocean Two w386075633, Pearl w548994115, Rommel Fernández r9080390, Sur overpass | Tidal channels and Santa María |
 | Z1 | [Amador](https://www.openstreetmap.org/#map=17/8.93176/-79.54448) | 119 | 2 / 10 / 14 | Biomuseo w74450873 | Ancón port and Amador island detail |
 | Z2 | [Puente de las Américas](https://www.openstreetmap.org/#map=17/8.943/-79.5655) | 63 | 0 / 46 / 73 | Américas w147612377 + w863696429, Howard w573290163 and four hangars, Arraiján w604103611 and four neighbors | Road restrictions, sidewalks and Farfán |
 | Z3 | [Miraflores](https://www.openstreetmap.org/#map=17/8.9961/-79.5918) | 124 | 0 / 7 / 107 | Miraflores w388289618 + w516775942 | Lock water levels, Clayton and Pedro Miguel |
 | Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785, [corridor](CENTENARIO.md) | Gamboa road, Summit and deck elevations |
-| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | — | Northern interchanges and El Dorado |
-| C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón and Santo Domingo | Riverbank continuity and missing ruins |
+| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks and two loop roads | Other interchanges and El Dorado |
+| C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón, Santo Domingo, lower Río Abajo and Sur viaducts | Riverbank continuity and missing ruins |
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | — | Line 2 viaducts and Pedregal access |
 | E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T2 w553554329 + annex w1311648675 | T1 details and airport Metro branch |
 | S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | San Miguelito w581769337 and r19661996 | Hillside access and interchange levels |
@@ -286,8 +320,9 @@ No imagery or viewer tiles are included.
 
 ### Next batches
 
-1. C3–C4 and E1–E3. Check interchange levels, access and both Corredores. Investigate the Río Abajo mouth where angular mapped
-   tidal-flat edges w1478721556 and w1478721557 frame a narrow channel.
+1. Batch 07, E2–E3. Check eastern Corredor Sur access, Tocumen T1,
+   airport Metro branch and the connection to T2. Then close the western
+   Sur tunnel gaps w26488072 and w386415590 and revisit C3 interchanges.
 2. S1–S4 and N1. Compare elevated transit profiles to street references,
    preserve grade separation and verify station access.
 3. N2–N4 and E4. Follow both Colón approaches and inspect hills, shoreline

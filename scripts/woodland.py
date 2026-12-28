@@ -1,4 +1,4 @@
-"""Sample confirmed OSM woods along the Centenario road, with explicit exclusion buffers."""
+"""Sample confirmed OSM woods in selected corridors with explicit exclusion buffers."""
 from pathlib import Path
 from collections import defaultdict
 import json
@@ -51,12 +51,9 @@ def extract():
 
 
 
-def plant(ways):
+def sample_woods(ways,corridor):
     sha,rows=json.loads(CACHE.read_text())
     assert sha==hashlib.sha256(PBF.read_bytes()).hexdigest()
-    axes=[LineString([(x,z) for x,y,z in w['points']]) for w in ways
-          if w['name']=='Vía Centenario']
-    corridor=unary_union([g.buffer(235,quad_segs=4) for g in axes])
     wood,clear=[],[]
     for kind,ref,data in rows:
         g=from_wkb(data)
@@ -103,7 +100,7 @@ def plant(ways):
     # Model grassy shoulders only near mapped woodland on rural sections.
     # Clip to land and omit all development and other land use exclusions.
     strips=[LineString([(x,z) for x,y,z in w['points']]).buffer(47,quad_segs=4)
-            for w in ways if w['median']]
+            for w in ways if w.get('median')]
     grass=unary_union(strips).intersection(allowed.buffer(65,quad_segs=4))
     grass=grass.intersection(mapped_land).difference(excluded).simplify(1.2)
     verges=defaultdict(list)
@@ -131,12 +128,21 @@ def plant(ways):
                     r=rng.randint(35,59)
                     h=round(r*2.7+rng.uniform(-14,17)+10*math.cos(x/62)*math.sin(z/80))
                     tiles[f'{i}_{j}'].append([x,z,r,h])
+    return dict(verges=verges,sources=sorted(set(r for r,g in wood)),tiles=tiles)
+
+
+def plant(ways):
+    axes=[LineString([(x,z) for x,y,z in w['points']]) for w in ways
+          if w['name']=='Vía Centenario']
+    corridor=unary_union([g.buffer(235,quad_segs=4) for g in axes])
+    sampled=sample_woods(ways,corridor)
+    tiles=sampled['tiles']
     output=OUT.parent/'woodland'
     output.mkdir(exist_ok=True)
     for key,trees in tiles.items():
         (output/(key+'.json')).write_text(json.dumps(trees,separators=(',',':'))+'\n')
     print('Woodland',len(tiles),sum(map(len,tiles.values())),max(map(len,tiles.values())))
-    return dict(verges=verges,sources=sorted(set(r for r,g in wood)),tiles={k:len(t) for k,t in tiles.items()})
+    return {**sampled,'tiles':{k:len(t) for k,t in tiles.items()}}
 
 
 if __name__=='__main__':

@@ -72,6 +72,8 @@ class Batch {
 
 // Approach way IDs adjoining the mapped bridge endpoints.
 const approaches=new Set([147612759,160390032,147613374,147613375,82106837,863696428])
+// These short links carry the loop roads through the OSM roof.
+const roofLinks=new Set([476476987,476476988,476476989,476476990])
 const ground = new T.MeshLambertMaterial({vertexColors:true})
 const facade = new T.MeshLambertMaterial({vertexColors:true})
 facade.onBeforeCompile = shader => {
@@ -112,6 +114,11 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,width+2,y-.08,deck,0)
       site.tint(0xfff6da)
       site.street(points,width,y,deck,0)
+      continue
+    }
+    if (roofLinks.has(id)) {
+      site.tint(0x777975)
+      site.street(points,5.2,y,elevation)
       continue
     }
     if (approaches.has(id)) {
@@ -163,17 +170,29 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     }
     // A few waterfront structures have offshore footprints. Carry their
     // bases below the waterline rather than leaving a gap underneath.
-    blocks.polygon(rings,Math.max(high+.4,(high+low)/2+h),low<1 ? -2 : low-.35,roof)
+    // OSM building=roof, layer=1. Keep the space over both Norte
+    // links open, with posts only on the outer corners of the canopy.
+    const canopy=ref==='w179141198'
+    if(canopy) {
+      const top=60.5
+      blocks.tint(0x617881)
+      blocks.polygon(rings,top,top-.65,0xe0eeee)
+      const [a,b,c,d]=rings[0]
+      blocks.quad([a[0],top-.65,a[1]],[d[0],top-.65,d[1]],[c[0],top-.65,c[1]],[b[0],top-.65,b[1]])
+      for(const [u,v] of rings[0])
+        blocks.polygon([[[u-.18,v-.18],[u+.18,v-.18],[u+.18,v+.18],[u-.18,v+.18]]],top-.5,low-.4)
+    } else blocks.polygon(rings,Math.max(high+.4,(high+low)/2+h),low<1 ? -2 : low-.35,roof)
     while (blocks.bases.length<blocks.position.length/3) blocks.bases.push(low)
-    blocks.records.push({end:blocks.position.length/9,ref,h,source})
+    blocks.records.push({end:blocks.position.length/9,ref,h:canopy?7:h,source:canopy?'canopy':source})
   }
   const buildings = blocks.mesh(facade)
   buildings.castShadow = true
   return [site.mesh(ground), buildings]
 }
 
-export function ocean() {
+export function ocean(tide) {
   const material = new T.ShaderMaterial({
+    uniforms:{tide:{value:tide}},
     vertexShader:`
       varying vec3 p;
       void main(){
@@ -181,6 +200,7 @@ export function ocean() {
         gl_Position = projectionMatrix * viewMatrix * vec4(p,1.);
       }`,
     fragmentShader:`
+      uniform sampler2D tide;
       varying vec3 p;
       void main(){
         float d = length(cameraPosition-p);
@@ -190,6 +210,14 @@ export function ocean() {
         float glint = smoothstep(1.4,2.,a+b)*(1.-smoothstep(180.,1900.,d));
         vec3 water = mix(vec3(.025,.34,.39),vec3(.013,.18,.255),smoothstep(.05,.7,angle));
         water += .058*glint+.004*sin(p.z*.18+sin(p.x*.045)*4.)*(1.-smoothstep(300.,1400.,d));
+        vec2 uv=vec2(p.x-2600.,-p.z-2700.)/vec2(3072.,1792.);
+        if(all(greaterThanEqual(uv,vec2(0.))) && all(lessThanEqual(uv,vec2(1.)))) {
+          vec2 mask=texture2D(tide,uv).rg;
+          float band=sin(p.x*.025+sin(p.z*.029)*1.6)+sin(p.z*.039+p.x*.008);
+          float f=smoothstep(-2.,2.,band+.15*sin(p.x*.23+sin(p.z*.11)*2.));
+          vec3 mud=mix(vec3(.045,.22,.21),vec3(.19,.26,.19),f);
+          water=mix(water-.05*glint*smoothstep(0.,.04,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y))),mud,mask.r*.75)*(1.-.4*mask.g);
+        }
         gl_FragColor = vec4(mix(water,vec3(.72,.87,.89),smoothstep(1500.,11500.,d)),1.);
         #include <colorspace_fragment>
       }`

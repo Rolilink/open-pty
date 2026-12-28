@@ -23,7 +23,7 @@ for(const t of manifest.tiles) {
 }
 
 test('regional registry retains attributed metre geometry and explicit basis',()=>{
-  assert.equal(sites.length,38)
+  assert.equal(sites.length,40)
   assert.equal(new Set(sites.map(m=>m.name)).size,sites.length)
   for(const m of sites) {
     assert.ok(m.sources.length>0 && m.sources.every(s=>new URL(s).protocol==='https:'),m.name)

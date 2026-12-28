@@ -14,6 +14,11 @@ Panamá. Choose La Paz for the through overpass or Tumba Muerto for the
 actual interchange ramps. Both directions have a road view, an overview
 and a distance slider. See [corridor bookmarks and evidence](CENTENARIO.md).
 
+Open **Explore districts → Stadiums and crossings** to see the two
+stadiums, the lower Río Abajo, the Corredor Sur viaduct and an interchange
+on Corredor Norte. [Coverage, sources and view IDs](CORREDORES.md)
+distinguish the detailed sections from the full motorway traces.
+
 ## Run locally
 
 Use Node 24 with npm and a WebGL 2 browser. The generated map is included.
@@ -45,7 +50,9 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/inspection.py
 .cache/venv/bin/python scripts/routes.py
 .cache/venv/bin/python scripts/centenario.py
+.cache/venv/bin/python scripts/corredores.py
 .cache/venv/bin/python scripts/test_centenario.py
+.cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
 npm test
 ```
@@ -70,8 +77,10 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   Land lies to the left of travel. Vegetation and inland water come from
   tagged areas. These three layers are clipped to the grid.
 - Roads store [way ID, approximate class width, bridge flag, points].
-  Tunnels tagged yes and highway areas are skipped. Bridge decks use a
-  nominal elevation except at the two modeled Canal crossings. Street widths, junctions and grade separation are schematic.
+  The base tiles skip highway areas and tunnels tagged yes. The Canal
+  crossings, detailed Vía Centenario and selected Corredor sections have
+  individual bridge profiles. Other street widths, deck lifts, junctions
+  and grade separation are schematic.
 - Buildings store [OSM reference, height in metres, basis, rings]. A w
   prefix denotes a way and r a relation. The centroid assigns the tile.
   Explicit height tags in metres or feet take precedence, then
@@ -167,7 +176,7 @@ model and cannot establish building dimensions or navigable water.
 Map database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
-`public/centenario.json`, `public/woodland/`,
+`public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

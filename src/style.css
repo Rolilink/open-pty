@@ -79,5 +79,5 @@ nav button{padding-inline:13px}
 @media(max-width:380px){.travelling #drive{font-size:11px}}
 @media(max-height:500px){.travelling h1,.travelling .brand{display:none}.travelling #drive{width:min(455px,72vw);bottom:26px;gap:0}}
 @media(pointer:coarse) and (min-height:550px){
- #drive button,#drive #direction,#drive #distance{height:44px}
+ #drive button,#drive #direction,#drive #distance,#areas,#journey{height:44px}
 }

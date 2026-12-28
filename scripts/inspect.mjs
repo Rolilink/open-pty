@@ -6,6 +6,8 @@ const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 const cards={
+  'E1-stadium': [.5,/Rommel Fernández.*Model estimate/],
+  'Carew-park': [.5,/Rod Carew.*Model estimate/],
   'S1-viaduct': [.42,/San Miguelito.*Model estimate.*Estimated platform/],
   'N1-station': [.42,/Villa Zaita.*Model estimate.*Estimated platform/],
   'E2-close': [.38,/Estimated station roof.*w684874791/],
@@ -49,9 +51,27 @@ try {
         await page.locator('article').waitFor({timeout:3000})
         assert.match(await page.locator('#details').textContent(),expected)
         await page.click('article button')
+        console.log(id,mobile?'tap':'click','card passed')
       }
       console.log(path,status,await page.locator('canvas').getAttribute('data-stats'))
       assert.deepEqual(errors,[])
+    }
+    if(ids.includes('Carew-park')) {
+      if(mobile) for(const selector of ['#areas','#journey']) {
+        const {height}=await page.locator(selector).boundingBox()
+        assert.ok(height>=44,selector+' touch height '+height)
+        console.log('mobile',selector,'touch height passed',height)
+      }
+      const options=page.locator('#areas optgroup option')
+      assert.equal(await options.count(),15)
+      await page.selectOption('#areas','Carew-park')
+      await page.waitForSelector('canvas[data-ready=true]')
+      assert.match(await page.locator('#status').textContent(),/Rod Carew.*40 landmarks/)
+      await page.selectOption('#areas','C4-estuary')
+      await page.waitForSelector('canvas[data-ready=true]')
+      assert.match(await page.locator('#status').textContent(),/Río Abajo.*40 landmarks/)
+      assert.deepEqual(errors,[])
+      console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }
     if(ids.some(id=>id.startsWith('drive-'))) {
       const ready=()=>page.waitForSelector('canvas[data-ready=true]')

@@ -29,7 +29,7 @@ export function makeTerrain(info, buffer, anchors=[]) {
 
 export function terrainMesh(data,tile,size,elevation) {
   const surface = document.createElement('canvas')
-  const detailed = (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
+  const detailed = data.river || (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
   surface.width=surface.height=detailed ? 1536 : 512
   const ctx = surface.getContext('2d')
   const x=tile.x*size,z=tile.z*size
@@ -74,6 +74,7 @@ export function terrainMesh(data,tile,size,elevation) {
     }
   }
   fill(data.water,'#419ba8')
+  if(data.river) fill(data.river,'#3896a6')
   // Runways and taxiways follow the terrain and apron mask.
   for(const [kind,,width,shape] of data.corridors) {
     if(!width || !['runway','taxiway'].includes(kind)) continue
