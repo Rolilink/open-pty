@@ -34,11 +34,11 @@ try {
       await page.selectOption('#areas',code)
       await ready()
     }
-    // Check the 09 stations and 10–11 bridges at all levels on a separate page
+    // Check the 09–12 stations, bridges and tower at all levels on a separate page
     // so its captures do not skew the existing 24 de Diciembre trial.
     const station=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
     station.on('pageerror',e=>errors.push(e))
-    for(const [id,index] of [['S3-andes',5],['S4-lucre',6],['N3-older',7],['N3-pair',8],['E4-pacora',9],['E4-senora',10]]) {
+    for(const [id,index] of [['S3-andes',5],['S4-lucre',6],['N3-older',7],['N3-pair',8],['E4-pacora',9],['E4-senora',10],['S3-azucar',11],['C1-yacht',12]]) {
       await station.goto(base+'#'+id)
       const settled=async()=>{
         await station.waitForSelector('canvas[data-ready=true]',{timeout:45000})

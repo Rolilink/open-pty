@@ -278,16 +278,19 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     // bases below the waterline rather than leaving a gap underneath.
     // OSM building=roof, layer=1. Keep the space over both Norte
     // links open, with posts only on the outer corners of the canopy.
-    const toll=ref==='w179183849'||ref==='w360123295'
+    const portal=data.roofs?.[ref]
+    const toll=portal||ref==='w179183849'||ref==='w360123295'
     const arcade=ref==='w533186431',gallery=ref==='w533186433'
     const canopy=ref==='w179141198'||toll||arcade
     const walk=ref==='w661612253'
     if(canopy||walk||gallery) {
-      const top=gallery?high+9.5:arcade?high+4:walk?6.95+h:toll?(ref==='w179183849'?47.6:47.1):60.5
+      const top=gallery?high+9.5:arcade?high+4:walk?6.95+h:toll?(portal?.top??(ref==='w179183849'?47.6:47.1)):60.5
       blocks.tint(0x617881)
       blocks.polygon(rings,top,top-.65,0xe0eeee)
       const [a,b,c,d]=rings[0]
-      blocks.quad([a[0],top-.65,a[1]],[d[0],top-.65,d[1]],[c[0],top-.65,c[1]],[b[0],top-.65,b[1]])
+      // Follow the full ring at the five-corner Rivera toll plaza.
+      for(const [i,j,k] of T.ShapeUtils.triangulateShape(rings[0].map(([x,z])=>new T.Vector2(x,z)),[]))
+        blocks.triangle(...[i,j,k].map(index=>[rings[0][index][0],top-.65,rings[0][index][1]]))
       if(walk||gallery) {
         // Elevated hotel link. Leave the road and lobby threshold open.
         for(const [u,v] of [[b,a],[d,c]]) {

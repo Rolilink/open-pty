@@ -102,5 +102,23 @@
     "groundM": 18, "heightM": 8.15, "heightBasis": "Model estimate", "bridge": true,
     "replaces": [], "suppressedRoads": [603137820], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/603137820","https://www.mapillary.com/app/?pKey=845165569691620"]
+  },
+  {
+    "id": "azucar", "name": "Pan de Azúcar",
+    "native": "models/casco/azucar.blend", "export": "models/casco/azucar.glb",
+    "generator": "models/casco/azucar.py", "exportOnlyInSource": [],
+    "lat": 9.040977794052496, "lon": -79.50839651895568, "x": 1276, "z": -7850.215,
+    "groundM": 49.1, "heightM": 23.5, "heightBasis": "Model estimate", "pad": [135,235], "station": true, "line": "metro1",
+    "replaces": ["w581765112","w581765115","w581765117"], "suppressedRoads": [1327078373,1327078374,1327078377,1327078378,1327078380], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/581765112","https://www.openstreetmap.org/way/581765115","https://www.openstreetmap.org/way/581765117","https://www.openstreetmap.org/way/1327078377","https://www.openstreetmap.org/node/12277176661","https://www.openstreetmap.org/node/12277176663","https://www.mapillary.com/app/?pKey=897658180799227"]
+  },
+  {
+    "id": "yacht", "name": "P.H. Yacht Club",
+    "native": "models/skyline/yacht.blend", "export": "models/skyline/yacht.glb",
+    "generator": "models/skyline/yacht.py", "exportOnlyInSource": [],
+    "lat": 8.97175045, "lon": -79.53035495, "x": -1138.703, "z": -193.602,
+    "groundM": 6.03, "heightM": 196, "heightBasis": "OSM height tag", "pad": [88,130],
+    "replaces": ["w146641906"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/146641906","https://www.openstreetmap.org/way/1573432472","https://www.openstreetmap.org/way/1573432473","https://commons.wikimedia.org/wiki/File:Yct%28rear%29.JPG","https://commons.wikimedia.org/wiki/File:Yacht_Club_Tower_001.jpg","https://es.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=157287434","https://en.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=1371303014","https://www.mapillary.com/app/?pKey=719827640391587"]
   }
 ]

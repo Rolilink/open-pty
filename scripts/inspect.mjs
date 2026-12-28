@@ -8,6 +8,8 @@ const list=JSON.parse(await readFile('inspections.json','utf8'))
 // The legacy landmark set is fixed during incremental Blender additions.
 const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).length
 const cards={
+  'S3-azucar':[.5,/Pan de Azúcar.*Model estimate/],
+  'C1-yacht':[.5,/Yacht Club.*196 m.*OSM height tag/],
   'E4-pacora':[.5,/Río Pacora.*Model estimate.*w173470530/],
   'E4-senora':[.5,/Río Señora.*Model estimate.*w603137820/],
   'N3-older':[.5,/Transístmica.*Model estimate.*w177689218/],

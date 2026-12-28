@@ -44,6 +44,7 @@ function prepare(ways) {
     if (Number.isFinite(id)) seen.add(id)
     const road = {id, rows, whiteEdges:way.whiteEdges, deckAtStart:way.deckAtStart, deckAxis:way.deckAxis, deckWidth:way.deckWidth, length:rows.at(-1).s, half:way.width/2,
       lanes:Math.max(1,Math.min(10,Math.round(way.lanes) || 1)),piers:way.piers,openRail:way.openRail,
+      openEdges:way.openEdges, singlePiers:way.singlePiers,
       bridge:!!way.bridge, tunnel:!!way.tunnel, one:way.oneway !== false,
       elevation:typeof way.elevation === 'function' ? way.elevation : null,
       median:way.median === true, lights:way.lights === true}
@@ -116,6 +117,14 @@ function sections(road) {
     const i = stations.findIndex(p => p.s >= s)
     if (stations[i].s-s > 0.05 && s-stations[i-1].s > 0.05)
       stations.splice(i,0,{...between(stations[i-1],stations[i],s),h:half})
+  }
+  // Expand each [side,startS,endS] to whole intersected sections so panels
+  // cannot float where a short opening removed a longer parapet segment.
+  if (road.openEdges?.length) {
+    road.openEdges = road.openEdges.filter(([,start,end]) => start < end).map(([side,start,end]) => [
+      side, stations.findLast(p => p.s <= start)?.s ?? 0,
+      stations.find(p => p.s >= end)?.s ?? length,
+    ])
   }
   return stations
 }
@@ -273,7 +282,9 @@ export function buildRoad(THREE, ways, obstacles=[]) {
 
   // Two elevated branches converge before the La Paz deck. Leave the
   // shared pavement open where their inward parapets would cross a lane.
-  function sharedEdge(road,side,s) {
+  function sharedEdge(road,side,a,b,s=b.s) {
+    if (road.openEdges?.some(([edge,start,end]) =>
+      edge === side && Math.max(a.s,start) < Math.min(b.s,end))) return true
     if (road.id===147613381 && side===1) return s<20
     if (road.id===147613393 && side===-1) return s<20
     // n1608197373 is 54.17 m along w147613383, inside the way.
@@ -289,7 +300,7 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       [-h*0.65,-1.65],[-h*0.74,-0.94],[-h,-0.62],[-h,-0.3]],
       [stone,shadow,stone,shadow,stone,shadow,stone])
     for (const side of [-1,1]) {
-      if (sharedEdge(road,side,b.s)) continue
+      if (sharedEdge(road,side,a,b)) continue
       const offset = h => side*h + side*0.21
       sweep(a,b,h => [[offset(h)-0.21,-0.56],[offset(h)-0.21,0.16],
         [offset(h)+0.21,0.16],[offset(h)+0.21,-0.56]],[stone,trim,stone,shadow],first,last)
@@ -317,13 +328,39 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       const a = at(s-0.16), b = at(s+0.16)
       select(a)
       for (const sign of [-1,1]) {
-        if (sharedEdge(road,sign,s)) continue
+        if (sharedEdge(road,sign,a,b,s)) continue
         const panel = c => [point(c,sign*(c.h+0.076),0.76),point(c,sign*(c.h+0.052),0.56)]
         const [p,q] = panel(a), [r,t] = panel(b)
         if (sign < 0) face(road.one ? amber : white,p,q,t,r)
         else face(white,r,t,q,p)
       }
     }
+  }
+
+  // Move a section longitudinally to build small solids normal to the
+  // local cross section. Keep the uprights vertical on graded pavement.
+  function solid(c,depth,profile,tint,closed=true) {
+    const d = depth/(2*Math.hypot(c.rx,c.rz))
+    const move = k => ({...c,x:c.x+k*c.rz,z:c.z-k*c.rx})
+    sweep(move(-d),move(d),() => profile,[tint,tint,tint,tint],closed,closed,tint)
+  }
+
+  // Distances follow the horizontal centreline. Use a unit normal here so
+  // a bend's pavement miter cannot stretch the shaft or its lateral offset.
+  function singlePier(road,c,offset) {
+    const scale = Math.hypot(c.rx,c.rz)
+    if (!scale) return
+    const frame = {...c,rx:c.rx/scale,rz:c.rz/scale}
+    const [x,,z] = point(frame,offset,0)
+    const sample = road.elevation?.(x,z)
+    const ground = Number.isFinite(sample) ? sample : c.ground
+    if (ground >= c.y-2.5) return
+    const bottom = ground-c.y-0.35
+    const left = Math.min(-.64*c.h,offset-.6)
+    const right = Math.max(.64*c.h,offset+.6)
+    select(c)
+    solid(frame,1.2,[[offset-.6,-2.5],[offset+.6,-2.5],[offset+.6,bottom],[offset-.6,bottom]],stone)
+    solid(frame,1.25,[[left,-1.64],[right,-1.64],[right,-2.5],[left,-2.5]],stone)
   }
 
   // Abutments sit under the ends. Keep the channel or underpass open
@@ -348,6 +385,9 @@ export function buildRoad(THREE, ways, obstacles=[]) {
     if (L < 5) return
     if (!road.prev?.road.bridge) bent(0.8,true)
     if (!road.next?.road.bridge) bent(L-0.8,true)
+    for (const [s,offset] of road.singlePiers ?? []) {
+      if (s >= 0 && s <= L && Number.isFinite(offset)) singlePier(road,at(s),offset)
+    }
     if (road.piers) {
       for (const s of road.piers) bent(s,false)
     } else if (L > 70) {
@@ -429,13 +469,6 @@ export function buildRoad(THREE, ways, obstacles=[]) {
   const zinc = 0x99a5ad, metal = 0x677681
   function furniture(road,at,nearby) {
     const L = road.length
-    // Move a section longitudinally to build small solids normal to the
-    // local cross section. Keep the uprights vertical on graded pavement.
-    function solid(c,depth,profile,tint,closed=true) {
-      const d = depth/(2*Math.hypot(c.rx,c.rz))
-      const move = k => ({...c,x:c.x+k*c.rz,z:c.z-k*c.rx})
-      sweep(move(-d),move(d),() => profile,[tint,tint,tint,tint],closed,closed,tint)
-    }
     function upright(c,x,r,foot,top,tint,closed=true) {
       solid(c,2*r,[[x-r,top],[x+r,top],[x+r,foot],[x-r,foot]],tint,closed)
     }

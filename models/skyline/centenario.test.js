@@ -177,3 +177,44 @@ test('groundY covers missing edge samples and skirts stop at bridge and tunnel m
     assert.equal(triangles(build({...w,elevation:unexpected})),triangles(build(w)))
   }
 })
+
+test('openEdges removes whole intersected parapets and their reflectors on the requested side', () => {
+  const way = road(97,[0,10,20,30,40].map(x=>[x,24,0]),{bridge:true})
+  const openEdges = [[1,15,16],[-1,20,30],[1,32,32]]
+  const before = structuredClone(openEdges)
+  const g = build({...way,openEdges})
+  assert.deepEqual(openEdges,before)
+  // Panels at 13.5 and 26 m. The first lies outside the short opening but
+  // inside its omitted section. Touching a boundary alone keeps the next span.
+  for (const [sign,x] of [[1,13.5],[-1,26]]) {
+    assert.equal(hit(g,[x,24.64,0],[0,0,sign],5.5),undefined)
+    assert.equal(top(g,x,5.2*sign),undefined)
+    near(top(g,x,-5.2*sign),24.92)
+    near(top(g,x,4.96*sign),24)
+  }
+  near(top(g,35,5.2),24.92)
+  assert.equal(triangles(build(way)),triangles(build({...way,openEdges:[]})))
+  const legacy = build({...way,id:147613381,openEdges:[[-1,25,28]]})
+  assert.equal(top(legacy,5,5.2),undefined)
+  assert.equal(top(legacy,26,-5.2),undefined)
+  near(top(legacy,26,5.2),24.92)
+})
+
+test('singlePiers samples offset ground, spans the shaft and keeps existing bents', () => {
+  const way = road(98,[[0,20,0],[60,20,0]],{bridge:true,piers:[30],groundY:[9,12]})
+  const singlePiers = [[10,3.6],[40,-2],[50,1]]
+  const g = build({...way,singlePiers,elevation:(x,z) => {
+    if (x===10) { near(z,3.6); return 6 }
+    return x===50 ? 17.6 : NaN
+  }})
+  const up = (x,z) => hit(g,[x,0,z],[0,1,0])?.point.y
+  near(up(10,3.6),5.65)
+  near(up(40,-2),10.65) // interpolated groundY minus embed
+  near(up(10.59,4.19),5.65)
+  near(up(10.61,4.19),17.5) // 1.25 m cap, 1.20 m shaft
+  near(up(10,-3.19),17.5)
+  near(up(10,-3.21),18.35)
+  near(up(50,1),18.35) // no room for a shaft
+  near(up(30,1.95),10.15)
+  assert.equal(triangles(g),triangles(build(way))+48)
+})

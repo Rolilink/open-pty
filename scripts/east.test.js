@@ -108,6 +108,8 @@ test('station train envelopes and level platforms fit both mapped tracks',()=>{
     // window. Include the adjoining approach and switch in the rays.
     if(m.id==='andes') {
       assert.ok(seen.has('w1434636880')&&seen.has('w1434636883'))
+    } else if(m.id==='azucar') {
+      assert.ok(seen.has('w1434636876')&&seen.has('w1434636878'))
     } else assert.equal(seen.size,2)
   }
 })
@@ -297,7 +299,7 @@ test('24 de Diciembre stair feet reach grade and the crossing clears both throug
 import {carriagewayWidth} from '../src/west.js'
 import {tileMeshes} from '../src/geometry.js'
 
-test('Los Andes and Villa Lucre station structures clear through lanes and bus roads',()=>{
+test('Los Andes, Pan de Azúcar and Villa Lucre station structures clear through lanes and bus roads',()=>{
   const step=process.env.PTY_DENSE_CHECK? .6:3
   const selected=new Map()
   for(const {file} of meta.tiles) for(const road of read('public/city/'+file).roads) {
@@ -330,7 +332,7 @@ test('Los Andes and Villa Lucre station structures clear through lanes and bus r
       }
     }
     if(process.env.PTY_DENSE_CHECK) console.log(m.name,checks,'overhead samples, minimum',minimum)
-    for(const id of m.id==='andes'?[1317721362,1317721365,1317721360,1427235710]:[1242057342,81947016])
+    for(const id of m.id==='azucar'?[1327078385,1327078386]:m.id==='andes'?[1317721362,1317721365,1317721360,1427235710]:[1242057342,81947016])
       assert.ok(covered.has(id),id)
   }
 })

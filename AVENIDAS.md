@@ -1,0 +1,159 @@
+# 12 · Balboa, Corredor Norte and Pan de Azúcar
+
+In **City tour & districts**, open **Avenues and transfers**. The names
+below are also direct links when appended as URL fragments.
+
+| Views | What to look for |
+| --- | --- |
+| `#C1-yacht`, `#C1-yacht-street` | Curved balconies, sloping crown, podium and street entry |
+| `#C1-cinta`, `#C1-italia`, `#C1-sur` | Cinta Costera, the Italia turn, the Balboa and Sur viaducts |
+| `#C3-rivera`, `#C3-rivera-ramp`, `#C3-rivera-toll` | Juan Rivera Reyes, the loop and its open toll canopy |
+| `#C3-pablo`, `#C3-pablo-ramp`, `#C3-pablo-toll` | Juan Pablo II, northern forks and toll lanes |
+| `#S3-azucar`, `#S3-steps`, `#S3-below` | Pan de Azúcar, the west crossing and the road under Line 1 |
+
+## Site records
+
+Both native scenes are original editable Blender models in metres,
+with separate named collections and synchronized Principled materials.
+The GLBs have four vertex-coloured material groups each. The [ledger](models/native.json)
+lists WGS84 anchors, ground elevations, exact replacements and source URLs.
+Add the local GLB position to the projected anchor, east, up, south.
+The native scenes use east, north, up. No external files or export-only
+geometry are needed to assemble either scene.
+
+| Site | XYZ in metres | Height above base | Editable meshes | Far / mid / full triangles |
+| --- | --- | --- | ---: | --- |
+| [P.H. Yacht Club](models/skyline/yacht.md) | −1138.703, 6.03, −193.602 | 196 m from [w146641906](https://www.openstreetmap.org/way/146641906) | 49 | 746 / 6,576 / 13,954 |
+| [Pan de Azúcar](models/casco/azucar.md) | 1276, 49.10, −7850.215 | 23.50 m estimated above a level pad | 85 | 848 / 3,528 / 11,940 |
+
+The tower has a separate mapped 57-level blade and a seven-level
+podium. Only the outer record was present in the base tile. The pool,
+bay counts and finishes are interpretations. The neighbouring Miramar
+retains its own footprint. The station replaces three roofs and five
+elevated pedestrian segments. Its stairs, lifts and trusses leave both
+mapped tracks and the ground connections in the host network.
+
+The station height tag is absent. Raw terrain near its centre is about
+44.66 m. A first estimate of 48.50 m held the nearby rail nodes level
+but missed an interpolated rise near the edge of the platform. The
+49.10 m pad keeps the rail surface at 61.10 m over the 58 m test radius.
+The host keeps generated piers outside this radius. A 5 m clearance test
+uses the model pad as datum. The minimum in 2,328 overhead probes from
+the raised viewer pavement was 4.945 m. Road widths and
+the profile adjustment are estimates.
+
+## Roads and vegetation
+
+[Generation](scripts/avenidas.py) traces 25 public movements with the
+directed graph and turn checks from [routes.py](scripts/routes.py). These
+traces share 71 complete ways, including two additional context ways.
+The [output](public/avenidas.json) records each trace and the pavement
+owners. The earlier [08](WEST.md) motorway ways keep their IDs. Heights,
+lane widths without tags and the position of supports are inferred.
+
+* Ten movements cover Cinta Costera, Balboa and the Sur connections.
+  The two Balboa Viaducto directions measure 263.50 and 230.62 m.
+  Four short transfers use the paired links at nodes 5393062376 and
+  290300933 and the ramps at 958547857 and 11691474424. The model
+  continues slabs over short gaps in bridge tagging. The upper Sur
+  approaches peak at 20.40 m. At the eastern fork the model fits
+  two 3 m lanes without shoulders to w557454118 and w557461660 and
+  a single 3.55 m lane to w82306566. These are clearance assumptions.
+* Five movements connect [Juan Rivera Reyes](https://www.openstreetmap.org/way/179183837)
+  and its feeders. Ten cover [Juan Pablo II](https://www.openstreetmap.org/way/82212396)
+  and the Norte ramps. The upper crossing estimates are 39.10 and
+  36.10 m respectively. The model leaves the lower motorway open.
+  Five toll footprints have open sides and a roof with an underside.
+* Shared ramp grades and openings in the inner parapets follow
+  overlapping pavement. The [tests](scripts/avenidas.test.js) check
+  shared points, maximum 7% model grade on the generated ways, fork
+  centres, ground, lower lane clearance, toll roofs and seven ties to
+  generic roads. A 25 cm sweep checks both inner lanes at centre and
+  1 m either side. Generic side streets outside the checked joins may
+  have abrupt transitions. Other streets under the C1 decks have no
+  continuous headroom sweep. Some stripes still overlap where ramps converge.
+* Nineteen single-column supports fit narrow spaces under the Cinta
+  viaducts and Juan Pablo II. Their shafts reach the terrain and keep
+  over 1.30 m from the centre of each shaft to surrounding road edges
+  and mapped building outlines. Intermediate supports are still omitted
+  where the assumed space is insufficient. The result includes long
+  unsupported spans. Posts, markings and girder layouts are schematic.
+  The viewer is for inspection and cannot certify navigation or clearance.
+* Four streamed files add 3,058 estimated crowns. Of these, 2,805
+  centres fall in OSM woodland and 483 in the WorldCover tree class,
+  with overlap. Juan Pablo II uses OSM alone. The area excludes a
+  425 m radius around the earlier La Amistad planting. A cross-tile
+  test checks mapped obstacles, buffers and ownership including the
+  earlier inline vegetation. Individual tree sizes and positions are synthetic.
+
+## Open evidence
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+ODbL, [Geofabrik Panama](https://download.geofabrik.de/central-america/panama.html)
+2026-12-26. The [source ledger](public/city/manifest.json) records the
+PBF checksum. See the [WorldCover credit and terms](README.md) for the
+2021 class mask. Open architectural credits and photo dates are in the
+two model notes above. Public Mapillary viewer comparisons below are
+attributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Only links and observations are retained.
+
+| Contributor and capture | Observed cue |
+| --- | --- |
+| [macarrizo05, 2025-05-06](https://www.mapillary.com/app/?pKey=719827640391587) | Balboa frontage, dark glazing, white bands, fins and planters |
+| [jorge12, 2019-01-31](https://www.mapillary.com/app/?pKey=897658180799227) | Concrete piers, ribbed crossheads, median and outside pier by the stairs |
+| [kaart_2, 2024-01-06 local, 2024-01-07 UTC](https://www.mapillary.com/app/?pKey=3771821593092562) | Rivera bend, steel rail, vegetation and overhead lines |
+| [kaart_2, 2024-01-06](https://www.mapillary.com/app/?pKey=3790667291222874) | View from below Juan Pablo II, wooded ramps and lights. Deck dimensions remain unknown |
+| [kaartcam for Kaart, 2015-11-15](https://www.mapillary.com/app/?pKey=785273479020818) | Concrete viaduct and railings, mall and palms at the Cinta approach |
+
+## Runtime checks
+
+Chrome used a 1280 × 800 viewport and an emulated 390 × 844 phone.
+The tower and station cards passed both mouse and touch tests. The
+narrow layout places the crown below the selector. At the west stair
+foot the scale bar may wrap the visible OSM credit onto two lines.
+Both the station and tower retain their main silhouettes at all three
+detail levels. CPU counters exclude GPU work and physical phone testing.
+
+| Final district sample | Desktop | Emulated phone |
+| --- | ---: | ---: |
+| Maximum triangles, Pan de Azúcar | 1,351,228 | 733,794 |
+| Maximum draw calls across 16 views | 74 | 47 |
+| Highest sampled CPU submission, ms | 28.2 | 9.1 |
+
+The separate 24 de Diciembre zoom trial measured p95 CPU submission
+of 13.6 ms on desktop and 18.5 ms on the phone viewport, with maxima
+of 46.9 and 24.4 ms. That trial exercised one native swap per frame at
+most. The eight-site detail checks produced 48 near, mid and far views,
+plus ten zoom and fallback checks. A failed full GLB request kept the
+mid model selectable, and losing both higher levels retained the far model.
+
+An earlier desktop run reached 54 ms at the Italia turn. Submission time
+varies between runs. The 396,803 byte far geometry table travels with
+the main script. The build still warns about its size. The adaptive
+loading pilot should measure these costs before any production change.
+
+## Reproduce
+
+Use the [base rebuild](README.md) through checkpoint 11, including
+`west.json` and the verified WorldCover raster. The Blender commands use
+Python 3.13 and Blender Foundation bpy 5.3.1. The native check reopens
+the scenes and imports their exported GLBs.
+
+```sh
+.venv-blender/bin/python -B models/casco/azucar.py
+.venv-blender/bin/python -B models/skyline/yacht.py
+.venv-blender/bin/python -B scripts/check_blender.py
+.venv-blender/bin/python -B scripts/native_lod.py
+.cache/venv/bin/python -B scripts/avenidas.py
+.cache/venv/bin/python -B scripts/test_avenidas.py
+PTY_DENSE_CHECK=1 npm test
+npm run build
+npm run preview -- --port 4178 --strictPort
+```
+
+In another terminal run the desktop and portrait checks with Chrome installed.
+
+```sh
+node scripts/inspect.mjs C1-yacht C1-yacht-street C1-cinta C1-italia C1-sur C3-rivera C3-rivera-ramp C3-rivera-toll C3-pablo C3-pablo-ramp C3-pablo-toll S3-azucar S3-steps S3-below S3-avenue S3-andes
+node scripts/detail.mjs
+```

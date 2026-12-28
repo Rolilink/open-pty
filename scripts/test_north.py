@@ -54,7 +54,8 @@ class NorthernChecks(unittest.TestCase):
         for kind,ref,g in rows:
             if kind=='clear':
                 clear(from_wkb(g))
-        for stream in [data['stream']] if 'stream' in data else data['streams'].values():
+        streams=[] if self.region=='avenidas' else [data['stream']] if 'stream' in data else data['streams'].values()
+        for stream in streams:
             clear(LineString(stream['points']),stream['width']+6)
         for way in data['ways']:
             clear(LineString([(u,v) for u,_,v in way['points']]),way.get('deckWidth',way['width']))

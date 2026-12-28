@@ -2,21 +2,33 @@
 // boulevard on the upper level while the carriageways use the cut below.
 const surface=new Set([82306572,49863694,372145818,557494942,1255797902,
   1255797903,1255797904,1255797905,1256322636,1256322639,380786876,1247022977])
-// Taper into the existing Balboa decks along the mapped continuations.
-const upper=new Map([[74465912,[405,-782]],[557461660,[420,-795]],
-  [1260648287,[420,-825]],[1260660957,[405,-782]],[1260660958,[420,-795]],[1268505409,[386,-833]]])
+// Taper the remaining generic surfaces to the estimated Balboa ramp
+// toes. Target elevations include the generic pavement lift in geometry.js.
+const toes=new Map([
+  [82306593,[366.06,-936.23,10.605,11]],[1257548739,[374.37,-939.05,10.377,11]],
+  [557494941,[429.16,-715.52,11.22,11]],[1360885009,[392.73,-707.71,11.291,11]],
+  [147607966,[434.69,-750.37,13.54,9]]
+])
+const fraction=t=>Math.min(1,Math.max(0,t))
 export function streetLevel(id,base) {
-  if(upper.has(id)) {
-    const [u,v]=upper.get(id)
+  if(toes.has(id)) {
+    const [u,v,y,width]=toes.get(id)
     return (x,z)=>{
-      const t=Math.min(1,Math.max(0,(Math.hypot(x-u,z-v)-8)/88))
-      return 12.9+(base(x,z)-12.9)*t
+      const t=fraction((Math.hypot(x-u,z-v)-6)/55)
+      return (y-.32-width*.015)*(1-t)+base(x,z)*t
     }
+  }
+  if(id===1422723354)return (x,z)=>10.45-.485+.841*fraction((-z-686.19)/21.52)
+  if(id===1262198714)return (x,z)=>11.22-.47+2.32*fraction((-z-715.52)/34.85)
+  if(id===82306588)return (x,z)=>{
+    const deck=14.543-.47-1.003*fraction((z+764.34)/13.97)
+    const t=fraction((-z-768.34)/92)
+    return deck*(1-t)+base(x,z)*t
   }
   // Short streets tagged bridge over the stream continue at the lower
   // boulevard level. Other crossings retain their independent upper deck.
   if(id===41311771 || id===788601013) return (x,z)=>base(x,z)-3.515
-  if(id===179183837 || id===82212396 || id===1592547421)
+  if(id===1592547421)
     return (x,z)=>base(x,z)+2.5
   if(!surface.has(id)) return base
   return (x,z)=>{
@@ -79,12 +91,12 @@ export function cover(T,ways,ground) {
 // Detailed street sections only around the two new sites, tunnel cover
 // and interchange. Widths and markings are illustrative, not lane advice.
 // Transístmica northbound tapers to two tagged lanes at Los Andes.
-const twoLane=new Set([1317721362,1317721363,1427235712,778634929])
-const threeLane=new Set([1317721364,1317721365,1264159361,29425218])
+const twoLane=new Set([559463923,1327078385,1327078384,1317721362,1317721363,1427235712,778634929])
+const threeLane=new Set([1327078387,1327078386,1427235708,1317721364,1317721365,1264159361,29425218])
 export function carriagewayWidth(id,width) {
   return twoLane.has(id)?8:threeLane.has(id)?9.6:width
 }
-const streets=new Set([...twoLane,...threeLane,858710467,1238068612,1257919935,622468068,
+const streets=new Set([...twoLane,...threeLane,28878111,28878137,561329246,860209444,1262591444,1327078383,858710467,1238068612,1257919935,622468068,
   1242057342,81947016,179974185,559475654,620373457,81815705,563407934,
   152176395,619873990,41311771,788601013,619857261,788601014,
   559521694,619857254,619857262,619857276,153759587,153759595,152179557,176421634,

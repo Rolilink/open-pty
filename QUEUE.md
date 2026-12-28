@@ -285,6 +285,30 @@ landings were cut back to the shoulders, the approach stripes were
 aligned and the portrait view was reframed. A new regression samples
 8,018 positions across the two pedestrian links.
 
+### 12 · Balboa, Norte connections and Line 1
+
+Checkpoint 11 is on main at [709af2c](https://github.com/Rolilink/open-pty/commit/709af2cad8f5ebd4b892d859f92a38c0951ea948).
+The [avenue views, evidence and rebuild](AVENIDAS.md) cover 14 new stops
+and two S3 rechecks. The [native ledger](models/native.json) now has
+13 original Blender sites. Earlier procedural landmarks remain in the
+gradual rework queue.
+
+| Area | Tested | Estimated or incomplete |
+| --- | --- | --- |
+| C1–C2 | Yacht Club, Cinta Costera, Italia, four Balboa transfers, two lower crossings and seven ties to generic roads | Façade detail, widths at the eastern fork, ramp profiles and secondary approaches |
+| C3 | Juan Rivera Reyes and Juan Pablo II, five open roofs, motorway clearance and fork grades | Toll equipment, spans, side streets and power lines |
+| S3 | Pan de Azúcar, stair crossing, rail path and 2,328 host overhead samples with 4.94 m minimum, Los Andes recheck | Station height and pad, median vegetation and adjoining hill blocks |
+
+All 245 Node and 20 Python tests passed along with the 768 base tile
+checks. Both new native scenes reopened and matched their GLBs. The
+3,058 new trees use OSM and WorldCover with a separate clearance test.
+A second generation matched all five avenue JSON files byte for byte.
+Chrome checked 32 district captures, 50 regression views and 32 homepage
+views on desktop and emulated phone. Opus 5.6 and Fable 5.2 cleared
+publication after review of the extra 19 supports, tree credits, clearance
+datum and camera corrections. See [runtime notes](AVENIDAS.md#runtime-checks).
+The busy Sur merge and unmeasured span layout remain follow-ups.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -301,7 +325,7 @@ replacement IDs, sources and declared heights.
 
 | Package | Anchor | Roads | Tag / levels / type | Modeled features | Open checks |
 | --- | --- | ---: | ---: | --- | --- |
-| C1 | [Avenida Balboa](https://www.openstreetmap.org/#map=17/8.97634/-79.52251) | 637 | 18 / 247 / 317 | BICSA w387006639 | La Exposición and promenade widths |
+| C1 | [Avenida Balboa](https://www.openstreetmap.org/#map=17/8.97634/-79.52251) | 637 | 18 / 247 / 317 | BICSA w387006639, Yacht Club w146641906 and Balboa viaducts | La Exposición and promenade widths |
 | C2 | [Obarrio](https://www.openstreetmap.org/#map=17/8.98286/-79.5184) | 653 | 8 / 145 / 697 | F&F w383703904, JW w886544488, The Point w336197255, Megapolis w366748212, Sur tunnels | Parque Omar, tower setbacks and podiums |
 | H1 | [Plaza Mayor](https://www.openstreetmap.org/#map=17/8.95262/-79.53495) | 126 | 0 / 153 / 9 | Catedral w140348509, Municipal w301268537, Museo r2389829, Merced w301268556, San José w157401240 | Unmodeled façades, balconies and street widths |
 | H2 | [Teatro Nacional](https://www.openstreetmap.org/#map=17/8.95282/-79.5331) | 71 | 0 / 76 / 14 | Teatro and Palacio w140348512 | Las Garzas and San Francisco de Asís |
@@ -312,13 +336,13 @@ replacement IDs, sources and declared heights.
 | Z2 | [Puente de las Américas](https://www.openstreetmap.org/#map=17/8.943/-79.5655) | 63 | 0 / 46 / 73 | Américas w147612377 + w863696429, Howard w573290163 and four hangars, Arraiján w604103611 and four neighbors | Road restrictions, sidewalks and Farfán |
 | Z3 | [Miraflores](https://www.openstreetmap.org/#map=17/8.9961/-79.5918) | 124 | 0 / 7 / 107 | Miraflores w388289618 + w516775942 | Lock water levels, Clayton and Pedro Miguel |
 | Z4 | [Puente Centenario](https://www.openstreetmap.org/#map=17/9.031/-79.6352) | 56 | 0 / 0 / 32 | Centenario w147612784 + w147612785, [corridor](CENTENARIO.md) | Gamboa road, Summit and deck elevations |
-| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks, El Dorado interchange and mall w152179816 | Other interchanges, central approaches |
+| C3 | [Betania](https://www.openstreetmap.org/#map=17/9.01235/-79.52756) | 398 | 15 / 3308 / 64 | Norte access decks, El Dorado interchange and mall w152179816, Juan Rivera Reyes and Juan Pablo II | Secondary joins and street detail |
 | C4 | [Panamá Viejo](https://www.openstreetmap.org/#map=17/9.00556/-79.48583) | 174 | 3 / 68 / 113 | Tower w669457331, cathedral ruins, Cabildo w1095209538, Terrín, Alarcón, Santo Domingo, lower Río Abajo and Sur viaducts | Riverbank continuity and missing ruins |
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | Don Bosco w684874791 and covered crossing | Pedregal access and sidewalks |
 | E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T1 r17981614, T2 w553554329 + annex w1311648675, 24 de Diciembre w684868238 | Airport spur and station approaches, Nuevo Tocumen |
 | S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | San Miguelito w581769337 and r19661996 | Hillside access and interchange levels |
 | S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | 49 stair ways | Sparse housing, tread counts and grades |
-| S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | Los Andes w533186421 and both Zona Paga shelters | Line 1 approaches and hillside blocks |
+| S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | Los Andes w533186421 and both Zona Paga shelters, Pan de Azúcar w581765112 | Median and hillside blocks |
 | S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | Villa Lucre w684868252 outside sample | Sparse housing and Brisas del Golf |
 | N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | Villa Zaita w1286623293 | Sparse housing and lake edges |
 | N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | Cinta Norteña w858710466 and Río Las Lajas | Very few mapped buildings at Calle Gonzalillo |
@@ -472,10 +496,11 @@ archive. It establishes neither runtime gains nor parity for later models.
 
 ### Next batches
 
-1. Batch 12. Finish C1–C3 ramp connections, canopy checks, Juan Rivera Reyes
-   w179183837 and Juan Pablo II. Recheck the S3 south approach.
-2. Run the bounded adaptive pilot above independently of production.
-   Include the C3 Line 1 high triangle count and growing native bakes.
-3. Revisit historic core and both Canal banks for missing details above.
+1. Batch 13. Run the bounded adaptive pilot above independently of production.
+   Include the C3 Line 1 high triangle count, Pan de Azúcar, the growing
+   native bakes and streets extending beyond their parent cells. Use
+   w467678477 as a long control. Include S1, S4 and E2 at boundaries.
+   Keep multiple parts of one OSM ID distinct until explicitly grouped.
+2. Revisit historic core and both Canal banks for missing details above.
    Every package still needs individual reference comparisons at the
    overview and both road axes. Recheck changes on both viewport sizes.
