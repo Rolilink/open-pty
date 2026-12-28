@@ -17,7 +17,7 @@ const data=read('public/east.json'),{ways,curbs}=data
 const ground=cutTerrain(makeTerrain(grid,buffer,[...nativePads(),...stationPads(raw)]),ways)
 const layers=read('public/corridors.json')
 prepareMetro(layers,ground)
-const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2')
+const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2'||kind==='metro1')
 const sites=nativeSites()
 for(const m of sites) {
   const bytes=readFileSync(m.url)
@@ -89,7 +89,8 @@ test('station train envelopes and level platforms fit both mapped tracks',()=>{
   for(const m of sites.filter(s=>s.station)) {
     const seen=new Set()
     m.object.traverse(obj=>{if(obj.isMesh)obj.material.side=T.DoubleSide})
-    for(const [,id,,,samples] of tracks) {
+    for(const [line,id,,,samples] of tracks) {
+      if(line!==(m.line??'metro2')) continue
       for(let i=1;i<samples.length;i++) {
         const a=samples[i-1],b=samples[i],dx=b.x-a.x,dz=b.z-a.z,len=Math.hypot(dx,dz)
         if(Math.hypot(a.x-m.x,a.z-m.z)>72) continue
@@ -103,7 +104,11 @@ test('station train envelopes and level platforms fit both mapped tracks',()=>{
         }
       }
     }
-    assert.equal(seen.size,2)
+    // The two Los Andes platform ways terminate within the probe
+    // window. Include the adjoining approach and switch in the rays.
+    if(m.id==='andes') {
+      assert.ok(seen.has('w1434636880')&&seen.has('w1434636883'))
+    } else assert.equal(seen.size,2)
   }
 })
 
@@ -286,5 +291,90 @@ test('24 de Diciembre stair feet reach grade and the crossing clears both throug
       }
     }
     assert.ok(hitCount>45)
+  }
+})
+
+import {carriagewayWidth} from '../src/west.js'
+import {tileMeshes} from '../src/geometry.js'
+
+test('Los Andes and Villa Lucre station structures clear through lanes and bus roads',()=>{
+  const step=process.env.PTY_DENSE_CHECK? .6:3
+  const selected=new Map()
+  for(const {file} of meta.tiles) for(const road of read('public/city/'+file).roads) {
+    if(road[1]>=4 && road[3].some(([x,z])=>sites.slice(5).some(m=>Math.hypot(m.x-x,m.z-z)<380)))
+      selected.set(road[0],road)
+  }
+  for(const m of sites.slice(5)) {
+    const covered=new Set()
+    let checks=0,minimum=Infinity
+    m.object.traverse(o=>{if(o.isMesh)o.material.side=T.DoubleSide})
+    for(const [id,raw,,points] of selected.values()) {
+      const width=carriagewayWidth(id,raw)
+      for(let i=1;i<points.length;i++){
+        const [x,z]=points[i-1],[u,v]=points[i]
+        const length=Math.hypot(u-x,v-z)
+        for(let d=0;d<length;d+=step) {
+          const a=x+(u-x)*d/length,b=z+(v-z)*d/length
+          if(Math.hypot(a-m.x,b-m.z)>150)continue
+          for(const offset of [0,2,-2,3.5,-3.5,width/2-.05,-width/2+.05]) {
+            if(Math.abs(offset)>=width/2)continue
+            const px=a-(v-z)*offset/length,pz=b+(u-x)*offset/length
+            const hit=ray(px,ground(px,pz)+.32+raw*.015,pz).intersectObject(m.object)[0]
+            if(!hit)continue
+            covered.add(id)
+            minimum=Math.min(minimum,hit.distance)
+            checks++
+            assert.ok(hit.distance>=4.5,[id,px,pz,offset,hit.distance].join(' '))
+          }
+        }
+      }
+    }
+    if(process.env.PTY_DENSE_CHECK) console.log(m.name,checks,'overhead samples, minimum',minimum)
+    for(const id of m.id==='andes'?[1317721362,1317721365,1317721360,1427235710]:[1242057342,81947016])
+      assert.ok(covered.has(id),id)
+  }
+})
+
+test('Villa Lucre ground paths meet their stair thresholds and elevated ways have one owner',()=>{
+  const m=sites.find(s=>s.id==='lucre')
+  const d=read('public/city/2_-4.json')
+  const paths=d.roads.filter(([id])=>[1324872926,1324872929].includes(id))
+  assert.equal(paths.length,2)
+  assert.deepEqual(m.suppressedRoads.filter(id=>d.roads.some(r=>r[0]===id)),[1324872927])
+  const [mesh]=tileMeshes({roads:paths,buildings:[]},new Set(),ground)
+  for(const [id,,,[a,b]] of paths) {
+    const dx=a[0]-b[0],dz=a[1]-b[1],length=Math.hypot(dx,dz)
+    const nw=id===1324872926
+    const sample=t=>{
+      const side=nw ? .55:0 // clear the split rail at the mapped centre
+      return ray(b[0]+(t*dx+side*dz)/length,m.groundM+1,b[1]+(t*dz-side*dx)/length,-1)
+    }
+    const path=sample(nw ? .85:.06).intersectObject(mesh)[0]
+    const landing=sample(nw ? .7:-.06).intersectObject(m.object)[0]
+    assert.ok(path&&landing&&Math.abs(path.distance-landing.distance)<.025,id+' '+path?.distance+' '+landing?.distance)
+  }
+})
+
+test('Villa Lucre has no columns inside the two Domingo Díaz carriageways',()=>{
+  const m=sites.find(s=>s.id==='lucre')
+  m.object.traverse(o=>{if(o.isMesh)o.material.side=T.DoubleSide})
+  // The longer eastbound road belongs to the next tile to the north.
+  for(const [tile,id] of [['2_-5',81947016],['2_-4',1242057342]]) {
+    const [,,,points]=read('public/city/'+tile+'.json').roads.find(([n])=>n===id)
+    let tested=0
+    for(let i=1;i<points.length;i++) {
+      const [x,z]=points[i-1],[a,b]=points[i],length=Math.hypot(a-x,b-z)
+      const dx=(a-x)/length,dz=(b-z)/length
+      const center=dx*(m.x-x)+dz*(m.z-z)
+      const start=Math.max(0,center-100),end=Math.min(length,center+100)
+      if(start>=end) continue
+      tested+=end-start
+      for(let j=-21;j<=21;j++) for(const height of [.3,2.3,4.5]) {
+        const origin=new T.Vector3(x+start*dx-j*.25*dz,m.groundM+.485+height,z+start*dz+j*.25*dx)
+        const r=new T.Raycaster(origin,new T.Vector3(dx,0,dz),0,end-start)
+        assert.ok(!r.intersectObject(m.object).length,[id,j,height].join(' '))
+      }
+    }
+    assert.ok(tested>180)
   }
 })

@@ -3,6 +3,8 @@ import sites from '../models/native.json' with {type:'json'}
 // Keep the legacy registry synchronous. Vite resolves local GLBs
 // to hashed assets without bundling the authoring scenes or runtime bytes.
 const urls={
+  andes:new URL('../models/skyline/andes.glb',import.meta.url),
+  lucre:new URL('../models/casco/lucre.glb',import.meta.url),
   megapolis:new URL('../models/skyline/megapolis.glb',import.meta.url),
   dorado:new URL('../models/casco/dorado.glb',import.meta.url),
   diciembre:new URL('../models/diciembre/station.glb',import.meta.url),

@@ -1,3 +1,4 @@
+import {stairsByTile} from './hills.js'
 import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
 import {buildRoad} from '../models/skyline/centenario.js'
@@ -158,6 +159,17 @@ const crossingViews = [
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
+const transitViews=[
+  ['S3-andes','Los Andes · Station',1253,-8779,215,-62,32,70],
+  ['S3-bus','Los Andes · Zona Paga',1230,-8808,115,-109,18,64],
+  ['S3-avenue','Los Andes · Transístmica',1270,-8741,96,31,2,61],
+  ['S4-lucre','Villa Lucre · Station',4251,-7431,210,29,33,25],
+  ['S4-entry','Villa Lucre · Access',4281,-7410,76,41,12,18],
+  ['S4-avenue','Villa Lucre · Domingo Díaz',4250,-7416,114,-58.5,2,17],
+  ['S2-ridge','Samaria · Stair network',2800,-8840,740,16,57],
+  ['S2-climb','Samaria · Hillside steps',3345,-8895,42,53,17,43],
+  ['S2-path','Samaria · Footpaths',2712,-8701,123,-37,34,45]
+]
 const westViews=[
   ['C2-megapolis','Megapolis · Tower',247,-824,492,20,13,109],
   ['C2-grid','Megapolis · Crown',247,-824,236,-154,21,207],
@@ -195,7 +207,7 @@ const eastViews=[
   ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
 ]
 const fieldViews = [
-  ...tour,...westViews,...eastViews,...crossingViews,
+  ...tour,...transitViews,...westViews,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -265,6 +277,7 @@ function updateTiles() {
       const extra=crossings.wood.tiles[t.x+'_'+t.z] || west.wood.tiles[t.x+'_'+t.z]
       if(extra) trees=trees?trees.concat(extra):extra
       data.trees=trees
+      data.stairs=stairsByTile.get(t.x+'_'+t.z)
       data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
       data.corridors=(corridors[t.x+"_"+t.z] || []).filter(([,id])=>!flatIds.has(id))
@@ -387,6 +400,10 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
+  if(id.startsWith('S2-') && transitViews.includes(row)) {
+    $('#coverage').hidden=false
+    $('#coverage').textContent='Sparse mapped housing · Stair spacing and rise estimated from terrain'
+  }
   active=-1
   $('article').hidden=true
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
@@ -399,7 +416,13 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
-  else if(portrait && westViews.includes(row)) {
+  else if(portrait && transitViews.includes(row)) {
+    if(id==='S3-andes') return move(1255,-8779,425,rad(51),rad(32),immediate)
+    if(id==='S4-lucre') return move(4253,-7433,380,rad(-2),rad(35),immediate)
+    if(id==='S4-entry') return move(4291,-7423,137,rad(26),rad(20),immediate)
+    const factor=({'S3-avenue':1,'S4-avenue':1})[id]??1.55
+    move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  } else if(portrait && westViews.includes(row)) {
     const factor=({'C2-tube':1,'C2-west':1,'C2-east':1,'C3-under':1,'C2-megapolis':1.13,'C3-dorado':2.16,'C3-entry':1.08,'C2-link':1.38,'C3-west':1.2})[id]??1.65
     move(x,z,d*factor,rad(b),rad(pitch),immediate)
   } else if(portrait && eastViews.includes(row)) {
@@ -519,13 +542,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for(const [label,rows] of [['Panama City tour',tour],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+for(const [label,rows] of [['Panama City tour',tour],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
   const group=document.createElement('optgroup')
   group.label=label
   for(const [code,name] of rows) group.append(new Option(name,code))
   $('#areas').append(group)
 }
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+westViews.length+eastViews.length+crossingViews.length)]) {
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -626,6 +649,6 @@ canvas.addEventListener('click',e=>{
   }
   const b = item?.records?.find(r=>r.end>hit.faceIndex)
   if(!b) { $('article').hidden = true; return }
-  const basis = {canopy:'Estimated open roof above ramp level',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
+  const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   details(b.h+' m',[basis[b.source],b.ref],['https://www.openstreetmap.org/'+(b.ref[0]==='w'?'way/':'relation/')+b.ref.slice(1)])
 })

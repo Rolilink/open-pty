@@ -220,6 +220,29 @@ Physical phone costs and the two new assets in other engines are unverified.
 Opus 5.6 and Fable 5.2 cleared publication after the west junction fixes,
 source notes, guide and mobile visibility checks. See WEST.md for residuals.
 
+### 09 · San Miguelito and Samaria
+
+Checkpoint 08 is on main at [3808236](https://github.com/Rolilink/open-pty/commit/3808236b85d1c418fa1675b1fe26b24e19ec21d3).
+The [09 evidence and rebuild](TRANSIT.md) cover two more original Blender
+stations, nine new stops and five rechecks. The [seven native assets](models/native.json)
+share the geographic and height ledger with the viewer.
+
+| Area | Tested | Remaining |
+| --- | --- | --- |
+| S3 | Los Andes rail and bus transfer, two arterial widths, bus access and 12 shelter positions | Wooded south approach, arcade and hillside block detail |
+| S4 | Villa Lucre approaches, two access paths and two independent through carriageways. Mapped elevated spur end retained | Separate residential sample and Brisas del Golf |
+| S2 | 49 OSM stair ways, two tile owners, terrain and landing estimates | Sparse housing, unverified tread counts and landings |
+| N1, S1, C3 | Villa Zaita access, San Miguelito transfer and two Line 1 perspectives rechecked | Real clearances and adjacent street access |
+
+Production Chrome covered 28 frames and eight station selections at
+1280 × 800 and 390 × 844. The 191 Node tests include both dense overhead
+probes and horizontal column checks. Thirteen Python regressions passed.
+All 768 base tiles passed the regional checks. See TRANSIT.md for the
+frame samples and limits. No physical phone or cross-engine result for
+these two new models is implied. Opus 5.6 and Fable 5.2 cleared publication
+after the entry, spur, sidewalk, source and detail-level rechecks. The
+32 homepage bookmark captures and 32 other regression views passed.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -252,9 +275,9 @@ replacement IDs, sources and declared heights.
 | E2 | [Don Bosco](https://www.openstreetmap.org/#map=17/9.05464/-79.41539) | 349 | 3 / 86 / 590 | Don Bosco w684874791 and covered crossing | Pedregal access and sidewalks |
 | E3 | [Tocumen airport](https://www.openstreetmap.org/#map=17/9.066/-79.387) | 293 | 1 / 18 / 7 | T1 r17981614, T2 w553554329 + annex w1311648675, 24 de Diciembre w684868238 | Airport spur and station approaches, Nuevo Tocumen |
 | S1 | [San Miguelito interchange](https://www.openstreetmap.org/#map=17/9.030094/-79.50655) | 523 | 14 / 1334 / 309 | San Miguelito w581769337 and r19661996 | Hillside access and interchange levels |
-| S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | — | Sparse housing, stairs and grades |
-| S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | — | Line 1 stations and hillside blocks |
-| S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | — | Sparse housing and Brisas del Golf |
+| S2 | [Samaria](https://www.openstreetmap.org/#map=17/9.051094/-79.494288) | 440 | 3 / 7 / 65 | 49 stair ways | Sparse housing, tread counts and grades |
+| S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | Los Andes w533186421 and both Zona Paga shelters | Line 1 approaches and hillside blocks |
+| S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | Villa Lucre w684868252 outside sample | Sparse housing and Brisas del Golf |
 | N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | Villa Zaita w1286623293 | Sparse housing and lake edges |
 | N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | — | Very few mapped buildings at Calle Gonzalillo |
 | N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | — | Very few buildings, Colón boundary and slopes |
@@ -397,14 +420,14 @@ before expanding the pilot.
 
 ### Next batches
 
-1. Batch 09, S1–S4 and N1 transit. Compare elevated profiles to street
-   references, check overpasses and station access. Prioritize distinctive
-   native station entrances, block frontages and collision tests. Continue
-   C3 crossing checks where they meet transit. Keep the bounded adaptive
-   pilot separate from production and compare the 72 baseline stops.
-2. Follow up the remaining C1–C3 ramp connections and canopy checks above.
-3. N2–N4 and E4. Follow both Colón approaches and inspect hills, shoreline
-   and forest edges. Keep supplemental pins separate from package anchors.
+1. Batch 10, N2–N4. Recheck Gonzalillo, both Colón crossings and
+   the Lake Alajuela edge. Inspect w177689218 on Transístmica and
+   w299929521 and w299929522 on the Autopista with both approaches.
+   Keep supplemental samples separate. Follow up E4 and Cerro Azul.
+2. Finish C1–C3 ramp connections, canopy checks, Juan Rivera Reyes
+   w179183837 and Juan Pablo II. Recheck the S3 south approach.
+3. Run the bounded adaptive pilot above independently of production.
+   Include the C3 Line 1 high triangle count and growing native bakes.
 4. Revisit historic core and both Canal banks for missing details above.
    Every package still needs individual reference comparisons at the
    overview and both road axes. Recheck changes on both viewport sizes.

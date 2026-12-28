@@ -6,6 +6,8 @@ const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 const cards={
+  'S3-andes':[.5,/Los Andes.*Model estimate/],
+  'S4-lucre':[.5,/Villa Lucre.*Model estimate/],
   w383703904:[.5,/F&F Tower.*242.9 m.*w383703904/],
   w886544488:[.5,/JW Marriott Panama.*284.4 m.*w886544488/],
   w140348509:[.5,/Catedral Basílica.*w140348509/],
@@ -88,10 +90,10 @@ try {
       assert.equal(await options.count(),15)
       await page.selectOption('#areas','Carew-park')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Rod Carew.*45 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Rod Carew.*47 landmarks/)
       await page.selectOption('#areas','C4-estuary')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Río Abajo.*45 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Río Abajo.*47 landmarks/)
       assert.deepEqual(errors,[])
       console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }

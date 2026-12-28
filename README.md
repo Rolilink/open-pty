@@ -21,6 +21,9 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**San Miguelito and hillsides** opens the [checkpoint 09 views](TRANSIT.md)
+at Los Andes and Villa Lucre stations and the mapped Samaria stairways.
+
 **Paitilla and El Dorado** opens the [checkpoint 08 views](WEST.md),
 including the western Corredor Sur tunnel, La Amistad interchange,
 Megapolis Hotel Panama and Supercentro El Dorado.
@@ -74,6 +77,7 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/corredores.py
 .cache/venv/bin/python scripts/east.py
 .cache/venv/bin/python scripts/west.py
+.cache/venv/bin/python scripts/hills.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
@@ -172,7 +176,7 @@ omits tunnels and negative layers. It marks subway ways tagged as bridges
 for elevation. [The renderer](src/metro.js) shares heights at coincident
 vertices, smooths terrain samples and limits modeled grades to 4.5% by
 raising low points. Line 1 crosses the lower yard at San Miguelito.
-The four station pads use estimated rail tops 12 m above local grade,
+The six station pads use estimated rail tops 12 m above local grade,
 increasing to 19 m for Line 1 at San Miguelito. Decks are 3.35 m wide
 per track. Nearby parallel tracks can share a pier. The nominal spacing
 is 32 m, with cuts and junctions affecting the intervals. If a generated
@@ -180,7 +184,7 @@ shaft overlaps a same-tile road at least 4 m wide, the viewer shifts it,
 spans the street or omits that support. The check uses estimated road
 widths. It omits footpaths, crossing traffic and neighboring tile geometry.
 
-The 20 additional platform and roof outlines use station building
+The remaining 18 generic platform and roof outlines use station building
 polygons intersecting the guideways, including the single-track airport terminus. The Pedregal roof retains its OSM
 15 m height tag. Its estimated track is 8.2 m above local grade with a
 245 m transition. Elsewhere the renderer adds the level or type estimate
@@ -201,7 +205,7 @@ available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
-`routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
+`src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.
 The model directories credit individual Wikipedia and Commons references.

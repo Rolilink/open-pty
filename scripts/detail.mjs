@@ -34,6 +34,26 @@ try {
       await page.selectOption('#areas',code)
       await ready()
     }
+    // Check each new native station at all levels on a separate page
+    // so its captures do not skew the existing 24 de Diciembre trial.
+    const station=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
+    station.on('pageerror',e=>errors.push(e))
+    for(const [id,index] of [['S3-andes',5],['S4-lucre',6]]) {
+      await station.goto(base+'#'+id)
+      const settled=async()=>{
+        await station.waitForSelector('canvas[data-ready=true]',{timeout:45000})
+        return (await station.locator('canvas').getAttribute('data-levels')).split(',')[index]
+      }
+      await station.waitForFunction(i=>document.querySelector('canvas')?.dataset.levels?.split(',')[i]==='near',index)
+      for(const target of ['near','mid','far']) {
+        for(let n=0;n<9 && await settled()!==target;n++)await station.click('#minus')
+        assert.equal(await settled(),target)
+        const path=dir+'/'+device+'-'+id+'-'+target+'.jpg'
+        await station.screenshot({path,quality:84})
+        console.log(path,target)
+      }
+    }
+    await station.close()
     await page.goto(base+'#E3-dec')
     await ready()
     assert.equal((await levels())[0],'near')

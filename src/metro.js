@@ -28,9 +28,9 @@ function trackHeight(kind,x,z,ground) {
   let extra=0
   // Fit the 15 m tagged roof at Pedregal (w684868244). Use a level
   // track through the platform and a smooth transition on both sides.
+  for(const station of sites) if(station.station && kind===(station.line??'metro2') &&
+    Math.hypot(x-station.x,z-station.z)<75) return station.groundM+12
   if(kind==='metro2') {
-    for(const station of sites) if(station.station &&
-      Math.hypot(x-station.x,z-station.z)<75) return station.groundM+12
     const t=smooth((distance(x,z,[9977,-9939])-70)/245)
     if(t<1) return (ground(9977,-9939)+8.2)*(1-t)+(base+12)*t
   }
@@ -58,12 +58,18 @@ function assignPiers(rows,ground) {
   }
   for(const [,,,,samples] of rows) {
     samples.piers=[]
+    const end=samples.at(-1)
     let length=0,next=16
     for(let i=1;i<samples.length;i++) {
       const a=samples[i-1],b=samples[i]
       const dx=b.x-a.x,dz=b.z-a.z,d=Math.hypot(dx,dz)
       length+=d
       if(length<next) continue
+      // Put the last shaft close to the open end of the spur.
+      if(samples.capped && Math.hypot(b.x-end.x,b.z-end.z)<28) {
+        if(b!==end) continue
+        next=length-2
+      }
       const t=(length-next)/d
       next+=32
       const x=b.x-dx*t,z=b.z-dz*t,y=b.y+(a.y-b.y)*t
@@ -194,6 +200,11 @@ export function prepareMetro(corridors,ground) {
       a.neighbors.push([b,dy])
       b.neighbors.push([a,dy])
     }
+    // The separate Villa Lucre spur terminates here in the extract.
+    // Keep the mapped end instead of joining it to either through rail.
+    const end=samples.at(-1)
+    if(row[1]==='w684868251' && end.x===4201.07 && end.z===-7360.37)
+      samples.capped=true
     row[4]=samples
   }
   const work=[...graph.values()]
@@ -233,6 +244,11 @@ export function viaduct(batch,width,samples,clear,ground) {
       band(6,7)
       band(8,9)
     }
+    if(samples.capped && i===samples.length-1) {
+      batch.tint(0xb4b3aa)
+      batch.quad(section[1],section[0],section[5],section[2])
+      batch.quad(section[2],section[5],section[4],section[3])
+    }
     last=section
   }
 }
@@ -240,9 +256,9 @@ export function viaduct(batch,width,samples,clear,ground) {
 // In the pinned extract, both tracks intersect each of these station
 // footprints. Keep full landmark models separate from generic platforms.
 export const platformIds=new Set([
-  533186421,581765112,581774546,581776360,666341239,684868231,
+  581765112,581774546,581776360,666341239,684868231,
   684868239,684868240,684868241,684868242,684868244,
-  684868245,684868246,684868247,684868248,684868252,684868253,
+  684868245,684868246,684868247,684868248,684868253,
   684889038,1157739243,1157741206
 ].map(id=>'w'+id))
 

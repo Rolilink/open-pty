@@ -1,3 +1,4 @@
+import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
 import {localRoad} from './centenario.js'
 import * as T from 'three'
@@ -75,6 +76,7 @@ class Batch {
 const approaches=new Set([147612759,160390032,147613374,147613375,82106837,863696428])
 // These short links carry the loop roads through the OSM roof.
 const roofLinks=new Set([476476987,476476988,476476989,476476990])
+const treadMaterial=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
 const ground = new T.MeshLambertMaterial({vertexColors:true})
 const facade = new T.MeshLambertMaterial({vertexColors:true})
 facade.onBeforeCompile = shader => {
@@ -103,6 +105,25 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     const roadGround=streetLevel(id,localRoad(id,elevation))
     const gonzalillo=id===858710466
     const y = bridge && !gonzalillo ? 4 : .32+width*.015
+    // Follow the two retained ground paths onto the Villa Lucre
+    // landings. The southeast one starts on Avenida Domingo Díaz.
+    if(id===1324872926 || id===1324872929) {
+      const [a,b]=points
+      const se=id===1324872929
+      // The NW sidewalk extends 0.79 m beyond the first riser.
+      const dx=a[0]-b[0],dz=a[1]-b[1],length=Math.hypot(dx,dz)
+      const end=se?-.03:.76
+      const p=d=>[b[0]+dx*d/length,b[1]+dz*d/length]
+      const height=(x,z)=>{
+        const d=((x-b[0])*dx+(z-b[1])*dz)/length
+        const apron=se ? .05 : .04
+        const curb=se ? .145*Math.min(1,Math.max(0,(9-length+d)/3)) : 0
+        return elevation(x,z)+apron+(.35-apron)*Math.min(1,Math.max(0,(d-end)/5))+curb
+      }
+      site.tint(0xe9dbc5)
+      site.street([a,p(end)],width,0,height,0,true)
+      continue
+    }
     if(blockStreet(site,id,points,width,y,roadGround)) continue
     if(gonzalillo) {
       const [a,b]=[points[0],points.at(-1)]
@@ -175,15 +196,16 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     // OSM building=roof, layer=1. Keep the space over both Norte
     // links open, with posts only on the outer corners of the canopy.
     const toll=ref==='w179183849'||ref==='w360123295'
-    const canopy=ref==='w179141198'||toll
+    const arcade=ref==='w533186431',gallery=ref==='w533186433'
+    const canopy=ref==='w179141198'||toll||arcade
     const walk=ref==='w661612253'
-    if(canopy||walk) {
-      const top=walk?6.95+h:toll?(ref==='w179183849'?47.6:47.1):60.5
+    if(canopy||walk||gallery) {
+      const top=gallery?high+9.5:arcade?high+4:walk?6.95+h:toll?(ref==='w179183849'?47.6:47.1):60.5
       blocks.tint(0x617881)
       blocks.polygon(rings,top,top-.65,0xe0eeee)
       const [a,b,c,d]=rings[0]
       blocks.quad([a[0],top-.65,a[1]],[d[0],top-.65,d[1]],[c[0],top-.65,c[1]],[b[0],top-.65,b[1]])
-      if(walk) {
+      if(walk||gallery) {
         // Elevated hotel link. Leave the road and lobby threshold open.
         for(const [u,v] of [[b,a],[d,c]]) {
           blocks.tint(0x53768a)
@@ -192,7 +214,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
         blocks.tint(0xc3c7c1)
         blocks.polygon(rings,top-2.8,top-3)
         // Keep abutment faces and glazing rhythm visible at street scale.
-        for(let j=0;j<=11;j++) {
+        if(walk) for(let j=0;j<=11;j++) {
           const f=j/11
           const z=a[1]+f*(b[1]-a[1])
           for(const x of [a[0],c[0]]) {
@@ -208,11 +230,17 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       shopfronts(blocks,ref,rings,low,top)
     }
     while (blocks.bases.length<blocks.position.length/3) blocks.bases.push(low)
-    blocks.records.push({end:blocks.position.length/9,ref,h:toll?6.6:canopy?7:h,source:canopy?'canopy':source})
+    blocks.records.push({end:blocks.position.length/9,ref,h:arcade?4:gallery?9.5:toll?6.6:canopy?7:h,source:gallery?'type':canopy?'canopy':source})
   }
   const buildings = blocks.mesh(facade)
   buildings.castShadow = true
-  return [site.mesh(ground), buildings]
+  const meshes=[site.mesh(ground), buildings]
+  if(data.stairs) {
+    const stairs=new Batch()
+    stairMesh(stairs,data.stairs,elevation)
+    meshes.push(stairs.mesh(treadMaterial))
+  }
+  return meshes
 }
 
 export function ocean(tide) {

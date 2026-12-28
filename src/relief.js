@@ -67,6 +67,19 @@ export function terrainMesh(data,tile,size,elevation) {
       ctx.drawImage(stamp,x-d+1.6,z-d-1,d*2,d*2)
     }
   }
+  // A soft contact shadow distinguishes stair flights from flat
+  // paths when several steps fit into one screen pixel.
+  if(data.stairs) {
+    ctx.strokeStyle='rgba(79,53,35,.48)'
+    ctx.lineWidth=3.3
+    ctx.lineJoin='round'
+    for(const {points} of data.stairs) {
+      ctx.beginPath()
+      ctx.moveTo(...points[0])
+      for(const point of points.slice(1)) ctx.lineTo(...point)
+      ctx.stroke()
+    }
+  }
   const colors={apron:'#a6aca5',mangrove:'#529378',wetland:'#55959b'}
   for(const layer of ['wetland','mangrove','apron']) {
     for(const [kind,,width,shape] of data.corridors) {
@@ -108,6 +121,20 @@ export function terrainMesh(data,tile,size,elevation) {
   map.colorSpace=T.SRGBColorSpace
   const material=new T.MeshLambertMaterial({map,alphaTest:.45})
   const geometry=groundGeometry(x,z,size,elevation)
+  // Reinforce relief around Samaria without inventing roofs. Evaluate
+  // the same world-space slope on both sides of every 2 km tile edge.
+  if(tile.x>=0 && tile.x<=1 && tile.z>=-6 && tile.z<=-4) {
+    const p=geometry.attributes.position,tints=[]
+    for(let j=0;j<p.count;j++) {
+      const u=p.getX(j),v=p.getZ(j)
+      const fade=1-T.MathUtils.smoothstep(Math.hypot(u-2827,v+8969),720,1100)
+      const slope=(elevation(u-25,v-25)-elevation(u+25,v+25))/50
+      const shade=T.MathUtils.clamp(.24+slope*1.45,.02,.62)*fade
+      tints.push(1-shade,1-shade*.82,1-shade*.88)
+    }
+    geometry.setAttribute('color',new T.Float32BufferAttribute(tints,3))
+    material.vertexColors=true
+  }
   const mesh=new T.Mesh(geometry,material)
   mesh.receiveShadow=true
   mesh.userData.surface=true

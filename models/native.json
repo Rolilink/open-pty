@@ -46,5 +46,25 @@
     "groundM": 45.34, "heightM": 15.6, "heightBasis": "Model estimate", "pad": [246,305],
     "replaces": ["w152179816","w1280672116","w1280672120"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/152179816","https://www.openstreetmap.org/way/1280672116","https://www.openstreetmap.org/way/1280672120","https://www.openstreetmap.org/node/12195578380","https://www.mapillary.com/app/?pKey=1298855031074514","https://www.mapillary.com/app/?pKey=689027206747472"]
+  },
+  {
+    "id": "andes", "name": "Los Andes",
+    "native": "models/skyline/andes.blend", "export": "models/skyline/andes.glb",
+    "generator": "models/skyline/andes.py", "exportOnlyInSource": [],
+    "lat": 9.04919165, "lon": -79.50846525, "x": 1268.442, "z": -8758.676,
+    "groundM": 57.50, "heightM": 22.65, "heightBasis": "Model estimate", "pad": [190,285], "station": true, "line": "metro1",
+    "replaces": ["w533186421","w533186424","w533186426","w533873216","w533873217"],
+    "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/533186421","https://www.openstreetmap.org/way/533873216","https://www.openstreetmap.org/way/533873217","https://www.mapillary.com/app/?pKey=3738961409758684","https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Los_Andes_L1_-_2025.jpg","https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Los_Andes_L1_-_2025_%282%29.jpg","https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_Los_Andes_L1_-_2025_%28Andenes%29.jpg"]
+  },
+  {
+    "id": "lucre", "name": "Villa Lucre",
+    "native": "models/casco/lucre.blend", "export": "models/casco/lucre.glb",
+    "generator": "models/casco/lucre.py", "exportOnlyInSource": [],
+    "lat": 9.03714035, "lon": -79.481395725, "x": 4245.2, "z": -7425.79,
+    "groundM": 12.94, "heightM": 23.20, "heightBasis": "Model estimate", "pad": [145,235], "station": true, "line": "metro2",
+    "replaces": ["w684868252","w1324872922","w1324872923","w1324872924"],
+    "suppressedRoads": [1324872927,1324872925,1324872928], "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/684868252","https://www.openstreetmap.org/way/1324872922","https://www.openstreetmap.org/way/1324872923","https://www.openstreetmap.org/way/1324872924","https://www.openstreetmap.org/way/1324872927","https://www.mapillary.com/app/?pKey=1908406926288894","https://www.mapillary.com/app/?pKey=733491965407450","https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_24_de_Diciembre_L2_-_2026_%28Andenes%29.jpg"]
   }
 ]

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as T from 'three'
 import {makeTerrain} from '../src/relief.js'
-import {prepareMetro,stationPads,platformIds,roadClearance,pierFeet} from '../src/metro.js'
+import {nativePads,prepareMetro,stationPads,platformIds,roadClearance,pierFeet} from '../src/metro.js'
 import {tileMeshes} from '../src/geometry.js'
 import {landmarks} from '../src/models.js'
 
@@ -11,7 +11,7 @@ const read=f=>JSON.parse(readFileSync(f))
 const grid=read('public/relief/grid.json')
 const buffer=readFileSync('public/relief/heights.bin').buffer
 const raw=makeTerrain(grid,buffer)
-const ground=makeTerrain(grid,buffer,[...stationPads(raw),[14230,-10250,raw(14230,-10250),385,500]])
+const ground=makeTerrain(grid,buffer,[...stationPads(raw),...nativePads()])
 const layers=read('public/corridors.json')
 const offTrack=prepareMetro(layers,ground)
 const tracks=Object.values(layers).flat().filter(([kind])=>kind.startsWith('metro'))
@@ -213,4 +213,12 @@ test('Don Bosco deck soffits clear the adjacent estimated roofs in projection',(
     }
     assert.ok(hits>0,ref)
   }
+})
+
+test('Villa Lucre offset spur stops at its own mapped endpoint with a final pier',()=>{
+  const samples=tracks.find(r=>r[1]==='w684868251'&&r[4].capped)[4]
+  const end=samples.at(-1),support=samples.piers.at(-1)
+  assert.deepEqual([end.x,end.z],[4201.07,-7360.37])
+  assert.ok(Math.abs(Math.hypot(end.x-support.x,end.z-support.z)-2)<.01)
+  assert.ok(roadClearance(read('public/city/2_-4.json').roads)(support.x,support.z))
 })

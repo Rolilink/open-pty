@@ -78,18 +78,27 @@ export function cover(T,ways,ground) {
 
 // Detailed street sections only around the two new sites, tunnel cover
 // and interchange. Widths and markings are illustrative, not lane advice.
-const streets=new Set([152176395,619873990,41311771,788601013,619857261,788601014,
+// Transístmica northbound tapers to two tagged lanes at Los Andes.
+const twoLane=new Set([1317721362,1317721363,1427235712,778634929])
+const threeLane=new Set([1317721364,1317721365,1264159361,29425218])
+export function carriagewayWidth(id,width) {
+  return twoLane.has(id)?8:threeLane.has(id)?9.6:width
+}
+const streets=new Set([...twoLane,...threeLane,
+  1242057342,81947016,179974185,559475654,620373457,81815705,563407934,
+  152176395,619873990,41311771,788601013,619857261,788601014,
   559521694,619857254,619857262,619857276,153759587,153759595,152179557,176421634,
   661585263,673890174,673890175,673890176,673890177,82306585,82306593,1257548739,
   82306605,619201450,619201451,1256641183,82306577,82306588,49155782])
 export function blockStreet(batch,id,points,width,y,ground) {
   if(!streets.has(id)&&!surface.has(id)) return false
+  width=carriagewayWidth(id,width)
   // Neutral curb, paving along the frontage, contrasting asphalt.
   batch.tint(0xc6c2b4)
   batch.street(points,width+(width>=9?2.8:1.6),y-.08,ground,.07,true)
   batch.tint(0x858787)
   batch.street(points,width,y,ground,.09,true)
-  if(width>=9) {
+  if(width>=9||twoLane.has(id)) {
     batch.tint(0xf6edcf)
     let start=0
     for(let i=1;i<points.length;i++) {
@@ -99,7 +108,7 @@ export function blockStreet(batch,id,points,width,y,ground) {
         const offset=side*(width/2-.35)
         batch.street([p(0,offset),p(L,offset)],.12,y+.045,ground,0,true)
       }
-      const lanes=width===11?3:2
+      const lanes=width>=9.6?3:2
       for(let j=1;j<lanes;j++) {
         const s=(j/lanes-.5)*width
         for(let k=-(start%10);k<L;k+=10) {
@@ -116,7 +125,7 @@ export function blockStreet(batch,id,points,width,y,ground) {
 // Treat the adjoining low blocks as one streetscape. Give the existing
 // footprints a recessed colour band, shop bays and a light roof edge.
 // Nothing projects onto the sidewalk. All faces retain their source ID.
-const frontage=new Set(['w728888781','w728888782','w853860001','w1282243940',
+const frontage=new Set(['w533186429','w533186435','w533186446','w728888781','w728888782','w853860001','w1282243940',
   'w1282243941','w1282243946','w1591183707','w146640746','w366748213'])
 export function shopfronts(blocks,id,rings,base,top) {
   if(!frontage.has(id)) return
