@@ -129,3 +129,15 @@ digest do not verify an architectural detail. The [model notes](SKYLINE.md#17--b
 separate the source records, mapped tags and interpretations.
 The 50 additional generic sites use the cleared Panama PBF only.
 No change to the earlier evidence holds or to the elevation dataset.
+
+## Checkpoint 18
+
+[San Francisco de Asís](models/casco/francisco.sources.json) uses the
+pinned OSM extract alone. The church ornament is interpretive.
+[Pedro Miguel](models/skyline/pedro.sources.json) uses OSM geometry and
+a [2013 control-house reference by Carlos J. Ramirez](https://commons.wikimedia.org/w/index.php?title=File:Canal_de_Panama_-_Esclusas_de_Pedro_Miguel_-_CJRD.JPG&oldid=1224451224)
+under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+No imagery was embedded. Retain credit and link the source and terms,
+identify changes and share adaptations of the photo under the same or
+compatible terms. Host banks and grade transitions are estimated using
+the same mapped features and previously cleared elevation grid.

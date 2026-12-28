@@ -304,6 +304,11 @@ const fieldViews = [
   ['Z4-west','Centenario · West',-12669,-6739,1150,-41,15],
   ['Z4-deck','Centenario · Deck',-12591,-6821,110,-41.7,1.3],
   ['Z4-channel','Centenario · Channel',-12669,-6790,730,48.5,10],
+  ['H2-francisco','San Francisco de Asís · Plaza',-1448,1853,92,-96,12,18],
+  ['H2-wing','San Francisco de Asís · Coast',-1402,1860,188,138,35,10],
+  ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
+  ['Z3-gates','Pedro Miguel · Pacific end',-10028,-5049,135,70,30,20],
+  ['Z3-upper','Pedro Miguel · Upper approach',-10314,-5304,179,-113,24,28],
   ['Z3-lock','Miraflores · Control',-7866,-2933,189,100,26],
   ['Z3-visitor','Miraflores · Visitor center',-7803,-3016,143,113,23],
   ['H1-control','Casco · Museo',-1536,2054,80,-95.9,1.6],
@@ -358,6 +363,11 @@ function updateTiles() {
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
       data.channel=streams[key]
+      if(key==='-6_-3'||key==='-5_-3') {
+        data.lockSite=key==='-6_-3'?'west':'east'
+        data.lockBase=raw
+      }
+      data.churchShore=key==='-1_0'
       data.paths=paths
       data.hillside=hillside
       data.roofs=avenidas.roofs
@@ -516,6 +526,10 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && id==='Z3-pedro') move(x,z,660,rad(56),rad(54),immediate)
+  else if(portrait && id==='H2-wing') move(x,z,405,rad(127),rad(40),immediate)
+  else if(portrait && id==='H2-francisco') move(x,z,114,rad(b),rad(pitch),immediate)
+  else if(portrait && (id==='Z3-upper'||id==='Z3-gates')) move(x,z,d*1.38,rad(b),rad(pitch),immediate)
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(portrait && avenueViews.includes(row)) {
     // Place the sloped crown below the menu on a narrow screen.
@@ -773,7 +787,7 @@ canvas.addEventListener('click',e=>{
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
       station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):'Original landmark reconstruction',
-      ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.name])],m.sources)
+      ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.featureRef || m.name])],m.sources)
   }
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner

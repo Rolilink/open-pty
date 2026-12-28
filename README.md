@@ -149,6 +149,9 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
 
 ## Terrain and Canal crossings
 
+Explore the [San Francisco waterfront and Pedro Miguel lock approaches](TERRAIN.md#18--local-foundations)
+at `/#H2-francisco`, `/#H2-wing`, `/#Z3-pedro`, `/#Z3-gates` and `/#Z3-upper`.
+
 [Export the complete 50 m elevation map](TERRAIN.md) and see the EGM2008
 datum, shoreline checks, modelled grades and bridge clearance limits.
 

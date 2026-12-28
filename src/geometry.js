@@ -1,3 +1,4 @@
+import {approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
@@ -102,6 +103,27 @@ const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
 export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const site = new Batch(), blocks = new Batch()
+  if(data.lockSite) {
+    if(data.lockSite==='west')lockBanks(site,data.lockBase)
+    elevation=bankGround(data.lockBase,elevation)
+  }
+  if(data.churchShore) {
+    // Close the coastal terrain edge underneath the eastern wing.
+    site.tint(0x97897b)
+    for(const rings of data.land)for(const ring of rings)for(let i=0;i<ring.length;i++) {
+      const [x,z]=ring[i],[a,b]=ring[(i+1)%ring.length]
+      if(x< -1400 || x> -1300 || z<1760 || z>1940)continue
+      const n=Math.ceil(Math.hypot(a-x,b-z)/2)
+      const at=k=>{
+        const u=x+(a-x)*k/n,v=z+(b-z)*k/n
+        return [[u,elevation(u,v)+.03,v],[u,-1.6,v]]
+      }
+      for(let k=0;k<n;k++) {
+        const [u,v]=at(k),[w,q]=at(k+1)
+        site.quad(v,q,w,u)
+      }
+    }
+  }
   if(data.channel) {
     const {points,width}=data.channel
     // Use shared cross-sections at bends. The estimated banks slope
@@ -232,12 +254,14 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,.18,y+.05,elevation)
       continue
     }
+    const dense=roadGround!==elevation || (data.lockSite &&
+      points.some(([x,z])=>Math.abs(x+10173)<300 && Math.abs(z+5178)<300))
     if (width>=7) {
       site.tint(0xabaea6)
-      site.street(points,width+2,y-.08,roadGround,.09,roadGround!==elevation)
+      site.street(points,width+2,y-.08,roadGround,.09,dense)
     }
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
-    site.street(points,width,y,roadGround,.09,roadGround!==elevation)
+    site.street(points,width,y,roadGround,.09,dense)
   }
   // The generic ways may start several tiles away. Their ungraded
   // continuations now stream in short chunks, one owner per chunk.
@@ -248,12 +272,16 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const transit=data.corridors?.some(([kind])=>kind.startsWith('metro')) ||
     data.buildings.some(([ref])=>platformIds.has(ref))
   const clear=transit ? roadClearance(data.roads) : null
-  for(const [kind,,width,points,profile] of data.corridors||[]) {
+  for(const [kind,id,width,points,profile] of data.corridors||[]) {
     if(kind.startsWith('metro')) {
       viaduct(site,width,profile,clear,elevation)
       continue
     }
     if(kind!=='rail') continue
+    if(data.lockSite && id!=='w173375733') {
+      bankRail(site,id,width,points,elevation)
+      continue
+    }
     site.tint(0x697071)
     site.street(points,width,.68,elevation)
     site.tint(0xcdd1c8)

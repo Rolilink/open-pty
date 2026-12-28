@@ -176,5 +176,25 @@
     "replaces": ["w146655142"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
     "modelNote": "62 levels · Nine-level base. Shaft follows a mapped building part. Façade and crown are illustrative.",
     "sources": ["https://www.openstreetmap.org/way/146655142","https://www.openstreetmap.org/way/1568657957","https://www.openstreetmap.org/way/1568657958","https://en.wikipedia.org/w/index.php?title=White_Tower_(Panama_City)&oldid=1371303602"]
+  },
+  {
+    "id": "francisco", "name": "Iglesia San Francisco de Asís",
+    "native": "models/casco/francisco.blend", "export": "models/casco/francisco.glb",
+    "generator": "models/casco/francisco.py", "exportOnlyInSource": [],
+    "lat": 8.953173217157286, "lon": -79.5327651452701, "x": -1403.744730, "z": 1861.059009,
+    "groundM": 4, "heightM": 35, "heightBasis": "Model estimate",
+    "replaces": ["w157401241"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "modelNote": "Belfry and roof forms follow OSM parts. Height and finishes are estimated.",
+    "sources": ["https://www.openstreetmap.org/way/157401241","https://www.openstreetmap.org/way/301268912","https://www.openstreetmap.org/way/1310980477","https://www.openstreetmap.org/way/1310981459"]
+  },
+  {
+    "id": "pedro", "name": "Esclusas de Pedro Miguel",
+    "native": "models/skyline/pedro.blend", "export": "models/skyline/pedro.glb",
+    "generator": "models/skyline/pedro.py", "exportOnlyInSource": [],
+    "lat": 9.01681693656, "lon": -79.61250957105, "x": -10173, "z": -5178,
+    "groundM": 15, "heightM": 27, "heightBasis": "Model estimate",
+    "replaces": [], "suppressedRoads": [], "evidenceDate": "2026-12-26",
+    "featureRef": "w472165622 · w472165625", "modelNote": "Measured from the modeled bed at 15 m. Estimated top 42 m above model zero. Water stages and equipment are illustrative.",
+    "sources": ["https://www.openstreetmap.org/way/472165622/history/3","https://www.openstreetmap.org/way/472165625/history/4","https://www.openstreetmap.org/relation/11382235/history/4","https://www.openstreetmap.org/relation/11711879/history/2","https://commons.wikimedia.org/w/index.php?title=File:Canal_de_Panama_-_Esclusas_de_Pedro_Miguel_-_CJRD.JPG&oldid=1224451224"]
   }
 ]

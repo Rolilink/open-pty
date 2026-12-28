@@ -619,3 +619,17 @@ Next up are H2 San Francisco de Asís and the Z3 Pedro Miguel lock
 approaches and banks. Keep site-specific open evidence as the threshold
 for detailed modelling. Continue district rechecks and the terrain
 checks with the pinned base. See [the skyline notes](SKYLINE.md).
+
+### 18 · Historic waterfront and Canal banks
+
+| Package | Bookmarks | What changed |
+| --- | --- | --- |
+| H2 San Felipe | #H2-francisco · #H2-wing | [Iglesia San Francisco de Asís](models/casco/francisco.md), mapped plan, six OSM parts and two doors. Estimated 35 m above a 4 m site grade. Retain Teatro Nacional, Palacio Nacional and the adjoining courtyard. |
+| Z3 Pedro Miguel | #Z3-pedro · #Z3-gates · #Z3-upper | [Pedro Miguel locks](models/skyline/pedro.md), two axes, ten gates, paired banks, approach connections and control house. Estimated 27 m above the modeled bed at 15 m. Water stages are illustrative. |
+
+Both are new editable Blender scenes. The existing elevation raster is
+unchanged. See the [integration and check record](TERRAIN.md#18--local-foundations).
+Next, recheck the transition between Pedro Miguel and Miraflores, both
+banks and public connections. Survey adjacent H2 blocks from open data.
+Keep unresolved skyline identifications and new terrain sources on hold
+until each has documented evidence and the required checks.

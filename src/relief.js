@@ -29,7 +29,7 @@ export function makeTerrain(info, buffer, anchors=[]) {
 
 export function terrainMesh(data,tile,size,elevation) {
   const surface = document.createElement('canvas')
-  const detailed = data.river || data.channel || (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
+  const detailed = data.churchShore || data.river || data.channel || (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
   surface.width=surface.height=detailed ? 1536 : data.trees && tile.z<=-11 ? 1024 : 512
   const ctx = surface.getContext('2d')
   const x=tile.x*size,z=tile.z*size

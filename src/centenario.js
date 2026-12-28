@@ -1,3 +1,4 @@
+import {foundation,foundationCell} from "./foundations.js"
 // Adapt only 50 m terrain cells near the corridor. The 5 m subgrid and
 // scene queries use the same shared vertices and SW-to-NE diagonal.
 export function cutTerrain(base,ways) {
@@ -66,7 +67,7 @@ export function cutTerrain(base,ways) {
       const t=Math.max(0,Math.min(1,(z+1045)/22,(-z-820)/16,(x-300)/22,(460-x)/22))
       grade+=Math.min(0,8.1-grade)*t
     }
-    const y=Math.min(grade,ceiling)
+    const y=Math.min(foundation(x,z,grade),ceiling)
     heights.set(k,y)
     return y
   }
@@ -78,7 +79,7 @@ export function cutTerrain(base,ways) {
     // a coarse edge can span a depression formed on its fine neighbour.
     if(urban && ((a>=6 && a<=9 && b>=-21 && b<=-17) ||
                  (a>=-48 && a<=-46 && b>=-81 && b<=-79))) return true
-    return cells.has(key(a,b)) || Math.hypot(a*50+25+14672,b*50+25-895)<213+36
+    return foundationCell(a*50,b*50) || cells.has(key(a,b)) || Math.hypot(a*50+25+14672,b*50+25-895)<213+36
   }
   function elevation(x,z) {
     if(!refined(x,z)) return base(x,z)

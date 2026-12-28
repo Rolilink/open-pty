@@ -158,3 +158,62 @@ The organisations in charge of the Copernicus programme by law or by delegation 
 [Product licence](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf)
 and [source register](SOURCES.md). Feature geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 ODbL 1.0 via the 2026-12-26 Geofabrik Panama extract.
+
+## 18 · Local foundations
+
+The base raster and GIS export remain unchanged. The viewer fits a
+5 m mesh locally at two sites. This is added geometry, with no additional
+measured elevations. Refer to [native.json](models/native.json) for WGS84
+origins, translations and exports. The positive Y axis is up.
+
+* [San Francisco de Asís](models/casco/francisco.md) sits at
+  (−1403.745, 4, 1861.059) m. The 4 m grade follows the mapped footprint
+  through its long wing. A narrow transition leaves the centre of Teatro
+  Nacional outside the adjustment. The east wall comes within about
+  0.82 m of the tiled coastline. A plain vertical face closes the exposed
+  terrain edge down to the ocean. Its material and depth are illustrative.
+* [Pedro Miguel](models/skyline/pedro.md) sits at (−10173, 15, −5178) m.
+  The 15 m foundation under the chambers is a modeling datum. Separate
+  surfaces meet the two ends at 26 and 16.82 m. The side banks blend
+  over 45 m and the ends over 55 m into the filtered grid. Generic rails
+  are clipped at the model and the five through alignments resume on
+  the approaches. A sixth track meets the northeast side. Dimensions
+  and intermediate stages are estimates. Water shading beyond these
+  transitions follows the existing relief. No operating levels, channel
+  depths or access rights can be inferred.
+
+[Foundations](src/foundations.js) and [banks](src/banks.js) use the same
+local rotation as the lock model. Check the two chamber paths at lateral
+offsets ±17, ±25 and ±33 m every 2 m from −194 to +218 m along the axis.
+Across 1,242 interior rays and 24 sill probes no terrain or duplicate rail
+obstruction was found. Minimum separation from the synthetic bed was
+1.82 m. Twenty rail-top probes 8 cm outside the two ends were within
+2 mm of the modeled tie heights. All 1,465 shared tile edges and 43,648
+internal transition probes agreed within 0.01 mm. These are consistency
+checks. They do not establish field accuracy.
+
+Reopen the authored scenes and check the GLBs with the standard Blender
+environment. To regenerate from scratch run the two model generators
+documented in their folders first, preserving any manual edits.
+
+```sh
+.venv-blender/bin/python -B scripts/check_blender.py francisco pedro
+.venv-blender/bin/python -B scripts/native_lod.py
+node scripts/check_sources.mjs
+npm test
+npm run build
+```
+
+With the production preview serving port 4178, run
+`node scripts/inspect.mjs H2-francisco H2-wing Z3-pedro Z3-gates Z3-upper`.
+
+The final Blender checks matched both GLBs with zero vertex and area
+deltas. The viewer passed 14 click or tap checks and eight simulated
+load-failure selections, plus six repeat picks after the final mooring
+post adjustment. The 245 JavaScript tests passed. On the upper and
+Pacific-end cameras, initial desktop CPU submission samples reached
+41.5 ms. Across 12 alternating warm zoom steps per camera and viewport,
+median CPU submission was 0.7–1.1 ms. Median animation frame intervals
+were still about 50 ms on desktop and 133 ms on the phone viewport in
+headless Chrome. These are local emulation results. Smooth performance
+on physical phones remains unverified.
