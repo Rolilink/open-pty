@@ -1,3 +1,4 @@
+import {channel} from './north.js'
 import {stairsByTile} from './hills.js'
 import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
@@ -23,7 +24,9 @@ renderer.shadowMap.type = T.PCFShadowMap
 const scene = new T.Scene()
 scene.background = new T.Color(0xd6ebee)
 scene.fog = new T.FogExp2(0xd6ebee,.000245)
-const camera = new T.PerspectiveCamera(43,1,2,30000)
+// At the lightest fog density, 15.5 km already transmits under
+// 0.01% of the shaded colour. Skip geometry beyond that horizon.
+const camera = new T.PerspectiveCamera(43,1,2,15500)
 const controls = new OrbitControls(camera,canvas)
 controls.maxPolarAngle = Math.PI*.465
 controls.minDistance = 80
@@ -71,19 +74,21 @@ const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
 const route=await (await fetch('/centenario.json')).json()
 const roadwayY=driveHeight(route)
 const crossings=await (await fetch('/crossings.json')).json()
-const west=await (await fetch('/west.json')).json()
-const east=await (await fetch('/east.json')).json()
+const [west,east,north]=await Promise.all(['west','east','north'].map(name=>
+  fetch('/'+name+'.json').then(response=>response.json())))
 // The existing Terminal 2 mesh owns its covered departure curb.
 bridgeRoads.add(883757255)
 const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties]),[...route.ways,...crossings.ways,...east.ways,...west.ways])
+const lasLajas=channel(north.stream)
+const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties,...north.waterLevels]),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,lasLajas])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
-for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs]) {
+for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways]) {
   bridgeRoads.add(w.id)
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
   w.elevation=elevation
 }
+scene.add(buildRoad(T,north.ways))
 scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
@@ -93,7 +98,7 @@ const replaced = new Set(models.flatMap(m=>m.replaces || []))
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
 function place(m) {
   const [x,z]=project(m.lon,m.lat)
-  m.object.position.set(x,m.deckEnds ? 0 : elevation(x,z),z)
+  m.object.position.set(x,m.deckEnds ? 0 : m.groundM ?? elevation(x,z),z)
   m.object.traverse(child=>{
     if(child.isMesh) {
       child.receiveShadow = true
@@ -159,6 +164,19 @@ const crossingViews = [
   ['C3-norte','Corredor Norte · Loops',-1402,-7640,665,-31,47],
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
+const northViews=[
+  ['N3-older','Transístmica · Chagres',-11696.58,-25921.8,284,109,28,32],
+  ['N3-south','Transístmica · South bank',-11704,-25827,126,-176,9,34],
+  ['N3-north','Transístmica · North bank',-11689,-26017,114,4.5,8,34],
+  ['N3-road','Transístmica · Deck',-11697,-25922,95,175.5,1.4,34.3],
+  ['N3-pair','Autopista · Twin decks',-14575,-24663,457,14,30,34],
+  ['N3-panama','Autopista · Panamá bank',-14441,-24573,155,130,22,33],
+  ['N3-colon','Autopista · Colón bank',-14716,-24743,153,-19,24,35],
+  ['N3-viaduct','Autopista · Northbound',-14576,-24664,106,58.2,2,36],
+  ['N2-river','Gonzalillo · Cinta Norteña',-334,-13327,87,-93,24,68],
+  ['N4-calzada','Caimitillo · Calzada Larga',-3071,-21302,80,48,6,111],
+  ['N4-shore','Alajuela · Southern shore',-5250,-25190,1240,54,42,73]
+]
 const transitViews=[
   ['S3-andes','Los Andes · Station',1253,-8779,215,-62,32,70],
   ['S3-bus','Los Andes · Zona Paga',1230,-8808,115,-109,18,64],
@@ -207,7 +225,7 @@ const eastViews=[
   ['E3-town','24 de Diciembre · District',17288,-14236,1250,-15,44]
 ]
 const fieldViews = [
-  ...tour,...transitViews,...westViews,...eastViews,...crossingViews,
+  ...tour,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -270,9 +288,13 @@ function updateTiles() {
     if(pending.size>=3) break
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
-    const wood=route.forest.tiles[t.x+'_'+t.z] ? fetch('/woodland/'+t.file).then(r=>r.json()) : null
+    const key=t.x+'_'+t.z
+    const folder=north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
+    const wood=folder ? fetch('/'+folder+'/'+t.file).then(r=>r.json()) : null
     Promise.all([load(t.file),wood]).then(([data,trees])=>{
       if(scrubbing || distance(t)>range+size*1.25) return
+      if(key==='-1_-7') data.channel=lasLajas
+      data.tails=north.tails[t.x+'_'+t.z]
       data.verges=route.forest.verges[t.x+'_'+t.z]
       const extra=crossings.wood.tiles[t.x+'_'+t.z] || west.wood.tiles[t.x+'_'+t.z]
       if(extra) trees=trees?trees.concat(extra):extra
@@ -400,6 +422,10 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
+  if(northViews.includes(row) || /^N[234](?:-|$)/.test(id)) {
+    $('#coverage').hidden=false
+    $('#coverage').textContent='Tree cover estimated · ESA WorldCover 2021 and OSM'
+  }
   if(id.startsWith('S2-') && transitViews.includes(row)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Sparse mapped housing · Stair spacing and rise estimated from terrain'
@@ -416,7 +442,12 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
-  else if(portrait && transitViews.includes(row)) {
+  else if(portrait && northViews.includes(row)) {
+    if(id==='N3-pair') return move(x,z,699,rad(39),rad(34),immediate)
+    if(id==='N3-older') return move(x,z,452,rad(140),rad(28),immediate)
+    const factor=({'N3-road':1,'N3-viaduct':1,'N4-shore':1.19,'N2-river':1.28,'N4-calzada':1.1,'N3-colon':1.1,'N3-panama':1.1})[id]??1.51
+    move(x,z,d*factor,rad(b),rad(pitch),immediate)
+  } else if(portrait && transitViews.includes(row)) {
     if(id==='S3-andes') return move(1255,-8779,425,rad(51),rad(32),immediate)
     if(id==='S4-lucre') return move(4253,-7433,380,rad(-2),rad(35),immediate)
     if(id==='S4-entry') return move(4291,-7423,137,rad(26),rad(20),immediate)
@@ -542,13 +573,13 @@ function visit() {
 }
 visit()
 window.addEventListener('hashchange',visit)
-for(const [label,rows] of [['Panama City tour',tour],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
+for(const [label,rows] of [['Panama City tour',tour],['Chagres and the north',northViews],['San Miguelito and hillsides',transitViews],['Paitilla and El Dorado',westViews],['Eastern Metro and airport',eastViews],['Stadiums and crossings',crossingViews]]) {
   const group=document.createElement('optgroup')
   group.label=label
   for(const [code,name] of rows) group.append(new Option(name,code))
   $('#areas').append(group)
 }
-for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
+for (const [code,name] of [...inspectionViews,...fieldViews.slice(tour.length+northViews.length+transitViews.length+westViews.length+eastViews.length+crossingViews.length)]) {
   $('#areas').add(new Option(code+' · '+name,code))
 }
 $('#areas').onchange=e=>{
@@ -631,8 +662,10 @@ $('#info').onclick = ()=>details('Map guide',[
   'Eastern roads follow OSM. Airport service decks are for context only. Megapolis uses its OSM height tag. Other Blender heights are estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
   'Terrain estimated from a 50 m grid. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
+  'Northern canopy estimates supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
+  north.cover.credit,
   grid.credit
-],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/'])
+],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html','https://registry.opendata.aws/copernicus-dem/',north.cover.doi,north.cover.license])
 canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()
@@ -642,6 +675,11 @@ canvas.addEventListener('click',e=>{
   const m = item?.landmark
   if(m) {
     const station=m.station || m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
+    if(m.bridge) return details(m.name,[
+      (m.groundM+m.heightM).toFixed(2)+' m ASL · Model estimate',
+      'Selected surface · '+hit.point.y.toFixed(2)+' m ASL',
+      'Structure · '+m.suppressedRoads.map(id=>'w'+id).join(' / ')
+    ],m.sources)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
       station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · estimated dimensions':'Original landmark reconstruction',

@@ -21,6 +21,10 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Chagres and the north** opens the [checkpoint 10 views](NORTH.md)
+at the Transístmica and Autopista Panamá–Colón bridges, Cinta Norteña,
+Calzada Larga and a sample of the southern Lake Alajuela shore.
+
 **San Miguelito and hillsides** opens the [checkpoint 09 views](TRANSIT.md)
 at Los Andes and Villa Lucre stations and the mapped Samaria stairways.
 
@@ -78,6 +82,9 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/east.py
 .cache/venv/bin/python scripts/west.py
 .cache/venv/bin/python scripts/hills.py
+.cache/venv/bin/python scripts/worldcover.py
+.cache/venv/bin/python scripts/north.py
+.cache/venv/bin/python scripts/test_north.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
 .cache/venv/bin/python scripts/check.py
@@ -204,10 +211,18 @@ Map database and derived tiles © [OpenStreetMap contributors](https://www.opens
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
-`public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
+`public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`, `models/native.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.
+
+Northern canopy estimates combine OSM woodland with the tree class in
+Zanaga et al., [ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+The [rebuild](NORTH.md#rebuild) caches a single 9.8 MB classification raster.
+Tree positions, heights and crowns are generated.
+
 The model directories credit individual Wikipedia and Commons references.
 No reference photos are distributed. Three.js is MIT licensed.
 

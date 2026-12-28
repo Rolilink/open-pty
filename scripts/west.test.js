@@ -127,7 +127,8 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const bytes=readFileSync(m.export)
     const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
     const names=doc.materials.map(m=>m.name.split(' ').at(-1)).sort()
-    assert.deepEqual(names,['Concrete','Glass','Metal','Paint'])
+    const finishes=m.bridge?['Concrete','Metal','Paint',m.id==='chagres'?'Pavement':'Asphalt']:['Concrete','Glass','Metal','Paint']
+    assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)
     assert.equal(primitives.length,4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))

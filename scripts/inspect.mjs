@@ -6,6 +6,8 @@ const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 const cards={
+  'N3-older':[.5,/Transístmica.*Model estimate.*w177689218/],
+  'N3-pair':[.5,/Autopista Panamá.*Model estimate.*w299929521/],
   'S3-andes':[.5,/Los Andes.*Model estimate/],
   'S4-lucre':[.5,/Villa Lucre.*Model estimate/],
   w383703904:[.5,/F&F Tower.*242.9 m.*w383703904/],
@@ -52,6 +54,11 @@ try {
       assert.equal(await page.locator('canvas').evaluate(c=>c.clientWidth),viewport.width)
       const status=await page.locator('#status').textContent()
       assert.ok(status.includes('landmarks') && !status.includes('Explore'))
+      if(/^N[234](?:-|$)/.test(id)) {
+        const credit=page.locator('#coverage')
+        assert.ok(await credit.isVisible())
+        assert.match(await credit.textContent(),/Tree cover estimated .*WorldCover 2021 and OSM/)
+      }
       if(id.startsWith('drive-')) {
         assert.ok(status.startsWith('Vía Centenario'))
         const bounds=await page.locator('#drive').boundingBox()
@@ -90,10 +97,10 @@ try {
       assert.equal(await options.count(),15)
       await page.selectOption('#areas','Carew-park')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Rod Carew.*47 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Rod Carew.*49 landmarks/)
       await page.selectOption('#areas','C4-estuary')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),/Río Abajo.*47 landmarks/)
+      assert.match(await page.locator('#status').textContent(),/Río Abajo.*49 landmarks/)
       assert.deepEqual(errors,[])
       console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }

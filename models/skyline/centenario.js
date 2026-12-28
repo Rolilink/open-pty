@@ -42,7 +42,7 @@ function prepare(ways) {
     }
     if (rows.length < 2) continue
     if (Number.isFinite(id)) seen.add(id)
-    const road = {id, rows, length:rows.at(-1).s, half:way.width/2,
+    const road = {id, rows, deckAtStart:way.deckAtStart, deckAxis:way.deckAxis, deckWidth:way.deckWidth, length:rows.at(-1).s, half:way.width/2,
       lanes:Math.max(1,Math.min(10,Math.round(way.lanes) || 1)),piers:way.piers,openRail:way.openRail,
       bridge:!!way.bridge, tunnel:!!way.tunnel, one:way.oneway !== false,
       elevation:typeof way.elevation === 'function' ? way.elevation : null,
@@ -95,6 +95,16 @@ function sections(road) {
         rx = x*scale
         rz = z*scale
       }
+    }
+    // Taper the northern approaches to the full width of each
+    // abutment. Away from it the opposite carriageway comes closer.
+    if(road.deckWidth) {
+      const f=Math.min(1,(road.deckAtStart?s:length-s)/taper)
+      if(f===0) {
+        rx=-road.deckAxis[1]
+        rz=road.deckAxis[0]
+      }
+      return {x:p[0],y:p[1],z:p[2],rx,rz,h:mix(road.deckWidth/2,half,f),s,ground}
     }
     const h = s < taper ? mix(shared(prev),half,s/taper) :
       s > length-taper ? mix(shared(next),half,(length-s)/taper) : half
@@ -219,7 +229,8 @@ export function buildRoad(THREE, ways, obstacles=[]) {
   }
 
   function surface(road,a,b) {
-    const inset = h => Math.min(h*0.22, Math.max(0.35,h-road.lanes*1.8))
+    // Carry the two native Chagres paint layouts through their approaches.
+    const inset = h => road.deckWidth ? h-(road.one ? 3.67 : 3.55) : Math.min(h*0.22, Math.max(0.35,h-road.lanes*1.8))
     const edges = h => {
       const w = h-inset(h)
       return [[-h,-0.3],[-h,0],[-w-0.09,0],[-w+0.09,0],[0,0],
@@ -232,7 +243,7 @@ export function buildRoad(THREE, ways, obstacles=[]) {
       ([49933119,152178380,82220751].includes(road.id) && a.s<45)
     sweep(a,b,edges,merge
       ? [shadow,pavement,pavement,pavement,pavement,pavement,pavement,shadow]
-      : [shadow,shoulder,road.one ? amber : white,pavement,pavement,white,shoulder,shadow])
+      : [shadow,shoulder,road.one && !road.deckWidth ? amber : white,pavement,pavement,white,shoulder,shadow])
     if (!road.bridge && !road.tunnel) {
       skirt(road,a,b,-1)
       skirt(road,a,b,1)
@@ -240,6 +251,12 @@ export function buildRoad(THREE, ways, obstacles=[]) {
     for (let lane = 1; lane < road.lanes; lane++) {
       const median = !road.one && lane*2 === road.lanes
       const stripe = (p,q) => {
+        if (median && road.deckWidth) {
+          for (const c of [-.133,.133])
+            face(amber,point(p,c-.062,.009),point(p,c+.062,.009),
+              point(q,c+.062,.009),point(q,c-.062,.009))
+          return
+        }
         const x = c => (c.h-inset(c.h))*(2*lane/road.lanes-1)
         face(median ? amber : white,point(p,x(p)-0.09,0.035),point(p,x(p)+0.09,0.035),
           point(q,x(q)+0.09,0.035),point(q,x(q)-0.09,0.035))

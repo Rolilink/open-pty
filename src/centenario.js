@@ -10,7 +10,7 @@ export function cutTerrain(base,ways) {
       const [x,y,z]=w.points[i-1], [u,h,v]=w.points[i]
       const dx=u-x,dz=v-z,len=dx*dx+dz*dz
       if(!len) continue
-      const edge={x,y,z,dx,dz,len,dy:h-y,half,bridge:w.bridge,tunnel:w.tunnel}
+      const edge={x,y,z,dx,dz,len,dy:h-y,half,bridge:w.bridge,tunnel:w.tunnel,stream:w.stream}
       for(let a=Math.floor((Math.min(x,u)-45)/50);a<=Math.floor((Math.max(x,u)+45)/50);a++)
         for(let b=Math.floor((Math.min(z,v)-45)/50);b<=Math.floor((Math.max(z,v)+45)/50);b++) {
           const k=key(a,b)
@@ -34,6 +34,11 @@ export function cutTerrain(base,ways) {
       // between adjacent carriageways, even on steep cross slopes.
       if(s.bridge) {
         if(d<6) ceiling=Math.min(ceiling,y-1.92)
+        continue
+      }
+      if(s.stream) {
+        const f=Math.min(1,Math.max(0,(d-5)/9))
+        ceiling=Math.min(ceiling,y-.65+(raw-y+.65)*f*f*(3-2*f))
         continue
       }
       if(d<6) ceiling=Math.min(ceiling,y-.76)

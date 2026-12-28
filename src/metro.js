@@ -4,7 +4,7 @@ import sites from '../models/native.json' with {type:'json'}
 const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
 
 export function nativePads() {
-  return [[14230,-10250,10.65,385,500],...sites.map(m=>[m.x,m.z,m.groundM,...m.pad])]
+  return [[14230,-10250,10.65,385,500],...sites.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]
 }
 const distance=(x,z,[u,v])=>Math.hypot(x-u,z-v)
 const clamp=t=>Math.max(0,Math.min(1,t))

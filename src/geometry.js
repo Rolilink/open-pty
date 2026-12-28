@@ -98,12 +98,31 @@ const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
 export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   const site = new Batch(), blocks = new Batch()
+  if(data.channel) {
+    const {points,width}=data.channel
+    // Use shared cross-sections at bends. The estimated banks slope
+    // down to the water and sink back into terrain at the outer edges.
+    let prev
+    for(let i=0;i<points.length;i++) {
+      const [x,y,z]=points[i],a=points[Math.max(0,i-1)],b=points[Math.min(i+1,points.length-1)]
+      const dx=b[0]-a[0],dz=b[2]-a[2],len=Math.hypot(dx,dz)
+      const cap=i===0?-.02:i===points.length-1?.02:0
+      const p=(s,h)=>[x+(cap*dx-s*dz)/len,y+h,z+(cap*dz+s*dx)/len]
+      const w=width/2
+      const row=[p(w+3,-.92),p(w+1,.45),p(w,0),p(-w,0),p(-w-1,.45),p(-w-3,-.92)]
+      if(prev) for(let j=0;j<5;j++) {
+        site.tint([0x859461,0x998466,0x508e8b,0x998466,0x859461][j])
+        site.quad(prev[j],row[j],row[j+1],prev[j+1])
+      }
+      prev=row
+    }
+  }
   for (const [id,width,bridge,points] of data.roads) {
     if (bridges.has(id)) continue
     // At Gonzalillo both road ends are already near deck elevation.
     // Match their lift and add a shallow estimated crown over the span.
     const roadGround=streetLevel(id,localRoad(id,elevation))
-    const gonzalillo=id===858710466
+    const gonzalillo=id===858710466||id===1257919934
     const y = bridge && !gonzalillo ? 4 : .32+width*.015
     // Follow the two retained ground paths onto the Villa Lucre
     // landings. The southeast one starts on Avenida Domingo Díaz.
@@ -133,10 +152,35 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
         const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz)))
         return start+(end-start)*t+2*t*(1-t)
       }
-      site.tint(0xabaea6)
-      site.street(points,width+2,y-.08,deck,0)
-      site.tint(0xfff6da)
-      site.street(points,width,y,deck,0)
+      const span=Math.hypot(dx,dz)
+      const edge=(t,s)=>[a[0]+t*dx-s*dz/span,a[1]+t*dz+s*dx/span]
+      for(const sign of [-1,1]) {
+        const s=sign*(width/2+.28)
+        const p=(t,h)=>{
+          const [x,z]=edge(t,s)
+          return [x,deck(x,z)+y+h,z]
+        }
+        site.tint(0x827d71)
+        // Follow the crown along the fascia, closing the gap under the shoulder.
+        const bands=Math.ceil(span/3)
+        for(let i=0;i<bands;i++) {
+          const a=i/bands,b=(i+1)/bands
+          site.quad(p(a,-.62),p(b,-.62),p(b,.1),p(a,.1))
+          site.quad(p(a,.1),p(b,.1),p(b,-.62),p(a,-.62))
+        }
+        site.tint(id===1257919934?0x995039:0x847d72)
+        const count=Math.ceil(span/2.4)
+        for(let j=0;j<=count;j++) {
+          const t=j/count,[x,h,z]=p(t,0)
+          const r=.085
+          site.polygon([[[x-r,z-r],[x+r,z-r],[x+r,z+r],[x-r,z+r]]],h+1,h-.1)
+        }
+        for(const h of [.53,1])site.street([edge(0,s),edge(1,s)],.2,y+h,deck,0,true)
+      }
+      site.tint(0xc7bea9)
+      site.street(points,width+.6,y-.065,deck,0,true)
+      site.tint(0x838584)
+      site.street(points,width,y,deck,0,true)
       continue
     }
     if (roofLinks.has(id)) {
@@ -157,6 +201,12 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     }
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
     site.street(points,width,y,roadGround,.09,roadGround!==elevation)
+  }
+  // The generic ways may start several tiles away. Their ungraded
+  // continuations now stream in short chunks, one owner per chunk.
+  for(const [,width,,points] of data.tails||[]) {
+    site.tint(0x838584)
+    site.street(points,width,.76,elevation,.008,true)
   }
   const transit=data.corridors?.some(([kind])=>kind.startsWith('metro')) ||
     data.buildings.some(([ref])=>platformIds.has(ref))

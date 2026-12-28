@@ -29,8 +29,8 @@ export function makeTerrain(info, buffer, anchors=[]) {
 
 export function terrainMesh(data,tile,size,elevation) {
   const surface = document.createElement('canvas')
-  const detailed = data.river || (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
-  surface.width=surface.height=detailed ? 1536 : 512
+  const detailed = data.river || data.channel || (tile.x===-3 && tile.z===1) || (tile.x===-7 && tile.z===-4)
+  surface.width=surface.height=detailed ? 1536 : data.trees && tile.z<=-11 ? 1024 : 512
   const ctx = surface.getContext('2d')
   const x=tile.x*size,z=tile.z*size
   const factor=surface.width/size
@@ -63,7 +63,7 @@ export function terrainMesh(data,tile,size,elevation) {
     c.fillStyle=grad
     c.fillRect(0,0,24,24)
     for(const [x,z,r] of data.trees) {
-      const d=r*.165
+      const d=r*(tile.z<=-11 ? .217 : .165)
       ctx.drawImage(stamp,x-d+1.6,z-d-1,d*2,d*2)
     }
   }
@@ -84,6 +84,16 @@ export function terrainMesh(data,tile,size,elevation) {
   for(const layer of ['wetland','mangrove','apron']) {
     for(const [kind,,width,shape] of data.corridors) {
       if(!width && kind===layer) fill([shape],colors[kind])
+    }
+  }
+  if(data.tails) {
+    ctx.lineJoin='round'
+    ctx.strokeStyle='#838584'
+    for(const [,width,,pts] of data.tails) {
+      ctx.lineWidth=width*.85
+      ctx.beginPath()
+      for(const p of pts) ctx.lineTo(...p)
+      ctx.stroke()
     }
   }
   fill(data.water,'#419ba8')

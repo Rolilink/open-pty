@@ -243,6 +243,28 @@ these two new models is implied. Opus 5.6 and Fable 5.2 cleared publication
 after the entry, spur, sidewalk, source and detail-level rechecks. The
 32 homepage bookmark captures and 32 other regression views passed.
 
+### 10 · Río Chagres and the north
+
+Checkpoint 09 is on main at [adc8980](https://github.com/Rolilink/open-pty/commit/adc8980a3157eed030cae644750b58f40ac1b9b8).
+The [northern evidence, sources and rebuild](NORTH.md) cover 11 new
+stops and five rechecks. Two new editable Blender scenes bring the
+[native inventory](models/native.json) to nine. The earlier procedural
+landmarks remain queued for gradual replacement.
+
+| Package | Checked | Estimated or outstanding |
+| --- | --- | --- |
+| N2 | Río Las Lajas alignment and 670 m reach under Cinta Norteña | Bank profile, water level, channel width and grade |
+| N3 | Three decks, six 850 m approaches, four directed traces across the river, two supplemental border views | Structural dimensions, deck and river heights, exact administrative boundary |
+| N4 | Calzada Larga and a separate southern Lake Alajuela shore view | Culvert hydrology unconfirmed, seasonal shoreline and forest extent |
+
+The 27,481 generated trees use mapped OSM woods and ESA WorldCover 2021
+with obstacle checks across 768 tiles. The 32 northern desktop and
+emulated phone captures include four picks. Both bridges passed all
+three detail levels on both viewports. The regression pass covered
+38 other views and 32 homepage captures. See NORTH.md for costs and gaps.
+All 206 Node and 15 Python tests passed. Opus 5.6 and Fable 5.2 cleared
+publication after the credit, marking, bank and detail-level rechecks.
+
 ### Package status and sampled evidence
 
 All 24 are planned and have generated samples. The counts below use centroid
@@ -279,9 +301,9 @@ replacement IDs, sources and declared heights.
 | S3 | [Los Andes](https://www.openstreetmap.org/#map=17/9.049169/-79.508445) | 535 | 0 / 120 / 343 | Los Andes w533186421 and both Zona Paga shelters | Line 1 approaches and hillside blocks |
 | S4 | [Villa Lucre](https://www.openstreetmap.org/#map=17/9.04712/-79.48671) | 321 | 0 / 9 / 26 | Villa Lucre w684868252 outside sample | Sparse housing and Brisas del Golf |
 | N1 | [Villa Zaita](https://www.openstreetmap.org/#map=17/9.079872/-79.527203) | 218 | 0 / 1 / 24 | Villa Zaita w1286623293 | Sparse housing and lake edges |
-| N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | — | Very few mapped buildings at Calle Gonzalillo |
-| N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | — | Very few buildings, Colón boundary and slopes |
-| N4 | [Caimitillo](https://www.openstreetmap.org/#map=17/9.16104/-79.54192) | 127 | 0 / 0 / 321 | — | Lake Alajuela shoreline and forest limits |
+| N2 | [Gonzalillo](https://www.openstreetmap.org/#map=17/9.0913161/-79.5235883) | 162 | 0 / 1 / 2 | Cinta Norteña w858710466 and Río Las Lajas | Very few mapped buildings at Calle Gonzalillo |
+| N3 | [Chilibre](https://www.openstreetmap.org/#map=17/9.14753/-79.61962) | 102 | 0 / 0 / 3 | Supplemental Chagres w177689218 and w299929521/522 | Very few buildings, Colón boundary and slopes |
+| N4 | [Caimitillo](https://www.openstreetmap.org/#map=17/9.16104/-79.54192) | 127 | 0 / 0 / 321 | Calzada Larga w1257919934 and separate lake sample | Seasonal shoreline and forest limits |
 | E4 | [Pacora](https://www.openstreetmap.org/#map=17/9.08298/-79.29037) | 272 | 6 / 2494 / 4 | — | Pacora river, Las Garzas and Cerro Azul slopes |
 
 ### Reviews and publication
@@ -353,7 +375,8 @@ at 8.91961691, −79.59505311. These links establish proximity only.
 The owner confirmed captures within 175 m of both supplemental points.
 The road alignment test checks the points against the mapped centerlines
 within 2 cm in projected coordinates. This checks conversion precision only.
-The border itself and imagery subjects remain unverified. Both views were
+The administrative boundary remains unverified. See the [two dated
+deck observations](NORTH.md#canopy-and-visual-evidence). Both views were
 rendered at desktop and phone sizes. Nearby structures are sparse.
 
 | View | Latitude, longitude | Tile | Mapped crossing |
@@ -420,10 +443,9 @@ before expanding the pilot.
 
 ### Next batches
 
-1. Batch 10, N2–N4. Recheck Gonzalillo, both Colón crossings and
-   the Lake Alajuela edge. Inspect w177689218 on Transístmica and
-   w299929521 and w299929522 on the Autopista with both approaches.
-   Keep supplemental samples separate. Follow up E4 and Cerro Azul.
+1. Batch 11, E4. Inspect the Pacora river and Las Garzas approaches.
+   Check the Cerro Azul slopes and coverage boundary separately. Keep the
+   supplemental pin distinct from Pacora and document remaining gaps.
 2. Finish C1–C3 ramp connections, canopy checks, Juan Rivera Reyes
    w179183837 and Juan Pablo II. Recheck the S3 south approach.
 3. Run the bounded adaptive pilot above independently of production.

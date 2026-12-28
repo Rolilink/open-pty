@@ -78,7 +78,7 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
       assert.ok(obj.geometry.index && obj.geometry.attributes.color)
       for(let j=0;j<p.count;j++) {
         const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(obj.matrixWorld)
-        assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
+        if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
       }
     })
     assert.ok(draws>0 && draws<=4)
@@ -301,10 +301,10 @@ test('Los Andes and Villa Lucre station structures clear through lanes and bus r
   const step=process.env.PTY_DENSE_CHECK? .6:3
   const selected=new Map()
   for(const {file} of meta.tiles) for(const road of read('public/city/'+file).roads) {
-    if(road[1]>=4 && road[3].some(([x,z])=>sites.slice(5).some(m=>Math.hypot(m.x-x,m.z-z)<380)))
+    if(road[1]>=4 && road[3].some(([x,z])=>sites.filter(s=>s.station && s.line).some(m=>Math.hypot(m.x-x,m.z-z)<380)))
       selected.set(road[0],road)
   }
-  for(const m of sites.slice(5)) {
+  for(const m of sites.filter(s=>s.station && s.line)) {
     const covered=new Set()
     let checks=0,minimum=Infinity
     m.object.traverse(o=>{if(o.isMesh)o.material.side=T.DoubleSide})

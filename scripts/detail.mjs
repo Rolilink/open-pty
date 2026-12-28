@@ -34,17 +34,19 @@ try {
       await page.selectOption('#areas',code)
       await ready()
     }
-    // Check each new native station at all levels on a separate page
+    // Check the 09 stations and 10 bridges at all levels on a separate page
     // so its captures do not skew the existing 24 de Diciembre trial.
     const station=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
     station.on('pageerror',e=>errors.push(e))
-    for(const [id,index] of [['S3-andes',5],['S4-lucre',6]]) {
+    for(const [id,index] of [['S3-andes',5],['S4-lucre',6],['N3-older',7],['N3-pair',8]]) {
       await station.goto(base+'#'+id)
       const settled=async()=>{
         await station.waitForSelector('canvas[data-ready=true]',{timeout:45000})
         return (await station.locator('canvas').getAttribute('data-levels')).split(',')[index]
       }
-      await station.waitForFunction(i=>document.querySelector('canvas')?.dataset.levels?.split(',')[i]==='near',index)
+      // A long bridge overview can start at mid detail on a phone.
+      await station.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+      for(let n=0;n<3 && await settled()!=='near';n++)await station.click('#plus')
       for(const target of ['near','mid','far']) {
         for(let n=0;n<9 && await settled()!==target;n++)await station.click('#minus')
         assert.equal(await settled(),target)

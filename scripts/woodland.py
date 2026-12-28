@@ -14,10 +14,11 @@ FRAME=box(-17000,-9500,0,2900)
 CACHE=Path('.cache/centenario-areas.json')
 
 
-def extract():
+def extract(frame=FRAME, cache=CACHE):
     # Temporary normalized coordinates permit repeatable clearance checks
     # without caching the rest of the country's land use.
     factory=osm.geom.WKBFactory()
+    xmin,zmin,xmax,zmax=frame.bounds
     rows=[]
     for a in osm.FileProcessor(PBF).with_locations().with_areas():
         if not a.is_area():
@@ -38,21 +39,21 @@ def extract():
             continue
         for p in from_wkb(factory.create_multipolygon(a)).geoms:
             w,s,e,n=p.bounds
-            if w> -79.515 or e< -79.68 or s>9.06 or n<8.94:
+            if xy(w,n)[0]>xmax or xy(e,s)[0]<xmin or xy(w,n)[1]>zmax or xy(e,s)[1]<zmin:
                 continue
             g=Polygon([xy(*v) for v in p.exterior.coords],[[xy(*v) for v in r.coords] for r in p.interiors])
             if not g.is_valid:
                 g=g.buffer(0)
-            if g.intersects(FRAME):
+            if g.intersects(frame):
                 ref=('w' if a.from_way() else 'r')+str(a.orig_id())
-                rows.append([kind,ref,g.intersection(FRAME).wkb_hex])
-    CACHE.write_text(json.dumps([hashlib.sha256(PBF.read_bytes()).hexdigest(),rows]))
+                rows.append([kind,ref,g.intersection(frame).wkb_hex])
+    cache.write_text(json.dumps([hashlib.sha256(PBF.read_bytes()).hexdigest(),rows]))
     print('OSM forest and wood parts',sum(k=='wood' for k,r,g in rows),'exclusions',sum(k=='clear' for k,r,g in rows))
 
 
 
-def sample_woods(ways,corridor):
-    sha,rows=json.loads(CACHE.read_text())
+def sample_woods(ways,corridor,cache=CACHE,grid=None,additional=None):
+    sha,rows=json.loads(cache.read_text())
     assert sha==hashlib.sha256(PBF.read_bytes()).hexdigest()
     wood,clear=[],[]
     for kind,ref,data in rows:
@@ -66,6 +67,8 @@ def sample_woods(ways,corridor):
     # Explicit trees never substitute for missing land cover. Inset every
     # allowed area by the largest crown plus a tolerance.
     allowed=unary_union([g for ref,g in wood]).intersection(corridor)
+    if additional is not None:
+        allowed=allowed.union(additional.intersection(corridor))
     land=[]
     meta=json.loads((OUT/'manifest.json').read_text())
     obstacles=[]
@@ -114,8 +117,9 @@ def sample_woods(ways,corridor):
     index=STRtree(obstacles)
     rng=random.Random(260125)
     tiles=defaultdict(list)
-    for i in range(-9,0):
-        for j in range(-5,2):
+    west,north,east,south=grid or (-9,-5,0,2)
+    for i in range(west,east):
+        for j in range(north,south):
             if not domain.intersects(box(i*SIZE,j*SIZE,(i+1)*SIZE,(j+1)*SIZE)):
                 continue
             for a in range(0,SIZE,10):
