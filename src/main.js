@@ -207,6 +207,11 @@ const skylineViews=[
   ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70]
 ]
 const avenueViews=[
+  ['C1-urraca','Bella Vista · Parque Urracá',-882,-584,323,-9,67,9],
+  ['C1-balboa','Avenida Balboa · Pasarela',-863.6475,-500.3425,107,-51,13,13.05],
+  ['C1-ramp','Urracá · Park approach',-895,-522,42,42,8,8.7],
+  ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
+  ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
   ['C1-yacht','P.H. Yacht Club',-1139,-194,359,93,14,92],
   ['C1-yacht-street','Yacht Club · Balboa',-1117,-183,82,118,12,17],
   ['C1-cinta','Cinta Costera · Paitilla',241,-585,376,149,33,14],
@@ -503,7 +508,7 @@ canvas.addEventListener('pointermove',event=>{
 controls.addEventListener('change',()=>{dirty = true})
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=id==='S3-steps'||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -563,7 +568,13 @@ function inspect(id,immediate=true) {
   else if(portrait && avenueViews.includes(row)) {
     // Place the sloped crown below the menu on a narrow screen.
     if(id==='C1-yacht') deckY=122
-    const factor=({'C1-yacht':1.19,'C1-yacht-street':1.26,'S3-azucar':2,'S3-steps':1,'S3-below':1})[id]??1.43
+    if(id==='C1-miramar') deckY=106
+    // At a shallow angle the portrait camera lands behind a tower.
+    // Look along the carriageway from above the west side instead.
+    if(id==='C1-balboa') return move(x,z,336,rad(-47),rad(49),immediate)
+    if(id==='C1-ramp') return move(-894,-521,105,rad(37),rad(26),immediate)
+    if(id==='C1-miramar-entry') return move(-765,-550,65,rad(-123),rad(6),immediate)
+    const factor=({'C1-urraca':2.14,'C1-miramar':1.36,'C1-yacht':1.19,'C1-yacht-street':1.26,'S3-azucar':2,'S3-steps':1,'S3-below':1})[id]??1.43
     move(x,z,d*factor,rad(b),rad(pitch),immediate)
   }
   else if(portrait && id==='E4-pacora') move(x,z,323,rad(139),rad(35),immediate)
@@ -808,6 +819,11 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
+    if(m.id==='urraca') return details(m.name,[
+      'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
+      'Estimated terrain and canopy · footbridge deck at 13.05 m ASL (estimate)',
+      'Blender landscape · '+m.featureRef
+    ],m.sources)
     const station=m.station || m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
     if(m.bridge) return details(m.name,[
       (m.groundM+m.heightM).toFixed(2)+' m ASL · Model estimate',

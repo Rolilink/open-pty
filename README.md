@@ -23,7 +23,14 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
-**Avenues and transfers** opens the [checkpoint 12 views](AVENIDAS.md)
+**Bella Vista** is under **City tour & districts → Avenues and transfers**.
+Open [Parque Urracá](models/skyline/urraca.md) with `/#C1-urraca`,
+`/#C1-balboa` or `/#C1-ramp`. See [Torres Miramar](models/skyline/miramar.md)
+from the bay with `/#C1-miramar` or its entrance with `/#C1-miramar-entry`.
+The two mapped 55-level towers share a nine-level podium. Height, street
+details and bridge grade are estimates. See [sources](SOURCES.md#checkpoint-23).
+
+**Avenues and transfers** also opens the [checkpoint 12 views](AVENIDAS.md)
 of P.H. Yacht Club, the Balboa and Sur viaducts, two Corredor Norte
 interchanges and Pan de Azúcar station.
 
@@ -241,7 +248,7 @@ The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
-`models/native.json`, `models/parts.json`, `models/lake.json`,
+`models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`, `models/lake.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

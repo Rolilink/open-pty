@@ -8,6 +8,8 @@ const list=JSON.parse(await readFile('inspections.json','utf8'))
 // A native upgrade takes the place of a legacy landmark.
 const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).filter(s=>!s.supersedes).length
 const cards={
+  'C1-balboa':[.5,/Parque Urracá.*footbridge deck.*estimate/],
+  'C1-miramar-entry':[.5,/Miramar Plaza.*176 m.*Model estimate/],
   'S3-azucar':[.5,/Pan de Azúcar.*Model estimate/],
   'C1-yacht':[.5,/Yacht Club.*196 m.*OSM height tag/],
   'E4-pacora':[.5,/Río Pacora.*Model estimate.*w173470530/],

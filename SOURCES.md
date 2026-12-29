@@ -249,3 +249,35 @@ observations during construction. No photograph, tracing or texture
 is included. Credit the creator and source, retain notices, link the
 licence, mark changes and share any adaptations of the photo under
 the same or compatible terms. This review excludes other legacy images.
+
+## Checkpoint 23
+
+Bella Vista uses the same 26 December 2026 Panama extract,
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Retain attribution on produced works and offer publicly used derivative
+databases or qualifying changes under ODbL. The [park plan](models/skyline/urraca.plan.json)
+publishes the source coordinates in project metres. The registers for
+[Urracá](models/skyline/urraca.sources.json) and
+[Miramar](models/skyline/miramar.sources.json) include the source hashes
+and object versions. The base elevation grid is unchanged. The viewer
+estimates a 5.25 m EGM2008 foundation along the Miramar lot and blends
+to the existing surface. Keep the Copernicus notices above.
+
+- [Parque Urraca - Ciudad de Panamá 2025.jpg](https://commons.wikimedia.org/w/index.php?title=File:Parque_Urraca_-_Ciudad_de_Panam%C3%A1_2025.jpg&oldid=1203679001)
+  by National507, own work, 17 November 2025, Wikimedia Commons,
+  [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+  The lawn, tree form, path and bench colours informed the park palette.
+- [Torres Miramar.jpg](https://commons.wikimedia.org/w/index.php?title=File:Torres_Miramar.jpg&oldid=969730064)
+  by 123Hollic, own work, uploaded 16 December 2008, Wikimedia Commons,
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  The photograph shows twin shafts, blue glass, pale vertical fins,
+  rounded balconies and a striped podium. Retain attribution and notices,
+  link the licence, mark changes and share photo adaptations under the
+  same or compatible terms. Both photographs were used for observation.
+  No tracing, embedded imagery or external textures.
+
+The lane painting uses the three-lane tags on Avenida Balboa ways
+w697805214 v13, w1124504382 v4, w1227045733 v5, w1262198713 v4,
+w1318180629 v4, w1327549851 v2 and w1329449551 v1, and the two-lane
+link w146688137 v4. Widths and paint spacing are illustrative.

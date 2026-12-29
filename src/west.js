@@ -102,7 +102,47 @@ const streets=new Set([...twoLane,...threeLane,28878111,28878137,561329246,86020
   559521694,619857254,619857262,619857276,153759587,153759595,152179557,176421634,
   661585263,673890174,673890175,673890176,673890177,82306585,82306593,1257548739,
   82306605,619201450,619201451,1256641183,82306577,82306588,49155782])
+// The two one-way roads below Parque Urracá are each tagged with
+// three lanes. Preserve the mapped axes and road lift on both approaches
+// and the two-lane link. Paint spacing and widths are illustrative.
+const balboaLanes=new Map([
+  [1227045733,3],[1329449551,3],[1262198713,3],[1327549851,3],
+  [1124504382,3],[1318180629,3],[697805214,3],[146688137,2]
+])
+function balboa(batch,points,width,y,ground,lanes) {
+  batch.tint(0xb7bcb6)
+  batch.street(points,width+1.36,y-.08,ground,.09,true)
+  batch.tint(0x707b80)
+  batch.street(points,width,y,ground,.09,true)
+  // Carry dash phase through bends. End at junctions instead of drawing
+  // lines across them. Short segments still keep the original curb.
+  batch.tint(0xf2edda)
+  let offset=0
+  for(let i=1;i<points.length;i++) {
+    const [x,z]=points[i-1],[a,b]=points[i]
+    const d=Math.hypot(a-x,b-z)
+    if(!d) continue
+    const at=(u,v)=>{
+      const east=x+((a-x)*u-(b-z)*v)/d,south=z+((b-z)*u+(a-x)*v)/d
+      return [east,ground(east,south)+y+.055,south]
+    }
+    for(let start=2-offset;start<d;start+=9) {
+      const lo=Math.max(i===1?4:0,start),hi=Math.min(d-(i===points.length-1?4:0),start+3.2)
+      if(hi-lo<.25) continue
+      for(let lane=1;lane<lanes;lane++) {
+        const s=(lane/lanes-.5)*width
+        batch.quad(at(lo,s+.085),at(hi,s+.085),at(hi,s-.085),at(lo,s-.085))
+      }
+    }
+    offset=(offset+d)%9
+  }
+}
+
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(balboaLanes.has(id)) {
+    balboa(batch,points,width,y,ground,balboaLanes.get(id))
+    return true
+  }
   // The residential ribbons end at The Point. The default overshoot
   // clips the podium, including where Boyd ends on a footprint node.
   // Keep the centreline tips and skew only the two terminal edges.
