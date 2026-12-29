@@ -59,18 +59,48 @@ alone cannot verify an image. Keep reference media and credentials private.
 The [decision table](.agents/skills/map-open-pty/SKILL.md#2-clear-each-input-before-using-it)
 explains attribution, holds and what the checker supports.
 
+### How discovery works
+
+Run [automatic discovery](MAPILLARY.md#automatic-discovery) once per block
+or point. Only the harness searches for new references. It uses exactly
+three sources. A person or agent checks the returned records and their
+original terms. Leave unsupported claims on hold. Do not ask someone to
+search manually or try another provider.
+
+```mermaid
+flowchart TD
+    A["Block audit or coordinates"] --> B["Run discover once"]
+    B --> C["OpenStreetMap · pinned geometry"]
+    B --> D["Wikimedia Commons · file records"]
+    B --> E["Mapillary · camera locations"]
+    C --> F["One brief per site"]
+    D --> F
+    E --> F
+    F --> G{"Claim supported and rights cleared?"}
+    G -- No --> H["Hold that claim and record the gap"]
+    G -- Yes --> I["Build in Blender and export GLB"]
+    I --> J["Independent visual review"]
+    J -- Revise --> I
+    J -- Pass --> K["Run checks and attach views to PR"]
+```
+
+The harness stops after producing the brief. The coordinator assigns
+review and modeling separately. Existing approved elevation and land
+cover layers remain pinned inputs.
+
 ### Choose tools by task
 
 You can work alone, use a coding assistant such as Claude Code or Codex,
 or divide the work among people and short-lived agents. The
 [block harness](MAPILLARY.md#keep-one-block-in-scope) runs without a
 model account or a GPU. Blender and the viewer have their own requirements.
-Only live Mapillary screening needs the optional client setup.
+Automatic discovery uses the [reference tools](MAPILLARY.md#setup).
+Only Mapillary needs a client token.
 
 | Task | Suggested capability | Return |
 | --- | --- | --- |
 | Coordinate one area | One person or one continuing session | Issue, worktree, owners and accepted changes |
-| Gather open sources | Lightweight search or manual research | Original links, dates, candidate facts and gaps |
+| Discover references | Run the harness once | OSM IDs, Commons file records, Mapillary camera IDs and gaps |
 | Review evidence independently | Midrange reasoning or a source reviewer | Creator, exact licence, obligations and a supported fact or hold for each claim |
 | Build repeatable features | Midrange coding or an experienced contributor | Small edits to approved generators for roads, trees and ordinary buildings |
 | Model a landmark or plan renders | Strong visual and coding ability, high effort | Editable scene, generator, GLB and camera choices. Blender renders the views |

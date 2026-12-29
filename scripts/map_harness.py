@@ -256,9 +256,79 @@ def brief(args):
     return result
 
 
+def discover(args):
+    """One coordinator request. Workers receive only the selected metadata."""
+    import mapillary_refs as refs
+    import source_discovery as sources
+
+    guard()
+    if not 12 <= args.radius <= 500:
+        raise ValueError("Choose a radius of 12 to 500 m")
+    if args.block:
+        if args.image:
+            raise ValueError("Use --image with --near")
+        packet = block_targets(args.block)
+        anchors = refs.site_anchors([t["id"] for t in packet["targets"]])
+        if args.only and args.only not in {a[0] for a in anchors}:
+            raise ValueError("The selected site is outside this block")
+    else:
+        if args.only:
+            raise ValueError("Use --only with --block")
+        if args.image and not re.fullmatch(r"[1-9][0-9]{0,19}", args.image):
+            raise ValueError("Use a numeric Mapillary image ID")
+        lat, lon = args.near
+        if not (6 < lat < 11 and -84 < lon < -76):
+            raise ValueError("Expected coordinates in Panama")
+        refs.tiles(refs.bounds(lon, lat, args.radius))
+        packet = None
+        anchors = [("near", "Point", lat, lon)]
+
+    osm = sources.osm_records(ROOT, packet, anchors, args.radius)
+    guard()
+    if refs.mapillary_token():
+        cameras, tiles = coverage(anchors, args.radius, args.image, refresh=args.refresh)
+    else:
+        cameras = {a[0]: {"status": "unconfigured", "subject_verified": False} for a in anchors}
+        tiles = {"requests": 0}
+    files, commons = sources.commons_records(ROOT, anchors, args.radius, args.refresh,
+                                             read_cache, save_cache, guard)
+    guard()
+    rows = {}
+    for key, *_ in anchors:
+        if args.only and key != args.only:
+            continue
+        revisions = sources.registered_commons(ROOT, key)
+        camera = cameras[key]
+        leads = (camera.get("match") if args.image else camera.get("pKeys"))
+        rows[key] = {
+            "openstreetmap": osm[key],
+            "commons": {"nearby": files[key], "registered_oldids": revisions},
+            "mapillary": camera,
+            "geometry": "review" if any(osm[key].values()) else "hold",
+            "visual": "review" if files[key] or revisions or leads else "hold",
+        }
+    result = {"radius_m": args.radius, "clearance": "discovery only",
+              "credits": "© OpenStreetMap contributors (ODbL 1.0) · Wikimedia Commons · © Mapillary",
+              "sources": {"openstreetmap": {"sha256": sources.OSM_SHA, "requests": 0},
+                          "commons": commons, "mapillary": tiles}, "sites": rows}
+    if packet:
+        result["audit"] = packet["audit"]
+        if not args.only:
+            result["unmatched_osm"] = packet["unmatched_osm"]
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="action", required=True)
+    search = modes.add_parser("discover", help="Search only OpenStreetMap, Commons and Mapillary")
+    scope = search.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--block", help="Name of a skyline audit")
+    scope.add_argument("--near", nargs=2, type=float, metavar=("LAT", "LON"))
+    search.add_argument("--only", help="Return one target from the shared block search")
+    search.add_argument("--radius", type=int, default=85)
+    search.add_argument("--image", help="Check a specific Mapillary image ID near a point")
+    search.add_argument("--refresh", action="store_true", help="Bypass both metadata caches")
     screen = modes.add_parser("brief", help="Prepare one small handoff, without launching agents")
     target = screen.add_mutually_exclusive_group(required=True)
     target.add_argument("--block", help="Name of a skyline audit, offline by default")
@@ -275,10 +345,10 @@ def main():
     modes.add_parser("release", help="Check sources, run the full suite once and build")
     args = parser.parse_args()
     try:
-        if args.action != "brief":
+        if args.action in ("quick", "release"):
             run_checks(args.block if args.action == "quick" else None)
             return
-        result = brief(args)
+        result = discover(args) if args.action == "discover" else brief(args)
     except ModuleNotFoundError:
         parser.error("Mapillary screening needs the optional environment in MAPILLARY.md")
     except (OSError, KeyError, TypeError, AttributeError, UnicodeError, json.JSONDecodeError):
@@ -286,6 +356,14 @@ def main():
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
+    if args.action == "discover":
+        if result["sources"]["commons"].get("status") == "unavailable" or any(
+            row["mapillary"]["status"] in ("unconfigured", "incomplete")
+            or (args.image and not row["mapillary"].get("match"))
+            for row in result["sites"].values()
+        ):
+            raise SystemExit(2)
+        return
     if "coverage" in result and not complete(result["coverage"]):
         raise SystemExit(2)
     if args.probe and not result["tiles"]["graph"].get("matched"):

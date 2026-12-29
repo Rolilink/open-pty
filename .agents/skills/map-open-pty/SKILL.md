@@ -27,6 +27,12 @@ existing review process. Only publish or post a claim with authorization.
 - For an evidence-only task, use the report below. Stop there if the issue
   only asks for research. Never fill an evidence gap with invented detail.
 
+Run [automatic discovery](../../../MAPILLARY.md#automatic-discovery) once
+per block or point. Only the harness searches OpenStreetMap, Wikimedia
+Commons and Mapillary. Give workers the resulting site brief. Review
+the returned records directly. If evidence is missing, hold the claim.
+Never start a manual search or add a different provider.
+
 ## 2. Clear each input before using it
 
 Apply these rules to visual research as well as tracing, textures, imports
@@ -135,7 +141,7 @@ visual review. A person can fill any role. No model provider, local
 accelerator or parallel workers are required for a block brief.
 
 For a block with an existing audit, prepare a shared brief with the
-[one-shot harness](../../../MAPILLARY.md#keep-one-block-in-scope). Use
+[discovery command](../../../MAPILLARY.md#automatic-discovery). Use
 `--near` for new sites. Review the full list of unmatched footprints.
 Give each short-lived worker the issue, one target, verified references,
 allowed files, a check and a stopping point. Keep one owner for shared
