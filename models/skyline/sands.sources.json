@@ -1,0 +1,67 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "The Sands Apartments & Mall · w1285239577 v3",
+    "date": "2024-10-27",
+    "url": "https://www.openstreetmap.org/way/1285239577/history/3",
+    "modifications": "Projected the parent outline, replaced its ordinary extrusion, and used mapped levels at an estimated 3.2 m each."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "The Sands Apartments & Mall · 38 levels · w1285239578 v4",
+    "date": "2024-10-27",
+    "url": "https://www.openstreetmap.org/way/1285239578/history/4",
+    "modifications": "Projected the mapped part to the local building frame. Its level count includes the podium."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "The Sands Apartments & Mall · 8 levels · w1309931598 v1",
+    "date": "2024-08-22",
+    "url": "https://www.openstreetmap.org/way/1309931598/history/1",
+    "modifications": "Projected the mapped part to the local building frame. Its level count includes the podium."
+  },
+  {
+    "title": "Mercado de Mariscos de la Ciudad de Panamá.jpg",
+    "creator": "Virpana",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Mercado_de_Mariscos_de_la_Ciudad_de_Panam%C3%A1.jpg&oldid=1285449685",
+    "date": "2025-10-26",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "Mercado de Mariscos de la Ciudad de Panamá.jpg by Virpana, 26 October 2025, via Wikimedia Commons. CC0 1.0.",
+    "shareAlike": "CC0 has no attribution or share-alike requirement. Credit retained for provenance.",
+    "fileVersion": "Commons 1285449685, original JPEG uploaded 2025-11-02",
+    "sha1": "94ded823ab38b2ca2778142626251da7007e1eb2",
+    "sha256": "a761dbc964ba86d00d5a59c862518a5052b65aa9b745617c4f691d655cb71ca6",
+    "verified": true,
+    "modifications": "Compared the broad light window grid, corner balcony stacks and darker roof band. Likely visual identification using the mapped skyline order. No image embedded, traced or distributed. Lower floors were obscured.",
+    "verification": "The linked Commons revision declares the uploader’s own work with the self CC0 grant. Author, user and CC0 metadata agree. Checked the original JPEG against Commons SHA-1 and recorded its SHA-256."
+  }
+]

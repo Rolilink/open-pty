@@ -425,3 +425,28 @@ The illustrative sea is fixed at −1.4 m in the web and Godot samples.
 The fixed water, smoothed surface, roadway profile and clearance checks
 support visual inspection only. Cables, trusses and structural surveys
 are outside the scope of these meshes. See [source records](SOURCES.md#checkpoint-28).
+
+## Checkpoint 29
+
+Calidonia Oeste keeps the existing EGM2008 relief and all surrounding
+road, bridge and water profiles. The filtered Copernicus GLO-30 surface
+is an estimate of local ground. The [street plan](models/skyline/balboaoeste.plan.json)
+includes source raster hashes, grid hash, full notices and the sampling
+method. Heights below use metres and the same vertical datum throughout.
+
+| Site | Ground range | Model base | Plinth top | Estimated height above base |
+| --- | ---: | ---: | ---: | ---: |
+| Balboa Office Center | 3.275–4.038 | 3.27 | 4.13 | 128 |
+| The Sands | 4.450–4.807 | 4.44 | 4.95 | 121.6 |
+
+The foundations absorb these small slopes. The [tests](scripts/oeste.test.js)
+check outline vertices, internal grid nodes and intersections with the
+50 m grid edges and diagonals. Horizontal rays check wall contact near
+grade at intervals of at most one metre for all three detail levels.
+
+The pavement follows the existing surface. Its 3.15734 m placement
+is the lowest mesh elevation. The 5.92098 m vertical span includes
+changes in grade, buried edges and lamp tops. The two short connections
+ease into the model landings. Their lengths and elevations are [design
+estimates](models/skyline/balboaoeste.md). Neither the terrain nor
+these paths are surveyed.

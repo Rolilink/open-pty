@@ -1,0 +1,183 @@
+{
+  "id": "balboaoeste",
+  "title": "Avenida Balboa · Calle 27 Este a la vía de servicio junto a Avenida Haití",
+  "base": [
+    -1779,
+    833
+  ],
+  "projection": {
+    "datum": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Project x east, z south in metres. Blender X east, Y north, Z up from minimum mesh elevation. No rotation.",
+    "anchorLatLon": [
+      8.9624684225,
+      -79.5361775805
+    ]
+  },
+  "credit": "© OpenStreetMap contributors, ODbL 1.0. Geofabrik Panama, 2026-12-26.",
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "https://www.openstreetmap.org/copyright",
+    "changes": "Selected versioned features from the supplied extract and two matching building parents plus the Sands podium. Projected to metres and rounded. Retain attribution on produced works and make adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "terrain": {
+    "product": "Copernicus WorldDEM-30 GLO-30 DSM, COP-DEM-GLO-30-F",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "releasedGridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "processing": "Smoothed, resampled and locally adjusted 50 m decimetre ground estimate from a surface model. Use released viewer terrain with native pads and foundation grading, no local corridor cuts or new terrain edits. Sample 5 m lattice, SW to NE diagonal, linear interpolation per triangle. Sample each paving vertex independently. No surveyed kerb or building height used."
+  },
+  "features": {
+    "w1309931598": {"v": 1, "date": "2024-08-22", "t": {"building:levels": "8", "building:part": "yes"}, "p": [[-1898.3163, 930.6079], [-1872.3861, 965.414], [-1867.9215, 971.4086], [-1813.8617, 881.6559], [-1823.6817, 877.7848], [-1898.3163, 930.6079]]},
+    "w265170931": {"v": 28, "date": "2026-12-06", "t": {"alt_name": "Avenida 6ta Sur", "highway": "secondary", "lanes": "3", "name": "Avenida Balboa", "oneway": "yes", "surface": "asphalt"}, "p": [[-1541.8473, 426.4775], [-1580.5887, 490.5044], [-1614.7224, 554.9295], [-1652.1772, 621.9979], [-1688.4223, 686.799], [-1725.4702, 753.2702], [-1760.3517, 816.2243], [-1766.8948, 827.6605], [-1797.1907, 882.2752], [-1812.641, 909.3614], [-1857.5296, 989.2596], [-1885.7581, 1039.4946], [-1910.3797, 1085.0954], [-1912.1832, 1088.4355], [-1931.9552, 1124.1928]]},
+    "w28878268": {"v": 18, "date": "2024-03-11", "t": {"highway": "residential", "name": "Calle 27 Este", "oneway": "yes", "surface": "concrete"}, "p": [[-1688.4223, 686.799], [-1789.8669, 630.4589], [-1798.1914, 624.9067], [-1904.1446, 564.8614], [-2010.1528, 503.8207]]},
+    "w28878300": {"v": 19, "date": "2024-10-10", "t": {"highway": "tertiary", "lanes": "1", "name": "Calle 26 Este", "oneway": "yes", "surface": "concrete"}, "p": [[-2047.8605, 565.3923], [-1947.9115, 624.597], [-1940.8076, 628.7999], [-1834.8984, 689.5088], [-1826.4859, 694.4084], [-1725.4702, 753.2702]]},
+    "w28878302": {"v": 25, "date": "2024-10-22", "t": {"highway": "residential", "name": "Calle 25 Este", "oneway": "yes", "surface": "asphalt"}, "p": [[-1760.3517, 816.2243], [-1808.0774, 789.105], [-1863.7207, 758.3358], [-1872.2432, 753.1154], [-1902.825, 736.7354], [-1965.0113, 699.2638], [-1976.3159, 692.9816], [-1985.0473, 688.1373], [-2020.8086, 667.8531], [-2065.1253, 643.6757], [-2072.9879, 643.0453], [-2133.9096, 634.6728], [-2166.8667, 628.8883], [-2212.668, 620.8477], [-2240.0498, 616.1361]]},
+    "w563396145": {"v": 6, "date": "2026-10-23", "t": {"highway": "residential", "lanes": "2", "name": "Calle 24A Este", "oneway": "yes", "surface": "asphalt"}, "p": [[-1797.1907, 882.2752], [-1822.912, 868.3285], [-1905.6841, 820.9138]]},
+    "w1590484269": {"v": 1, "date": "2026-12-06", "t": {"highway": "service"}, "p": [[-1857.5296, 989.2596], [-1875.0143, 968.0684], [-1881.8653, 961.6425], [-1888.9691, 957.4618]]},
+    "w384052610": {"v": 3, "date": "2020-07-08", "t": {"highway": "residential", "name": "Avenida Haití", "oneway": "no", "surface": "asphalt"}, "p": [[-1952.0792, 959.4526], [-1822.912, 868.3285]]},
+    "w300746748": {"v": 2, "date": "2019-06-06", "t": {"highway": "footway"}, "p": [[-1771.0295, 825.3268], [-1766.8948, 827.6605], [-1752.6321, 834.3076], [-1745.2533, 838.2118], [-1743.1529, 843.9741], [-1742.3171, 851.2848], [-1742.6361, 863.1302], [-1741.5914, 865.9173], [-1736.093, 869.8326]]},
+    "n3048489220": {"v": 6, "date": "2024-10-01", "t": {"highway": "crossing"}, "p": [-1766.8948, 827.6605]},
+    "n6545724489": {"v": 1, "date": "2019-06-13", "t": {"natural": "tree"}, "p": [-1780.9376, 842.3925]},
+    "w697814232": {"v": 3, "date": "2024-10-27", "t": {"landuse": "brownfield"}, "p": [[-1791.4834, 705.3689], [-1777.3086, 680.4948], [-1752.874, 694.2314], [-1724.2936, 710.3017], [-1719.8399, 712.8124], [-1714.0996, 716.0419], [-1727.6585, 739.8433], [-1731.7273, 741.4912], [-1792.5611, 707.2713], [-1791.4834, 705.3689]]},
+    "w697813629": {"v": 6, "date": "2026-10-23", "t": {"amenity": "parking", "barrier": "fence"}, "p": [[-1752.1482, 781.8716], [-1764.2996, 804.2684], [-1767.0157, 804.9651], [-1804.9873, 783.3205], [-1852.9879, 755.9578], [-1825.1443, 705.5348], [-1750.5977, 748.0388], [-1765.6302, 774.2181], [-1752.1482, 781.8716]]},
+    "w1571162013": {"v": 1, "date": "2026-10-23", "t": {"barrier": "fence"}, "p": [[-1872.5841, 794.2368], [-1884.9773, 816.1358], [-1800.1378, 866.581], [-1773.9107, 821.865], [-1816.204, 796.283]]},
+    "w697813627": {"v": 4, "date": "2024-05-21", "t": {"landuse": "grass"}, "p": [[-1800.1378, 866.581], [-1884.9773, 816.1358], [-1872.5841, 794.2368], [-1829.334, 818.9562], [-1816.204, 796.283], [-1773.9107, 821.865], [-1800.1378, 866.581]]},
+    "w179079749": {"v": 7, "date": "2026-03-04", "t": {"addr:street": "Avenida Balboa", "building": "yes", "building:levels": "2", "name": "Luxes Iluminación S.A."}, "p": [[-1739.447, 754.5532], [-1754.1276, 780.4228], [-1764.0796, 774.8595], [-1749.399, 748.9789], [-1739.447, 754.5532]]},
+    "w383708460": {"v": 4, "date": "2024-10-27", "t": {"addr:street": "Calle 27e", "building": "commercial", "building:levels": "40", "name": "Balboa Office Center"}, "p": [[-1719.8399, 712.8124], [-1718.0144, 709.605], [-1706.5999, 689.5641], [-1760.0988, 659.4806], [-1764.0466, 657.2575], [-1777.3086, 680.4948], [-1752.874, 694.2314], [-1724.2936, 710.3017], [-1719.8399, 712.8124]]},
+    "w1285239577": {"v": 3, "date": "2024-10-27", "t": {"building": "apartments", "building:levels": "38", "layer": "1", "name": "The Sands Apartments & Mall"}, "p": [[-1898.3163, 930.6079], [-1872.3861, 965.414], [-1867.9215, 971.4086], [-1863.5448, 964.3191], [-1813.8617, 881.6559], [-1823.6817, 877.7848], [-1894.8964, 928.1747], [-1898.3163, 930.6079]]}
+  },
+  "roadRendering": {
+    "method": "Widths and lifts in metres from city and street code, independent of OSM lane count. Simplify at 0.35 m and round to centimetres. Vertex indices below use zero-based original ways, junction first for side roads.",
+    "avenueSegments": [
+      [
+        2,
+        8
+      ],
+      [
+        8,
+        11
+      ]
+    ],
+    "sideSegments": {
+      "w28878268": [
+        0,
+        1
+      ],
+      "w28878300": [
+        5,
+        3
+      ],
+      "w28878302": [
+        0,
+        2
+      ],
+      "w563396145": [
+        0,
+        1
+      ],
+      "w1590484269": [
+        0,
+        1
+      ]
+    },
+    "widthM": {
+      "secondary": 10,
+      "residential": 7,
+      "tertiary": 9,
+      "service": 4,
+      "footway": 2
+    },
+    "liftM": "0.32 + 0.015 × width. Shoulders 0.08 lower, extending 0.68 on Balboa and 1 on residential and tertiary streets."
+  },
+  "design": {
+    "scope": "Four inland runs and two short approaches. Keep w300746748 approach clear at n3048489220. Recess around n6545724489. The two approaches end at model landing edges.",
+    "estimates": "Original paving layout, widths, kerb returns, ramps, tactile tiles, drainage, lights, bollards and planted containers. All furniture locations and dimensions are artistic estimates. Both connections are illustrative. No mapped entrance or public access is inferred. No crossing paint, sign or tower modelled.",
+    "heights": "No tagged or published sidewalk heights. Estimated upper paving 0.61 m above rendered ground at kerb, falling inland by 1% relative to terrain. End landings respond to side street lift."
+  },
+  "gradeProfile": {
+    "reference": "From Calle 27 Este toward the stub. Equal station intervals along each run at 7 m inland, including skewed landings. Rows are project x, z and estimated ground metres EGM2008 before paving lift.",
+    "samples": [
+      [[-1696.1095, 686.5652, 3.3181], [-1704.3745, 701.3924, 3.2346], [-1712.6394, 716.2196, 3.3374], [-1720.9043, 731.0468, 3.4103], [-1729.1693, 745.8741, 3.4832]],
+      [[-1733.5793, 753.7856, 3.5827], [-1741.364, 767.7513, 3.8748], [-1749.1486, 781.717, 4.167], [-1756.9333, 795.6826, 4.3898], [-1764.718, 809.6483, 4.4883]],
+      [[-1768.2236, 815.9373, 4.5093], [-1776.5741, 830.9181, 4.5768], [-1784.9247, 845.8989, 4.6534], [-1793.2752, 860.8798, 4.6648], [-1801.6258, 875.8606, 4.6548]],
+      [[-1805.0759, 882.0163, 4.6563], [-1819.1086, 906.9241, 4.6349], [-1833.1413, 931.8319, 4.5416], [-1847.174, 956.7396, 4.4674], [-1861.2067, 981.6474, 4.3958]]
+    ]
+  },
+  "approachNotes": "Estimated model contacts only. Project coordinates [x east, z south, elevation m EGM2008]. Centerline rows prepend horizontal metres from the sidewalk. Edge endpoints follow the indexed footprint segment. Use the centerline for vertical ray checks. The first and last 3.5% ease the slope. No access or regulatory claim.",
+  "approaches": {
+    "officecenter": {
+      "parent": "w383708460",
+      "contactFootprint": "w383708460",
+      "edgeIndices": [1, 2],
+      "modelOriginXZ": [-1741.949, 685.032],
+      "modelBaseM": 3.27,
+      "localLandingM": 0.18,
+      "axisBasis": "Office stairs centred on second shop bay at 0.64 m setback. Meet the outer lip of the 0.36 m deep first landing.",
+      "widthM": 2.8,
+      "runLengthM": 4.9023178,
+      "sideLengthsM": [4.9152231, 4.8894125],
+      "walkCenter": [-1708.20659, 702.2904118, 3.825982],
+      "thresholdCenter": [-1712.4664179, 699.8641832, 3.45],
+      "walkEdge": [[-1708.8882565, 703.5133171, 3.8374095], [-1707.5249235, 701.0675065, 3.8164862]],
+      "thresholdEdge": [[-1713.1592984, 701.0807014, 3.45], [-1711.7735375, 698.6476649, 3.45]],
+      "centerline": [
+        [0.0, -1708.20659, 702.2904118, 3.825982],
+        [0.1715811, -1708.355684, 702.2054938, 3.8191637],
+        [1.2255794, -1709.271547, 701.6838547, 3.7353957],
+        [2.4511589, -1710.336504, 701.0772975, 3.637991],
+        [3.6767383, -1711.4014609, 700.4707403, 3.5405863],
+        [4.7307367, -1712.317324, 699.9491012, 3.4568183],
+        [4.9023178, -1712.4664179, 699.8641832, 3.45]
+      ]
+    },
+    "sands": {
+      "parent": "w1285239577",
+      "contactFootprint": "w1309931598",
+      "edgeIndices": [2, 3],
+      "modelOriginXZ": [-1857.945, 923.525],
+      "modelBaseM": 4.44,
+      "localLandingM": 0.51,
+      "axisBasis": "Gallery bay 6 of 18 on shop line set back 4.35 m. Project to the podium lip, about 0.065 m inside the parent.",
+      "widthM": 3.2,
+      "runLengthM": 6.509326,
+      "sideLengthsM": [6.5558361, 6.462816],
+      "walkCenter": [-1843.7126725, 943.8319807, 5.0710947],
+      "thresholdCenter": [-1849.2886595, 940.4734551, 4.95],
+      "walkEdge": [[-1844.4983608, 945.226562, 5.067004], [-1842.9269841, 942.4373994, 5.0759835]],
+      "thresholdEdge": [[-1850.114189, 941.8440393, 4.95], [-1848.4631299, 939.1028709, 4.95]],
+      "centerline": [
+        [0.0, -1843.7126725, 943.8319807, 5.0710947],
+        [0.2278264, -1843.907832, 943.7144323, 5.0688986],
+        [1.6273315, -1845.1066692, 942.9923493, 5.041919],
+        [3.254663, -1846.500666, 942.1527179, 5.0105473],
+        [4.8819945, -1847.8946627, 941.3130865, 4.9791757],
+        [6.2814996, -1849.0934999, 940.5910035, 4.952196],
+        [6.509326, -1849.2886595, 940.4734551, 4.95]
+      ]
+    }
+  }
+}
