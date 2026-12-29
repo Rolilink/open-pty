@@ -29,6 +29,13 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calle 30 to Calle 31 Este** on Avenida Balboa opens at `/#C1-h2o`.
+See how the narrower tower rises behind the open terrace. Follow the
+[street around the block](models/skyline/treinta.md) at `/#street-paseotreinta`
+and look into the notch behind Edificio Daniela at `/#C1-daniela`.
+The two heights are estimates from mapped levels. Godot stops 25–30
+show each site from above and at street level.
+
 **Western Cinta Costera** in Calidonia starts at `/#C1-cintasur`.
 Visit the [gazebo, training centre and pedestrian crossing](models/skyline/cintasur.md).
 Compare the view from the deck at `/#street-cinta-puente-sur` with the
@@ -154,7 +161,7 @@ npm run godot
 ```
 
 Open the printed project file in Godot 4.7 and press F5. Use the arrows
-for 24 viewpoints and Space to compare detail levels. The sample opens
+for 30 viewpoints and Space to compare detail levels. The sample opens
 in Marañón. Four adjoining 2 km blocks include terrain, roads and buildings
 around Calidonia and Avenida Balboa. Other blocks have their
 surrounding streets in the web viewer only. The cut edges and simplified

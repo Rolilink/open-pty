@@ -145,3 +145,27 @@ of 18.3, 13.9 and 57.8 m respectively. The last predates the training
 centre's OSM `start_date` of 29 November 2024. None was used for visual
 detail. For the two previously verified street images and their limited
 use, see [the original credits](SOURCES.md#visual-references-for-the-waterfront).
+
+## H2O and Edificio Daniela
+
+On 29 December 2026 at 06:54 UTC the 50 m San Felipe control found the
+known frame among 543 capture IDs in 18 sequences. The following 85 m
+searches overlap. Each row counts unique IDs within that search, then
+narrows them using the camera-direction screen above.
+
+| Target | IDs | Sequences | Candidate IDs | Candidate sequences |
+| --- | ---: | ---: | ---: | ---: |
+| H2O tower · w1309528488 | 897 | 54 | 306 | 47 |
+| H2O base · w1309931599 | 833 | 55 | 321 | 47 |
+| Edificio Daniela · w1093272146 | 863 | 59 | 235 | 34 |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9660167 -79.5344380 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9659752 -79.5343935 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9662828 -79.5345709 --radius 85 --facing --examples 3
+```
+
+The nearest candidates included panoramas 829709045348824 for H2O and
+462702992787269 for Daniela, both dated 6 January 2024. These are search
+leads only. Neither the subject nor the individual grant was confirmed.
+No Mapillary imagery was used for [this block](SOURCES.md#checkpoint-32).

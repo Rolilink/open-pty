@@ -1,0 +1,245 @@
+{
+  "projection": {
+    "datum": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52, 8.97],
+    "metresPerDegree": [109967, 110601],
+    "axes": "Project x east, z south in metres. Blender X east, Y north, Z up from minimum mesh elevation. No rotation.",
+    "anchorLatLon": [8.9661121509, -79.5343679467]
+  },
+  "credit": "© OpenStreetMap contributors, ODbL 1.0. Geofabrik Panama, 2026-12-26.",
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "https://www.openstreetmap.org/copyright",
+    "changes": "Selected indexed segments and matching footprint rings from the verified extract, projected to the project grid. Retain attribution on produced works and make adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "terrain": {
+    "product": "Copernicus WorldDEM-30 GLO-30 DSM, COP-DEM-GLO-30-F",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "releasedGridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "processing": "Smoothed, resampled and locally adjusted 50 m decimetre ground estimate derived from a DSM. Sample the released demo evaluator with native pads and no new corridor cuts over a local 1 m lattice, interpolating across the SW to NE diagonal. Surface and buried skirt follow that estimate. Elevations are metres EGM2008."
+  },
+  "id": "paseotreinta",
+  "title": "Paseo Treinta · Avenida Balboa y Calle 31 Este",
+  "package": "C1 · #18",
+  "base": [-1580, 430],
+  "evidence": {
+    "models/skyline/treinta.plan.json": "7b1100086d0d5d7ffdbb976f9777c783bfaaf4d19e5ce9ca4875a292b711cde7"
+  },
+  "features": {
+    "w265170931": {
+      "v": 28,
+      "date": "2026-12-06",
+      "tags": {
+        "alt_name": "Avenida 6ta Sur",
+        "highway": "secondary",
+        "lanes": "3",
+        "maxspeed": "60",
+        "name": "Avenida Balboa",
+        "oneway": "yes",
+        "ref": "1",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "indices": [0, 1],
+      "p": [
+        [-1541.8473, 426.4775],
+        [-1580.5887, 490.5044]
+      ],
+      "url": "https://www.openstreetmap.org/way/265170931/history/28"
+    },
+    "w380227012": {
+      "v": 15,
+      "date": "2026-11-30",
+      "tags": {
+        "highway": "residential",
+        "name": "Calle 31 Este",
+        "oneway": "yes",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "indices": [0, 1],
+      "p": [
+        [-1541.8473, 426.4775],
+        [-1639.344, 369.4737]
+      ],
+      "url": "https://www.openstreetmap.org/way/380227012/history/15"
+    },
+    "w28878254": {
+      "v": 16,
+      "date": "2026-11-28",
+      "tags": {
+        "highway": "residential",
+        "name": "Calle 30 Este",
+        "oneway": "yes",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "indices": [9, 10],
+      "p": [
+        [-1677.9755, 434.4739],
+        [-1580.5887, 490.5044]
+      ],
+      "url": "https://www.openstreetmap.org/way/28878254/history/16"
+    },
+    "w1422723353": {
+      "v": 1,
+      "date": "2025-08-16",
+      "tags": {
+        "alt_name": "Avenida 6ta Sur",
+        "highway": "secondary",
+        "lanes": "3",
+        "maxspeed": "60",
+        "name": "Avenida Balboa",
+        "oneway": "yes",
+        "ref": "1",
+        "source": "Yahoo",
+        "surface": "asphalt"
+      },
+      "indices": [9, 10],
+      "p": [
+        [-1534.3696, 415.904],
+        [-1541.8473, 426.4775]
+      ],
+      "url": "https://www.openstreetmap.org/way/1422723353/history/1"
+    },
+    "w264349667": {
+      "v": 7,
+      "date": "2023-12-08",
+      "tags": {
+        "highway": "footway",
+        "source": "survey"
+      },
+      "indices": [0, 1,
+        2],
+      "p": [
+        [-1537.9105, 413.2717],
+        [-1534.3696, 415.904],
+        [-1523.021, 426.8977]
+      ],
+      "url": "https://www.openstreetmap.org/way/264349667/history/7"
+    },
+    "w1309931599": {
+      "v": 2,
+      "date": "2024-10-27",
+      "tags": {
+        "building:levels": "6",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1611.4234, 463.5399],
+        [-1609.7629, 460.6089],
+        [-1596.127, 436.5421],
+        [-1581.8313, 411.303],
+        [-1554.1856, 426.765],
+        [-1583.7887, 478.9908],
+        [-1611.4234, 463.5399]
+      ],
+      "url": "https://www.openstreetmap.org/way/1309931599/history/2"
+    },
+    "w1093272146": {
+      "v": 2,
+      "date": "2024-10-27",
+      "tags": {
+        "building": "residential",
+        "building:levels": "4",
+        "name": "Edificio Daniela"
+      },
+      "p": [
+        [-1611.3135, 392.357],
+        [-1581.9193, 408.8366],
+        [-1594.7964, 431.4877],
+        [-1605.6062, 425.4267],
+        [-1601.2075, 417.6847],
+        [-1609.4, 413.0947],
+        [-1613.7657, 420.7704],
+        [-1622.794, 415.716],
+        [-1619.594, 410.0643],
+        [-1620.9466, 409.3122],
+        [-1611.3135, 392.357]
+      ],
+      "url": "https://www.openstreetmap.org/way/1093272146/history/2"
+    },
+    "w1328644314": {
+      "v": 1,
+      "date": "2024-10-27",
+      "tags": {
+        "building": "yes",
+        "building:levels": "2"
+      },
+      "p": [
+        [-1624.5865, 452.2585],
+        [-1610.8626, 428.236],
+        [-1596.127, 436.5421],
+        [-1609.7629, 460.6089],
+        [-1624.5865, 452.2585]
+      ],
+      "url": "https://www.openstreetmap.org/way/1328644314/history/1"
+    },
+    "w1328644315": {
+      "v": 1,
+      "date": "2024-10-27",
+      "tags": {
+        "building": "yes",
+        "building:levels": "1"
+      },
+      "p": [
+        [-1641.3784, 442.7911],
+        [-1624.5865, 452.2585],
+        [-1610.8626, 428.236],
+        [-1627.6436, 418.7575],
+        [-1641.3784, 442.7911]
+      ],
+      "url": "https://www.openstreetmap.org/way/1328644315/history/1"
+    }
+  },
+  "design": {
+    "scope": "Inland Balboa and south Calle 31 only, with a shared mitre. Calle 30, the opposite Balboa approach and the crossing footway are clearance controls. The Calle 31 end passes the far Daniela corner.",
+    "roadSection": "Avenida Balboa 10 m, lift 0.47 m, shoulder half-width 5.68 m. Calle 31 Este 7 m, lift 0.425 m, shoulder half-width 4.30 m. Both shoulders are 0.08 m below road top. Calle 30 uses the generic 4.50 m shoulder half-width.",
+    "anchors": {
+      "h2o": {
+        "way": "w1309931599",
+        "indices": [4, 5],
+        "sillM": 5.64,
+        "basis": "4.80 m model base plus 0.84 m",
+        "openingM": 2.6,
+        "centreXZ": [-1568.98715, 452.8779]
+      },
+      "daniela": {
+        "way": "w1093272146",
+        "indices": [0, 1],
+        "sillM": 6.76,
+        "basis": "5.72 m model base plus 1.04 m",
+        "openingM": 1.8,
+        "centreXZ": [-1596.6164, 400.5968]
+      }
+    },
+    "estimates": "Original paving, curb, drainage, lighting and bollard dimensions and positions are estimates. Sills are supplied model anchors. There are no measured sidewalk elevations or widths and no inferred public access. The narrow south frontage at Daniela reflects the clearance between the simulated carriageway and the mapped footprint.",
+    "dimensions": "Balboa curb offset is 5.74 m. Calle 31 curb offset is 4.36 m through station 16, eases to 3.60 m by station 22, stays there through station 78, and returns to 4.36 m at station 81. Stations are metres out from Calle 31 junction n1902485290. Balboa ends at station 67 and Calle 31 at station 81, beyond Daniela’s far side at station 77.19. Minimum slab widths are 2.320 m on Balboa and 1.313 m on Calle 31. The 0.14 m curb leaves 1.173 m at Daniela’s tightest point. All fixtures are on Balboa.",
+    "grading": "Shared mitre with a continuous top. Nominal upper curb lifts above local terrain are 0.56 m and 0.51 m before corner and entrance transitions. Slab bottoms follow the terrain at approximately 0.15 m burial. Sill lips follow the mapped wall offsets with a nominal 12 mm set-back and 4 m longitudinal easing beyond both ends of each opening.",
+    "shoulderAssumption": "Calle 31 uses a 7 m simulated asphalt ribbon and a generic 0.80 m neutral shoulder on each side, per src/west.js and src/geometry.js. The modeled sidewalk deliberately covers up to 0.70 m of the south shoulder. It leaves the asphalt outside the sidewalk and tapers back before the shared mitre and the farther bend. This shoulder is a renderer convention. The OSM line and building outlines control horizontal placement, and the supplied model sills control the entrances. Field widths, grades, curb positions and accessibility have not been surveyed or verified.",
+    "shoulderAudit": "Intersected the emitted road triangles from tileMeshes with named Blender parts and reimported GLB triangles, using both full-precision and centimetre-rounded road axes. Checked vertical separation over all shared triangle projections, including paving joints, curb tops and slab boundary edges. The vertical skirt cuts through the neutral shoulder surface transversely. Minimum asphalt gap is 0.098 m. Paving sits at least 0.033 m above the shoulder across the overlap. The overlap starts at least 8.68 m from the shared mitre along Calle 31, ends at least 32.45 m before the far bend, and covers approximately 42.1 m²."
+  },
+  "originalAdditions": {
+    "creator": "OpenAI Codex for the Open PTY contribution",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "scope": "Newly authored generator code and original paving and street furniture geometry. The OpenStreetMap-derived data, terrain and shared writer retain their respective terms."
+  }
+}
