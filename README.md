@@ -1,5 +1,9 @@
 # Open PTY
 
+**Want to map a street or landmark?** [Choose a zone issue](NEIGHBORHOODS.md),
+[claim a small task](CONTRIBUTING.md) and use the [open-data mapping skill](.agents/skills/map-open-pty/SKILL.md).
+A first source check needs no API key or Blender installation.
+
 Read [contributor rules](AGENTS.md) and [source clearance](SOURCES.md) before using any references. The [adaptive trial](PILOT.md) remains isolated.
 
 See [the six-bucket plan](NEIGHBORHOODS.md), [coverage and work queue](QUEUE.md) and [Mapillary reference guide](MAPILLARY.md).
