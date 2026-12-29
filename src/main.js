@@ -278,6 +278,15 @@ const avenueViews=[
   ['C1-esquina','Junto a Cristo Rey · Dos cubiertas',-1490,-91,48.0208,-9.6888,29.9857,15],
   ['street-esquina','Junto a Cristo Rey · Calle 36',-1487,-82,11.4152,-15.2551,-2.7818],
   ['street-esquina-detail','Junto a Cristo Rey · Esquina',-1506,-100,13.212,-98.7462,-5.4202],
+  ['C1-mundial','Torre Mundial · Cubierta en T',-1077,-296,94.6256,-143.1301,54.4623,28],
+  ['street-mundial','Torre Mundial · Avenida Balboa',-1067,-290,40.5669,26.5651,-20.4384],
+  ['street-mundial-detail','Torre Mundial · Entrada',-1061.5,-287,13.8508,68.1986,-13.5919],
+  ['C1-supreme','Supreme Storage · Vista aérea',-1153,-287,89.8721,106.1645,36.9311,30],
+  ['street-supreme','Supreme Storage · Calle 41',-1146,-287,41.3884,111.8014,-24.3851],
+  ['street-supreme-detail','Supreme Storage · Accesos',-1141,-290,15.2856,47.7263,-13.4554],
+  ['C1-anayansi','Condominio Anayansi · Vista aérea',-1242,-132,83.7496,58.0791,30.8929,25],
+  ['street-anayansi','Condominio Anayansi · Avenida 5a Sur',-1236,-130,41.1681,52.5238,-23.3301],
+  ['street-anayansi-detail','Condominio Anayansi · Balcones',-1235,-129,13.2556,71.5651,-17.3992],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -643,7 +652,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -727,6 +736,9 @@ function inspect(id,immediate=true) {
     if(id==='C1-h2o') deckY=65
     if(id==='C1-miramar') deckY=106
     if(id==='C1-calidonia') return move(x-12,z-6,409,rad(65),rad(71),immediate)
+    // The usual portrait pullback moves inside La Ensenada. Keep
+    // Anayansi's aerial position and fit the roof by widening the lens.
+    if(id==='C1-anayansi') return move(x,z,d,rad(b),rad(pitch),immediate,57)
     if(id==='C1-archivo') return move(x,z,200,rad(32),rad(38),immediate)
     if(id==='C1-loteria') {
       deckY=67

@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Torre Mundial** steps down to a one-level frontage on Avenida
+Balboa. Start with `/#C1-mundial`, then inspect the drive in
+`/#street-mundial-detail`. [Tour the three new buildings](models/skyline/mundial.md)
+in the web viewer or at stops 95–103 in Godot.
+
 **Iglesia Cristo Rey** has an open bell tower, an arched entrance
 and a tiled wing. Visit `/#street-cristorey` and `/#street-cristorey-detail`.
 The [block guide](models/skyline/cristorey.md) covers all four

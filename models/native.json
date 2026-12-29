@@ -1826,5 +1826,105 @@
       "https://www.openstreetmap.org/way/1572458638/history/1",
       "https://www.openstreetmap.org/way/1572458637/history/1"
     ]
+  },
+  {
+    "id": "mundial",
+    "name": "P.H. Torre Mundial",
+    "native": "models/skyline/mundial.blend",
+    "export": "models/skyline/mundial.glb",
+    "generator": "models/skyline/mundial.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97267628683285,
+    "lon": -79.52979384724507,
+    "x": -1077,
+    "z": -296,
+    "groundM": 6.17,
+    "heightM": 47.25,
+    "heightBasis": "Model estimate",
+    "modelNote": "Four mapped sections of 14, 4, 2 and 1 levels. The sloping entrance is a tentative reading of two open street views. Geometry, heights, finishes and door position are estimates within the mapped outlines.",
+    "replaces": [
+      "w386567270"
+    ],
+    "coveredParts": [
+      "w1568657985",
+      "w1568657986",
+      "w1586545397",
+      "w1586545398"
+    ],
+    "foundationDepthM": 0.57,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386567270/history/4",
+      "https://www.openstreetmap.org/way/1568657985/history/1",
+      "https://www.openstreetmap.org/way/1568657986/history/2",
+      "https://www.openstreetmap.org/way/1586545397/history/1",
+      "https://www.openstreetmap.org/way/1586545398/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1303114594599958%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M12S346.jpg&oldid=1316635307",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1471796557189985%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M14S372.jpg&oldid=1313513473",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1495258881467920%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M16S367.jpg&oldid=1316635483",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1061582535792736%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M18S395.jpg&oldid=1316635084",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1747272059494094%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M19S385.jpg&oldid=1316635618",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1102187991897220%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M21S401.jpg&oldid=1316636839"
+    ]
+  },
+  {
+    "id": "supreme",
+    "name": "Supreme Storage",
+    "native": "models/skyline/supreme.blend",
+    "export": "models/skyline/supreme.glb",
+    "generator": "models/skyline/supreme.py",
+    "exportOnlyInSource": [],
+    "lat": 8.972594913246716,
+    "lon": -79.53048496367092,
+    "x": -1153,
+    "z": -287,
+    "groundM": 6.21,
+    "heightM": 51.6,
+    "heightBasis": "Model estimate",
+    "modelNote": "Tall central volume of 15 levels flanked by two narrow five-level strips. Entrance, loading bays, upper floors, colours and height estimated.",
+    "replaces": [
+      "w1315833350"
+    ],
+    "coveredParts": [
+      "w1585273756",
+      "w1585273757",
+      "w1586402648"
+    ],
+    "foundationDepthM": 0.49,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1315833350/history/3",
+      "https://www.openstreetmap.org/way/1585273756/history/1",
+      "https://www.openstreetmap.org/way/1585273757/history/2",
+      "https://www.openstreetmap.org/way/1586402648/history/1"
+    ]
+  },
+  {
+    "id": "anayansi",
+    "name": "Condominio Anayansi",
+    "native": "models/skyline/anayansi.blend",
+    "export": "models/skyline/anayansi.glb",
+    "generator": "models/skyline/anayansi.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971193479263299,
+    "lon": -79.53129429738011,
+    "x": -1242,
+    "z": -132,
+    "groundM": 6.04,
+    "heightM": 42,
+    "heightBasis": "Model estimate",
+    "modelNote": "12 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w386998665"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.4,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386998665/history/2"
+    ]
   }
 ]

@@ -1020,3 +1020,34 @@ are in the church register. No image, texture or artwork is embedded.
 metadata. See the [model notes](models/skyline/cristorey.md#credits)
 for original contributions and [elevation credits](TERRAIN.md#checkpoint-40)
 for the terrain.
+
+## Checkpoint 41
+
+### Torre Mundial, Supreme Storage and Condominio Anayansi
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The Geofabrik [Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies three buildings, seven parts, the service drive and street
+network. [The report](models/skyline/mundial-audit.json) records the
+digest, versions, node membership, projected coordinates and the
+discrepancies at both ends of the front partition. Retain attribution
+on produced works and make public derivative databases or qualifying
+changes available under ODbL.
+
+See the registers for [Torre Mundial](models/skyline/mundial.sources.json),
+[Supreme Storage](models/skyline/supreme.sources.json) and
+[Condominio Anayansi](models/skyline/anayansi.sources.json). Nearby
+road records are grouped by site for convenience. They imply no
+ownership or access rights.
+
+The [six individual Commons records](MAPILLARY.md#checking-the-approach)
+credit [edward](https://www.mapillary.com/app/user/edward) for the
+Mapillary photographs of 27 August 2025 under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+These are visual observations of an approach. The association with
+the tower remains uncertain. The model contains no photograph or
+texture derived from one. Retain credits, licence links, notices and
+change information for reused images and respect share-alike terms
+when distributing adaptations. See the [terrain record](TERRAIN.md#checkpoint-41)
+and [model credits](models/skyline/mundial.md#credits).

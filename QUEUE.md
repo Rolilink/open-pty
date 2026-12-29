@@ -972,3 +972,17 @@ blocks and 94 camera stops. There are still 768 base tiles and 12
 older evidence holds. A [research-only task](models/skyline/cristorey.md#help-with-one-detail)
 is to check the church roof from Calle 37. The two verified
 photographs show nearly the same side.
+
+## Checkpoint 41
+
+The [Balboa and Avenida 5a Sur group](models/skyline/mundial.md)
+adds Torre Mundial, Supreme Storage and Condominio Anayansi to
+[C1](https://github.com/Rolilink/open-pty/issues/18). There are
+three new editable buildings and nine camera positions. The one-way
+drive on Balboa now clears the stepped frontage.
+
+The release has 73 scenes, 65 detail swaps in the four Godot blocks,
+103 cameras and 768 base tiles. Twelve earlier sites remain on hold.
+A [research-only task](models/skyline/mundial.md#help-with-one-detail)
+is to check the probable sloping frontage from across the avenue using
+a second independent open source.

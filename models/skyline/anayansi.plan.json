@@ -1,0 +1,278 @@
+{
+  "id": "anayansi",
+  "title": "Condominio Anayansi",
+  "package": "C1",
+  "base": [
+    -1242,
+    -132
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w386998665",
+  "features": {
+    "w386998665": {
+      "v": 2,
+      "date": "2026-11-27",
+      "t": {
+        "name": "Condominio Anayansi",
+        "building": "apartments",
+        "building:levels": "12",
+        "addr:street": "Avenida 5a Sur"
+      },
+      "p": [
+        [
+          -1228.2214,
+          -139.8107
+        ],
+        [
+          -1242.913,
+          -148.0063
+        ],
+        [
+          -1243.4628,
+          -147.044
+        ],
+        [
+          -1244.7055,
+          -147.7408
+        ],
+        [
+          -1256.7029,
+          -126.4944
+        ],
+        [
+          -1255.4602,
+          -125.8086
+        ],
+        [
+          -1256.0981,
+          -124.6916
+        ],
+        [
+          -1241.3845,
+          -116.485
+        ],
+        [
+          -1238.8442,
+          -120.9864
+        ],
+        [
+          -1237.7116,
+          -120.3671
+        ],
+        [
+          -1229.9589,
+          -134.1037
+        ],
+        [
+          -1231.0806,
+          -134.7341
+        ],
+        [
+          -1228.2214,
+          -139.8107
+        ]
+      ],
+      "nodes": [
+        3903382178,
+        14422452462,
+        3903382179,
+        14422452463,
+        3903382180,
+        3903382181,
+        3903382182,
+        3903382183,
+        3903382184,
+        3903382185,
+        14422452460,
+        14422452461,
+        3903382178
+      ],
+      "url": "https://www.openstreetmap.org/way/386998665/history/2"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected the closed way in node order. Keep adapted databases or qualifying changes available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled and smoothed DSM, estimated ground only. public/relief/heights.bin and grid.json, cutTerrain(makeTerrain(grid, bytes, nativePads()), []), plotHeights on the closed ring. Foundation intersects adjusted surface.",
+    "rangeM": [
+      6.085671,
+      6.437382
+    ],
+    "samplesXZHeightM": [
+      [
+        -1228.2214,
+        -139.8107,
+        6.197527
+      ],
+      [
+        -1242.913,
+        -148.0063,
+        6.422837
+      ],
+      [
+        -1243.4628,
+        -147.044,
+        6.418288
+      ],
+      [
+        -1244.7055,
+        -147.7408,
+        6.437382
+      ],
+      [
+        -1256.7029,
+        -126.4944,
+        6.431895
+      ],
+      [
+        -1255.4602,
+        -125.8086,
+        6.395054
+      ],
+      [
+        -1256.0981,
+        -124.6916,
+        6.398938
+      ],
+      [
+        -1241.3845,
+        -116.485,
+        6.085671
+      ],
+      [
+        -1238.8442,
+        -120.9864,
+        6.107256
+      ],
+      [
+        -1237.7116,
+        -120.3671,
+        6.090014
+      ],
+      [
+        -1229.9589,
+        -134.1037,
+        6.155878
+      ],
+      [
+        -1231.0806,
+        -134.7341,
+        6.173129
+      ]
+    ],
+    "anchorM": 6.250309,
+    "apronXZHeightM": [
+      [
+        -1232.599935,
+        -129.42419,
+        6.133441
+      ],
+      [
+        -1231.690648,
+        -131.035307,
+        6.141166
+      ],
+      [
+        -1230.781362,
+        -132.646424,
+        6.148891
+      ]
+    ],
+    "approachXZHeightM": [
+      [
+        -1231.934493,
+        -131.172929,
+        6.144922
+      ],
+      [
+        -1234.129095,
+        -132.411524,
+        6.178725
+      ],
+      [
+        -1236.045018,
+        -133.492838,
+        6.208236
+      ],
+      [
+        -1236.567543,
+        -133.787742,
+        6.216284
+      ]
+    ],
+    "doorM": 6.216284
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 12,
+    "podiumLevels": 1,
+    "groundM": 6.04,
+    "foundationDepthM": 0.4,
+    "baseBelowMinimumM": 0.045671,
+    "heightM": 42,
+    "podiumHeightM": 4.4,
+    "lobbyHeightM": 4,
+    "pitchM": 3.2,
+    "roofM": 39.6,
+    "parapetM": 1.05,
+    "serviceHeightM": 2.4,
+    "entrance": {
+      "xz": [
+        -1231.6906481179,
+        -131.0353068987
+      ],
+      "inwardXZ": [
+        -0.870874032547,
+        -0.491506276089
+      ],
+      "landingM": 6.44,
+      "doorDepthM": 5.6,
+      "rampRunM": 5,
+      "lipM": 6.17,
+      "estimated": true,
+      "edge": "Avenida 5a Sur, p9–p10",
+      "stationM": 12.25,
+      "widthM": 3.7
+    },
+    "estimates": "Only 12 total levels tagged. Height from model base includes foundation, a single plinth, 11 typical floors and rooftop services. Height, façade, inset balconies, service spine, materials and entrance location are estimates. No survey or public access claim."
+  }
+}

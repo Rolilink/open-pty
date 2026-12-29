@@ -259,7 +259,64 @@ const calidoniaSurfaces=new Map([
   [28878456,0xaaa49a],[28878447,0x686e71]                // Calle 41
 ])
 
+// C1, w1568657988 v1 and facade edge 7 of w386567270 v4.
+// Geofabrik Panama, 26 Dec 2026. © OpenStreetMap contributors, ODbL 1.0.
+// The width and 18 cm setback are paving estimates.
+function mundialDriveway(batch,points,y,ground) {
+  const [fx,fz]=[-1063.8208,-277.3762]
+  const ex=-1053.7148-fx,ez=-294.8844-fz,length=Math.hypot(ex,ez)
+  const clearance=([x,z])=>(ex*(z-fz)-ez*(x-fx))/length-.18
+  const between=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t)
+  const normals=points.slice(1).map(([x,z],i)=>{
+    const [u,v]=points[i],d=Math.hypot(x-u,z-v)
+    return [(v-z)/d,(x-u)/d]
+  })
+  // Share mitered sections at bends and keep the axis as a mesh edge.
+  const rows=points.map(([x,z],i)=>{
+    const [ax,az]=normals[Math.max(0,i-1)]
+    const [bx,bz]=normals[Math.min(i,normals.length-1)]
+    const scale=1+ax*bx+az*bz
+    const edge=w=>[x+w*(ax+bx)/scale,z+w*(az+bz)/scale]
+    return [edge(1.85),[x,z],edge(-2.15)]
+  })
+  // Taper the display lift over the approach. A uniform 38 cm lift
+  // would leave a step next to the estimated 2 cm threshold lip.
+  // Keep the original lift at the two mouths on Avenida Balboa.
+  const vertex=([x,z])=>{
+    const radius=Math.hypot(x-fx-ex/2,z-fz-ez/2)
+    const blend=Math.max(0,Math.min(1,(radius-3.5)/7))
+    return [x,ground(x,z)+.02+(y-.02)*blend,z]
+  }
+  batch.tint(0xf4efe2)
+  for(let i=1;i<rows.length;i++) {
+    const a=rows[i-1],b=rows[i]
+    const count=Math.ceil(Math.hypot(b[1][0]-a[1][0],b[1][1]-a[1][1])/1.5)
+    let prev=a
+    for(let j=1;j<=count;j++) {
+      const next=j===count?b:a.map((p,k)=>between(p,b[k],j/count))
+      for(let side=0;side<2;side++) {
+        const face=[prev[side],next[side],next[side+1],prev[side+1]]
+        // Clip in plan before sampling terrain, including new edge vertices.
+        const clipped=[]
+        for(let k=0;k<face.length;k++) {
+          const p=face[k],q=face[(k+1)%face.length]
+          const u=clearance(p),v=clearance(q)
+          if(u>=0) clipped.push(p)
+          if((u<0 && v>0) || (u>0 && v<0)) clipped.push(between(p,q,u/(u-v)))
+        }
+        const vertices=clipped.map(vertex)
+        for(let k=1;k+1<vertices.length;k++) batch.triangle(vertices[0],vertices[k],vertices[k+1])
+      }
+      prev=next
+    }
+  }
+}
+
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===1568657988) {
+    mundialDriveway(batch,points,y,ground)
+    return true
+  }
   calidoniaFurniture(batch,id,points,ground)
   const avenue=calle41Avenues.get(id)
   if(avenue) {
