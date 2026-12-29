@@ -23,6 +23,13 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Avenida Balboa** opens at `/#C1-avenida`. Inspect [five buildings and
+the pedestrian crossing](models/skyline/balboa.md) from the air or start
+along the sidewalk at `/#street-balboapoint`. The 196 m height of Yacht
+Club comes from OSM. The other four heights use mapped levels.
+See [the source register](SOURCES.md#checkpoint-26) for the scope of
+this replacement and outstanding historical holds.
+
 **Cinta Costera park** opens at `/#C1-cinta-calidonia`. Walk the promenade
 with `/#street-cinta-paseo`, see the monument at `/#street-cinta-balboa`,
 or visit `/#C1-cinta-fuente` and `/#street-cinta-mirador`.

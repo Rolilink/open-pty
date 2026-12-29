@@ -743,3 +743,18 @@ does not cover the entire coast, yacht marina, all Calidonia buildings
 or every named tower facing Avenida Balboa. The park fittings, grade
 transitions and planting infill are estimated. See
 [the 25th source checkpoint](SOURCES.md#checkpoint-25).
+
+### 26 · Calidonia, Avenida Balboa frontage
+
+Start at `/#C1-avenida`. The [street and five buildings](models/skyline/balboa.md)
+face the park near Calles 38 to 41. The 13 added views include an aerial
+overview and six matched pedestrian and exterior stops. The two older
+Yacht Club links remain available. The current viewer inventory includes
+39 Blender scenes, of which 27 have individual registers and 12 are
+on evidence hold. The historical viewer totals 75 landmarks.
+
+The new PR visuals show only the verified set plus mapped context.
+Yacht Club has new geometry and an independent source record.
+Its predecessor remains on hold. The next stretch south includes
+Destiny and Element, then the office and apartment towers around
+Calle 27 Este. Further visual research and clearance are required there.

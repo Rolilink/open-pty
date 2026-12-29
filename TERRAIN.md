@@ -356,3 +356,23 @@ a narrow strip beside w834011716. Only that apron may extend to −1.58 m,
 use the edited terrain. The [scene guide](models/skyline/cinta.md) records
 the four crossing heights, ramp grades and minimum clearance above the
 modeled pavement and markings.
+
+## Avenida Balboa frontage · checkpoint 26
+
+The northern Calidonia buildings keep the park's established grades.
+The estimated Yacht Club datum of 6.03 m agrees with the unadjusted
+ground sample of 6.0333 m at the projected centroid. The existing
+88 m flat radius and 130 m blend limit remain, centred on the current
+OSM projection. The office next door, Sky Residences and Balboa Point
+meet the same datum. La Ensenada uses its lower local ground estimate
+of 5.75 m. These are estimates on EGM2008, separate from building height.
+
+[Local foundations](src/foundations.js) use each mapped perimeter
+with 8 m of level margin and a 17 m taper, or 21 m at La Ensenada.
+The profile uses the existing 5 m triangulation inside the selected
+50 m cells. The source DSM, samples, coast and bridge geometry remain
+unchanged. [Continuity tests](scripts/balboa.test.js) check each plot,
+the 50 m boundaries on and around the block, street slopes and all
+three park-side landing seams. [The GLB checks](scripts/east.test.js)
+limit below-grade sidewalk returns to 0.63 m. The independent pavement
+model uses the same sampler as the five adjacent park sections.

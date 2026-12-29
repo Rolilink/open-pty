@@ -1,0 +1,69 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Torre Miramar · parent · w386567271 v2",
+    "date": "2026-10-29",
+    "url": "https://www.openstreetmap.org/way/386567271/history/2",
+    "modifications": "Projected the mapped plan and used its level count. Heights and architectural detail are estimates."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Torre Miramar · street volume · w1573432470 v1",
+    "date": "2026-10-29",
+    "url": "https://www.openstreetmap.org/way/1573432470/history/1",
+    "modifications": "Projected the mapped plan and used its level count. Heights and architectural detail are estimates."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Torre Miramar · rear volume · w1573432471 v1",
+    "date": "2026-10-29",
+    "url": "https://www.openstreetmap.org/way/1573432471/history/1",
+    "modifications": "Projected the mapped plan and used its level count. Heights and architectural detail are estimates."
+  },
+  {
+    "title": "File:Panama City financial district.jpg",
+    "creator": "Dronepicr",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Panama_City_financial_district.jpg",
+    "date": "2016-04-11",
+    "dateBasis": "Original Commons upload. Date taken per author 2016-03-22.",
+    "fileVersion": "2016-04-11T19:29:46Z · 3992 × 2242 · 6806555 bytes",
+    "sha1": "a3f22187bdef8cd4369910b0d3d4c28cb710dd40",
+    "sha256": "7da791e3220a3682e04782baea63f26c826a4a9f0c3437cae92209b1fb3108e8",
+    "authority": "At Commons revision 1322651543, Dronepicr declares own work and grants CC BY 3.0. Verified the source statement, license and original bytes.",
+    "license": "CC-BY-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "attribution": "Panama City financial district.jpg © Dronepicr, Wikimedia Commons, CC BY 3.0.",
+    "modifications": "Visual observations only. Observed the three dark vertical banks below a recessed band and broad cornice, and the lower horizontal bands at the rear, next to Yacht Club. No pixels retained, copied or traced.",
+    "shareAlike": "Attribute, retain the license and credit any changes. No photographic adaptation distributed.",
+    "verified": true
+  }
+]

@@ -4,7 +4,7 @@ import {globSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
-const held=new Set('diciembre/station casco/donbosco skyline/t1 skyline/megapolis casco/dorado skyline/andes casco/lucre casco/transistmica skyline/chagres skyline/pacora casco/senora casco/azucar skyline/yacht'.split(' ').map(s=>'models/'+s))
+const held=new Set('diciembre/station casco/donbosco skyline/t1 skyline/megapolis casco/dorado skyline/andes casco/lucre casco/transistmica skyline/chagres skyline/pacora casco/senora casco/azucar'.split(' ').map(s=>'models/'+s))
 const frozen=json('models/held.json')
 const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
 for(const [file,hash] of Object.entries(frozen)) {

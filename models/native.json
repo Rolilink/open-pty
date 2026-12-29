@@ -113,13 +113,41 @@
     "sources": ["https://www.openstreetmap.org/way/581765112","https://www.openstreetmap.org/way/581765115","https://www.openstreetmap.org/way/581765117","https://www.openstreetmap.org/way/1327078377","https://www.openstreetmap.org/node/12277176661","https://www.openstreetmap.org/node/12277176663","https://www.mapillary.com/app/?pKey=897658180799227"]
   },
   {
-    "id": "yacht", "name": "P.H. Yacht Club",
-    "native": "models/skyline/yacht.blend", "export": "models/skyline/yacht.glb",
-    "generator": "models/skyline/yacht.py", "exportOnlyInSource": [],
-    "lat": 8.97175045, "lon": -79.53035495, "x": -1138.703, "z": -193.602,
-    "groundM": 6.03, "heightM": 196, "heightBasis": "OSM height tag", "pad": [88,130],
-    "replaces": ["w146641906"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
-    "sources": ["https://www.openstreetmap.org/way/146641906","https://www.openstreetmap.org/way/1573432472","https://www.openstreetmap.org/way/1573432473","https://commons.wikimedia.org/wiki/File:Yct%28rear%29.JPG","https://commons.wikimedia.org/wiki/File:Yacht_Club_Tower_001.jpg","https://es.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=157287434","https://en.wikipedia.org/w/index.php?title=Yacht_Club_Tower&oldid=1371303014","https://www.mapillary.com/app/?pKey=719827640391587"]
+    "id": "yacht",
+    "name": "P.H. Yacht Club",
+    "native": "models/skyline/yacht.blend",
+    "export": "models/skyline/yacht.glb",
+    "generator": "models/skyline/yacht.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97175046337737,
+    "lon": -79.53035493375285,
+    "x": -1138.701,
+    "z": -193.603,
+    "groundM": 6.03,
+    "heightM": 196,
+    "heightBasis": "OSM height tag",
+    "pad": [
+      88,
+      130
+    ],
+    "modelNote": "57 mapped levels · seven-level podium · tapered galleries and raked glass crown estimated",
+    "coveredParts": [
+      "w1573432472",
+      "w1573432473"
+    ],
+    "replaces": [
+      "w146641906"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146641906/history/6",
+      "https://www.openstreetmap.org/way/1573432472/history/1",
+      "https://www.openstreetmap.org/way/1573432473/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_2016.jpg&oldid=1150957666",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028"
+    ]
   },
   {
     "id": "yoo", "name": "YOO Panamá",
@@ -347,5 +375,164 @@
     "suppressedRoads": [314352673,583575374,583575373,695502392,487823850,487823847,695502391,695054641,695054642,1588385500,1588385499,695054639,695054638,695054637,695054640],
     "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/node/14443533404/history/1","https://www.openstreetmap.org/way/314352673/history/18","https://www.openstreetmap.org/way/583575374/history/4","https://www.openstreetmap.org/way/583575372/history/2","https://commons.wikimedia.org/w/index.php?title=File:Cinta_Costera_de_Panam%C3%A1.jpg&oldid=861160029"]
+  },
+  {
+    "id": "skyres",
+    "name": "Sky Residences",
+    "native": "models/skyline/skyres.blend",
+    "export": "models/skyline/skyres.glb",
+    "generator": "models/skyline/skyres.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97231316172548,
+    "lon": -79.52995070339283,
+    "x": -1094.249,
+    "z": -255.838,
+    "groundM": 6.03,
+    "heightM": 163.2,
+    "heightBasis": "Model estimate",
+    "modelNote": "51 mapped levels · eight-level base · heights, inclined frontage and apartment details estimated",
+    "coveredParts": [
+      "w1586513763",
+      "w1586513765",
+      "w1586513766",
+      "w1586513767"
+    ],
+    "replaces": [
+      "w146701241"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146701241/history/3",
+      "https://www.openstreetmap.org/way/1586513763/history/1",
+      "https://www.openstreetmap.org/way/1586513765/history/1",
+      "https://www.openstreetmap.org/way/1586513766/history/1",
+      "https://www.openstreetmap.org/way/1586513767/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Sky_Residence.JPG&oldid=1257726941",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543"
+    ]
+  },
+  {
+    "id": "balboapoint",
+    "name": "P.H. Balboa Point",
+    "native": "models/skyline/balboapoint.blend",
+    "export": "models/skyline/balboapoint.glb",
+    "generator": "models/skyline/balboapoint.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97205757633295,
+    "lon": -79.53005049696726,
+    "x": -1105.223,
+    "z": -227.57,
+    "groundM": 6.03,
+    "heightM": 28.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "Nine-level commercial block and three-level return · height, glazing and arcade details estimated",
+    "coveredParts": [
+      "w1586513764",
+      "w1586513769"
+    ],
+    "replaces": [
+      "w146643247"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146643247/history/4",
+      "https://www.openstreetmap.org/way/1586513764/history/1",
+      "https://www.openstreetmap.org/way/1586513769/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Sky_Residence.JPG&oldid=1257726941",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543"
+    ]
+  },
+  {
+    "id": "ensenada",
+    "name": "P.H. La Ensenada",
+    "native": "models/skyline/ensenada.blend",
+    "export": "models/skyline/ensenada.glb",
+    "generator": "models/skyline/ensenada.py",
+    "exportOnlyInSource": [],
+    "lat": 8.9707966022007,
+    "lon": -79.53058944956214,
+    "x": -1164.49,
+    "z": -88.105,
+    "groundM": 5.75,
+    "heightM": 96,
+    "heightBasis": "Model estimate",
+    "modelNote": "30 mapped levels · six-level plinth · height, gallery fronts and lift enclosure estimated",
+    "coveredParts": [
+      "w1573188752",
+      "w1573188754"
+    ],
+    "replaces": [
+      "w146802050"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146802050/history/2",
+      "https://www.openstreetmap.org/way/1573188752/history/1",
+      "https://www.openstreetmap.org/way/1573188754/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_2016.jpg&oldid=1150957666",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543"
+    ]
+  },
+  {
+    "id": "acera",
+    "name": "Avenida Balboa · Acera de Calidonia",
+    "native": "models/skyline/acera.blend",
+    "export": "models/skyline/acera.glb",
+    "generator": "models/skyline/acera.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971618430213109,
+    "lon": -79.53000300090027,
+    "x": -1100,
+    "z": -179,
+    "groundM": 5.21123,
+    "heightM": 7.62711,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "featureRef": "w300746751 · n12753677143",
+    "modelNote": "Calle 39 Este bus stop, crossings and two blocks of paving. Paint, fittings and planting are illustrative.",
+    "replaces": [],
+    "suppressedRoads": [
+      300746751
+    ],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/300746751/history/1",
+      "https://www.openstreetmap.org/node/12753677143/history/5",
+      "https://commons.wikimedia.org/w/index.php?title=File:Sky_Residence.JPG&oldid=1257726941"
+    ]
+  },
+  {
+    "id": "torremar",
+    "name": "Edificio Torre Miramar",
+    "native": "models/skyline/torremar.blend",
+    "export": "models/skyline/torremar.glb",
+    "generator": "models/skyline/torremar.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971522798166383,
+    "lon": -79.53048371784263,
+    "x": -1152.863,
+    "z": -168.423,
+    "groundM": 6.03,
+    "heightM": 48,
+    "heightBasis": "Model estimate",
+    "modelNote": "15-level office and five-level rear wing · estimated height, window bays and street details",
+    "coveredParts": [
+      "w1573432470",
+      "w1573432471"
+    ],
+    "replaces": [
+      "w386567271"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386567271/history/2",
+      "https://www.openstreetmap.org/way/1573432470/history/1",
+      "https://www.openstreetmap.org/way/1573432471/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543"
+    ]
   }
 ]

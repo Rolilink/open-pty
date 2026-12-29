@@ -23,10 +23,12 @@ geometry are needed to assemble either scene.
 
 | Site | XYZ in metres | Height above base | Editable meshes | Far / mid / full triangles |
 | --- | --- | --- | ---: | --- |
-| [P.H. Yacht Club](models/skyline/yacht.md) | −1138.703, 6.03, −193.602 | 196 m from [w146641906](https://www.openstreetmap.org/way/146641906) | 49 | 746 / 6,576 / 13,954 |
+| [P.H. Yacht Club](models/skyline/yacht.md) | −1138.701, 6.03, −193.603 | 196 m from [w146641906 v6](https://www.openstreetmap.org/way/146641906/history/6) | 44 | 2,217 / 7,393 / 13,367 |
 | [Pan de Azúcar](models/casco/azucar.md) | 1276, 49.10, −7850.215 | 23.50 m estimated above a level pad | 85 | 848 / 3,528 / 11,940 |
 
-The tower has a separate mapped 57-level blade and a seven-level
+[Checkpoint 26](models/skyline/balboa.md) replaces the earlier Yacht Club
+scene and its two lighter meshes. Use `#C1-avenida` for the full block and
+`#street-yacht` for the door. The tower has a separate mapped 57-level blade and a seven-level
 podium. Only the outer record was present in the base tile. The pool,
 bay counts and finishes are interpretations. The neighbouring Miramar
 retains its own footprint. The station replaces three roofs and five

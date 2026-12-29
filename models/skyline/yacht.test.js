@@ -25,7 +25,7 @@ test('editable scene and embedded binary are free of local paths and backups', (
       if (marker.length>=5) assert.ok(!data.includes(marker),'local metadata')
     }
   }
-  for (const label of ['Residential hull','Mid Glass balcony','Near Entry planters','Tapered glazed crown'])
+  for (const label of ['Glazed hull above the parking deck','Mid Blue rail fronts','Near Divided lights','Glass prow rising to 196 m'])
     assert.ok(native.includes(label))
   assert.match(meta.asset.copyright,/OpenStreetMap contributors/)
   assert.equal(meta.buffers.length,1)
@@ -52,9 +52,10 @@ test('one mesh, four opaque vertex-coloured finishes, indexed nondegenerate tria
 })
 
 const city=JSON.parse(readFileSync(new URL('../../public/city/-1_-1.json',import.meta.url)))
-const X=-1138.70278665, Z=-193.60152045
-const c=Math.cos(.506654), s=Math.sin(.506654)
-const world=(x,y,h)=>new T.Vector3(x*c+y*s,h,x*s-y*c)
+const plan=JSON.parse(readFileSync(new URL('./balboa.plan.json',import.meta.url))).sites.yacht
+const [X,Z]=plan.origin
+const theta=plan.angle*Math.PI/180, c=Math.cos(theta), s=Math.sin(theta)
+const world=(x,y,h)=>new T.Vector3(x*c-y*s,h,-x*s-y*c)
 const verts=[]
 for(const mesh of parts){
   const pos=mesh.geometry.attributes.position
@@ -76,33 +77,40 @@ function contains(x,z,ring){
 }
 
 test('w1573432472 upper plan and 50 residential floors above seven podium levels',()=>{
-  // Projected PBF control vertices in the source order, independently rounded to 1 mm.
-  const plan=[[-1164.584,-209.511],[-1159.459,-211.602],[-1155.83,-214.721],
-    [-1148.517,-211.148],[-1138.257,-206.304],[-1130.087,-200.818],
-    [-1123.775,-193.983],[-1120.542,-189.205],[-1113.735,-174.484],
-    [-1116.143,-175.015],[-1130.681,-179.627],[-1142.634,-185.378],
-    [-1152.146,-191.815],[-1159.877,-199.602],[-1163.825,-206.968]]
-  const first=verts.filter(p=>Math.abs(p.y-25.8)<.001)
-  for(const [x,z] of plan)
-    assert.ok(first.some(p=>Math.hypot(p.x+X-x,p.z+Z-z)<.011),'unmatched OSM corner '+x)
-  // Use the fixed stern at every floor and test the three stepped bow terraces.
-  const visible=verts.filter(p=>Math.hypot(p.x+X+1148.517,p.z+Z+211.148)<.011)
-  for(let i=0;i<50;i++){
-    assert.ok(visible.some(p=>Math.abs(p.y-(25.8+3.2*i))<.001),'plate '+i)
-    const retreat=.45*Math.max(0,i-46)/4
-    const bow=world(31.11,-4.60,25.8+i*3.2).lerp(world(25.6,-3.49,25.8+i*3.2),retreat)
-    assert.ok(verts.some(v=>v.distanceTo(bow)<.001),'bow '+i)
+  const ref=plan.footprints
+  const tower=ref.w1573432472
+  const lower=ref.w1573432473
+  assert.equal(Number(tower.t['building:levels']),57)
+  assert.equal(Number(lower.t['building:levels']),7)
+  const bands=new Set()
+  for(const p of verts) {
+    if(p.y<22.39 || p.y>182.4) continue
+    const f=Math.round((p.y-22.412)/3.2)
+    if(Math.abs(p.y-(22.412+3.2*f))<.001) bands.add(f)
+  }
+  assert.deepEqual([...bands].sort((a,b)=>a-b),Array.from({length:50},(_,i)=>i))
+  for(const [x,z] of tower.p.slice(0,-1)) {
+    for(const f of [0,10,22,38,49]) {
+      assert.ok(verts.some(p=>Math.abs(p.y-22.412-3.2*f)<.001&&
+        Math.hypot(p.x+X-x,p.z+Z-z)<.001),[f,x,z])
+    }
+  }
+  for(let i=0;i<6;i++){
+    const z=4.6+2.9*i
+    assert.ok(verts.some(v=>Math.abs(v.y-z)<.001))
+    assert.ok(verts.some(v=>Math.abs(v.y-z-.42)<.001))
   }
 })
 
-test('roof plate and glazed point attain the specified 185.8 m and 196 m heights',()=>{
-  const bounds=new T.Box3().setFromObject(scene)
-  near(bounds.min.y,0)
-  near(bounds.max.y,196)
-  near(hit(0,7.56,205)?.point.y,185.8)
-  near(hit(0,0,205)?.point.y,196-26.48*.13)
-  near(hit(-19,1,205)?.point.y,193.96)
-  assert.ok(verts.some(v=>v.distanceTo(world(26.48,-3.83,196))<.001))
+test('sloped dark prow reaches the mapped 196 m above a stepped service roof',()=>{
+  near(Math.max(...verts.map(p=>p.y)),196)
+  near(Math.min(...verts.map(p=>p.y)),0)
+  near(hit(0,10,203)?.point.y,186.88)
+  near(hit(3.8,23,201)?.point.y,182.53)
+  const leading=hit(-3.9,-25,205)?.point.y
+  const aft=hit(1,-6,205)?.point.y
+  assert.ok(leading>194 && aft<192 && aft>190)
+  near(leading-aft,19*.216)
 })
 
 test('no encroachment on Torre Miramar, the three streets or the surrounding block',()=>{
@@ -127,16 +135,16 @@ test('no encroachment on Torre Miramar, the three streets or the surrounding blo
   }
 })
 
-test('Balboa entrance, clear sidewalk, planter bed, recessed glass and amenity terrace',()=>{
-  near(hit(30.6,0,.5,0,0,1)?.point.y,4.43)
-  near(hit(40,1,1.5,-1,0,0)?.distance,40-29.37)
-  for(const y of [-12,-8,-2,0,1,8,11,15]) near(hit(36,y,4)?.point.y,.21)
-  near(hit(34.1,-10,4)?.point.y,1.66)
-  near(hit(39.1,8,4)?.point.y,.28)
-  near(hit(28,-9,40)?.point.y,25.76)
-  for(let i=0;i<6;i++){
-    const h=5.56+i*(25.22-5.56)/6
-    near(hit(39,8,h+.54,-1,0,0)?.distance,39-33.68)
-    assert.equal(hit(39,8,h+1.55,-1,0,0)?.object.material.name,'Glass')
+test('clear approach, sheltered entry, planters, recessed doors and pool terrace',()=>{
+  // All measurements are features of this design, not surveys.
+  for(const x of [-8,-4,0,4,8]) assert.equal(hit(x,-35,4),undefined)
+  near(hit(0,-33.33,.6,0,0,1)?.point.y,3.53)
+  near(hit(0,-40,2,0,1,0)?.distance,40-31.84)
+  near(hit(0,-33.11,2.3)?.point.y,.14)
+  for(let j=0;j<5;j++) near(hit(-6.74+.46*j,-33.1,2)?.point.y,1.12+.045*(j%3))
+  near(hit(6,-26,40)?.point.y,22.53)
+  for(let i=0;i<28;i++) {
+    const z=5.01+.58*i+.044
+    near(hit(-4,-40,z,0,1,0)?.distance,40-32.94)
   }
 })
