@@ -609,3 +609,24 @@ compare the underlying and displayed surfaces. All three bases extend
 a few centimetres below their respective minima. No terrain samples,
 pads or bridge levels changed. The estimated threshold levels and
 street rendering offsets are separate from the terrain.
+
+## Checkpoint 37
+
+The [four apartment towers](models/skyline/vista.md) use the same
+50 m grid of processed Copernicus surface heights. The ranges are
+in metres relative to EGM2008. They include intersections between
+the outlines and the triangles in the displayed terrain. The surface
+can still contain effects from roofs and vegetation.
+
+| Tower | Before pads | Displayed ground | Model base | Maximum embedment rounded up |
+| --- | ---: | ---: | ---: | ---: |
+| Vista Balboa | 7.173–7.530 | 6.030–6.532 | 5.99 | 0.55 |
+| South Beach | 6.168–6.931 | 6.180–6.578 | 6.13 | 0.45 |
+| Balboa Bay | 7.655–7.795 | 7.655–7.795 | 7.61 | 0.19 |
+| Alexa | 7.791–7.884 | 7.791–7.884 | 7.75 | 0.14 |
+
+The existing Yacht Club pad targets 6.03 m out to 88 m and blends
+to the grid by 130 m. It affects Vista Balboa and South Beach. The
+[tests](scripts/vista.test.js) compare both surfaces and sample the
+entrance ramps inside each building. All ground and landing elevations
+are estimates. No pad, raw terrain sample or crossing grade changed.

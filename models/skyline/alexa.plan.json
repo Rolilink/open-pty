@@ -1,0 +1,193 @@
+{
+  "id": "alexa",
+  "title": "P.H. Alexa",
+  "package": "C1",
+  "base": [
+    -1341,
+    -223
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1574243699",
+  "features": {
+    "w1574243699": {
+      "v": 1,
+      "date": "2026-11-01",
+      "t": {
+        "name": "P.H. Alexa",
+        "building": "apartments",
+        "building:levels": "16"
+      },
+      "p": [
+        [
+          -1346.8978,
+          -240.9664
+        ],
+        [
+          -1322.87,
+          -227.3072
+        ],
+        [
+          -1335.1643,
+          -205.9501
+        ],
+        [
+          -1355.1783,
+          -217.3199
+        ],
+        [
+          -1356.0141,
+          -215.86
+        ],
+        [
+          -1360.0279,
+          -218.1494
+        ],
+        [
+          -1346.8978,
+          -240.9664
+        ]
+      ],
+      "nodes": [
+        14339026907,
+        14339026908,
+        14339026909,
+        14339026910,
+        14339026911,
+        14339026912,
+        14339026907
+      ],
+      "url": "https://www.openstreetmap.org/way/1574243699/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected way geometry. Keep adapted databases available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted surface model. Ground estimate before viewer pads, road cuts and structures. Estimated ground sampled with cutTerrain(makeTerrain(grid, bytes, nativePads()), []) and plotHeights in scripts/model_checks.mjs.",
+    "rangeM": [
+      7.791126,
+      7.883757
+    ],
+    "samplesXZHeightM": [
+      [
+        -1346.8978,
+        -240.9664,
+        7.811863
+      ],
+      [
+        -1322.87,
+        -227.3072,
+        7.791126
+      ],
+      [
+        -1335.1643,
+        -205.9501,
+        7.822886
+      ],
+      [
+        -1355.1783,
+        -217.3199,
+        7.875717
+      ],
+      [
+        -1356.0141,
+        -215.86,
+        7.880308
+      ],
+      [
+        -1360.0279,
+        -218.1494,
+        7.883757
+      ]
+    ],
+    "anchorM": 7.836,
+    "apronXZHeightM": [
+      [
+        -1336.622594,
+        -235.125204,
+        7.802995
+      ],
+      [
+        -1334.8839,
+        -234.1368,
+        7.801494
+      ],
+      [
+        -1333.145206,
+        -233.148396,
+        7.799994
+      ]
+    ],
+    "doorM": 7.811312
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 16,
+    "podiumLevels": 1,
+    "groundM": 7.75,
+    "foundationDepthM": 0.14,
+    "baseBelowMinimumM": 0.041126,
+    "heightM": 55.5,
+    "podiumHeightM": 4.5,
+    "lobbyHeightM": 4.36,
+    "pitchM": 3.2,
+    "roofM": 52.5,
+    "parapetM": 1.05,
+    "serviceHeightM": 3,
+    "entrance": {
+      "xz": [
+        -1334.8839,
+        -234.1368
+      ],
+      "inwardXZ": [
+        -0.494201972184,
+        0.869347117491
+      ],
+      "landingM": 7.89,
+      "doorDepthM": 3.6,
+      "rampRunM": 2.1,
+      "lipM": 7.82,
+      "estimated": true,
+      "edge": "Calle 39 Este, p0–p1"
+    },
+    "estimates": "Only 16 total levels tagged. Height from base includes foundation, one estimated plinth level, 15 typical floors and rooftop services. All dimensions, façade, materials and entrance are design estimates. No survey or public access claim."
+  }
+}

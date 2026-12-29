@@ -289,3 +289,30 @@ cause. Metadata leads alone cannot confirm what is visible or whether
 an individual image is cleared for use. No Mapillary imagery informed
 these models. See [the footprint audit](models/skyline/calle42.md)
 for the evidence used.
+
+## Calles 39 and 40 in Calidonia
+
+At 09:13 UTC on 29 December 2026 the San Felipe control found the
+known image among 543 IDs and 18 sequences within 50 m. Each of
+the following searches used a radius of 85 m and the projected
+centroid of one outline. These areas overlap. Candidates include
+panoramas and other records whose heading could face a site.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Vista Balboa w386993453 | 346 | 9 | 64 | 8 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=1490681085174784) |
+| South Beach w386998669 | 138 | 4 | 27 | 3 | [14 Nov 2015](https://www.mapillary.com/app/?pKey=894797571079375) |
+| Balboa Bay w1568601734 | 388 | 19 | 68 | 10 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=834753301420755) |
+| Alexa w1574243699 | 246 | 5 | 41 | 4 | [14 Nov 2015](https://www.mapillary.com/app/?pKey=845662983025277) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9721065 -79.530999 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9714465 -79.5312213 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9726523 -79.5319893 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9720198 -79.5321966 --radius 85 --facing --examples 3
+```
+
+The individual requests for the four leads and the control returned
+HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
+alone cannot verify the subject or the licence of a capture. No
+Mapillary image informed these models.

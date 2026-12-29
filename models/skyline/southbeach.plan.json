@@ -1,0 +1,155 @@
+{
+  "id": "southbeach",
+  "title": "P.H. South Beach",
+  "package": "C1",
+  "base": [-1234, -160],
+  "verified": "2026-12-29",
+  "baseFeature": "w386998669",
+  "towerFeature": "w1585293522",
+  "podiumFeature": "w1585293523",
+  "features": {
+    "w386998669": {
+      "v": 2,
+      "date": "2026-11-27",
+      "t": {
+        "name": "P.H. South Beach",
+        "building": "apartments",
+        "building:levels": "30"
+      },
+      "p": [
+        [-1229.475, -141.4034],
+        [-1251.5674, -154.0561],
+        [-1252.4032, -154.5317],
+        [-1238.4594, -178.5653],
+        [-1234.4456, -176.2648],
+        [-1224.7795, -170.7237],
+        [-1215.5312, -165.4259],
+        [-1229.475, -141.4034]
+      ],
+      "nodes": [3903382200, 14422452444, 3903382201, 3903382202, 14422452469, 14422452468, 3903382203, 3903382200],
+      "url": "https://www.openstreetmap.org/way/386998669/history/2"
+    },
+    "w1585293522": {
+      "v": 1,
+      "date": "2026-11-27",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "30"
+      },
+      "p": [
+        [-1246.366, -155.9585],
+        [-1236.7109, -150.3731],
+        [-1224.7795, -170.7237],
+        [-1234.4456, -176.2648],
+        [-1246.366, -155.9585]
+      ],
+      "nodes": [14422452466, 14422452467, 14422452468, 14422452469, 14422452466],
+      "url": "https://www.openstreetmap.org/way/1585293522/history/1"
+    },
+    "w1585293523": {
+      "v": 1,
+      "date": "2026-11-27",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "5"
+      },
+      "p": [
+        [-1238.4594, -178.5653],
+        [-1252.4032, -154.5317],
+        [-1251.5674, -154.0561],
+        [-1229.475, -141.4034],
+        [-1215.5312, -165.4259],
+        [-1224.7795, -170.7237],
+        [-1236.7109, -150.3731],
+        [-1246.366, -155.9585],
+        [-1234.4456, -176.2648],
+        [-1238.4594, -178.5653]
+      ],
+      "nodes": [3903382202, 3903382201, 14422452444, 3903382200, 3903382203, 14422452468, 14422452467, 14422452466, 14422452469, 3903382202],
+      "url": "https://www.openstreetmap.org/way/1585293523/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "title": "Geofabrik Panama",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outlines. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52, 8.97],
+    "metresPerDegree": [109967, 110601],
+    "axes": "Metres X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM ground estimate. cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) with existing plateau blends. plotHeights on the main ring including grid and diagonal crossings. No new pad.",
+    "rangeM": [6.179557, 6.578255],
+    "samplesXZHeightM": [
+      [-1229.475, -141.4034, 6.225891],
+      [-1251.5674, -154.0561, 6.560876],
+      [-1252.4032, -154.5317, 6.578255],
+      [-1238.4594, -178.5653, 6.490783],
+      [-1234.4456, -176.2648, 6.41859],
+      [-1224.7795, -170.7237, 6.268615],
+      [-1215.5312, -165.4259, 6.179557]
+    ],
+    "anchorM": 6.357404,
+    "apronXZHeightM": [
+      [-1231.347672612, -174.488910505, 6.362868],
+      [-1229.61255, -173.49425, 6.331659],
+      [-1227.877427388, -172.499589495, 6.300449]
+    ],
+    "landingXZHeightM": [-1230.955341682, -171.151834473, 6.339279],
+    "doorXZHeightM": [-1231.70133706, -169.850492514, 6.343512]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 6.13,
+    "foundationDepthM": 0.45,
+    "baseBelowMinimumM": 0.049557,
+    "heightM": 100.4,
+    "podiumHeightM": 17.6,
+    "levels": 30,
+    "podiumLevels": 5,
+    "firstSlabM": 4.8,
+    "pitchM": 3.2,
+    "roofScreenM": 2.8,
+    "entrance": {
+      "xz": [-1229.61255, -173.49425],
+      "landingM": 6.48,
+      "doorDepthM": 4.2,
+      "inwardXZ": [-0.49733025249066576, 0.8675613061666424],
+      "outwardXZ": [0.49733025249066576, -0.8675613061666424],
+      "widthM": 4,
+      "rampRunM": 2.7,
+      "lipM": 0.025,
+      "estimated": true,
+      "edge": "Calle 39 Este, p4–5"
+    },
+    "estimates": "OSM levels are totals. Five podium floors including lobby, then 25 tower floors. Heights from model base, ground, façade, balconies, roof services and entrance location are estimates. No surveyed dimensions or access claim."
+  }
+}

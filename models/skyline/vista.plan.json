@@ -1,0 +1,404 @@
+{
+  "id": "vista",
+  "title": "P.H. Vista Balboa",
+  "package": "C1",
+  "base": [
+    -1210,
+    -233
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w386993453",
+  "towerFeature": "w1585276870",
+  "podiumFeature": "w1585276871",
+  "features": {
+    "w386993453": {
+      "v": 2,
+      "date": "2026-11-27",
+      "t": {
+        "name": "P.H. Vista Balboa",
+        "building": "apartments",
+        "building:levels": "32",
+        "addr:street": "Calle 40"
+      },
+      "p": [
+        [
+          -1205.3043,
+          -214.1125
+        ],
+        [
+          -1216.301,
+          -220.461
+        ],
+        [
+          -1228.1225,
+          -227.2851
+        ],
+        [
+          -1213.7498,
+          -251.8606
+        ],
+        [
+          -1211.1545,
+          -250.3564
+        ],
+        [
+          -1190.9316,
+          -238.688
+        ],
+        [
+          -1205.3043,
+          -214.1125
+        ]
+      ],
+      "nodes": [
+        3903340911,
+        14422385467,
+        3903340912,
+        3903340913,
+        14422385431,
+        3903340914,
+        3903340911
+      ],
+      "url": "https://www.openstreetmap.org/way/386993453/history/2"
+    },
+    "w1585276870": {
+      "v": 1,
+      "date": "2026-11-27",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "32"
+      },
+      "p": [
+        [
+          -1211.1545,
+          -250.3564
+        ],
+        [
+          -1193.2849,
+          -240.0263
+        ],
+        [
+          -1201.3235,
+          -226.0131
+        ],
+        [
+          -1202.4672,
+          -226.6657
+        ],
+        [
+          -1205.4693,
+          -221.4343
+        ],
+        [
+          -1210.1538,
+          -224.0887
+        ],
+        [
+          -1210.7587,
+          -223.0269
+        ],
+        [
+          -1216.6419,
+          -226.3671
+        ],
+        [
+          -1216.0371,
+          -227.4178
+        ],
+        [
+          -1219.622,
+          -229.4418
+        ],
+        [
+          -1214.9374,
+          -237.6152
+        ],
+        [
+          -1216.334,
+          -238.4115
+        ],
+        [
+          -1213.3869,
+          -243.5545
+        ],
+        [
+          -1214.6075,
+          -244.2512
+        ],
+        [
+          -1211.1545,
+          -250.3564
+        ]
+      ],
+      "nodes": [
+        14422385431,
+        14422385432,
+        14422385433,
+        14422385434,
+        14422385435,
+        14422385436,
+        14422385437,
+        14422385438,
+        14422385439,
+        14422385440,
+        14422385441,
+        14422385442,
+        14422385443,
+        14422385444,
+        14422385431
+      ],
+      "url": "https://www.openstreetmap.org/way/1585276870/history/1"
+    },
+    "w1585276871": {
+      "v": 1,
+      "date": "2026-11-27",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "6"
+      },
+      "p": [
+        [
+          -1213.7498,
+          -251.8606
+        ],
+        [
+          -1228.1225,
+          -227.2851
+        ],
+        [
+          -1216.301,
+          -220.461
+        ],
+        [
+          -1205.3043,
+          -214.1125
+        ],
+        [
+          -1190.9316,
+          -238.688
+        ],
+        [
+          -1193.2849,
+          -240.0263
+        ],
+        [
+          -1201.3235,
+          -226.0131
+        ],
+        [
+          -1202.4672,
+          -226.6657
+        ],
+        [
+          -1205.4693,
+          -221.4343
+        ],
+        [
+          -1210.1538,
+          -224.0887
+        ],
+        [
+          -1210.7587,
+          -223.0269
+        ],
+        [
+          -1216.6419,
+          -226.3671
+        ],
+        [
+          -1216.0371,
+          -227.4178
+        ],
+        [
+          -1219.622,
+          -229.4418
+        ],
+        [
+          -1214.9374,
+          -237.6152
+        ],
+        [
+          -1216.334,
+          -238.4115
+        ],
+        [
+          -1213.3869,
+          -243.5545
+        ],
+        [
+          -1214.6075,
+          -244.2512
+        ],
+        [
+          -1211.1545,
+          -250.3564
+        ],
+        [
+          -1213.7498,
+          -251.8606
+        ]
+      ],
+      "nodes": [
+        3903340913,
+        3903340912,
+        14422385467,
+        3903340911,
+        3903340914,
+        14422385432,
+        14422385433,
+        14422385434,
+        14422385435,
+        14422385436,
+        14422385437,
+        14422385438,
+        14422385439,
+        14422385440,
+        14422385441,
+        14422385442,
+        14422385443,
+        14422385444,
+        14422385431,
+        3903340913
+      ],
+      "url": "https://www.openstreetmap.org/way/1585276871/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected way coordinates. Keep adapted databases or qualifying changes available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Ground estimate before viewer pads, road cuts and structures. Resampled, smoothed DSM with existing plateau blends. Estimated ground via cutTerrain(makeTerrain(grid, bytes, nativePads()), []), SW–NE facets and plotHeights on the main ring. No pad changes.",
+    "rangeM": [
+      6.03,
+      6.53196
+    ],
+    "anchorM": 6.179417,
+    "samplesXZHeightM": [
+      [
+        -1205.3043,
+        -214.1125,
+        6.109255
+      ],
+      [
+        -1216.301,
+        -220.461,
+        6.273564
+      ],
+      [
+        -1228.1225,
+        -227.2851,
+        6.53196
+      ],
+      [
+        -1213.7498,
+        -251.8606,
+        6.490333
+      ],
+      [
+        -1211.1545,
+        -250.3564,
+        6.374324
+      ],
+      [
+        -1190.9316,
+        -238.688,
+        6.03
+      ]
+    ],
+    "apronXZHeightM": [
+      [
+        -1203.948042981,
+        -246.19835031,
+        6.091204
+      ],
+      [
+        -1202.215721582,
+        -245.198819134,
+        6.063107
+      ],
+      [
+        -1200.483400183,
+        -244.199287958,
+        6.037223
+      ]
+    ],
+    "rampEndXZHeightM": [
+      -1203.565088669,
+      -242.860185245,
+      6.083269
+    ],
+    "doorM": 6.09559
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 5.99,
+    "foundationDepthM": 0.55,
+    "baseBelowMinimumM": 0.04,
+    "heightM": 106.5,
+    "podiumHeightM": 20.45,
+    "levels": 32,
+    "podiumLevels": 6,
+    "firstSlabM": 4.45,
+    "pitchM": 3.2,
+    "roofM": 103.65,
+    "serviceRiseM": 2.85,
+    "entrance": {
+      "xz": [
+        -1202.215721581756,
+        -245.19881913397995
+      ],
+      "inwardXZ": [
+        -0.4997655877926404,
+        0.8661606994422436
+      ],
+      "landingM": 6.21,
+      "doorDepthM": 4.35,
+      "rampRunM": 2.7,
+      "widthM": 4,
+      "edge": [
+        4,
+        5
+      ],
+      "estimated": true
+    },
+    "estimates": "Tagged totals include the podium. Full main plinth includes the approximately 0.19747 m² street sliver outside both parts. 6 podium levels and 26 above. All heights from base, façade, services and Calle 40 Este entrance are design estimates. No surveyed dimensions or access claim."
+  }
+}

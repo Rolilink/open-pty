@@ -1385,5 +1385,124 @@
       "https://www.openstreetmap.org/way/1568657972/history/1",
       "https://www.openstreetmap.org/way/1568657970/history/2"
     ]
+  },
+  {
+    "id": "vista",
+    "name": "P.H. Vista Balboa",
+    "native": "models/skyline/vista.blend",
+    "export": "models/skyline/vista.glb",
+    "generator": "models/skyline/vista.py",
+    "exportOnlyInSource": [],
+    "lat": 8.972106671729913,
+    "lon": -79.53100330099029,
+    "x": -1210,
+    "z": -233,
+    "groundM": 5.99,
+    "heightM": 106.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "32 mapped levels including the 6-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w386993453"
+    ],
+    "coveredParts": [
+      "w1585276870",
+      "w1585276871"
+    ],
+    "foundationDepthM": 0.55,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386993453/history/2",
+      "https://www.openstreetmap.org/way/1585276870/history/1",
+      "https://www.openstreetmap.org/way/1585276871/history/1"
+    ]
+  },
+  {
+    "id": "southbeach",
+    "name": "P.H. South Beach",
+    "native": "models/skyline/southbeach.blend",
+    "export": "models/skyline/southbeach.glb",
+    "generator": "models/skyline/southbeach.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971446641531271,
+    "lon": -79.53122154828266,
+    "x": -1234,
+    "z": -160,
+    "groundM": 6.13,
+    "heightM": 100.4,
+    "heightBasis": "Model estimate",
+    "modelNote": "30 mapped levels including the 5-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w386998669"
+    ],
+    "coveredParts": [
+      "w1585293522",
+      "w1585293523"
+    ],
+    "foundationDepthM": 0.45,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386998669/history/2",
+      "https://www.openstreetmap.org/way/1585293522/history/1",
+      "https://www.openstreetmap.org/way/1585293523/history/1"
+    ]
+  },
+  {
+    "id": "balboabay",
+    "name": "P.H. Balboa Bay",
+    "native": "models/skyline/balboabay.blend",
+    "export": "models/skyline/balboabay.glb",
+    "generator": "models/skyline/balboabay.py",
+    "exportOnlyInSource": [],
+    "lat": 8.972649162304139,
+    "lon": -79.53198541380596,
+    "x": -1318,
+    "z": -293,
+    "groundM": 7.61,
+    "heightM": 100,
+    "heightBasis": "Model estimate",
+    "modelNote": "30 levels including the 6-level base. Mapped upper outline and flat roof. Height, entrance and finishes are estimates.",
+    "replaces": [
+      "w1568601734"
+    ],
+    "coveredParts": [
+      "w1568601735",
+      "w1568601736"
+    ],
+    "foundationDepthM": 0.19,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1568601734/history/1",
+      "https://www.openstreetmap.org/way/1568601735/history/1",
+      "https://www.openstreetmap.org/way/1568601736/history/1"
+    ]
+  },
+  {
+    "id": "alexa",
+    "name": "P.H. Alexa",
+    "native": "models/skyline/alexa.blend",
+    "export": "models/skyline/alexa.glb",
+    "generator": "models/skyline/alexa.py",
+    "exportOnlyInSource": [],
+    "lat": 8.972016256634209,
+    "lon": -79.53219456746115,
+    "x": -1341,
+    "z": -223,
+    "groundM": 7.75,
+    "heightM": 55.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "16 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w1574243699"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.14,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1574243699/history/1"
+    ]
   }
 ]

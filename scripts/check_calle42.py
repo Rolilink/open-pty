@@ -1,21 +1,12 @@
 """Recheck Calle 42 (C1 / #18) with .cache/venv/bin/python -B scripts/check_calle42.py."""
 # SPDX-License-Identifier: CC0-1.0
-from argparse import ArgumentParser
-from hashlib import file_digest
 from itertools import combinations
-import json
 from math import isclose
-from os import environ
-from pathlib import Path
 
-import osmium
-from shapely import LineString, MultiLineString, Polygon, box, line_merge
+from calidonia_block import (CALIDONIA, HEIGHT_TAGS, ROOT, CalidoniaBlock,
+                             check_report, ref, require, rounded_point, source_record)
 
-ROOT = Path(__file__).resolve().parents[1]
-PBF = ROOT / ".cache/panama-latest.osm.pbf"
 REPORT = ROOT / "models/skyline/calle42-audit.json"
-PIN = "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55"
-CALIDONIA = 11381614
 MARINA, NUOVO, AQUAZUL, WHITE = 146645041, 1319747677, 146802051, 146655142
 BUILDINGS = {
     MARINA: ("P.H. Marina Terraces", 1568657979, "30", 1568657980, "7"),
@@ -30,107 +21,11 @@ ROADS = {
     1586573196: (None, "service"),
 }
 SEAMS = [(AQUAZUL, NUOVO), (MARINA, WHITE)]
-TILE = box(-2000, -2000, 0, 0)
-HEIGHT_TAGS = ("height", "min_height", "building:height", "building:min_height")
 
 
-def require(condition, message):
-    if not condition:
-        raise SystemExit(message)
-
-
-def check_pause():
-    markers = {ROOT / ".cache/PAUSE"}
-    if environ.get("OPEN_PTY_PAUSE"):
-        markers.add(Path(environ["OPEN_PTY_PAUSE"]))
-    for marker in markers:
-        require(not (marker.exists() or marker.is_symlink()), f"Paused by {marker}")
-
-
-def project(location):
-    return ((location.lon + 79.52) * 109967, (8.97 - location.lat) * 110601)
-
-
-def ref(kind, ident):
-    return f"{kind[0]}{ident}"
-
-
-def evidence(kind, obj, keys):
-    return {
-        "version": obj.version,
-        "timestamp_utc": obj.timestamp.isoformat(),
-        "history_url": f"https://www.openstreetmap.org/{kind}/{obj.id}/history/{obj.version}",
-        "tags": {key: obj.tags[key] for key in keys if key in obj.tags},
-    }
-
-
-def rounded_point(point):
-    return [round(value, 6) for value in point]
-
-
-class Audit:
+class Audit(CalidoniaBlock):
     def __init__(self, pbf):
-        self.relation = None
-        for obj in osmium.FileProcessor(pbf, osmium.osm.RELATION):
-            if obj.id == CALIDONIA:
-                self.relation = evidence("relation", obj, ("name", "boundary", "admin_level"))
-                boundary = [member.ref for member in obj.members if member.type == "w"]
-                require(all(member.role == "outer" for member in obj.members if member.type == "w"),
-                        "Expected only outer ways in Calidonia boundary")
-                break
-        require(self.relation and self.relation["tags"].get("name") == "Calidonia",
-                "Expected Calidonia relation")
-
-        footprints = [*BUILDINGS, WHITE]
-        for _, upper, _, base, _ in BUILDINGS.values():
-            footprints.extend((upper, base))
-        required = set(footprints) | ROADS.keys() | set(boundary)
-        self.ways, self.refs = {}, {}
-        way_keys = ("name", "highway", "service", "lanes", "oneway", "surface", "width",
-                    "building", "building:part", "building:levels", "building:min_level",
-                    "entrance", *HEIGHT_TAGS)
-        for way in osmium.FileProcessor(pbf, osmium.osm.WAY):
-            if way.id in required:
-                self.ways[way.id] = evidence("way", way, way_keys)
-                self.refs[way.id] = [node.ref for node in way.nodes]
-        require(self.ways.keys() == required, "Missing required OSM ways")
-
-        outline_nodes = {node for ident in BUILDINGS for node in self.refs[ident]}
-        required_nodes = {node for nodes in self.refs.values() for node in nodes}
-        self.nodes, self.points, self.footways = {}, {}, {}
-        entities = osmium.osm.NODE | osmium.osm.WAY
-        for obj in osmium.FileProcessor(pbf, entities):
-            if obj.is_node() and obj.id in required_nodes:
-                self.points[obj.id] = project(obj.location)
-                self.nodes[obj.id] = evidence("node", obj, ("entrance", "highway"))
-            elif obj.is_way() and obj.tags.get("highway") == "footway":
-                shared = sorted({node.ref for node in obj.nodes if node.ref in outline_nodes})
-                if shared:
-                    self.footways[obj.id] = (evidence("way", obj, ("highway", "footway")), shared)
-        require(self.points.keys() == required_nodes, "Missing required OSM nodes")
-
-        lines = {ident: LineString([self.points[node] for node in nodes])
-                 for ident, nodes in self.refs.items()}
-        ring = line_merge(MultiLineString([lines[ident] for ident in boundary]))
-        require(ring.geom_type == "LineString" and ring.is_ring, "Expected one Calidonia boundary ring")
-        district = Polygon(ring)
-        require(district.is_valid, "Invalid Calidonia boundary")
-        self.polygons = {}
-        for ident in footprints:
-            require(lines[ident].is_ring, f"Expected full closed footprint at w{ident}")
-            polygon = Polygon(lines[ident])
-            require(polygon.is_valid and polygon.area > 0, f"Invalid footprint at w{ident}")
-            if ident != WHITE:
-                require(district.covers(polygon) and TILE.covers(polygon),
-                        f"Footprint w{ident} lies outside Calidonia or tile -1_-1")
-            self.polygons[ident] = polygon
-
-    def way_report(self, ident):
-        return {
-            **self.ways[ident],
-            "nodes": [ref("node", node) for node in self.refs[ident]],
-            "vertices_xz_m": [rounded_point(self.points[node]) for node in self.refs[ident]],
-        }
+        super().__init__(pbf, BUILDINGS, ROADS, neighbours=(WHITE,))
 
     def building_report(self, ident):
         name, upper, upper_levels, base, base_levels = BUILDINGS[ident]
@@ -163,7 +58,6 @@ class Audit:
         }
         require(all(area == 0 for area in other_overlaps.values()), f"Shaft overlaps another envelope at w{upper}")
 
-        nodes = set(self.refs[ident])
         return {
             "outline": ref("way", ident),
             "outline_area_m2": round(outline.area, 2),
@@ -182,15 +76,7 @@ class Audit:
             "union_minus_outline_area_m2": round(union.difference(outline).area, 2),
             "outline_coverage_percent": round(100 * union.intersection(outline).area / outline.area, 2),
             "upper_intersection_area_with_other_envelopes_m2": other_overlaps,
-            "entrance_tags_on_outline": {
-                ref("node", node): self.nodes[node] for node in sorted(nodes)
-                if "entrance" in self.nodes[node]["tags"]
-            },
-            "footway_connections": [
-                {"way": ref("way", way), **record,
-                 "shared_nodes": [ref("node", node) for node in shared if node in nodes]}
-                for way, (record, shared) in sorted(self.footways.items()) if nodes.intersection(shared)
-            ],
+            **self.outline_access(ident),
         }
 
     def seam_report(self, first, second):
@@ -247,15 +133,7 @@ class Audit:
         return {
             "schema_version": 1, "issue": 18, "package": "C1", "checkpoint": 36,
             "tile": "-1_-1", "calidonia": {"relation": ref("relation", CALIDONIA), **self.relation},
-            "source": {
-                "title": "Geofabrik Panama extract of 26 December 2026", "date": "2026-12-26",
-                "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
-                "sha256": PIN, "credit": "© OpenStreetMap contributors",
-                "attribution_url": "https://www.openstreetmap.org/copyright",
-                "license": "ODbL 1.0", "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
-                "modifications": "Selected tags and full way geometry, projected and measured. Coordinates rounded for display.",
-                "share_alike": "Retain attribution and make publicly used adapted databases or qualifying changes available under ODbL.",
-            },
+            "source": source_record(),
             "script_license": "CC0 1.0 applies to the original checker only.",
             "script_terms": "https://creativecommons.org/publicdomain/zero/1.0/",
             "method": {
@@ -279,23 +157,5 @@ class Audit:
         }
 
 
-def main():
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("pbf", nargs="?", type=Path, default=PBF, help="Unmodified Panama 26 Dec 2026 extract")
-    parser.add_argument("--json", action="store_true", help="Print the freshly derived report")
-    args = parser.parse_args()
-    check_pause()
-    with args.pbf.open("rb") as stream:
-        require(file_digest(stream, "sha256").hexdigest() == PIN, "Expected the 26 Dec 2026 Panama extract")
-    report = Audit(str(args.pbf)).report()
-    check_pause()
-    generated = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
-    if args.json:
-        print(generated, end="")
-    else:
-        require(REPORT.read_bytes() == generated.encode("utf-8"), "Audit report differs from pinned PBF (--json to inspect)")
-        print("Calle 42 audit matches the pinned PBF.")
-
-
 if __name__ == "__main__":
-    main()
+    check_report(Audit, REPORT, __doc__, "Calle 42 audit")

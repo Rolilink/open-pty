@@ -65,6 +65,14 @@ const VIEWS := [
     ["Nuovo · Entrada", Vector3(-1112,9.7991,-455), Vector3(-1116.52,13.9,-437.27), 62.0],
     ["Aquazul · Calle 42", Vector3(-1205,129,-470), Vector3(-1166.5,43,-429), 50.0],
     ["Aquazul · Esquina", Vector3(-1169,11.346,-470), Vector3(-1164.95,14.7,-447.27), 62.0],
+    ["Vista Balboa · Calle 40 Este", Vector3(-1236,181,-331), Vector3(-1207,56,-232), 48.0],
+    ["Vista Balboa · Entrada", Vector3(-1194,8.2363,-260), Vector3(-1202,12.25,-245), 62.0],
+    ["South Beach · Calle 39 Este", Vector3(-1252,170,-219), Vector3(-1234,51,-160), 52.0],
+    ["South Beach · Acceso", Vector3(-1219,8.3114,-192), Vector3(-1229.6,13,-173.5), 62.0],
+    ["Balboa Bay · Calle 40 Este", Vector3(-1255,171,-353), Vector3(-1318,55,-293), 51.0],
+    ["Balboa Bay · Pórtico", Vector3(-1308,9.756,-326), Vector3(-1318,14,-309), 62.0],
+    ["Alexa · Calle 39 Este", Vector3(-1294,119,-251), Vector3(-1341,36,-223), 49.0],
+    ["Alexa · Fachada", Vector3(-1326,9.792,-250), Vector3(-1334.8,14,-234), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

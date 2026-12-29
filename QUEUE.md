@@ -916,3 +916,17 @@ and 12 evidence holds are unchanged.
 source checks and additional blocks. An individual open image showing
 a named tower, street edge or entrance would improve the estimates.
 Check existing claims before choosing a frontage.
+
+## Checkpoint 37
+
+[Calles 39 and 40](models/skyline/vista.md) add Vista Balboa, South
+Beach, Balboa Bay and Alexa. The four sites and ten nearby roads
+are in [C1](https://github.com/Rolilink/open-pty/issues/18). The
+signal at Avenida 5a Sur and two parking gates now have visible
+models. Their appearance and the position of each tower entrance
+remain estimates. Volunteers can check a single door or signal
+against a verified open source.
+
+There are now 59 released scenes. The four Godot blocks include 51
+with detail swaps. Stops 61–68 show this block. The original 768 base
+tiles and the 12 evidence holds are unchanged.

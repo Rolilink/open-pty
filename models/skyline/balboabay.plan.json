@@ -1,0 +1,348 @@
+{
+  "id": "balboabay",
+  "title": "P.H. Balboa Bay",
+  "package": "C1",
+  "base": [
+    -1318,
+    -293
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1568601734",
+  "towerFeature": "w1568601735",
+  "podiumFeature": "w1568601736",
+  "features": {
+    "w1568601734": {
+      "v": 1,
+      "date": "2026-10-15",
+      "t": {
+        "name": "P.H. Balboa Bay",
+        "building": "apartments",
+        "building:levels": "30"
+      },
+      "p": [
+        [
+          -1347.6896,
+          -295.8466
+        ],
+        [
+          -1299.2821,
+          -268.13
+        ],
+        [
+          -1288.8682,
+          -286.0805
+        ],
+        [
+          -1303.8897,
+          -294.6853
+        ],
+        [
+          -1301.1735,
+          -299.3748
+        ],
+        [
+          -1334.5595,
+          -318.4866
+        ],
+        [
+          -1347.6896,
+          -295.8466
+        ]
+      ],
+      "nodes": [
+        14287815041,
+        14287815042,
+        14287815043,
+        14287815044,
+        14287815045,
+        14287815046,
+        14287815041
+      ],
+      "url": "https://www.openstreetmap.org/way/1568601734/history/1"
+    },
+    "w1568601735": {
+      "v": 1,
+      "date": "2026-10-15",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "30",
+        "roof:shape": "flat"
+      },
+      "p": [
+        [
+          -1337.7046,
+          -292.1304
+        ],
+        [
+          -1310.2018,
+          -276.038
+        ],
+        [
+          -1306.0121,
+          -283.1054
+        ],
+        [
+          -1309.0582,
+          -284.9524
+        ],
+        [
+          -1308.0355,
+          -286.6889
+        ],
+        [
+          -1307.0898,
+          -286.1469
+        ],
+        [
+          -1306.221,
+          -287.629
+        ],
+        [
+          -1305.2203,
+          -287.0649
+        ],
+        [
+          -1302.6581,
+          -291.4779
+        ],
+        [
+          -1327.8295,
+          -305.9224
+        ],
+        [
+          -1330.4028,
+          -301.4983
+        ],
+        [
+          -1329.2701,
+          -300.8458
+        ],
+        [
+          -1330.1278,
+          -299.3637
+        ],
+        [
+          -1329.567,
+          -299.043
+        ],
+        [
+          -1330.5347,
+          -297.4061
+        ],
+        [
+          -1333.5148,
+          -299.2089
+        ],
+        [
+          -1337.7046,
+          -292.1304
+        ]
+      ],
+      "nodes": [
+        14287815047,
+        14287815048,
+        14287815049,
+        14287815050,
+        14287815061,
+        14287815062,
+        14287815051,
+        14287815052,
+        14287815053,
+        14287815054,
+        14287815055,
+        14287815056,
+        14287815057,
+        14287815058,
+        14287815059,
+        14287815060,
+        14287815047
+      ],
+      "url": "https://www.openstreetmap.org/way/1568601735/history/1"
+    },
+    "w1568601736": {
+      "v": 1,
+      "date": "2026-10-15",
+      "t": {
+        "building:part": "yes",
+        "building:levels": "6"
+      },
+      "p": [
+        [
+          -1334.5595,
+          -318.4866
+        ],
+        [
+          -1347.6896,
+          -295.8466
+        ],
+        [
+          -1299.2821,
+          -268.13
+        ],
+        [
+          -1288.8682,
+          -286.0805
+        ],
+        [
+          -1303.8897,
+          -294.6853
+        ],
+        [
+          -1301.1735,
+          -299.3748
+        ],
+        [
+          -1334.5595,
+          -318.4866
+        ]
+      ],
+      "nodes": [
+        14287815046,
+        14287815041,
+        14287815042,
+        14287815043,
+        14287815044,
+        14287815045,
+        14287815046
+      ],
+      "url": "https://www.openstreetmap.org/way/1568601736/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected ways. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM, estimated ground only. public/relief/heights.bin, cutTerrain(makeTerrain(grid, bytes, nativePads()),[]), plotHeights on main outline. Entry samples left to right along p4 to p5, then ramp end and door centre.",
+    "rangeM": [
+      7.655473,
+      7.795379
+    ],
+    "samplesXZHeightM": [
+      [
+        -1347.6896,
+        -295.8466,
+        7.795379
+      ],
+      [
+        -1299.2821,
+        -268.13,
+        7.697128
+      ],
+      [
+        -1288.8682,
+        -286.0805,
+        7.655473
+      ],
+      [
+        -1303.8897,
+        -294.6853,
+        7.707779
+      ],
+      [
+        -1301.1735,
+        -299.3748,
+        7.702347
+      ],
+      [
+        -1334.5595,
+        -318.4866,
+        7.769119
+      ]
+    ],
+    "anchorM": 7.736,
+    "apronXZHeightM": [
+      [
+        -1315.262916,
+        -307.44028,
+        7.730526
+      ],
+      [
+        -1317.8665,
+        -308.9307,
+        7.735733
+      ],
+      [
+        -1320.470084,
+        -310.42112,
+        7.74094
+      ],
+      [
+        -1319.158198,
+        -306.674261,
+        7.738316
+      ],
+      [
+        -1319.953088,
+        -305.285683,
+        7.739906
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 7.61,
+    "foundationDepthM": 0.19,
+    "baseBelowMinimumM": 0.045473,
+    "heightM": 100,
+    "podiumHeightM": 20.8,
+    "levels": 30,
+    "podiumLevels": 6,
+    "firstSlabM": 4.8,
+    "pitchM": 3.2,
+    "roofScreenM": 2.4,
+    "entrance": {
+      "xz": [
+        -1317.8665,
+        -308.9307
+      ],
+      "inwardXZ": [
+        -0.49680673700863814,
+        0.8678612020725606
+      ],
+      "landingM": 7.8,
+      "doorDepthM": 4.2,
+      "rampLengthM": 2.6,
+      "widthM": 6,
+      "estimated": true
+    },
+    "estimates": "OSM levels are totals, 6 podium and 24 above. Flat roof tagged. No measured or published heights used. All heights from base, facade details, services and Calle 40 Este entrance location estimated. No access claim."
+  }
+}

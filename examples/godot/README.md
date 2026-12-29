@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 60 cameras. Drag with the left
+Use the left and right arrow keys to visit 68 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -28,6 +28,8 @@ Stops 41–44 cover the [parking boundary and signalised crossings](https://gith
 Stops 45–54 visit [La Exposición](https://github.com/Rolilink/open-pty/blob/main/models/skyline/exposicion.md). See Palacio de España, the Gobernación and the clock above the former Palacio de Arte, then walk towards the two stone piers in Parque Belisario Porras. The monument and six secondary artworks are abstract markers. Stops 53–54 show the small circular building between the palaces. Its conical tile roof follows OpenStreetMap tags.
 
 Stops 55–60 visit the three [Calle 42 towers](https://github.com/Rolilink/open-pty/blob/main/models/skyline/calle42.md). Compare the diagonal upper floors at Marina Terraces, the broad setback at Nuovo and the smaller Aquazul tower. The entrances and finished heights are estimates.
+
+Stops 61–68 follow [Calles 39 and 40](https://github.com/Rolilink/open-pty/blob/main/models/skyline/vista.md) in Calidonia. Each pair shows an aerial and a street view. Look for the perforated panels at Vista Balboa, the opening in the screens at South Beach, the red fins at Balboa Bay and the ochre frame at Alexa. Heights, finishes, gates, doors and signal hardware are estimates.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

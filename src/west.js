@@ -1,3 +1,5 @@
+import {calidoniaFurniture} from './calidonia.js'
+
 // OSM surface ways cross the roof of the two Sur tunnels. Keep the
 // boulevard on the upper level while the carriageways use the cut below.
 const surface=new Set([82306572,49863694,372145818,557494942,1255797902,
@@ -207,6 +209,7 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  calidoniaFurniture(batch,id,points,ground)
   if(id===265048833) {
     // Calle 42 has two mapped lanes. Both internal intersections need
     // a gap even though n14431382476 is absent from the simplified axis.
