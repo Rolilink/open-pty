@@ -14,7 +14,7 @@ kit.BLEND = Path(__file__).resolve().with_suffix(".blend")
 kit.GLB = kit.BLEND.with_suffix(".glb")
 kit.TITLE = "P.H. Miramar Plaza"
 kit.CREDIT = ("Plan © OpenStreetMap contributors, ODbL 1.0. "
-              "Visual observation: Torres Miramar.jpg by 123Hollic, CC BY-SA 4.0. "
+              "Visual observation: Torres Miramar.jpg by 123Hollic, CC BY-SA 3.0. "
               "See miramar.sources.json")
 kit.LAT, kit.LON = 8.97496023131536, -79.52670440071265
 kit.ANGLE = radians(28.77153399564093)

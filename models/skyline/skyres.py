@@ -3,7 +3,7 @@
 Local plan w146701241 v3 and four v1 parts, Geofabrik Panama 2026-12-26,
 © OpenStreetMap contributors (ODbL 1.0). Heights estimated at 3.2 m/level.
 Visual observations only from 123Hollic, Sky Residence.JPG, 2010-01-06,
-Commons oldid 1257726941 (CC BY-SA 4.0). No photographic material embedded.
+Commons oldid 1257726941 (CC BY-SA 3.0). No photographic material embedded.
 Bay dimensions, transition floors, colors, obscured elevations and doors
 are interpretations. See skyres.sources.json for provenance.
 """

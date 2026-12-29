@@ -174,7 +174,7 @@
     "lat": 8.971181746484897, "lon": -79.51752949430094, "x": 271.6741, "z": -130.70234,
     "groundM": 0, "heightM": 138, "heightBasis": "Published height · Wikipedia", "pad": [83,115],
     "replaces": ["w336197254"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
-    "sources": ["https://www.openstreetmap.org/way/336197254","https://es.wikipedia.org/w/index.php?title=Condominio_Punta_Roca&oldid=176452251","https://commons.wikimedia.org/wiki/File:Condominio_Punta_Roca.jpg"]
+    "sources": ["https://www.openstreetmap.org/way/336197254","https://es.wikipedia.org/w/index.php?title=Condominio_Punta_Roca&oldid=176452251","https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=1139855481"]
   },
   {
     "id": "globalbank", "name": "Torre Global Bank",

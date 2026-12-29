@@ -133,15 +133,16 @@
     "creator": "123Hollic",
     "url": "https://commons.wikimedia.org/w/index.php?title=File:Edificios-Calle50Panam%C3%A1.jpg&oldid=1108013394",
     "date": "2008-12-14",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "attribution": "Edificios-Calle50Panamá.jpg by 123Hollic, 2008-12-14, via Wikimedia Commons, CC-BY-SA-4.0. https://commons.wikimedia.org/w/index.php?title=File:Edificios-Calle50Panam%C3%A1.jpg&oldid=1108013394 https://creativecommons.org/licenses/by-sa/4.0/",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Edificios-Calle50Panamá.jpg by 123Hollic, 2008-12-14, via Wikimedia Commons, CC-BY-SA-3.0. https://commons.wikimedia.org/w/index.php?title=File:Edificios-Calle50Panam%C3%A1.jpg&oldid=1108013394 https://creativecommons.org/licenses/by-sa/3.0/",
     "modifications": "Screened at reduced size in memory only. No unambiguous view of the bank. No modelling information or media used.",
-    "shareAlike": "Retain attribution, source and licence links, note changes. Share adaptations of the photograph under CC BY-SA 4.0 or a compatible licence.",
+    "shareAlike": "Retain attribution, source and licence links, note changes. Share adaptations of the photograph under CC BY-SA 3.0 or a compatible licence.",
     "verified": true,
     "fileVersion": "2008-12-15T05:13Z 3648x2736",
     "sha1": "d74c63c22be15378cbcda5af9591533bafdd4caa",
     "sha256": "4b7084df374ca139f8b3b25356924285137ad7d66dc2cae86fd9e1ed8e79309b",
-    "verification": "Own work, uploaded by 123Hollic with matching DMC-FX35 date. Selected CC BY-SA 4.0 from the available licences."
+    "verification": "123Hollic uploaded the photograph as own work. The date matches the DMC-FX35 record.",
+    "authority": "123Hollic declared own work with self|GFDL|cc-by-sa-all in Commons revision 16916665. At upload the licence redirect was revision 12667874 and its target was revision 16311278. We use the original CC BY-SA 3.0 option. See SOURCES.md, Historical photo grants."
   }
 ]

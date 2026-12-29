@@ -58,7 +58,7 @@ Commons records include the original file checksums and pinned page revisions.
   any publicly used derivative database.
 - [Torre Vitri centro.jpg](https://commons.wikimedia.org/w/index.php?title=File:Torre_Vitri_centro.jpg&oldid=1207644032),
   123Hollic, 2010-09-16, own work, 368 × 766, uploaded 2010-09-17.
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) selected
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) selected
   from the available licences. Viewed unchanged for comparison.
 - [Skyline Costa del Este Panamá 2017.jpg](https://commons.wikimedia.org/w/index.php?title=File:Skyline_Costa_del_Este_Panam%C3%A1_2017.jpg&oldid=1038120884),
   123Hollic, 2017-07-25, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

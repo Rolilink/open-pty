@@ -11,7 +11,7 @@ Only the optional reference tool needs these packages. The viewer and OSM build 
 ```sh
 uv venv --python 3.12 .cache/mly-tools
 uv pip install --python .cache/mly-tools/bin/python mapbox-vector-tile==2.3.0
-.cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_mapillary_refs.py'
+.cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_mapillary*.py'
 ```
 
 The tests use synthetic data. For live queries, provide a Mapillary client token to the backend through the existing local file `~/.config/open-pty/mapillary.token` (mode 600) or the environment variable `MAPILLARY_ACCESS_TOKEN`. Never put a token in a command argument, frontend variable, source file, trace or output. The coverage endpoint takes a query credential over HTTPS. The helper keeps the request in memory, declines redirects and redacts transport errors. Keep HTTP debug logging off.
@@ -23,6 +23,48 @@ The tests use synthetic data. For live queries, provide a Mapillary client token
 ```
 
 The control checks whether [this San Felipe capture](https://www.mapillary.com/app/?pKey=516375032734243) occurs within 50 m of the supplied point, regardless of which examples are displayed. On 27 December 2026 the [coverage tile API](https://www.mapillary.com/developer/api-documentation/#coverage-tiles) included that ID even though an image search using the same client returned no rows. Treat empty search results as inconclusive. If the control fails, inspect the linked frame and service status before interpreting other results.
+
+## Screen camera directions for a block
+
+Use `--sites` with one to twelve IDs from [the scene register](models/native.json).
+Each origin is an approximate target. For a specific entrance, a corner
+or a proposed model, use `--near LAT LON --facing` with a point on the
+façade. In the example below the point is the Sky Residences origin.
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --sites skyres balboapoint yacht torremar ensenada acera --radius 175 --examples 6
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.972313 -79.529951 --facing --radius 125 --examples 4
+```
+
+Compare `examples` (nearby) with `candidates` (directional screen).
+The counts `candidate_images` and `candidate_sequences` include all
+qualifying IDs before the display limit. Use `--examples 0` for counts
+only. Each overlapping tile is requested once per run. The same camera
+may appear for multiple buildings, so never add their counts to estimate
+unique coverage.
+
+Use a radius of 12 to 500 m for directional screening. The screen skips
+cameras closer than 12 m to reduce unstable bearings. A heading of 360°
+means north, like 0°. Missing and invalid headings become null.
+A regular camera must have a usable heading within 35° of the initial
+bearing from the camera to the target. A panorama can face any direction.
+Its `difference_deg` is null. Bearings use degrees clockwise from true
+north. These thresholds are search heuristics. Camera accuracy, field
+of view, walls, trees, the model’s centre and the date all affect what a
+photograph can establish.
+
+The sample uses the best alignment per sequence, breaking ties by
+distance and image ID. A panorama ranks like a zero-angle match. The
+shortlist alternates regular views and panoramas when both are present
+and cycles through eight compass sectors within each group. Start with
+a street or landmark view whose position and direction you can verify.
+Confirm the actual image and rights using the steps below. A candidate
+always has `subject_verified: false`.
+
+If image search returns an empty list, check `--control` independently.
+A listed image can be unavailable through the image endpoint. Record
+that as an unresolved visual check. Use only individually cleared open
+alternatives, or explicitly mark the relevant feature as estimated.
 
 ## Inspect a work package
 

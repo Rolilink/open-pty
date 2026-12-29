@@ -26,9 +26,9 @@ The existing building supplied no architectural reference.
 
 ## Evidence and interpretation
 
-[Condominio Punta Roca.jpg](https://commons.wikimedia.org/wiki/File:Condominio_Punta_Roca.jpg)
+[Condominio Punta Roca.jpg](https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=1139855481)
 by **123Hollic**, captured 3 December 2008, via Wikimedia Commons,
-[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 The [original upload declaration](https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=18008263)
 identifies the photographer and own work. The original upload note gives
 03-12-08. Both JPEGs have camera timestamps on 3 December 2008, resolving
@@ -47,8 +47,8 @@ are inferred. The street entrance, garage use, screens, gates, steps
 and canopy are illustrative. The photograph cannot verify the street
 front or all four sides.
 
-The photograph by 123Hollic and the article by Spanish Wikipedia
-contributors are separately credited under CC BY-SA 4.0. Only factual observations informed this
+123Hollic’s photograph uses CC BY-SA 3.0. The article by Spanish
+Wikipedia contributors uses CC BY-SA 4.0. Only factual observations informed this
 original model. No traced or reproduced media, article text or textures.
 Retain creator, source, notices, licence and changes for reused CC material.
 Distributed adaptations require the same or a compatible licence.

@@ -53,15 +53,15 @@
     "creator": "123Hollic",
     "url": "https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238",
     "date": "2009-11-05",
-    "authority": "123Hollic declared own work and uploaded the file. Selected the CC BY-SA 4.0 International grant from Commons revision 1088705238. Original bytes and digests checked in memory.",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "attribution": "Ocean two.jpg, © 2009 123Hollic, Wikimedia Commons, CC BY-SA 4.0 International.",
+    "authority": "123Hollic declared own work with self|GFDL|cc-by-sa-all in Commons revision 33190568. At upload the licence redirect was revision 12667874 and its target was revision 19551160. We use the original CC BY-SA 3.0 option. See SOURCES.md, Historical photo grants.",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Ocean two.jpg, © 2009 123Hollic, Wikimedia Commons, CC BY-SA 3.0 Unported.",
     "fileVersion": "2009-12-18 21:39 UTC, 559 × 800, 110222 bytes",
     "sha1": "6b0c5cba007721eb5e66da76d42a58104407f8b8",
     "sha256": "45580660afed2755abc781d2a2192ce182246a7fd1ea1b022d23c0f5ae7a5341",
     "modifications": "Owner observations of window bands, angular balconies and receding stages during construction only. No tracing, image modifications, retained media or textures.",
-    "shareAlike": "Credit author, title and source, retain notices, link licence and indicate changes. Release any shared photo adaptations under CC BY-SA 4.0 or a permitted compatible licence.",
+    "shareAlike": "Credit author, title and source, retain notices, link licence and indicate changes. Release any shared photo adaptations under CC BY-SA 3.0 or a permitted compatible licence.",
     "verified": true
   }
 ]

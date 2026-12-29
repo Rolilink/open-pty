@@ -26,7 +26,7 @@ Wikimedia Commons views used for observation only. Mario Roberto Durán Ortiz (M
 - F&F [oblique](https://commons.wikimedia.org/wiki/File:Panama_08_2013_F%26F_Tower_7101.JPG) and [2015 elevation](https://commons.wikimedia.org/wiki/File:F%26F_Tower_03_2015_Panama_1341.JPG) by Mariordo, the latter under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - Marriott [atrium](https://commons.wikimedia.org/wiki/File:Panama_08_2013_Trump_Ocean_Tower_7085.JPG) and [street context](https://commons.wikimedia.org/wiki/File:Panama_08_2013_Trump_Ocean_Tower_7086.JPG) by Mariordo. The [side view](https://commons.wikimedia.org/wiki/File:Side_view_JW_Marriott_Panama_2022-11-28.jpg) is by Em3rgent0rdr, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 - [The Point](https://commons.wikimedia.org/wiki/File:Panama_08_2013_The_Point_7030.jpg), [Paitilla skyline](https://commons.wikimedia.org/wiki/File:Panama_08_2013_7046.JPG) and [BICSA](https://commons.wikimedia.org/wiki/File:Panama_08_2013_BICSA_7028.JPG).
-- Ocean Two [ocean-facing bays](https://commons.wikimedia.org/wiki/File:Ocean_two.jpg) and [stepped silhouette next to Vitri](https://commons.wikimedia.org/wiki/File:Torre_Vitri_centro.jpg) by 123Hollic, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Ocean Two [ocean-facing bays](https://commons.wikimedia.org/wiki/File:Ocean_two.jpg) and [stepped silhouette next to Vitri](https://commons.wikimedia.org/wiki/File:Torre_Vitri_centro.jpg) by 123Hollic, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 - [Pearl Tower](https://commons.wikimedia.org/wiki/File:Rascacielo_Pearl.jpg) by Josesuarez53, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Verification

@@ -29,7 +29,7 @@ to service enclosures.
 ## Visual evidence
 
 [Torres Miramar.jpg](https://commons.wikimedia.org/w/index.php?title=File:Torres_Miramar.jpg&oldid=969730064)
-by 123Hollic, own work, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+by 123Hollic, own work, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 Uploaded 16 December 2008. The capture date is ambiguous. The original
 shows equal shafts, smoky blue glazing bands,
 pale vertical fins, stacked rounded balcony edges and a pale striped

@@ -73,7 +73,7 @@ surfaces. Interiors and parking circulation are schematic.
   Own work by Angelslopezl. The Canon EOS REBEL SL1 metadata matches the
   stated date. Reduced in memory for facade inspection.
 - [Edificios-Calle50Panamá.jpg](https://commons.wikimedia.org/w/index.php?title=File:Edificios-Calle50Panam%C3%A1.jpg&oldid=1108013394),
-  123Hollic, 2008-12-14, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  123Hollic, 2008-12-14, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
   selected from the available licences. Screened at reduced size in memory
   and excluded from the design because the bank was not clearly identifiable.
 
