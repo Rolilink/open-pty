@@ -476,3 +476,26 @@ The four Godot context blocks meet at X = −2000 and Z = 0. The exporter
 cuts special road centre lines to those bounds, interpolating heights
 at crossings. The [export check](scripts/check_exports.mjs) verifies
 full terrain extents and permits verge width at a cut edge.
+
+## Checkpoint 31
+
+The [southern sports grounds](models/skyline/cintasur.md) use the same
+5 m display mesh and local grade controls as checkpoint 25. The
+Copernicus surface, interpolator, land boundary and water are unchanged.
+Heights in metres below are illustrative EGM2008 model coordinates.
+
+| Location | Estimated model ground | Surface or detail |
+| --- | ---: | --- |
+| Gazebo 1 centre | 3.100 | Floor 3.290, cap 9.910 |
+| Atheyna Bylon footprint, highest corner | 1.820 | Landing 2.090, ridge cap 13.510 |
+| Junction of w695054647 and w695054648 | 1.804 | Footway 2.149 |
+| Deck viewpoint at X −1712.273, Z 826.110 | 3.888 | Grass 3.990, deck 10.589, eye 12.279 |
+
+The training centre door is about 14.4 m from the path centreline.
+The flared approach runs to just inside the existing paving edge.
+The separate walk goes from the level landing to the local ground
+plus 0.318 m. The junction path stands 0.345 m above local ground.
+[Tests](scripts/cinta.test.js) sample the join at intervals up to
+0.14 m in each of the three meshes. The deck viewpoint sits partway
+along the first segment. Its height differs from the [midspan value](models/skyline/cinta.md#ground-and-bridge-checks).
+Neither the crossing dimensions nor the resulting clearances are surveyed.

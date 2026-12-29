@@ -827,3 +827,21 @@ Stay within Calidonia for the western Cinta Costera paths and gazebo.
 Check the link across Avenida Balboa and keep cycle and pedestrian
 lines separate. The seafood market w146827049 falls on the Santa Ana
 side of the mapped boundary and belongs in its own area review.
+
+## Checkpoint 31
+
+[Western Cinta Costera](models/skyline/cintasur.md) updates one scene
+in Calidonia, package [C1](https://github.com/Rolilink/open-pty/issues/18).
+Inspect Gazebo 1, the training centre and the pedestrian crossing.
+The [western audit](models/skyline/cintasur.md#western-path-audit)
+found all 17 mapped walking and cycling lines in its window.
+The inland connection from w300746723 to Avenida Balboa remains open.
+Check the two street levels at `/#street-cinta-puente-sur` and
+`/#street-cinta-bajo-sur`. Open the same area with cameras 19–24
+in Godot. The 39 released scenes, 31 in the sample and 768 base tiles
+are unchanged in count. Twelve earlier scenes remain on evidence hold.
+
+Keep the next area in Calidonia. Seek an individually cleared, recent
+view of the training centre and refine the remaining western frontage
+one footprint at a time. Coordinate with C1 contributors before starting.
+Leave the seafood market for [H4](https://github.com/Rolilink/open-pty/issues/33).

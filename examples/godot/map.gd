@@ -23,6 +23,12 @@ const VIEWS := [
     ["Calle 25 Este", Vector3(-1756.94,6.423,795.072), Vector3(-1746.228,4.884,775.856), 62.0],
     ["The Sands", Vector3(-1682.694,158.398,1084.408), Vector3(-1859,61,920), 43.0],
     ["Galería de The Sands", Vector3(-1828.484,6.622,922.035), Vector3(-1846.809,8.449,930.232), 62.0],
+    ["Cinta Costera · Gazebo 1", Vector3(-1777,32,1010), Vector3(-1755.2,3.7,988.87), 41.0],
+    ["Gazebo 1 · Bancas y alero", Vector3(-1739.6,5.087,995.5), Vector3(-1755.2,5,988.87), 59.0],
+    ["Atheyna Bylon · Acceso sur", Vector3(-1618.043,3.844,860.874), Vector3(-1617.07,5.58,846.52), 59.0],
+    ["Cinta Costera · Pasarela sur", Vector3(-1700,55,892), Vector3(-1694,5,835), 49.0],
+    ["Pasarela sur · Sobre la avenida", Vector3(-1712.273,12.279,826.11), Vector3(-1690,10.24,839.33), 59.0],
+    ["Pasarela sur · Desde el andén", Vector3(-1712.5,6.103,838.43), Vector3(-1696.5,8.45,835), 59.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

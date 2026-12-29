@@ -117,3 +117,31 @@ Bay View bounding box returned HTTP 200 and an empty list. The cause
 remains undetermined. No image content, view direction or licence
 was inferred from these results. No Mapillary photographs were used
 for [this scene](SOURCES.md#checkpoint-30).
+
+## Western Cinta Costera
+
+On 29 December 2026 at 06:15 UTC, the San Felipe control again found
+the known image among 543 IDs in 18 sequences. Camera metadata within
+85 m of each target gave the following overlapping sets. Counts in the
+last two columns passed the directional screen, including panoramas.
+
+| Feature | IDs | Sequences | Candidate IDs | Candidate sequences |
+| --- | ---: | ---: | ---: | ---: |
+| Gazebo 1 · w695054643 | 1,051 | 77 | 383 | 50 |
+| Southern span · w300746756 | 1,372 | 95 | 505 | 60 |
+| Training centre · w300746718 | 375 | 48 | 81 | 21 |
+
+To repeat this search with the optional local setup, use the same
+target points in the order above. The service can change over time.
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9610591 -79.5359612 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9624398 -79.5354251 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9626444 -79.5347143 --radius 85 --facing --examples 3
+```
+
+The first candidates were panoramas dated 6 January 2024 at distances
+of 18.3, 13.9 and 57.8 m respectively. The last predates the training
+centre's OSM `start_date` of 29 November 2024. None was used for visual
+detail. For the two previously verified street images and their limited
+use, see [the original credits](SOURCES.md#visual-references-for-the-waterfront).

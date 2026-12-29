@@ -8,6 +8,10 @@ into Bella Vista. The separately mapped Mirador loop and spur remain
 intact. Calidonia has 77 additional paths totaling 5,279.69 m of mapped
 centreline. Branch overlaps are dissolved within each scene.
 
+To visit Gazebo 1, the training centre and the southern crossing, use
+the [six western stops](cintasur.md). See the [additional credits](../../SOURCES.md#checkpoint-31)
+for the palm details and the scope of the open visual references.
+
 ## What comes from the map
 
 [The plan](cinta.plan.json) is a projected subset of the pinned
@@ -58,7 +62,7 @@ range shown below is the mesh extent, including foundations and trees.
 | [North](cintanorte.md) | −994, −1.58, −145 | 15.486 | 7,794 / 23,820 / 43,793 |
 | [Balboa](cintabalboa.md) | −1250, −1.58, 237 | 14.560 | 15,443 / 42,338 / 72,893 |
 | [Paseo](cintapaseo.md) | −1498, −1.58, 589 | 14.291 | 7,211 / 19,937 / 37,092 |
-| [South](cintasur.md) | −1673, −0.03564, 923 | 14.171 | 11,350 / 28,168 / 56,250 |
+| [South](cintasur.md) | −1673, −0.03564, 923 | 14.171 | 12,402 / 30,912 / 59,286 |
 | [Mirador](cintamirador.md) | −1580, −1.58, 951 | 12.655 | 12,822 / 27,476 / 44,013 |
 
 Use the park together with the processed height field, land boundary
