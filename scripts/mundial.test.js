@@ -1,54 +1,23 @@
 // SPDX-License-Identifier: CC0-1.0
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
-import {loadBlock,checkTiers,signedClearance} from './block_checks.mjs'
-import {at,close,plotHeights} from './model_checks.mjs'
+import {loadBlock,checkTiers,signedClearance,checkOutlines,checkLanding} from './block_checks.mjs'
+import {at} from './model_checks.mjs'
 
 const owners={
   mundial:['w386567270',14,['w1568657985','w1568657986','w1586545397','w1586545398']],
   supreme:['w1315833350',15,['w1585273756','w1585273757','w1586402648']],
   anayansi:['w386998665',12,[]]
 }
-const {district,buildings,all,ground,sites}=await loadBlock('mundial',Object.keys(owners))
-const grid=JSON.parse(readFileSync('public/relief/grid.json'))
+const block=await loadBlock('mundial',Object.keys(owners))
+const {district,ground,sites}=block
 const records=Object.values(sites).flatMap(m=>m.records)
 const registered=new Set(records.map(r=>r.url))
 
 test('Avenida Balboa | keep three outlines and seven parts distinct in the release',()=>{
   assert.deepEqual([district.issue,district.tile,district.package,district.checkpoint],[18,'-1_-1','C1',41])
   assert.equal(district.buildings.length,3)
-  for(const [id,[main,count,parts]] of Object.entries(owners)){
-    const m=sites[id],{plan}=m
-    const tags=district.ways[main].tags
-    assert.equal(m.name,plan.title)
-    assert.equal(m.name,tags.name)
-    assert.equal(plan.package,'C1')
-    assert.equal(plan.baseFeature,main)
-    assert.deepEqual(m.replaces,[main])
-    assert.deepEqual(m.coveredParts??[],parts)
-    assert.equal(buildings.filter(([w])=>w===main).length,1)
-    assert.equal(m.heightBasis,'Model estimate')
-    assert.equal(plan.design.levels,count)
-    assert.equal(tags['building:levels'],count===null?undefined:String(count))
-    assert.ok(m.records.some(r=>r.sha256===district.source.sha256))
-    assert.deepEqual(new Set(Object.keys(plan.features)),new Set([main,...parts]))
-    for(const [key,f] of Object.entries(plan.features)){
-      assert.equal(all.filter(s=>s.replaces.includes(key)||s.coveredParts?.includes(key)).length,1)
-      const r=district.ways[key]
-      assert.equal(r.tags.height,undefined)
-      assert.equal(r.tags['roof:shape'],undefined)
-      assert.equal(f.t['building:levels'],r.tags['building:levels'])
-      assert.equal(f.v,r.version)
-      assert.equal(f.date,r.timestamp_utc.slice(0,10))
-      assert.equal(f.url,r.history_url)
-      assert.ok(m.sources.includes(f.url))
-      assert.ok(m.records.some(record=>record.url===f.url&&record.license==='ODbL-1.0'))
-      assert.deepEqual(f.nodes.map(n=>'n'+n),r.nodes)
-      assert.equal(f.p.length,r.vertices_xz_m.length)
-      f.p.forEach((p,i)=>p.forEach((v,j)=>close(v,r.vertices_xz_m[i][j],.000051)))
-    }
-  }
+  checkOutlines(block,owners)
 })
 
 test('Mundial | retain the measured end errors and all four mapped heights',()=>{
@@ -152,27 +121,7 @@ function checkSteppedRoofs(o,{plan,groundM}){
 }
 
 for(const [id,[main]] of Object.entries(owners)){
-  const m=sites[id],{design:d,features,terrain}=m.plan
+  const m=sites[id]
   checkTiers(id,m,ground,main,m.plan.towerFeature,[],id==='anayansi'?null:checkSteppedRoofs)
-  test(id+' | the landing continues to the exact door plane in all three tiers',()=>{
-    const e=d.entrance
-    close(signedClearance(...e.xz,features[main].p),0,.0001)
-    for(const o of m.levels)for(const t of [.975,.99,1]){
-      const [x,z]=e.xz.map((v,i)=>v+e.inwardXZ[i]*e.doorDepthM*t)
-      close(at(o,x,z,e.landingM+.5),e.landingM,.006)
-    }
-  })
-  test(id+' | the lowest and highest points on the footprint use the displayed terrain',()=>{
-    assert.equal(m.heightM,d.heightM)
-    assert.deepEqual(m.plan.base,[m.x,m.z])
-    assert.equal(m.groundM,d.groundM)
-    assert.equal(terrain.gridSha256,grid.sha256)
-    assert.equal(terrain.license,grid.license)
-    assert.equal(terrain.credit,grid.credit)
-    const [lo,hi]=plotHeights(features[main].p,ground)
-    close(lo-m.groundM,d.baseBelowMinimumM,.00001)
-    assert.equal(Math.ceil((hi-m.groundM)*100)/100,d.foundationDepthM)
-    assert.equal(m.foundationDepthM,d.foundationDepthM)
-    assert.ok(d.entrance.estimated&&d.entrance.landingM>=ground(...d.entrance.xz))
-  })
+  checkLanding(m,ground,main)
 }

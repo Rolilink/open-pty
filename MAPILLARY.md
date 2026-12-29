@@ -457,3 +457,27 @@ Individual requests for the control and these three leads returned
 HTTP 400, code 100, subcode 33. The cause remains unknown. The
 separately licensed Commons files above come from a different sequence
 than these three examples.
+
+## Perejil and Avenida Central
+
+At 10:56 UTC on 29 December 2026 the San Felipe control returned
+543 IDs from 18 sequences within 50 m, including the known image.
+These separate 85 m searches overlap. A panorama or a matching
+direction is a lead only.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| P.H. Bella Vista w382572620 | 1,379 | 63 | 289 | 33 | [5 Jan 2024](https://www.mapillary.com/app/?pKey=344521118636714) |
+| Carmana w1568985181 | 507 | 29 | 147 | 21 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=834329878566089) |
+| P.H. Connie w297689217 | 539 | 26 | 199 | 23 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=263375080124674) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9764838 -79.534527 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9746747 -79.5353712 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9743331 -79.5355101 --radius 85 --facing --examples 3
+```
+
+Individual requests for the control and all three examples returned
+HTTP 400, code 100, subcode 33. We could not determine why. No image
+from these searches was used. An [open research task](models/skyline/bellavista.md#help-with-one-detail)
+is to identify the two roof sections of Bella Vista in one verified view.

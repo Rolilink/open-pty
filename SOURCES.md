@@ -1051,3 +1051,24 @@ texture derived from one. Retain credits, licence links, notices and
 change information for reused images and respect share-alike terms
 when distributing adaptations. See the [terrain record](TERRAIN.md#checkpoint-41)
 and [model credits](models/skyline/mundial.md#credits).
+
+## Checkpoint 42
+
+### P.H. Bella Vista, Condominio Carmana and P.H. Connie
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The Geofabrik [Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies the seven building rings, ten streets and adjacent nodes
+in the [Perejil report](models/skyline/perejil-audit.json). The audit
+checks selected tags, projected geometry, topology and source versions.
+Keep attribution on produced works and make publicly used adapted
+databases or qualifying changes available under ODbL.
+
+The registers for [P.H. Bella Vista](models/skyline/bellavista.sources.json),
+[Carmana](models/skyline/carmana.sources.json) and
+[P.H. Connie](models/skyline/connie.sources.json) group nearby roads and
+gates by location. They imply no ownership or right of access.
+[Mapillary metadata](MAPILLARY.md#perejil-and-avenida-central) supplied
+research leads only. No photograph was used. See the [terrain record](TERRAIN.md#checkpoint-42)
+and [model credits](models/skyline/bellavista.md#credits).

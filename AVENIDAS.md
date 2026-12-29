@@ -412,3 +412,32 @@ point. Its display lift decreases from 38 cm at the joins to 2 cm
 near the estimated entry. The [tests](scripts/mundial_street.test.js) check the height across the central approach, contact at both joins
 and the strip around the bend. The dimensions describe
 the rendering and are unsuitable for deciding where to drive.
+
+## Perejil · checkpoint 42
+
+| Aerial | Street | Second street view | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-bellavista` | `/#street-bellavista` | `/#street-bellavista-detail` | 104–106 |
+| `/#C1-carmana` | `/#street-carmana` | `/#street-carmana-detail` | 107–109 |
+| `/#C1-connie` | `/#street-connie` | `/#street-connie-detail` | 110–112 |
+
+The [audit](models/skyline/perejil-audit.json) covers ten streets,
+24 shared nodes, two additional gates and 21 connecting ways.
+Avenida Central runs one way through w618626190, w618626191 and
+w1427235705. All three ways have three lanes and asphalt paving.
+The [lane markings](src/west.js) stop short of junctions. The existing
+10 m display width and the clearances are estimates. The side streets
+w148286758 and w37958761 rise to meet the avenue. We left them
+unstriped since neither has a lane count. The signal at n317441290
+is included for context in the audit only.
+
+Calle José Moisés Abadi has two gates. The model shows n11419828404
+closed because the source records `access=no`. There is no access
+value for n5709288235 or for the third gate, n1613904557 at the join
+of Calle 3a Perejil and a service road. The [fixture code](src/calidonia.js)
+draws that gate just once, on the service road. The two parked positions, hinges, dimensions and hardware are estimates.
+The scene gives no permission to enter.
+
+[Road tests](scripts/perejil_roads.test.js) check continuous surfaces
+and lane markings. [Gate tests](scripts/perejil_gates.test.js) check
+the number of gates, clearance, ground contact and the closed span.

@@ -287,6 +287,15 @@ const avenueViews=[
   ['C1-anayansi','Condominio Anayansi · Vista aérea',-1242,-132,83.7496,58.0791,30.8929,25],
   ['street-anayansi','Condominio Anayansi · Avenida 5a Sur',-1236,-130,41.1681,52.5238,-23.3301],
   ['street-anayansi-detail','Condominio Anayansi · Balcones',-1235,-129,13.2556,71.5651,-17.3992],
+  ['C1-bellavista','P.H. Bella Vista · Dos cubiertas',-1596,-717,121.3136,24.5377,33.5241,55],
+  ['street-bellavista','P.H. Bella Vista · Torre',-1596,-720,69.1362,-15.9454,-18.6108],
+  ['street-bellavista-detail','P.H. Bella Vista · Entrada',-1601,-704,18.4132,3.1798,-11.7446],
+  ['C1-carmana','Condominio Carmana · Terraza',-1690,-517,92.3038,107.4472,37.3507,43],
+  ['street-carmana','Condominio Carmana · Avenida Central',-1688,-517,48.027,92.4896,-16.5244],
+  ['street-carmana-detail','Condominio Carmana · Pórtico',-1675,-504,18.525,63.4349,-15.0621],
+  ['C1-connie','P.H. Connie · Vista aérea',-1706,-479,86.7756,56.7456,32.7945,37],
+  ['street-connie','P.H. Connie · Avenida Central',-1704,-479,33.8351,28.1786,-20.1473],
+  ['street-connie-detail','P.H. Connie · Galería',-1696,-477,18.0733,47.2906,-11.7938],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -652,7 +661,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

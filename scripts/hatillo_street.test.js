@@ -47,11 +47,12 @@ const vertices = (mesh,start,end) => Array.from({length:end-start},(_,i)=>point(
 
 test('each Calidonia signal or gate has exactly one owning road in this tile',()=>{
   // Count vertices from every fixture, including those outside the Hatillo block.
-  // Each signal head emits 144 vertices and an open gate emits 120.
+  // Each signal head emits 144 vertices and a gate emits 120.
   const expected = new Map([
     ...counts,[386567272,432],[28878137,576],
     [1449281338,120],[1323034169,120],[1323034165,120],
-    [146798975,120],[1583850764,120],[1586577180,120]
+    [146798975,120],[1583850764,120],[1586577180,120],
+    [600407152,240],[1568985178,120]
   ])
   for(const [id,,,points] of city.roads) {
     let count = 0

@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 103 cameras. Drag with the left
+Use the left and right arrow keys to visit 112 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -38,6 +38,8 @@ Stops 77–82 show the [Hatillo block](https://github.com/Rolilink/open-pty/blob
 Stops 83–94 visit [Iglesia Cristo Rey and three neighbours](https://github.com/Rolilink/open-pty/blob/main/models/skyline/cristorey.md). Each group of three begins above the roofs and continues with two street views. Look for the bell tower and the arched entry, the school screen, the laboratory sunshades and the two roof heights of the corner building. Heights and entrance locations are estimates.
 
 Stops 95–103 cover [Torre Mundial, Supreme Storage and Condominio Anayansi](https://github.com/Rolilink/open-pty/blob/main/models/skyline/mundial.md). Look down on four roof levels at Torre Mundial and two narrow five-level ends at the storage building. Then look up at the balconies on Avenida 5a Sur. Each group has an aerial and two street cameras. Heights, finishes and entrances are estimated.
+
+Stops 104–112 visit [P.H. Bella Vista, Carmana and Connie](https://github.com/Rolilink/open-pty/blob/main/models/skyline/bellavista.md). Look for the low wing in the first aerial view. From above Carmana, follow the edge of its base where it meets Connie. Each group has two street views after the aerial view. The façades, heights, entrance positions and allocation of 20 levels to the taller part of P.H. Bella Vista are estimates.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

@@ -150,6 +150,30 @@ const hatilloCubaJunctions=[
   [-1669.2991,-90.9693,4.5]  // n5631428552, Calle 35: omitted from the display axis
 ]
 
+// Avenida Central, Geofabrik Panama 26 Dec 2026.
+// © OpenStreetMap contributors, ODbL 1.0. Junction clearances are estimates.
+// Project the checked nodes onto the display axis without bending the ribbon.
+const perejilJoins=new Map([
+  [148286758,[-1645.0733,-516.8385,5]], // n1613904556
+  [37958761,[-1700.8376,-443.7202,5]]   // n445828802
+])
+const perejilCentral=new Map([
+  [618626190,[
+    [-1627.8305,-538.8481,6], // n3869437695
+    perejilJoins.get(148286758)
+  ]],
+  [618626191,[perejilJoins.get(148286758),perejilJoins.get(37958761)]],
+  [1427235705,[
+    perejilJoins.get(37958761),
+    [-1761.5504,-367.9032,3], // n14403007102
+    [-1765.7071,-362.7049,4.5], // n445828803
+    [-1788.9871,-332.9201,6], // n317441229
+    [-1804.5915,-318.5419,3], // n14298232429
+    [-1820.5477,-303.7435,3.5], // n14298232416
+    [-1846.17,-279.9533,9] // n317441290
+  ]]
+])
+
 function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2) {
   if(shoulders) {
     batch.tint(0xb7bcb6)
@@ -318,6 +342,20 @@ export function blockStreet(batch,id,points,width,y,ground) {
     return true
   }
   calidoniaFurniture(batch,id,points,ground)
+  const centralJunctions=perejilCentral.get(id)
+  if(centralJunctions) {
+    markedAvenue(batch,points,width,y,ground,3,null,2,centralJunctions,0x686e71)
+    return true
+  }
+  const perejilJoin=perejilJoins.get(id)
+  if(perejilJoin) {
+    const [u,v]=perejilJoin
+    // Match the 10 m road's lift across the mouth, then return to the
+    // existing side-street grade. The blend distances are estimates.
+    const approach=(x,z)=>ground(x,z)+.015*(10-width)*(1-fraction((Math.hypot(x-u,z-v)-6)/6))
+    markedAvenue(batch,points,width,y,approach,1,null,2,[],0x686e71)
+    return true
+  }
   const avenue=calle41Avenues.get(id)
   if(avenue) {
     const [pavement,junctions]=avenue

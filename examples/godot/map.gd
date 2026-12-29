@@ -108,6 +108,15 @@ const VIEWS := [
     ["Condominio Anayansi · Vista aérea", Vector3(-1181,68,-94), Vector3(-1242,25,-132), 40.0],
     ["Condominio Anayansi · Avenida 5a Sur", Vector3(-1206,7.6963,-107), Vector3(-1236,24,-130), 62.0],
     ["Condominio Anayansi · Balcones", Vector3(-1223,8.0362,-125), Vector3(-1235,12,-129), 62.0],
+    ["P.H. Bella Vista · Dos cubiertas", Vector3(-1554,122,-625), Vector3(-1596,55,-717), 45.0],
+    ["P.H. Bella Vista · Torre", Vector3(-1614,26.936,-657), Vector3(-1596,49,-720), 62.0],
+    ["P.H. Bella Vista · Entrada", Vector3(-1600,25.752,-686), Vector3(-1601,29.5,-704), 62.0],
+    ["Condominio Carmana · Terraza", Vector3(-1620,99,-539), Vector3(-1690,43,-517), 46.0],
+    ["Condominio Carmana · Avenida Central", Vector3(-1642,27.34,-519), Vector3(-1688,41,-517), 62.0],
+    ["Condominio Carmana · Pórtico", Vector3(-1659,27.186,-496), Vector3(-1675,32,-504), 62.0],
+    ["P.H. Connie · Vista aérea", Vector3(-1645,84,-439), Vector3(-1706,37,-479), 39.0],
+    ["P.H. Connie · Avenida Central", Vector3(-1689,25.846,-451), Vector3(-1704,37.5,-479), 62.0],
+    ["P.H. Connie · Galería", Vector3(-1683,26.306,-465), Vector3(-1696,30,-477), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

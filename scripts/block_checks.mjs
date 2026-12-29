@@ -8,7 +8,7 @@ import {cutTerrain} from '../src/centenario.js'
 import {makeTerrain} from '../src/relief.js'
 import {nativePads} from '../src/metro.js'
 import * as T from 'three'
-import {at,close,within,shapeStats} from './model_checks.mjs'
+import {at,close,within,shapeStats,plotHeights} from './model_checks.mjs'
 
 const read=f=>JSON.parse(readFileSync(f))
 const bytes=f=>{const b=readFileSync(f);return b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength)}
@@ -72,6 +72,68 @@ export function checkApproach(site,ground,lod) {
     prev=floor
   }
   close(prev,e.landingM,.006)
+}
+
+// Named way-based sites with dedicated plans and OSM source records.
+export function checkOutlines({sites,buildings,all,district},owners){
+  for(const [id,[main,count,parts]] of Object.entries(owners)){
+    const m=sites[id],{plan}=m
+    const tags=district.ways[main].tags
+    assert.equal(m.name,plan.title)
+    assert.equal(m.name,tags.name)
+    assert.equal(plan.package,'C1')
+    assert.equal(plan.baseFeature,main)
+    assert.deepEqual(m.replaces,[main])
+    assert.deepEqual(m.coveredParts??[],parts)
+    assert.equal(buildings.filter(([w])=>w===main).length,1)
+    assert.equal(m.heightBasis,'Model estimate')
+    assert.equal(plan.design.levels,count)
+    assert.equal(tags['building:levels'],count===null?undefined:String(count))
+    assert.ok(m.records.some(r=>r.sha256===district.source.sha256))
+    assert.deepEqual(new Set(Object.keys(plan.features)),new Set([main,...parts]))
+    for(const [key,f] of Object.entries(plan.features)){
+      assert.equal(all.filter(s=>s.replaces.includes(key)||s.coveredParts?.includes(key)).length,1)
+      const r=district.ways[key]
+      assert.equal(r.tags.height,undefined)
+      assert.equal(r.tags['roof:shape'],undefined)
+      assert.equal(f.t['building:levels'],r.tags['building:levels'])
+      assert.equal(f.v,r.version)
+      assert.equal(f.date,r.timestamp_utc.slice(0,10))
+      assert.equal(f.url,r.history_url)
+      assert.ok(m.sources.includes(f.url))
+      assert.ok(m.records.some(record=>record.url===f.url&&record.license==='ODbL-1.0'))
+      assert.deepEqual(f.nodes.map(n=>'n'+n),r.nodes)
+      assert.equal(f.p.length,r.vertices_xz_m.length)
+      f.p.forEach((p,i)=>p.forEach((v,j)=>close(v,r.vertices_xz_m[i][j],.000051)))
+    }
+  }
+}
+
+// Probe the last five percent as well as the ramp checked by checkApproach.
+export function checkLanding(m,ground,main){
+  const {id,plan:{design:d,features,terrain}}=m
+  const grid=read('public/relief/grid.json')
+  test(id+' | the landing continues to the exact door plane in all three tiers',()=>{
+    const e=d.entrance
+    close(signedClearance(...e.xz,features[main].p),0,.0001)
+    for(const o of m.levels)for(const t of [.975,.99,1]){
+      const [x,z]=e.xz.map((v,i)=>v+e.inwardXZ[i]*e.doorDepthM*t)
+      close(at(o,x,z,e.landingM+.5),e.landingM,.006)
+    }
+  })
+  test(id+' | the lowest and highest points on the footprint use the displayed terrain',()=>{
+    assert.equal(m.heightM,d.heightM)
+    assert.deepEqual(m.plan.base,[m.x,m.z])
+    assert.equal(m.groundM,d.groundM)
+    assert.equal(terrain.gridSha256,grid.sha256)
+    assert.equal(terrain.license,grid.license)
+    assert.equal(terrain.credit,grid.credit)
+    const [lo,hi]=plotHeights(features[main].p,ground)
+    close(lo-m.groundM,d.baseBelowMinimumM,.00001)
+    assert.equal(Math.ceil((hi-m.groundM)*100)/100,d.foundationDepthM)
+    assert.equal(m.foundationDepthM,d.foundationDepthM)
+    assert.ok(d.entrance.estimated&&d.entrance.landingM>=ground(...d.entrance.xz))
+  })
 }
 
 // Use plan way IDs here, even for buildings assembled from OSM relations.
