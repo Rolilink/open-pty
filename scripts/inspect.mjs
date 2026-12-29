@@ -1,13 +1,12 @@
 import {chromium} from 'playwright-core'
 import {mkdir,readFile,access} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {releaseSites as registry} from './check_sources.mjs'
 
 const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
-// A native upgrade takes the place of a legacy landmark.
-const registry=JSON.parse(await readFile('models/native.json','utf8'))
-const landmarkCount=40+registry.filter(s=>!s.supersedes).length
+const landmarkCount=registry.length
 const cards={
   'C1-destiny':[.5,/Destiny Tower.*182 m.*OSM height tag.*w146688650/],
   'street-destiny':[.5,/Destiny Tower.*182 m.*OSM height tag.*w146688650/],
@@ -45,28 +44,29 @@ const cards={
   'C1-loteria':[.5,/Lotería Nacional.*90 m.*w157402109/],
   'C1-balboa':[.5,/Parque Urracá.*footbridge deck.*estimate/],
   'C1-miramar-entry':[.5,/Miramar Plaza.*176 m.*Model estimate/],
-  'S3-azucar':[.5,/Pan de Azúcar.*Model estimate/],
+  'S3-azucar':[.5,/Mapped outline.*station roof.*w581765112/],
   'C1-yacht':[.5,/Yacht Club.*196 m.*OSM height tag/],
-  'E4-pacora':[.5,/Río Pacora.*Model estimate.*w173470530/],
-  'E4-senora':[.5,/Río Señora.*Model estimate.*w603137820/],
-  'N3-older':[.5,/Transístmica.*Model estimate.*w177689218/],
-  'N3-pair':[.5,/Autopista Panamá.*Model estimate.*w299929521/],
-  'S3-andes':[.5,/Los Andes.*Model estimate/],
-  'S4-lucre':[.5,/Villa Lucre.*Model estimate/],
-  w383703904:[.5,/F&F Tower.*242.9 m.*w383703904/],
-  w886544488:[.5,/JW Marriott Panama.*284.4 m.*w886544488/],
-  w140348509:[.5,/Catedral Basílica.*w140348509/],
-  w147612377:[.5,/Puente de las Américas.*117 m ASL.*w147612377/],
-  w147612785:[.5,/Puente Centenario.*210 m ASL.*w147612785/],
-  'C2-megapolis':[.5,/Megapolis Hotel Panama.*230 m.*OSM height tag/],
-  'C3-dorado':[.5,/Supercentro El Dorado.*Model estimate/],
-  'E3-dec': [.5,/24 de Diciembre.*Model estimate/],
-  'E3-doors': [.5,/Terminal 1.*Model estimate/],
-  'E1-stadium': [.5,/Rommel Fernández.*Model estimate/],
-  'Carew-park': [.5,/Rod Carew.*Model estimate/],
-  'S1-viaduct': [.42,/San Miguelito.*Model estimate.*Estimated platform/],
-  'N1-station': [.42,/Villa Zaita.*Model estimate.*Estimated platform/],
-  'E2-close': [.5,/Don Bosco.*Model estimate/],
+  'E4-pacora':[.5,/Carretera Panamericana.*Estimated road surface.*w173470530/],
+  'E4-senora':[.5,/Carretera Panamericana.*Estimated road surface.*w603137820/],
+  'N3-older':[.5,/Transístmica.*Estimated road surface.*w177689218/],
+  'N3-pair':[.5,/Autopista Panamá.*Estimated road surface.*w299929521/],
+  'S3-andes':[.5,/Mapped outline.*station roof.*w533186421/],
+  'S4-lucre':[.5,/Mapped outline.*station roof.*w684868252/],
+  w383703904:[.5,/F&F Tower.*243 m.*Mapped outline.*OSM height tag.*w383703904/],
+  w886544488:[.5,/JW Marriott Panama.*284 m.*Mapped outline.*OSM height tag.*w886544488/],
+  w140348509:[.5,/Catedral Basílica.*6.4 m.*Mapped outline.*OSM levels.*w140348509/],
+  w147612377:[.5,/Puente de las Américas.*Estimated road surface.*w147612377/],
+  w147612785:[.5,/Puente Centenario.*Estimated road surface.*w14761278[45]/],
+  'C2-megapolis':[.5,/230 m.*Mapped outline.*OSM height tag.*w366748212/],
+  'C3-dorado':[.5,/Mapped outline.*OSM levels.*w152179816/],
+  'E3-dec': [.5,/Mapped outline.*station roof.*w684868238/],
+  'E3-doors': [.5,/Mapped outline.*OSM levels.*r17981614/],
+  // Aim at the mapped stands. The centre of either view is the field.
+  'E1-stadium': [.715,/Mapped outline.*building type.*r9080390/,.60],
+  'Carew-park': [.66,/Mapped outline.*OSM levels.*w179147526/,.59],
+  'S1-viaduct': [.42,/Mapped outline.*station roof.*w581769337/],
+  'N1-station': [.42,/Mapped outline.*station roof.*w1286623293/],
+  'E2-close': [.44,/Mapped outline.*station roof.*w684874791/,.475],
   'E2-pedregal': [.42,/15 m.*OSM height tag.*w684868244/]
 }
 const ids=process.argv.length>2 ? process.argv.slice(2) :
@@ -97,7 +97,7 @@ try {
       await page.waitForSelector('canvas[data-ready=true]',{timeout:45000})
       assert.equal(await page.locator('canvas').evaluate(c=>c.clientWidth),viewport.width)
       const status=await page.locator('#status').textContent()
-      assert.ok(status.includes('landmarks') && !status.includes('Explore'))
+      assert.ok(status.includes(landmarkCount+' Blender scenes') && !status.includes('Explore'))
       if(!checkedMenu) {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
@@ -144,8 +144,8 @@ try {
       }
       await page.screenshot({path,quality:86,type:'jpeg'})
       if(cards[id]) {
-        const [ratio,expected]=cards[id]
-        const point=[viewport.width/2,viewport.height*(mobile && id==='E2-close' ? .475 : ratio)]
+        const [ratio,expected,portrait=ratio]=cards[id]
+        const point=[viewport.width/2,viewport.height*(mobile?portrait:ratio)]
         if(mobile) await page.touchscreen.tap(...point)
         else {
           await page.mouse.move(...point)
@@ -172,10 +172,10 @@ try {
       assert.equal(await options.count(),15)
       await page.selectOption('#areas','Carew-park')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),new RegExp('Rod Carew.*'+landmarkCount+' landmarks'))
+      assert.match(await page.locator('#status').textContent(),new RegExp('Rod Carew.*'+landmarkCount+' Blender scenes'))
       await page.selectOption('#areas','C4-estuary')
       await page.waitForSelector('canvas[data-ready=true]')
-      assert.match(await page.locator('#status').textContent(),new RegExp('Río Abajo.*'+landmarkCount+' landmarks'))
+      assert.match(await page.locator('#status').textContent(),new RegExp('Río Abajo.*'+landmarkCount+' Blender scenes'))
       assert.deepEqual(errors,[])
       console.log(mobile?'mobile':'desktop','15 district options and selection passed')
     }

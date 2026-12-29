@@ -2,17 +2,19 @@ import {channel} from './north.js'
 import {stairsByTile} from './hills.js'
 import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
-import {buildRoad} from '../models/skyline/centenario.js'
-import {buildWoodland} from '../models/casco/woodland.js'
+import {buildRoad} from './roadway.js'
+import {buildWoodland} from './canopy.js'
 import {cutTerrain,tunnelRoofs,locate,driveHeight} from './centenario.js'
-import {landmarks} from './models.js'
+import {roadDecks} from './decks.js'
 import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
-import {nativeSites,silhouette,controller} from './native.js'
-import far from '../models/far.json'
+import {nativeSites,controller} from './native.js'
+import {tiles as skylineTiles,terrainBytes} from '#scene-list'
+import {skyline,screenDemand} from './skyline.js'
+import {binary} from './binary.js'
 import {tour} from './tour.js'
 import {stationPads,nativePads,prepareMetro} from './metro.js'
 
@@ -24,8 +26,8 @@ renderer.shadowMap.type = T.PCFShadowMap
 const scene = new T.Scene()
 scene.background = new T.Color(0xd6ebee)
 scene.fog = new T.FogExp2(0xd6ebee,.000245)
-// At the lightest fog density, 15.5 km already transmits under
-// 0.01% of the shaded colour. Skip geometry beyond that horizon.
+// At ordinary fog densities, 15.5 km transmits under 0.01% of the
+// shaded colour. Extend the clipping plane for the clearer lake view.
 const camera = new T.PerspectiveCamera(43,1,2,15500)
 const controls = new OrbitControls(camera,canvas)
 controls.maxPolarAngle = Math.PI*.465
@@ -47,37 +49,26 @@ async function load(file) {
   if (!res.ok) throw Error(file)
   return res.json()
 }
-const manifest = await load('manifest.json')
-const corridors=await (await fetch('/corridors.json')).json()
-const sites=nativeSites()
-for(const m of sites) m.object=silhouette(far[m.id])
-const models = [...landmarks(T).filter(m=>!m.retired),...sites]
-const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
-const endpoints=models.flatMap(m=>(m.deckEnds||[]).map(([lon,lat,y])=>[...project(lon,lat),y]))
-const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
-const grid=await (await fetch('/relief/grid.json')).json()
-const samples=await (await fetch('/relief/heights.bin')).arrayBuffer()
-const raw=makeTerrain(grid,samples)
-// Estimate flat apron grades from the local grid under the terminals.
-const platforms=[...nativePads(),...stationPads(raw),...stadiumPads(raw)]
-for(const m of models) {
-  const [x,z]=project(m.lon,m.lat)
-  if(x< -8200 && x> -8500 && z>5500 && z<6450) platforms.push([x,z,raw(x,z),85,135])
-  if(m.name==='Biomuseo') platforms.push([x,z,raw(x,z),90,130])
-  if (x < -14000 || (x>3700 && x<4000)) {
-    platforms.push([x,z,raw(x,z),32,110])
-  }
+async function resource(file){
+  if(file==='relief/heights.bin')return binary('/'+file,terrainBytes)
+  const res=await fetch('/'+file)
+  if(!res.ok)throw Error('Missing geography '+file)
+  return res.json()
 }
-// Match the two carriageway surfaces to the ends of the modeled decks.
-// Road lift prevents z-fighting elsewhere.
-const ties=endpoints.map(([x,z,y])=>[x,z,y-.32-(x < -10000 ? 14 : 13)*.015])
-const route=await (await fetch('/centenario.json')).json()
+const [manifest,corridors,grid,samples,route,crossings,west,east,north,pacora,avenidas,bridges]=
+  await Promise.all(['city/manifest.json','corridors.json','relief/grid.json','relief/heights.bin',
+    'centenario.json','crossings.json','west.json','east.json','north.json','pacora.json',
+    'avenidas.json','decks.json'].map(resource))
+const models=nativeSites()
+const inView=screenDemand(models)
+const wake=()=>requestAnimationFrame(()=>{lastUpdate=-Infinity;dirty=true})
+const updateSkyline=skyline(skylineTiles,models,wake)
+const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
+const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
+const {ways:decks,ties}=roadDecks(bridges)
+const raw=makeTerrain(grid,samples)
+const platforms=[...nativePads(),...stationPads(raw),...stadiumPads(raw)]
 const roadwayY=driveHeight(route)
-const crossings=await (await fetch('/crossings.json')).json()
-const [west,east,north,pacora,avenidas]=await Promise.all(['west','east','north','pacora','avenidas'].map(name=>
-  fetch('/'+name+'.json').then(response=>response.json())))
-// The existing Terminal 2 mesh owns its covered departure curb.
-bridgeRoads.add(883757255)
 const flatIds=new Set(crossings.outlet.flats.map(f=>'w'+f.id))
 const streams={'-1_-7':channel(north.stream)}
 for(const [tile,river] of Object.entries(pacora.streams)) streams[tile]=channel(river)
@@ -87,13 +78,13 @@ for(const w of west.ways)w.width=avenidas.widths[w.id]??w.width
 const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties,...north.waterLevels,...pacora.waterLevels,...pacora.slopes.anchors]),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,...pacora.ways,...avenidas.ways,...Object.values(streams)])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
-for(const w of [...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways,...pacora.ways,...avenidas.ways]) {
+for(const w of [...decks,...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways,...pacora.ways,...avenidas.ways]) {
   bridgeRoads.add(w.id)
   if(avenidas.openings[w.id]) w.openEdges=avenidas.openings[w.id]
   w.groundY=w.points.map(([x,,z])=>elevation(x,z))
   w.elevation=elevation
 }
-scene.add(buildRoad(T,north.ways),buildRoad(T,pacora.ways),buildRoad(T,avenidas.ways))
+scene.add(buildRoad(T,decks),buildRoad(T,north.ways),buildRoad(T,pacora.ways),buildRoad(T,avenidas.ways))
 scene.add(buildRoad(T,west.ways),cover(T,west.ways,elevation))
 scene.add(buildRoad(T,[...east.ways,...east.curbs]),buildRoad(T,route.ways,route.obstacles),tunnelRoofs(T,route.ways))
 const offTrack=prepareMetro(corridors,elevation)
@@ -103,11 +94,11 @@ const replaced = new Set([...coveredOutlines,...models.flatMap(m=>m.replaces || 
 if (manifest.timestamp==='2026-12-26T21:21:21Z') replaced.add('w388733604')
 function place(m) {
   const [x,z]=project(m.lon,m.lat)
-  m.object.position.set(x,m.deckEnds ? 0 : m.groundM ?? elevation(x,z),z)
+  m.object.position.set(x,m.groundM ?? elevation(x,z),z)
   m.object.traverse(child=>{
     if(child.isMesh) {
       child.receiveShadow = true
-      child.castShadow = !m.deckEnds
+      child.castShadow = true
       child.userData.landmark = m
     }
   })
@@ -116,11 +107,11 @@ function place(m) {
 
 for(const m of models) if(m.object) place(m)
 
-const updateSites=controller(sites,(m,incoming)=>{
+const updateSites=controller(models,(m,incoming)=>{
   scene.remove(m.object)
   m.object=incoming
   place(m)
-},()=>requestAnimationFrame(()=>{lastUpdate=-Infinity;dirty=true}))
+},wake)
 
 const views = [
   ['Bayfront',-575,-818,1840,22,22],
@@ -387,13 +378,25 @@ let deckY
 let dirty = true, flight, active = 0, lastUpdate = -Infinity, inspectionName
 const rad = T.MathUtils.degToRad
 
+// Dev-time engine export reads just a loaded map tile, never the
+// foreground models. The production entry point drops this unused export.
+export function activeBlock(x,z) {
+  const owner=manifest.tiles.find(t=>t.x===x&&t.z===z)
+  const meshes=tiles.get(owner)
+  if(!meshes)throw Error('Load the requested block before exporting')
+  const roads=avenidas.ways.filter(w=>w.points.some(([u,,v])=>
+    Math.floor(u/size)===x&&Math.floor(v/size)===z))
+  return {meshes,roads}
+}
+
 function updateTiles() {
   const range = Math.min(6400,2800+controls.getDistance())
   const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
   // Keep the existing request grid and cached tiles. On narrow screens
   // cull distant detail by its full bounds, including long owner ways.
   const streetView=innerWidth<720?1-T.MathUtils.smoothstep(controls.getDistance(),600,1400):0
-  const native=updateSites(camera.position,innerWidth<720)
+  const background=updateSkyline(camera.position,scene.fog.density)
+  const native=updateSites(camera.position,innerWidth<720,inView(camera))
   canvas.dataset.levels=native.levels.join(',')
   canvas.dataset.swap=String(+native.changed)
   const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
@@ -463,10 +466,10 @@ function updateTiles() {
       dirty = true
     })
   }
-  const ready = !native.waiting && !pending.size && !flight && !failed.size
+  const ready = !background.waiting && !native.waiting && !pending.size && !flight && !failed.size
   canvas.dataset.ready = String(ready)
   $('#status').textContent = failed.size ? 'Some tiles unavailable' :
-    (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' landmarks'+(native.degraded?' · Simplified':'') : 'Loading city…')
+    (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' Blender scenes'+(background.degraded||native.degraded?' · Simplified':'') : 'Loading city…')
 }
 
 function move(x,z,d,bearing,pitch,immediate=false,fov=43) {
@@ -492,7 +495,8 @@ function select(i,immediate=false) {
   closeDrive()
   deckY=undefined
   controls.maxPolarAngle=Math.PI*.465
-  $('#coverage').hidden=true
+  $('#coverage').hidden=i!==8 && i!==9
+  if(!$('#coverage').hidden)$('#coverage').textContent='Mapped deck · estimated road grade'
   inspectionName=null
   active = i
   const [,x,z,d,b,e] = views[i]
@@ -591,12 +595,18 @@ function inspect(id,immediate=true) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Sparse mapped housing · Stair spacing and rise estimated from terrain'
   }
+  if(/^Z[24]-(west|east|deck|channel)$/.test(id)||tour.includes(row)) {
+    $('#coverage').hidden=false
+    const span=id.startsWith('Z')||bridgeRoads.has(Number(id.slice(1)))
+    $('#coverage').textContent=span?'Mapped deck · estimated road grade':'Mapped outline · OpenStreetMap'
+    if(id==='w140348509')deckY=elevation(x,z)+3.2
+  }
   active=-1
   $('article').hidden=true
   for(const button of $('nav').children) button.setAttribute('aria-pressed','false')
   $('#places').selectedIndex=views.length
   const portrait=innerWidth/innerHeight<.75
-  // View along the approaches to fit both pylons in the narrow frame.
+  // Look along the approaches to keep the mapped span in frame.
   if(portrait && id==='w147612785') move(x,z,1290,rad(-9),rad(19),immediate)
   else if(portrait && id==='w147612377') move(x,z,1540,rad(-58),rad(16),immediate)
   else if(portrait && tour.includes(row)) move(x,z,d*(id==='w140348509'?1.5:1.14),rad(b),rad(pitch),immediate)
@@ -817,7 +827,13 @@ function draw(now) {
   canvas.dataset.eyeAboveGround=(camera.position.y-floor).toFixed(3)
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
-  if(inspectionName==='Lago Miraflores · Both banks') scene.fog.density*=.65
+  const lake=inspectionName==='Lago Miraflores · Both banks'
+  if(lake)scene.fog.density*=.65
+  const horizon=lake?24000:15500
+  if(camera.far!==horizon) {
+    camera.far=horizon
+    camera.updateProjectionMatrix()
+  }
   if(innerWidth<720) scene.fog.density+=.00038*(1-T.MathUtils.smoothstep(d,600,1400))
   const span = Math.min(2500,Math.max(400,d*.86))
   sun.position.set(-2750,3600,1650).add(target)
@@ -861,7 +877,7 @@ function details(title,body,links=[]) {
     a.rel = 'noopener'
     const source=new URL(url,location.href)
     const osm=source.hostname==='www.openstreetmap.org' && source.pathname.match(/^\/(way|node|relation)\/(\d+)/)
-    const label=osm ? 'OSM '+osm[1][0]+osm[2] : source.hostname.replace('www.','')
+    const label=osm ? 'OSM '+osm[1][0]+osm[2] : source.pathname==='/scenes/credits.json' ? 'Scene credits' : source.hostname.replace('www.','')
     a.textContent = (i?' · ':'')+label+' ↗'
     el.append(a)
   })
@@ -871,17 +887,18 @@ $('article button').onclick = ()=>{$('article').hidden=true}
 window.addEventListener('keydown',e=>{if(e.key==='Escape') $('article').hidden=true})
 $('#info').onclick = ()=>details('Map guide',[
   'Drag to pan. Right-drag or use two fingers to orbit. Scroll or pinch to zoom. Tap a building for its height source.',
+  'This view includes '+models.length+' Blender scenes with checked sources. Other buildings use ordinary map outlines. Bridge decks follow the mapped roads at estimated elevations.',
   'OpenStreetMap via Geofabrik · '+manifest.timestamp.slice(0,10)+' · ODbL 1.0',
   'Vía Centenario uses OSM road and woodland outlines. Profiles, structures, lighting and tree positions are estimates.',
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
   'Eastern roads follow OSM. Airport service decks are for context only. Tap landmarks and building parts to distinguish height tags, published figures and estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
-  'Terrain estimated from Copernicus GLO-30 surface data on a 50 m grid. Elevations use EGM2008. Decks and water levels are model estimates. Bridge approaches taper over 240 m. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
+  'Terrain estimated from Copernicus GLO-30 surface data on a 50 m grid. Elevations use EGM2008. Decks and water levels are model estimates. Approach transitions vary by crossing. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
   'Canopy estimates in the north, east, Rivera and Pan de Azúcar supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
   north.cover.credit,
   grid.credit,
   grid.disclaimer
-],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html',grid.license,north.cover.doi,north.cover.license])
+],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html',grid.license,north.cover.doi,north.cover.license,'/scenes/credits.json'])
 canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()
@@ -900,26 +917,25 @@ canvas.addEventListener('click',e=>{
       'Estimated terrain and canopy · footbridge deck at 13.05 m ASL (estimate)',
       'Blender landscape · '+m.featureRef
     ],m.sources)
-    const station=m.station || m.replaces.includes('w1286623293') || m.replaces.includes('w581769337')
-    if(m.bridge) return details(m.name,[
-      (m.groundM+m.heightM).toFixed(2)+' m ASL · Model estimate',
-      'Selected surface · '+hit.point.y.toFixed(2)+' m ASL',
-      'Structure · '+m.suppressedRoads.map(id=>'w'+id).join(' / ')
-    ],m.sources)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
-    const dimension=m.roofM!=null ? m.roofM+' m roof · OSM height tag' :
-      height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis)
-    return details(m.name,[dimension,
-      station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):m.replaces.includes('w516775942')?'Static illustrative pools · estimated stages, not operational levels':'Original landmark reconstruction',
-      ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.featureRef || m.name])],m.sources)
+    const dimension=m.roofM!=null ? m.roofM+' m roof · OSM height tag' : height+' m · '+m.heightBasis
+    return details(m.name,[dimension,'Blender landmark · '+(m.modelNote??'Estimated details'),
+      m.replaces[0] || m.featureRef || m.name],m.sources)
   }
+  const deck=item?.decks?.find(r=>r.first<=hit.faceIndex && r.end>hit.faceIndex)
+  if(deck)return details(deck.name || 'Mapped footway',[
+    'Estimated '+(deck.footway?'footway':'road')+' surface · '+hit.point.y.toFixed(1)+' m ASL',
+    'OSM alignment · w'+deck.id+' · estimated width and grade',
+    'Deck only. Piers, towers and cables are omitted.'
+  ],['https://www.openstreetmap.org/way/'+deck.id+'/history/'+deck.version])
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner
   if(!b) { $('article').hidden = true; return }
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
-  const lines=[basis[b.source],refs.join(' · ')]
+  const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
   if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
-  details(b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
+  const name=tour.find(([id])=>refs.includes(id))?.[1]
+  details((name?name+' · ':'')+b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
 })

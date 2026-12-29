@@ -774,3 +774,21 @@ individual evidence records and 12 remain on hold. The full historical
 viewer lists 81 sites. The public proof views include only the cleared
 scenes and map context. The neighbourhood remains in progress. The blocks by Calle 27 Este, including Balboa Office
 Center and The Sands, still require source and footprint review.
+
+## Checkpoint 28
+
+The default build now uses the same 33 checked Blender scenes as the
+export library. Seven 2 km cells contain these scenes. Two adjacent cells
+in the Godot example include surrounding roads, buildings and terrain,
+with 11 detailed scenes in the northern cell and 14 in the southern one.
+This measures model coverage only. The terrain and ordinary map tiles
+cover the wider region. Calidonia is still in progress.
+
+Aerial and street cameras still work at both Canal crossings, on the
+Arraiján to Centenario drive and at the stations. The bridges use
+simplified road decks, and stations use mapped outlines. The earlier
+cable, truss and other custom models remain excluded while their evidence
+is unresolved. Future detailed replacements need their own source records.
+
+Continue on the Calle 27 Este block, verifying the separate tower and
+podium outlines of Balboa Office Center and The Sands before modelling.

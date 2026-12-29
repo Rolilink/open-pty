@@ -7,7 +7,7 @@ import {cutTerrain} from '../src/centenario.js'
 import {channel} from '../src/north.js'
 import {tileMeshes} from '../src/geometry.js'
 import {nativeSites,loadSite} from '../src/native.js'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from '../src/roadway.js'
 
 const read=f=>JSON.parse(readFileSync(f))
 const data=read('public/north.json')

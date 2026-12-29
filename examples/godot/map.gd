@@ -1,0 +1,244 @@
+extends Node3D
+
+# Metres. X east, Y estimated height above EGM2008, Z south.
+# Far GLBs already contain the absolute node translations. Full-detail
+# GLBs are local to a landmark and receive exactly one translation.
+const ROOT := "res://scenes/"
+const VIEWS := [
+    ["Calidonia Sur", Vector3(-1230,355,476), Vector3(-1481,83,307), 49.0],
+    ["Avenida Ecuador", Vector3(-1440.06,8.12,230.06), Vector3(-1484.38,15.6,204.82), 68.0],
+    ["Destiny Tower", Vector3(-1373.2,114.66,331.89), Vector3(-1432.37,103,248.45), 52.0],
+    ["Café Boulevard Balboa", Vector3(-1438.25,8.12,291.99), Vector3(-1442.97,7.69,280.52), 59.0],
+    ["Cinta Costera", Vector3(-1010,240,38), Vector3(-1315,25,4), 52.0],
+    ["Avenida Balboa", Vector3(-468,328,55), Vector3(-1090,84,-455), 48.0],
+]
+var camera := Camera3D.new()
+var caption := Label.new()
+var stops := {}
+var detail := {}
+var members := {}
+var coarse := {}
+var catalog: Dictionary
+var view := 0
+var target := Vector3.ZERO
+var distance := 1.0
+var yaw := 0.0
+var pitch := 0.0
+var overview_only := false
+var refresh := false
+var bad := false
+
+func fail(message: String) -> void:
+    bad = true
+    push_error(message)
+    get_tree().quit(1)
+
+func load_glb(record: Dictionary) -> Node3D:
+    var path := ROOT + str(record.path)
+    if FileAccess.get_sha256(path) != record.sha256:
+        fail("Missing or changed GLB " + path)
+        return null
+    var doc := GLTFDocument.new()
+    var state := GLTFState.new()
+    var data := FileAccess.get_file_as_bytes(path)
+    if doc.append_from_buffer(data,ROOT,state) != OK:
+        fail("Could not read " + path)
+        return null
+    var root := doc.generate_scene(state) as Node3D
+    if not root: fail("No 3D scene in " + path)
+    return root
+
+func setup_map() -> void:
+    for file in ["catalog.json", "context.json"]:
+        if not FileAccess.file_exists(ROOT + file):
+            fail("Missing scenes/" + file + ". Run npm run godot from the repository root.")
+            return
+    var data = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"catalog.json"))
+    var blocks = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"context.json"))
+    if not data is Dictionary or data.get("version") != 1 or not blocks is Array or blocks.is_empty():
+        fail("Invalid scene manifests. Rebuild the sample with npm run godot.")
+        return
+    catalog = data
+    for site in catalog.sites: members[site.id] = site
+    for block in blocks:
+        var geometry := load_glb(block)
+        if bad: return
+        add_child(geometry)
+        geometry.name = "Context_"+str(block.key)
+        stops[block.key] = true
+    for tile in catalog.tiles:
+        if not stops.has(tile.key): continue
+        var mesh := load_glb(tile.far)
+        if bad: return
+        add_child(mesh)
+        mesh.name = "Skyline_"+str(tile.key)
+        for id in tile.sites:
+            var node := mesh.get_node_or_null(NodePath(id)) as Node3D
+            var site: Dictionary = members[id]
+            if not node or node.position.distance_to(Vector3(site.x,site.groundM,site.z)) > .01:
+                fail("Incorrect tile member " + id)
+                return
+            coarse[id] = node
+    if coarse.is_empty(): fail("Missing tile members")
+
+func setup_light() -> void:
+    var environment := Environment.new()
+    environment.background_mode = Environment.BG_COLOR
+    environment.background_color = Color("c4e1ea")
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    environment.ambient_light_color = Color("ebf5fa")
+    environment.ambient_light_energy = .76
+    environment.fog_enabled = true
+    environment.fog_light_color = Color("c4e1ea")
+    environment.fog_density = .00035
+    var sky := WorldEnvironment.new()
+    sky.environment = environment
+    add_child(sky)
+    var sun := DirectionalLight3D.new()
+    add_child(sun)
+    sun.rotation_degrees = Vector3(-47,43,0)
+    sun.light_energy = 1.28
+    sun.light_color = Color("fff2db")
+    sun.shadow_enabled = true
+    sun.directional_shadow_max_distance = 950
+    var sea := MeshInstance3D.new()
+    var plane := PlaneMesh.new()
+    plane.size = Vector2(2000,4000)
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color("539da9")
+    plane.material = material
+    sea.mesh = plane
+    sea.position = Vector3(-1000,-1.4,0)
+    sea.name = "IllustrativeSea"
+    add_child(sea)
+    camera.near = .24
+    camera.far = 8000
+    add_child(camera)
+    camera.current = true
+
+func setup_labels() -> void:
+    var hud := CanvasLayer.new()
+    add_child(hud)
+    var panel := PanelContainer.new()
+    panel.position = Vector2(20,16)
+    var style := StyleBoxFlat.new()
+    style.bg_color = Color("10333ef0")
+    style.set_corner_radius_all(6)
+    style.content_margin_left = 15
+    style.content_margin_right = 15
+    style.content_margin_top = 10
+    style.content_margin_bottom = 10
+    panel.add_theme_stylebox_override("panel",style)
+    hud.add_child(panel)
+    panel.add_child(caption)
+    caption.add_theme_font_size_override("font_size",17)
+    caption.add_theme_color_override("font_color",Color("ecfcf8"))
+    var credit := Label.new()
+    hud.add_child(credit)
+    credit.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+    credit.position = Vector2(22,752)
+    credit.add_theme_font_size_override("font_size",14)
+    credit.add_theme_color_override("font_shadow_color",Color.BLACK)
+    credit.add_theme_constant_override("shadow_outline_size",4)
+    credit.text = "© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright\nEstimated elevations · Copernicus GLO-30 · Full credits in scenes/credits.json"
+
+func choose(i: int) -> void:
+    view = posmod(i,VIEWS.size())
+    var start: Vector3 = VIEWS[view][1]
+    target = VIEWS[view][2]
+    var delta := start-target
+    distance = delta.length()
+    pitch = asin(delta.y/distance)
+    yaw = atan2(delta.x,delta.z)
+    camera.fov = VIEWS[view][3]
+    frame()
+
+func frame() -> void:
+    var r := distance*cos(pitch)
+    camera.position = target+Vector3(r*sin(yaw),distance*sin(pitch),r*cos(yaw))
+    camera.look_at(target,Vector3.UP)
+    caption.text = "OPEN PTY   /   " + str(VIEWS[view][0]) + ("   ·   Overview" if overview_only else "") + "\n← →  View      Drag  Orbit      Right drag  Pan      Wheel  Zoom      Space  Detail"
+    refresh = true
+
+func install(id: String) -> void:
+    var site: Dictionary = members[id]
+    var root := load_glb(site.near)
+    if bad: return
+    root.position = Vector3(site.x,site.groundM,site.z)
+    root.name = "Detail_"+id
+    add_child(root)
+    detail[id] = root
+    coarse[id].visible = false
+
+# Load one full-detail landmark per frame. Retain the current level
+# briefly across the distance threshold to avoid repeated swaps.
+func update_detail() -> void:
+    var first := ""
+    var nearest := INF
+    for id in coarse:
+        var d := camera.position.distance_to(coarse[id].global_position)
+        if detail.has(id):
+            if overview_only or d>780:
+                detail[id].queue_free()
+                detail.erase(id)
+                coarse[id].visible = true
+        elif not overview_only and d<700 and d<nearest:
+            nearest = d
+            first = id
+    refresh = not first.is_empty()
+    if refresh: install(first)
+
+func verify() -> void:
+    for i in VIEWS.size():
+        choose(i)
+        if camera.position.distance_to(VIEWS[i][1])>.01:
+            fail("Camera pose failed")
+            return
+    for id in coarse:
+        install(id)
+        if bad: return
+        if detail[id].position.distance_to(coarse[id].position)>.01 or coarse[id].visible:
+            fail("Detail swap failed for " + id)
+            return
+    overview_only = true
+    update_detail()
+    if not detail.is_empty() or coarse.values().any(func(n): return not n.visible):
+        fail("Overview restore failed")
+        return
+    print("Verified ",stops.size()," terrain blocks, ",coarse.size()," detail swaps and ",VIEWS.size()," camera poses")
+    get_tree().quit(0)
+
+func _ready() -> void:
+    Engine.max_fps = 60
+    setup_map()
+    if bad: return
+    setup_light()
+    setup_labels()
+    choose(0)
+    if "--verify" in OS.get_cmdline_user_args(): verify()
+
+func _process(_delta: float) -> void:
+    if refresh and not bad: update_detail()
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventKey and event.pressed and not event.echo:
+        match event.keycode:
+            KEY_LEFT: choose(view-1)
+            KEY_RIGHT: choose(view+1)
+            KEY_HOME: choose(0)
+            KEY_SPACE:
+                overview_only = not overview_only
+                frame()
+    elif event is InputEventMouseButton and event.pressed:
+        if event.button_index==MOUSE_BUTTON_WHEEL_UP: distance = max(3,distance*.85)
+        elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN: distance = min(2600,distance/.85)
+        frame()
+    elif event is InputEventMouseMotion:
+        if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+            yaw -= event.relative.x*.005
+            pitch = clamp(pitch+event.relative.y*.005,-.18,1.45)
+            frame()
+        elif event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
+            var pan := Vector3(-event.relative.x,0,-event.relative.y).rotated(Vector3.UP,yaw)
+            target += pan*(distance/820.)
+            frame()

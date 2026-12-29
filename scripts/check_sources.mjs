@@ -73,4 +73,16 @@ for(const root of roots){
     for(const ref of site.replaces)assert(osm.has('https://www.openstreetmap.org/'+({w:'way',r:'relation'})[ref[0]]+'/'+ref.slice(1)),site.id+' missing footprint evidence')
   }
 }
+
+// Only complete, registered sites that pass the checks above enter the
+// browser and engine bundles. The historical catalogue stays in Git.
+export const releaseSites=registry.filter(site=>!held.has(site.native.replace(/\.blend$/,'')))
+const ids=new Set()
+for(const site of releaseSites) {
+  assert(/^[a-z][a-z0-9-]*$/.test(site.id)&&!ids.has(site.id),site.id)
+  ids.add(site.id)
+  assert(/^models\/[a-z0-9_-]+\/[a-z0-9_-]+\.blend$/.test(site.native),site.native)
+  for(const path of [site.native,site.generator,site.export])assert(!Object.hasOwn(frozen,path),path+' on hold')
+}
+assert(releaseSites.length>0,'Empty approved register')
 console.log(checked,'source records structurally checked.',held.size,'earlier native sites on evidence hold.')

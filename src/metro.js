@@ -1,7 +1,18 @@
-import sites from '../models/native.json' with {type:'json'}
+import sites from '#scene-list'
 // Approximate profiles in metres. Only the axes, bridge tags and relative
 // layer order at the San Miguelito crossing come from OSM.
 const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
+
+// Approximate centres from the city outlines. Hold the rails level across
+// each footprint without flattening the terrain or adding a scene pad.
+const restoredStops=[
+  ['metro1',1268,-8759,12],   // Los Andes
+  ['metro2',4245,-7426,12],   // Villa Lucre
+  ['metro2',10955,-10298,12], // Don Bosco
+  ['metro2',16389,-14752,12]  // 24 de Diciembre
+]
+// Keep Pedregal's existing piers and lower lift beneath its tagged 15 m roof.
+const levelStops=[...restoredStops,['metro2',9977,-9939,8.2]]
 
 export function nativePads() {
   return [[14230,-10250,10.65,385,500],...sites.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]
@@ -26,13 +37,12 @@ function trackHeight(kind,x,z,ground) {
   const local=ground(x,z)
   const base=(4*local+ground(x+42,z)+ground(x-42,z)+ground(x,z+42)+ground(x,z-42))/8
   let extra=0
-  // Fit the 15 m tagged roof at Pedregal (w684868244). Use a level
-  // track through the platform and a smooth transition on both sides.
   for(const station of sites) if(station.station && kind===(station.line??'metro2') &&
     Math.hypot(x-station.x,z-station.z)<75) return station.groundM+12
-  if(kind==='metro2') {
-    const t=smooth((distance(x,z,[9977,-9939])-70)/245)
-    if(t<1) return (ground(9977,-9939)+8.2)*(1-t)+(base+12)*t
+  for(const [line,u,v,lift] of levelStops) {
+    if(kind!==line || Math.abs(x-u)>=315) continue
+    const t=smooth((Math.hypot(x-u,z-v)-70)/245)
+    if(t<1) return (ground(u,v)+lift)*(1-t)+(base+12)*t
   }
   if(kind==='metro1') extra=7*(1-smooth((distance(x,z,interchange)-240)/360))
   if(kind==='metroLink') {
@@ -56,7 +66,7 @@ function assignPiers(rows,ground) {
       cells.get(key).push([a,b])
     }
   }
-  for(const [,,,,samples] of rows) {
+  for(const [kind,,,,samples] of rows) {
     samples.piers=[]
     const end=samples.at(-1)
     let length=0,next=16
@@ -73,7 +83,9 @@ function assignPiers(rows,ground) {
       const t=(length-next)/d
       next+=32
       const x=b.x-dx*t,z=b.z-dz*t,y=b.y+(a.y-b.y)*t
-      if([interchange,east,villa].some(p=>distance(x,z,p)<55)||sites.some(m=>m.station && Math.hypot(m.x-x,m.z-z)<58)) continue
+      if([interchange,east,villa].some(p=>distance(x,z,p)<55) ||
+        restoredStops.some(([line,u,v])=>line===kind && Math.hypot(x-u,z-v)<58) ||
+        sites.some(m=>m.station && Math.hypot(m.x-x,m.z-z)<58)) continue
       let span=8,px=x,pz=z,top=y
       for(let u=-24;u<=24;u+=24) for(let v=-24;v<=24;v+=24) {
         for(const [p,q] of cells.get(cell(x+u,z+v))||[]) {
@@ -253,9 +265,10 @@ export function viaduct(batch,width,samples,clear,ground) {
   }
 }
 
-// In the pinned extract, both tracks intersect each of these station
-// footprints. Keep full landmark models separate from generic platforms.
+// Elevated station outlines in the pinned city tiles. San Miguelito's
+// w701608039 is the attached wing of w581769337, outside the track pair.
 export const platformIds=new Set([
+  533186421,581769337,701608039,1286623293,684868252,684874791,684868238,
   581765112,581774546,581776360,666341239,684868231,
   684868239,684868240,684868241,684868242,684868244,
   684868245,684868246,684868247,684868248,684868253,
@@ -264,9 +277,12 @@ export const platformIds=new Set([
 
 export function platform(batch,rings,ground,height,basis,clear,offTrack) {
   const outline=rings[0]
+  // In these tiles all Line 1 stations, including both parts of San
+  // Miguelito, lie wholly west of the adjacent Line 2 station centre.
+  const line=outline.every(([x])=>x<east[0]) ? 'metro1' : 'metro2'
   let highest=-Infinity,lowest=Infinity,base=Infinity
   for(const [x,z] of outline) {
-    const y=trackHeight('metro2',x,z,ground)
+    const y=trackHeight(line,x,z,ground)
     base=Math.min(base,ground(x,z))
     lowest=Math.min(lowest,y)
     highest=Math.max(highest,y)

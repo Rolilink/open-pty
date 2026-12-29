@@ -528,3 +528,51 @@ The photographs were reduced or cropped privately for observation.
 No photographic pixels, textures or traced imagery are distributed.
 Photographic adaptations require the applicable attribution, change
 notice and share-alike terms in the individual registers.
+
+## Checkpoint 28
+
+### Release catalogue and bridges
+
+The default web build and Godot export share a [scene catalogue compiler](scripts/scenes.mjs).
+The initial release contains 33 Blender scenes from 45 native authoring entries.
+Twelve earlier native entries remain on hold. Historical procedural landmark
+implementations remain outside this release too. A bookmark can still open
+an OSM building outline or a plain deck. A bookmark by itself establishes
+neither the presence of a custom model nor the clearance of a source.
+
+The compiler carries each released site's source records into
+`scenes/credits.json`. Keep that file next to `scenes/catalog.json` and
+the assets when sharing. The overview, intermediate and local meshes
+represent the same sites. They carry the same attribution requirements.
+No new photographic material was used for these delivery changes.
+The two credited Mapillary observations in checkpoint 27 remain attached
+to their sites. Neither the viewer nor the sample calls an image service.
+
+The ordinary road, canopy and deck renderers use the existing OSM database,
+terrain and mapped or classified vegetation. Road sections, trees, roof
+assemblies and rail supports are procedural estimates. The crossing
+continuations in [decks.json](public/decks.json) use the same 26 December
+2026 Geofabrik Panama extract. Source URLs, hashes, node order, versions
+and terrain notices are included. The mapped alignments are
+
+[w863696429 v7](https://www.openstreetmap.org/way/863696429/history/7),
+[w147612377 v23](https://www.openstreetmap.org/way/147612377/history/23),
+[w1294803418 v1](https://www.openstreetmap.org/way/1294803418/history/1),
+[w1294803421 v1](https://www.openstreetmap.org/way/1294803421/history/1),
+[w147612784 v18](https://www.openstreetmap.org/way/147612784/history/18),
+[w147612785 v18](https://www.openstreetmap.org/way/147612785/history/18),
+[w177689218 v6](https://www.openstreetmap.org/way/177689218/history/6),
+[w299929521 v11](https://www.openstreetmap.org/way/299929521/history/11),
+[w299929522 v11](https://www.openstreetmap.org/way/299929522/history/11),
+[w173470530 v10](https://www.openstreetmap.org/way/173470530/history/10),
+[w473924313 v4](https://www.openstreetmap.org/way/473924313/history/4),
+[w603137820 v4](https://www.openstreetmap.org/way/603137820/history/4),
+[w1454375273 v1](https://www.openstreetmap.org/way/1454375273/history/1).
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived
+database is available in this repository under the same licence.
+[Vertical profiles](TERRAIN.md#checkpoint-28) and widths include estimates.
+Keep the full Copernicus and ESA WorldCover notices in the sample, viewer
+and exported data. The clearance check validates record structure and the
+release selection. Review the linked evidence when adding a scene.
