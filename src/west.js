@@ -96,7 +96,7 @@ const threeLane=new Set([1327078387,1327078386,1427235708,1317721364,1317721365,
 export function carriagewayWidth(id,width) {
   return twoLane.has(id)?8:threeLane.has(id)?9.6:width
 }
-const streets=new Set([...twoLane,...threeLane,28878111,28878137,561329246,860209444,1262591444,1327078383,858710467,1238068612,1257919935,622468068,
+const streets=new Set([28878221,380227012,...twoLane,...threeLane,28878111,28878137,561329246,860209444,1262591444,1327078383,858710467,1238068612,1257919935,622468068,
   1242057342,81947016,179974185,559475654,620373457,81815705,563407934,
   152176395,619873990,41311771,788601013,619857261,788601014,
   559521694,619857254,619857262,619857276,153759587,153759595,152179557,176421634,
@@ -109,7 +109,7 @@ const balboaLanes=new Map([
   [1227045733,3],[1329449551,3],[1262198713,3],[1327549851,3],
   [1124504382,3],[1318180629,3],[697805214,3],[146688137,2]
 ])
-function balboa(batch,points,width,y,ground,lanes) {
+function markedAvenue(batch,points,width,y,ground,lanes,crossing) {
   batch.tint(0xb7bcb6)
   batch.street(points,width+1.36,y-.08,ground,.09,true)
   batch.tint(0x707b80)
@@ -127,8 +127,11 @@ function balboa(batch,points,width,y,ground,lanes) {
       return [east,ground(east,south)+y+.055,south]
     }
     for(let start=2-offset;start<d;start+=9) {
-      const lo=Math.max(i===1?4:0,start),hi=Math.min(d-(i===points.length-1?4:0),start+3.2)
-      if(hi-lo<.25) continue
+      // Both segments of Perú meet Calle 32 at their shared endpoint.
+      const gap=crossing==null?0:4.5
+      const lo=Math.max(i===1?4:gap,start)
+      const hi=Math.min(d-(i===points.length-1?4:gap),start+3.2)
+      if(hi-lo<.25 || (i===1 && crossing!=null && lo<crossing+2 && hi>crossing-2)) continue
       for(let lane=1;lane<lanes;lane++) {
         const s=(lane/lanes-.5)*width
         batch.quad(at(lo,s+.085),at(hi,s+.085),at(hi,s-.085),at(lo,s-.085))
@@ -138,9 +141,63 @@ function balboa(batch,points,width,y,ground,lanes) {
   }
 }
 
+// Avenida Perú at the archive. The historical crossing faces the gate
+// in Garrido's 2016 view. Its present condition and width are unknown.
+// Keep it illustrative and leave intersection and driveway edges clear.
+function peru(batch,points,width,y,ground) {
+  const [[x,z],[u,v]]=points
+  const length=Math.hypot(u-x,v-z), dx=(u-x)/length, dz=(v-z)/length
+  const p=(along,across)=>[x+dx*along-dz*across,z+dz*along+dx*across]
+  const gate=(-1962.328-x)*dx+(140.906-z)*dz
+  markedAvenue(batch,points,width,y,ground,2,gate)
+  const half=width/2
+  // Taper the public paving into the entrances. The substrate in the
+  // GLBs is local ground, while a generic road runs higher in the viewer.
+  const at=(d,s)=>{
+    const [a,b]=p(d,s)
+    const height=y+.055-Math.max(0,Math.abs(s)-half)*.059
+    return [a,ground(a,b)+height,b]
+  }
+  function band(tint,lo,hi,left,right) {
+    batch.tint(tint)
+    for(let a=lo;a<hi;a+=2.5) {
+      const b=Math.min(hi,a+2.5)
+      for(let l=left;l<right;l+=1.25) {
+        const r=Math.min(l+1.25,right)
+        batch.quad(at(a,r),at(b,r),at(b,l),at(a,l))
+      }
+    }
+  }
+  for(const side of [-1,1]) {
+    const edge=side*half
+    const outer=side*(half+8.1)
+    band(0xc6c1b2,6,length-6,Math.min(edge,outer),Math.max(edge,outer))
+    // Low grass verges along the archive's planted frontage.
+    if(side===-1) {
+      for(const [a,b] of [[9,gate-3.3],[gate+3.3,length-9]]) {
+        const turf=(d,s)=>{const q=at(d,s);q[1]+=.048;return q}
+        batch.tint(0x699059)
+        for(let k=a;k<b;k+=1.25) {
+          const j=Math.min(k+1.25,b)
+          batch.quad(turf(k,edge-2.2),turf(j,edge-2.2),turf(j,edge-3.8),turf(k,edge-3.8))
+        }
+      }
+    }
+  }
+  batch.tint(0xf5f2df)
+  for(let j=-5;j<=5;j++) {
+    const s=j*.85
+    batch.street([p(gate-1.8,s),p(gate+1.8,s)],.46,y+.079,ground,0,true)
+  }
+}
+
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===1587007436) {
+    peru(batch,points,width,y,ground)
+    return true
+  }
   if(balboaLanes.has(id)) {
-    balboa(batch,points,width,y,ground,balboaLanes.get(id))
+    markedAvenue(batch,points,width,y,ground,balboaLanes.get(id))
     return true
   }
   // The residential ribbons end at The Point. The default overshoot

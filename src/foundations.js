@@ -20,6 +20,14 @@ const visitor=[[-7844.59,-3001.43],[-7815.49,-2972.82],[-7786.24,-3002.2],
 // large enough for both towers would flatten the neighbouring park.
 const miramar=[[-786.98,-539.4],[-772,-512.6],[-685.28,-560.43],
   [-697.96,-583.12],[-722.96,-569.34],[-725.25,-573.46]]
+// Calidonia. Use separate level sites on the slope across Avenida Perú.
+// The archive boundary follows its street fence, including the gate return.
+const archivo=[[-2002.50,153.04],[-1978.31,166.84],[-1966.82,146.98],
+  [-1966.09,147.40],[-1959.06,135.24],[-1959.99,134.72],[-1948.46,114.79],
+  [-1971.77,101.50]]
+const loteria=[[-1923.94,130.90],[-1951.73,178.83],[-1890.45,213.89],
+  [-1874.75,222.72],[-1866.40,220.49],[-1858.71,218.17],[-1849.17,201.77],
+  [-1850.86,194.60],[-1841.32,178.16]]
 function outside(x,z,ring) {
   let inside=false,d=Infinity
   for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
@@ -34,13 +42,22 @@ function outside(x,z,ring) {
 // Whole 50 m cells. End the blend inside these bounds and preserve
 // the original heights at every fine-to-coarse transition.
 export function foundationCell(x,z) {
-  return (x>=-850&&x< -650&&z>=-650&&z< -450) ||
+  return (x>=-2100&&x< -1750&&z>=0&&z<350) ||
+         (x>=-850&&x< -650&&z>=-650&&z< -450) ||
          (x>=-7900&&x< -7750&&z>=-3050&&z< -2950) ||
          (x>=3800&&x<3850&&z>=-4100&&z< -4000) ||
          (x>=-1500&&x< -1300&&z>=1800&&z<1950) ||
          (x>=-10450&&x< -9900&&z>=-5450&&z< -4900)
 }
 export function foundation(x,z,y) {
+  if(x>=-2100&&x<=-1750&&z>=0&&z<=350) {
+    // The footprints are over 27 m apart. Keep both 8 m aprons level
+    // even where the two 72 m transition zones overlap across the street.
+    const a=smooth((outside(x,z,archivo)-8)/72)
+    const b=smooth((outside(x,z,loteria)-8)/72)
+    const street=a*b, archive=(1-a)*b, tower=a*(1-b)
+    return (y*street+15*archive+14.8*tower)/(street+archive+tower)
+  }
   if(x>=-850&&x<=-650&&z>=-650&&z<=-450)
     return 5.25+(y-5.25)*smooth((outside(x,z,miramar)-8)/12)
   if(x>=-7900&&x<=-7750&&z>=-3050&&z<=-2950)
