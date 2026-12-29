@@ -1,0 +1,27 @@
+## Area and issue
+
+Refs #<!-- Replace with the numeric zone issue ID. Keep partial work open. -->
+
+<!-- Name the package, street limits, OSM IDs, tiles and any bordering issue. -->
+
+## Changes and evidence
+
+<!-- What changed? Link the record and exact open sources. Include author, date,
+revision, licence, credit, modifications and any share-alike obligations.
+Identify your own additions, rights holder, open licence, version and terms link.
+Separate measured or tagged values from estimates and remaining gaps. -->
+
+## Checks
+
+<!-- List commands, results, skipped checks, devices and emulation.
+For scene changes cover Blender and GLB, terrain, seams, detail levels,
+performance, navigation, and Godot if affected. -->
+
+## Views
+
+<!-- Attach credited overview, two street views and landmark detail or a
+short tour here. Add locations and bearings. Check signed-out access.
+Keep reference images, credentials, test captures and videos out of Git.
+For evidence or docs only, explain why the scene did not change. -->
+
+[Contributor guide](https://github.com/Rolilink/open-pty/blob/main/CONTRIBUTING.md) · [Open-data mapping skill](https://github.com/Rolilink/open-pty/blob/main/.agents/skills/map-open-pty/SKILL.md)

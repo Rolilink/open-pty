@@ -1,5 +1,9 @@
 # Open PTY contributor rules
 
+For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
+[the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
+zone issue in each mapping PR. Keep partial work open for other contributors.
+
 **Always use verified open licences.** This applies to research and
 visual references as well as distributed material, map data, imagery,
 textures, elevation and land cover, code, .blend scenes and 3D exports.
@@ -27,7 +31,8 @@ the specific capture and intended use are demonstrably open and compatible.
    `<id>.sources.json` register. Run `node scripts/check_sources.mjs`.
    Metadata checks supplement manual verification of the actual source.
    Record tagged heights, published dimensions and estimates separately.
-4. Work only in the independent Rolilink/open-pty checkout on the Mac mini.
+4. For the shared production workflow, work only in the independent
+   Rolilink/open-pty checkout on the Mac mini.
    Preserve pause markers, cache limits and the standing review process.
    Do not change watchers or schedules. Read QUEUE.md before choosing work.
    Publish only reviewed changes to verified main with existing authorization.

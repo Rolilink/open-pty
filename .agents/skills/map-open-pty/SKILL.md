@@ -1,0 +1,158 @@
+---
+name: map-open-pty
+description: Map or review a Panamá neighborhood, street, landmark, terrain feature or evidence report in Rolilink/open-pty. Use when taking a zone issue, checking open data or imagery, building a Blender scene, or preparing a linked mapping PR with source records and visual checks.
+---
+
+# Map a piece of Open PTY
+
+Start at the repository root. Read [AGENTS.md](../../../AGENTS.md),
+[CONTRIBUTING.md](../../../CONTRIBUTING.md) and the relevant entries in
+[SOURCES.md](../../../SOURCES.md) and [QUEUE.md](../../../QUEUE.md).
+Respect pause markers, worktree ownership, open-licence requirements and the
+existing review process. Only publish or post a claim with authorization.
+
+## 1. Pick a small, verifiable change
+
+- Match the issue's package code to the [plan](../../../NEIGHBORHOODS.md).
+  Read its comments and linked PRs. Claim one building, one path between
+  named endpoints or one evidence check. Mention adjacent packages at seams.
+- Inspect `inspections.json` for the starting coordinates, tiles, ways and
+  height counts. Open `/#C1`, `/#C1-1` and `/#C1-2` in the local viewer,
+  replacing C1 with the selected ID. These are samples. Navigate to the
+  actual feature and record its coordinates and viewing direction.
+- Match node, way or relation IDs and versions against the pinned extract,
+  tile data, `models/native.json`, `models/held.json` and the release
+  catalogue. Reuse a shared edge once. A hold blocks reuse of the affected
+  geometry or reference until independently resolved.
+- For an evidence-only task, use the report below. Stop there if the issue
+  only asks for research. Never fill an evidence gap with invented detail.
+
+## 2. Clear each input before using it
+
+Apply these rules to visual research as well as tracing, textures, imports
+and distribution. Inspect the original terms and rights holder for the
+exact file or dataset version. Record the grant before inspecting imagery.
+Public access, a nearby capture or a search result is insufficient.
+
+| Input | Decision and obligations |
+| --- | --- |
+| OSM features and the pinned Panama PBF | Use the dated [source register](../../../SOURCES.md) and verify the digest. Credit [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) on outputs. Keep public derivative databases under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) with the database or qualifying changes available. Check linked photos separately. |
+| Public domain or [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Prefer these where documented. Preserve evidence of the dedication or public-domain basis, creator and version. Never label public domain as CC0 without that grant. |
+| [CC BY](https://creativecommons.org/licenses/by/4.0/) and [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) | Verify the actual version. Credit the author, title, original URL, licence and changes. Preserve required notices. Check compatibility and apply the required share-alike terms when sharing adaptations. Record facts separately from adapted material. |
+| Wikimedia Commons | Open the individual file record and its provenance. Check authorship and any third-party review. Pin the page revision **and** file version or digest. A category or article licence cannot clear a photo. |
+| Mapillary | Follow the [coverage guide](../../../MAPILLARY.md) and [image terms](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data). Verify the exact frame, contributor, link, date, applicable terms and use. Then confirm the subject and angle. Coverage points and API failures leave visibility unknown. For scene evidence prefer a separately verified Commons copy with its own grant and attribution. |
+| Elevation and land cover | Use only the cleared [Copernicus GLO-30 tiles and ESA WorldCover 2021 v200](../../../SOURCES.md). Keep dataset notices, resolution, datum and processing history with outputs. Recheck other releases separately. |
+| Earlier scene or source on hold | You can still check a fresh OSM revision. Do not use the held file or its unresolved references. Coordinate a clean replacement with maintainers, retaining the old credits and regression checks. See the [Yacht Club replacement](../../../SOURCES.md#replacing-the-held-tower). |
+| Unknown, incompatible, proprietary, noncommercial (NC) or no-derivatives (ND) terms | Exclude from research and production. This includes Google Maps, Earth and Street View, unlicensed photos, screenshots from commercial maps and assets without a verified open grant. |
+
+If the uploader's rights, licence, version, compatibility or attribution are
+unresolved, record the gap and look for another input. Keep credentials,
+reference images, API payloads, caches and test captures out of commits. Never upload
+reference media as PR proof. Follow the [contribution terms](../../../CONTRIBUTING.md#your-own-work) for your
+original work. Record its open licence and scope separately.
+Do not assign a blanket licence to the project.
+
+## 3. Write a reproducible evidence report
+
+Use this format in an issue comment or model notes. Omit private data.
+
+```text
+Package / street endpoints / tile / OSM IDs and versions
+Source title / creator / permanent URL / capture or data date / revision or digest
+Licence and version / terms URL / attribution / changes / share-alike obligations
+Observed features / viewing coordinates and direction / evidence for each claim
+Tagged or published dimensions / estimates and method / missing views / uncertainty
+Suggested change / existing scene or hold / checks performed
+```
+
+Example from [Bay View](../../../models/skyline/bayview.md) in C1. The
+[OSM wing](https://www.openstreetmap.org/way/1310777929/history/2)
+records 24 levels. At an assumed 3.2 m per level, 76.8 m is an estimate.
+The oval roof's extra relief is a separate visual estimate. Keep the
+tagged levels, conversion and uncertainty visible in the notes.
+
+For a scene, follow the [working register](../../../models/skyline/bayview.sources.json).
+Use a JSON array with one entry per distinct URL. Supply `title`, `creator`,
+`url`, `date` (YYYY-MM-DD), `license`, `licenseUrl`, `attribution`,
+`modifications`, `shareAlike` and `verified`. Set `verified` true only
+after manual review. Pin each OSM feature with `/history/<version>`. For
+Commons use the page's `oldid` and record the exact file version or digest.
+Check these pins yourself. The validator also accepts some unpinned URLs.
+Register every site source and each replaced footprint.
+
+[The checker](../../../scripts/check_sources.mjs) accepts specific OSM and
+Geofabrik URLs, Commons records and pinned Wikipedia text revisions under
+its supported terms. A direct Mapillary URL, a general public-domain claim
+or another provider needs a separate rule and terms review before it can
+enter a scene register. Keep that input out of the model pending review.
+A successful check validates structure only.
+
+## 4. Build the smallest affected area
+
+1. Work from a clean branch or worktree. Follow the nearest approved site's
+   generator and [rebuild example](../../../models/skyline/maranon.md).
+   Use metres and the [project grid](../../../README.md#rebuild-the-geography).
+   Preserve footprints, holes and shared tile boundaries.
+2. Sample existing terrain. Record estimated ground, water levels, roadway
+   grades, bridge deck elevations and building heights independently. Treat
+   the DEM as a surface model. Check for roof returns and shoreline spikes.
+3. For a landmark supply named, editable Blender geometry, its Python
+   generator, a self-contained GLB, notes and a sibling `<id>.sources.json`.
+   Update `models/native.json` and placement data. Remove duplicate massing
+   only for replaced footprints. Preserve other sites and frozen files.
+4. Rebuild only changed sites. Use an environment with Blender's Python
+   module and the generator's dependencies. The example below uses the
+   versions tested for Bay View. From the repository root, install the
+   Node dependencies with `npm ci` if needed. For a fresh Python environment
+   with [uv](https://docs.astral.sh/uv/), run
+
+```sh
+uv venv --python 3.13 .venv-blender
+uv pip install --python .venv-blender/bin/python bpy==5.3.1 shapely==2.1.2
+```
+
+These commands use macOS or Linux paths. Keep the environment outside
+commits. In a linked production checkout, set `OPEN_PTY_PAUSE` to the
+shared pause file as well. Substitute **your** generator path and site ID.
+The generator writes the scene and export. Run it only after manual source
+review and before the structural check, which needs the generated files.
+
+```sh
+.venv-blender/bin/python -B models/skyline/bayview.py
+node scripts/check_sources.mjs
+.venv-blender/bin/python -B scripts/check_blender.py bayview
+.venv-blender/bin/python -B scripts/native_lod.py --only bayview
+npm test
+npm run build
+```
+
+## 5. Check the result and link it back
+
+For a new feature, add an overview and two distinct `street-` rows in
+[the viewer](../../../src/main.js) using unique IDs and labels. Follow
+`C1-bayview` and `street-bayview` in `avenueViews`. The row order is ID,
+label, target X and Z in metres, distance, bearing, pitch in degrees and
+an optional overview target elevation. Check the angle in the viewer.
+Register the street IDs in `atPavement` and ensure their labels enter
+`pavementViews`. The generic street height is 4 m above terrain. Measure
+the camera relative to the actual pavement, particularly on bridges.
+Reuse existing views if they show the change clearly.
+
+After a build, start `npm run preview -- --port 4178 --strictPort`.
+With Chrome installed, capture selected IDs from another terminal,
+for example `node scripts/inspect.mjs C1-bayview street-bayview`.
+Inspect the local files in `.cache/inspection/`.
+
+- Test the changed streets, terrain seams and shared boundaries in both
+  directions. Check near, middle and far silhouettes, dimensions, ground
+  contact, clipping, missing geometry, duplicate decks and transfer size.
+  Add a regression test tied to the feature. For engine changes run the
+  [Godot parity checks](../../../README.md#threejs-and-godot).
+- Capture the actual changed area on desktop and phone-size views. Distinguish
+  emulation from a physical device. Include an overview, two street viewpoints
+  and landmark detail. Record locations, bearings and blind spots. Attach
+  credited renders or a short tour to the PR and verify signed-out access.
+- Use the [PR template](../../../.github/pull_request_template.md). Reference
+  the zone's **issue number**, record limits and leave the issue open for
+  remaining work. Report generated, modeled, reviewed and published stages
+  separately. Maintainers handle final provenance and visual reviews.

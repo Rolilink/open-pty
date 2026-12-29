@@ -1,0 +1,92 @@
+# Contribute a piece of Panamá
+
+[Pick a zone](NEIGHBORHOODS.md) · [Browse open packages](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Mapping skill and source rules](.agents/skills/map-open-pty/SKILL.md)
+
+## Your first contribution
+
+1. Open a package's issue. Check its comments, linked PRs and the
+   [work queue](QUEUE.md). Pick a single item or a smaller part of one.
+2. Comment with the street limits, feature IDs if known and your intended
+   result. For example, “I’ll check the sidewalk between the two crossings
+   at the west end of this block and report missing curb ramps.” Leave the
+   rest available. Update the thread if you pause or hand off.
+3. Choose the path below. A source report can be useful on its own.
+
+### Check a feature without Blender
+
+Use [inspections.json](inspections.json) to find your package's sample
+coordinates, two sample road IDs and nearby tiles. Compare the feature
+in the included map or a linked model note with its dated
+[OpenStreetMap](https://www.openstreetmap.org/copyright) revision. For
+example, compare the [Bay View note](models/skyline/bayview.md) with
+[one mapped wing](https://www.openstreetmap.org/way/1310777929/history/2).
+Follow the issue's own IDs for sites beyond the sample. A hold on an older
+model permits independent evidence checks. Leave held files untouched.
+Report the exact object link, version, date, tags, visible discrepancy
+and remaining uncertainty in the issue. Distinguish a missing tag from
+a missing physical feature. Use the [evidence form](.agents/skills/map-open-pty/SKILL.md#3-write-a-reproducible-evidence-report)
+for other sources. No API key or installation is required for a source check.
+
+To inspect the included map, use Node 24 and a WebGL 2 browser.
+From the root of a checkout of your fork, run
+
+```sh
+npm ci
+npm run dev -- --port 5178 --strictPort
+```
+
+Open [C1 from above](http://127.0.0.1:5178/#C1) and the
+[first](http://127.0.0.1:5178/#C1-1) and
+[second](http://127.0.0.1:5178/#C1-2) street views. Substitute the
+package code from your issue. Find the actual feature before reporting
+a problem. The samples cover only part of each zone.
+
+### Build or improve a scene
+
+Read [AGENTS.md](AGENTS.md), [SOURCES.md](SOURCES.md) and the
+[mapping skill](.agents/skills/map-open-pty/SKILL.md). The skill works
+as a guide for humans. In compatible agents invoke `$map-open-pty` with
+the issue URL and your chosen feature. Follow the [Bay View example](models/skyline/bayview.md)
+for editable Blender geometry, source records, GLB and levels of detail.
+Use a separate branch or worktree for each area. Contributors can submit PRs
+from their forks. Maintainers run the shared production checkout.
+
+**Use verified open inputs, including for visual reference.** Prefer the
+pinned OSM data, documented public domain, CC0 or CC BY. Check the licence
+of every file and any share-alike obligations. Google, Street View, unknown
+rights, NC, ND and proprietary assets are excluded. A Mapillary point
+alone cannot verify an image. Keep reference media and credentials private.
+The [decision table](.agents/skills/map-open-pty/SKILL.md#2-clear-each-input-before-using-it)
+explains attribution, holds and what the checker supports.
+
+### Your own work
+
+In the PR and the relevant site notes or source file, identify the author,
+files and open terms you grant for **your own additions**. Include the
+licence version, terms link and required notices. Examples for independent
+work include [MIT](https://opensource.org/license/mit) for new code and
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/) for original
+geometry. Check compatibility before combining sources. Keep third-party
+notices, share-alike obligations and database terms separate.
+
+The [project notice](README.md) leaves the licence for existing original
+code and models undecided. Do not offer a grant over existing material.
+Flag dependencies for maintainer review and hold anything with unresolved
+rights. You can always contribute an independent source check.
+
+## Send a small PR
+
+- Put the package code and location in the title. In the body write
+  `Refs #18` for C1, using the actual GitHub number for your zone.
+  Reference both issues if a seam crosses packages. A partial PR leaves
+  the package open. Maintainers close it after the [completion checks](NEIGHBORHOODS.md#completion-rule-for-every-package).
+- Record your contribution terms, feature IDs, terrain assumptions, tagged and estimated heights,
+  evidence, checks and unresolved gaps. For model changes run
+  `node scripts/check_sources.mjs`, the relevant [Blender and camera checks](.agents/skills/map-open-pty/SKILL.md#4-build-the-smallest-affected-area),
+  `npm test` and `npm run build`. Report skipped checks honestly.
+- Attach credited renders or a short playable video to the PR showing
+  the area from above, two pedestrian views and the landmark up close.
+  Check signed-out playback. Keep media, test output, backups and secrets
+  out of Git. A documentation or evidence-only change can explain why
+  no new scene is shown.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Map Open PTY"
+  short_description: "Map one Panamá feature with verified open data"
+  default_prompt: "Use $map-open-pty to check a zone issue, verify sources and prepare a small linked mapping contribution."
