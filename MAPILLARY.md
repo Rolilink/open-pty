@@ -86,3 +86,34 @@ The helper reads only the z14 image point layer from `mly1_public/2`. It request
 - **Incomplete** means some tiles could not be read or lacked the image layer. Even a positive partial count is a lower bound. The process exits with code 2 for incomplete samples or a missing control ID. Authorization failures and throttling stop the run. Honor the service limit and the local `.cache/PAUSE` switch.
 
 Each result and example carries `subject_verified: false`. Open the link and confirm the subject is actually visible. Get the contributor and date from the viewer. Record the source link, contributor, date, location and visible evidence for each view used, along with any uncertainty. If no usable image opens, mark the detail as an estimate and cite no frame. Link to the original Mapillary viewer for attribution. The helper retrieves no photos. Check the image attribution and [CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/) in the original viewer before any reuse. Keep temporary imagery, screenshots and raw responses out of Git. See [Mapillary terms](https://www.mapillary.com/terms) before reusing any imagery.
+
+## Marañón · 29 December 2026
+
+At 05:28 UTC the z14 point layer returned the following coverage.
+The sample used the three [model anchors](models/native.json), an
+85 m radius and the tool's direction filter. The table counts distinct
+capture IDs and sequences per anchor. A capture can enter more than
+one circle. The last two columns include panoramas.
+
+| Site | IDs | Sequences | Candidate IDs | Candidate sequences |
+| --- | ---: | ---: | ---: | ---: |
+| Bay View | 1,010 | 74 | 228 | 40 |
+| Plaza del Pacífico | 277 | 25 | 39 | 10 |
+| Zona Paga del Marañón | 2,388 | 93 | 807 | 82 |
+
+To sample current coverage, run the commands below after setup.
+Counts can change as the service updates.
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --control
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --sites bayview plazapacifico zonapaga --radius 85 --examples 3
+```
+
+The 50 m San Felipe control contained 543 capture IDs in 18 sequences,
+including the known frame. Graph metadata probes for that frame,
+one candidate at Bay View, one at Plaza del Pacífico and a public
+comparison ID returned HTTP 400 with code 100 and subcode 33. The
+Bay View bounding box returned HTTP 200 and an empty list. The cause
+remains undetermined. No image content, view direction or licence
+was inferred from these results. No Mapillary photographs were used
+for [this scene](SOURCES.md#checkpoint-30).

@@ -450,3 +450,29 @@ changes in grade, buried edges and lamp tops. The two short connections
 ease into the model landings. Their lengths and elevations are [design
 estimates](models/skyline/balboaoeste.md). Neither the terrain nor
 these paths are surveyed.
+
+## Checkpoint 30
+
+The [Marañón plan](models/skyline/zonapaga.plan.json) records the two
+Copernicus GLO-30 rasters, source and grid hashes, reference systems,
+licence and notices. The filtered 50 m display grid uses estimated
+local elevations in metres relative to EGM2008. This pass preserves
+the surface, coastline, water and all road elevations.
+
+| Site | Estimated ground range (filtered DSM) | Lowest model vertex | Highest model vertex (estimated) |
+| --- | ---: | ---: | ---: |
+| Bay View | 4.735–6.065 | 4.730 | 97.530 |
+| Plaza del Pacífico | 4.478–5.057 | 4.470 | 20.470 |
+| Zona Paga del Marañón | 6.380–6.916 | 6.348 | 9.812 |
+
+The building plinths follow the lower end of each range. Their stone
+landings meet different approach grades by using individual steps.
+[Ray tests](scripts/maranon.test.js) check walls, treads and landings at
+three levels of detail. The shelter's tagged 3 m is a height above
+grade. Its total mesh span of 3.46352 m includes the change in grade
+and buried edge. The waiting areas and clearances are illustrative.
+
+The four Godot context blocks meet at X = −2000 and Z = 0. The exporter
+cuts special road centre lines to those bounds, interpolating heights
+at crossings. The [export check](scripts/check_exports.mjs) verifies
+full terrain extents and permits verge width at a cut edge.

@@ -811,3 +811,19 @@ Continue checking the southwestern end of Avenida Balboa toward the
 seafood market. Confirm the administrative boundary, mapped upper parts,
 road crossings and open visual records before picking the next sites.
 The blocks away from the waterfront still need individual work.
+
+## Checkpoint 30
+
+[Marañón](models/skyline/maranon.md) adds Bay View, Plaza del Pacífico
+and the Zona Paga del Marañón shelter in Calidonia. Start at
+`/#C1-calidonia-maranon` or visit an [individual entrance](AVENIDAS.md#marañón--checkpoint-30).
+The approved catalogue has 39 Blender scenes in eight detail cells.
+The 4 km square Godot sample contains 31, with 11 in `-1_-1`, 18 in
+`-1_0` and two in `-2_0`. Its fourth block `-2_-1` supplies context.
+It has 18 cameras. The 768 base map tiles are unchanged. Twelve older
+native scenes remain on evidence hold.
+
+Stay within Calidonia for the western Cinta Costera paths and gazebo.
+Check the link across Avenida Balboa and keep cycle and pedestrian
+lines separate. The seafood market w146827049 falls on the Santa Ana
+side of the mapped boundary and belongs in its own area review.

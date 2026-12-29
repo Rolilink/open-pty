@@ -57,7 +57,9 @@ def build(site, palette, collections, model):
     scene = bpy.context.scene
     parent = row["parent"]
     src = row["footprints"][parent]
-    scene["Survey"] = f"OSM {parent} v{src['v']} | {src['t']['building:levels']} levels | {h} m | {row['heightBasis']}"
+    levels = src["t"].get("building:levels")
+    source = f"{levels} levels" if levels else "Levels from mapped parts"
+    scene["Survey"] = f"OSM {parent} v{src['v']} | {source} | {h} m | {row['heightBasis']}"
     for i,name in enumerate(collections,1):
         writer.COLS[i].name = f"{i:02} {name}"
     for screen in bpy.data.screens:

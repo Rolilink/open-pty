@@ -5,6 +5,13 @@ extends Node3D
 # GLBs are local to a landmark and receive exactly one translation.
 const ROOT := "res://scenes/"
 const VIEWS := [
+    ["Calidonia · Marañón", Vector3(-1912.45,316.048,1337.648), Vector3(-2042,36,1017), 47.0],
+    ["P.H. Bay View · Avenida Haití", Vector3(-1947.487,117.672,1238.902), Vector3(-2020,48,1050), 48.0],
+    ["Bay View · Acceso", Vector3(-2042.024,7.51,1021.723), Vector3(-2035.946,8.54,1033.362), 65.0],
+    ["P.H. Plaza del Pacífico", Vector3(-2036.505,77.579,974.496), Vector3(-1965.136,11.5,1014.057), 49.0],
+    ["Plaza del Pacífico · Acceso", Vector3(-2007.069,6.95,982.471), Vector3(-1986.779,13.51,993.844), 65.0],
+    ["Zona Paga del Marañón", Vector3(-2114.62,78.148,927.601), Vector3(-2147.87,8.52,963.257), 46.0],
+    ["Marañón · Andén", Vector3(-2137.914,8.21,980.718), Vector3(-2149.372,8.025,959.417), 65.0],
     ["Calidonia Sur", Vector3(-1230,355,476), Vector3(-1481,83,307), 49.0],
     ["Avenida Ecuador", Vector3(-1440.06,8.12,230.06), Vector3(-1484.38,15.6,204.82), 68.0],
     ["Destiny Tower", Vector3(-1373.2,114.66,331.89), Vector3(-1432.37,103,248.45), 52.0],
@@ -108,12 +115,12 @@ func setup_light() -> void:
     sun.directional_shadow_max_distance = 950
     var sea := MeshInstance3D.new()
     var plane := PlaneMesh.new()
-    plane.size = Vector2(2000,4000)
+    plane.size = Vector2(4000,4000)
     var material := StandardMaterial3D.new()
     material.albedo_color = Color("539da9")
     plane.material = material
     sea.mesh = plane
-    sea.position = Vector3(-1000,-1.4,0)
+    sea.position = Vector3(-2000,-1.4,0)
     sea.name = "IllustrativeSea"
     add_child(sea)
     camera.near = .24

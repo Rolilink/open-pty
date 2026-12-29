@@ -186,3 +186,20 @@ lists the geometry, source records, placements and limits.
 | `#C1-officecenter` | `#street-officecenter` | Balboa Office Center and the entrance steps |
 | `#C1-sands` | `#street-sands` | The Sands apartment wings and mall gallery |
 | `#C1-balboaoeste` | `#street-balboaoeste` | Inland walk near Calles 25 and 26 Este |
+
+## Marañón · checkpoint 30
+
+Open `#C1-calidonia-maranon` then follow the three approaches below.
+The [placement guide](models/skyline/maranon.md) lists model bounds,
+height estimates and assembly instructions.
+
+| Aerial view | Street view | Subject |
+| --- | --- | --- |
+| `#C1-bayview` | `#street-bayview` | Curved wings, central oval and recessed entry |
+| `#C1-plazapacifico` | `#street-plazapacifico` | Five-level wings and a sheltered door |
+| `#C1-zonapaga` | `#street-zonapaga` | Platform roof, gates and waiting area |
+
+All existing roads remain. The roof edge steps back beside Calle 23
+Este to keep clear of the rendered shoulder. The station gate leaves
+the bus lanes visible. A continuous route from the gate to a nearby
+crossing still needs evidence.

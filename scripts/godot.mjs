@@ -19,8 +19,12 @@ const notice=[
   terrain.credit,terrain.disclaimer,terrain.terms,
   cover.credit,cover.creator,cover.doi,cover.terms,cover.changes
 ].join(' ')
-const keys=['-1_-1','-1_0']
-assert(keys.every(key=>catalog.tiles.some(t=>t.key===key)))
+// Context blocks contain terrain even when they have no detailed buildings.
+const keys=['-1_-1','-1_0','-2_-1','-2_0']
+const map=JSON.parse(readFileSync('public/city/manifest.json'))
+assert.equal(map.size,2000)
+assert(keys.every(key=>map.tiles.some(t=>t.x+'_'+t.z===key)))
+assert(catalog.tiles.some(t=>keys.includes(t.key)))
 const sha=b=>createHash('sha256').update(b).digest('hex')
 const contexts=[]
 const server=await createServer({logLevel:'error',

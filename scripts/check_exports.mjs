@@ -28,7 +28,7 @@ const gzip=list('dist').filter(p=>p.endsWith('.gz'))
 for(const path of gzip)
   same(gunzipSync(read('dist',path)),read('dist',path.slice(0,-3)),'Changed gzip sidecar: '+path)
 const contexts=JSON.parse(read(sample,'context.json'))
-assert.deepEqual(contexts.map(c=>c.key).sort(),['-1_-1','-1_0'])
+assert.deepEqual(contexts.map(c=>c.key).sort(),['-1_-1','-1_0','-2_-1','-2_0'])
 const extra=['.gdignore','context.json']
 for(const {key,path,bytes,sha256} of contexts) {
   assert.equal(path,'context/'+key+'.glb')
@@ -39,7 +39,30 @@ for(const {key,path,bytes,sha256} of contexts) {
   const meta=JSON.parse(blob.toString('utf8',20,20+blob.readUInt32LE(12)))
   for(const credit of ['OpenStreetMap contributors','ODbL','Copernicus WorldDEM-30','ESA WorldCover'])
     assert(meta.asset.copyright.includes(credit),credit)
-  for(const n of ['Terrain','Streets','Buildings'])assert(meta.nodes.some(v=>v.name===n),n)
+  for(const n of ['Terrain','Streets','Buildings'])assert(meta.nodes.some(v=>v.name===n),`${key}: missing ${n}`)
+  const origin=key.split('_').map(cell=>Number(cell)*2000)
+  for(const [index,node] of meta.nodes.entries()) {
+    const terrain=node.name==='Terrain'
+    if(!terrain&&!node.name?.startsWith('Avenue'))continue
+    const label=`${key} ${node.name}`
+    // Context meshes are untransformed scene roots with world-space positions.
+    assert(meta.scenes[meta.scene??0].nodes.includes(index) &&
+      ['matrix','translation','rotation','scale'].every(prop=>node[prop]===undefined),`${label}: expected world-space positions`)
+    const primitives=meta.meshes?.[node.mesh]?.primitives
+    assert(primitives?.length,`${label}: missing mesh primitives`)
+    const bounds=primitives.map(p=>meta.accessors?.[p.attributes.POSITION])
+    for(const [i,axis] of [0,2].entries()) {
+      assert(bounds.every(b=>b?.count>0 && Number.isFinite(b.min?.[axis]) &&
+        Number.isFinite(b.max?.[axis]) && b.min[axis]<=b.max[axis]),`${label}: invalid POSITION bounds`)
+      const min=Math.min(...bounds.map(b=>b.min[axis])),max=Math.max(...bounds.map(b=>b.max[axis]))
+      const lo=origin[i],hi=lo+2000
+      // Shorelines are masked by the terrain texture over a full block grid.
+      // Avenue centerlines are clipped before width, miters and verges are added.
+      const fits=terrain ? Math.abs(min-lo)<=.01 && Math.abs(max-hi)<=.01 : min>=lo-20 && max<=hi+20
+      const expected=terrain ? `match [${lo}, ${hi}]` : `fit within [${lo-20}, ${hi+20}]`
+      assert(fits,`${label}: ${i===0?'X':'Z'} bounds [${min}, ${max}] must ${expected}`)
+    }
+  }
   assert(meta.buffers.every(b=>!b.uri)&&meta.images.every(im=>im.bufferView!=null))
 }
 assert.deepEqual(new Set(list(sample)),new Set([...files.keys(),...extra]),'Unexpected file in Godot scenes')

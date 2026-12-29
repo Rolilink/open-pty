@@ -9,7 +9,7 @@ import {cutTerrain} from '../src/centenario.js'
 import {makeTerrain} from '../src/relief.js'
 import {nativePads} from '../src/metro.js'
 
-import {ray,at,close,inside,shapeStats} from './model_checks.mjs'
+import {ray,at,close,inside,shapeStats,plotHeights} from './model_checks.mjs'
 
 const read=f=>JSON.parse(readFileSync(f))
 const bytes=f=>{
@@ -136,31 +136,11 @@ test('each detail level fits its own parcel and retains the documented roof and 
   }
 })
 
-// On this quay the relief consists of 50 m triangles. A linear facet
-// reaches its extrema at an outline vertex, a grid node or an edge crossing.
-function plotHeights(ring) {
-  const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
-  const values=ring.map(([x,z])=>ground(x,z))
-  for(let x=Math.ceil(Math.min(...xs)/50)*50;x<=Math.max(...xs);x+=50)
-    for(let z=Math.ceil(Math.min(...zs)/50)*50;z<=Math.max(...zs);z+=50)
-      if(inside(x,z,ring))values.push(ground(x,z))
-  for(let i=1;i<ring.length;i++) {
-    const [a,b]=ring[i-1],[c,d]=ring[i]
-    for(const [j,k] of [[a,c],[b,d],[a+b,c+d]]) {
-      for(let e=Math.floor(Math.min(j,k)/50)+1;e<Math.max(j,k)/50;e++) {
-        const t=(50*e-j)/(k-j)
-        values.push(ground(a+(c-a)*t,b+(d-b)*t))
-      }
-    }
-  }
-  return [Math.min(...values),Math.max(...values)]
-}
-
 test('the two foundations absorb the slope without raising the waterfront',()=>{
   for(const [id,s] of Object.entries(plan)) {
     const m=block[id]
     const ring=s.footprints[s.parent].p
-    const [low,high]=plotHeights(ring)
+    const [low,high]=plotHeights(ring,ground)
     const lip=id==='officecenter'?.86:.51
     const [min,max]=id==='officecenter'?[3.275263,4.038436]:[4.450209,4.807186]
     close(low,min,.0001)

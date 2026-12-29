@@ -811,5 +811,109 @@
       "https://www.openstreetmap.org/node/3048489220/history/6",
       "https://www.openstreetmap.org/node/6545724489/history/1"
     ]
+  },
+  {
+    "id": "bayview",
+    "name": "P.H. Bay View",
+    "native": "models/skyline/bayview.blend",
+    "export": "models/skyline/bayview.glb",
+    "generator": "models/skyline/bayview.py",
+    "exportOnlyInSource": [],
+    "lat": 8.960501351705682,
+    "lon": -79.53837334836814,
+    "x": -2020.462,
+    "z": 1050.56,
+    "groundM": 4.73,
+    "foundationDepthM": 1.35,
+    "heightM": 92.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "24 mapped levels on both wings and the oval. Central roof step estimated from the 2020 panorama. Facade details and entry estimated.",
+    "coveredParts": [
+      "w1310777929",
+      "w1310777930",
+      "w1310777931",
+      "w1310777932",
+      "w1310777933",
+      "w1310777934"
+    ],
+    "replaces": [
+      "w386567273"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386567273/history/3",
+      "https://www.openstreetmap.org/way/1310777929/history/2",
+      "https://www.openstreetmap.org/way/1310777930/history/2",
+      "https://www.openstreetmap.org/way/1310777931/history/2",
+      "https://www.openstreetmap.org/way/1310777932/history/2",
+      "https://www.openstreetmap.org/way/1310777933/history/2",
+      "https://www.openstreetmap.org/way/1310777934/history/2",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028"
+    ]
+  },
+  {
+    "id": "plazapacifico",
+    "name": "P.H. Plaza del Pacifico",
+    "native": "models/skyline/plazapacifico.blend",
+    "export": "models/skyline/plazapacifico.glb",
+    "generator": "models/skyline/plazapacifico.py",
+    "exportOnlyInSource": [],
+    "lat": 8.960831393929531,
+    "lon": -79.5378702337974,
+    "x": -1965.136,
+    "z": 1014.057,
+    "groundM": 4.47,
+    "foundationDepthM": 0.6,
+    "heightM": 16,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two five-level wings and a two-level link. Recesses, roof details and entrances are estimates.",
+    "coveredParts": [
+      "w179079692",
+      "w1310777928",
+      "w1383572851"
+    ],
+    "replaces": [
+      "w1383572850"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1383572850/history/1",
+      "https://www.openstreetmap.org/way/179079692/history/4",
+      "https://www.openstreetmap.org/way/1310777928/history/3",
+      "https://www.openstreetmap.org/way/1383572851/history/1"
+    ]
+  },
+  {
+    "id": "zonapaga",
+    "name": "Zona Paga del Marañón [MiBus]",
+    "native": "models/skyline/zonapaga.blend",
+    "export": "models/skyline/zonapaga.glb",
+    "generator": "models/skyline/zonapaga.py",
+    "exportOnlyInSource": [],
+    "lat": 8.96129070261571,
+    "lon": -79.53953195049424,
+    "x": -2147.87,
+    "z": 963.257,
+    "groundM": 6.34822,
+    "terrainFollowing": true,
+    "roofM": 3,
+    "featureRef": "w553563488 · w1285239590",
+    "heightM": 3.46352,
+    "heightBasis": "Model estimate",
+    "modelNote": "Shelter on a slope. Estimated platform, roof structure and furnishings. The west edge steps back from the road.",
+    "replaces": [
+      "w553563488"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/633413359/history/4",
+      "https://www.openstreetmap.org/way/556864950/history/6",
+      "https://www.openstreetmap.org/way/553563480/history/5",
+      "https://www.openstreetmap.org/way/1285239590/history/3",
+      "https://www.openstreetmap.org/way/553563488/history/7"
+    ]
   }
 ]
