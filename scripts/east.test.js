@@ -78,7 +78,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
       assert.ok(obj.geometry.index && obj.geometry.attributes.color)
       for(let j=0;j<p.count;j++) {
         const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(obj.matrixWorld)
-        if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
+        if(m.terrainFollowing) {
+          // This asset has a local origin below a sloped park. Footings may
+          // enter soil. Individual contact and headroom checks use the GLB.
+          assert.equal(m.id,'urraca')
+          assert.ok(v.y>=ground(v.x,v.z)-.65,m.name+' buried '+v.toArray())
+        } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
       }
     })
     assert.ok(draws>0 && draws<=4)

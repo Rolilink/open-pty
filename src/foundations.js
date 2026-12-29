@@ -16,6 +16,10 @@ const church=[[-1457.67,1866.75],[-1405.77,1871.96],[-1405.98,1874.03],
 const visitor=[[-7844.59,-3001.43],[-7815.49,-2972.82],[-7786.24,-3002.2],
   [-7794.32,-3010.14],[-7791.01,-3013.47],[-7799.93,-3022.24],
   [-7806.94,-3015.19],[-7819.05,-3027.09]]
+// Miramar Plaza w1568902542. Follow the stepped lot. A radial pad
+// large enough for both towers would flatten the neighbouring park.
+const miramar=[[-786.98,-539.4],[-772,-512.6],[-685.28,-560.43],
+  [-697.96,-583.12],[-722.96,-569.34],[-725.25,-573.46]]
 function outside(x,z,ring) {
   let inside=false,d=Infinity
   for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
@@ -30,12 +34,15 @@ function outside(x,z,ring) {
 // Whole 50 m cells. End the blend inside these bounds and preserve
 // the original heights at every fine-to-coarse transition.
 export function foundationCell(x,z) {
-  return (x>=-7900&&x< -7750&&z>=-3050&&z< -2950) ||
+  return (x>=-850&&x< -650&&z>=-650&&z< -450) ||
+         (x>=-7900&&x< -7750&&z>=-3050&&z< -2950) ||
          (x>=3800&&x<3850&&z>=-4100&&z< -4000) ||
          (x>=-1500&&x< -1300&&z>=1800&&z<1950) ||
          (x>=-10450&&x< -9900&&z>=-5450&&z< -4900)
 }
 export function foundation(x,z,y) {
+  if(x>=-850&&x<=-650&&z>=-650&&z<=-450)
+    return 5.25+(y-5.25)*smooth((outside(x,z,miramar)-8)/12)
   if(x>=-7900&&x<=-7750&&z>=-3050&&z<=-2950)
     return 7.86+(y-7.86)*smooth((outside(x,z,visitor)-8)/13)
   // Panamá Viejo. Blend within the two cells around the tower, leaving

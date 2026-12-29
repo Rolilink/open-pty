@@ -672,3 +672,20 @@ See the [checks](SKYLINE.md#22--ocean-two) and [credits](SOURCES.md#checkpoint-2
 Stop here per owner request. On resumption check a neighbouring block
 for overlooked OSM parts under [Next batches](#next-batches). Keep
 Ocean Sky on hold and Santa María east anonymous.
+
+### 23 · Bella Vista, Parque Urracá and Miramar
+
+C1, tile `-1_-1`. This neighborhood pass adds [the park and its crossing](models/skyline/urraca.md)
+and [Torres Miramar](models/skyline/miramar.md). The two shafts retain
+their mapped separation above the nine-level podium. The 55 levels
+include the podium. The total of 176 m is estimated. The two
+carriageways pass below the footbridge. Its two curved paths return
+to local grade. A narrow foundation at Miramar leaves the sloped park
+surface intact. Keep w1258625494 as a separate building.
+
+Use `#C1-urraca`, `#C1-balboa`, `#C1-ramp`, `#C1-miramar` and
+`#C1-miramar-entry` for review. The registry now contains 27 Blender
+landmarks, with 63 landmarks in the viewer overall. Prior evidence
+holds remain in force. See [sources](SOURCES.md#checkpoint-23).
+The work covers this block. It does not establish coverage of every
+street in Bella Vista or every neighborhood in Panamá Centro.

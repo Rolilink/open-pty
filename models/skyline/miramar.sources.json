@@ -1,0 +1,81 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Offer publicly used derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked pinned bytes. Selected the Miramar Plaza parent and three parts and projected WGS84 coordinates onto the city metre grid. No external linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Offer publicly used derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "P.H. Miramar Plaza · w1568902542 v1",
+    "date": "2026-10-16",
+    "url": "https://www.openstreetmap.org/way/1568902542/history/1",
+    "modifications": "Placed the origin at the area centroid. Retained name and 55 levels. Estimated total height. Excluded separate Ph Miramar w1258625494."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Offer publicly used derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Nine-level podium · w1568902543 v1",
+    "date": "2026-10-16",
+    "url": "https://www.openstreetmap.org/way/1568902543/history/1",
+    "modifications": "Used all six corners at plinth and deck. Rounded intermediate ribbons and recessed the street and garage fronts."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Offer publicly used derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Western shaft, 55 levels · w1258625492 v3",
+    "date": "2026-10-16",
+    "url": "https://www.openstreetmap.org/way/1258625492/history/3",
+    "modifications": "Retained all twelve projected corners. Estimated height, glazing, gallery projections and roof."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Offer publicly used derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Eastern shaft, 55 levels · w1568902544 v1",
+    "date": "2026-10-16",
+    "url": "https://www.openstreetmap.org/way/1568902544/history/1",
+    "modifications": "Retained the independent twelve-corner plan and actual offset. Estimated height, glazing, gallery projections and roof."
+  },
+  {
+    "title": "File:Torres Miramar.jpg",
+    "creator": "123Hollic",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Torres_Miramar.jpg&oldid=969730064",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/65/Torres_Miramar.jpg",
+    "date": "2008-12-16",
+    "dateBasis": "Upload date only. Capture date ambiguous.",
+    "fileVersion": "2008-12-16T18:37:21Z · 1600 × 1200 · 326922 bytes",
+    "sha1": "2716ccda61bd029f22e5d0ee4a27680b2d9d7cee",
+    "sha256": "b4be230df3b5225c0e3f50815282da732b70b569bb917d2cd3bd40947b620dd6",
+    "authority": "At Commons revision 969730064, 123Hollic declares own work. The licensing block offers GFDL 1.2 or later and CC BY-SA 4.0, 3.0, 2.5, 2.0 and 1.0. Selected the 4.0 International grant in that revision. The upload date does not date this grant.",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Torres Miramar.jpg © 123Hollic, Wikimedia Commons, CC BY-SA 4.0 International.",
+    "modifications": "Visual observation only. Equal twin shafts, smoky blue glazing bands, light fins, stacked semi-rounded balcony lips and a striped pale podium with deep horizontal slots and softened corners informed original estimated geometry. No tracing, retained pixels, textures or photographic changes.",
+    "shareAlike": "Retain attribution, source, notices and licence link. Identify changes and share any adaptations of the photograph under CC BY-SA 4.0 or a permitted compatible licence.",
+    "verified": true
+  }
+]
