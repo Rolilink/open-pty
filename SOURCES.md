@@ -897,3 +897,27 @@ matched to these three frontages. [Mapillary results](MAPILLARY.md#calle-42-in-c
 remain metadata leads. No external imagery, textures, copied designs
 or claimed measured heights are included. See the [scene notes](models/skyline/calle42.md#credits)
 for the scope of the original contributions.
+
+## Checkpoint 37
+
+### Calles 39 and 40 · Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [Geofabrik Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies four outlines, six parts, ten road ways, one signal junction,
+two gates and the district boundary. The [report](models/skyline/vista-audit.json)
+records the digest, versions, selected tags, access checks and measurements.
+Keep attribution and offer any publicly used derivative database
+or qualifying changes under ODbL.
+
+See [Vista Balboa](models/skyline/vista.sources.json),
+[South Beach](models/skyline/southbeach.sources.json),
+[Balboa Bay](models/skyline/balboabay.sources.json) and
+[Alexa](models/skyline/alexa.sources.json) for the individual sources,
+and [terrain](TERRAIN.md#checkpoint-37) for elevation and notices.
+[Mapillary](MAPILLARY.md#calles-39-and-40-in-calidonia) returned metadata.
+The open photographs checked did not establish the four street frontages.
+No external image, texture or design was used. The [block guide](models/skyline/vista.md#credits)
+describes which details are estimates and the scope of CC0 for the
+original contributions.

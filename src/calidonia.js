@@ -1,0 +1,84 @@
+// Original fixture geometry and code: CC0-1.0.
+// Positions and approaches: © OpenStreetMap contributors, ODbL-1.0.
+// https://www.openstreetmap.org/copyright
+// Geofabrik Panama 2026-12-26, pinned in SOURCES.md.
+const junction = [-1199.4101, -169.3412] // n317441115 v9
+
+// Estimated shoulders and heads aimed back along the incoming approaches.
+// w28878137 v12 leaves the junction and therefore has no facing head.
+const signals = [
+  [[-1197, -161], [-1121.2675, -121.5947], 3.85], // Calle 39 w386567272 v3
+  [[-1202, -178], [-1163.1759, -232.8262], 3.65], // Avenida 5a Sur w561329246 v1
+  [[-1208, -168], [-1237.8105, -102.2285], 3.65]  // Avenida 5a Sur w561329247 v1
+]
+
+// Tagged gate nodes (both v3), and the side used to park the open leaf.
+// Hinge setbacks and the angle and dimensions of the leaves are estimates.
+const gates = new Map([
+  [1449281338, {node: [-1209.9999, -268.5945], side: 1}], // n13293697218
+  [1323034169, {node: [-1189.733, -257.0146], side: -1}]  // n13293697219
+])
+
+function direction([x,z],[u,v]) {
+  const length = Math.hypot(u-x,v-z)
+  return [(u-x)/length,(v-z)/length]
+}
+
+function frame([x,z],[dx,dz]) {
+  return (across,y,along) => [x-dz*across+dx*along,y,z+dx*across+dz*along]
+}
+
+function box(batch,at,left,right,back,front,low,high,color,ground) {
+  const corners = [[left,back],[right,back],[right,front],[left,front]]
+  const top = corners.map(([r,f]) => at(r,high,f))
+  const bottom = corners.map(([r,f]) => {
+    const p = at(r,low,f)
+    if(ground) p[1] = ground(p[0],p[2])-.025
+    return p
+  })
+  batch.tint(color)
+  batch.quad(...top)
+  for(let i=0;i<4;i++) {
+    const j=(i+1)%4
+    batch.quad(top[i],bottom[i],bottom[j],top[j])
+  }
+}
+
+function signal(batch,ground,base,approach,height) {
+  const at = frame(base,direction(junction,approach))
+  const y = ground(...base)
+  box(batch,at,-.14,.14,-.14,.14,y,y+.13,0x888981,ground)
+  box(batch,at,-.065,.065,-.065,.065,y+.13,y+height-.09,0x687579)
+  box(batch,at,-.145,.145,.045,.235,y+height-.81,y+height,0x323a3c)
+  const lenses = [0x654044,0x685637,0x3b5650]
+  for(const [i,color] of lenses.entries()) {
+    const h=y+height-.155-i*.25
+    const rim=j=>at(.087*Math.cos(j*Math.PI/4),h+.087*Math.sin(j*Math.PI/4),.237)
+    batch.tint(color)
+    for(let j=1;j<7;j++) batch.triangle(rim(0),rim(j+1),rim(j))
+  }
+}
+
+function gate(batch,ground,points,{node,side}) {
+  // The rendered first segment omits the gate node. Project the hinge station
+  // onto that segment and swing the leaf along the verge, into the parking lot.
+  const [start,end] = points
+  const [dx,dz] = direction(start,end)
+  const along = (node[0]-start[0])*dx+(node[1]-start[1])*dz
+  const [x,,z] = frame(start,[dx,dz])(side*2.45,0,along)
+  const at = frame([x,z],[dx,dz])
+  const y = ground(x,z)
+  box(batch,at,-.15,.15,-.15,.15,y,y+.14,0x888981,ground)
+  box(batch,at,-.085,.085,-.085,.085,y+.14,y+1.04,0x666d68)
+  box(batch,at,-.045,.045,.025,2.29,y+.79,y+.98,0xa49162)
+  box(batch,at,-.045,.045,2.29,2.55,y+.79,y+.98,0xd4c8a6)
+}
+
+export function calidoniaFurniture(batch,id,points,ground) {
+  // Only the incoming Calle 39 ribbon owns the junction installation.
+  if(id===386567272) {
+    for(const [base,approach,height] of signals) signal(batch,ground,base,approach,height)
+  } else if(gates.has(id)) {
+    gate(batch,ground,points,gates.get(id))
+  }
+}

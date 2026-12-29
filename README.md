@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calles 39 and 40** in Calidonia now have four [apartment towers](models/skyline/vista.md).
+Open `/#C1-vista` to see the stepped roofline of Vista Balboa, then
+visit `/#street-southbeach` for its neighbour’s slatted screen.
+The same eight views appear at Godot stops 61–68.
+
 **Calle 42 in Calidonia** has three new [tower views](models/skyline/calle42.md).
 Start with the diagonal edge of Marina Terraces at `/#C1-marina`,
 compare Nuovo at `/#C1-nuovo` and see the Aquazul corner at

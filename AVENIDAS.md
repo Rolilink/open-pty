@@ -270,3 +270,28 @@ divider leaves a gap at the service road and Calle República de
 Bolivia. The side streets and the rear parking aisle retain their
 centre lines without added stripes. Their displayed widths are
 estimates. No pedestrian crossing, entrance path or route is inferred.
+
+## Calles 39 and 40 · checkpoint 37
+
+Use these camera pairs to compare the different upper-floor plans.
+The [guide](models/skyline/vista.md) includes the source IDs, limits
+of the evidence and the [geometric audit](models/skyline/vista-audit.json).
+
+| Aerial | Street | Look for | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-vista` | `/#street-vista` | Perforated panels below the tower | 61–62 |
+| `/#C1-southbeach` | `/#street-southbeach` | The slats above the entrance | 63–64 |
+| `/#C1-balboabay` | `/#street-balboabay` | Red fins facing Calle 40 Este | 65–66 |
+| `/#C1-alexa` | `/#street-alexa` | The ochre frame at the corner | 67–68 |
+
+Calle 39 Este is one-way through n317441115. A signal faces the
+incoming way w386567272. Two more face the two-way Avenida 5a Sur
+approaches. The mapped signal is a single node. The three poles,
+positions and dimensions are illustrative. The incoming street owns
+the geometry. The model assigns no active signal phase.
+
+At the Calle 40 Este parking aisles, w1449281338 and w1323034169,
+the display centres omit the gate nodes. The model projects the
+nodes onto the corresponding segments and places the arms beside
+them. The open position conveys no right of passage. The [tests](scripts/calidonia_street.test.js)
+check the existing roads and clearance around the fixtures.

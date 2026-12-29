@@ -244,6 +244,14 @@ const avenueViews=[
   ['street-nuovo','Nuovo · Entrada',-1116.52,-437.27,18.751,165.6979,-12.6329],
   ['C1-aquazul','Aquazul · Calle 42',-1166.5,-429,102.7582,-136.8012,56.8159,43],
   ['street-aquazul','Aquazul · Esquina',-1164.95,-447.27,23.3303,-169.8971,-8.2656],
+  ['C1-vista','Vista Balboa · Calle 40 Este',-1207,-232,162.071,-163.6731,50.4678,56],
+  ['street-vista','Vista Balboa · Entrada',-1202,-245,17.4674,151.9275,-13.2843],
+  ['C1-southbeach','South Beach · Calle 39 Este',-1234,-160,134.0373,-163.0339,62.5996,51],
+  ['street-southbeach','South Beach · Acceso',-1229.6,-173.5,21.831,150.1885,-12.4019],
+  ['C1-balboabay','Balboa Bay · Calle 40 Este',-1318,-293,145,133.6028,53.1301,55],
+  ['street-balboabay','Balboa Bay · Pórtico',-1318,-309,20.1745,149.5345,-12.1437],
+  ['C1-alexa','Alexa · Calle 39 Este',-1341,-223,99.4082,120.7841,56.6097,36],
+  ['street-alexa','Alexa · Fachada',-1334.8,-234,18.7389,151.1892,-12.977],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -609,7 +617,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
