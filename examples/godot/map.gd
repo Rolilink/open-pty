@@ -45,6 +45,10 @@ const VIEWS := [
     ["Calle 32 Este · Dos portales", Vector3(-1559.15,8.1209,320.84), Vector3(-1566.3,8.95,334.49), 61.0],
     ["Calle 32 Este · Paseo suroeste", Vector3(-1544.35,26,315.3), Vector3(-1560.83,6.46,334.81), 48.0],
     ["Calle 32 Este · Acera", Vector3(-1574.85,8.1224,327.28), Vector3(-1557.6,6.48,336.96), 63.0],
+    ["Estacionamiento · Avenida Balboa", Vector3(-1725,136,756), Vector3(-1636,2.33,676), 47.0],
+    ["Estacionamiento · Pasillo", Vector3(-1652,4.254,703), Vector3(-1636,2.33,676), 62.0],
+    ["Cruce de Calidonia · Dos calzadas", Vector3(-1704,66,880), Vector3(-1759.77,5.081,831), 53.0],
+    ["Cruce de Calidonia · Pulsadores", Vector3(-1772.9,6.5832,824.34), Vector3(-1759.77,5.081,831), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

@@ -546,3 +546,20 @@ These model checks do not establish accessibility or drainage in the field.
 The service drive keeps its centreline and 0.38 m display lift. A local
 2.8 m display width prevents the 4 m service default cutting through the
 building. No width or physical setback was surveyed.
+
+## Checkpoint 34
+
+The [Calidonia crossing and parking edge](models/skyline/balboa-access.md)
+use the existing Copernicus-derived ground grid, with no new pads.
+Every stored parking grid height and all nine crossing waypoints match
+the published ground surface before viewer pads and cuts. The smoothed
+DSM may retain effects of trees or elevated structures.
+The service strip sits about 0.38 m above that ground in the renderer.
+The parking surface follows it from below and meets the old path cap
+at about 2.308 m above model datum. The bend 182.6 m along the park
+walk is at 4.732 m. The branch follows a separate grade down to each
+road surface. These are model heights and rendering clearances.
+No gradient, kerb or accessibility measurement was available.
+
+Run `node --test scripts/balboa_access.test.js` to check the joins
+in the native GLBs and both lightweight representations.

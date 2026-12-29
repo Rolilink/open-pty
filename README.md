@@ -29,6 +29,12 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Cinta Costera and Avenida Balboa** have two distinct approaches.
+See the [parking boundary and the marked crossing](models/skyline/balboa-access.md)
+at `/#C1-parqueobalboa` and `/#street-crucebalboa`. The road crossing
+branches off before the parking lot. A [repeatable check](scripts/check_balboa_access.py)
+traces the junctions in the dated OSM extract.
+
 **Atalaya and Calle 32 Este** start at `/#C1-atalaya`. Compare the
 terracotta panels with Element’s colourful gallery edges, then follow
 the [street behind the two towers](models/skyline/calle32.md) at

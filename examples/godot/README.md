@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 40 cameras. Drag with the left
+Use the left and right arrow keys to visit 44 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -22,6 +22,8 @@ Daniela from above and follow the estimated pavement around the corner.
 Stops 31–40 visit [Atalaya, Element and Calle 32 Este](https://github.com/Rolilink/open-pty/blob/main/models/skyline/calle32.md).
 Compare the balcony patterns from the avenue, then follow the southwest
 sidewalk past the three estimated thresholds and the service drive.
+
+Stops 41–44 cover the [parking boundary and signalised crossings](https://github.com/Rolilink/open-pty/blob/main/models/skyline/balboa-access.md). Follow the park path back 182.6 m from the parking boundary to find the branch across Avenida Balboa. The parking aisle has no mapped pedestrian connection to that endpoint.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

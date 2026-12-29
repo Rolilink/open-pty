@@ -197,3 +197,35 @@ No geometry or finishes come from these candidates.
 Two separate [verified captures by edward](SOURCES.md#checkpoint-33)
 give context for neighbourhood street materials and lighting. They
 do not establish the appearance of the three Calle 32 buildings.
+
+## Parking and crossings in Calidonia
+
+On 29 December 2026 at 07:56 and 07:59 UTC, both 50 m San Felipe
+controls returned the known frame among 543 unique IDs in 18 sequences.
+Each local search used an 85 m radius. The final count columns include
+panoramas and other direction candidates. The areas overlap, so counts
+cannot be added. The links point to metadata leads only.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Panorama |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Parking boundary n6521714814 | 2,159 | 89 | 985 | 79 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=933024391900983) |
+| Service end n11357329365 | 2,243 | 90 | 1,094 | 83 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=385674901125734) |
+| Bench n4968782222 | 2,051 | 89 | 892 | 76 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=984546550338141) |
+| Inland crossing n3048489220 | 1,456 | 98 | 645 | 70 | [10 Jan 2024](https://www.mapillary.com/app/?pKey=417563447606185) |
+| Bay-side crossing n3048489218 | 1,532 | 98 | 655 | 78 | [8 Jan 2024](https://www.mapillary.com/app/?pKey=471987475411653) |
+| Bend n3048489172 | 1,505 | 96 | 633 | 82 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=406131075759518) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9635273 -79.5350162 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9636490 -79.5350437 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9634347 -79.5349952 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9625167 -79.5360675 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9624566 -79.5359378 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9621354 -79.5357874 --radius 85 --facing --examples 3
+```
+
+The subject and individual reuse terms for each candidate remain
+unverified. No visual information, photographs or derived assets from
+these searches went into either model. An independently verified open
+view of the parking end could help a future contributor assess the
+unmapped gap.
