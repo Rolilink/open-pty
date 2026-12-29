@@ -94,14 +94,44 @@ def build(env):
         rows.append((p, n, height(s), s))
     ramp = [row for row in rows if start <= row[3] <= end]
 
+    # Original detail estimates for the straight southern bay. The two
+    # fascia joints align with the existing supports that bracket it.
+    fascia_joints = {}
+    if env.id == "cintasur":
+        for s in (294, 326):
+            i = bisect_right(cuts, s)-1
+            fascia_joints[i] = (s-cuts[i])/(cuts[i+1]-cuts[i])
+
+    def fascia_joint(part, color, face, fraction):
+        a, b, c, d = face
+        half = .09/dist(a[:2], b[:2])
+        opening = []
+        for u, v in ((fraction-half, .22), (fraction+half, .22),
+                     (fraction+half, .78), (fraction-half, .78)):
+            opening.append(mix(mix(a, b, u), mix(d, c, u), v))
+        # The second edge of the face points down on the left fascia
+        # and up on the right. Move the pocket back against its normal.
+        tx, ty = unit(a[:2], b[:2])
+        inward = (-ty, tx) if d[2] > a[2] else (ty, -tx)
+        recess = [(*move(p, inward, .045), p[2]) for p in opening]
+        for i in range(4):
+            j = (i+1) % 4
+            part.face(color, face[i], face[j], opening[j], opening[i])
+            part.face(color, opening[i], opening[j], recess[j], recess[i])
+        part.face("Beam", *recess)
+
     # Sections run clockwise in the (left, up) plane. Stitch with no
     # internal end faces, and close the two exposed ends of each run.
-    def sweep(part, rings, colors):
+    def sweep(part, rings, colors, joints=None):
         part.face(colors[-1], *rings[0])
-        for a, b in zip(rings, rings[1:]):
+        for k, (a, b) in enumerate(zip(rings, rings[1:])):
             for i, color in enumerate(colors):
                 j = (i+1) % len(a)
-                part.face(color, a[i], b[i], b[j], a[j])
+                face = (a[i], b[i], b[j], a[j])
+                if joints and k in joints and i in (2, 5):
+                    fascia_joint(part, color, face, joints[k])
+                else:
+                    part.face(color, *face)
         part.face(colors[-1], *reversed(rings[-1]))
 
     deck = env.Part(2, f"Crossing w{ids[1]} and walks")
@@ -126,12 +156,13 @@ def build(env):
             z = h if start <= s <= end else walk(q)-.015*abs(d)
             top.append((*q, z))
         slab.append(top + [(x, y, z-.29) for x, y, z in reversed(top)])
-    sweep(deck, slab, ("Path", "Path", "Plaster", "Beam", "Beam", "Plaster"))
+    sweep(deck, slab, ("Path", "Path", "Plaster", "Beam", "Beam", "Plaster"), fascia_joints)
     deck.finish()
 
     girders = env.Part(2, "Twin tapered box girders")
     rails = env.Part(2, "Mid White chords and kerbs")
-    screen = env.Part(2, "Near Folded diagonal screens")
+    screen = env.Part(2, "Near Folded open pickets" if env.id == "cintasur"
+                      else "Near Folded diagonal screens")
 
     def profile(part, offset, section, colors):
         def level(s, z):
@@ -147,13 +178,19 @@ def build(env):
                 ("Beam", "Cap", "Iron", "Cap"))
         profile(rails, sign*1.23, ((-.10, .16), (.10, .16), (.10, -.012), (-.10, -.012)),
                 ("Chalk", "Plaster", "Beam", "Plaster"))
-        profile(rails, sign*1.23, ((-.075, 1.14), (-.043, 1.18), (.043, 1.18),
-                              (.075, 1.14), (.075, 1.045), (-.075, 1.045)),
-                ("Chalk",)*6)
+        if env.id == "cintasur":
+            profile(rails, sign*1.23,
+                    ((-.072, 1.105), (-.052, 1.148), (.052, 1.148), (.072, 1.105),
+                     (.072, 1.065), (.052, 1.045), (-.052, 1.045), (-.072, 1.065)),
+                    ("Chalk", "Chalk", "Chalk", "Chalk", "Plaster", "Plaster",
+                     "Plaster", "Chalk"))
+        else:
+            profile(rails, sign*1.23, ((-.075, 1.14), (-.043, 1.18), (.043, 1.18),
+                                  (.075, 1.14), (.075, 1.045), (-.075, 1.045)),
+                    ("Chalk",)*6)
 
-        # Stations on each actual rail edge keep the pattern even on
-        # the inner and outer arcs. The triangular blades bury their
-        # ends inside the raised kerb and the chamfered handrail.
+        # Space the infill on each actual rail edge and bury its ends
+        # inside the raised kerb and grip.
         edge = [(*move(p, n, sign*1.23), h) for p, n, h, s in ramp]
         for i, (a, b) in enumerate(zip(edge, edge[1:])):
             t = unit(a[:2], b[:2])
@@ -164,6 +201,17 @@ def build(env):
                 post = [move(move((x, y), t, f), n, g)
                         for f, g in ((-.05, -.05), (.05, -.05), (.05, .05), (-.05, .05))]
                 rails.prism("Chalk", post, z+.145, z+1.065)
+            if env.id == "cintasur":
+                for j in range(bays):
+                    for k in range(1, 5):
+                        x, y, z = mix(a, b, (j+k/5)/bays)
+                        ring = [move(move((x, y), t, f), n, g)
+                                for f, g in ((-.022, -.018), (.022, -.018),
+                                             (.022, .018), (-.022, .018))]
+                        for u, v in zip(ring[-1:] + ring[:-1], ring):
+                            screen.face("Chalk", (*u, z+.14), (*v, z+.14),
+                                        (*v, z+1.064), (*u, z+1.064))
+                continue
             for j in range(6*bays):
                 ends = []
                 for k in (j, j+1):
@@ -177,6 +225,22 @@ def build(env):
     girders.finish()
     rails.finish()
     screen.finish()
+
+    if env.id == "cintasur":
+        cross = env.Part(2, "Mid Sheltered cross-members")
+        for s in (294, 304.7, 315.3, 326):
+            rings = []
+            for edge in (s-.15, s+.15):
+                p = point(edge)
+                tx, ty = unit(point(edge-.1), point(edge+.1))
+                n = (-ty, tx)
+                h = height(edge)
+                # Bury the top in the slab and the lateral ends in the
+                # inner webs. The bottom stays above the girder soffit.
+                rings.append([(*move(p, n, d), h+z) for d, z in
+                              ((-.62, -.27), (.62, -.27), (.67, -.64), (-.67, -.64))])
+            sweep(cross, rings, ("Beam", "Beam", "Iron", "Beam"))
+        cross.finish()
 
     piers = env.Part(2, "Flared piers with blue bearing bands")
     for s in supports:

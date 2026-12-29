@@ -421,6 +421,32 @@ def furniture(e):
         plaque.finish()
 
 
+def split_frond(part, b, d, tip, i):
+    """Tapered outer leaflets, only on the seven longest southern fronds.
+
+    Canopy form is an estimate. Baviere's Cinta Costera photograph
+    (2017-03-19, CC BY-SA 2.0) shows narrow drooping tips. No species,
+    individual tree positions or dimensions inferred. See cintasur.sources.json.
+    """
+    for edge,side in ((b,1),(d,-1)):
+        # Root the strips on the actual linear rim, including the different
+        # lengths of the two edges of the folded leaf.
+        for j in range(4):
+            t=.035+.205*j
+            a,c=blend(edge,tip,t),blend(edge,tip,t+.143)
+            delta=.18*(1-.54*t)
+            end=blend(edge,tip,t+.246)
+            # Sweep the tip forward and bend it outward and down.
+            axis=unit(edge,tip)
+            n=left(axis)
+            x,y=shift(end,n,-side*delta)
+            point=(x,y,end[2]-.11-.16*(1-t))
+            front="Leaf" if (i+j)%3==0 else "Frond"
+            if side<0:
+                a,c=c,a
+            part.face(front,a,point,c)
+
+
 def trees(e):
     """OSM tree centres plus separately identified, estimated lawn planting."""
     canopy=Part(7,"Street trees · trunks and principal crowns")
@@ -452,6 +478,8 @@ def trees(e):
                     return (*r,h+tall-.065+sin(pi*t)*length*.285-t*drop-.37*abs(s))
                 w=rng.uniform(.31,.52)
                 a,b,c,d,f=v(0,0),v(.5,-w),v(.53,0),v(.53,w),v(1,0)
+                if e.id=="cintasur" and outer:
+                    split_frond(detail,b,d,f,i)
                 for tri in ((a,b,c),(a,c,d),(b,f,c),(c,f,d)):
                     part.face(mat,*tri)
                 if i<8:

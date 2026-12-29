@@ -5,10 +5,15 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit eighteen cameras. Drag with the left
+Use the left and right arrow keys to visit 24 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
+
+Stops 19–24 cover the [western Cinta Costera park](https://github.com/Rolilink/open-pty/blob/main/models/skyline/cintasur.md).
+Inspect the gazebo from above and beside its benches, follow the approach
+to the Atheyna Bylon training centre and compare the southern crossing
+from the deck and the lower sidewalk. The deck height is an estimate.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

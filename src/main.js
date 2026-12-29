@@ -209,6 +209,12 @@ const avenueViews=[
   ['street-cinta-paseo','Paseo de la bahía',-1470.76,534.16,29.1,-35,1.4],
   ['C1-cintasur','Centro Atheyna Bylon · Canchas',-1651,908,228,92,53,5],
   ['C1-cinta-atheyna','Centro de Entrenamiento Atheyna Bylon',-1618.52,812.89,141,113,33,6],
+  ['C1-cinta-gazebo','Cinta Costera · Gazebo 1',-1755.2,988.87,41.5043,-45.89413,42.98893,3.7],
+  ['street-cinta-gazebo','Gazebo 1 · Bancas y alero',-1755.2,988.87,16.95065,66.97451,0.29407],
+  ['street-cinta-atheyna','Atheyna Bylon · Acceso sur',-1617.07,846.52,14.4913,-3.87792,-6.88033],
+  ['C1-cinta-puente-sur','Cinta Costera · Pasarela sur',-1694,835,76.05919,-6.00901,41.10057,5],
+  ['street-cinta-puente-sur','Pasarela sur · Sobre la avenida',-1690,839.33,25.981,-120.69098,4.50123],
+  ['street-cinta-bajo-sur','Pasarela sur · Desde el andén',-1696.5,835,16.53098,-77.90035,-8.1622],
   ['C1-cintamirador','Mirador del Pacífico',-1514.93,1060.8,49,120,31,1.2],
   ['street-cinta-mirador','Mirador · Bahía de Panamá',-1507.04,1066.73,13.4,-118.5,3.7],
   ['C1-calidonia','Calidonia · Avenida Perú',-1913,175,333,13,61,22],
@@ -577,7 +583,7 @@ const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,la
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-boulevard'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -586,7 +592,10 @@ function inspect(id,immediate=true) {
     const radius=d*Math.cos(rad(pitch))
     // Approx. 1.69 m above the pavement at the Calidonia stops.
     const offset=atPavement(id)?pavementEye:4
-    const eye=elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
+    // At the western crossing the ground is a second walk beneath the
+    // span. Anchor this pose 1.69 m above the verified deck surface.
+    const eye=id==='street-cinta-puente-sur' ? 10.589+1.69 :
+      elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
   controls.maxPolarAngle=Math.PI*(id.startsWith('street-') ? .64 : deckY==null ? .465 : .499)

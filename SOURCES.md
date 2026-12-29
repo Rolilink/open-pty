@@ -679,3 +679,39 @@ probes returned no usable images, including a public control. No
 Mapillary image informed this pass. The plaza and shelter lack
 verified photographic views. Architectural details and all entrance
 steps remain estimates.
+
+## Checkpoint 31
+
+### Western Cinta Costera · Calidonia
+
+The [southern plan](models/skyline/cinta.plan.json) uses the same
+[26 December 2026 extract](#checkpoint-30).
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [scene register](models/skyline/cintasur.sources.json) now includes
+dated OSM history links for all 53 features listed in the southern
+section. Versions, selected tags and coordinates were checked against
+the pinned extract. The 78 records include seven adjacent Mirador ways,
+the parking boundary and the restricted service road used for the
+[western path audit](models/skyline/cintasur.md#western-path-audit).
+The count includes shared sources. See [checkpoint 25](#checkpoint-25) for the shared
+park inputs, individual image credits and data reuse requirements.
+[Terrain](TERRAIN.md#checkpoint-31) and its original notices still apply.
+
+[Panama 2017-03-19 (34226621996).jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_%2834226621996%29.jpg&oldid=1147425604)
+© Guillaume Baviere, 19 March 2017, [Flickr original](https://www.flickr.com/photos/84554176@N00/34226621996/)
+via Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+FlickreviewR 2 confirmed the licence on 2 October 2018. The register
+pins the file version, SHA-1 and SHA-256 alongside revision 1147425604.
+The photograph informed the swept and separated tips of the outer
+palm leaves. No species or individual positions were inferred. No
+photograph was traced, textured onto a model or redistributed.
+Keep the author credit, original and licence links, identify changes
+and retain the applicable share-alike terms on any adaptation.
+
+The earlier Ayaita pavilion reference supports a general roof type.
+The two previously verified Mapillary views by edward support street
+planting and lamp forms. Neither establishes the specific gazebo
+details, bridge hardware or training centre façade. The [new coverage
+search](MAPILLARY.md#western-cinta-costera) provides camera locations only.
+The [scene guide](models/skyline/cintasur.md) identifies the estimates.

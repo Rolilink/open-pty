@@ -49,6 +49,11 @@ const cards={
   'C1-cinta-fuente':[.5,/Fuente Anayansi.*n6532623165/],
   'C1-cintapaseo':[.5,/Paseo de la bahía.*w694574401/],
   'C1-cinta-atheyna':[.5,/Canchas del sur.*w300746718/],
+  'street-cinta-atheyna':[.5,/Canchas del sur.*w300746718/],
+  'C1-cinta-gazebo':[.5,/Canchas del sur.*w300746718/],
+  // The portrait crop puts the visible roof above the open walkway.
+  'street-cinta-gazebo':[.64,/Canchas del sur.*w300746718/,.35],
+  'street-cinta-puente-sur':[.65,/Canchas del sur.*w300746718/],
   'C1-cintamirador':[.5,/Mirador del Pacífico.*n14443533404/],
   'C1-archivo':[.5,/Archivo Nacional.*16 m.*Model estimate.*w384909789/],
   'street-loteria':[.5,/Lotería Nacional.*90 m.*w157402109/],
@@ -140,11 +145,16 @@ try {
         'C1-cinta-fuente':'cintabalboa','street-cinta-fuente':'cintabalboa',
         'C1-cintapaseo':'cintapaseo','street-cinta-paseo':'cintapaseo',
         'C1-cintasur':'cintasur','C1-cinta-atheyna':'cintasur',
+        'C1-cinta-gazebo':'cintasur','street-cinta-gazebo':'cintasur',
+        'C1-cinta-puente-sur':'cintasur','street-cinta-puente-sur':'cintasur',
+        'street-cinta-bajo-sur':'cintasur','street-cinta-atheyna':'cintasur',
         'C1-cintamirador':'cintamirador','street-cinta-mirador':'cintamirador'
       }[id]
       if((civic||park)&&id.startsWith('street-')){
         const height=Number(await page.locator('canvas').getAttribute('data-eye-above-ground'))
-        assert.ok(Math.abs(height-2.04)<.01,id+' camera height above estimated ground '+height)
+        // The deck camera sits 1.69 m above its mesh at 10.589 m.
+        const target=id==='street-cinta-puente-sur'?12.279-3.888:2.04
+        assert.ok(Math.abs(height-target)<.01,id+' camera height above estimated ground '+height)
       }
       if(civic||park) {
         const index=registry.findIndex(s=>s.id===(park??civic[1]))
