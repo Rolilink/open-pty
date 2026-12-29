@@ -126,6 +126,26 @@ npm test
 npm run build
 ```
 
+### Split the work once
+
+For a block with an existing audit, prepare a shared brief with the
+[one-shot harness](../../../MAPILLARY.md#keep-one-block-in-scope). Use
+`--near` for new sites. Review the full list of unmatched footprints.
+Give each short-lived worker the issue, one target, verified references,
+allowed files, a check and a stopping point. Keep one owner for shared
+registries. Workers return changed paths, checks and estimates or a
+specific missing fact, then exit. Only the coordinator keeps context,
+reviews the combined result and requests a bounded correction if needed.
+
+Run `python3 scripts/map_harness.py quick basilica` while iterating on
+that block. Substitute a test prefix for your block. This runs the source
+gate and matching `<block>.test.js` and `<block>_*.test.js` files. A
+missing match stops the check. Run the failed command directly for full
+output. On the final tree, `python3 scripts/map_harness.py release` runs
+the source gate, `npm test` and `npm run build` once. Use it in place of
+those three separate commands. Source audits, Blender, visual checks,
+engine checks and independent reviews still apply. Recheck a changed tree.
+
 ## 5. Check the result and link it back
 
 For a new feature, add an overview and two distinct `street-` rows in

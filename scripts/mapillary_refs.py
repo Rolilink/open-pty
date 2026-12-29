@@ -125,7 +125,7 @@ def summarize(rows, limit):
     return {"image_ids": len(rows), "sequences": len(seen), "examples": chosen}
 
 
-def sample(anchors, radius, limit, get_tile, bbox=None, *, facing=False):
+def sample(anchors, radius, limit, get_tile, bbox=None, *, facing=False, image_id_filter=None):
     if facing and bbox is not None:
         raise ValueError("Directional screening requires a point target")
     groups = defaultdict(list)
@@ -138,7 +138,8 @@ def sample(anchors, radius, limit, get_tile, bbox=None, *, facing=False):
             groups[tile].append((key, lon, lat, box))
         results[key] = {"name": name, "center_lonlat": [lon, lat], "errors": [], "hits": {}}
     for (x, y), targets in groups.items():
-        if (ROOT / ".cache/PAUSE").exists():
+        marker = ROOT / ".cache/PAUSE"
+        if marker.exists() or marker.is_symlink():
             raise SystemExit("Paused by project owner")
         try:
             for lon, lat, props in points(get_tile(x, y), x, y):
@@ -166,6 +167,11 @@ def sample(anchors, radius, limit, get_tile, bbox=None, *, facing=False):
     for key, result in results.items():
         hits = result.pop("hits")
         result.update(summarize(hits, limit))
+        if image_id_filter is not None:
+            # Match against every hit before distance, direction or sequence sampling.
+            match = hits.get(image_id_filter)
+            result["match"] = (summarize({image_id_filter: match}, 1)["examples"][0]
+                               if match else None)
         if facing:
             result.update(candidates(hits, result["center_lonlat"], limit))
         # Proximity alone cannot verify which subject is visible in an image.

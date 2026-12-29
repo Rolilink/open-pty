@@ -11,10 +11,67 @@ Only the optional reference tool needs these packages. The viewer and OSM build 
 ```sh
 uv venv --python 3.12 .cache/mly-tools
 uv pip install --python .cache/mly-tools/bin/python mapbox-vector-tile==2.3.0
-.cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_mapillary*.py'
+.cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_map*.py'
 ```
 
 The tests use synthetic data. For live queries, provide a Mapillary client token to the backend through the existing local file `~/.config/open-pty/mapillary.token` (mode 600) or the environment variable `MAPILLARY_ACCESS_TOKEN`. Never put a token in a command argument, frontend variable, source file, trace or output. The coverage endpoint takes a query credential over HTTPS. The helper keeps the request in memory, declines redirects and redacts transport errors. Keep HTTP debug logging off.
+
+## Keep one block in scope
+
+The [one-shot harness](scripts/map_harness.py) prepares a compact brief.
+It never starts a worker, changes a model or publishes anything. Only the
+coordinator keeps session history. Use one worktree per area. In a linked
+worktree set `OPEN_PTY_PAUSE` to the shared pause file. The local pause
+file also applies.
+
+```sh
+# Read an existing OSM audit and match native models by footprint. Offline.
+python3 scripts/map_harness.py brief --block basilica
+# Screen the block once. Give a worker just its site from that same screen.
+.cache/mly-tools/bin/python scripts/map_harness.py brief --block basilica --coverage --radius 85
+.cache/mly-tools/bin/python scripts/map_harness.py brief --block basilica --coverage --radius 85 --only granja
+# New block without a registered model. Use a point on the proposed façade.
+.cache/mly-tools/bin/python scripts/map_harness.py brief --near 8.9515810816749 -79.534695036946 --image 516375032734243
+```
+
+`--block` reads a matching `models/skyline/<block>-audit.json`. Check
+`unmatched_osm` on the whole block before splitting work. A registered
+model may cover only part of an audit. Keep reported ground, model heights
+and audited levels separate. Re-run the appropriate source audit against
+the pinned extract before accepting changes. For registered sites without
+a block audit use `brief --sites ID ...` with 1–12 IDs.
+
+The optional screen groups overlapping tiles and returns at most two
+directional candidates per site. `pKeys` are search leads. A requested
+`match` compares the exact ID against **all** hits within the radius.
+The latest complete positive screen stays in the worktree's ignored
+`.cache/map-screen.json` for reuse for six hours. A different set of
+targets, radius, ID or screening code invalidates reuse. Use `--refresh`
+to check live. A hit has zero tile requests and reports its age. This
+single replaceable summary has a 64 KiB limit. The tool stores no photos,
+raw tiles, access tokens, temporary image URLs or Graph responses.
+
+### Check the two services separately
+
+```sh
+.cache/mly-tools/bin/python scripts/map_harness.py brief --control
+.cache/mly-tools/bin/python scripts/map_harness.py brief --control --refresh --probe
+```
+
+The first command uses only [coverage tiles](https://www.mapillary.com/developer/api-documentation/#coverage-tiles).
+The optional diagnostic asks the [Graph API](https://www.mapillary.com/developer/api-documentation/)
+for the requested ID once. On 29 December 2026 the Casco control was
+present in the tile. Direct Graph requests returned HTTP 400, code 100,
+subcode 33. Image search returned no rows. Neither response establishes
+that a capture is missing or why Graph cannot serve it. Do not repeat
+the diagnostic per worker. A successful match establishes only that the
+ID appears in coverage. It says nothing about visible subjects or rights.
+
+Exit 2 covers bad arguments or an incomplete or inconclusive screen,
+including a missing requested ID. Exit 3 means coverage succeeded but
+the explicit Graph diagnostic did not confirm the ID. Inspect the JSON.
+Authentication and rate errors stop the run. Keep uncertain evidence
+on hold and use individually verified open alternatives where available.
 
 ## Start with a known image
 
