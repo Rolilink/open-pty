@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 133 cameras. Drag with the left
+Use the left and right arrow keys to visit 145 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -44,6 +44,8 @@ Stops 104–112 visit [P.H. Bella Vista, Carmana and Connie](https://github.com/
 Stops 113–121 visit [Clínica Bella Vista, Centro Médico Integral and Hospital Nacional](https://github.com/Rolilink/open-pty/blob/main/models/skyline/nacional.md). Each visit starts overhead and continues with two street views. The one-level strip beside the hospital is about 2.1 m wide. The four-level hospital is a separate building. An open photograph informed the canopy and window details. The entrance side and heights remain estimates.
 
 Stops 122–133 cover [Calles 33 and 34](https://github.com/Rolilink/open-pty/blob/main/models/skyline/nino.md). Visit Hospital Maternidad, Hospital del Niño, Escuela Panamá and Hotel Innfiniti. Each aerial view leads to two street views. Look through the opening under the hospital bridge and follow the narrow roof around three sides of the hotel. The bridge clearance, heights and entrances are estimates.
+
+Stops 134–145 visit [Avenida Ecuador west of Avenida México](https://github.com/Rolilink/open-pty/blob/main/models/skyline/ecuadoroeste.md). Start above Las Dunas and Cancún, then compare the two frontages from Calle 33. Cross to Residencial México and the row of four palms. Each sequence has one aerial and two street views. Façades, doors, heights and the landscaping are estimates.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

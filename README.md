@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Avenida Ecuador** now has a [four-palm median](models/skyline/ecuadoroeste.md)
+across from Residencial México. Visit `/#street-ecuadoroeste` and
+look across Calle 33 from `/#street-cancun`. A [small research task](models/skyline/ecuadoroeste.md#check-a-frontage)
+can help verify which bay faces the street.
+
 **Calles 33 and 34** connect four new stops in Calidonia. Look under
 the bridge from `/#street-nino`, then visit the school gallery and the
 hotel balconies. The [block guide](models/skyline/nino.md) shows which

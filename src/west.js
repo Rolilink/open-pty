@@ -184,16 +184,16 @@ const hospitalPeruJunctions=[
   [-1592.4211,-471.9787,7]  // n317444625, Perú continuation and link
 ]
 
-function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2) {
+function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2,bendGap=0) {
   if(shoulders) {
     batch.tint(0xb7bcb6)
     batch.street(points,width+shoulders,y-.08,ground,.09,true)
   }
   batch.tint(pavement)
   batch.street(points,width,y,ground,.09,true)
-  avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart)
+  avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart,bendGap)
 }
-function avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart=2) {
+function avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart=2,bendGap=0) {
   // Carry dash phase through bends. End at junctions instead of drawing
   // lines across them. Short segments still keep the original curb.
   batch.tint(0xf2edda)
@@ -208,7 +208,7 @@ function avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashS
     }
     for(let start=dashStart-offset;start<d;start+=9) {
       // Both segments of Perú meet Calle 32 at their shared endpoint.
-      const gap=crossing==null?0:4.5
+      const gap=crossing==null?bendGap:4.5
       const lo=Math.max(i===1?4:gap,start)
       const hi=Math.min(d-(i===points.length-1?4:gap),start+3.2)
       if(hi-lo<.25 || (i===1 && crossing!=null && lo<crossing+2 && hi>crossing-2)) continue
@@ -341,6 +341,113 @@ const calle34Axes=new Map([
   ]]
 ])
 
+// Avenida México, Geofabrik Panama 26 Dec 2026.
+// © OpenStreetMap contributors, ODbL 1.0. Exact mapped vertices in tile metres.
+// At shared highway nodes the third and fourth values are estimated
+// paint and grade clearances (radius in metres, then pavement lift delta).
+const mexicoAxes=new Map([
+  [384052614,[ // v6, one-way, two lanes, asphalt
+    [-1905.6841,820.9138,7,-.012], // n1902419906
+    [-1898.5693,818.558],         // n3873491136, bend
+    [-1863.7207,758.3358,5.5,-.012], // n3873491137
+    [-1826.4859,694.4084,6.5,.018],  // n3873491138
+    [-1789.8669,630.4589,5.5,-.012], // n3873491139
+    [-1752.3351,564.5075,5.5,-.012], // n3873491140
+    [-1713.8907,498.5782,5.5,-.012], // n3873491141
+    [-1677.9755,434.4739,5.5,-.012], // n3873491142
+    [-1639.344,369.4737,5.5,-.012],  // n3873491143
+    [-1602.0103,304.2302,5.5,-.012], // n3873491144
+    [-1565.5122,239.5286,5.5,0],    // n3873491145, Calle 33
+    [-1526.6389,174.5394,5.5,-.012], // n3873569201, Ecuador
+    [-1522.5701,166.1006,5.5,-.012], // n3873491146, Ecuador
+    [-1486.4459,100.293,5.5,0]      // n3873491147, Calle 34
+  ]],
+  [380231546,[ // v8, one-way, lane count and surface untagged
+    [-1494.0776,97.0303,5.5,0],     // n317442450, Calle 34
+    [-1530.9826,161.201,5.5,-.012],  // n317442448, Ecuador
+    [-1535.9971,169.3191,5.5,-.012], // n3873569200, Ecuador
+    [-1574.5735,234.2972,5.5,0],     // n317442379, Calle 33
+    [-1610.5437,298.9213,5.5,-.012], // n317442447
+    [-1649.516,363.9105,5.5,-.012],  // n317442446
+    [-1686.9598,429.2978,5.5,-.012], // n317442463
+    [-1722.6331,493.0482,5.5,-.012], // n317442445
+    [-1737.7205,520.1454,4,-.021],  // n11357405026, service mouth
+    [-1760.2418,560.5922,5.5,-.012], // n956345230
+    [-1798.1914,624.9067,5.5,-.012], // n956345248
+    [-1834.8984,689.5088,6.5,.018],  // n317442678
+    [-1872.2432,753.1154,7,-.012]   // n317442599
+  ]]
+])
+
+// Eight mapped trunks lie between these one-way streets. Estimate two
+// planting beds in the gap between the 7 m pavements. Their limits are
+// for display only. The other seven trees are outside these beds.
+function mexicoBeds(batch,ground) {
+  const east=mexicoAxes.get(384052614),west=mexicoAxes.get(380231546)
+  for(const [i,j,from,to] of [[9,3,30,49],[12,0,9,68.5]]) {
+    const [x,z]=east[i],[u,v]=east[i+1],[a,b]=west[j],[c,d]=west[j+1]
+    const length=Math.hypot(u-x,v-z),dx=(u-x)/length,dz=(v-z)/length
+    const opposite=Math.hypot(c-a,d-b),nx=(d-b)/opposite,nz=(a-c)/opposite
+    const sections=Math.ceil((to-from)/1.4)
+    let last
+    for(let k=0;k<=sections;k++){
+      const s=from+(to-from)*k/sections,px=x+s*dx,pz=z+s*dz
+      // Intersect each cross section with both offset lines. Chamfer
+      // the tips and sample the displayed ground under every vertex.
+      const setback=3.54+(k===0||k===sections ? .25 : 0)
+      const across=((px-a)*nx+(pz-b)*nz-setback)/(dx*nz-dz*nx)
+      const point=(w,h)=>{
+        const X=px+dz*w,Z=pz-dx*w
+        return [X,ground(X,Z)+h,Z]
+      }
+      const rim=Math.min(.11,(across-setback)*.043)
+      const row=[point(setback,.18),point(setback,.52),point(setback+rim,.55),
+                 point(setback+rim,.49),point(across-rim,.49),point(across-rim,.55),
+                 point(across,.52),point(across,.18)]
+      if(last){
+        for(let h=0;h<7;h++){
+          batch.tint(h===3?0x759044:h===1||h===5?0xe5b94c:0xb38539)
+          batch.quad(last[h],row[h],row[h+1],last[h+1])
+        }
+      }
+      if(!k||k===sections){
+        batch.tint(0xb38539)
+        const cap=k?[...row].reverse():row
+        batch.quad(cap[0],cap[1],cap[2],cap[3])
+        batch.quad(cap[0],cap[3],cap[4],cap[7])
+        batch.quad(cap[4],cap[5],cap[6],cap[7])
+      }
+      last=row
+    }
+  }
+}
+
+function mexicoPavement(batch,id,axis,width,y,ground) {
+  const points=axis.map(([x,z])=>[x,z])
+  const joins=axis.filter(p=>p.length===4)
+  const grade=(x,z)=>{
+    let lift=0
+    for(const [u,v,r,delta] of joins) {
+      const shift=delta*fraction(1-(Math.hypot(x-u,z-v)-r)/4)
+      if(Math.abs(shift)>Math.abs(lift)) lift=shift
+    }
+    return ground(x,z)+lift
+  }
+  // Retain the existing 7 m pavement and 9 m verge estimates. At the
+  // crossings, keep the modeled grade within centimetres of the adjacent
+  // ribbon. Small offsets give overlapping finishes a consistent order.
+  batch.tint(0xabaea6)
+  batch.street(points,width+2,y-.08,grade,.09,true)
+  if(id===384052614) {
+    mexicoBeds(batch,ground)
+    markedAvenue(batch,points,width,y,grade,2,null,0,joins,0x686e71,2,1)
+  } else {
+    // Match the adjacent palette as a display estimate.
+    batch.tint(0x686e71)
+    batch.street(points,width,y,grade,.09,true)
+  }
+}
+
 function calle34Pavement(batch,axis,width,y,ground) {
   const joins=axis.filter(p=>p.length===3)
   const grade=(x,z)=>{
@@ -421,11 +528,16 @@ function mundialDriveway(batch,points,y,ground) {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  calidoniaFurniture(batch,id,points,ground)
   if(id===1568657988) {
     mundialDriveway(batch,points,y,ground)
     return true
   }
-  calidoniaFurniture(batch,id,points,ground)
+  const mexicoAxis=mexicoAxes.get(id)
+  if(mexicoAxis) {
+    mexicoPavement(batch,id,mexicoAxis,width,y,ground)
+    return true
+  }
   const calle34Axis=calle34Axes.get(id)
   if(calle34Axis) {
     calle34Pavement(batch,calle34Axis,width,y,ground)

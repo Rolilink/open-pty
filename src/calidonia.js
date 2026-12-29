@@ -1,3 +1,5 @@
+import {mexicoTree,mexicoTreeOwner,mexicoTrees} from './mexico_trees.js'
+
 // Original fixture geometry and code: CC0-1.0.
 // Positions and approaches: © OpenStreetMap contributors, ODbL-1.0.
 // https://www.openstreetmap.org/copyright
@@ -214,6 +216,9 @@ function maternityCanopy(batch,points,ground) {
 
 export function calidoniaFurniture(batch,id,points,ground) {
   // Each installation is owned by one street ribbon.
+  if(id===mexicoTreeOwner) {
+    for(const tree of mexicoTrees) mexicoTree(batch,ground,tree)
+  }
   if(id===696991672) maternityCanopy(batch,points,ground)
   for(const [junction,heads] of signalJunctions.get(id) ?? []) {
     for(const [base,approach,height] of heads) signal(batch,ground,junction,base,approach,height)

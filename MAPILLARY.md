@@ -555,3 +555,55 @@ building has the red entrance in [Virpana’s photograph](models/skyline/nino.md
 No part of a Mapillary photo was incorporated into geometry or imagery.
 Keep credit, source and licence with any reuse of the photographs,
 identify changes and apply the same or a compatible licence to adaptations.
+
+## Avenida Ecuador west of México
+
+At 11:44 UTC on 29 December 2026, the known San Felipe control returned
+543 images in 18 sequences within 50 m. The three 85 m searches around
+the Calidonia outlines overlap. One example panorama is shared between
+Las Dunas and Cancún. A nearby ID cannot verify a building.
+
+| Site | IDs | Sequences | Facing or panorama | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Las Dunas | 263 | 15 | 54 | 7 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=975695280757920) |
+| Turístico Cancún | 343 | 25 | 68 | 8 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=975695280757920) |
+| Residencial México | 508 | 24 | 118 | 9 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=311086588708325) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9682066 -79.5344777 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9682392 -79.5345645 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9685067 -79.5344607 --radius 85 --facing --examples 3
+```
+
+The example lookups and known control returned HTTP 400, code 100,
+subcode 33 at the individual image endpoint. The cause remains
+undetermined. The counts come from sequence metadata.
+
+### Palms and hedges
+
+We inspected six images from the sequence `t95PN0WAXoOs7iJvBujZbg`
+on Wikimedia Commons, individually credited to
+[edward](https://www.mapillary.com/app/user/edward), Mapillary,
+27 August 2025, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The [register](models/skyline/ecuadoroeste.sources.json) includes a
+revision link, file digest and attribution per image.
+
+| UTC | Listed heading | Mapillary | Commons revision |
+| --- | ---: | --- | --- |
+| 14:30:04 | 90° | [1493821001953689](https://www.mapillary.com/app/?pKey=1493821001953689) | [1316632416](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316632416) |
+| 14:30:47 | 82° | [4145038572410373](https://www.mapillary.com/app/?pKey=4145038572410373) | [1316636008](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316636008) |
+| 14:30:52 | 80° | [779891474590370](https://www.mapillary.com/app/?pKey=779891474590370) | [1316630162](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316630162) |
+| 14:30:56 | 76° | [2284748568650631](https://www.mapillary.com/app/?pKey=2284748568650631) | [1316630670](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316630670) |
+| 14:31:01 | 76° | [3867444936732429](https://www.mapillary.com/app/?pKey=3867444936732429) | [1316629962](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316629962) |
+| 14:31:05 | 74° | [654468153848091](https://www.mapillary.com/app/?pKey=654468153848091) | [1316632528](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316632528) |
+
+The first two views show yellow kerbs, turf and tall palms. Later
+views show groups of clipped hedges. Some headings disagree with
+the apparent direction of travel. These observations inform the
+type of planting along the corridor. They do not establish an exact
+tree position, a measured island width or any of the three façades.
+
+The models use original geometry. No photographic pixels, text, people
+or vehicles were reproduced. Keep individual source, author, licence
+and change notices with any future reuse of the photographs. Release
+adaptations under the same or a compatible licence.

@@ -138,6 +138,18 @@ const VIEWS := [
     ["Hotel Innfiniti · Vista aérea", Vector3(-1554,98,254), Vector3(-1619,36,237), 39.0],
     ["Hotel Innfiniti · Calle 33", Vector3(-1572,8.1388,235), Vector3(-1619,29,234), 62.0],
     ["Hotel Innfiniti · Entrada", Vector3(-1607,10.0452,209), Vector3(-1613,15,225), 62.0],
+    ["Residencial Las Dunas · Vista aérea", Vector3(-1569.83,59.34,265.81), Vector3(-1592,15,198), 36.0],
+    ["Residencial Las Dunas · Calle 33", Vector3(-1596,8.4886,237), Vector3(-1600,16.5,212), 62.0],
+    ["Residencial Las Dunas · Acceso", Vector3(-1610,9.5948,223), Vector3(-1602,13.6,210), 62.0],
+    ["Residencial Turístico Cancún · Vista aérea", Vector3(-1655.63,72.29,222.98), Vector3(-1602,14,195), 36.0],
+    ["Residencial Turístico Cancún · Calle 33", Vector3(-1626,10.168,218), Vector3(-1608,14,207), 62.0],
+    ["Residencial Turístico Cancún · Galería", Vector3(-1613,10.114,213), Vector3(-1607.5,13.1,201.5), 62.0],
+    ["Residencial México · Vista aérea", Vector3(-1626.97,74.43,117.3), Vector3(-1590,16,165), 36.0],
+    ["Residencial México · Avenida Ecuador", Vector3(-1573,9.972,132), Vector3(-1590,17,165), 62.0],
+    ["Residencial México · Acceso", Vector3(-1581,10.084,144), Vector3(-1591,15,163), 62.0],
+    ["Avenida Ecuador · Isleta oeste", Vector3(-1530,68,95), Vector3(-1563.35,14,148.515), 38.0],
+    ["Avenida Ecuador · Palmeras", Vector3(-1536,9.1434,154), Vector3(-1554.45,11.5,153.52), 62.0],
+    ["Avenida Ecuador · Setos", Vector3(-1537,8.7802,169), Vector3(-1554.45,13,153.52), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

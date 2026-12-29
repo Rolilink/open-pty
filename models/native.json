@@ -2225,5 +2225,114 @@
       "https://www.openstreetmap.org/way/1572284575/history/1",
       "https://www.openstreetmap.org/way/1572284576/history/2"
     ]
+  },
+  {
+    "id": "dunas",
+    "name": "Residencial Las Dunas",
+    "native": "models/skyline/dunas.blend",
+    "export": "models/skyline/dunas.glb",
+    "generator": "models/skyline/dunas.py",
+    "exportOnlyInSource": [],
+    "lat": 8.968209781105054,
+    "lon": -79.53447707039385,
+    "x": -1592,
+    "z": 198,
+    "groundM": 7.29,
+    "heightM": 19.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels with a 27.41 m edge beside Cancún. Height, entrance and façade are estimates.",
+    "replaces": [
+      "w1572284577"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.78,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1572284577/history/1"
+    ]
+  },
+  {
+    "id": "cancun",
+    "name": "Residencial Turístico Cancún",
+    "native": "models/skyline/cancun.blend",
+    "export": "models/skyline/cancun.glb",
+    "generator": "models/skyline/cancun.py",
+    "exportOnlyInSource": [],
+    "lat": 8.968236905633765,
+    "lon": -79.53456800676567,
+    "x": -1602,
+    "z": 195,
+    "groundM": 7.85,
+    "heightM": 12.49,
+    "heightBasis": "Model estimate",
+    "modelNote": "Three levels beside Las Dunas. Gallery, height, finishes and entrance are estimates.",
+    "replaces": [
+      "w1572284578"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.36,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1572284578/history/1"
+    ]
+  },
+  {
+    "id": "mexico",
+    "name": "Residencial México",
+    "native": "models/skyline/mexico.blend",
+    "export": "models/skyline/mexico.glb",
+    "generator": "models/skyline/mexico.py",
+    "exportOnlyInSource": [],
+    "lat": 8.96850815092088,
+    "lon": -79.53445888311948,
+    "x": -1590,
+    "z": 165,
+    "groundM": 7.8,
+    "heightM": 19.08,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels with one corner meeting Las Dunas. Height, entrance and façade are estimates.",
+    "replaces": [
+      "w1572284583"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.53,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1572284583/history/2"
+    ]
+  },
+  {
+    "id": "ecuadoroeste",
+    "name": "Avenida Ecuador · Oeste",
+    "native": "models/skyline/ecuadoroeste.blend",
+    "export": "models/skyline/ecuadoroeste.glb",
+    "generator": "models/skyline/ecuadoroeste.py",
+    "exportOnlyInSource": [],
+    "lat": 8.968761313188852,
+    "lon": -79.53441341493357,
+    "x": -1585,
+    "z": 137,
+    "groundM": 6.88,
+    "heightM": 16.86294,
+    "heightBasis": "Model estimate",
+    "modelNote": "An estimated planted median between the two one-way streets. Corridor views inform the yellow kerb, turf, palms and clipped hedges. Extent, planting, heights and colours are approximate.",
+    "terrainFollowing": true,
+    "featureRef": "w380227014 · w384060298",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/380227014/history/9",
+      "https://www.openstreetmap.org/way/384060298/history/8",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1493821001953689%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M04S424.jpg&oldid=1316632416",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(4145038572410373%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M47S388.jpg&oldid=1316636008",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(779891474590370%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M52S387.jpg&oldid=1316630162",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(2284748568650631%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M56S369.jpg&oldid=1316630670",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(3867444936732429%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H31M01S409.jpg&oldid=1316629962",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(654468153848091%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H31M05S429.jpg&oldid=1316632528"
+    ]
   }
 ]
