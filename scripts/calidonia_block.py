@@ -77,7 +77,8 @@ class CalidoniaBlock:
             if upper is not None:
                 footprints.extend((upper, base))
         require(len(set(footprints)) == len(footprints), "Repeated outline or part")
-        required = set(footprints) | streets.keys() | set(boundary)
+        self.selected = set(footprints) | streets.keys()
+        required = self.selected | set(boundary)
         self.ways, self.refs = {}, {}
         way_keys = ("name", "highway", "service", "lanes", "oneway", "surface", "width",
                     "building", "building:part", "building:levels", "building:min_level",
@@ -126,6 +127,47 @@ class CalidoniaBlock:
             "nodes": [ref("node", node) for node in self.refs[ident]],
             "vertices_xz_m": [rounded_point(self.points[node]) for node in self.refs[ident]],
         }
+
+    def scan_context(self, pbf, outlines, watched_nodes, *, check_surroundings=False):
+        """Find every closed part intersecting an outline and every highway
+        touching the nodes under review, even when absent from our shortlist.
+        """
+        self.matches = {ident: [] for ident in outlines}
+        bounds = [self.polygons[ident].bounds for ident in outlines]
+        region = box(min(b[0] for b in bounds), min(b[1] for b in bounds),
+                     max(b[2] for b in bounds), max(b[3] for b in bounds))
+        check_pause()
+        # Test ownership against the entire extract, including unselected ways.
+        self.highway_owners = {node: set() for node in watched_nodes}
+        self.connecting_ways = {}
+        rings = {n for w in outlines for n in self.refs[w]} if check_surroundings else set()
+        ways = osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
+        for obj in ways:
+            if "highway" in obj.tags:
+                for node in obj.nodes:
+                    if node.ref in rings:
+                        require(False, f"Check shared highway w{obj.id} at outline node n{node.ref}")
+                    if node.ref in self.highway_owners:
+                        self.highway_owners[node.ref].add(obj.id)
+                        if obj.id not in self.selected and obj.id not in self.connecting_ways:
+                            self.connecting_ways[obj.id] = evidence("way", obj, ("name", "highway", "service", "lanes", "surface"))
+            part = "building:part" in obj.tags
+            other = (check_surroundings and obj.id not in self.polygons
+                     and obj.tags.get("building") not in (None, "no"))
+            if not (part or other) or not obj.is_closed():
+                continue
+            coords = [project(n.location) for n in obj.nodes]
+            if len(coords) < 4:
+                continue
+            shape = Polygon(coords)
+            if not shape.envelope.intersects(region):
+                continue
+            require(shape.is_valid, f"Invalid building or part near block w{obj.id}")
+            for ident in outlines:
+                if shape.intersection(self.polygons[ident]).area > 0:
+                    require(not other, f"Check building w{obj.id} over w{ident}")
+                    if part:
+                        self.matches[ident].append(obj.id)
 
     def outline_access(self, ident):
         nodes = set(self.refs[ident])

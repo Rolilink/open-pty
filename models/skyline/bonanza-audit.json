@@ -1,0 +1,1523 @@
+{
+  "schema_version": 1,
+  "issue": 18,
+  "package": "C1",
+  "checkpoint": 38,
+  "tile": "-1_-1",
+  "calidonia": {
+    "relation": "r11381614",
+    "version": 10,
+    "timestamp_utc": "2025-08-21T03:29:49+00:00",
+    "history_url": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "tags": {
+      "name": "Calidonia",
+      "boundary": "administrative",
+      "admin_level": "8"
+    }
+  },
+  "source": {
+    "title": "Geofabrik Panama extract of 26 December 2026",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "credit": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "modifications": "Selected tags and full way geometry, projected and measured. Coordinates rounded for display.",
+    "share_alike": "Retain attribution and make publicly used adapted databases or qualifying changes available under ODbL."
+  },
+  "method": {
+    "projection": "WGS84 to local metres. X=(lon+79.52)*109967 and Z=(8.97-lat)*110601.",
+    "parts": "Closed building and building:part ways intersecting the four interiors. No multipolygon search.",
+    "levels": "Use total counts including bases. Neither outlines nor parts have measured heights.",
+    "roads": "Every highway way touching any node of the nine selected roads, by shared node ID.",
+    "access": "No entrance tags or shared highway nodes on the four rings. Access remains unknown."
+  },
+  "buildings": [
+    {
+      "outline": "w1315833798",
+      "area_m2": 827.1938,
+      "entrance_tags_on_outline": {},
+      "footway_connections": [],
+      "parts": [
+        {
+          "way": "w1568393504",
+          "role": "upper",
+          "area_m2": 297.2744,
+          "levels": 20
+        },
+        {
+          "way": "w1568393505",
+          "role": "base",
+          "area_m2": 827.1938,
+          "levels": 4
+        }
+      ],
+      "layout": "upper inside complete base"
+    },
+    {
+      "outline": "w1086997955",
+      "area_m2": 757.8048,
+      "entrance_tags_on_outline": {},
+      "footway_connections": [],
+      "parts": [
+        {
+          "way": "w1570972064",
+          "role": "upper",
+          "area_m2": 277.198,
+          "levels": 16
+        },
+        {
+          "way": "w1570972065",
+          "role": "base",
+          "area_m2": 757.8048,
+          "levels": 3
+        }
+      ],
+      "layout": "upper inside complete base"
+    },
+    {
+      "outline": "w1086997954",
+      "area_m2": 407.6517,
+      "entrance_tags_on_outline": {},
+      "footway_connections": [],
+      "parts": [],
+      "layout": "single outline"
+    },
+    {
+      "outline": "w1568587192",
+      "area_m2": 452.7808,
+      "entrance_tags_on_outline": {},
+      "footway_connections": [],
+      "parts": [],
+      "layout": "single outline"
+    }
+  ],
+  "street_nodes": {
+    "n290304120": {
+      "version": 22,
+      "timestamp_utc": "2024-05-02T15:40:33+00:00",
+      "history_url": "https://www.openstreetmap.org/node/290304120/history/22",
+      "tags": {},
+      "xz_m": [
+        -1055.078382,
+        -258.397116
+      ],
+      "ways": [
+        "w28878447",
+        "w860209444"
+      ]
+    },
+    "n317440935": {
+      "version": 31,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317440935/history/31",
+      "tags": {},
+      "xz_m": [
+        -1423.852716,
+        -524.436762
+      ],
+      "ways": [
+        "w28878053",
+        "w860209443"
+      ]
+    },
+    "n317440938": {
+      "version": 24,
+      "timestamp_utc": "2025-09-19T00:52:11+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317440938/history/24",
+      "tags": {},
+      "xz_m": [
+        -1337.594601,
+        -418.226621
+      ],
+      "ways": [
+        "w28878447",
+        "w28878456",
+        "w386989162"
+      ]
+    },
+    "n317440987": {
+      "version": 32,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317440987/history/32",
+      "tags": {},
+      "xz_m": [
+        -1485.060348,
+        -415.926121
+      ],
+      "ways": [
+        "w28878053",
+        "w28878111"
+      ]
+    },
+    "n317441010": {
+      "version": 23,
+      "timestamp_utc": "2025-09-19T00:52:11+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441010/history/23",
+      "tags": {},
+      "xz_m": [
+        -1375.478233,
+        -354.166522
+      ],
+      "ways": [
+        "w28878111",
+        "w386989162"
+      ]
+    },
+    "n317441102": {
+      "version": 23,
+      "timestamp_utc": "2026-10-18T02:35:48+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441102/history/23",
+      "tags": {},
+      "xz_m": [
+        -1449.211106,
+        -224.188227
+      ],
+      "ways": [
+        "w28878128",
+        "w265035144",
+        "w386989162"
+      ]
+    },
+    "n317441105": {
+      "version": 24,
+      "timestamp_utc": "2026-11-18T14:53:22+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441105/history/24",
+      "tags": {},
+      "xz_m": [
+        -1558.430331,
+        -286.036306
+      ],
+      "ways": [
+        "w28878053",
+        "w28878128",
+        "w28878129",
+        "w619834153"
+      ]
+    },
+    "n317441107": {
+      "version": 27,
+      "timestamp_utc": "2026-10-18T02:35:48+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441107/history/27",
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "xz_m": [
+        -1521.195504,
+        -351.777541
+      ],
+      "ways": [
+        "w28878053",
+        "w28878137"
+      ]
+    },
+    "n317441114": {
+      "version": 24,
+      "timestamp_utc": "2025-10-01T13:40:51+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441114/history/24",
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "xz_m": [
+        -1411.81133,
+        -290.106423
+      ],
+      "ways": [
+        "w28878137",
+        "w386989162"
+      ]
+    },
+    "n317443832": {
+      "version": 8,
+      "timestamp_utc": "2026-10-16T00:44:52+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317443832/history/8",
+      "tags": {},
+      "xz_m": [
+        -1126.117064,
+        -298.180296
+      ],
+      "ways": [
+        "w28878447",
+        "w561329248",
+        "w561329249"
+      ]
+    },
+    "n317443833": {
+      "version": 8,
+      "timestamp_utc": "2025-09-19T00:52:11+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317443833/history/8",
+      "tags": {},
+      "xz_m": [
+        -1234.214624,
+        -358.513141
+      ],
+      "ways": [
+        "w28878113",
+        "w28878447",
+        "w380227016"
+      ]
+    },
+    "n317443963": {
+      "version": 10,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317443963/history/10",
+      "tags": {},
+      "xz_m": [
+        -1447.440638,
+        -481.733716
+      ],
+      "ways": [
+        "w28878053",
+        "w28878456"
+      ]
+    },
+    "n4993058164": {
+      "version": 4,
+      "timestamp_utc": "2020-08-04T20:16:51+00:00",
+      "history_url": "https://www.openstreetmap.org/node/4993058164/history/4",
+      "tags": {},
+      "xz_m": [
+        -1310.630693,
+        -483.846195
+      ],
+      "ways": [
+        "w386989162",
+        "w1413152632"
+      ]
+    },
+    "n12242533572": {
+      "version": 1,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242533572/history/1",
+      "tags": {},
+      "xz_m": [
+        -1156.401975,
+        -315.655254
+      ],
+      "ways": [
+        "w28878447",
+        "w1323034161"
+      ]
+    },
+    "n12242533585": {
+      "version": 1,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242533585/history/1",
+      "tags": {},
+      "xz_m": [
+        -1205.425264,
+        -342.697199
+      ],
+      "ways": [
+        "w28878447",
+        "w1323034164"
+      ]
+    },
+    "n12242533598": {
+      "version": 1,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242533598/history/1",
+      "tags": {},
+      "xz_m": [
+        -1458.833219,
+        -431.001037
+      ],
+      "ways": [
+        "w1323034165",
+        "w1323034166"
+      ]
+    },
+    "n12242533599": {
+      "version": 2,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242533599/history/2",
+      "tags": {},
+      "xz_m": [
+        -1472.42514,
+        -438.499785
+      ],
+      "ways": [
+        "w28878053",
+        "w1323034165"
+      ]
+    },
+    "n12242533600": {
+      "version": 1,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242533600/history/1",
+      "tags": {},
+      "xz_m": [
+        -1353.110945,
+        -427.450745
+      ],
+      "ways": [
+        "w28878456",
+        "w1323034167"
+      ]
+    },
+    "n12242556001": {
+      "version": 2,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/node/12242556001/history/2",
+      "tags": {},
+      "xz_m": [
+        -1324.255604,
+        -499.263974
+      ],
+      "ways": [
+        "w860209443",
+        "w1323034167"
+      ]
+    },
+    "n14282189615": {
+      "version": 1,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14282189615/history/1",
+      "tags": {},
+      "xz_m": [
+        -1567.799519,
+        -377.923617
+      ],
+      "ways": [
+        "w28878137",
+        "w1568120377"
+      ]
+    },
+    "n14282189618": {
+      "version": 1,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14282189618/history/1",
+      "tags": {},
+      "xz_m": [
+        -1560.849605,
+        -374.019402
+      ],
+      "ways": [
+        "w28878137",
+        "w1568120378"
+      ]
+    },
+    "n14391581537": {
+      "version": 1,
+      "timestamp_utc": "2026-11-18T14:53:22+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14391581537/history/1",
+      "tags": {},
+      "xz_m": [
+        -1546.740839,
+        -306.663393
+      ],
+      "ways": [
+        "w28878053",
+        "w1581295577"
+      ]
+    },
+    "n14391581544": {
+      "version": 1,
+      "timestamp_utc": "2026-11-18T14:53:22+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14391581544/history/1",
+      "tags": {},
+      "xz_m": [
+        -1553.228892,
+        -295.205129
+      ],
+      "ways": [
+        "w28878053",
+        "w1581295577"
+      ]
+    }
+  },
+  "barriers": {
+    "n14287622799": {
+      "version": 1,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14287622799/history/1",
+      "tags": {
+        "barrier": "gate"
+      },
+      "xz_m": [
+        -1460.603687,
+        -432.062806
+      ],
+      "way": "w1323034165"
+    }
+  },
+  "connecting_ways": {
+    "w28878111": {
+      "version": 14,
+      "timestamp_utc": "2025-11-10T03:12:00+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878111/history/14",
+      "tags": {
+        "name": "Calle 40 Este",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w28878113": {
+      "version": 12,
+      "timestamp_utc": "2026-11-27T03:54:33+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878113/history/12",
+      "tags": {
+        "name": "Calle Republica De Bolivia",
+        "highway": "residential"
+      }
+    },
+    "w28878128": {
+      "version": 13,
+      "timestamp_utc": "2024-09-14T00:31:32+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878128/history/13",
+      "tags": {
+        "name": "Calle 38",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w28878129": {
+      "version": 8,
+      "timestamp_utc": "2026-11-26T23:07:04+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878129/history/8",
+      "tags": {
+        "name": "Calle 38",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w28878137": {
+      "version": 12,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878137/history/12",
+      "tags": {
+        "name": "Calle 39 Este",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w265035144": {
+      "version": 11,
+      "timestamp_utc": "2026-11-24T05:10:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/265035144/history/11",
+      "tags": {
+        "name": "Avenida Justo Arosemena",
+        "highway": "tertiary",
+        "lanes": "4",
+        "surface": "asphalt"
+      }
+    },
+    "w380227016": {
+      "version": 2,
+      "timestamp_utc": "2015-11-20T23:53:37+00:00",
+      "history_url": "https://www.openstreetmap.org/way/380227016/history/2",
+      "tags": {
+        "name": "Calle Republica De Bolivia",
+        "highway": "residential"
+      }
+    },
+    "w561329248": {
+      "version": 1,
+      "timestamp_utc": "2018-02-14T18:06:42+00:00",
+      "history_url": "https://www.openstreetmap.org/way/561329248/history/1",
+      "tags": {
+        "name": "Avenida 5a Sur",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w561329249": {
+      "version": 2,
+      "timestamp_utc": "2026-11-29T21:52:03+00:00",
+      "history_url": "https://www.openstreetmap.org/way/561329249/history/2",
+      "tags": {
+        "name": "Avenida 5a Sur",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w619834153": {
+      "version": 12,
+      "timestamp_utc": "2026-11-30T15:46:28+00:00",
+      "history_url": "https://www.openstreetmap.org/way/619834153/history/12",
+      "tags": {
+        "name": "Avenida Cuba",
+        "highway": "tertiary",
+        "lanes": "3",
+        "surface": "asphalt"
+      }
+    },
+    "w860209443": {
+      "version": 3,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/way/860209443/history/3",
+      "tags": {
+        "name": "Calle 42",
+        "highway": "secondary",
+        "lanes": "2",
+        "surface": "asphalt"
+      }
+    },
+    "w860209444": {
+      "version": 8,
+      "timestamp_utc": "2026-10-16T00:44:52+00:00",
+      "history_url": "https://www.openstreetmap.org/way/860209444/history/8",
+      "tags": {
+        "name": "Avenida Balboa",
+        "highway": "secondary",
+        "lanes": "3",
+        "surface": "asphalt"
+      }
+    },
+    "w1323034161": {
+      "version": 3,
+      "timestamp_utc": "2026-10-16T00:44:52+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1323034161/history/3",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      }
+    },
+    "w1323034164": {
+      "version": 2,
+      "timestamp_utc": "2026-10-16T00:44:52+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1323034164/history/2",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      }
+    },
+    "w1413152632": {
+      "version": 3,
+      "timestamp_utc": "2025-10-22T11:50:03+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1413152632/history/3",
+      "tags": {
+        "name": "Avenida Justo Arosemena",
+        "highway": "tertiary",
+        "lanes": "4",
+        "surface": "concrete"
+      }
+    },
+    "w1581295577": {
+      "version": 1,
+      "timestamp_utc": "2026-11-18T14:53:22+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1581295577/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      }
+    }
+  },
+  "ways": {
+    "w28878053": {
+      "version": 48,
+      "timestamp_utc": "2026-11-18T14:53:22+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878053/history/48",
+      "tags": {
+        "name": "Avenida Cuba",
+        "highway": "tertiary",
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n317440935",
+        "n317443963",
+        "n12242533599",
+        "n317440987",
+        "n317441107",
+        "n14391581537",
+        "n14391581544",
+        "n317441105"
+      ],
+      "vertices_xz_m": [
+        [
+          -1423.852716,
+          -524.436762
+        ],
+        [
+          -1447.440638,
+          -481.733716
+        ],
+        [
+          -1472.42514,
+          -438.499785
+        ],
+        [
+          -1485.060348,
+          -415.926121
+        ],
+        [
+          -1521.195504,
+          -351.777541
+        ],
+        [
+          -1546.740839,
+          -306.663393
+        ],
+        [
+          -1553.228892,
+          -295.205129
+        ],
+        [
+          -1558.430331,
+          -286.036306
+        ]
+      ]
+    },
+    "w28878447": {
+      "version": 9,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878447/history/9",
+      "tags": {
+        "name": "Calle 41",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n290304120",
+        "n317443832",
+        "n12242533572",
+        "n12242533583",
+        "n12242533585",
+        "n317443833",
+        "n317440938"
+      ],
+      "vertices_xz_m": [
+        [
+          -1055.078382,
+          -258.397116
+        ],
+        [
+          -1126.117064,
+          -298.180296
+        ],
+        [
+          -1156.401975,
+          -315.655254
+        ],
+        [
+          -1171.533435,
+          -323.950329
+        ],
+        [
+          -1205.425264,
+          -342.697199
+        ],
+        [
+          -1234.214624,
+          -358.513141
+        ],
+        [
+          -1337.594601,
+          -418.226621
+        ]
+      ]
+    },
+    "w28878456": {
+      "version": 9,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878456/history/9",
+      "tags": {
+        "name": "Calle 41",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "concrete"
+      },
+      "nodes": [
+        "n317440938",
+        "n12242533600",
+        "n317443963"
+      ],
+      "vertices_xz_m": [
+        [
+          -1337.594601,
+          -418.226621
+        ],
+        [
+          -1353.110945,
+          -427.450745
+        ],
+        [
+          -1447.440638,
+          -481.733716
+        ]
+      ]
+    },
+    "w386989162": {
+      "version": 5,
+      "timestamp_utc": "2025-07-07T23:04:28+00:00",
+      "history_url": "https://www.openstreetmap.org/way/386989162/history/5",
+      "tags": {
+        "name": "Avenida Justo Arosemena",
+        "highway": "tertiary",
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "concrete"
+      },
+      "nodes": [
+        "n317441102",
+        "n317441114",
+        "n317441010",
+        "n317440938",
+        "n4993058165",
+        "n4993058164"
+      ],
+      "vertices_xz_m": [
+        [
+          -1449.211106,
+          -224.188227
+        ],
+        [
+          -1411.81133,
+          -290.106423
+        ],
+        [
+          -1375.478233,
+          -354.166522
+        ],
+        [
+          -1337.594601,
+          -418.226621
+        ],
+        [
+          -1322.562112,
+          -452.833674
+        ],
+        [
+          -1310.630693,
+          -483.846195
+        ]
+      ]
+    },
+    "w1086997954": {
+      "version": 2,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1086997954/history/2",
+      "tags": {
+        "name": "Edificio Tarraco",
+        "building": "apartments",
+        "building:levels": "12"
+      },
+      "nodes": [
+        "n9959509501",
+        "n9959509498",
+        "n14282121391",
+        "n14282121392",
+        "n14282121393",
+        "n14282121394",
+        "n9959509497",
+        "n9959509499",
+        "n14282121396",
+        "n14282121397",
+        "n9959509500",
+        "n14282121395",
+        "n9959509501"
+      ],
+      "vertices_xz_m": [
+        [
+          -1536.14002,
+          -402.333258
+        ],
+        [
+          -1542.133221,
+          -405.319485
+        ],
+        [
+          -1539.197102,
+          -411.137097
+        ],
+        [
+          -1543.8707,
+          -422.020236
+        ],
+        [
+          -1537.008759,
+          -424.929042
+        ],
+        [
+          -1534.490515,
+          -419.078249
+        ],
+        [
+          -1532.687056,
+          -418.768566
+        ],
+        [
+          -1517.731544,
+          -425.681129
+        ],
+        [
+          -1514.487517,
+          -418.768566
+        ],
+        [
+          -1513.024956,
+          -419.454292
+        ],
+        [
+          -1512.376151,
+          -414.244985
+        ],
+        [
+          -1521.459425,
+          -410.794234
+        ],
+        [
+          -1536.14002,
+          -402.333258
+        ]
+      ]
+    },
+    "w1086997955": {
+      "version": 2,
+      "timestamp_utc": "2026-10-23T03:39:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1086997955/history/2",
+      "tags": {
+        "name": "P.H. Torre Habana",
+        "building": "apartments",
+        "building:levels": "16"
+      },
+      "nodes": [
+        "n9959509505",
+        "n9959509502",
+        "n14311392788",
+        "n9959509503",
+        "n14311392787",
+        "n14311392786",
+        "n9959509504",
+        "n9959509505"
+      ],
+      "vertices_xz_m": [
+        [
+          -1488.843213,
+          -439.417773
+        ],
+        [
+          -1507.823517,
+          -449.880628
+        ],
+        [
+          -1517.082739,
+          -465.840352
+        ],
+        [
+          -1510.616679,
+          -477.431337
+        ],
+        [
+          -1481.882302,
+          -461.615394
+        ],
+        [
+          -1484.180612,
+          -457.501036
+        ],
+        [
+          -1480.02386,
+          -455.211596
+        ],
+        [
+          -1488.843213,
+          -439.417773
+        ]
+      ]
+    },
+    "w1315833798": {
+      "version": 3,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1315833798/history/3",
+      "tags": {
+        "name": "P.H. Bonanza Plaza",
+        "building": "yes",
+        "building:levels": "20"
+      },
+      "nodes": [
+        "n12179494311",
+        "n14287644701",
+        "n12179475248",
+        "n12179475244",
+        "n12179475245",
+        "n12179494309",
+        "n12179494308",
+        "n12179494311"
+      ],
+      "vertices_xz_m": [
+        [
+          -1403.948689,
+          -413.072615
+        ],
+        [
+          -1408.105442,
+          -415.572197
+        ],
+        [
+          -1419.596993,
+          -422.4737
+        ],
+        [
+          -1428.295383,
+          -427.694067
+        ],
+        [
+          -1425.810129,
+          -431.775244
+        ],
+        [
+          -1413.152927,
+          -452.579292
+        ],
+        [
+          -1388.806233,
+          -437.95784
+        ],
+        [
+          -1403.948689,
+          -413.072615
+        ]
+      ]
+    },
+    "w1323034165": {
+      "version": 2,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1323034165/history/2",
+      "tags": {
+        "highway": "service"
+      },
+      "nodes": [
+        "n12242533599",
+        "n14287622799",
+        "n12242533598"
+      ],
+      "vertices_xz_m": [
+        [
+          -1472.42514,
+          -438.499785
+        ],
+        [
+          -1460.603687,
+          -432.062806
+        ],
+        [
+          -1458.833219,
+          -431.001037
+        ]
+      ]
+    },
+    "w1323034166": {
+      "version": 1,
+      "timestamp_utc": "2024-10-11T00:21:07+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1323034166/history/1",
+      "tags": {
+        "highway": "service"
+      },
+      "nodes": [
+        "n12242533598",
+        "n12242533593",
+        "n12242533591",
+        "n12242533597",
+        "n12242533589",
+        "n12242533587",
+        "n12242533596",
+        "n12242533588",
+        "n12242533586",
+        "n12242533595",
+        "n12242533594",
+        "n12242533590",
+        "n12242533592",
+        "n12242533598"
+      ],
+      "vertices_xz_m": [
+        [
+          -1458.833219,
+          -431.001037
+        ],
+        [
+          -1460.669668,
+          -427.815728
+        ],
+        [
+          -1461.043555,
+          -425.249785
+        ],
+        [
+          -1459.866909,
+          -423.059885
+        ],
+        [
+          -1442.151225,
+          -412.464309
+        ],
+        [
+          -1438.984175,
+          -412.121446
+        ],
+        [
+          -1436.553905,
+          -413.59244
+        ],
+        [
+          -1432.73805,
+          -419.863516
+        ],
+        [
+          -1432.320175,
+          -422.628541
+        ],
+        [
+          -1433.716756,
+          -424.973282
+        ],
+        [
+          -1451.377456,
+          -435.624159
+        ],
+        [
+          -1454.291582,
+          -435.834301
+        ],
+        [
+          -1456.556902,
+          -434.507089
+        ],
+        [
+          -1458.833219,
+          -431.001037
+        ]
+      ]
+    },
+    "w1323034167": {
+      "version": 2,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1323034167/history/2",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "nodes": [
+        "n12242556001",
+        "n12242533600"
+      ],
+      "vertices_xz_m": [
+        [
+          -1324.255604,
+          -499.263974
+        ],
+        [
+          -1353.110945,
+          -427.450745
+        ]
+      ]
+    },
+    "w1568120377": {
+      "version": 1,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1568120377/history/1",
+      "tags": {
+        "highway": "service"
+      },
+      "nodes": [
+        "n14282189615",
+        "n14282189616",
+        "n14282189617"
+      ],
+      "vertices_xz_m": [
+        [
+          -1567.799519,
+          -377.923617
+        ],
+        [
+          -1549.742938,
+          -412.851413
+        ],
+        [
+          -1544.574489,
+          -418.270862
+        ]
+      ]
+    },
+    "w1568120378": {
+      "version": 1,
+      "timestamp_utc": "2026-10-14T02:02:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1568120378/history/1",
+      "tags": {
+        "highway": "service"
+      },
+      "nodes": [
+        "n14282189618",
+        "n14282189619",
+        "n14282189620",
+        "n14282189621"
+      ],
+      "vertices_xz_m": [
+        [
+          -1560.849605,
+          -374.019402
+        ],
+        [
+          -1552.030251,
+          -391.770862
+        ],
+        [
+          -1548.23639,
+          -395.475996
+        ],
+        [
+          -1512.871002,
+          -408.15087
+        ]
+      ]
+    },
+    "w1568393504": {
+      "version": 1,
+      "timestamp_utc": "2026-10-15T01:26:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1568393504/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "20"
+      },
+      "nodes": [
+        "n14285427416",
+        "n14285427417",
+        "n14285427418",
+        "n14285427419",
+        "n14285427420",
+        "n14285427433",
+        "n14285427434",
+        "n14285427432",
+        "n14285427421",
+        "n14285427436",
+        "n14285427437",
+        "n14285427435",
+        "n14285427422",
+        "n14285427423",
+        "n14285427424",
+        "n14285427425",
+        "n14285427430",
+        "n14285427431",
+        "n14285427426",
+        "n14285427427",
+        "n14285427428",
+        "n14285427429",
+        "n14285427438",
+        "n14285427416"
+      ],
+      "vertices_xz_m": [
+        [
+          -1410.722656,
+          -447.98935
+        ],
+        [
+          -1406.730854,
+          -445.865811
+        ],
+        [
+          -1404.31158,
+          -446.573658
+        ],
+        [
+          -1403.002973,
+          -444.284217
+        ],
+        [
+          -1404.44354,
+          -441.917356
+        ],
+        [
+          -1401.694366,
+          -440.269401
+        ],
+        [
+          -1399.110141,
+          -440.568023
+        ],
+        [
+          -1397.77954,
+          -437.902539
+        ],
+        [
+          -1394.810431,
+          -436.121863
+        ],
+        [
+          -1397.130735,
+          -432.306129
+        ],
+        [
+          -1396.910801,
+          -430.138349
+        ],
+        [
+          -1398.9122,
+          -429.397322
+        ],
+        [
+          -1400.286788,
+          -427.141062
+        ],
+        [
+          -1405.983079,
+          -430.569693
+        ],
+        [
+          -1409.337072,
+          -425.072823
+        ],
+        [
+          -1418.134432,
+          -430.359551
+        ],
+        [
+          -1416.221006,
+          -433.500619
+        ],
+        [
+          -1416.385957,
+          -436.332005
+        ],
+        [
+          -1413.658775,
+          -437.758758
+        ],
+        [
+          -1415.231303,
+          -438.698866
+        ],
+        [
+          -1413.955686,
+          -440.800285
+        ],
+        [
+          -1414.439541,
+          -443.078666
+        ],
+        [
+          -1412.97698,
+          -443.830753
+        ],
+        [
+          -1410.722656,
+          -447.98935
+        ]
+      ]
+    },
+    "w1568393505": {
+      "version": 2,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1568393505/history/2",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "4"
+      },
+      "nodes": [
+        "n12179494308",
+        "n12179494309",
+        "n12179475245",
+        "n12179475244",
+        "n12179475248",
+        "n14287644701",
+        "n12179494311",
+        "n12179494308"
+      ],
+      "vertices_xz_m": [
+        [
+          -1388.806233,
+          -437.95784
+        ],
+        [
+          -1413.152927,
+          -452.579292
+        ],
+        [
+          -1425.810129,
+          -431.775244
+        ],
+        [
+          -1428.295383,
+          -427.694067
+        ],
+        [
+          -1419.596993,
+          -422.4737
+        ],
+        [
+          -1408.105442,
+          -415.572197
+        ],
+        [
+          -1403.948689,
+          -413.072615
+        ],
+        [
+          -1388.806233,
+          -437.95784
+        ]
+      ]
+    },
+    "w1568587192": {
+      "version": 1,
+      "timestamp_utc": "2026-10-15T17:59:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1568587192/history/1",
+      "tags": {
+        "name": "Escuela Americana",
+        "building": "yes",
+        "building:levels": "6"
+      },
+      "nodes": [
+        "n14287622789",
+        "n14287622790",
+        "n14287622791",
+        "n14287622792",
+        "n14287622793",
+        "n14287622789"
+      ],
+      "vertices_xz_m": [
+        [
+          -1374.884411,
+          -431.443441
+        ],
+        [
+          -1354.738457,
+          -420.007297
+        ],
+        [
+          -1361.644384,
+          -408.007089
+        ],
+        [
+          -1381.504424,
+          -408.725995
+        ],
+        [
+          -1386.375962,
+          -411.47996
+        ],
+        [
+          -1374.884411,
+          -431.443441
+        ]
+      ]
+    },
+    "w1570972064": {
+      "version": 1,
+      "timestamp_utc": "2026-10-23T03:39:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1570972064/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "16"
+      },
+      "nodes": [
+        "n14311392776",
+        "n14311392777",
+        "n14311392778",
+        "n14311392779",
+        "n14311392780",
+        "n14311392781",
+        "n14311392782",
+        "n14311392783",
+        "n14311392784",
+        "n14311392785",
+        "n14311392776"
+      ],
+      "vertices_xz_m": [
+        [
+          -1510.517709,
+          -472.199909
+        ],
+        [
+          -1491.680362,
+          -462.090978
+        ],
+        [
+          -1499.158118,
+          -448.354334
+        ],
+        [
+          -1507.350659,
+          -452.745193
+        ],
+        [
+          -1506.250989,
+          -454.769192
+        ],
+        [
+          -1509.517009,
+          -456.527748
+        ],
+        [
+          -1508.626276,
+          -458.164642
+        ],
+        [
+          -1511.331465,
+          -459.613516
+        ],
+        [
+          -1510.088837,
+          -461.891896
+        ],
+        [
+          -1514.762435,
+          -464.402539
+        ],
+        [
+          -1510.517709,
+          -472.199909
+        ]
+      ]
+    },
+    "w1570972065": {
+      "version": 1,
+      "timestamp_utc": "2026-10-23T03:39:24+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1570972065/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "3"
+      },
+      "nodes": [
+        "n9959509503",
+        "n14311392788",
+        "n9959509502",
+        "n9959509505",
+        "n9959509504",
+        "n14311392786",
+        "n14311392787",
+        "n9959509503"
+      ],
+      "vertices_xz_m": [
+        [
+          -1510.616679,
+          -477.431337
+        ],
+        [
+          -1517.082739,
+          -465.840352
+        ],
+        [
+          -1507.823517,
+          -449.880628
+        ],
+        [
+          -1488.843213,
+          -439.417773
+        ],
+        [
+          -1480.02386,
+          -455.211596
+        ],
+        [
+          -1484.180612,
+          -457.501036
+        ],
+        [
+          -1481.882302,
+          -461.615394
+        ],
+        [
+          -1510.616679,
+          -477.431337
+        ]
+      ]
+    }
+  }
+}

@@ -3,11 +3,8 @@
 from itertools import combinations
 from math import isclose
 
-import osmium
-from shapely.geometry import Polygon, box
-
 from calidonia_block import (CALIDONIA, HEIGHT_TAGS, ROOT, CalidoniaBlock,
-                             check_pause, check_report, project, ref, require,
+                             check_report, ref, require,
                              rounded_point, source_record)
 
 
@@ -49,33 +46,7 @@ class Audit(CalidoniaBlock):
     def __init__(self, pbf):
         super().__init__(pbf, BUILDINGS, ROADS, way_tags=("roof:shape", "addr:street"),
                          node_tags=("barrier", "traffic_signals", "crossing"))
-        # Search closed part ways independently of the six selected IDs.
-        # A part can be a subset, cover the whole outline or just touch it.
-        self.matches = {ident: [] for ident in BUILDINGS}
-        region = box(-1400, -350, -1150, -100)
-        require(all(region.covers(self.polygons[ident]) for ident in BUILDINGS),
-                "Search bounds exclude a building")
-        check_pause()
-        # Test ownership against the entire extract, including unselected ways.
-        self.highway_owners = {node: set() for node in JOINS.keys() | GATES.keys()}
-        ways = osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
-        for obj in ways:
-            if "highway" in obj.tags:
-                for node in obj.nodes:
-                    if node.ref in self.highway_owners:
-                        self.highway_owners[node.ref].add(obj.id)
-            if "building:part" not in obj.tags or not obj.is_closed():
-                continue
-            coords = [project(n.location) for n in obj.nodes]
-            if len(coords) < 4:
-                continue
-            shape = Polygon(coords)
-            if not shape.envelope.intersects(region):
-                continue
-            require(shape.is_valid, f"Invalid part near block w{obj.id}")
-            for ident in BUILDINGS:
-                if shape.intersection(self.polygons[ident]).area > 0:
-                    self.matches[ident].append(obj.id)
+        self.scan_context(pbf, BUILDINGS, JOINS.keys() | GATES.keys())
 
     def building(self, ident):
         name, upper, count, lower, base_count = BUILDINGS[ident]

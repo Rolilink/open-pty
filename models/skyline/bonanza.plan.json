@@ -1,0 +1,447 @@
+{
+  "id": "bonanza",
+  "title": "P.H. Bonanza Plaza",
+  "package": "C1",
+  "base": [
+    -1409,
+    -433
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1315833798",
+  "towerFeature": "w1568393504",
+  "podiumFeature": "w1568393505",
+  "features": {
+    "w1315833798": {
+      "v": 3,
+      "date": "2026-10-15",
+      "t": {
+        "building": "yes",
+        "building:levels": "20",
+        "name": "P.H. Bonanza Plaza"
+      },
+      "p": [
+        [
+          -1403.9487,
+          -413.0726
+        ],
+        [
+          -1408.1054,
+          -415.5722
+        ],
+        [
+          -1419.597,
+          -422.4737
+        ],
+        [
+          -1428.2954,
+          -427.6941
+        ],
+        [
+          -1425.8101,
+          -431.7752
+        ],
+        [
+          -1413.1529,
+          -452.5793
+        ],
+        [
+          -1388.8062,
+          -437.9578
+        ],
+        [
+          -1403.9487,
+          -413.0726
+        ]
+      ],
+      "nodes": [
+        12179494311,
+        14287644701,
+        12179475248,
+        12179475244,
+        12179475245,
+        12179494309,
+        12179494308,
+        12179494311
+      ],
+      "url": "https://www.openstreetmap.org/way/1315833798/history/3"
+    },
+    "w1568393504": {
+      "v": 1,
+      "date": "2026-10-15",
+      "t": {
+        "building:levels": "20",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1410.7227,
+          -447.9894
+        ],
+        [
+          -1406.7309,
+          -445.8658
+        ],
+        [
+          -1404.3116,
+          -446.5737
+        ],
+        [
+          -1403.003,
+          -444.2842
+        ],
+        [
+          -1404.4435,
+          -441.9174
+        ],
+        [
+          -1401.6944,
+          -440.2694
+        ],
+        [
+          -1399.1101,
+          -440.568
+        ],
+        [
+          -1397.7795,
+          -437.9025
+        ],
+        [
+          -1394.8104,
+          -436.1219
+        ],
+        [
+          -1397.1307,
+          -432.3061
+        ],
+        [
+          -1396.9108,
+          -430.1383
+        ],
+        [
+          -1398.9122,
+          -429.3973
+        ],
+        [
+          -1400.2868,
+          -427.1411
+        ],
+        [
+          -1405.9831,
+          -430.5697
+        ],
+        [
+          -1409.3371,
+          -425.0728
+        ],
+        [
+          -1418.1344,
+          -430.3596
+        ],
+        [
+          -1416.221,
+          -433.5006
+        ],
+        [
+          -1416.386,
+          -436.332
+        ],
+        [
+          -1413.6588,
+          -437.7588
+        ],
+        [
+          -1415.2313,
+          -438.6989
+        ],
+        [
+          -1413.9557,
+          -440.8003
+        ],
+        [
+          -1414.4395,
+          -443.0787
+        ],
+        [
+          -1412.977,
+          -443.8308
+        ],
+        [
+          -1410.7227,
+          -447.9894
+        ]
+      ],
+      "nodes": [
+        14285427416,
+        14285427417,
+        14285427418,
+        14285427419,
+        14285427420,
+        14285427433,
+        14285427434,
+        14285427432,
+        14285427421,
+        14285427436,
+        14285427437,
+        14285427435,
+        14285427422,
+        14285427423,
+        14285427424,
+        14285427425,
+        14285427430,
+        14285427431,
+        14285427426,
+        14285427427,
+        14285427428,
+        14285427429,
+        14285427438,
+        14285427416
+      ],
+      "url": "https://www.openstreetmap.org/way/1568393504/history/1"
+    },
+    "w1568393505": {
+      "v": 2,
+      "date": "2026-10-15",
+      "t": {
+        "building:levels": "4",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1388.8062,
+          -437.9578
+        ],
+        [
+          -1413.1529,
+          -452.5793
+        ],
+        [
+          -1425.8101,
+          -431.7752
+        ],
+        [
+          -1428.2954,
+          -427.6941
+        ],
+        [
+          -1419.597,
+          -422.4737
+        ],
+        [
+          -1408.1054,
+          -415.5722
+        ],
+        [
+          -1403.9487,
+          -413.0726
+        ],
+        [
+          -1388.8062,
+          -437.9578
+        ]
+      ],
+      "nodes": [
+        12179494308,
+        12179494309,
+        12179475245,
+        12179475244,
+        12179475248,
+        14287644701,
+        12179494311,
+        12179494308
+      ],
+      "url": "https://www.openstreetmap.org/way/1568393505/history/2"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected ways. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Smoothed, resampled DSM. Estimated ground from cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) with triangular interpolation in src/relief.js. Range via plotHeights in scripts/model_checks.mjs. Apron rows at depths 0, 3.2 and 4.4 m along the entrance, in p5 to p6 order.",
+    "rangeM": [
+      10.242629,
+      12.576547
+    ],
+    "samplesXZHeightM": [
+      [
+        -1403.9487,
+        -413.0726,
+        10.242629
+      ],
+      [
+        -1408.1054,
+        -415.5722,
+        10.498994
+      ],
+      [
+        -1419.597,
+        -422.4737,
+        11.207243
+      ],
+      [
+        -1428.2954,
+        -427.6941,
+        11.695225
+      ],
+      [
+        -1425.8101,
+        -431.7752,
+        11.841412
+      ],
+      [
+        -1413.1529,
+        -452.5793,
+        12.576547
+      ],
+      [
+        -1388.8062,
+        -437.9578,
+        11.413699
+      ]
+    ],
+    "anchorM": 11.5,
+    "apronXZHeightM": [
+      [
+        -1403.379944,
+        -446.710115,
+        12.109684
+      ],
+      [
+        -1402.179747,
+        -445.989333,
+        12.036435
+      ],
+      [
+        -1400.97955,
+        -445.26855,
+        11.962466
+      ],
+      [
+        -1399.779353,
+        -444.547767,
+        11.892468
+      ],
+      [
+        -1398.579156,
+        -443.826985,
+        11.840102
+      ],
+      [
+        -1405.027447,
+        -443.966808,
+        12.00291
+      ],
+      [
+        -1403.82725,
+        -443.246026,
+        11.92894
+      ],
+      [
+        -1402.627053,
+        -442.525243,
+        11.854971
+      ],
+      [
+        -1401.426856,
+        -441.80446,
+        11.781002
+      ],
+      [
+        -1400.226659,
+        -441.083678,
+        11.707032
+      ],
+      [
+        -1405.64526,
+        -442.938068,
+        11.962599
+      ],
+      [
+        -1404.445064,
+        -442.217285,
+        11.88863
+      ],
+      [
+        -1403.244867,
+        -441.496503,
+        11.81466
+      ],
+      [
+        -1402.04467,
+        -440.77572,
+        11.740691
+      ],
+      [
+        -1400.844473,
+        -440.054938,
+        11.666722
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 10.2,
+    "foundationDepthM": 2.38,
+    "baseBelowMinimumM": 0.042629,
+    "heightM": 69,
+    "podiumHeightM": 15.1,
+    "levels": 20,
+    "podiumLevels": 4,
+    "firstSlabM": 5.5,
+    "pitchM": 3.2,
+    "roofScreenM": 2.7,
+    "entrance": {
+      "xz": [
+        -1400.97955,
+        -445.26855
+      ],
+      "inwardXZ": [
+        -0.5148447207620428,
+        0.8572834499180852
+      ],
+      "landingM": 12.1,
+      "doorDepthM": 4.4,
+      "rampLengthM": 3.2,
+      "widthM": 5.6,
+      "estimated": true
+    },
+    "estimates": "20 total OSM levels including 4 in the podium. Heights above model base, facade, roof, services and Calle 41 entrance are estimates. No measured or published heights used. No access claim."
+  }
+}

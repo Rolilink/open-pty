@@ -630,3 +630,24 @@ to the grid by 130 m. It affects Vista Balboa and South Beach. The
 [tests](scripts/vista.test.js) compare both surfaces and sample the
 entrance ramps inside each building. All ground and landing elevations
 are estimates. No pad, raw terrain sample or crossing grade changed.
+
+## Checkpoint 38
+
+The [Calle 41 and Avenida Cuba scenes](models/skyline/bonanza.md)
+use the existing processed Copernicus surface at 50 m spacing.
+The range includes intersections of each outline with the terrain
+triangles. All elevations below are metres relative to EGM2008.
+
+| Site | Surface range | Model base | Maximum embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| Bonanza Plaza | 10.243–12.577 | 10.20 | 2.38 | 12.10 |
+| Torre Habana | 14.486–16.971 | 14.44 | 2.54 | 14.86 |
+| Tarraco | 14.688–16.952 | 14.64 | 2.32 | 15.57 |
+| Escuela Americana | 9.526–10.910 | 9.48 | 1.43 | 10.91 |
+
+No pad changes these four ranges. Each level base extends down
+to 4–5 cm below the sampled minimum. The uphill walls meet the
+slope at different heights. The [tests](scripts/bonanza.test.js)
+compare the ungraded and displayed ranges, the landing surfaces
+and the three levels of model detail. Roofs and vegetation can
+affect the elevation grid. These numbers describe the model only.

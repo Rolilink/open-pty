@@ -930,3 +930,17 @@ against a verified open source.
 There are now 59 released scenes. The four Godot blocks include 51
 with detail swaps. Stops 61–68 show this block. The original 768 base
 tiles and the 12 evidence holds are unchanged.
+
+## Checkpoint 38
+
+[Calle 41 and Avenida Cuba](models/skyline/bonanza.md) add Bonanza
+Plaza, Torre Habana, Edificio Tarraco and Escuela Americana to
+[C1](https://github.com/Rolilink/open-pty/issues/18). The two avenues
+have mapped lane counts. Calle 41 changes from asphalt to concrete
+at Avenida Justo Arosemena. Look for the signals at Calle 39 Este and
+the gate off Avenida Cuba. Support positions and doorways are estimates.
+
+This brings the release to 63 scenes. The four Godot blocks include
+55 with detail swaps and 76 camera stops. The 768 base tiles and 12
+earlier evidence holds are unchanged. To contribute, pick a single
+entrance or road feature on #18 and follow the [mapping skill](.agents/skills/map-open-pty/SKILL.md).
