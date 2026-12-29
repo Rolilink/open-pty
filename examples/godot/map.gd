@@ -126,6 +126,18 @@ const VIEWS := [
     ["Hospital Nacional · Vista aérea", Vector3(-1570,75,-370), Vector3(-1502,18,-294), 37.0],
     ["Hospital Nacional · Avenida Cuba", Vector3(-1552,15.268,-314), Vector3(-1529,18,-312), 62.0],
     ["Hospital Nacional · Marquesina", Vector3(-1541,14.92,-318), Vector3(-1526,15.8,-311), 62.0],
+    ["Hospital Maternidad · Vista aérea", Vector3(-1451,91,24), Vector3(-1437,21,95), 39.0],
+    ["Hospital Maternidad · Calle 34 Este", Vector3(-1474,8.762,113), Vector3(-1438,26,93), 62.0],
+    ["Hospital Maternidad · Calle 35 Este", Vector3(-1426,9.628,65), Vector3(-1435,12,77), 62.0],
+    ["Hospital del Niño · Dos alas", Vector3(-1506,82,134), Vector3(-1439,14,158), 37.0],
+    ["Hospital del Niño · Calle 34 Este", Vector3(-1454,8.68,119), Vector3(-1436,17,153), 62.0],
+    ["Hospital del Niño · Entrada", Vector3(-1432,8.788,124), Vector3(-1440.55,9,138.12), 62.0],
+    ["Escuela Panamá · Vista aérea", Vector3(-1585,68,272), Vector3(-1522,11,239), 33.0],
+    ["Escuela Panamá · Calle 33", Vector3(-1557,8.125,246), Vector3(-1524,11,245), 62.0],
+    ["Escuela Panamá · Galería", Vector3(-1535,8.12,260), Vector3(-1526,11,244), 62.0],
+    ["Hotel Innfiniti · Vista aérea", Vector3(-1554,98,254), Vector3(-1619,36,237), 39.0],
+    ["Hotel Innfiniti · Calle 33", Vector3(-1572,8.1388,235), Vector3(-1619,29,234), 62.0],
+    ["Hotel Innfiniti · Entrada", Vector3(-1607,10.0452,209), Vector3(-1613,15,225), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

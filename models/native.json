@@ -2103,5 +2103,127 @@
       "https://www.openstreetmap.org/way/1569293684/history/1",
       "https://commons.wikimedia.org/w/index.php?title=File:Hospital_Nacional_(Ciudad_de_Panam%C3%A1).jpg&oldid=1200575837"
     ]
+  },
+  {
+    "id": "maternidad",
+    "name": "Hospital Maternidad",
+    "native": "models/skyline/maternidad.blend",
+    "export": "models/skyline/maternidad.glb",
+    "generator": "models/skyline/maternidad.py",
+    "exportOnlyInSource": [],
+    "lat": 8.969141056590809,
+    "lon": -79.53306755663063,
+    "x": -1437,
+    "z": 95,
+    "groundM": 6.62,
+    "heightM": 33,
+    "heightBasis": "Model estimate",
+    "modelNote": "Nine levels with a flat roof. A covered footway ends at the footprint, with no entrance tag there. Entrance, upper details and height are estimates.",
+    "replaces": [
+      "w146800483"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.75,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146800483/history/4"
+    ]
+  },
+  {
+    "id": "nino",
+    "name": "Hospital del Niño",
+    "native": "models/skyline/nino.blend",
+    "export": "models/skyline/nino.glb",
+    "generator": "models/skyline/nino.py",
+    "exportOnlyInSource": [],
+    "lat": 8.96854431695916,
+    "lon": -79.53309483754217,
+    "x": -1440,
+    "z": 161,
+    "groundM": 6.11,
+    "heightM": 18.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels and one level on adjoining parts. Virpana’s CC0 hospital photograph informed the palette, grid and portal. Exact wing, side, heights and door location remain uncertain.",
+    "replaces": [
+      "w146800484"
+    ],
+    "coveredParts": [
+      "w1583849108",
+      "w1583849109"
+    ],
+    "foundationDepthM": 0.53,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146800484/history/4",
+      "https://www.openstreetmap.org/way/1583849108/history/1",
+      "https://www.openstreetmap.org/way/1583849109/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Fachada_del_Hospital_del_Ni%C3%B1o_2025.jpg&oldid=1099692828",
+      "https://commons.wikimedia.org/w/index.php?title=File:Hospital_del_Ni%C3%B1o_2025.jpg&oldid=1101298829",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(789995120082570%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H28M19S397.jpg&oldid=1316633376",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1068814945401414%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H28M49S431.jpg&oldid=1316635743",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(775144575012258%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M16S421.jpg&oldid=1316633192",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(714753634926443%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M32S404.jpg&oldid=1316632670",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1845255203038397%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M39S356.jpg&oldid=1316630317",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(999406842224248%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M00S371.jpg&oldid=1316633645"
+    ]
+  },
+  {
+    "id": "escuelapanama",
+    "name": "Escuela Panamá",
+    "native": "models/skyline/escuelapanama.blend",
+    "export": "models/skyline/escuelapanama.glb",
+    "generator": "models/skyline/escuelapanama.py",
+    "exportOnlyInSource": [],
+    "lat": 8.967839079212666,
+    "lon": -79.53384960942827,
+    "x": -1523,
+    "z": 239,
+    "groundM": 6.03,
+    "heightM": 7.95,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two levels on the Calle 33 outline. Estimated height, gallery, roof, finishes and entrance.",
+    "replaces": [
+      "w146800482"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.09,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146800482/history/4"
+    ]
+  },
+  {
+    "id": "innfiniti",
+    "name": "Hotel Innfiniti",
+    "native": "models/skyline/innfiniti.blend",
+    "export": "models/skyline/innfiniti.glb",
+    "generator": "models/skyline/innfiniti.py",
+    "exportOnlyInSource": [],
+    "lat": 8.967857162231807,
+    "lon": -79.53472259859775,
+    "x": -1619,
+    "z": 237,
+    "groundM": 6.64,
+    "heightM": 53.55,
+    "heightBasis": "Model estimate",
+    "modelNote": "Fifteen levels on the tall part and three on the remaining strip. Three neighbouring walls meet the low wing. Estimated height, balcony details, finishes and entrance.",
+    "replaces": [
+      "w1572284574"
+    ],
+    "coveredParts": [
+      "w1572284575",
+      "w1572284576"
+    ],
+    "foundationDepthM": 1.38,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1572284574/history/2",
+      "https://www.openstreetmap.org/way/1572284575/history/1",
+      "https://www.openstreetmap.org/way/1572284576/history/2"
+    ]
   }
 ]

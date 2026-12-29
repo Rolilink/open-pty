@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calles 33 and 34** connect four new stops in Calidonia. Look under
+the bridge from `/#street-nino`, then visit the school gallery and the
+hotel balconies. The [block guide](models/skyline/nino.md) shows which
+details come from open sources and [how to help identify the entrance](models/skyline/nino.md#help-with-one-detail).
+
 **Hospital Nacional** now has a recessed canopy and paired windows
 based on an openly licensed view. Start at `/#street-nacional-detail`
 or follow the [medical buildings tour](models/skyline/nacional.md) from

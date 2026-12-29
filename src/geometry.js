@@ -3,6 +3,7 @@ import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
 import {localRoad} from './centenario.js'
+import {hospitalLink} from './hospital_link.js'
 import * as T from 'three'
 import {viaduct,platform,platformIds,roadClearance} from './metro.js'
 
@@ -324,6 +325,11 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       const y=elevation(px,pz)
       low=Math.min(y,low)
       high=Math.max(y,high)
+    }
+    if(ref==='w913228418') {
+      const link=hospitalLink(blocks,rings[0],(low+high)/2)
+      blocks.records.push({end:blocks.position.length/9,ref,source,...link})
+      continue
     }
     // The child shells share a datum, with no generic parent behind them.
     // Each exposed edge runs from the roof next door or the local ground.

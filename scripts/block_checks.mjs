@@ -129,7 +129,8 @@ export function checkOutlines({sites,buildings,all,district},owners){
       assert.equal(owned.length,key===outer?0:1)
       const r=objects[key]
       assert.equal(r.tags.height,undefined)
-      assert.equal(r.tags['roof:shape'],undefined)
+      assert.equal(f.t['roof:shape'],r.tags['roof:shape'])
+      assert.ok([undefined,'flat'].includes(r.tags['roof:shape']))
       assert.equal(f.t['building:levels'],r.tags['building:levels'])
       assert.equal(f.v,r.version)
       assert.equal(f.date,r.timestamp_utc.slice(0,10))
