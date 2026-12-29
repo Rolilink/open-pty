@@ -262,3 +262,30 @@ was available. The depicted subjects, individual permissions and dates
 of capture have not been independently verified from the originals.
 No Mapillary view supplied any model detail. See the six separately
 checked [Commons sources](SOURCES.md#checkpoint-35).
+
+## Calle 42 in Calidonia
+
+The 50 m San Felipe control returned the known image among 543 distinct
+IDs across 18 sequences at 08:52 UTC on 29 December 2026. All three
+85 m searches below used the projected centres of the main outlines.
+Areas overlap. Candidate counts include panoramas and other images
+whose recorded heading could face the target.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Panorama lead |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Marina Terraces w146645041 | 951 | 40 | 351 | 27 | [8 Jan 2024](https://www.mapillary.com/app/?pKey=455424130409667) |
+| Nuovo w1319747677 | 613 | 24 | 217 | 17 | [8 Jan 2024](https://www.mapillary.com/app/?pKey=1542438106319502) |
+| Aquazul w146802051 | 605 | 24 | 209 | 17 | [8 Jan 2024](https://www.mapillary.com/app/?pKey=466892652535939) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9736983 -79.5296734 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9738035 -79.5302025 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9738924 -79.5306071 --radius 85 --facing --examples 3
+```
+
+Separate requests for the three example IDs and the control returned
+HTTP 400, code 100, subcode 33. The response does not establish the
+cause. Metadata leads alone cannot confirm what is visible or whether
+an individual image is cleared for use. No Mapillary imagery informed
+these models. See [the footprint audit](models/skyline/calle42.md)
+for the evidence used.

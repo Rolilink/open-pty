@@ -901,3 +901,18 @@ or an openly licensed view showing the levels of Casa Porras would help.
 Five new Blender scenes bring the released total to 52. The four Godot
 context blocks show 44 of them, with stops 45–54 in this area. The 768
 base tiles and 12 evidence holds are unchanged.
+
+## Checkpoint 36
+
+Three more [Calidonia high-rises](models/skyline/calle42.md) now have
+their own tower and podium outlines. Compare Marina Terraces, Nuovo
+and Aquazul along Calle 42. The [audit](models/skyline/calle42-audit.json)
+includes the two side-road junctions and a separate parking aisle.
+These buildings bring the released total to 55. The four Godot blocks
+include 47 of them. Stops 55–60 cover the additions. The 768 base tiles
+and 12 evidence holds are unchanged.
+
+[C1](https://github.com/Rolilink/open-pty/issues/18) remains open for
+source checks and additional blocks. An individual open image showing
+a named tower, street edge or entrance would improve the estimates.
+Check existing claims before choosing a frontage.

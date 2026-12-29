@@ -250,3 +250,23 @@ mapped crossing approaches and the evidence for their markings.
 | 49–50 | `/#C1-artes` | `/#street-artes` | The clock gable and split stair |
 | 51–52 | `/#C1-porras` | `/#street-porras` | The two stone piers across the plaza |
 | 53–54 | `/#C1-glorieta` | `/#street-glorieta` | A sienna tiled cone between the palaces |
+
+## Calle 42 · checkpoint 36
+
+Three distinct upper footprints occupy the Calidonia side of this
+block. Use the [scene guide](models/skyline/calle42.md) for floor
+counts and the [elevation record](TERRAIN.md#checkpoint-36) for the
+existing pad effect.
+
+| Above | Street | Subject | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-marina` | `/#street-marina` | Marina Terraces and its diagonal tower edge | 55–56 |
+| `/#C1-nuovo` | `/#street-nuovo` | Nuovo and its recessed podium entrance | 57–58 |
+| `/#C1-aquazul` | `/#street-aquazul` | Aquazul and its chamfered street corner | 59–60 |
+
+Calle 42 w265048833 is tagged as asphalt with two lanes and one-way
+traffic. The display retains its 10 m width. The estimated lane
+divider leaves a gap at the service road and Calle República de
+Bolivia. The side streets and the rear parking aisle retain their
+centre lines without added stripes. Their displayed widths are
+estimates. No pedestrian crossing, entrance path or route is inferred.

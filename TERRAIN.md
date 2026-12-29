@@ -587,3 +587,25 @@ its 18.083 m landing are estimates. The end of the path tucks beneath
 the landing. The [tests](scripts/exposicion.test.js) check the depth
 on every footprint and the path surface at each detail level. No
 height samples, water levels, terrain pads or bridge decks changed.
+
+## Checkpoint 36
+
+The [three Calle 42 buildings](models/skyline/calle42.md) use the
+unchanged Copernicus-derived 50 m grid. Heights below are metres
+relative to EGM2008. The ranges are estimates over the full rings
+including terrain triangle intersections. This surface can retain
+effects from structures and vegetation.
+
+| Building | Before pads | Displayed ground | Base | Maximum embedment rounded up |
+| --- | ---: | ---: | ---: | ---: |
+| Marina Terraces | 7.167–7.426 | 6.750–6.754 | 6.71 | 0.05 |
+| Nuovo | 7.567–8.443 | 6.750–8.403 | 6.71 | 1.70 |
+| Aquazul | 7.985–8.899 | 7.985–8.899 | 7.94 | 0.96 |
+
+The existing White Tower plateau targets 6.75 m within 82 m of its
+origin and blends to the grid by 110 m. It influences Marina Terraces
+and the eastern part of Nuovo. The [grade checks](scripts/calle42.test.js)
+compare the underlying and displayed surfaces. All three bases extend
+a few centimetres below their respective minima. No terrain samples,
+pads or bridge levels changed. The estimated threshold levels and
+street rendering offsets are separate from the terrain.
