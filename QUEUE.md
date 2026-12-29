@@ -1026,3 +1026,17 @@ sites remain on evidence hold.
 
 [Help identify the hospital entrance](models/skyline/nino.md#help-with-one-detail)
 with a licensed view that includes a fixed corner or the bridge.
+
+## Checkpoint 45
+
+[Avenida Ecuador and Avenida México](models/skyline/ecuadoroeste.md)
+add three residences and a planted strip to
+[C1](https://github.com/Rolilink/open-pty/issues/18). The road layer
+now includes 15 mapped trees and both México carriageways. The
+package has 87 verified scenes, 79 detail swaps, 145 camera positions,
+four terrain blocks and 768 base tiles. Twelve earlier sites remain
+on evidence hold.
+
+[Verify a frontage](models/skyline/ecuadoroeste.md#check-a-frontage)
+with an open photograph showing a street corner and a clearly
+identifiable building. A short research PR can stand alone.

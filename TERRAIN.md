@@ -775,3 +775,23 @@ than a metre above the displayed ground. The [checks](scripts/calle34.test.js)
 sample the actual ground triangles and the approach to every door in
 each detail tier. The existing grid, terrain adjustments and credit
 are unchanged. Heights and access features are estimates.
+
+## Checkpoint 45
+
+The [three residences](models/skyline/ecuadoroeste.md) use the displayed
+surface in `-1_0`. All values are metres. Elevations use EGM2008. Depth
+includes the buried portion of the foundation at the high end.
+
+| Building | Raw grid range | Displayed range | Base | Depth | Estimated landing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Las Dunas | 7.803–8.090 | 7.338–8.068 | 7.29 | 0.78 | 8.07 |
+| Turístico Cancún | 7.999–8.207 | 7.897–8.207 | 7.85 | 0.36 | 8.25 |
+| Residencial México | 7.843–8.325 | 7.843–8.325 | 7.80 | 0.53 | 8.33 |
+
+The [Ecuador median](models/skyline/ecuadoroeste.py) uses a local base
+of 6.88 m. Raised turf sits about 0.54 m above displayed ground and the
+pavement about 0.425 m above it. The generator intersects the top and
+bottom faces with the terrain triangles to verify contact. The lowest
+palm foliage clears the highest nominal pavement in this plot by more
+than 7.36 m in all three meshes. These model estimates cannot establish
+clearance for travel. The DEM and grade adjustments are unchanged.

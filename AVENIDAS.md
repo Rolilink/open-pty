@@ -537,3 +537,45 @@ gate n14431702380 has no access tag. Two points on Calle 34 Este,
 n3835739959 and n3835739960, have private access tags. No route-wide
 access conclusion follows. The gate hardware and parked positions
 are illustrative.
+
+## Avenida Ecuador oeste · checkpoint 45
+
+| Aerial | Street | Detail | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-dunas` | `/#street-dunas` | `/#street-dunas-detail` | 134–136 |
+| `/#C1-cancun` | `/#street-cancun` | `/#street-cancun-detail` | 137–139 |
+| `/#C1-mexico` | `/#street-mexico` | `/#street-mexico-detail` | 140–142 |
+| `/#C1-ecuadoroeste` | `/#street-ecuadoroeste` | `/#street-ecuadoroeste-detail` | 143–145 |
+
+The [block audit](models/skyline/ecuadoroeste-audit.json) has ten
+street ways, 50 junctions, one additional gate node and 29 adjoining
+ways. Their records include only selected tags. Two private access
+nodes on Calle 34 and a permissive gate retain their separate tags.
+
+The [road layer](src/west.js) restores three omitted vertices on each
+side of Avenida México. Way w384052614 has two one-way asphalt lanes.
+Way w380231546 is also one-way. Its lane count and paving are unknown,
+so the model leaves its surface unstriped. Widths of 7 m for pavement
+and 9 m including verges are estimates. The [street tests](scripts/ecuador_roads.test.js)
+check dash setbacks and grades on adjoining roads.
+
+### Tree positions
+
+Eight of [fifteen trees](src/mexico_trees.js) stand in the gap between
+the México carriageways. Two estimated planting beds sit there. The
+[intersection tests](scripts/ecuador_trees.test.js) check that all eight
+trunks meet soil and that the beds clear the pavement. Three trunk
+positions in the display differ from the source. Preserve the original
+points when updating the artwork.
+
+| Node | Original X, Z | Display X, Z | Offset | Reason |
+| --- | --- | --- | ---: | --- |
+| n6545724538 | −1544.9814, 254.0947 | −1546.0128, 255.9354 | 2.11 m | Calle 33 verge |
+| n6545724549 | −1498.0914, 113.8416 | −1498.2492, 113.7550 | 0.18 m | México lane edge |
+| n6545724550 | −1493.4178, 105.5244 | −1493.6282, 105.4089 | 0.24 m | México lane edge |
+
+The first node is 2.67 m from the Calle 33 axis. A 7 m road places
+that point about 0.83 m inside the displayed asphalt. More accurate
+width measurements could change the offset. The four palms and six
+hedge groups [on Avenida Ecuador](models/skyline/ecuadoroeste.md)
+are separate landscape estimates.

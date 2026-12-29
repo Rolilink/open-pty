@@ -1134,3 +1134,30 @@ No pictures or textures from these sources are distributed.
 The [terrain notes](TERRAIN.md#checkpoint-44) explain the displayed
 elevations. [Scope and credits](models/skyline/nino.md#credits) cover
 the original work and the separate upstream terms.
+
+## Checkpoint 45
+
+### Avenida Ecuador and Avenida México in Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [26 December 2026 Geofabrik extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies outlines, levels, contacts, tree points, roads and junctions.
+Retain attribution and offer publicly used derivative databases or
+qualifying changes under ODbL. The [audit](models/skyline/ecuadoroeste-audit.json)
+contains the selected records. The fifteen tree points remain distinct
+from [their rendering positions](AVENIDAS.md#tree-positions).
+
+See [Las Dunas](models/skyline/dunas.sources.json),
+[Turístico Cancún](models/skyline/cancun.sources.json) and
+[Residencial México](models/skyline/mexico.sources.json) for building
+records. [The median register](models/skyline/ecuadoroeste.sources.json)
+also covers shared street context and individual image credits.
+[Six Mapillary photographs](MAPILLARY.md#palms-and-hedges) by
+[edward](https://www.mapillary.com/app/user/edward), 27 August 2025,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/),
+informed planting and kerb choices. No photographs were embedded.
+The three façades, heights and door positions are estimates.
+
+[Terrain](TERRAIN.md#checkpoint-45) and [original contribution credits](models/skyline/ecuadoroeste.md#credits)
+apply to this pass.

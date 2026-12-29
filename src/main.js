@@ -317,6 +317,18 @@ const avenueViews=[
   ['C1-innfiniti','Hotel Innfiniti · Vista aérea',-1619,237,91.4221,75.3432,42.701,36],
   ['street-innfiniti','Hotel Innfiniti · Calle 33',-1619,234,51.4314,88.7811,-23.9295],
   ['street-innfiniti-detail','Hotel Innfiniti · Entrada',-1613,225,17.7919,159.444,-16.1699],
+  ['C1-dunas','Residencial Las Dunas · Vista aérea',-1592,198,83.9985,18.1048,31.8614,15],
+  ['street-dunas','Residencial Las Dunas · Calle 33',-1600,212,26.5553,9.0903,-17.559],
+  ['street-dunas-detail','Residencial Las Dunas · Acceso',-1602,210,15.7811,-31.6075,-14.7024],
+  ['C1-cancun','Residencial Turístico Cancún · Vista aérea',-1602,195,84.0047,-62.4479,43.9388,14],
+  ['street-cancun','Residencial Turístico Cancún · Calle 33',-1608,207,21.4402,-58.5704,-10.2958],
+  ['street-cancun-detail','Residencial Turístico Cancún · Galería',-1607.5,201.5,13.0926,-25.56,-13.1833],
+  ['C1-mexico','Residencial México · Vista aérea',-1590,165,84.0008,-142.2224,44.0741,16],
+  ['street-mexico','Residencial México · Avenida Ecuador',-1590,165,37.7809,152.7447,-10.7206],
+  ['street-mexico-detail','Residencial México · Acceso',-1591,163,22.0265,152.2415,-12.8962],
+  ['C1-ecuadoroeste','Avenida Ecuador · Isleta oeste',-1563.35,148.515,83.0185,148.0693,40.5761,14],
+  ['street-ecuadoroeste','Avenida Ecuador · Palmeras',-1554.45,153.52,18.6061,88.5097,-7.2765],
+  ['street-ecuadoroeste-detail','Avenida Ecuador · Setos',-1554.45,153.52,23.7053,48.4236,-10.2539],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -682,7 +694,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -1039,7 +1051,7 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa'||m.id==='porras')) return details(m.name,[
+    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='ecuadoroeste'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa'||m.id==='porras')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef
