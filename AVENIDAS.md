@@ -174,3 +174,15 @@ links to the open evidence, GLBs and model estimates.
 | `#C1-atalaya` | `#street-atalaya` | Atalaya and the lower wing |
 | `#C1-ecuador` | `#street-ecuador` | Palm median from the south walk |
 | `#C1-balboasur` | `#street-balboasur` | Balboa sidewalk near Calle 33 |
+
+## Calidonia Oeste · checkpoint 29
+
+Start at `#C1-calidonia-oeste` for the section from Calle 27 Este
+to the service road near Avenida Haití. The [model guide](models/skyline/oeste.md)
+lists the geometry, source records, placements and limits.
+
+| Exterior | Pedestrian view | Subject |
+| --- | --- | --- |
+| `#C1-officecenter` | `#street-officecenter` | Balboa Office Center and the entrance steps |
+| `#C1-sands` | `#street-sands` | The Sands apartment wings and mall gallery |
+| `#C1-balboaoeste` | `#street-balboaoeste` | Inland walk near Calles 25 and 26 Este |

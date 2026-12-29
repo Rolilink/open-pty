@@ -25,6 +25,12 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calidonia Oeste** opens at `/#C1-calidonia-oeste`. Walk beside
+[Balboa Office Center and The Sands](models/skyline/oeste.md) with
+`/#street-officecenter` and `/#street-sands`. Use `/#street-balboaoeste`
+for the sidewalk near Calle 25 Este. Both towers use estimated heights
+from mapped levels. See the [photo credits and limits](SOURCES.md#checkpoint-29).
+
 **Calidonia Sur** opens at `/#C1-calidonia-sur`. See the palm median
 from `/#street-ecuador` and the Balboa frontage from `/#street-balboasur`.
 Compare [Destiny, the café, Element and Atalaya](models/skyline/sur.md)
@@ -133,7 +139,7 @@ npm run godot
 ```
 
 Open the printed project file in Godot 4.7 and press F5. Use the arrows
-for six viewpoints and Space to compare detail levels. The sample adds
+for eleven viewpoints and Space to compare detail levels. The sample adds
 terrain, roads and building context for two adjacent blocks of Calidonia
 and Avenida Balboa to the detailed model library. Other blocks have their
 surrounding streets in the web viewer only. The cut edges and simplified
@@ -309,7 +315,8 @@ The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
 `models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`,
-`models/skyline/cinta.plan.json`, `models/skyline/cinta.grades.json`, `models/lake.json`,
+`models/skyline/cinta.plan.json`, `models/skyline/cinta.grades.json`,
+`models/skyline/oeste.plan.json`, `models/skyline/balboaoeste.plan.json`, `models/lake.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

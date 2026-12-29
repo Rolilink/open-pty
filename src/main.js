@@ -221,6 +221,13 @@ const avenueViews=[
   ['C1-ramp','Urracá · Park approach',-895,-522,42,42,8,8.7],
   ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
   ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
+  ['C1-calidonia-oeste','Calidonia · Calle 27 Este a Avenida Haití',-1784,820,425,62,36,53],
+  ['C1-officecenter','Balboa Office Center · Calle 27 Este',-1732,691,248,29,22,69],
+  ['street-officecenter','Balboa Office Center · Acceso',-1716.7491,699.3835,16.8078,106.0254,-6.1],
+  ['C1-sands','The Sands · Avenida Haití',-1859,920,260,47,22,61],
+  ['street-sands','The Sands · Galería',-1846.809,930.2324,20.1583,114.1014,-5.2],
+  ['C1-balboaoeste','Avenida Balboa · Calidonia oeste',-1750.5229,783.7658,118,72,54,4.94],
+  ['street-balboaoeste','Balboa · Calles 25 y 26 Este',-1746.2282,775.856,22.0537,-29.1361,4],
   ['C1-calidonia-sur','Calidonia · Avenida Ecuador',-1487,312,395,66,44,53],
   ['C1-destiny','Destiny Tower · Calidonia',-1432.632,250.499,313,77,18,94],
   ['street-destiny','Destiny · Entrada',-1423.02,260.254,17,77,-6.4],
@@ -557,7 +564,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -907,7 +914,7 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur')) return details(m.name,[
+    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef

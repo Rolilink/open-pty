@@ -711,5 +711,105 @@
       "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1133897431414147%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M30S403.jpg&oldid=1316631934",
       "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1484397109574722%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M26S377.jpg&oldid=1316631774"
     ]
+  },
+  {
+    "id": "officecenter",
+    "name": "Balboa Office Center",
+    "native": "models/skyline/officecenter.blend",
+    "export": "models/skyline/officecenter.glb",
+    "generator": "models/skyline/officecenter.py",
+    "exportOnlyInSource": [],
+    "lat": 8.963806276615944,
+    "lon": -79.53584065219566,
+    "x": -1741.949,
+    "z": 685.032,
+    "groundM": 3.27,
+    "foundationDepthM": 0.78,
+    "heightM": 128,
+    "heightBasis": "Model estimate",
+    "modelNote": "40 mapped levels and two lower ten-level sections. Materials, roof details and entrance are estimates.",
+    "coveredParts": [
+      "w1328644311",
+      "w1328644312",
+      "w1328644313"
+    ],
+    "replaces": [
+      "w383708460"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/383708460/history/4",
+      "https://www.openstreetmap.org/way/1328644311/history/1",
+      "https://www.openstreetmap.org/way/1328644312/history/1",
+      "https://www.openstreetmap.org/way/1328644313/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mercado_de_Mariscos_de_la_Ciudad_de_Panam%C3%A1.jpg&oldid=1285449685",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
+    ]
+  },
+  {
+    "id": "sands",
+    "name": "The Sands Apartments & Mall",
+    "native": "models/skyline/sands.blend",
+    "export": "models/skyline/sands.glb",
+    "generator": "models/skyline/sands.py",
+    "exportOnlyInSource": [],
+    "lat": 8.961649939873961,
+    "lon": -79.53689547773422,
+    "x": -1857.945,
+    "z": 923.525,
+    "groundM": 4.44,
+    "foundationDepthM": 0.38,
+    "heightM": 121.6,
+    "heightBasis": "Model estimate",
+    "modelNote": "38 levels in total including an eight-level podium. Corner balcony depths, terrace and mall finishes are estimates.",
+    "coveredParts": [
+      "w1285239578",
+      "w1309931598"
+    ],
+    "replaces": [
+      "w1285239577"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1285239577/history/3",
+      "https://www.openstreetmap.org/way/1285239578/history/4",
+      "https://www.openstreetmap.org/way/1309931598/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mercado_de_Mariscos_de_la_Ciudad_de_Panam%C3%A1.jpg&oldid=1285449685"
+    ]
+  },
+  {
+    "id": "balboaoeste",
+    "name": "Avenida Balboa · Calle 27 Este a Avenida Haití",
+    "native": "models/skyline/balboaoeste.blend",
+    "export": "models/skyline/balboaoeste.glb",
+    "generator": "models/skyline/balboaoeste.py",
+    "exportOnlyInSource": [],
+    "lat": 8.962468422527825,
+    "lon": -79.53617758054689,
+    "x": -1779,
+    "z": 833,
+    "groundM": 3.15734,
+    "heightM": 5.92098,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "featureRef": "w265170931 · w300746748",
+    "modelNote": "Four sidewalk sections beside the mapped avenue. Both entrance connections, kerbs, tactile paving, lamps, drainage and planting are estimates.",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/265170931/history/28",
+      "https://www.openstreetmap.org/way/28878268/history/18",
+      "https://www.openstreetmap.org/way/28878300/history/19",
+      "https://www.openstreetmap.org/way/28878302/history/25",
+      "https://www.openstreetmap.org/way/563396145/history/6",
+      "https://www.openstreetmap.org/way/1590484269/history/1",
+      "https://www.openstreetmap.org/way/384052610/history/3",
+      "https://www.openstreetmap.org/way/300746748/history/2",
+      "https://www.openstreetmap.org/node/3048489220/history/6",
+      "https://www.openstreetmap.org/node/6545724489/history/1"
+    ]
   }
 ]

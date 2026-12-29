@@ -11,6 +11,11 @@ const VIEWS := [
     ["Café Boulevard Balboa", Vector3(-1438.25,8.12,291.99), Vector3(-1442.97,7.69,280.52), 59.0],
     ["Cinta Costera", Vector3(-1010,240,38), Vector3(-1315,25,4), 52.0],
     ["Avenida Balboa", Vector3(-468,328,55), Vector3(-1090,84,-455), 48.0],
+    ["Calidonia Oeste", Vector3(-1480.414,302.809,981.419), Vector3(-1784,53,820), 43.0],
+    ["Balboa Office Center", Vector3(-1700.686,5.317,694.77), Vector3(-1716.749,7.103,699.384), 62.0],
+    ["Calle 25 Este", Vector3(-1756.94,6.423,795.072), Vector3(-1746.228,4.884,775.856), 62.0],
+    ["The Sands", Vector3(-1682.694,158.398,1084.408), Vector3(-1859,61,920), 43.0],
+    ["Galería de The Sands", Vector3(-1828.484,6.622,922.035), Vector3(-1846.809,8.449,930.232), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

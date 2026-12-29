@@ -792,3 +792,22 @@ is unresolved. Future detailed replacements need their own source records.
 
 Continue on the Calle 27 Este block, verifying the separate tower and
 podium outlines of Balboa Office Center and The Sands before modelling.
+
+## Checkpoint 29
+
+[Calidonia Oeste](models/skyline/oeste.md) adds Balboa Office Center,
+The Sands Apartments & Mall and four sections of inland pavement along
+Avenida Balboa. Two short model paths lead to the entrances. The
+streets remain open between sections. Start with `/#C1-calidonia-oeste`
+or one of the [street views](AVENIDAS.md#calidonia-oeste--checkpoint-29).
+
+The catalogue now includes 36 scenes in seven 2 km cells. The Godot
+sample has 11 detailed scenes in its northern cell and 17 in its
+southern cell. It offers eleven camera positions. The other eight
+released scenes are outside these two cells. Twelve earlier native
+models remain on evidence hold. The 768 ordinary map tiles are unchanged.
+
+Continue checking the southwestern end of Avenida Balboa toward the
+seafood market. Confirm the administrative boundary, mapped upper parts,
+road crossings and open visual records before picking the next sites.
+The blocks away from the waterfront still need individual work.

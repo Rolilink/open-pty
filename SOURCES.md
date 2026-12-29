@@ -576,3 +576,59 @@ database is available in this repository under the same licence.
 Keep the full Copernicus and ESA WorldCover notices in the sample, viewer
 and exported data. The clearance check validates record structure and the
 release selection. Review the linked evidence when adding a scene.
+
+## Checkpoint 29
+
+### Calidonia Oeste
+
+Plan © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), Geofabrik Panama,
+26 December 2026. The 21:21:21 UTC [extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+has SHA-256 `1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55`.
+The mapped features in the [tower plan](models/skyline/oeste.plan.json)
+and [street plan](models/skyline/balboaoeste.plan.json) are adapted OSM
+data available under ODbL 1.0. We compared their versions, tags and
+projected coordinates with that extract. The pavement also uses
+Copernicus WorldDEM-30. Its separate terms, product notices, grid
+hash and processing details are in the street plan's `terrain` entry.
+The [Blender guide](models/skyline/oeste.md) covers placement and rebuilding.
+
+The [office](models/skyline/officecenter.sources.json) uses w383708460
+v4 and the three parts w1328644311–13 v1. The [apartment and mall](models/skyline/sands.sources.json)
+use w1285239577 v3, w1285239578 v4 and w1309931598 v1. Their heights
+are estimates from the mapped level counts. The [street register](models/skyline/balboaoeste.sources.json)
+lists the avenue, side streets, service road, footway, crossing, tree,
+lot edges and building outlines that constrain the paving. Road widths,
+kerbs, furniture and entrance paths are illustrative. The
+[grade notes](TERRAIN.md#checkpoint-29) cover the existing relief.
+
+#### Visual references
+
+Virpana, [Mercado de Mariscos de la Ciudad de Panamá](https://commons.wikimedia.org/w/index.php?title=File:Mercado_de_Mariscos_de_la_Ciudad_de_Panam%C3%A1.jpg&oldid=1285449685),
+26 October 2025, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The author uploaded this as their own work. The view from the market
+shows a light façade with paired openings, corner balconies and a dark
+roof band, then a slimmer building with a pale core and darker glass.
+The relative order of the outlines toward Rivage and Destiny supports
+this identification. The exact camera position is unknown.
+
+RB Photo (\*rb-photo\*), [Panama City, Panama 202501125029](https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583),
+20 January 2025, [Flickr original](https://www.flickr.com/photos/romanboed/54300357101/),
+[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+The Commons file description gives the capture time as 20 January 2025
+at 12:50:29. The upload and successful Flickr review were on 13 July 2025.
+This second angle supports the office's pale wall, recessed glazing
+and low roof offsets.
+
+The downloaded originals matched the SHA-1 values at Commons. The site
+registers also record SHA-256 digests and licence terms. Both skyline
+identifications are probable. Neither photograph establishes dimensions
+or the design of the hidden street frontage. Private inspection crops
+were used for comparison. No photograph was traced, embedded or distributed.
+
+On 29 December 2026 UTC, Mapillary's coverage layer returned 1,327
+distinct capture IDs within 85 m of the office origin and 872 within
+85 m of The Sands. The [coverage tool](MAPILLARY.md) locates potential
+references. The sampled Graph lookups did not return image metadata.
+No Mapillary photograph informed these three scenes. The two verified
+photographs used in [Calidonia Sur](#checkpoint-27) have their own credits.
