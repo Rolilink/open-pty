@@ -12,6 +12,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from mapbox_vector_tile.Mapbox import vector_tile_pb2
+from mapillary_angles import candidates, captured_date, compass_heading
 from mapillary_auth import mapillary_token
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,18 +105,9 @@ def points(raw, x, y):
         yield lon, lat, props
 
 
-def captured_date(timestamp):
-    if isinstance(timestamp, (int, float)):
-        try:
-            return dt.datetime.fromtimestamp(timestamp / 1000, dt.timezone.utc).date().isoformat()
-        except (ValueError, OverflowError, OSError):
-            pass
-    return None
-
-
 def summarize(rows, limit):
     chosen, seen = [], set()
-    for image_id, (meters, props) in sorted(rows.items(), key=lambda item: item[1][0]):
+    for image_id, (meters, props, *_) in sorted(rows.items(), key=lambda item: item[1][0]):
         seq = props.get("sequence_id")
         if seq in seen:
             continue
@@ -127,13 +119,15 @@ def summarize(rows, limit):
                 "distance_m": round(meters, 1),
                 "subject_verified": False,
                 "captured": captured_date(props.get("captured_at")),
-                "heading_deg": props.get("compass_angle"),
+                "heading_deg": compass_heading(props.get("compass_angle")),
                 "panorama": props.get("is_pano"),
             })
     return {"image_ids": len(rows), "sequences": len(seen), "examples": chosen}
 
 
-def sample(anchors, radius, limit, get_tile, bbox=None):
+def sample(anchors, radius, limit, get_tile, bbox=None, *, facing=False):
+    if facing and bbox is not None:
+        raise ValueError("Directional screening requires a point target")
     groups = defaultdict(list)
     results = {}
     for key, name, lat, lon in anchors:
@@ -159,7 +153,7 @@ def sample(anchors, radius, limit, get_tile, bbox=None):
                             raise ValueError("Missing image metadata")
                         hits = results[key]["hits"]
                         if image_id not in hits or d < hits[image_id][0]:
-                            hits[image_id] = (d, props)
+                            hits[image_id] = (d, props, lon, lat)
         except Exception as exc:
             # A request exception can contain the full URL. Only emit a safe class.
             why = type(exc).__name__
@@ -172,6 +166,8 @@ def sample(anchors, radius, limit, get_tile, bbox=None):
     for key, result in results.items():
         hits = result.pop("hits")
         result.update(summarize(hits, limit))
+        if facing:
+            result.update(candidates(hits, result["center_lonlat"], limit))
         # Proximity alone cannot verify which subject is visible in an image.
         result["subject_verified"] = False
         result["status"] = "incomplete" if result["errors"] else "observed" if hits else "inconclusive"
@@ -180,20 +176,56 @@ def sample(anchors, radius, limit, get_tile, bbox=None):
     return results
 
 
+def site_anchors(ids):
+    """Resolve registered model origins. A model origin may differ from its entrance."""
+    if not 1 <= len(ids) <= 12:
+        raise ValueError("Choose between one and twelve site IDs")
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate site ID")
+    try:
+        sites = json.loads((ROOT / "models/native.json").read_text())
+        index = {s["id"]: (s["id"], s["name"], s["lat"], s["lon"]) for s in sites}
+        if len(index) != len(sites) or not all(
+            isinstance(key, str) and isinstance(name, str)
+            and type(lat) in (int, float) and 6 < lat < 11
+            and type(lon) in (int, float) and -84 < lon < -76
+            for key, name, lat, lon in index.values()
+        ):
+            raise ValueError
+    except (OSError, KeyError, TypeError, ValueError):
+        raise ValueError("Missing or invalid models/native.json") from None
+    if any(key not in index for key in ids):
+        raise ValueError("Unknown site ID. Check models/native.json")
+    return [index[key] for key in ids]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--control", action="store_true", help="Check the known Casco image")
     mode.add_argument("--near", type=float, nargs=2, metavar=("LAT", "LON"))
+    mode.add_argument("--sites", nargs="+", metavar="ID",
+                      help="Screen possible camera directions for 1 to 12 registered sites")
     mode.add_argument("--bbox", type=float, nargs=4, metavar=("W", "S", "E", "N"))
     mode.add_argument("--packages", action="store_true", help="Sample all 24 package centers")
     mode.add_argument("--package", metavar="ID", help="One anchor from packages.json")
+    parser.add_argument("--facing", action="store_true",
+                        help="Also check directions to a --near point (automatic for --sites)")
     parser.add_argument("--radius", type=int, default=50, help="Meters around each point (1 to 500)")
     parser.add_argument("--examples", type=int, default=3, help="One nearby example per sequence (0 to 12)")
     args = parser.parse_args()
     if not 1 <= args.radius <= 500 or not 0 <= args.examples <= 12:
         parser.error("Check radius and example limits")
-    if args.control:
+    if (args.facing or args.sites) and args.radius < 12:
+        parser.error("Directional screening needs a radius of at least 12 m")
+    if args.facing and not (args.near or args.sites):
+        parser.error("Use --facing with --near LAT LON or --sites ID ...")
+    if args.sites:
+        try:
+            anchors = site_anchors(args.sites)
+        except ValueError as exc:
+            parser.error(str(exc))
+    elif args.control:
         anchors = [CONTROL]
     elif args.near:
         anchors = [("near", "Point", *args.near)]
@@ -213,7 +245,8 @@ def main():
     if not token or not re.fullmatch(r"MLY\|[0-9]+\|[A-Za-z0-9_-]+", token):
         parser.error("A Mapillary client token is required. See MAPILLARY.md")
     try:
-        results = sample(anchors, args.radius, args.examples, lambda x, y: fetch(x, y, token), args.bbox)
+        results = sample(anchors, args.radius, args.examples, lambda x, y: fetch(x, y, token),
+                         args.bbox, facing=args.facing or bool(args.sites))
     except ValueError as exc:
         parser.error(str(exc))
     print(json.dumps({"source": "© Mapillary · mly1_public/2",

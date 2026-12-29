@@ -42,7 +42,7 @@
   {
     "title": "Condominio Punta Roca.jpg",
     "creator": "123Hollic",
-    "url": "https://commons.wikimedia.org/wiki/File:Condominio_Punta_Roca.jpg",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=1139855481",
     "date": "2008-12-03",
     "fileVersion": "2011-12-18T06:29:00Z, Rotatebot orientation correction, 274 × 492 pixels",
     "descriptionRevision": "https://commons.wikimedia.org/w/index.php?title=File:Condominio_Punta_Roca.jpg&oldid=1139855481",
@@ -56,11 +56,12 @@
       "sha1": "43ce1cf3e84a7234f880e99201af44e14985fa2c",
       "sha256": "10739e809001a16faca33ec8e7dba2bd38c16a216a7bc1d305b67c0909e4539c"
     },
-    "attribution": "Condominio Punta Roca.jpg by 123Hollic via Wikimedia Commons, 3 December 2008, rotated by Rotatebot in 2011. CC BY-SA 4.0 as offered on the file page.",
+    "attribution": "Condominio Punta Roca.jpg by 123Hollic via Wikimedia Commons, 3 December 2008, rotated by Rotatebot in 2011. CC BY-SA 3.0.",
     "modifications": "Visual observations of the upper silhouette, colours and repetition only. No tracing, reproduction, texturing or distribution of the photograph.",
-    "license": "CC-BY-SA-4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "shareAlike": "Retain credit, notices, source and licence links and indicate changes. Share distributed adaptations under CC BY-SA 4.0 or a compatible licence without further restrictions. No media or text reproduced.",
-    "verified": true
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "shareAlike": "Retain credit, notices, source and licence links and indicate changes. Share distributed adaptations under CC BY-SA 3.0 or a compatible licence without further restrictions. No media or text reproduced.",
+    "verified": true,
+    "authority": "123Hollic declared own work with self|GFDL|cc-by-sa-all in Commons revision 18008263. At upload the licence redirect was revision 12667874 and its target was revision 17142282. We use the original CC BY-SA 3.0 option. See SOURCES.md, Historical photo grants."
   }
 ]

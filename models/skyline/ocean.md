@@ -20,7 +20,7 @@ recessed glazing and projections. Storey heights, the 20.4 m deck,
 and entrance are illustrative. OSM heights are tags, not a survey.
 
 [Ocean two.jpg](https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238),
-© 123Hollic, 5 November 2009, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+© 123Hollic, 5 November 2009, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 The owner observed blue bands, angular white balconies and a narrowing
 silhouette during construction. These guided the design without tracing
 or using image pixels. The photograph cannot establish finished details.

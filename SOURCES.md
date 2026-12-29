@@ -85,6 +85,38 @@ rejects a file by itself. Check the credited original and exact version.
 | www.tvn-2.com | `models/arraijan/README.md`, `models/arraijan/index.js` |
 | zeta.com.pa | `models/tocumen/README.md`, `models/tocumen/index.js` |
 
+## Historical photo grants
+
+For older photographs, check the original file revision and the
+licence text in effect when the photographer made the declaration.
+Commons templates can change after upload. The five records below use
+[CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/)
+from the original options. All five files were uploaded by 123Hollic,
+who identified the photographs as own work and chose
+`self|GFDL|cc-by-sa-all`. Each matching image version was checked
+against the Commons file history. The [redirect at the time](https://commons.wikimedia.org/w/index.php?oldid=12667874)
+led to the dated templates below. The [later redirect](https://commons.wikimedia.org/w/index.php?oldid=358278310)
+also lists 4.0. This project relies on the original 3.0 option.
+
+| Photographer’s declaration | Upload date (UTC) | Licence template at upload | Scope |
+| --- | --- | --- | --- |
+| [Edificios-Calle50Panamá.jpg](https://commons.wikimedia.org/w/index.php?oldid=16916665) | 15 Dec 2008 | [16311278](https://commons.wikimedia.org/w/index.php?oldid=16311278) | [Global Bank](models/skyline/globalbank.sources.json) · screened and excluded |
+| [Torres Miramar.jpg](https://commons.wikimedia.org/w/index.php?oldid=16953030) | 16 Dec 2008 | [16311278](https://commons.wikimedia.org/w/index.php?oldid=16311278) | [Miramar Plaza](models/skyline/miramar.sources.json) · twin towers and podium |
+| [Condominio Punta Roca.jpg](https://commons.wikimedia.org/w/index.php?oldid=18008263) | 29 Jan 2009 | [17142282](https://commons.wikimedia.org/w/index.php?oldid=17142282) | [Punta Roca](models/casco/roca.sources.json) · original and later orientation correction |
+| [Ocean two.jpg](https://commons.wikimedia.org/w/index.php?oldid=33190568) | 18 Dec 2009 | [19551160](https://commons.wikimedia.org/w/index.php?oldid=19551160) | [Ocean Two](models/skyline/ocean.sources.json) · construction stages |
+| [Torre Vitri centro.jpg](https://commons.wikimedia.org/w/index.php?oldid=44004636) | 17 Sep 2010 | [41506110](https://commons.wikimedia.org/w/index.php?oldid=41506110) | [Vitri](models/skyline/vitri.sources.json) · early silhouette |
+
+For the same check on Sky Residence.JPG, see [checkpoint 26](#checkpoint-26).
+The registers distinguish upload dates from capture dates where known.
+The capture date of Torres Miramar.jpg remains ambiguous.
+Attribute the creator and source, link the applicable licence, retain
+notices and indicate changes. Apply the same or compatible terms to
+distributed adaptations. No photo pixels are included. The correction
+leaves unrelated article credits and later grants unchanged. For example,
+[the Miraflores photograph](https://commons.wikimedia.org/w/index.php?oldid=138083853)
+was taken in February 2013. Its photographer MusikAnimal explicitly
+chose CC BY-SA 4.0 on upload in October 2014.
+
 ## New evidence
 
 Run `node scripts/check_sources.mjs` before review. Each new native
@@ -243,7 +275,7 @@ changes under ODbL. Plans were projected, rotated and simplified.
 
 [Ocean two.jpg](https://commons.wikimedia.org/w/index.php?title=File:Ocean_two.jpg&oldid=1088705238)
 by 123Hollic, own work dated 5 November 2009. We chose the
-[CC BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+[CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/)
 grant. The original matched the supplied SHA-256. The design uses
 observations during construction. No photograph, tracing or texture
 is included. Credit the creator and source, retain notices, link the
@@ -270,7 +302,7 @@ to the existing surface. Keep the Copernicus notices above.
   The lawn, tree form, path and bench colours informed the park palette.
 - [Torres Miramar.jpg](https://commons.wikimedia.org/w/index.php?title=File:Torres_Miramar.jpg&oldid=969730064)
   by 123Hollic, own work, uploaded 16 December 2008, Wikimedia Commons,
-  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
   The photograph shows twin shafts, blue glass, pale vertical fins,
   rounded balconies and a striped podium. Retain attribution and notices,
   link the licence, mark changes and share photo adaptations under the
