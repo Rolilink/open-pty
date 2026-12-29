@@ -65,7 +65,9 @@ The southern span is farther north. It crosses Cinta Costera
 and a restricted [service road](https://www.openstreetmap.org/way/1429060366/history/1).
 Its inland approach w300746723 ends at the edge of
 [a parking area](https://www.openstreetmap.org/way/146988970/history/4).
-A continuation to Avenida Balboa remains unverified.
+A walk through that parking area remains unverified. Another
+[branch to Avenida Balboa](balboa-access.md) leaves w300746723 at
+n3048489172, 182.6 m along the path from the parking endpoint.
 
 On the park side, w300746759 meets the footway w147097595 at
 n3048488926. The connector w695502390 starts at that node, reaches

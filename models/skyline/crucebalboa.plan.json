@@ -1,0 +1,104 @@
+{
+  "id": "crucebalboa",
+  "package": "C1",
+  "issue": "https://github.com/Rolilink/open-pty/issues/18",
+  "title": "Avenida Balboa · Cruce de Calidonia",
+  "base": [
+    -1754,
+    848
+  ],
+  "projection": {
+    "datum": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Project x east, z south in metres. Blender X east, Y north, Z up from minimum mesh elevation. No rotation.",
+    "anchorLatLon": [
+      8.962332799884269,
+      -79.53595023961734
+    ]
+  },
+  "credit": "© OpenStreetMap contributors, ODbL 1.0. Geofabrik Panama, 2026-12-26.",
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "https://www.openstreetmap.org/copyright",
+    "extractDate": "2026-12-26",
+    "verifiedDate": "2026-12-29",
+    "changes": "Selected tags and projected metre coordinates from the pinned extract. Indices are zero-based original way positions. Keep attribution on produced works and make adapted databases or qualifying changes available under ODbL 1.0."
+  },
+  "terrain": {
+    "product": "Copernicus WorldDEM-30 GLO-30 DSM, COP-DEM-GLO-30-F",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "releasedGridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "pathGroundM": [4.54337,4.54443,4.54249,4.45791,4.44717,4.51803,4.47384,4.45224,4.38160],
+    "processing": "Smoothed and resampled decimetre ground estimate from a surface model. Viewer 50 m SW–NE triangles sampled on the aligned 5 m cinta_ground lattice. All nine way heights match the published grid before viewer adjustments. No new terrain edits. Bridge and vegetation effects in the DSM remain uncertain. Sloped surface offsets in metres, independent of building heights."
+  },
+  "features": {
+    "w300746748": {"v":2,"date":"2019-06-06","history":"https://www.openstreetmap.org/way/300746748/history/2","t":{"highway":"footway"},"nodes":[3048489223,3048489220,3048489218,3048489210,6529229438,6529229439,6529229440,6529229441,3048489172],"p":[[-1771.0295,825.3268],[-1766.8948,827.6605],[-1752.6321,834.3076],[-1745.2533,838.2118],[-1743.1529,843.9741],[-1742.3171,851.2848],[-1742.6361,863.1302],[-1741.5914,865.9173],[-1736.093,869.8326]]},
+    "n3048489223": {"v":2,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/3048489223/history/2","t":{},"p":[-1771.0295,825.3268]},
+    "n3048489220": {"v":6,"date":"2024-10-01","history":"https://www.openstreetmap.org/node/3048489220/history/6","t":{"highway":"crossing","button_operated":"yes","crossing:signals":"yes","traffic_signals:sound":"no","traffic_signals:vibration":"no"},"p":[-1766.8948,827.6605]},
+    "n3048489218": {"v":8,"date":"2024-10-01","history":"https://www.openstreetmap.org/node/3048489218/history/8","t":{"highway":"crossing","button_operated":"yes","crossing:signals":"yes","traffic_signals:sound":"no","traffic_signals:vibration":"no"},"p":[-1752.6321,834.3076]},
+    "n3048489210": {"v":2,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/3048489210/history/2","t":{},"p":[-1745.2533,838.2118]},
+    "n6529229438": {"v":1,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/6529229438/history/1","t":{},"p":[-1743.1529,843.9741]},
+    "n6529229439": {"v":1,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/6529229439/history/1","t":{},"p":[-1742.3171,851.2848]},
+    "n6529229440": {"v":1,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/6529229440/history/1","t":{},"p":[-1742.6361,863.1302]},
+    "n6529229441": {"v":1,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/6529229441/history/1","t":{},"p":[-1741.5914,865.9173]},
+    "n3048489172": {"v":4,"date":"2019-06-06","history":"https://www.openstreetmap.org/node/3048489172/history/4","t":{},"p":[-1736.093,869.8326]},
+    "n6553414863": {"v":1,"date":"2019-06-17","history":"https://www.openstreetmap.org/node/6553414863/history/1","t":{"natural":"tree"},"p":[-1757.9764,829.043]},
+    "w265170931": {"v":28,"date":"2026-12-06","history":"https://www.openstreetmap.org/way/265170931/history/28","t":{"name":"Avenida Balboa","highway":"secondary","lanes":"3","oneway":"yes","surface":"asphalt"},"indices":[2,8],"nodes":[1870704833,1902419902],"p":[[-1614.7224,554.9295],[-1797.1907,882.2752]]},
+    "w82306606": {"v":42,"date":"2024-10-30","history":"https://www.openstreetmap.org/way/82306606/history/42","t":{"name":"Avenida Balboa","highway":"trunk","lanes":"3","oneway":"yes","surface":"asphalt"},"indices":[27,29],"nodes":[6532779373,880230461],"p":[[-1722.4791,781.4182],[-1770.0508,864.8445]]},
+    "w300746723": {"v":2,"date":"2019-06-04","history":"https://www.openstreetmap.org/way/300746723/history/2","t":{"highway":"footway"},"indices":[9,10,11],"nodes":[6521714805,3048489172,3048489230],"p":[[-1731.9693,872.1774],[-1736.093,869.8326],[-1706.226,820.0179]]}
+  },
+  "design": {
+    "scope": "Only w300746748. Retain existing streets, lane paint, tree n6553414863, inland walk and w300746723. Both crossings tagged with signals and buttons. No tagged dimensions, surveyed grades, accessibility assessment or live indications.",
+    "rendering": "Avenida Balboa centre segments from original indices rounded to centimetres as rendered. Widths 10 and 13 m, three lanes each. Lift 0.32 + 0.015 × width, shoulder 0.68 m each side 0.08 lower. Paint follows dense road triangles. Zebra layout, materials, joints, fittings, colours and sizes are estimates.",
+    "joins": "balboaoeste inland curb at 5.21 m from axis, crossfall from its lowered lip. Mapped start falls on existing asphalt. Clip the last panel to the outside edge of cintasur at its bend, leaving the shared centre on that existing deck at 4.7316 m.",
+    "bridgeEdgeXZHeight": [
+      [
+        -1737.476974,
+        870.196617,
+        4.728984
+      ],
+      [
+        -1734.584679,
+        865.372574,
+        4.719356
+      ]
+    ],
+    "estimates": "Two metre turn with slight crown, graded to ground +0.35 m. Nine and twelve ivory bars respectively, 2.40 m across the path, estimated width 52% of each pitch, nominal 24 mm render offset. Refuge flares to 3.02 m. Three estimated tactile paving panels (no tactile_paving tag at these nodes) and four illustrative static posts with dark lenses and buttons about 1.04 m above paving."
+  },
+  "original": {
+    "author": "Open PTY contributors (Codex-assisted)",
+    "files": [
+      "crucebalboa.py",
+      "crucebalboa.plan.json",
+      "crucebalboa.blend",
+      "crucebalboa.glb"
+    ],
+    "license": "CC0 1.0 Universal",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "scope": "Original additions only. No attribution or share alike required for those additions. Excludes OSM data, Copernicus inputs and existing project work."
+  }
+}

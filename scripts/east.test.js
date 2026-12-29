@@ -108,6 +108,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           } else if(m.id==='paseo32') {
             assert.ok(v.x>=-1577.92 && v.x<=-1541.81 && v.z>=323.84 && v.z<=346.35)
             assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.49)
+          } else if(m.id==='parqueobalboa') {
+            assert.ok(v.x>=-1667.87 && v.x<=-1603.99 && v.z>=627.53 && v.z<=722.29)
+            assert.ok(v.y>=ground(v.x,v.z)-.14 && v.y<=ground(v.x,v.z)+3.82)
+          } else if(m.id==='crucebalboa') {
+            assert.ok(v.x>=-1772.77 && v.x<=-1736.38 && v.z>=824.09 && v.z<=870.12)
+            assert.ok(v.y>=ground(v.x,v.z)-.05 && v.y<=ground(v.x,v.z)+3.41)
           } else if(m.id==='zonapaga') {
             assert.ok(v.x>=-2162.13 && v.x<=-2131.41 && v.z>=944.26 && v.z<=981.49)
             assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.08)

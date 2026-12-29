@@ -202,6 +202,13 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===1224666127 || id===1034557646) {
+    // Service aisle and approach at the Cinta Costera car park. Retain
+    // the 4 m ribbon and its existing grade over the Blender underlay.
+    batch.tint(0x616569)
+    batch.street(points,width,y,ground)
+    return true
+  }
   if(id===1583834304) {
     // The Calle 32 driveway runs 1.52 m from the Balboa 32 outline.
     // Keep its centreline and grade, with 12 cm of model clearance

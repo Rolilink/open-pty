@@ -228,6 +228,10 @@ const avenueViews=[
   ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
   ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
   ['C1-calidonia-maranon','Calidonia · Marañón',-2042,1017,445,22,39,36],
+  ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
+  ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
+  ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
+  ['street-crucebalboa','Cruce de Calidonia · Pulsadores',-1759.77,831,14.799,-116.8957,5.826],
   ['C1-balboa32','Edificio Balboa 32 · Calidonia',-1554.6,351,42.0923,143.0081,26.8328,14],
   ['street-balboa32','Balboa 32 · Entrada',-1554.301,341.392,14.3421,137.2657,-9.4306],
   ['C1-casas32','Calle 32 Este · Dos edificios bajos',-1573,344.5,39.6314,154.9271,38.7384,10.2],
@@ -589,13 +593,13 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -943,7 +947,7 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32')) return details(m.name,[
+    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef

@@ -63,8 +63,10 @@ test('the west block replaces only two parcels and their recorded parts',()=>{
   }
   assert.equal(seen.size,7)
   assert.ok(drawn.has('w179079749'),'preserve neighbouring Luxes')
-  for(const id of [265170931,300746748]) {
-    assert.equal(suppressed.has(id),false)
+  // The crossing replaces one generic path. Neither carriageway is removed.
+  assert.deepEqual(all.filter(m=>m.suppressedRoads?.includes(300746748)).map(m=>m.id),['crucebalboa'])
+  for(const id of [265170931,82306606,300746748]) {
+    assert.equal(suppressed.has(id),id===300746748)
     assert.equal(city.roads.filter(row=>row[0]===id).length,1)
   }
 })

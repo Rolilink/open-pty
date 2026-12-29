@@ -9,7 +9,8 @@ intersections and the two approaches.
 The [plan](balboaoeste.plan.json) identifies the carriageway w265170931,
 side roads, property edges, crossing n3048489220, path w300746748 and
 tree n6545724489. The kerb lowers beside the crossing and recedes at
-the tree. The streets and path remain part of the ordinary map. The
+the tree. The streets remain part of the ordinary map. The
+[Calidonia crossing](crucebalboa.md) now supplies w300746748. The
 paving joints, tactile tiles, lanterns, planters, bollards, drainage
 and positions are illustrative. No street photograph was used.
 

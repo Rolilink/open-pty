@@ -875,3 +875,16 @@ The photographs identify Atalaya. A closer, openly licensed view would
 help confirm Element, the Calle 32 façade treatments and the sidewalk.
 The western parking connection and the survey of La Exposición remain
 separate tasks. Check the C1 issue for current claims before starting.
+
+## Checkpoint 34
+
+[The parking edge and two crossings](models/skyline/balboa-access.md)
+answer the western approach question in [C1](https://github.com/Rolilink/open-pty/issues/18).
+The parking boundary has no mapped pedestrian link through it.
+Use the earlier bend to find the separate branch across Avenida Balboa.
+The issue stays open for La Exposición. Check current claims there
+before choosing an inland block.
+
+Two new Blender scenes bring the released total to 47. The four
+Godot context blocks contain 39 of them, with stops 41–44 at these
+two scenes. The 768 base tiles and 12 evidence holds are unchanged.

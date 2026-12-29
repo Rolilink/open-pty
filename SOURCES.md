@@ -812,3 +812,24 @@ Calle 32 remain unverified. See the [candidate search](MAPILLARY.md#atalaya-elem
 All photographs were inspected as references only. No pixels, traced
 shapes or photographic adaptations are included. The [block guide](models/skyline/calle32.md)
 identifies the scope of original additions and the separate data terms.
+
+## Checkpoint 34
+
+### The parking edge and crossings in Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via the
+[Geofabrik Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf).
+The [parking register](models/skyline/parqueobalboa.sources.json) and
+[crossing register](models/skyline/crucebalboa.sources.json) record
+the checked versions, dates and changes. Their accompanying plans
+preserve selected projected vertices and the source digest. Retain the
+notices and offer the adapted database or qualifying changes under ODbL.
+The existing [terrain](TERRAIN.md#checkpoint-34) retains its own terms.
+
+The [access check](scripts/check_balboa_access.py) verifies ten junctions
+in the pinned extract. The walking and service endpoints are distinct.
+The [Mapillary searches](MAPILLARY.md#parking-and-crossings-in-calidonia)
+provide candidate IDs only. No photos, traced details or texture maps
+were imported. The [scene guide](models/skyline/balboa-access.md)
+distinguishes observed map features from estimated geometry.

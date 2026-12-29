@@ -225,3 +225,13 @@ three lower buildings and walk southeast along their estimated entrances.
 | `#C1-balboa32` | `#street-balboa32` | Five-level Edificio Balboa 32 |
 | `#C1-casas32` | `#street-casas32` | Two storeys next to one |
 | `#C1-paseo32` | `#street-paseo32` | Southwest sidewalk, planters and doorways |
+
+## The Cinta Costera parking area and crossing · checkpoint 34
+
+See [the park approach](models/skyline/balboa-access.md) to distinguish
+the walkway endpoint from the branch that reaches Avenida Balboa.
+
+| Exterior | Street | Subject |
+| --- | --- | --- |
+| `#C1-parqueobalboa` | `#street-parqueobalboa` | Mapped parking boundary and service aisle |
+| `#C1-crucebalboa` | `#street-crucebalboa` | Two signalised crossings and the median |
