@@ -984,3 +984,39 @@ the photographs. See [the block guide](models/skyline/hatillo.md#credits)
 for original contributions and [terrain](TERRAIN.md#checkpoint-39)
 for elevation data. [Mapillary](MAPILLARY.md#hatillo-and-neighbours)
 provided only metadata.
+
+## Checkpoint 40
+
+### Iglesia Cristo Rey and Calles 36 and 37
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [dated Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+from Geofabrik supplies four buildings, five parts and the road network.
+The [audit](models/skyline/cristorey-audit.json) records selected tags,
+node membership, versions, projected ways, areas and the digest. See
+the registers for the [church](models/skyline/cristorey.sources.json),
+[school](models/skyline/escuela.sources.json),
+[laboratory](models/skyline/referencia.sources.json) and
+[unnamed building](models/skyline/esquina.sources.json).
+Road and control records are grouped by proximity. They do not
+establish ownership by a particular site. Keep the attribution with
+produced works. Make public derivative databases or qualifying changes
+available under ODbL.
+
+Virpana took both photographs of the avenue elevation on 17 October
+2025 and published each as the photographer’s own work under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+- [Iglesia de Cristo Rey en Ciudad de Panamá.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1102357012)
+  shows the arched entry, pale surrounds, balcony and upper window.
+- [Iglesia de Cristo Rey en Ciudad de Panamá 2025.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1102357002)
+  shows the belfry on the left and the tiled wing on the right.
+
+The photographs have very similar sightlines. They do not establish
+the rear of the church or its height. Their exact SHA-256 checksums
+are in the church register. No image, texture or artwork is embedded.
+[Mapillary](MAPILLARY.md#cristo-rey-and-neighbours) supplied only
+metadata. See the [model notes](models/skyline/cristorey.md#credits)
+for original contributions and [elevation credits](TERRAIN.md#checkpoint-40)
+for the terrain.

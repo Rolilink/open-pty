@@ -353,3 +353,37 @@ owns a gate at n14290807181. Pole positions, signal hardware, paint
 spacing, widths and the open gate position are estimates. They imply
 no active traffic phase or public access. See the [pavement](scripts/hatillo_roads.test.js)
 and [fixture](scripts/hatillo_street.test.js) tests.
+
+## Cristo Rey · checkpoint 40
+
+| Aerial | Street | Second street view | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-cristorey` | `/#street-cristorey` | `/#street-cristorey-detail` | 83–85 |
+| `/#C1-escuela` | `/#street-escuela` | `/#street-escuela-detail` | 86–88 |
+| `/#C1-referencia` | `/#street-referencia` | `/#street-referencia-detail` | 89–91 |
+| `/#C1-esquina` | `/#street-esquina` | `/#street-esquina-detail` | 92–94 |
+
+On Calle 36, the asphalt on w386987699 meets the concrete on
+w28878157 at Avenida Justo Arosemena. The signal at n3903298865
+is retained. On Calle 37, w380227015 and w28878318 share an asphalt
+surface and meet at n317441222. Only w380227015 has a one-way tag.
+The junction has no signal tag. All four streets keep a 7 m
+display width. The [surface tests](scripts/hatillo_roads.test.js)
+check widths, elevations and contact at both joins. None of these
+four ways has a lane count. Their pavement is unstriped.
+
+The [audit](models/skyline/cristorey-audit.json) covers nine road
+ways, 18 connecting ways and 22 shared nodes. Three additional
+nodes have gate tags. The [gate models](src/calidonia.js) use a
+4 m display width for the underlying service roads.
+
+| Gate node | Way | Location |
+| --- | --- | --- |
+| n14411107976 | w146798975 | Calle Santo Tomás |
+| n14411170453 | w1583850764 | Parking aisle off Calle 36 |
+| n14431489564 | w1586577180 | Driveway across Calle 37 from the school |
+
+The verge, barrier type, open position and dimensions are estimates.
+No public access or institutional association is implied. The
+[street tests](scripts/cristorey_street.test.js) check the estimated
+hardware separately from the [parking aisle clearance](models/skyline/referencia.md).

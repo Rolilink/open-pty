@@ -41,7 +41,12 @@ const gates = new Map([
   [1309108770, {node: [-1627.2587, -57.2913], side: -1, setback: 3.45}], // n14290807181 v2, way v4
   [1449281338, {node: [-1209.9999, -268.5945], side: 1}], // n13293697218 v3
   [1323034169, {node: [-1189.733, -257.0146], side: -1}], // n13293697219 v3
-  [1323034165, {node: [-1460.603687, -432.062806], side: -1, setback: 3.75, opensBack: true}] // n14287622799 v1, way v2
+  [1323034165, {node: [-1460.603687, -432.062806], side: -1, setback: 3.75, opensBack: true}], // n14287622799 v1, way v2
+  // The tile uses 4 m ribbons for all three ways. Leaf lengths are bounded
+  // estimates for the service street, parking aisle and narrow driveway.
+  [146798975, {node: [-1409.7, -105.5797], side: -1, opensBack: true, segment: 1, leafLength: 3.5}], // n14411107976 v1
+  [1583850764, {node: [-1493.9347, -67.8648], side: 1, leafLength: 2.8}], // n14411170453 v2
+  [1586577180, {node: [-1509.1871, -182.193], side: -1, opensBack: true, leafLength: 2.2}] // n14431489564 v1
 ])
 
 function direction([x,z],[u,v]) {
@@ -84,10 +89,10 @@ function signal(batch,ground,junction,base,approach,height) {
   }
 }
 
-function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false}) {
-  // The rendered first segment omits the gate node. Project the hinge station
-  // onto that segment and park the open leaf along the clear verge.
-  const [start,end] = points
+function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false,segment=0,leafLength=2.55}) {
+  // Project the mapped station onto its rendered segment and park the leaf
+  // along the clear verge.
+  const start = points[segment], end = points[segment+1]
   const [dx,dz] = direction(start,end)
   const along = (node[0]-start[0])*dx+(node[1]-start[1])*dz
   const [x,,z] = frame(start,[dx,dz])(side*setback,0,along)
@@ -95,8 +100,9 @@ function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false}) {
   const y = ground(x,z)
   box(batch,at,-.15,.15,-.15,.15,y,y+.14,0x888981,ground)
   box(batch,at,-.085,.085,-.085,.085,y+.14,y+1.04,0x666d68)
-  box(batch,at,-.045,.045,.025,2.29,y+.79,y+.98,0xa49162)
-  box(batch,at,-.045,.045,2.29,2.55,y+.79,y+.98,0xd4c8a6)
+  const tip = leafLength-.26
+  box(batch,at,-.045,.045,.025,tip,y+.79,y+.98,0xa49162)
+  box(batch,at,-.045,.045,tip,leafLength,y+.79,y+.98,0xd4c8a6)
 }
 
 export function calidoniaFurniture(batch,id,points,ground) {

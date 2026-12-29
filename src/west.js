@@ -249,6 +249,16 @@ export const promenadeCuts = {
   147097595: [-854.84751,-293.70843]
 }
 
+// OSM surfaces in Calidonia. Colours are estimates. None of these
+// residential segments has a lane count, so leave them unstriped.
+const calidoniaSurfaces=new Map([
+  [589716807,0x686e71],                                  // Calle 35
+  [380228814,0x686e71],[386987699,0x686e71],              // Calle 36, asphalt
+  [28878157,0xaaa49a],                                   // Calle 36, concrete
+  [380227015,0x686e71],[28878318,0x686e71],              // Calle 37
+  [28878456,0xaaa49a],[28878447,0x686e71]                // Calle 41
+])
+
 export function blockStreet(batch,id,points,width,y,ground) {
   calidoniaFurniture(batch,id,points,ground)
   const avenue=calle41Avenues.get(id)
@@ -258,14 +268,6 @@ export function blockStreet(batch,id,points,width,y,ground) {
     // Keep the tile's original lift and its junction ties.
     // The dash phase fits a full set between the two Cuba driveway mouths.
     markedAvenue(batch,points,width+2,y,ground,4,null,0,junctions,pavement,2.2)
-    return true
-  }
-  if(id===28878456 || id===28878447) {
-    // Calle 41 has no mapped lane count. Retain both generic ribbons.
-    batch.tint(0xabaea6)
-    batch.street(points,width+2,y-.08,ground)
-    batch.tint(id===28878456?0xaaa49a:0x686e71)
-    batch.street(points,width,y,ground)
     return true
   }
   if(id===265048833) {
@@ -303,12 +305,11 @@ export function blockStreet(batch,id,points,width,y,ground) {
     }
     return true
   }
-  if(id===265035144 || id===589716807 || id===386987699 || id===380228814) {
+  if(id===265035144 || calidoniaSurfaces.has(id)) {
     // Keep the original ribbons and grade. Justo has four tagged lanes.
-    // Calles 35 and 36 are one-way asphalt without a tagged lane count.
     batch.tint(0xabaea6)
     batch.street(points,width+2,y-.08,ground)
-    batch.tint(0x686e71)
+    batch.tint(calidoniaSurfaces.get(id) ?? 0x686e71)
     batch.street(points,width,y,ground)
     if(id===265035144) avenueDashes(batch,points,width,y,ground,4,null,hatilloJustoJunctions)
     return true

@@ -45,16 +45,22 @@ const axis = direction(start,end)
 const normal = new Vector3(-axis.z,0,axis.x)
 const vertices = (mesh,start,end) => Array.from({length:end-start},(_,i)=>point(mesh,start+i))
 
-test('Calle 36 owns four heads and just the selected Calle 35 aisle owns the new gate',()=>{
-  // The other furniture owners predate this pass.
-  const existing = new Set([386567272,28878137,1449281338,1323034169,1323034165])
+test('each Calidonia signal or gate has exactly one owning road in this tile',()=>{
+  // Count vertices from every fixture, including those outside the Hatillo block.
+  // Each signal head emits 144 vertices and an open gate emits 120.
+  const expected = new Map([
+    ...counts,[386567272,432],[28878137,576],
+    [1449281338,120],[1323034169,120],[1323034165,120],
+    [146798975,120],[1583850764,120],[1586577180,120]
+  ])
   for(const [id,,,points] of city.roads) {
-    if(existing.has(id)) continue
     let count = 0
     const batch = {tint(){},quad(){count+=6},triangle(){count+=3}}
     calidoniaFurniture(batch,id,points,ground)
-    assert.equal(count,counts.get(id)??0,`w${id}`)
+    assert.equal(count,expected.get(id)??0,`w${id}`)
+    expected.delete(id)
   }
+  assert.deepEqual([...expected.keys()],[])
 })
 
 test('grounded heads face the incoming one-way bearings',()=>{

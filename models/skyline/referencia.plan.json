@@ -1,0 +1,219 @@
+{
+  "id": "referencia",
+  "title": "Laboratorio Central de Referencia en Salud Pública",
+  "package": "C1",
+  "base": [
+    -1480,
+    -52
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w385871401",
+  "features": {
+    "w385871401": {
+      "v": 2,
+      "date": "2026-11-24",
+      "t": {
+        "name": "Laboratorio Central de Referencia en Salud Pública",
+        "building": "yes",
+        "building:levels": "3"
+      },
+      "p": [
+        [
+          -1498.4323,
+          -55.7318
+        ],
+        [
+          -1490.1518,
+          -51.1308
+        ],
+        [
+          -1478.2204,
+          -44.4395
+        ],
+        [
+          -1477.2197,
+          -46.198
+        ],
+        [
+          -1463.5618,
+          -38.5555
+        ],
+        [
+          -1459.526,
+          -45.7003
+        ],
+        [
+          -1493.4068,
+          -64.6131
+        ],
+        [
+          -1498.4323,
+          -55.7318
+        ]
+      ],
+      "nodes": [
+        3892069056,
+        14411170439,
+        3892069557,
+        3892069558,
+        3892069559,
+        3892069560,
+        3892069561,
+        3892069056
+      ],
+      "url": "https://www.openstreetmap.org/way/385871401/history/2"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected ring. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Smoothed and resampled DSM, estimated surface via cutTerrain(makeTerrain(grid, bytes, nativePads()), []), plotHeights on the closed outline. No new pads.",
+    "rangeM": [
+      10.083889,
+      10.7884
+    ],
+    "samplesXZHeightM": [
+      [
+        -1498.4323,
+        -55.7318,
+        10.7884
+      ],
+      [
+        -1490.1518,
+        -51.1308,
+        10.704639
+      ],
+      [
+        -1478.2204,
+        -44.4395,
+        10.43012
+      ],
+      [
+        -1477.2197,
+        -46.198,
+        10.436726
+      ],
+      [
+        -1463.5618,
+        -38.5555,
+        10.083889
+      ],
+      [
+        -1459.526,
+        -45.7003,
+        10.111272
+      ],
+      [
+        -1493.4068,
+        -64.6131,
+        10.563552
+      ]
+    ],
+    "anchorM": 10.508,
+    "apronXZHeightM": [
+      [
+        -1475.978983025,
+        -56.029869338,
+        10.371144
+      ],
+      [
+        -1476.4664,
+        -55.1567,
+        10.393888
+      ],
+      [
+        -1476.554135056,
+        -54.999529519,
+        10.397982
+      ],
+      [
+        -1477.05130037,
+        -54.108896795,
+        10.421181
+      ],
+      [
+        -1477.63620074,
+        -53.061093589,
+        10.448474
+      ],
+      [
+        -1478.22110111,
+        -52.013290384,
+        10.475767
+      ]
+    ],
+    "doorM": 10.475767
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 3,
+    "podiumLevels": 1,
+    "groundM": 10.04,
+    "foundationDepthM": 0.75,
+    "baseBelowMinimumM": 0.043889,
+    "heightM": 11.9,
+    "podiumHeightM": 4,
+    "lobbyHeightM": 3.25,
+    "pitchM": 3.25,
+    "roofM": 10.5,
+    "parapetM": 0.68,
+    "serviceHeightM": 1.4,
+    "entrance": {
+      "xz": [
+        -1476.4664,
+        -55.1567
+      ],
+      "inwardXZ": [
+        -0.487416975123,
+        0.873169337736
+      ],
+      "landingM": 10.55,
+      "doorDepthM": 3.6,
+      "rampRunM": 2.4,
+      "lipM": 10.42,
+      "widthM": 4.6,
+      "estimated": true,
+      "edge": "Calle 36, p5–p6"
+    },
+    "estimates": "Tres niveles según OSM. Alturas, zócalo, fachada, cubierta y ubicación del acceso estimados. El umbral modelado no indica acceso público."
+  }
+}
