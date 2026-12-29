@@ -735,3 +735,22 @@ evaluate vertices and crossings of triangle boundaries, then follow
 each ramp from the street-facing wall to its doorway at all three
 detail levels. The surface may contain vegetation and roofs.
 It cannot verify the grade or accessibility of an entrance.
+
+## Checkpoint 43
+
+All three [medical buildings](models/skyline/nacional.md) use existing
+terrain triangles. The raw 50 m grid and displayed ground ranges agree
+over these footprints. Heights in metres refer to EGM2008.
+
+| Building | Ground range | Model base | Max embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| Clínica Bella Vista | 18.053–20.378 | 18.01 | 2.37 | 18.60 |
+| Centro Médico Integral | 8.333–9.513 | 8.29 | 1.23 | 8.67 |
+| Hospital Nacional | 9.041–12.259 | 9.00 | 3.26 | 12.26 |
+
+The ground under Hospital Nacional rises 3.22 m across the footprint.
+The model follows the higher ground at its assumed entrance. More
+of the plinth shows on the opposite side. The [checks](scripts/hospital.test.js)
+follow the ramp to the door after each reduction in detail. Copernicus
+is a surface model that can include roofs and trees. The estimated
+entrance, slope and landing give no guidance about real access.

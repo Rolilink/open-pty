@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {Vector3} from 'three'
-import {loadBlock,checkTiers,checkOutlines,checkLanding} from './block_checks.mjs'
+import {loadBlock,checkTiers,checkOutlines,checkLanding,edgeClearance} from './block_checks.mjs'
 import {close} from './model_checks.mjs'
 
 const owners={
@@ -98,36 +97,10 @@ for(const [id,[main]] of Object.entries(owners)){
 // at vertices or where a triangle edge crosses an end of the interval.
 const [,a,b]=sites.carmana.plan.features.w1568985181.p
 const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)
-function nearest(o,sign){
-  let edge=Infinity
-  const v=new Vector3()
-  o.traverse(c=>{
-    if(!c.isMesh)return
-    const {index,attributes:{position}}=c.geometry
-    const vertex=i=>{
-      v.fromBufferAttribute(position,index?index.getX(i):i).applyMatrix4(c.matrixWorld)
-      const offset=sign*((v.x-a[0])*dz-(v.z-a[1])*dx)/length
-      const station=((v.x-a[0])*dx+(v.z-a[1])*dz)/length
-      return [station,offset]
-    }
-    for(let i=0;i<(index?.count??position.count);i+=3){
-      const tri=[vertex(i),vertex(i+1),vertex(i+2)]
-      for(let j=0;j<3;j++){
-        const [s,d]=tri[j],[u,f]=tri[(j+1)%3]
-        if(s>=0&&s<=length)edge=Math.min(edge,d)
-        for(const end of [0,length]){
-          if((s-end)*(u-end)<0)edge=Math.min(edge,d+(f-d)*(end-s)/(u-s))
-        }
-      }
-    }
-  })
-  assert.ok(Number.isFinite(edge))
-  return edge
-}
 for(let lod=0;lod<3;lod++)test('Carmana and Connie | separate facades, tier '+lod,()=>{
   close(length,21.8188,.0002)
-  const c=nearest(sites.carmana.levels[lod],-1)
-  const p=nearest(sites.connie.levels[lod],1)
+  const c=edgeClearance(sites.carmana.levels[lod],a,b,-1)
+  const p=edgeClearance(sites.connie.levels[lod],a,b,1)
   // The far and mid coordinates are rounded to the nearest centimetre.
   assert.ok(c>=-.008&&p>=-.008,JSON.stringify({c,p}))
   assert.ok(c+p>.02,JSON.stringify({c,p}))

@@ -1,0 +1,98 @@
+{
+  "id": "clinicabv",
+  "title": "Clínica Bella Vista",
+  "package": "C1",
+  "base": [-1590, -418],
+  "verified": "2026-12-29",
+  "baseFeature": "w611285973",
+  "podiumFeature": "w1568120388",
+  "features": {
+    "w611285973": {
+      "v": 6,
+      "date": "2026-10-14",
+      "t": {
+        "addr:street": "Avenida Perú",
+        "amenity": "hospital",
+        "building": "hospital",
+        "building:levels": "5",
+        "healthcare": "hospital",
+        "name": "Clínica Bella Vista"
+      },
+      "p": [[-1588.8252, -400.9286], [-1575.8821, -423.7788], [-1588.9022, -431.0563], [-1594.6974, -434.308], [-1598.9312, -426.8203], [-1593.1799, -423.6129], [-1594.5215, -421.235], [-1596.039, -422.0866], [-1598.8432, -417.1317], [-1597.3367, -416.28], [-1598.1394, -414.8644], [-1599.657, -415.7049], [-1602.4501, -410.7721], [-1600.9436, -409.9315], [-1601.9003, -408.2394], [-1588.8252, -400.9286]],
+      "nodes": [5787886766, 5787886767, 14282189650, 5787886768, 5787886769, 5787886770, 14282189635, 14282189636, 14282189647, 14282189649, 14282189648, 14282189646, 14282189637, 14282189634, 5787886771, 5787886766],
+      "url": "https://www.openstreetmap.org/way/611285973/history/6"
+    },
+    "w1568120388": {
+      "v": 1,
+      "date": "2026-10-14",
+      "t": {
+        "building:levels": "2",
+        "building:part": "yes"
+      },
+      "p": [[-1593.1799, -423.6129], [-1588.9022, -431.0563], [-1594.6974, -434.308], [-1598.9312, -426.8203], [-1593.1799, -423.6129]],
+      "nodes": [5787886770, 14282189650, 5787886768, 5787886769, 5787886770],
+      "url": "https://www.openstreetmap.org/way/1568120388/history/1"
+    }
+  },
+  "upperXZ": [[-1588.8252, -400.9286], [-1575.8821, -423.7788], [-1588.9022, -431.0563], [-1593.1799, -423.6129], [-1594.5215, -421.235], [-1596.039, -422.0866], [-1598.8432, -417.1317], [-1597.3367, -416.28], [-1598.1394, -414.8644], [-1599.657, -415.7049], [-1602.4501, -410.7721], [-1600.9436, -409.9315], [-1601.9003, -408.2394], [-1588.8252, -400.9286]],
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Two ways projected and selected. Estimated upper outline by difference. Keep adapted database available under ODbL with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52, 8.97],
+    "metresPerDegree": [109967, 110601],
+    "axes": "City X east, Z south in metres. Blender X east, Y north, Z up from base at groundM."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [{"url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif", "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"}, {"url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif", "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"}],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "GLO-30 DSM, resampled and smoothed. Estimated ground on the adjusted grid via cutTerrain(makeTerrain(grid, bytes, nativePads()), []) and plotHeights in scripts/model_checks.mjs. No bare-earth survey.",
+    "rangeM": [18.05288146, 20.37755652],
+    "samplesXZHeightM": [[-1588.8252, -400.9286, 18.0528815], [-1575.8821, -423.7788, 18.5801952], [-1588.9022, -431.0563, 19.8217357], [-1594.6974, -434.308, 20.3775565], [-1598.9312, -426.8203, 20.1523716], [-1593.1799, -423.6129, 19.60202], [-1594.5215, -421.235, 19.5303303], [-1596.039, -422.0866, 19.6758827], [-1598.8432, -417.1317, 19.5270211], [-1597.3367, -416.28, 19.3821222], [-1598.1394, -414.8644, 19.3396858], [-1599.657, -415.7049, 19.4845338], [-1602.4501, -410.7721, 19.2629176], [-1600.9436, -409.9315, 19.1639242], [-1601.9003, -408.2394, 19.0843307]],
+    "anchorM": 19.0520003,
+    "apronXZHeightM": [[-1593.3466037, -403.4566937, 18.3731719], [-1593.2587581, -403.6138024, 18.3768479], [-1592.4681474, -405.0277808, 18.409932], [-1592.0191587, -405.8307809, 18.4287205], [-1591.5896912, -406.5988679, 18.4466921]]
+  },
+  "originalDetails": "CC0 1.0 only for original design details. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 18.01,
+    "foundationDepthM": 2.37,
+    "baseBelowMinimumM": 0.042881,
+    "heightM": 19.35,
+    "podiumHeightM": 7.65,
+    "levels": 5,
+    "podiumLevels": 2,
+    "firstSlabM": 4.3,
+    "pitchM": 3.35,
+    "roofSlabM": 17.7,
+    "roofScreenM": 1.65,
+    "entrance": {
+      "estimated": true,
+      "street": "Calle 39 Este",
+      "edge": 14,
+      "xz": [-1593.34660369, -403.456693712],
+      "inwardXZ": [0.48803125386, -0.87282615409],
+      "doorDepthM": 3.6,
+      "landingM": 18.6,
+      "widthM": 3.3,
+      "rampRunM": 2.72,
+      "apronM": 18.39
+    },
+    "estimates": "Only level totals are tagged. Upper remainder, dimensions, heights, façade, services and entrance are estimated. Rear unobserved. Landing and apron are absolute EGM2008 metres. No access claim."
+  }
+}

@@ -999,3 +999,17 @@ The release has 76 scenes, 68 detail swaps in four Godot blocks,
 The next [research task](models/skyline/bellavista.md#help-with-one-detail)
 is to find an openly licensed view of the two roof heights at P.H.
 Bella Vista.
+
+## Checkpoint 43
+
+The [medical buildings](models/skyline/nacional.md) add Clínica Bella
+Vista, Centro Médico Integral de Alta Especialidad and Hospital
+Nacional to [C1](https://github.com/Rolilink/open-pty/issues/18).
+Two bus markers, three lanes along Avenida Perú, a short section of
+Calle 38 and a driveway across Avenida Cuba give street context.
+
+The release contains 79 verified scenes, 71 detail swaps in four
+Godot blocks, 121 cameras and 768 base tiles. Twelve earlier sites
+remain on evidence hold. A [research task](models/skyline/nacional.md#help-with-one-detail)
+is to pin the hospital canopy to a street using an independent
+open view.

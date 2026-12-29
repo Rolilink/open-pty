@@ -174,6 +174,16 @@ const perejilCentral=new Map([
   ]]
 ])
 
+// Hospital block, Geofabrik Panama 26 Dec 2026.
+// © OpenStreetMap contributors, ODbL 1.0. Paint setbacks are estimates.
+const hospitalPeruJunctions=[
+  [-1666.5059,-346.889,6],  // n317441104, Calle 38
+  [-1643.8527,-385.8205,4], // n14391581557, service way
+  [-1628.6003,-412.044,6],  // n317441196, Calle 39 Este
+  [-1593.8067,-469.6229,4], // n14282121371, service way
+  [-1592.4211,-471.9787,7]  // n317444625, Perú continuation and link
+]
+
 function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2) {
   if(shoulders) {
     batch.tint(0xb7bcb6)
@@ -342,6 +352,48 @@ export function blockStreet(batch,id,points,width,y,ground) {
     return true
   }
   calidoniaFurniture(batch,id,points,ground)
+  if(id===619834152) {
+    // Retain all five measured vertices, including the two service mouths.
+    const axis=hospitalPeruJunctions.map(([x,z])=>[x,z])
+    markedAvenue(batch,axis,width,y,ground,3,null,2,hospitalPeruJunctions,0x686e71)
+    return true
+  }
+  // The 10 m continuation and the link overlap the end of Perú. Keep
+  // a consistent paving colour and recess the continuation by 12 mm at
+  // the join to prevent coincident surfaces flickering at eye level.
+  // The continuation is untagged for surface. Its finish is an estimate.
+  if(id===383633280 || id===387000970) {
+    const [ax,az]=points[0]
+    const continuation=id===383633280
+    const base=continuation?(x,z)=>ground(x,z)-.012*(1-fraction((Math.hypot(x-ax,z-az)-6)/6)):ground
+    if(continuation) {
+      batch.tint(0xb7bcb6)
+      batch.street(points,width+2,y-.08,base,.09,true)
+    }
+    batch.tint(0x686e71)
+    batch.street(points,width,y,base,.09,true)
+    return true
+  }
+  if(id===28878129 || id===1581295577) {
+    const calle38=id===28878129
+    const [ax,az]=points[0],[bx,bz]=points.at(-1)
+    const blend=distance=>1-fraction((distance-6)/6)
+    // The viewer's lift follows the tile width. Tie into Perú (10 m)
+    // and Cuba (9 m), then return to the existing lift away from each mouth.
+    // Sit the driveway 2 mm below Cuba where the two surfaces overlap.
+    const cubaLift=(9-width)*.015-(calle38?0:.002)
+    const startLift=calle38?(10-width)*.015:cubaLift
+    const approach=(x,z)=>ground(x,z)+Math.max(
+      startLift*blend(Math.hypot(x-ax,z-az)),
+      cubaLift*blend(Math.hypot(x-bx,z-bz))
+    )
+    if(calle38) markedAvenue(batch,points,width,y,approach,1,null,2,[],0x686e71)
+    else {
+      batch.tint(0xf4efe2)
+      batch.street(points,width,y,approach,.09,true)
+    }
+    return true
+  }
   const centralJunctions=perejilCentral.get(id)
   if(centralJunctions) {
     markedAvenue(batch,points,width,y,ground,3,null,2,centralJunctions,0x686e71)

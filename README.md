@@ -29,6 +29,12 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Hospital Nacional** now has a recessed canopy and paired windows
+based on an openly licensed view. Start at `/#street-nacional-detail`
+or follow the [medical buildings tour](models/skyline/nacional.md) from
+Clínica Bella Vista to Avenida Cuba. The guide explains how to check
+the entrance side with a second open photograph.
+
 **Perejil** has two neighbours that share an edge for almost 22 m.
 Start above [Carmana](models/skyline/carmana.md) at `/#C1-carmana`
 and turn toward [Connie](models/skyline/connie.md) from the street

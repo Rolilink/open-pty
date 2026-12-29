@@ -1072,3 +1072,32 @@ gates by location. They imply no ownership or right of access.
 [Mapillary metadata](MAPILLARY.md#perejil-and-avenida-central) supplied
 research leads only. No photograph was used. See the [terrain record](TERRAIN.md#checkpoint-42)
 and [model credits](models/skyline/bellavista.md#credits).
+
+## Checkpoint 43
+
+### Calidonia medical buildings
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+from Geofabrik supplies six rings, a building relation, adjoining
+roads and stop points. The [audit](models/skyline/hospital-audit.json)
+records versions and projected geometries. Retain attribution on
+produced works and make publicly used adapted databases or qualifying
+changes available under ODbL.
+
+See [Clínica Bella Vista](models/skyline/clinicabv.sources.json),
+[Centro Médico Integral](models/skyline/integral.sources.json) and
+[Hospital Nacional](models/skyline/nacional.sources.json). Grouping
+road or stop records by proximity implies no ownership or public access.
+
+[Virpana](https://commons.wikimedia.org/wiki/User:Virpana),
+[Hospital Nacional (Ciudad de Panamá).jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1200575837),
+25 October 2025, own work on Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+We checked the original 3264 × 2448 file, SHA-256
+`ededfab6780f3737bf842afcd376c51f7aea30a14634e572248acd10190032e2`.
+The [guide](models/skyline/nacional.md#the-photo) identifies the visible
+features, uncertain angle and omitted details. No reference image
+or texture was distributed. [Mapillary metadata](MAPILLARY.md#hospital-nacional-and-neighbouring-clinics)
+provided leads only. See the [terrain record](TERRAIN.md#checkpoint-43)
+and [credits](models/skyline/nacional.md#credits).
