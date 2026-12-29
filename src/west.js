@@ -202,6 +202,26 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===264349667) {
+    // The Balboa crossing scene includes both lane crossings and the
+    // landing to 1.6 m past the turn at n6521715176. See balboasur.py.
+    const join=points.findIndex(([x,z])=>Math.hypot(x+1511.5404,z-426.2673)<.05)
+    if(join<0 || join+1>=points.length)return false
+    const [[x,z],...tail]=points.slice(join)
+    const dx=tail[0][0]-x,dz=tail[0][1]-z,k=1.6/Math.hypot(dx,dz)
+    batch.tint(0xf4efe2)
+    // Sink the first pair of vertices 12 mm under the landing. The
+    // first subdivided quad returns to grade without coplanar surfaces.
+    const apron=(u,v)=>ground(u,v)-(Math.hypot(u-x,v-z)<2.1 ? .012 : 0)
+    batch.street([[x+dx*k,z+dz*k],...tail],width,y,apron,.09,true)
+    return true
+  }
+  if(id===380227014 || id===384060298) {
+    // One lane per carriageway. The separate Ecuador Blender median and
+    // south footway follow the same ground and need no centre-line paint.
+    markedAvenue(batch,points,width,y,ground,1,null,1)
+    return true
+  }
   if(id===499546982 || id===147097595) {
     // These two paths run all the way into Bella Vista. Continue the
     // flat tile ribbons only as far as the Calidonia boundary, where

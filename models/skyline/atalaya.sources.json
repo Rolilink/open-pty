@@ -1,0 +1,83 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Atalaya · w352060993 v5",
+    "date": "2026-11-24",
+    "url": "https://www.openstreetmap.org/way/352060993/history/5",
+    "modifications": "Projected footprint and level count used for siting and proportions. Estimated the vertical extent."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Atalaya · 13 levels · w1583834306 v1",
+    "date": "2026-11-24",
+    "url": "https://www.openstreetmap.org/way/1583834306/history/1",
+    "modifications": "Used the part boundary and level count to separate the tower from the two-storey wing."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio Atalaya · 2 levels · w1583834307 v1",
+    "date": "2026-11-24",
+    "url": "https://www.openstreetmap.org/way/1583834307/history/1",
+    "modifications": "Used the part boundary and level count to separate the tower from the two-storey wing."
+  },
+  {
+    "title": "Panama 2017-03-19 (33861734570).jpg",
+    "creator": "Guillaume Baviere",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
+    "date": "2017-03-19",
+    "license": "CC-BY-SA-2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "2017-03-19 by Guillaume Baviere, https://www.flickr.com/photos/84554176@N00/33861734570/ via Wikimedia Commons, https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/",
+    "modifications": "Compared the low ochre block and horizontal light courses between Element and Rivage. Identification inferred from relative position. Planted foreground obscures the entrance. Openings and trim are illustrative. Reduced for visual inspection only. No tracing, reproduced pixels or image textures.",
+    "shareAlike": "Retain title, author, attribution and licence links. Identify changes and distribute adaptations of the photograph under CC BY-SA 2.0 or a licence permitted by its terms.",
+    "verified": true,
+    "fileVersion": "2018-10-02T15:01Z 6000×3594",
+    "sha1": "a6c5f7d7c16317c07dca71c6c4bb053f1ed80a96",
+    "sha256": "cdc70a03b25b575f17a75d47bdc45351d0a206ae102a0de768ce7cc0505ca705",
+    "verification": "Commons credits the original Flickr photographer. FlickreviewR 2 confirmed CC BY-SA 2.0 on 2018-10-02. Canon EOS 80D metadata matches capture date. Original bytes matched Commons SHA-1."
+  },
+  {
+    "title": "Panama 2017-03-19 (34226616836).jpg",
+    "creator": "Guillaume Baviere",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802",
+    "date": "2017-03-19",
+    "license": "CC-BY-SA-2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "attribution": "2017-03-19 by Guillaume Baviere, https://www.flickr.com/photos/84554176@N00/34226616836/ via Wikimedia Commons, https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802, CC BY-SA 2.0, https://creativecommons.org/licenses/by-sa/2.0/",
+    "modifications": "Compared the low ochre block and horizontal light courses between Element and Rivage. Identification inferred from relative position. Planted foreground obscures the entrance. Openings and trim are illustrative. Reduced for visual inspection only. No tracing, reproduced pixels or image textures.",
+    "shareAlike": "Retain title, author, attribution and licence links. Identify changes and distribute adaptations of the photograph under CC BY-SA 2.0 or a licence permitted by its terms.",
+    "verified": true,
+    "fileVersion": "2018-10-02T15:02Z 3856×5584",
+    "sha1": "6894095e49c417a2b4980ff957cfefc8dd0dd392",
+    "sha256": "21bbdfdc1c355d403f092993674d47e12867969cb1499c0d12b1a42e01ee979f",
+    "verification": "Commons credits the original Flickr photographer. FlickreviewR 2 confirmed CC BY-SA 2.0 on 2018-10-02. Canon EOS 80D metadata matches capture date. Original bytes matched Commons SHA-1."
+  }
+]

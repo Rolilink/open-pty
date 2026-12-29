@@ -102,6 +102,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
             // a single footway to the park. It gets no coastal exception.
             assert.ok(v.x>=-1162 && v.x<=-1058 && v.z>=-260 && v.z<=-61)
             assert.ok(v.y>=ground(v.x,v.z)-.63 && v.y<=ground(v.x,v.z)+6.85)
+          } else if(m.id==='balboasur') {
+            assert.ok(v.x>=-1546 && v.x<=-1398 && v.z>=248 && v.z<=433)
+            assert.ok(v.y>=ground(v.x,v.z)-.48 && v.y<=ground(v.x,v.z)+9.0)
+          } else if(m.id==='ecuador') {
+            assert.ok(v.x>=-1528 && v.x<=-1390 && v.z>=166 && v.z<=254)
+            assert.ok(v.y>=ground(v.x,v.z)-.42 && v.y<=ground(v.x,v.z)+14.7)
           } else assert.ok(m.id==='urraca'||strip.has(m.id))
           assert.ok(v.y>=ground(v.x,v.z)-.65 || coastalApron(m,v),m.name+' buried '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())

@@ -9,6 +9,18 @@ const list=JSON.parse(await readFile('inspections.json','utf8'))
 const registry=JSON.parse(await readFile('models/native.json','utf8'))
 const landmarkCount=40+registry.filter(s=>!s.supersedes).length
 const cards={
+  'C1-destiny':[.5,/Destiny Tower.*182 m.*OSM height tag.*w146688650/],
+  'street-destiny':[.5,/Destiny Tower.*182 m.*OSM height tag.*w146688650/],
+  'C1-boulevard':[.5,/Café Boulevard Balboa.*3 m.*Model estimate.*w384068185/],
+  'street-boulevard':[.5,/Café Boulevard Balboa.*3 m.*Model estimate.*w384068185/],
+  'C1-element':[.5,/Element.*118 m.*Model estimate.*w352060994/],
+  'street-element':[.5,/Element.*118 m.*Model estimate.*w352060994/],
+  'C1-atalaya':[.5,/Edificio Atalaya.*42 m.*Model estimate.*w352060993/],
+  'street-atalaya':[.5,/Edificio Atalaya.*42 m.*Model estimate.*w352060993/],
+  'C1-balboasur':[.5,/Ecuador a Calle 31 Este.*w1422723353.*w264349667/],
+  'street-balboasur':[.5,/Ecuador a Calle 31 Este.*w1422723353.*w264349667/],
+  'C1-ecuador':[.5,/Avenida Ecuador.*w380227014.*w384060298/],
+  'street-ecuador':[.5,/Avenida Ecuador.*w380227014.*w384060298/],
   'C1-skyres':[.5,/Sky Residences.*163 m.*Model estimate.*w146701241/],
   'street-skyres':[.5,/Sky Residences.*163 m.*Model estimate.*w146701241/],
   'C1-balboapoint':[.5,/Balboa Point.*29 m.*Model estimate.*w146643247/],
@@ -90,7 +102,7 @@ try {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
         assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
-        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera'])
+        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur'])
           for(const prefix of ['C1-','street-'])assert.ok(values.includes(prefix+site),prefix+site)
         checkedMenu=true
       }
@@ -109,7 +121,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera)$/)
+      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

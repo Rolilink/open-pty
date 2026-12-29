@@ -159,3 +159,18 @@ In another terminal run the desktop and portrait checks with Chrome installed.
 node scripts/inspect.mjs C1-yacht C1-yacht-street C1-cinta C1-italia C1-sur C3-rivera C3-rivera-ramp C3-rivera-toll C3-pablo C3-pablo-ramp C3-pablo-toll S3-azucar S3-steps S3-below S3-avenue S3-andes
 node scripts/detail.mjs
 ```
+
+## Calidonia Sur · checkpoint 27
+
+Enter `#C1-calidonia-sur` for the inland view from the bay. Each exterior
+below has a separate pedestrian view. The [street guide](models/skyline/sur.md)
+links to the open evidence, GLBs and model estimates.
+
+| Exterior | Pedestrian view | Subject |
+| --- | --- | --- |
+| `#C1-destiny` | `#street-destiny` | Destiny Tower and its shaded entrance |
+| `#C1-boulevard` | `#street-boulevard` | Café Boulevard Balboa |
+| `#C1-element` | `#street-element` | Element and the seven-level base |
+| `#C1-atalaya` | `#street-atalaya` | Atalaya and the lower wing |
+| `#C1-ecuador` | `#street-ecuador` | Palm median from the south walk |
+| `#C1-balboasur` | `#street-balboasur` | Balboa sidewalk near Calle 33 |

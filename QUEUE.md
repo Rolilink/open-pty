@@ -758,3 +758,19 @@ Yacht Club has new geometry and an independent source record.
 Its predecessor remains on hold. The next stretch south includes
 Destiny and Element, then the office and apartment towers around
 Calle 27 Este. Further visual research and clearance are required there.
+
+### 27 · Calidonia Sur
+
+[Four buildings and two public streets](models/skyline/sur.md) connect
+Avenida Ecuador and the Balboa frontage to Calle 31 Este in the model.
+The three new Balboa walks stop before cross streets. Rivage is an
+existing landmark. The new work adds Destiny, Café Boulevard Balboa,
+Element, Atalaya, the planted median on Avenida Ecuador and the
+three stretches of Balboa sidewalk with a crossing to the park. Use `/#C1-calidonia-sur` for the
+whole group and the guide for twelve paired views.
+
+The register now includes 45 Blender scenes. Of these, 33 have
+individual evidence records and 12 remain on hold. The full historical
+viewer lists 81 sites. The public proof views include only the cleared
+scenes and map context. The neighbourhood remains in progress. The blocks by Calle 27 Este, including Balboa Office
+Center and The Sands, still require source and footprint review.
