@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calle 42 in Calidonia** has three new [tower views](models/skyline/calle42.md).
+Start with the diagonal edge of Marina Terraces at `/#C1-marina`,
+compare Nuovo at `/#C1-nuovo` and see the Aquazul corner at
+`/#street-aquazul`. The same buildings appear at Godot stops 55–60.
+
 **La Exposición** opens at `/#C1-porras`. Cross the plaza at
 `/#street-porras`, then inspect the clock above the former Palacio
 de Arte at `/#street-artes`. The [block guide](models/skyline/exposicion.md)

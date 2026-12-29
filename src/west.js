@@ -112,7 +112,7 @@ const balboaLanes=new Map([
   [82306606,3],[73332664,3],[1422723353,3],[265170931,3],
   [74465920,2],[82106782,2],[1422723375,4],[1422723374,4],[1422723373,4]
 ])
-function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36) {
+function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[]) {
   batch.tint(0xb7bcb6)
   batch.street(points,width+shoulders,y-.08,ground,.09,true)
   batch.tint(0x707b80)
@@ -135,6 +135,11 @@ function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36)
       const lo=Math.max(i===1?4:gap,start)
       const hi=Math.min(d-(i===points.length-1?4:gap),start+3.2)
       if(hi-lo<.25 || (i===1 && crossing!=null && lo<crossing+2 && hi>crossing-2)) continue
+      // Keep the full strip continuous. Skip dashes whose extent reaches a side road.
+      if(junctions.some(([u,v,r])=>{
+        const s=((u-x)*(a-x)+(v-z)*(b-z))/d
+        return lo<s+r && hi>s-r && Math.abs((u-x)*(b-z)-(v-z)*(a-x))<=r*d
+      })) continue
       for(let lane=1;lane<lanes;lane++) {
         const s=(lane/lanes-.5)*width
         batch.quad(at(lo,s+.085),at(hi,s+.085),at(hi,s-.085),at(lo,s-.085))
@@ -202,6 +207,21 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===265048833) {
+    // Calle 42 has two mapped lanes. Both internal intersections need
+    // a gap even though n14431382476 is absent from the simplified axis.
+    // Dash lengths, shoulders and distances clear of a junction are estimates.
+    markedAvenue(batch,points,width,y,ground,2,null,1.36,[
+      [-1224.5485,-475.2193,3.5], // service way w1586573196
+      [-1175.0084,-463.1638,5.5]  // Calle República de Bolivia
+    ])
+    return true
+  }
+  if(id===380227016 || id===561329249 || id===1568657973) {
+    // Keep the side streets and the rear parking aisle unstriped.
+    markedAvenue(batch,points,width,y,ground,1,null,id===1568657973?.68:1.36)
+    return true
+  }
   if(id===179816301 || id===223218418) {
     // The residential streets at Parque Porras retain 7 m display widths.
     // Avoid implying marked crossings on Calle 34 Este (both tagged no).

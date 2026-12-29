@@ -1292,5 +1292,98 @@
     "sources": [
       "https://www.openstreetmap.org/way/1569539368/history/1"
     ]
+  },
+  {
+    "id": "marina",
+    "name": "P.H. Marina Terraces",
+    "native": "models/skyline/marina.blend",
+    "export": "models/skyline/marina.glb",
+    "generator": "models/skyline/marina.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973697977414309,
+    "lon": -79.52967562996172,
+    "x": -1064,
+    "z": -409,
+    "groundM": 6.71,
+    "heightM": 96,
+    "heightBasis": "Model estimate",
+    "modelNote": "30 mapped levels including the 7-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w146645041"
+    ],
+    "coveredParts": [
+      "w1568657979",
+      "w1568657980"
+    ],
+    "foundationDepthM": 0.05,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146645041/history/3",
+      "https://www.openstreetmap.org/way/1568657979/history/1",
+      "https://www.openstreetmap.org/way/1568657980/history/1"
+    ]
+  },
+  {
+    "id": "nuovo",
+    "name": "P.H. Nuovo",
+    "native": "models/skyline/nuovo.blend",
+    "export": "models/skyline/nuovo.glb",
+    "generator": "models/skyline/nuovo.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973806475529155,
+    "lon": -79.53020306091827,
+    "x": -1122,
+    "z": -421,
+    "groundM": 6.71,
+    "heightM": 112,
+    "heightBasis": "Model estimate",
+    "modelNote": "34 mapped levels including the 9-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w1319747677"
+    ],
+    "coveredParts": [
+      "w1568657968",
+      "w1568657969"
+    ],
+    "foundationDepthM": 1.7,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1319747677/history/3",
+      "https://www.openstreetmap.org/way/1568657968/history/1",
+      "https://www.openstreetmap.org/way/1568657969/history/2"
+    ]
+  },
+  {
+    "id": "aquazul",
+    "name": "P.H. Aquazul",
+    "native": "models/skyline/aquazul.blend",
+    "export": "models/skyline/aquazul.glb",
+    "generator": "models/skyline/aquazul.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973896890624859,
+    "lon": -79.53060318095429,
+    "x": -1166,
+    "z": -431,
+    "groundM": 7.94,
+    "heightM": 68.16,
+    "heightBasis": "Model estimate",
+    "modelNote": "20 mapped levels including the 3-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w146802051"
+    ],
+    "coveredParts": [
+      "w1568657972",
+      "w1568657970"
+    ],
+    "foundationDepthM": 0.96,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146802051/history/4",
+      "https://www.openstreetmap.org/way/1568657972/history/1",
+      "https://www.openstreetmap.org/way/1568657970/history/2"
+    ]
   }
 ]

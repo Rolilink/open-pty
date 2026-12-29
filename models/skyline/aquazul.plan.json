@@ -1,0 +1,196 @@
+{
+  "id": "aquazul",
+  "title": "P.H. Aquazul",
+  "package": "C1",
+  "base": [-1166, -431],
+  "verified": "2026-12-29",
+  "baseFeature": "w146802051",
+  "towerFeature": "w1568657972",
+  "podiumFeature": "w1568657970",
+  "features": {
+    "w146802051": {
+      "v": 4,
+      "date": "2026-11-29",
+      "t": {
+        "building": "apartments",
+        "building:levels": "20",
+        "name": "P.H. Aquazul"
+      },
+      "p": [
+        [-1170.3788, -450.3341],
+        [-1175.3053, -447.8787],
+        [-1191.2065, -419.5317],
+        [-1154.1037, -410.562],
+        [-1145.7902, -444.3838],
+        [-1170.3788, -450.3341]
+      ],
+      "nodes": [
+        1600365092,
+        14288483411,
+        1600365110,
+        1600365071,
+        1600365109,
+        1600365092
+      ],
+      "url": "https://www.openstreetmap.org/way/146802051/history/4"
+    },
+    "w1568657972": {
+      "v": 1,
+      "date": "2026-10-16",
+      "t": {
+        "building:levels": "20",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1180.8366, -421.9096],
+        [-1177.7136, -421.1244],
+        [-1177.4607, -422.1308],
+        [-1173.3039, -421.1022],
+        [-1172.6661, -423.635],
+        [-1167.1897, -422.2746],
+        [-1167.7066, -420.2174],
+        [-1165.0564, -419.5538],
+        [-1165.5292, -417.6626],
+        [-1157.6006, -415.6828],
+        [-1152.6521, -435.2371],
+        [-1160.4927, -437.1947],
+        [-1161.0756, -434.861],
+        [-1163.3849, -435.4361],
+        [-1163.8907, -433.4232],
+        [-1170.2248, -435.0048],
+        [-1169.697, -437.1283],
+        [-1173.9747, -438.1901],
+        [-1173.6668, -439.3957],
+        [-1176.262, -440.0371],
+        [-1180.8366, -421.9096]
+      ],
+      "nodes": [
+        14288483429,
+        14288483445,
+        14288483446,
+        14288483449,
+        14288483450,
+        14288483452,
+        14288483451,
+        14288483448,
+        14288483447,
+        14288483430,
+        14288483431,
+        14288483438,
+        14288483439,
+        14288483440,
+        14288483441,
+        14288483442,
+        14288483443,
+        14288483444,
+        14288483437,
+        14288483432,
+        14288483429
+      ],
+      "url": "https://www.openstreetmap.org/way/1568657972/history/1"
+    },
+    "w1568657970": {
+      "v": 2,
+      "date": "2026-11-29",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1170.3788, -450.3341],
+        [-1175.3053, -447.8787],
+        [-1191.2065, -419.5317],
+        [-1154.1037, -410.562],
+        [-1145.7902, -444.3838],
+        [-1170.3788, -450.3341]
+      ],
+      "nodes": [
+        1600365092,
+        14288483411,
+        1600365110,
+        1600365071,
+        1600365109,
+        1600365092
+      ],
+      "url": "https://www.openstreetmap.org/way/1568657970/history/2"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected ways and tags, projected to metres. Share adapted databases under ODbL with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52, 8.97],
+    "metresPerDegree": [109967, 110601],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "stepM": 50,
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground on 50 m SW–NE triangles. plotHeights on main outline using cutTerrain(makeTerrain(grid, bytes, nativePads()), []), including White Tower influence. No pad changes.",
+    "rangeM": [7.98540702, 8.89912068],
+    "samplesXZM": [
+      [-1170.3788, -450.3341, 8.8926537],
+      [-1175.3053, -447.8787, 8.89912068],
+      [-1191.2065, -419.5317, 8.38471531],
+      [-1154.1037, -410.562, 7.98540702],
+      [-1145.7902, -444.3838, 8.40287239],
+      [-1171.04913626, -450, 8.89468821],
+      [-1182.55888403, -417.44111597, 8.20929352],
+      [-1150, -427.25707676, 8.23611352],
+      [-1150, -445.40254743, 8.52644112],
+      [-1168.99818873, -450, 8.86597495],
+      [-1153.70166975, -446.29833025, 8.55558032]
+    ],
+    "anchorM": 8.36000025,
+    "entranceGroundM": 8.73829391
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 7.94,
+    "foundationDepthM": 0.96,
+    "baseBelowMinimumM": 0.04540702,
+    "heightM": 68.16,
+    "podiumHeightM": 11.36,
+    "levels": 20,
+    "podiumLevels": 3,
+    "lobbyHeightM": 4,
+    "floorPitchM": 3.2,
+    "roofM": 65.76,
+    "parapetM": 1,
+    "serviceRiseM": 2.4,
+    "entrance": {
+      "xz": [-1164.947, -447.2706],
+      "stationM": 6,
+      "insetM": 1.7,
+      "landingM": 8.9,
+      "basis": "Estimated door centre from the chamfer along the Calle 42 frontage. No access claim."
+    },
+    "heightBasis": "Only the level totals are tagged. Three podium levels and seventeen upper floors. Local heights from embedded base, including 0.96 m to lobby, 4 m lobby, 19 × 3.20 m and rooftop services.",
+    "limits": "Estimated heights, entrance, finishes, recessed terraces, façade bays, screens and roof equipment. Original interpretation from outlines and levels alone."
+  }
+}

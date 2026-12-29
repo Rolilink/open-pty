@@ -59,6 +59,12 @@ const VIEWS := [
     ["Parque Porras · Plaza", Vector3(-1815,18.9426,34.3), Vector3(-1802.15,21.8,11.94), 62.0],
     ["Edificio circular · La Exposición", Vector3(-1782,33,-23), Vector3(-1771.1,19.62,-42.4), 46.0],
     ["Cubierta de tejas · La Exposición", Vector3(-1779,19.056,-28), Vector3(-1771.1,19.7,-42.4), 62.0],
+    ["Marina Terraces · Calle 42", Vector3(-1034,143,-458), Vector3(-1066.2,58,-415), 54.0],
+    ["Marina Terraces · Acceso", Vector3(-1056,8.8015,-445), Vector3(-1062.1,12.9,-427.45), 62.0],
+    ["Nuovo · Calle 42", Vector3(-1161,197,-502), Vector3(-1121,63,-422), 47.0],
+    ["Nuovo · Entrada", Vector3(-1112,9.7991,-455), Vector3(-1116.52,13.9,-437.27), 62.0],
+    ["Aquazul · Calle 42", Vector3(-1205,129,-470), Vector3(-1166.5,43,-429), 50.0],
+    ["Aquazul · Esquina", Vector3(-1169,11.346,-470), Vector3(-1164.95,14.7,-447.27), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

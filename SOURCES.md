@@ -876,3 +876,24 @@ change notices and follow the individual share-alike terms if reusing
 or adapting any photograph. The [Mapillary results](MAPILLARY.md#la-exposición-and-parque-porras)
 are metadata leads only. See the [scene guide](models/skyline/exposicion.md#credits)
 for the terms on the original work.
+
+## Checkpoint 36
+
+### Calle 42 · Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The
+[Geofabrik Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies the three outlines, six building parts, streets and boundary
+check. Keep attribution and offer the derivative database or qualifying
+changes under ODbL. See the [audit](models/skyline/calle42-audit.json)
+for the SHA-256 digest and versioned objects, and the
+[terrain record](TERRAIN.md#checkpoint-36) for elevation terms.
+
+The individual registers for [Marina Terraces](models/skyline/marina.sources.json),
+[Nuovo](models/skyline/nuovo.sources.json) and [Aquazul](models/skyline/aquazul.sources.json)
+describe each change. No photographic reference could be confidently
+matched to these three frontages. [Mapillary results](MAPILLARY.md#calle-42-in-calidonia)
+remain metadata leads. No external imagery, textures, copied designs
+or claimed measured heights are included. See the [scene notes](models/skyline/calle42.md#credits)
+for the scope of the original contributions.
