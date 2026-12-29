@@ -915,5 +915,94 @@
       "https://www.openstreetmap.org/way/1285239590/history/3",
       "https://www.openstreetmap.org/way/553563488/history/7"
     ]
+  },
+  {
+    "id": "h2o",
+    "name": "P.H. H2O on The Ocean",
+    "native": "models/skyline/h2o.blend",
+    "export": "models/skyline/h2o.glb",
+    "generator": "models/skyline/h2o.py",
+    "exportOnlyInSource": [],
+    "lat": 8.965975190097739,
+    "lon": -79.53439346349359,
+    "x": -1582.806,
+    "z": 445.148,
+    "groundM": 4.8,
+    "heightM": 105.6,
+    "heightBasis": "Model estimate",
+    "modelNote": "33 mapped levels in total, including a six-level podium. Roof, façade, floor heights and lobby estimated.",
+    "replaces": [
+      "r17960636"
+    ],
+    "coveredParts": [
+      "w1309931599",
+      "w1309528488"
+    ],
+    "foundationDepthM": 1.3,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/relation/17960636/history/2",
+      "https://www.openstreetmap.org/way/352060992/history/3",
+      "https://www.openstreetmap.org/way/1309931599/history/2",
+      "https://www.openstreetmap.org/way/1309528488/history/2",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802",
+      "https://commons.wikimedia.org/w/index.php?title=File:Cinta_Costera.jpg&oldid=1231647073"
+    ]
+  },
+  {
+    "id": "daniela",
+    "name": "Edificio Daniela",
+    "native": "models/skyline/daniela.blend",
+    "export": "models/skyline/daniela.glb",
+    "generator": "models/skyline/daniela.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966282800336344,
+    "lon": -79.53457091672956,
+    "x": -1602.32,
+    "z": 411.126,
+    "groundM": 5.72,
+    "heightM": 12.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "Four mapped levels with a rear courtyard. Height, windows and doorway estimated.",
+    "replaces": [
+      "w1093272146"
+    ],
+    "foundationDepthM": 0.88,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1093272146/history/2",
+      "https://www.openstreetmap.org/way/380227012/history/15"
+    ]
+  },
+  {
+    "id": "paseotreinta",
+    "name": "Paseo Treinta · Avenida Balboa y Calle 31 Este",
+    "native": "models/skyline/paseotreinta.blend",
+    "export": "models/skyline/paseotreinta.glb",
+    "generator": "models/skyline/paseotreinta.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966112150884712,
+    "lon": -79.53436794674765,
+    "x": -1580,
+    "z": 430,
+    "groundM": 4.61962,
+    "heightM": 4.38013,
+    "heightBasis": "Model estimate",
+    "modelNote": "Sidewalk widths, two door connections, surface details and lighting are estimates.",
+    "replaces": [],
+    "terrainFollowing": true,
+    "featureRef": "w265170931 · w380227012",
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/265170931/history/28",
+      "https://www.openstreetmap.org/way/380227012/history/15",
+      "https://www.openstreetmap.org/way/28878254/history/16",
+      "https://www.openstreetmap.org/way/1309931599/history/2",
+      "https://www.openstreetmap.org/way/1093272146/history/2"
+    ]
   }
 ]

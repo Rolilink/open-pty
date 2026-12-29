@@ -715,3 +715,45 @@ planting and lamp forms. Neither establishes the specific gazebo
 details, bridge hardware or training centre façade. The [new coverage
 search](MAPILLARY.md#western-cinta-costera) provides camera locations only.
 The [scene guide](models/skyline/cintasur.md) identifies the estimates.
+
+## Checkpoint 32
+
+### Avenida Balboa at Calle 31 Este
+
+The [Geofabrik Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+dated 26 December 2026 supplies the [parcel plan](models/skyline/treinta.plan.json)
+and [street plan](models/skyline/paseotreinta.plan.json). Both buildings
+are inside [Calidonia r11381614 v10](https://www.openstreetmap.org/relation/11381614/history/10).
+The plans retain selected feature versions, tags and projected vertices.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Keep the
+notice and share the adapted database under the same terms.
+
+* [H2O](models/skyline/h2o.sources.json) replaces r17960636 v2. Its
+  sole outer w352060992 v3 matches the six-level podium w1309931599 v2.
+  The 33 levels of w1309528488 v2 include those first six levels.
+* [Edificio Daniela](models/skyline/daniela.sources.json) replaces
+  w1093272146 v2. The outline and four levels are mapped. The two
+  buildings use an assumed 3.2 m per level, with estimated entrances.
+* [Paseo Treinta](models/skyline/paseotreinta.sources.json) uses
+  w265170931 v28 and w380227012 v15 from the shared junction
+  n1902485290 v3. Calle 30 Este w28878254 v16 and the other road,
+  footway and parcel records constrain the extent. The paving, furniture,
+  drainage and curb profile are estimates. The underlying roads and
+  [elevation source](TERRAIN.md#checkpoint-32) remain unchanged.
+
+### Visual checks for H2O
+
+Guillaume Baviere’s [first skyline](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_%2833861734570%29.jpg&oldid=1195159055)
+and [second skyline](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_%2834226616836%29.jpg&oldid=932743802)
+of 19 March 2017, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/),
+show the order of the towers, the pale frame and staggered end openings.
+Felipe Valduga’s [Cinta Costera](https://commons.wikimedia.org/w/index.php?title=File:Cinta_Costera.jpg&oldid=1231647073),
+26 February 2015, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/),
+helps distinguish the inset blue grid and upper gallery. The [identification](models/skyline/h2o.md#reading-the-skyline)
+is probable. The register records page revisions and image hashes.
+
+These are observations only. No photographic content, traced geometry
+or photographic adaptations are distributed. The street-level details
+and Daniela’s façades are original estimates. [Mapillary metadata](MAPILLARY.md#h2o-and-edificio-daniela)
+identified possible follow-up views. No Mapillary image entered this pass.

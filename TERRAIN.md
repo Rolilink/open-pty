@@ -499,3 +499,25 @@ plus 0.318 m. The junction path stands 0.345 m above local ground.
 0.14 m in each of the three meshes. The deck viewpoint sits partway
 along the first segment. Its height differs from the [midspan value](models/skyline/cinta.md#ground-and-bridge-checks).
 Neither the crossing dimensions nor the resulting clearances are surveyed.
+
+## Checkpoint 32
+
+The [Calle 30–31 Este block](models/skyline/treinta.md) uses the same
+Copernicus surface and local interpolation. No new building pads, terrain
+adjustments or shoreline changes were made. The [tests](scripts/treinta.test.js)
+sample vertices and grid crossings along each parcel and include the
+interior nodes of the 50 m triangular relief mesh. These are estimated
+metres in the local EGM2008 model.
+
+| Building | Ground range | Model base | Foundation allowance | Entrance sill |
+| --- | ---: | ---: | ---: | ---: |
+| H2O | 4.804–6.087 | 4.800 | 1.30 | 5.64 |
+| Daniela | 5.729–6.581 | 5.720 | 0.88 | 6.76 |
+
+The [pavement generator](models/skyline/paseotreinta.py) interpolates
+the road-side profile around a shared corner. The modelled slab starts
+about 0.15 m below ground and eases towards each sill. Samples at the
+outer lip of each doorway in the full mesh differ from the estimated
+sill by less than 0.01 m. The [section notes](models/skyline/paseotreinta.md#the-narrow-point-at-daniela)
+describe the clearance over the existing shoulder. Heights and kerb
+dimensions are illustrative.

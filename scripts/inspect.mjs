@@ -8,6 +8,12 @@ await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 const landmarkCount=registry.length
 const cards={
+  'C1-h2o':[.5,/H2O.*106 m.*Model estimate.*r17960636/],
+  'street-h2o':[.5,/H2O.*106 m.*Model estimate.*r17960636/],
+  'C1-daniela':[.5,/Edificio Daniela.*13 m.*Model estimate.*w1093272146/],
+  'street-daniela':[.5,/Edificio Daniela.*13 m.*Model estimate.*w1093272146/],
+  'C1-paseotreinta':[.5,/Paseo Treinta.*Selected surface.*Estimated grades.*w265170931.*w380227012/],
+  'street-paseotreinta':[.5,/Paseo Treinta.*Selected surface.*Estimated grades.*w265170931.*w380227012/],
   'C1-bayview':[.5,/Bay View.*93 m.*Model estimate.*w386567273/],
   'street-bayview':[.5,/Bay View.*93 m.*Model estimate.*w386567273/],
   'C1-plazapacifico':[.5,/Plaza del Pacifico.*16 m.*Model estimate.*w1383572850/],
@@ -119,7 +125,7 @@ try {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
         assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
-        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga'])
+        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga','h2o','daniela','paseotreinta'])
           for(const prefix of ['C1-','street-'])assert.ok(values.includes(prefix+site),prefix+site)
         checkedMenu=true
       }
@@ -138,7 +144,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga)$/)
+      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

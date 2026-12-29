@@ -29,6 +29,12 @@ const VIEWS := [
     ["Cinta Costera · Pasarela sur", Vector3(-1700,55,892), Vector3(-1694,5,835), 49.0],
     ["Pasarela sur · Sobre la avenida", Vector3(-1712.273,12.279,826.11), Vector3(-1690,10.24,839.33), 59.0],
     ["Pasarela sur · Desde el andén", Vector3(-1712.5,6.103,838.43), Vector3(-1696.5,8.45,835), 59.0],
+    ["H2O on The Ocean · Avenida Balboa", Vector3(-1444,105,604), Vector3(-1583,48,444), 46.0],
+    ["H2O · Acceso", Vector3(-1558.8896,6.6821,476.9484), Vector3(-1569.23,8.55,452.74), 62.0],
+    ["Edificio Daniela · Calle 31 Este", Vector3(-1596,73,365), Vector3(-1602.8,10,410), 46.0],
+    ["Daniela · Entrada", Vector3(-1585.4586,8.1255,395.0706), Vector3(-1596.6164,8.38,400.5968), 62.0],
+    ["Paseo Treinta · Esquina de Calle 31", Vector3(-1526,39,454), Vector3(-1554.35,6.08,433.86), 46.0],
+    ["Paseo Treinta · Acera", Vector3(-1553.4738,7.7135,432.3033), Vector3(-1563.8282,6.36,449.4144), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

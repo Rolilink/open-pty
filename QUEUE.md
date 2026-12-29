@@ -845,3 +845,19 @@ Keep the next area in Calidonia. Seek an individually cleared, recent
 view of the training centre and refine the remaining western frontage
 one footprint at a time. Coordinate with C1 contributors before starting.
 Leave the seafood market for [H4](https://github.com/Rolilink/open-pty/issues/33).
+
+## Checkpoint 32
+
+[Calidonia between Calle 30 and Calle 31 Este](models/skyline/treinta.md)
+adds H2O, Edificio Daniela and their shared corner in
+[C1](https://github.com/Rolilink/open-pty/issues/18). Open `/#C1-h2o`
+and `/#street-paseotreinta` or Godot stops 25–30. The catalogue now has
+42 detailed scenes. The four-block Godot sample can swap 34 of them.
+The 768 base tiles and 12 earlier evidence holds are unchanged.
+
+Continue within Calidonia. Compare Atalaya and Element immediately
+across Calle 31 with individually cleared views. Check the adjoining
+low blocks and the walk to Calle 32 before extending the street.
+A verified façade reference for Daniela and the connection from the
+western park through the parking edge remain useful independent tasks.
+Coordinate work in the zone issue and leave it open for the next block.
