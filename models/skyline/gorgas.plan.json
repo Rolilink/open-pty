@@ -1,0 +1,241 @@
+{
+  "id": "gorgas",
+  "title": "Facultad de Ciencias de la Salud Dr. William C. Gorgas",
+  "package": "C1",
+  "base": [
+    -1597,
+    -23
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w385872851",
+  "features": {
+    "w385872851": {
+      "v": 4,
+      "date": "2026-11-29",
+      "t": {
+        "name": "Facultad de Ciencias de la Salud Dr. William C. Gorgas",
+        "building": "university",
+        "building:levels": "5",
+        "addr:street": "Avenida Justo Arosemena"
+      },
+      "p": [
+        [
+          -1591.4754,
+          -2.8314
+        ],
+        [
+          -1576.9158,
+          -28.0595
+        ],
+        [
+          -1603.0549,
+          -42.9242
+        ],
+        [
+          -1617.5926,
+          -17.6409
+        ],
+        [
+          -1608.6193,
+          -12.52
+        ],
+        [
+          -1593.5428,
+          -4.0148
+        ],
+        [
+          -1591.4754,
+          -2.8314
+        ]
+      ],
+      "nodes": [
+        3892087435,
+        3892087436,
+        3892087437,
+        3892087438,
+        3892087441,
+        3892087440,
+        3892087435
+      ],
+      "url": "https://www.openstreetmap.org/way/385872851/history/4"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outline. Retain attribution and make adapted databases available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Metres X east, Z south. Local Blender X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled and smoothed DSM with local adjustments. Estimated ground from src/relief.js and cutTerrain(makeTerrain(grid, bytes, nativePads()), []). Range via plotHeights in scripts/model_checks.mjs. Surface returns may include roofs.",
+    "rangeM": [
+      12.046314,
+      13.517964
+    ],
+    "samplesXZHeightM": [
+      [
+        -1591.4754,
+        -2.8314,
+        12.046314
+      ],
+      [
+        -1576.9158,
+        -28.0595,
+        12.29314
+      ],
+      [
+        -1603.0549,
+        -42.9242,
+        13.517964
+      ],
+      [
+        -1617.5926,
+        -17.6409,
+        13.362464
+      ],
+      [
+        -1608.6193,
+        -12.52,
+        12.878093
+      ],
+      [
+        -1593.5428,
+        -4.0148,
+        12.128468
+      ]
+    ],
+    "anchorM": 12.754,
+    "apronXZHeightM": [
+      [
+        -1586.394937,
+        -11.634556,
+        12.125498
+      ],
+      [
+        -1586.576821,
+        -11.739524,
+        12.132746
+      ],
+      [
+        -1589.305075,
+        -13.314049,
+        12.251946
+      ],
+      [
+        -1590.032609,
+        -13.733923,
+        12.285528
+      ],
+      [
+        -1584.1956,
+        -15.44545,
+        12.159776
+      ],
+      [
+        -1584.377484,
+        -15.550418,
+        12.167025
+      ],
+      [
+        -1587.105738,
+        -17.124944,
+        12.292671
+      ],
+      [
+        -1587.833272,
+        -17.544817,
+        12.326253
+      ],
+      [
+        -1581.996263,
+        -19.256344,
+        12.199066
+      ],
+      [
+        -1582.178146,
+        -19.361313,
+        12.207461
+      ],
+      [
+        -1584.9064,
+        -20.935838,
+        12.333396
+      ],
+      [
+        -1585.633935,
+        -21.355712,
+        12.366978
+      ]
+    ],
+    "doorM": 12.326253
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 5,
+    "podiumLevels": 1,
+    "groundM": 12,
+    "foundationDepthM": 1.52,
+    "baseBelowMinimumM": 0.046314,
+    "heightM": 20.25,
+    "podiumHeightM": 5.15,
+    "lobbyHeightM": 3.63,
+    "pitchM": 3.2,
+    "roofM": 17.95,
+    "parapetM": 0.88,
+    "serviceHeightM": 2.3,
+    "entrance": {
+      "xz": [
+        -1584.1956,
+        -15.44545
+      ],
+      "inwardXZ": [
+        -0.866112360871,
+        -0.499849355653
+      ],
+      "landingM": 12.39,
+      "doorDepthM": 4.2,
+      "rampRunM": 3.36,
+      "lipM": 12.19,
+      "lipCrossfallM": 0.06,
+      "widthM": 8.8,
+      "estimated": true,
+      "edge": "Avenida Justo Arosemena, p0–p1"
+    },
+    "estimates": "Only five total levels tagged. Height above embedded base includes foundation, one plinth level, four typical floors and rooftop services. Heights, façade, materials, entrance location and grades estimated. No survey or public access claim."
+  }
+}

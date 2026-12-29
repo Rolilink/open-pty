@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 76 cameras. Drag with the left
+Use the left and right arrow keys to visit 82 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -32,6 +32,8 @@ Stops 55–60 visit the three [Calle 42 towers](https://github.com/Rolilink/open
 Stops 61–68 follow [Calles 39 and 40](https://github.com/Rolilink/open-pty/blob/main/models/skyline/vista.md) in Calidonia. Each pair shows an aerial and a street view. Look for the perforated panels at Vista Balboa, the opening in the screens at South Beach, the red fins at Balboa Bay and the ochre frame at Alexa. Heights, finishes, gates, doors and signal hardware are estimates.
 
 Stops 69–76 explore [Calle 41 and Avenida Cuba](https://github.com/Rolilink/open-pty/blob/main/models/skyline/bonanza.md). Each pair starts above the roof and ends at the estimated entrance. Compare the setbacks at Bonanza Plaza and Torre Habana with the single outlines at Tarraco and Escuela Americana. Heights, finishes and street hardware are estimates.
+
+Stops 77–82 show the [Hatillo block](https://github.com/Rolilink/open-pty/blob/main/models/skyline/hatillo.md) and two neighbours. Look through the upper wings of City Hall and down into its courtyard. The other pairs show the Gorgas faculty building and Hotel Latino. Heights and entrance locations are estimates.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

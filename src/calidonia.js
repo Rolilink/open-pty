@@ -5,7 +5,18 @@
 // Geofabrik Panama 2026-12-26, pinned in SOURCES.md.
 // C1 #18. Support positions, head counts and heights are estimates.
 // Each head faces the preceding node on its incoming way.
+// One Calle 36 ribbon owns both installations across the block.
 const signalJunctions = new Map([
+  [386987699, [
+    [[-1632.944, -155.8036], [ // Avenida Cuba, n317441292 v23
+      [[-1628.5, -145.5], [-1580.2698, -125.875], 3.65], // Calle 36 w386987699 v3
+      [[-1638, -168], [-1595.4782, -221.0029], 3.85]      // Avenida Cuba w619834153 v12
+    ]],
+    [[-1523.7357, -93.7675], [ // Avenida Justo Arosemena, n3903298865 v5
+      [[-1512, -94.5], [-1490.0419, -74.8105], 3.65], // Calle 36 w28878157 v10
+      [[-1536.5, -92], [-1533.8637, -75.9718], 3.85]  // Avenida Justo Arosemena w265035144 v11
+    ]]
+  ]],
   [386567272, [
     [[-1199.4101, -169.3412], [ // Avenida 5a Sur, n317441115 v9
       [[-1197, -161], [-1121.2675, -121.5947], 3.85], // Calle 39 w386567272 v3
@@ -27,6 +38,7 @@ const signalJunctions = new Map([
 
 // Hinge setbacks, leaf dimensions and the parked open positions are estimates.
 const gates = new Map([
+  [1309108770, {node: [-1627.2587, -57.2913], side: -1, setback: 3.45}], // n14290807181 v2, way v4
   [1449281338, {node: [-1209.9999, -268.5945], side: 1}], // n13293697218 v3
   [1323034169, {node: [-1189.733, -257.0146], side: -1}], // n13293697219 v3
   [1323034165, {node: [-1460.603687, -432.062806], side: -1, setback: 3.75, opensBack: true}] // n14287622799 v1, way v2
@@ -88,7 +100,7 @@ function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false}) {
 }
 
 export function calidoniaFurniture(batch,id,points,ground) {
-  // The Calle 39 ribbon owns each entire junction installation.
+  // Each installation is owned by one street ribbon.
   for(const [junction,heads] of signalJunctions.get(id) ?? []) {
     for(const [base,approach,height] of heads) signal(batch,ground,junction,base,approach,height)
   }

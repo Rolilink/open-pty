@@ -325,3 +325,31 @@ The [road tests](scripts/avenidas41.test.js) and [fixture tests](scripts/cuba_st
 check the generated triangles. The [audit](models/skyline/bonanza-audit.json)
 includes 23 shared highway nodes, a separate barrier and the 16
 additional ways that meet the nine selected road segments.
+
+## Hatillo · checkpoint 39
+
+| Aerial | Street | What to check | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-hatillo` | `/#street-hatillo` | Daylight between the wings under the glazed top floor | 77–78 |
+| `/#C1-gorgas` | `/#street-gorgas` | Terracotta sunshades and recessed portico | 79–80 |
+| `/#C1-latino` | `/#street-latino` | Blue-green panels on the Calle 36 frontage | 81–82 |
+
+The [municipal block](models/skyline/hatillo.md) is bounded by two
+one-way avenues. Avenida Cuba w619834153 has three lanes here.
+Avenida Justo Arosemena w265035144 has four. They cross the tile edge
+at Z = 0. The [road code](src/west.js) retains the existing road axes.
+Three dashed dividers on Justo Arosemena break at the five internal
+junctions, including both driveway mouths. On Cuba, the gaps at Calles
+35 and 36 follow the original node coordinates. The simplified display
+line drops the Calle 35 node. Calle 35 w589716807 and Calle 36
+w386987699 and w380228814 have no lane counts. They keep a 7 m
+display width and no stripes.
+
+The [audit](models/skyline/hatillo-audit.json) checks entire ways,
+so it includes control nodes beyond this block. At the two Calle 36
+junctions n317441292 and n3903298865, each model has two heads,
+one facing each incoming direction. The parking aisle w1309108770
+owns a gate at n14290807181. Pole positions, signal hardware, paint
+spacing, widths and the open gate position are estimates. They imply
+no active traffic phase or public access. See the [pavement](scripts/hatillo_roads.test.js)
+and [fixture](scripts/hatillo_street.test.js) tests.

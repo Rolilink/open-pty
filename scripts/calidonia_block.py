@@ -59,7 +59,7 @@ class CalidoniaBlock:
     Only the requested outlines and parts must be in Calidonia tile -1_-1.
     """
 
-    def __init__(self, pbf, buildings, streets, *, neighbours=(), way_tags=(), node_tags=()):
+    def __init__(self, pbf, buildings, streets, *, neighbours=(), way_tags=(), node_tags=(), extra_nodes=()):
         self.relation = None
         for obj in osmium.FileProcessor(pbf, osmium.osm.RELATION):
             if obj.id == CALIDONIA:
@@ -91,7 +91,7 @@ class CalidoniaBlock:
         require(self.ways.keys() == required, "Missing required OSM ways")
 
         outline_nodes = {node for ident in buildings for node in self.refs[ident]}
-        required_nodes = {node for nodes in self.refs.values() for node in nodes}
+        required_nodes = {node for nodes in self.refs.values() for node in nodes} | set(extra_nodes)
         self.nodes, self.points, self.footways = {}, {}, {}
         entities = osmium.osm.NODE | osmium.osm.WAY
         check_pause()

@@ -260,6 +260,12 @@ const avenueViews=[
   ['street-tarraco','Tarraco · Pórtico',-1528.2,-406.9,6.9813,29.5388,-8.9459],
   ['C1-americana','Escuela Americana · Calle 41',-1370,-418,52.9528,147.7244,31.9226,23],
   ['street-americana','Escuela Americana · Fachada',-1371,-429.3,9.9661,151.1134,-4.4312],
+  ['C1-hatillo','Edificio Hatillo · Alcaldía',-1605,-99,140.9752,-100.1093,21.6453,34],
+  ['street-hatillo','Edificio Hatillo · Avenida Cuba',-1622,-109,58.1016,-118.951,-22.4141],
+  ['C1-gorgas','Facultad Gorgas · Calle 35',-1598,-22,66.0076,37.5686,41.8044,22],
+  ['street-gorgas','Facultad Gorgas · Entrada',-1584,-15.5,13.1828,59.4208,-14.2545],
+  ['C1-latino','Hotel Latino · Calle 36',-1643,-188,63.7103,-15.4612,40.0562,25],
+  ['street-latino','Hotel Latino · Portal',-1651.6,-176.8,13.5333,-28.4742,-7.2931],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -625,7 +631,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

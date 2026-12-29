@@ -343,3 +343,28 @@ The individual requests for the four leads and the control returned
 HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
 alone cannot verify the subject or the licence of a capture. No
 Mapillary image informed these models.
+
+## Hatillo and neighbours
+
+At 09:55 UTC on 29 December 2026 the San Felipe control found the
+known image among 543 IDs and 18 sequences within 50 m. Each of
+the following searches used a radius of 85 m and the projected
+centroid of one outline. These areas overlap. Candidates include
+panoramas and other records whose heading could face a site.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| P.H. Hatillo r17955847 | 415 | 21 | 86 | 9 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=1453722368569914) |
+| Facultad Gorgas w385872851 | 339 | 15 | 117 | 15 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=752453996969132) |
+| Hotel Latino w1570975111 | 154 | 8 | 46 | 7 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=349000787834338) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9708535 -79.5345253 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9702067 -79.5345249 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9716943 -79.5349324 --radius 85 --facing --examples 3
+```
+
+The individual requests for the three leads and the control returned
+HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
+alone cannot verify the subject or the licence of a capture. No
+Mapillary image informed these models.

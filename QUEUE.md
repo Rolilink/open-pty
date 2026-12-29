@@ -944,3 +944,17 @@ This brings the release to 63 scenes. The four Godot blocks include
 55 with detail swaps and 76 camera stops. The 768 base tiles and 12
 earlier evidence holds are unchanged. To contribute, pick a single
 entrance or road feature on #18 and follow the [mapping skill](.agents/skills/map-open-pty/SKILL.md).
+
+## Checkpoint 39
+
+[Edificio Hatillo](models/skyline/hatillo.md), the Gorgas faculty
+building and Hotel Latino join [C1](https://github.com/Rolilink/open-pty/issues/18).
+At Hatillo, the podium has a mapped courtyard. Two upper wings meet at a
+glazed bridge. Six camera stops show the three sites. The two Calle 36
+signals and the gate off Calle 35 have estimated hardware.
+
+This brings the release to 66 scenes, with 58 detail swaps in the
+four Godot blocks and 82 camera stops. The 768 base tiles and 12
+earlier evidence holds are unchanged. A useful next task for a
+contributor is to check the orientation of the Hatillo lobby against
+a geolocated, openly licensed street view.

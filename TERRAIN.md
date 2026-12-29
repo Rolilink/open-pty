@@ -651,3 +651,24 @@ slope at different heights. The [tests](scripts/bonanza.test.js)
 compare the ungraded and displayed ranges, the landing surfaces
 and the three levels of model detail. Roofs and vegetation can
 affect the elevation grid. These numbers describe the model only.
+
+## Checkpoint 39
+
+The [Hatillo block](models/skyline/hatillo.md) uses the existing
+processed Copernicus elevation grid at 50 m spacing. For the three
+sites, the outer rings and their intersections with the terrain
+triangles give the following elevations in metres relative to
+EGM2008. The existing site pads leave the ranges unchanged.
+
+| Building | Surface range | Model base | Maximum embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| P.H. Hatillo | 11.303–15.064 | 11.26 | 3.81 | 14.51 |
+| Gorgas faculty building | 12.046–13.518 | 12.00 | 1.52 | 12.39 |
+| Hotel Latino | 12.866–14.080 | 12.82 | 1.27 | 14.09 |
+
+The municipal courtyard lies inside the range of the outer shell.
+The slope spans 3.76 m across the site. The base extends into the
+ground, including uphill, without flattening the block. The
+[model tests](scripts/hatillo.test.js) check heights and the
+[shared probes](scripts/block_checks.mjs) trace each threshold.
+These estimates inherit surface effects from roofs and vegetation.
