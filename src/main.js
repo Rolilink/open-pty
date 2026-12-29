@@ -230,6 +230,19 @@ const avenueViews=[
   ['C1-ramp','Urracá · Park approach',-895,-522,42,42,8,8.7],
   ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
   ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
+  ['C1-calidonia-sur','Calidonia · Avenida Ecuador',-1487,312,395,66,44,53],
+  ['C1-destiny','Destiny Tower · Calidonia',-1432.632,250.499,313,77,18,94],
+  ['street-destiny','Destiny · Entrada',-1423.02,260.254,17,77,-6.4],
+  ['C1-boulevard','Café Boulevard Balboa',-1451.114,276.302,58,43,38,7.9],
+  ['street-boulevard','Boulevard · Terraza',-1442.166,279.742,13.2,68,1.2],
+  ['C1-element','P.H. Element · Calidonia',-1552.898,396.232,222,52,19,61],
+  ['street-element','Element · Entrada',-1541.724,394.998,17.1,39,-5.2],
+  ['C1-atalaya','Edificio Atalaya · Calidonia',-1524.216,368.165,87,78,22,25],
+  ['street-atalaya','Atalaya · Entrada',-1524.465,377.592,13.6,81,-7.1],
+  ['C1-balboasur','Balboa · Ecuador a Calle 31 Este',-1427.7749,280.273,88,48,48,6.61],
+  ['street-balboasur','Balboa · Cerca de Calle 33',-1427.7749,280.273,16.08,-40.728,5.34],
+  ['C1-ecuador','Avenida Ecuador · Calidonia',-1452.952,210.198,112,164,60,6.72],
+  ['street-ecuador','Ecuador · Palmeras',-1452.835,209.939,26.602,35.442,-4.575],
   ['C1-yacht','P.H. Yacht Club',-1139,-194,359,93,14,92],
   ['C1-yacht-street','Yacht Club · Balboa',-1117,-183,82,69,12,17],
   ['C1-avenida','Avenida Balboa · Calidonia',-1126,-183,385,42,39,60],
@@ -540,13 +553,13 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-boulevard'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -628,7 +641,7 @@ function inspect(id,immediate=true) {
     if(id==='C1-balboa') return move(x,z,336,rad(-47),rad(49),immediate)
     if(id==='C1-ramp') return move(-894,-521,105,rad(37),rad(26),immediate)
     if(id==='C1-miramar-entry') return move(-765,-550,65,rad(-123),rad(6),immediate)
-    const factor=({'C1-urraca':2.14,'C1-miramar':1.36,'C1-yacht':1.19,'C1-yacht-street':1.26,'S3-azucar':2,'S3-steps':1,'S3-below':1})[id]??1.43
+    const factor=({'C1-urraca':2.14,'C1-miramar':1.36,'C1-destiny':1.29,'C1-yacht':1.19,'C1-yacht-street':1.26,'S3-azucar':2,'S3-steps':1,'S3-below':1})[id]??1.43
     move(x,z,d*factor,rad(b),rad(pitch),immediate)
   }
   else if(id==='street-loteria') move(x,z,d,rad(b),rad(pitch),immediate,55)
@@ -877,7 +890,7 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera')) return details(m.name,[
+    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef

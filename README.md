@@ -23,6 +23,13 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calidonia Sur** opens at `/#C1-calidonia-sur`. See the palm median
+from `/#street-ecuador` and the Balboa frontage from `/#street-balboasur`.
+Compare [Destiny, the café, Element and Atalaya](models/skyline/sur.md)
+to the existing Rivage tower. The [source register](SOURCES.md#checkpoint-27)
+separates mapped dimensions from inferred details and records the two
+verified Mapillary photographs.
+
 **Avenida Balboa** opens at `/#C1-avenida`. Inspect [five buildings and
 the pedestrian crossing](models/skyline/balboa.md) from the air or start
 along the sidewalk at `/#street-balboapoint`. The 196 m height of Yacht

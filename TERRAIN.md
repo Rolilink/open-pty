@@ -376,3 +376,23 @@ the 50 m boundaries on and around the block, street slopes and all
 three park-side landing seams. [The GLB checks](scripts/east.test.js)
 limit below-grade sidewalk returns to 0.63 m. The independent pavement
 model uses the same sampler as the five adjacent park sections.
+
+## Avenida Ecuador and southern Calidonia · checkpoint 27
+
+The four new buildings share the neighbouring Rivage model grade of
+6.08 m on EGM2008. [The foundation sampler](src/foundations.js) measures
+distance to the four actual perimeters. It keeps 8 m of level margin
+and blends back to the surrounding ground over another 22 m. The
+refined area uses 5 m triangles within 50 m cells in X −1650 to −1350
+and Z 150 to 450. It retains the earlier Rivage control. These are local
+engineering estimates on the processed Copernicus surface.
+
+The two landscape generators use [the same grid](scripts/cinta_ground.mjs).
+The viewer samples each Ecuador carriageway at intervals up to 3 m.
+Lane centrelines, source elevations, the coastline, channel and bridge
+grades are unchanged. The [block tests](scripts/sur.test.js) check
+parcel boundaries, changes across cell edges, road clearance and the
+surfaces beneath pedestrians. The Blender crossing meets the first
+ramp and both mapped crossing nodes, then tapers to the retained park
+path. The road markings and island profile are illustrative. Building heights remain separate from
+elevation. Street mesh spans include grade changes and buried edges.

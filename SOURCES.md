@@ -468,3 +468,63 @@ to verify the individual images. The visual set uses only registered
 scenes with verified evidence and ordinary OSM context. See checkpoint 25
 for the open font in the review media. Existing holds still apply to
 the wider historical viewer.
+
+## Checkpoint 27
+
+[Calidonia Sur](models/skyline/sur.md) uses the same verified Geofabrik
+Panama extract of 26 December 2026 and the elevation notices above.
+Plan © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [four parcels and six parts](models/skyline/sur.plan.json),
+[Ecuador features](models/skyline/ecuador.plan.json) and
+[Balboa frontage](models/skyline/balboasur.plan.json) are geographic
+derivatives under ODbL 1.0. Each record keeps the local geometry,
+tags, edit date and version. The six scene registers supply exact
+history links, individual file grants and digests.
+
+### Building observations
+
+- [Destiny Panama Bay.JPG](https://commons.wikimedia.org/w/index.php?title=File:Destiny_Panama_Bay.JPG&oldid=1139813720) by 123Hollic, taken on 2 December 2009,
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+  The photographer's [original declaration](https://commons.wikimedia.org/w/index.php?oldid=32662269)
+  includes `cc-by-sa-all`. The [redirect in force at upload](https://commons.wikimedia.org/w/index.php?oldid=12667874)
+  led to a [template offering 3.0](https://commons.wikimedia.org/w/index.php?oldid=19551160).
+  We selected that version and verified the original and Rotatebot's
+  2011 rotation. The photo informs the tower and gives partial context
+  for the neighbouring café. The low eave cannot be identified securely.
+- Guillaume Baviere, [Panama 2017-03-19 (33861734570)](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055)
+  and [Panama 2017-03-19 (34226616836)](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802),
+  [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
+  The original Commons files and FlickreviewR results match the earlier
+  [Rivage checks](models/skyline/rivage.sources.json). Element and
+  Atalaya were identified provisionally by skyline order. The photographs
+  give limited evidence about their entrances.
+
+### Mapillary observations
+
+Two photographs by [edward](https://www.mapillary.com/app/user/edward),
+captured on 27 August 2025, show street furnishings on Avenida Ecuador.
+
+| Capture | Verified Commons version | Visible detail |
+| --- | --- | --- |
+| [1133897431414147](https://www.mapillary.com/app/?pKey=1133897431414147&focus=photo) | [1316631934](https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1133897431414147%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M30S403.jpg&oldid=1316631934) | Palm crowns, kerb colour, paving and lamp proportions |
+| [1484397109574722](https://www.mapillary.com/app/?pKey=1484397109574722&focus=photo) | [1316631774](https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1484397109574722%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M26S377.jpg&oldid=1316631774) | Junction lawn, short posts and yellow edging |
+
+Both Commons records identify the same photographer, the exact source
+capture, sequence `t95PN0WAXoOs7iJvBujZbg` and the individual
+[CC BY-SA 4.0 licence](https://creativecommons.org/licenses/by-sa/4.0/).
+We checked the [Mapillary terms](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data), file descriptions,
+structured author, source and licence fields and original JPEG digests.
+The Mapillary coverage index independently matched both IDs, their dates
+and sequence within a metre of the corresponding Commons coordinates.
+The photos were inspected through the verified Commons copies. The
+coverage index by itself only locates possible references. The reported
+headings are unreliable for reconstructing the direction of these shots.
+
+The two crossing nodes are OSM n2700381799 and n2700381790.
+The stripes and raised landing are illustrative. The trees, poles,
+posts and paving are original approximations. The
+Ecuador views provide neighbourhood context for the separate Balboa walk.
+The photographs were reduced or cropped privately for observation.
+No photographic pixels, textures or traced imagery are distributed.
+Photographic adaptations require the applicable attribution, change
+notice and share-alike terms in the individual registers.

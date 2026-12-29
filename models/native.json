@@ -534,5 +534,182 @@
       "https://www.openstreetmap.org/way/1573432471/history/1",
       "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543"
     ]
+  },
+  {
+    "id": "destiny",
+    "name": "Destiny Tower",
+    "native": "models/skyline/destiny.blend",
+    "export": "models/skyline/destiny.glb",
+    "generator": "models/skyline/destiny.py",
+    "exportOnlyInSource": [],
+    "lat": 8.967750237339628,
+    "lon": -79.53311604390407,
+    "x": -1442.332,
+    "z": 248.826,
+    "groundM": 6.08,
+    "heightM": 182,
+    "heightBasis": "OSM height tag",
+    "modelNote": "52 mapped levels and ten-level podium. Gallery openings, transfer floors and street finishes are estimates.",
+    "coveredParts": [
+      "w1571457439",
+      "w1571457440"
+    ],
+    "replaces": [
+      "w146688650"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146688650/history/5",
+      "https://www.openstreetmap.org/way/1571457439/history/1",
+      "https://www.openstreetmap.org/way/1571457440/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Destiny_Panama_Bay.JPG&oldid=1139813720"
+    ]
+  },
+  {
+    "id": "boulevard",
+    "name": "Café Boulevard Balboa",
+    "native": "models/skyline/boulevard.blend",
+    "export": "models/skyline/boulevard.glb",
+    "generator": "models/skyline/boulevard.py",
+    "exportOnlyInSource": [],
+    "lat": 8.96750181282267,
+    "lon": -79.5331959042258,
+    "x": -1451.114,
+    "z": 276.302,
+    "groundM": 6.08,
+    "heightM": 3.2,
+    "heightBasis": "Model estimate",
+    "modelNote": "One mapped storey. Estimated height, canopy, entry, shopfront and seating. The photograph gives partial context only.",
+    "replaces": [
+      "w384068185"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/384068185/history/2",
+      "https://commons.wikimedia.org/w/index.php?title=File:Destiny_Panama_Bay.JPG&oldid=1139813720"
+    ]
+  },
+  {
+    "id": "element",
+    "name": "P.H. Element",
+    "native": "models/skyline/element.blend",
+    "export": "models/skyline/element.glb",
+    "generator": "models/skyline/element.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966463657652282,
+    "lon": -79.53412957523621,
+    "x": -1553.787,
+    "z": 391.123,
+    "groundM": 6.08,
+    "heightM": 118.4,
+    "heightBasis": "Model estimate",
+    "modelNote": "37 mapped levels with a seven-level base. Height, crown and galleries estimated. Photo identification inferred.",
+    "coveredParts": [
+      "w1583834310",
+      "w1583834311"
+    ],
+    "replaces": [
+      "w352060994"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/352060994/history/4",
+      "https://www.openstreetmap.org/way/1583834310/history/1",
+      "https://www.openstreetmap.org/way/1583834311/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802"
+    ]
+  },
+  {
+    "id": "atalaya",
+    "name": "Edificio Atalaya",
+    "native": "models/skyline/atalaya.blend",
+    "export": "models/skyline/atalaya.glb",
+    "generator": "models/skyline/atalaya.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966622146273542,
+    "lon": -79.53389655987705,
+    "x": -1528.163,
+    "z": 373.594,
+    "groundM": 6.08,
+    "heightM": 41.6,
+    "heightBasis": "Model estimate",
+    "modelNote": "13 mapped levels with a two-level wing. Estimated height, balconies and entrance. Photo identification inferred.",
+    "replaces": [
+      "w352060993"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/352060993/history/5",
+      "https://www.openstreetmap.org/way/1583834306/history/1",
+      "https://www.openstreetmap.org/way/1583834307/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802"
+    ],
+    "coveredParts": [
+      "w1583834306",
+      "w1583834307"
+    ]
+  },
+  {
+    "id": "ecuador",
+    "name": "Avenida Ecuador · Calidonia",
+    "native": "models/skyline/ecuador.blend",
+    "export": "models/skyline/ecuador.glb",
+    "generator": "models/skyline/ecuador.py",
+    "exportOnlyInSource": [],
+    "lat": 8.968092241480639,
+    "lon": -79.5332767102858,
+    "x": -1460,
+    "z": 211,
+    "groundM": 5.64988,
+    "heightM": 14.89278,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "featureRef": "w380227014 · w384060298",
+    "modelNote": "138 m of median and south walk. Estimated ground, curb lines, palms, lighting and posts.",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/380227014/history/9",
+      "https://www.openstreetmap.org/way/384060298/history/8",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1133897431414147%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M30S403.jpg&oldid=1316631934",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1484397109574722%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M26S377.jpg&oldid=1316631774"
+    ]
+  },
+  {
+    "id": "balboasur",
+    "name": "Avenida Balboa · Ecuador a Calle 31 Este",
+    "native": "models/skyline/balboasur.blend",
+    "export": "models/skyline/balboasur.glb",
+    "generator": "models/skyline/balboasur.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966943969765193,
+    "lon": -79.53334036574608,
+    "x": -1467,
+    "z": 338,
+    "groundM": 5.25155,
+    "heightM": 9.28857,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "featureRef": "w1422723353 · w264349667",
+    "modelNote": "Three blocks of public paving with estimated kerbs, tactile ramps, street lamps and planters. The crossing alignment follows the mapped footway.",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1422723353/history/1",
+      "https://www.openstreetmap.org/way/264349667/history/7",
+      "https://www.openstreetmap.org/node/2700381799/history/7",
+      "https://www.openstreetmap.org/node/2700381790/history/6",
+      "https://www.openstreetmap.org/way/82306606/history/42",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1133897431414147%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M30S403.jpg&oldid=1316631934",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1484397109574722%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M26S377.jpg&oldid=1316631774"
+    ]
   }
 ]

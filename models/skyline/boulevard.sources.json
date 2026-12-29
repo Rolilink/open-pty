@@ -1,0 +1,49 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Café Boulevard Balboa · w384068185 v2",
+    "date": "2026-10-24",
+    "url": "https://www.openstreetmap.org/way/384068185/history/2",
+    "modifications": "Projected footprint and level count used for siting and proportions. Estimated the vertical extent."
+  },
+  {
+    "title": "File:Destiny Panama Bay.JPG",
+    "creator": "123Hollic",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Destiny_Panama_Bay.JPG&oldid=1139813720",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/Destiny_Panama_Bay.JPG",
+    "date": "2009-12-03",
+    "fileVersion": "2011-12-16T15:28:34Z · 1504 × 3648 · 500790 bytes",
+    "sha1": "4f4a8b2b065ae9596196b048ee8db6eb422a16d9",
+    "sha256": "2e29fa311c508611c7f5ceac61da652e87814eac387391a2e2709b33a4a1b11d",
+    "license": "CC-BY-SA-3.0",
+    "verified": true,
+    "dateBasis": "Own work taken 2 December 2009 and first uploaded the following day. The principal file listed above is the 2011 rotation by Rotatebot.",
+    "originalUpload": "https://upload.wikimedia.org/wikipedia/commons/archive/2/29/20111216152833%21Destiny_Panama_Bay.JPG",
+    "originalUploadTime": "2009-12-03T01:22:08Z",
+    "originalUploadSha1": "8d0256a87d55c70ea7e175ca8b455f41d2b7da25",
+    "originalUploadSha256": "e3a8b0d83bea1fe1a8370ed731afd414c9f7513f521da6b92eec90f0cddc5b28",
+    "authority": "123Hollic declared own work and granted self|GFDL|cc-by-sa-all at Commons revision 32662269. On that date template revision 12667874 redirected to revision 19551160, offering 3.0, 2.5, 2.0 and 1.0. Chose CC BY-SA 3.0 Unported. The original and rotated files were verified by digest.",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "Destiny Panama Bay.JPG © 123Hollic, 2009, rotated by Rotatebot, Wikimedia Commons, CC BY-SA 3.0.",
+    "shareAlike": "Attribute, link the license and identify changes on reuse. Any photographic adaptation requires the same or a compatible share-alike license. No photographic adaptation distributed.",
+    "modifications": "Neighbouring context only. A low eave near the tower is visible. The building identification is uncertain. Canopy proportions, supports, doors and seating are illustrative. Reduced for visual inspection only. No tracing, reproduced pixels or image textures."
+  }
+]
