@@ -207,6 +207,19 @@ const skylineViews=[
   ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70]
 ]
 const avenueViews=[
+  ['C1-cinta-calidonia','Cinta Costera · Calidonia',-1241,224,548,54,61,4],
+  ['C1-cintanorte','Calidonia · Canchas del norte',-934.62,-209.65,133,54,51,3],
+  ['street-cinta-cancha','Canchas · Paseo peatonal',-934.62,-209.65,19.85,61,-0.8],
+  ['C1-cinta-monumento','Monumento a Vasco Núñez de Balboa',-1209.19,130.35,46,64,20,7.5],
+  ['street-cinta-balboa','Balboa · Plaza',-1209.19,130.35,22,55,-8.8],
+  ['C1-cinta-fuente','Fuente Anayansi · Parque',-1294.42,304.27,85,33,45,4],
+  ['street-cinta-fuente','Fuente Anayansi · Estanque',-1294.42,304.27,15.4,95,-1],
+  ['C1-cintapaseo','Cinta Costera · Pasarela',-1484.35,466.06,172,142,36,8],
+  ['street-cinta-paseo','Paseo de la bahía',-1470.76,534.16,29.1,-35,1.4],
+  ['C1-cintasur','Centro Atheyna Bylon · Canchas',-1651,908,228,92,53,5],
+  ['C1-cinta-atheyna','Centro de Entrenamiento Atheyna Bylon',-1618.52,812.89,141,113,33,6],
+  ['C1-cintamirador','Mirador del Pacífico',-1514.93,1060.8,49,120,31,1.2],
+  ['street-cinta-mirador','Mirador · Bahía de Panamá',-1507.04,1066.73,13.4,-118.5,3.7],
   ['C1-calidonia','Calidonia · Avenida Perú',-1913,175,333,13,61,22],
   ['C1-loteria','Lotería Nacional · Tower',-1875.05,205.28,220,89,32,54],
   ['street-loteria','Lotería Nacional · Calle 31',-1872,213.7,24,-43,-7.5],
@@ -515,17 +528,20 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
+const atPavement=id=>id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
+const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
+const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   if(id.startsWith('street-')) {
     const radius=d*Math.cos(rad(pitch))
-    // Pedestrian height above the pavement on this pair of approaches.
-    const offset=id==='street-loteria'||id==='street-archivo'?2.04:4
+    // Approx. 1.69 m above the pavement at the Calidonia stops.
+    const offset=atPavement(id)?pavementEye:4
     const eye=elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -576,6 +592,7 @@ function inspect(id,immediate=true) {
     move(x,z,514,rad(b),rad(9),immediate)
   }
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
+  else if(id.startsWith('street-cinta-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:59)
   else if(portrait && avenueViews.includes(row)) {
     // Place the sloped crown below the menu on a narrow screen.
     if(id==='C1-yacht') deckY=122
@@ -764,8 +781,11 @@ function draw(now) {
              T.MathUtils.clamp(target.z,bounds[1]+200,bounds[3]-200))
   target.y=deckY ?? elevation(target.x,target.z)
   camera.position.add(target).sub(previous)
-  camera.position.y=Math.max(camera.position.y,elevation(camera.position.x,camera.position.z)+3)
+  const floor=elevation(camera.position.x,camera.position.z)
+  const minHeight=pavementViews.has(inspectionName)?pavementEye:3
+  camera.position.y=Math.max(camera.position.y,floor+minHeight)
   controls.update()
+  canvas.dataset.eyeAboveGround=(camera.position.y-floor).toFixed(3)
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
   if(inspectionName==='Lago Miraflores · Both banks') scene.fog.density*=.65
@@ -841,6 +861,11 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
+    if(m.terrainFollowing && m.id.startsWith('cinta')) return details(m.name,[
+      'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
+      'Estimated grades and details · '+m.modelNote,
+      'Blender landscape · '+m.featureRef
+    ],m.sources)
     if(m.id==='urraca') return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated terrain and canopy · footbridge deck at 13.05 m ASL (estimate)',

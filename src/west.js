@@ -107,11 +107,14 @@ const streets=new Set([28878221,380227012,...twoLane,...threeLane,28878111,28878
 // and the two-lane link. Paint spacing and widths are illustrative.
 const balboaLanes=new Map([
   [1227045733,3],[1329449551,3],[1262198713,3],[1327549851,3],
-  [1124504382,3],[1318180629,3],[697805214,3],[146688137,2]
+  [1124504382,3],[1318180629,3],[697805214,3],[146688137,2],
+  // Calidonia. Only one-way carriageways with explicit OSM lane counts.
+  [82306606,3],[73332664,3],[1422723353,3],[265170931,3],
+  [74465920,2],[82106782,2],[1422723375,4],[1422723374,4],[1422723373,4]
 ])
-function markedAvenue(batch,points,width,y,ground,lanes,crossing) {
+function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36) {
   batch.tint(0xb7bcb6)
-  batch.street(points,width+1.36,y-.08,ground,.09,true)
+  batch.street(points,width+shoulders,y-.08,ground,.09,true)
   batch.tint(0x707b80)
   batch.street(points,width,y,ground,.09,true)
   // Carry dash phase through bends. End at junctions instead of drawing
@@ -191,13 +194,33 @@ function peru(batch,points,width,y,ground) {
   }
 }
 
+// Rounded to 0.01 mm from the park plan. Checked against its full precision
+// cut points without shipping all the source geometry to the browser.
+export const promenadeCuts = {
+  499546982: [-853.52791,-292.36848],
+  147097595: [-854.84751,-293.70843]
+}
+
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===499546982 || id===147097595) {
+    // These two paths run all the way into Bella Vista. Continue the
+    // flat tile ribbons only as far as the Calidonia boundary, where
+    // the paired Blender strips take over. See cinta.plan.json / clip.
+    const bike=id===499546982
+    const cut=promenadeCuts[id]
+    const rest=points.filter(([,z])=>z<cut[1])
+    batch.tint(0xf4efe2)
+    batch.street(bike?[...rest,cut]:[cut,...rest],width,y,ground,.09,true)
+    return true
+  }
   if(id===1587007436) {
     peru(batch,points,width,y,ground)
     return true
   }
   if(balboaLanes.has(id)) {
-    markedAvenue(batch,points,width,y,ground,balboaLanes.get(id))
+    // Leave room for the south bridge approach beside the four-lane bend.
+    const shoulders=id===1422723374 ? .74 : 1.36
+    markedAvenue(batch,points,width,y,ground,balboaLanes.get(id),null,shoulders)
     return true
   }
   // The residential ribbons end at The Point. The default overshoot
