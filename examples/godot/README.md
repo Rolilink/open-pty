@@ -5,17 +5,17 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit eleven cameras. Drag with the left
+Use the left and right arrow keys to visit eighteen cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
 
-The demonstration includes two adjacent 2 km blocks of terrain, roads
-and general building outlines around Avenida Balboa and Calidonia. Their
+The demonstration starts at Marañón and includes a 4 km square made of
+four 2 km blocks of terrain, roads and building outlines. Their
 edges are cuts through a larger city. It uses a flat illustrative sea and
 simpler materials than the web renderer. The sea surface is fixed at
 −1.4 m in model coordinates. The catalogue also carries other
-verified landmarks outside the two blocks. Their surrounding streets and
+verified landmarks outside the four blocks. Their surrounding streets and
 terrain are available in the web map.
 
 All positions use metres with X east, Y up and Z south. Use the overview

@@ -25,6 +25,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Marañón** opens at `/#C1-calidonia-maranon`. Walk through the
+[Bay View, Plaza del Pacífico and bus shelter scenes](models/skyline/maranon.md)
+with `/#street-bayview`, `/#street-plazapacifico` and `/#street-zonapaga`.
+Switch `street-` to `C1-` for an aerial view of the same site.
+
 **Calidonia Oeste** opens at `/#C1-calidonia-oeste`. Walk beside
 [Balboa Office Center and The Sands](models/skyline/oeste.md) with
 `/#street-officecenter` and `/#street-sands`. Use `/#street-balboaoeste`
@@ -139,9 +144,9 @@ npm run godot
 ```
 
 Open the printed project file in Godot 4.7 and press F5. Use the arrows
-for eleven viewpoints and Space to compare detail levels. The sample adds
-terrain, roads and building context for two adjacent blocks of Calidonia
-and Avenida Balboa to the detailed model library. Other blocks have their
+for eighteen viewpoints and Space to compare detail levels. The sample opens
+in Marañón. Four adjoining 2 km blocks include terrain, roads and buildings
+around Calidonia and Avenida Balboa. Other blocks have their
 surrounding streets in the web viewer only. The cut edges and simplified
 lighting are intentional. See the [sample controls, coordinate system and
 headless verification steps](examples/godot/README.md).
@@ -316,7 +321,8 @@ The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
 `models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`,
 `models/skyline/cinta.plan.json`, `models/skyline/cinta.grades.json`,
-`models/skyline/oeste.plan.json`, `models/skyline/balboaoeste.plan.json`, `models/lake.json`,
+`models/skyline/oeste.plan.json`, `models/skyline/balboaoeste.plan.json`,
+`models/skyline/maranon.plan.json`, `models/skyline/zonapaga.plan.json`, `models/lake.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

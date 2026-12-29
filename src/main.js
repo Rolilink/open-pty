@@ -221,6 +221,13 @@ const avenueViews=[
   ['C1-ramp','Urracá · Park approach',-895,-522,42,42,8,8.7],
   ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
   ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
+  ['C1-calidonia-maranon','Calidonia · Marañón',-2042,1017,445,22,39,36],
+  ['C1-bayview','P.H. Bay View · Avenida Haití',-2020,1050,214,21,19,48],
+  ['street-bayview','Bay View · Acceso',-2035.9457,1033.3624,13.1713,-152.4276,-4.4851],
+  ['C1-plazapacifico','P.H. Plaza del Pacífico',-1965.136,1014.057,105,-119,39,11.5],
+  ['street-plazapacifico','Plaza del Pacífico · Acceso',-1986.779,993.844,24.1674,-119.2716,-15.75],
+  ['C1-zonapaga','Zona Paga del Marañón',-2147.87,963.257,85,137,55,8.52],
+  ['street-zonapaga','Marañón · Andén',-2149.372,959.417,24.1879,28.2762,0.4382],
   ['C1-calidonia-oeste','Calidonia · Calle 27 Este a Avenida Haití',-1784,820,425,62,36,53],
   ['C1-officecenter','Balboa Office Center · Calle 27 Este',-1732,691,248,29,22,69],
   ['street-officecenter','Balboa Office Center · Acceso',-1716.7491,699.3835,16.8078,106.0254,-6.1],
@@ -391,9 +398,9 @@ export function activeBlock(x,z) {
   const owner=manifest.tiles.find(t=>t.x===x&&t.z===z)
   const meshes=tiles.get(owner)
   if(!meshes)throw Error('Load the requested block before exporting')
-  const roads=avenidas.ways.filter(w=>w.points.some(([u,,v])=>
-    Math.floor(u/size)===x&&Math.floor(v/size)===z))
-  return {meshes,roads}
+  // These two batches contain the special roads in the sample area.
+  // The exporter cuts their centre lines to each block before meshing.
+  return {meshes,roads:[...avenidas.ways,...west.ways],size}
 }
 
 function updateTiles() {
@@ -564,7 +571,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

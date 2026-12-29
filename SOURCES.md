@@ -632,3 +632,50 @@ distinct capture IDs within 85 m of the office origin and 872 within
 references. The sampled Graph lookups did not return image metadata.
 No Mapillary photograph informed these three scenes. The two verified
 photographs used in [Calidonia Sur](#checkpoint-27) have their own credits.
+
+## Checkpoint 30
+
+### Marañón · Calidonia
+
+Plan © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), Geofabrik Panama,
+26 December 2026. The [Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+dated 21:21:21 UTC has SHA-256
+`1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55`.
+The [building footprints](models/skyline/maranon.plan.json) and
+[station plan](models/skyline/zonapaga.plan.json) are adapted data under
+ODbL 1.0. These preserve feature revisions, tags and projected geometry.
+See the [terrain notes](TERRAIN.md#checkpoint-30) for the unchanged
+Copernicus display grid, notices and relative heights.
+
+* [Bay View](models/skyline/bayview.sources.json) uses w386567273 v3
+  and six parts w1310777929–34 v2. The wings, oval and courtyard retain
+  their mapped shapes. The three upper parts have 24 tagged levels each.
+* [Plaza del Pacífico](models/skyline/plazapacifico.sources.json) uses
+  w1383572850 v1 with w179079692 v4, w1310777928 v3 and w1383572851 v1.
+  The two five-level wings and two-level link use estimated heights
+  of 3.2 m per mapped level.
+* [Zona Paga del Marañón](models/skyline/zonapaga.sources.json) uses
+  w553563488 v7, the bus station w1285239590 v3 and 15 adjacent ways.
+  The tagged 3 m roof follows a shallow estimated slope. The columns,
+  tactile panels, platform furniture and gates are original estimates.
+
+[Panama City panorama.jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028)
+by Makelelecba, 4 February 2020, Wikimedia Commons revision 1244242028,
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The photographer's
+self-licence and JPEG SHA-1 were checked. The [Bay View register](models/skyline/bayview.sources.json)
+records both digests and terms. A private crop supported the light
+curved bands, central glazing and stepped skyline. Approximate bearings
+from the camera put the wings 23.0° and 19.5° west of north and the
+oval between them at 21.0°. The identification remains probable.
+The extra 16 m at the crown is a visual estimate. No measured height
+or extra storeys follow from this photograph. No image was traced,
+embedded or redistributed.
+
+On 29 December 2026 UTC the [Mapillary coverage check](MAPILLARY.md#marañón--29-december-2026)
+found 1,010 distinct IDs within 85 m of Bay View, 277 at Plaza del
+Pacífico and 2,388 at the shelter. The circles overlap. Metadata
+probes returned no usable images, including a public control. No
+Mapillary image informed this pass. The plaza and shelter lack
+verified photographic views. Architectural details and all entrance
+steps remain estimates.

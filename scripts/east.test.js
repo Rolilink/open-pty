@@ -102,6 +102,9 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
             // a single footway to the park. It gets no coastal exception.
             assert.ok(v.x>=-1162 && v.x<=-1058 && v.z>=-260 && v.z<=-61)
             assert.ok(v.y>=ground(v.x,v.z)-.63 && v.y<=ground(v.x,v.z)+6.85)
+          } else if(m.id==='zonapaga') {
+            assert.ok(v.x>=-2162.13 && v.x<=-2131.41 && v.z>=944.26 && v.z<=981.49)
+            assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.08)
           } else if(m.id==='balboaoeste') {
             assert.ok(v.x>=-1865 && v.x<=-1693 && v.z>=684 && v.z<=985)
             assert.ok(v.y>=ground(v.x,v.z)-.6 && v.y<=ground(v.x,v.z)+6.15)
@@ -114,9 +117,9 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           } else assert.ok(m.id==='urraca'||strip.has(m.id))
           assert.ok(v.y>=ground(v.x,v.z)-.65 || coastalApron(m,v),m.name+' buried '+v.toArray())
         } else if(m.foundationDepthM!=null) {
-          // These two plinths meet sloping terrain. Bound the soil contact
-          // at every vertex and test the full perimeter in oeste.test.js.
-          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38})[m.id])
+          // Bound the soil contact at every vertex. The area tests
+          // check extrema along the perimeter and across terrain facets.
+          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38,bayview:1.35,plazapacifico:.60})[m.id])
           const depth=ground(v.x,v.z)-m.groundM
           assert.ok(depth>=-.001 && depth<=m.foundationDepthM,m.name+' foundation '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())

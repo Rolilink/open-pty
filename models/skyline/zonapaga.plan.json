@@ -1,0 +1,624 @@
+{
+  "title": "Zona Paga del Marañón [MiBus]",
+  "id": "zonapaga",
+  "base": [
+    -2147.87,
+    963.257
+  ],
+  "credit": "© OpenStreetMap contributors, ODbL 1.0. Geofabrik Panama, 2026-12-26.",
+  "projection": {
+    "datum": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Project x east, z south in metres. Blender X east, Y north, Z up from minimum mesh elevation. No rotation.",
+    "anchorLatLon": [
+      8.96129070261571,
+      -79.53953195049424
+    ]
+  },
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "https://www.openstreetmap.org/copyright",
+    "changes": "Projected station, shelter, adjacent roads and fences to the project metre grid. Release the adapted map database under ODbL 1.0 and retain the OSM attribution."
+  },
+  "terrain": {
+    "product": "Copernicus DEM GLO-30 surface model (DSM), COP-DEM-GLO-30-F",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "releasedGridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "processing": "Existing 50 m filtered display grid derived from the surface model. Retain source hashes, terrain adjustments and vertical references. Read the estimated ground from the current viewer. No terrain change."
+  },
+  "features": {
+    "w633413359": {
+      "v": 4,
+      "date": "2024-09-18",
+      "t": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Calle 23 Este",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2138.0884,
+          999.2247
+        ],
+        [
+          -2180.0518,
+          935.1315
+        ],
+        [
+          -2212.2941,
+          885.8255
+        ],
+        [
+          -2221.0255,
+          876.1811
+        ]
+      ]
+    },
+    "w556864950": {
+      "v": 6,
+      "date": "2024-10-31",
+      "t": {
+        "bridge": "yes",
+        "foot": "no",
+        "highway": "trunk",
+        "lanes": "2",
+        "layer": "1",
+        "name": "Avenida Balboa Viaducto",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2154.5504,
+          977.6354
+        ],
+        [
+          -2216.8248,
+          887.1638
+        ]
+      ]
+    },
+    "w556864951": {
+      "v": 5,
+      "date": "2024-10-31",
+      "t": {
+        "bridge": "yes",
+        "foot": "no",
+        "highway": "trunk",
+        "layer": "1",
+        "name": "Avenida Balboa Viaducto",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2132.1832,
+          1012.2757
+        ],
+        [
+          -2154.5504,
+          977.6354
+        ]
+      ]
+    },
+    "w556864949": {
+      "v": 6,
+      "date": "2024-09-18",
+      "t": {
+        "bridge": "yes",
+        "foot": "no",
+        "highway": "trunk",
+        "lanes": "2",
+        "layer": "1",
+        "name": "Avenida Balboa Viaducto",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2224.1156,
+          892.1408
+        ],
+        [
+          -2186.034,
+          945.0634
+        ],
+        [
+          -2163.1059,
+          980.3341
+        ]
+      ]
+    },
+    "w553563480": {
+      "v": 5,
+      "date": "2023-05-19",
+      "t": {
+        "highway": "service",
+        "oneway": "yes",
+        "surface": "concrete"
+      },
+      "p": [
+        [
+          -2033.8946,
+          869.722
+        ],
+        [
+          -2142.8719,
+          949.7418
+        ]
+      ]
+    },
+    "w553563476": {
+      "v": 6,
+      "date": "2024-10-23",
+      "t": {
+        "highway": "service",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2142.8719,
+          949.7418
+        ],
+        [
+          -2151.3614,
+          937.5094
+        ],
+        [
+          -2152.1422,
+          933.4835
+        ],
+        [
+          -2151.2844,
+          928.7277
+        ],
+        [
+          -2148.6012,
+          924.6907
+        ],
+        [
+          -2110.8606,
+          898.4009
+        ],
+        [
+          -2054.5574,
+          859.2592
+        ],
+        [
+          -2050.3677,
+          857.6665
+        ],
+        [
+          -2046.2989,
+          857.755
+        ],
+        [
+          -2042.1202,
+          859.8454
+        ],
+        [
+          -2033.8946,
+          869.722
+        ]
+      ]
+    },
+    "w1285239589": {
+      "v": 3,
+      "date": "2025-09-05",
+      "t": {
+        "highway": "service",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2110.7946,
+          972.957
+        ],
+        [
+          -2120.3837,
+          972.5478
+        ],
+        [
+          -2125.2002,
+          970.8888
+        ],
+        [
+          -2128.8841,
+          968.3449
+        ],
+        [
+          -2133.9866,
+          961.543
+        ]
+      ]
+    },
+    "w1285239590": {
+      "v": 3,
+      "date": "2026-03-14",
+      "t": {
+        "amenity": "bus_station",
+        "name": "Estación Marañón",
+        "public_transport": "station"
+      },
+      "p": [
+        [
+          -2011.1425,
+          892.0192
+        ],
+        [
+          -2010.5597,
+          898.5004
+        ],
+        [
+          -2012.3191,
+          904.0083
+        ],
+        [
+          -2031.3874,
+          911.8389
+        ],
+        [
+          -2105.2742,
+          967.5707
+        ],
+        [
+          -2120.9885,
+          981.1857
+        ],
+        [
+          -2125.3542,
+          980.1682
+        ],
+        [
+          -2129.0161,
+          977.1709
+        ],
+        [
+          -2131.2594,
+          973.8086
+        ],
+        [
+          -2143.4218,
+          982.336
+        ],
+        [
+          -2164.4805,
+          952.706
+        ],
+        [
+          -2152.3181,
+          944.1786
+        ],
+        [
+          -2158.4543,
+          936.0052
+        ],
+        [
+          -2159.1361,
+          931.371
+        ],
+        [
+          -2158.1684,
+          927.7875
+        ],
+        [
+          -2154.2755,
+          923.9276
+        ],
+        [
+          -2055.2282,
+          851.4286
+        ],
+        [
+          -2050.3567,
+          848.9069
+        ],
+        [
+          -2043.9346,
+          849.5816
+        ],
+        [
+          -2039.459,
+          852.8775
+        ],
+        [
+          -2011.1425,
+          892.0192
+        ]
+      ]
+    },
+    "w1285239591": {
+      "v": 2,
+      "date": "2026-03-14",
+      "t": {
+        "barrier": "fence"
+      },
+      "p": [
+        [
+          -2120.9885,
+          981.1857
+        ],
+        [
+          -2125.3542,
+          980.1682
+        ],
+        [
+          -2129.0161,
+          977.1709
+        ],
+        [
+          -2131.2594,
+          973.8086
+        ]
+      ]
+    },
+    "w1285239593": {
+      "v": 1,
+      "date": "2024-05-21",
+      "t": {
+        "barrier": "fence"
+      },
+      "p": [
+        [
+          -2012.3191,
+          904.0083
+        ],
+        [
+          -2010.5597,
+          898.5004
+        ],
+        [
+          -2011.1425,
+          892.0192
+        ],
+        [
+          -2039.459,
+          852.8775
+        ],
+        [
+          -2043.9346,
+          849.5816
+        ],
+        [
+          -2050.3567,
+          848.9069
+        ],
+        [
+          -2055.2282,
+          851.4286
+        ],
+        [
+          -2154.2755,
+          923.9276
+        ],
+        [
+          -2158.1684,
+          927.7875
+        ],
+        [
+          -2159.1361,
+          931.371
+        ],
+        [
+          -2158.4543,
+          936.0052
+        ],
+        [
+          -2152.3181,
+          944.1786
+        ]
+      ]
+    },
+    "w1285239594": {
+      "v": 2,
+      "date": "2024-10-23",
+      "t": {
+        "highway": "service",
+        "oneway": "yes"
+      },
+      "p": [
+        [
+          -2133.9866,
+          961.543
+        ],
+        [
+          -2133.0849,
+          955.9355
+        ],
+        [
+          -2131.8203,
+          952.5401
+        ],
+        [
+          -2129.346,
+          949.5317
+        ],
+        [
+          -2026.4939,
+          879.1673
+        ]
+      ]
+    },
+    "w1427235718": {
+      "v": 1,
+      "date": "2025-09-05",
+      "t": {
+        "highway": "service",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2133.9866,
+          961.543
+        ],
+        [
+          -2142.8719,
+          949.7418
+        ]
+      ]
+    },
+    "w553563488": {
+      "v": 7,
+      "date": "2026-03-14",
+      "t": {
+        "building": "roof",
+        "height": "3",
+        "layer": "1",
+        "name": "Zona Paga del Marañón [MiBus]"
+      },
+      "p": [
+        [
+          -2152.3181,
+          944.1786
+        ],
+        [
+          -2164.4805,
+          952.706
+        ],
+        [
+          -2143.4218,
+          982.336
+        ],
+        [
+          -2131.2594,
+          973.8086
+        ],
+        [
+          -2152.3181,
+          944.1786
+        ]
+      ]
+    },
+    "w335161759": {
+      "v": 10,
+      "date": "2024-09-18",
+      "t": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Calle 23 Este",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2286.016,
+          856.5384
+        ],
+        [
+          -2275.7781,
+          860.0997
+        ],
+        [
+          -2257.8974,
+          868.0741
+        ],
+        [
+          -2246.2079,
+          874.876
+        ],
+        [
+          -2233.3528,
+          884.255
+        ],
+        [
+          -2217.0997,
+          903.5106
+        ],
+        [
+          -2150.5476,
+          1007.9401
+        ]
+      ]
+    },
+    "w1427235720": {
+      "v": 1,
+      "date": "2025-09-05",
+      "t": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Calle 23 Este",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "p": [
+        [
+          -2094.7504,
+          1061.3493
+        ],
+        [
+          -2138.0884,
+          999.2247
+        ]
+      ]
+    },
+    "w178312155": {
+      "v": 10,
+      "date": "2024-05-21",
+      "t": {
+        "highway": "residential",
+        "lanes": "3",
+        "name": "Avenida México",
+        "oneway": "yes",
+        "surface": "concrete"
+      },
+      "p": [
+        [
+          -2138.0884,
+          999.2247
+        ],
+        [
+          -2150.5476,
+          1007.9401
+        ]
+      ]
+    },
+    "w553563473": {
+      "v": 5,
+      "date": "2024-05-21",
+      "t": {
+        "highway": "service",
+        "oneway": "yes",
+        "surface": "concrete"
+      },
+      "p": [
+        [
+          -2016.9707,
+          897.1843
+        ],
+        [
+          -2120.3837,
+          972.5478
+        ]
+      ]
+    }
+  }
+}

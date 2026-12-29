@@ -53,4 +53,24 @@ function shapeStats(o,ring,id,lod) {
   return count
 }
 
-export {sample,ray,at,close,inside,within,shapeStats}
+// In Calidonia the relief consists of 50 m triangles. A linear facet
+// reaches its extrema at an outline vertex, a grid node or an edge crossing.
+function plotHeights(ring,ground) {
+  const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
+  const values=ring.map(([x,z])=>ground(x,z))
+  for(let x=Math.ceil(Math.min(...xs)/50)*50;x<=Math.max(...xs);x+=50)
+    for(let z=Math.ceil(Math.min(...zs)/50)*50;z<=Math.max(...zs);z+=50)
+      if(inside(x,z,ring))values.push(ground(x,z))
+  for(let i=1;i<ring.length;i++) {
+    const [a,b]=ring[i-1],[c,d]=ring[i]
+    for(const [j,k] of [[a,c],[b,d],[a+b,c+d]]) {
+      for(let e=Math.floor(Math.min(j,k)/50)+1;e<Math.max(j,k)/50;e++) {
+        const t=(50*e-j)/(k-j)
+        values.push(ground(a+(c-a)*t,b+(d-b)*t))
+      }
+    }
+  }
+  return [Math.min(...values),Math.max(...values)]
+}
+
+export {sample,ray,at,close,inside,within,shapeStats,plotHeights}

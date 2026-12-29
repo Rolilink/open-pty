@@ -5,6 +5,7 @@ import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {buildRoad} from '../src/roadway.js'
 import {activeBlock} from '../src/main.js'
+import {blockRoads} from './block_roads.mjs'
 
 // glTF does not include the web renderer's procedural wall shader.
 // Use one original repeating band texture with a plain channel for roofs.
@@ -32,7 +33,7 @@ function walls(geometry) {
 }
 
 export async function contextFile(x,z,notice) {
-  const {meshes,roads}=activeBlock(x,z)
+  const {meshes,roads,size}=activeBlock(x,z)
   const scene=new T.Scene()
   const add=(source,name)=>{
     if(!source.geometry.attributes.position.count)return
@@ -54,7 +55,7 @@ export async function contextFile(x,z,notice) {
     scene.add(obj)
   }
   meshes.forEach((m,i)=>add(m,i===0?'Streets':i===1?'Buildings':m.userData.surface?'Terrain':m===meshes.canopy?'Trees':'Stairs'))
-  buildRoad(T,roads).children.forEach((m,i)=>add(m,'Avenue'+i))
+  buildRoad(T,blockRoads(roads,x,z,size)).children.forEach((m,i)=>add(m,'Avenue'+i))
   // Keep source information with an individual context GLB even when
   // someone opens the block separately from the sample project.
   const exporter=new GLTFExporter()
