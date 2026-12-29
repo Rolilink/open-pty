@@ -958,3 +958,17 @@ four Godot blocks and 82 camera stops. The 768 base tiles and 12
 earlier evidence holds are unchanged. A useful next task for a
 contributor is to check the orientation of the Hatillo lobby against
 a geolocated, openly licensed street view.
+
+## Checkpoint 40
+
+The [Cristo Rey block](models/skyline/cristorey.md) adds the church,
+Escuela Latinoamericana, Laboratorio Central and the unnamed corner
+building to [C1](https://github.com/Rolilink/open-pty/issues/18).
+Each has an aerial view and two street views. Three gates join the
+road model. On Calle 36, the pavement changes from asphalt to concrete.
+
+The release includes 70 scenes, 62 detail swaps in the four Godot
+blocks and 94 camera stops. There are still 768 base tiles and 12
+older evidence holds. A [research-only task](models/skyline/cristorey.md#help-with-one-detail)
+is to check the church roof from Calle 37. The two verified
+photographs show nearly the same side.

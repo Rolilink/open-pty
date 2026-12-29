@@ -87,6 +87,18 @@ const VIEWS := [
     ["Facultad Gorgas · Entrada", Vector3(-1573,13.754,-9), Vector3(-1584,17,-15.5), 62.0],
     ["Hotel Latino · Calle 36", Vector3(-1656,66,-141), Vector3(-1643,25,-188), 44.0],
     ["Hotel Latino · Portal", Vector3(-1658,16.282,-165), Vector3(-1651.6,18,-176.8), 62.0],
+    ["Iglesia Cristo Rey · Cubiertas", Vector3(-1521,58,-161), Vector3(-1474.3,18,-117.5), 45.0],
+    ["Cristo Rey · Avenida Justo Arosemena", Vector3(-1505,11.93,-145), Vector3(-1485.2,20.4,-133.3), 62.0],
+    ["Cristo Rey · Portada", Vector3(-1495,11.803,-133.7), Vector3(-1487.8,15.3,-129.5), 62.0],
+    ["Escuela Latinoamericana · Vista aérea", Vector3(-1490,34,-127), Vector3(-1514.8,14,-147.5), 45.0],
+    ["Escuela Latinoamericana · Avenida", Vector3(-1497,11.81,-137), Vector3(-1511,14.3,-146), 62.0],
+    ["Escuela Latinoamericana · Celosía", Vector3(-1505,12.06,-132), Vector3(-1515.9,14,-137.94), 62.0],
+    ["Laboratorio Central · Vista aérea", Vector3(-1453,40,-85), Vector3(-1478.6,16,-51.5), 45.0],
+    ["Laboratorio Central · Calle 36", Vector3(-1470,12.128,-67), Vector3(-1476,15.2,-55), 62.0],
+    ["Laboratorio Central · Parasoles", Vector3(-1462,12.064,-62), Vector3(-1473,16,-54), 62.0],
+    ["Junto a Cristo Rey · Dos cubiertas", Vector3(-1497,39,-50), Vector3(-1490,15,-91), 42.0],
+    ["Junto a Cristo Rey · Calle 36", Vector3(-1490,12.446,-71), Vector3(-1487,13,-82), 62.0],
+    ["Junto a Cristo Rey · Esquina", Vector3(-1519,12.752,-102), Vector3(-1506,14,-100), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

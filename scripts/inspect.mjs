@@ -37,6 +37,18 @@ const cards={
   'street-gorgas':[.5,/Gorgas.*20 m.*Model estimate.*w385872851/],
   'C1-latino':[.5,/Hotel Latino.*23 m.*Model estimate.*w1570975111/],
   'street-latino':[.5,/Hotel Latino.*23 m.*Model estimate.*w1570975111/],
+  'C1-cristorey':[.5,/Cristo Rey.*22 m.*Model estimate.*w385872844/],
+  'street-cristorey':[.5,/Cristo Rey.*22 m.*Model estimate.*w385872844/],
+  'street-cristorey-detail':[.5,/Cristo Rey.*22 m.*Model estimate.*w385872844/],
+  'C1-escuela':[.5,/Escuela Latinoamericana.*8 m.*Model estimate.*w385872850/],
+  'street-escuela':[.5,/Escuela Latinoamericana.*8 m.*Model estimate.*w385872850/],
+  'street-escuela-detail':[.5,/Escuela Latinoamericana.*8 m.*Model estimate.*w385872850/],
+  'C1-referencia':[.5,/Laboratorio Central.*12 m.*Model estimate.*w385871401/],
+  'street-referencia':[.5,/Laboratorio Central.*12 m.*Model estimate.*w385871401/],
+  'street-referencia-detail':[.5,/Laboratorio Central.*12 m.*Model estimate.*w385871401/],
+  'C1-esquina':[.5,/Edificio contiguo.*9 m.*Model estimate.*w385871402/],
+  'street-esquina':[.5,/Edificio contiguo.*9 m.*Model estimate.*w385871402/],
+  'street-esquina-detail':[.5,/Edificio contiguo.*9 m.*Model estimate.*w385871402/],
   'C1-glorieta':[.5,/Edificio circular.*Model estimate.*w1569539368/],
   'street-glorieta':[.5,/Edificio circular.*Model estimate.*w1569539368/],
   'C1-espana':[.5,/Palacio de España.*13 m.*Model estimate.*w157402115/],
@@ -174,8 +186,10 @@ try {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
         assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
-        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga','h2o','daniela','paseotreinta','balboa32','casas32','paseo32','parqueobalboa','crucebalboa','espana','gobernacion','artes','porras','glorieta','marina','nuovo','aquazul','vista','southbeach','balboabay','alexa','bonanza','habana','tarraco','americana','hatillo','gorgas','latino'])
+        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga','h2o','daniela','paseotreinta','balboa32','casas32','paseo32','parqueobalboa','crucebalboa','espana','gobernacion','artes','porras','glorieta','marina','nuovo','aquazul','vista','southbeach','balboabay','alexa','bonanza','habana','tarraco','americana','hatillo','gorgas','latino','cristorey','escuela','referencia','esquina'])
           for(const prefix of ['C1-','street-'])assert.ok(values.includes(prefix+site),prefix+site)
+        for(const site of ['cristorey','escuela','referencia','esquina'])
+          assert.ok(values.includes('street-'+site+'-detail'),site+' second street view')
         checkedMenu=true
       }
       if(id==='C1-cinta')assert.ok(status.startsWith('Cinta Costera · Paitilla'))
@@ -193,7 +207,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino)$/)
+      const civic=id.replace(/-detail$/,'').match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

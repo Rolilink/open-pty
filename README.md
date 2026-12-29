@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Iglesia Cristo Rey** has an open bell tower, an arched entrance
+and a tiled wing. Visit `/#street-cristorey` and `/#street-cristorey-detail`.
+The [block guide](models/skyline/cristorey.md) covers all four
+buildings and Godot stops 83–94.
+
 **Edificio Hatillo** has an open courtyard and two upper wings
 joined by a glazed room. See the [municipal block](models/skyline/hatillo.md)
 at `/#C1-hatillo` and `/#street-hatillo`. Godot stops 77–82 also

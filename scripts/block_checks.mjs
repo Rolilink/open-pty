@@ -45,7 +45,7 @@ function vertices(o,fn) {
 }
 
 // Keep samples well inside projected rings, away from balcony edges and reveals.
-function signedClearance(x,z,ring) {
+export function signedClearance(x,z,ring) {
   let inside=false,dist=Infinity
   for(let i=1;i<ring.length;i++) {
     const [a,b]=ring[i-1],[c,d]=ring[i],dx=c-a,dz=d-b
@@ -56,6 +56,24 @@ function signedClearance(x,z,ring) {
   return inside?dist:-dist
 }
 
+export function checkApproach(site,ground,lod) {
+  const e=site.plan.design.entrance
+  const p=t=>e.xz.map((v,i)=>v+e.inwardXZ[i]*e.doorDepthM*t)
+  close(Math.hypot(...e.inwardXZ),1,.0001)
+  // The first probe falls 5% of the way to the door. Limit its
+  // rise above local grade to 4.5 cm, allowing for centimetre rounding.
+  let prev
+  for(let i=1;i<=19;i++) {
+    const [x,z]=p(i/20)
+    const floor=at(site.levels[lod],x,z,e.landingM+.5)
+    assert.ok(floor>=ground(x,z) && floor<=e.landingM+.006)
+    if(i===1)assert.ok(floor-ground(x,z)<.045)
+    else assert.ok(Math.abs(floor-prev)<.016)
+    prev=floor
+  }
+  close(prev,e.landingM,.006)
+}
+
 // Use plan way IDs here, even for buildings assembled from OSM relations.
 // Roof samples skip perimeter trim and the open space of courtyards.
 export function checkTiers(id,site,ground,main,tower,holes=[]) {
@@ -63,21 +81,7 @@ export function checkTiers(id,site,ground,main,tower,holes=[]) {
   const ring=plan.features[main].p,shaft=tower?plan.features[tower].p:ring,d=plan.design
   for(const [lod,name] of ['far','mid','near'].entries()) {
     test(id+' '+name+' | the estimated door has a continuous approach inside its outline',()=>{
-      const e=d.entrance
-      const p=t=>e.xz.map((v,i)=>v+e.inwardXZ[i]*e.doorDepthM*t)
-      close(Math.hypot(...e.inwardXZ),1,.0001)
-      // The first probe falls 5% of the way to the door. Limit its
-      // rise above local grade to 4.5 cm, allowing for centimetre rounding.
-      let prev
-      for(let i=1;i<=19;i++) {
-        const [x,z]=p(i/20)
-        const floor=at(levels[lod],x,z,e.landingM+.5)
-        assert.ok(floor>=ground(x,z) && floor<=e.landingM+.006)
-        if(i===1)assert.ok(floor-ground(x,z)<.045)
-        else assert.ok(Math.abs(floor-prev)<.016)
-        prev=floor
-      }
-      close(prev,e.landingM,.006)
+      checkApproach(site,ground,lod)
     })
     test(id+' '+name+' | rays reach the tower roof or the exposed podium at the correct height',()=>{
       const o=levels[lod]

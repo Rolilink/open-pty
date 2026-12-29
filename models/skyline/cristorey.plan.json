@@ -1,0 +1,256 @@
+{
+  "id": "cristorey",
+  "title": "Iglesia Cristo Rey",
+  "package": "C1",
+  "base": [-1474, -117],
+  "verified": "2026-12-29",
+  "baseFeature": "w385872844",
+  "features": {
+    "w385872844": {
+      "v": 3,
+      "date": "2026-10-28",
+      "t": {
+        "building": "church",
+        "name": "Iglesia Cristo Rey"
+      },
+      "p": [
+        [-1490.8556, -124.1275],
+        [-1498.3993, -110.8333],
+        [-1501.7094, -105.0156],
+        [-1495.5402, -101.5538],
+        [-1493.044, -105.9558],
+        [-1479.65, -98.446],
+        [-1472.898, -110.3245],
+        [-1484.1366, -116.6398],
+        [-1482.5311, -119.4601],
+        [-1470.5667, -112.7467],
+        [-1473.6018, -107.4046],
+        [-1466.8938, -103.6442],
+        [-1463.2209, -110.1033],
+        [-1452.0812, -103.8543],
+        [-1445.7911, -114.9255],
+        [-1456.6119, -120.9975],
+        [-1452.4661, -128.3082],
+        [-1458.9762, -131.9581],
+        [-1461.8353, -126.9146],
+        [-1478.6273, -136.3379],
+        [-1482.6411, -138.5831],
+        [-1484.7524, -134.8558],
+        [-1490.8556, -124.1275]
+      ],
+      "nodes": [
+        3892087393,
+        14325473419,
+        14325473411,
+        14325473412,
+        14325473413,
+        14325473414,
+        14325473415,
+        14325473416,
+        14325473417,
+        3892087394,
+        3892087395,
+        3892087396,
+        3892087397,
+        3892087398,
+        3892087399,
+        3892087400,
+        3892087401,
+        3892087402,
+        3892087403,
+        14325473409,
+        3892087404,
+        14325473407,
+        3892087393
+      ],
+      "url": "https://www.openstreetmap.org/way/385872844/history/3"
+    },
+    "w1572458634": {
+      "v": 1,
+      "date": "2026-10-28",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1482.6411, -138.5831],
+        [-1484.7524, -134.8558],
+        [-1480.7386, -132.6106],
+        [-1478.6273, -136.3379],
+        [-1482.6411, -138.5831]
+      ],
+      "nodes": [
+        3892087404,
+        14325473407,
+        14325473408,
+        14325473409,
+        3892087404
+      ],
+      "url": "https://www.openstreetmap.org/way/1572458634/history/1"
+    },
+    "w1572458635": {
+      "v": 1,
+      "date": "2026-10-28",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1492.2412, -107.3825],
+        [-1493.044, -105.9558],
+        [-1495.5402, -101.5538],
+        [-1501.7094, -105.0156],
+        [-1498.3993, -110.8333],
+        [-1492.2412, -107.3825]
+      ],
+      "nodes": [
+        14325473418,
+        14325473413,
+        14325473412,
+        14325473411,
+        14325473419,
+        14325473418
+      ],
+      "url": "https://www.openstreetmap.org/way/1572458635/history/1"
+    },
+    "w1572458636": {
+      "v": 1,
+      "date": "2026-10-28",
+      "t": {
+        "building:part": "yes"
+      },
+      "p": [
+        [-1498.3993, -110.8333],
+        [-1490.8556, -124.1275],
+        [-1482.5311, -119.4601],
+        [-1484.1366, -116.6398],
+        [-1472.898, -110.3245],
+        [-1479.65, -98.446],
+        [-1493.044, -105.9558],
+        [-1492.2412, -107.3825],
+        [-1498.3993, -110.8333]
+      ],
+      "nodes": [
+        14325473419,
+        3892087393,
+        14325473417,
+        14325473416,
+        14325473415,
+        14325473414,
+        14325473413,
+        14325473418,
+        14325473419
+      ],
+      "url": "https://www.openstreetmap.org/way/1572458636/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outlines. Retain attribution and make adapted databases available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52, 8.97],
+    "metresPerDegree": [109967, 110601],
+    "axes": "Metres X east, Z south. Local Blender X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled and smoothed DSM with local adjustments. Estimated ground from src/relief.js and cutTerrain(makeTerrain(grid, bytes, nativePads()), []). Range via plotHeights in scripts/model_checks.mjs. Surface returns may include roofs.",
+    "rangeM": [8.96624, 10.197707],
+    "samplesXZHeightM": [
+      [-1490.8556, -124.1275, 9.775837],
+      [-1498.3993, -110.8333, 10.059653],
+      [-1501.7094, -105.0156, 10.197707],
+      [-1495.5402, -101.5538, 10.095266],
+      [-1493.044, -105.9558, 10.001322],
+      [-1479.65, -98.446, 9.814756],
+      [-1472.898, -110.3245, 9.554715],
+      [-1484.1366, -116.6398, 9.716334],
+      [-1482.5311, -119.4601, 9.656021],
+      [-1470.5667, -112.7467, 9.483867],
+      [-1473.6018, -107.4046, 9.59799],
+      [-1466.8938, -103.6442, 9.501434],
+      [-1463.2209, -110.1033, 9.363385],
+      [-1452.0812, -103.8543, 9.203081],
+      [-1445.7911, -114.9255, 9.017074],
+      [-1456.6119, -120.9975, 9.122263],
+      [-1452.4661, -128.3082, 8.96624],
+      [-1458.9762, -131.9581, 9.059943],
+      [-1461.8353, -126.9146, 9.16756],
+      [-1478.6273, -136.3379, 9.409167],
+      [-1482.6411, -138.5831, 9.466991],
+      [-1484.7524, -134.8558, 9.54649]
+    ],
+    "anchorM": 9.51,
+    "apronXZHeightM": [
+      [-1486.913948, -131.056197, 9.627717],
+      [-1486.774877, -130.977081, 9.625727],
+      [-1484.827885, -129.869461, 9.597863],
+      [-1484.132531, -129.473883, 9.587912],
+      [-1487.804, -129.49165, 9.661163],
+      [-1487.664929, -129.412534, 9.659173],
+      [-1485.717937, -128.304914, 9.631309],
+      [-1485.022583, -127.909336, 9.621358],
+      [-1488.694052, -127.927103, 9.69461],
+      [-1488.554981, -127.847987, 9.69262],
+      [-1486.607989, -126.740367, 9.664756],
+      [-1485.912635, -126.344788, 9.654805]
+    ],
+    "doorM": 9.621358
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": null,
+    "podiumLevels": null,
+    "groundM": 8.92,
+    "foundationDepthM": 1.28,
+    "baseBelowMinimumM": 0.04624,
+    "heightM": 21.8,
+    "podiumHeightM": null,
+    "parapetM": 12.84,
+    "bellTopM": 21.8,
+    "bellCenterXZ": [-1481.68985, -135.59685],
+    "gableTopM": 16.48,
+    "wingTopM": 10.25,
+    "turretTopM": 13.6,
+    "entrance": {
+      "xz": [-1487.804, -129.49165],
+      "inwardXZ": [0.8691928302360102, 0.494473279223776],
+      "landingM": 9.81,
+      "doorDepthM": 3.2,
+      "rampRunM": 2.4,
+      "lipM": 9.68,
+      "lipCrossfallM": 0.06,
+      "widthM": 3.6,
+      "estimated": true,
+      "edge": "Avenida Justo Arosemena, p21–p0 (21)"
+    },
+    "estimates": "Heights relative to embedded base except absolute EGM2008 entrance elevations. Estimated exterior, materials, roofs, heights, part identifications and entrance position and grades. No survey or public access claim. Only two partial ways have three levels each. No total height, storey count or upper outline for the church.",
+    "observations": "Visual observations from the two photographs by Virpana, 2025-10-17, Commons revisions 1102357012 and 1102357002 (CC0 1.0). Ivory plaster, grey stone, square left tower with slit, balustrade, open octagonal belfry and dome. Arched portal, paired pilasters, balcony, raised scroll gable with cross, four urns and dark windows. Lower shuttered right wing, clay eaves, balcony and three-arch turret. Rear and nave roof forms estimated."
+  }
+}

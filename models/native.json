@@ -1708,5 +1708,123 @@
     "sources": [
       "https://www.openstreetmap.org/way/1570975111/history/1"
     ]
+  },
+  {
+    "id": "cristorey",
+    "name": "Iglesia Cristo Rey",
+    "native": "models/skyline/cristorey.blend",
+    "export": "models/skyline/cristorey.glb",
+    "generator": "models/skyline/cristorey.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971057856619742,
+    "lon": -79.53340402120635,
+    "x": -1474,
+    "z": -117,
+    "groundM": 8.92,
+    "heightM": 21.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "No total level count. Two parts have three levels each. Frontal details informed by two open photos. Bell tower position, heights, roofs, entrance and finishes are estimates.",
+    "replaces": [
+      "w385872844"
+    ],
+    "coveredParts": [
+      "w1572458634",
+      "w1572458635",
+      "w1572458636"
+    ],
+    "foundationDepthM": 1.28,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/385872844/history/3",
+      "https://www.openstreetmap.org/way/1572458634/history/1",
+      "https://www.openstreetmap.org/way/1572458635/history/1",
+      "https://www.openstreetmap.org/way/1572458636/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Iglesia_de_Cristo_Rey_en_Ciudad_de_Panam%C3%A1.jpg&oldid=1102357012",
+      "https://commons.wikimedia.org/w/index.php?title=File:Iglesia_de_Cristo_Rey_en_Ciudad_de_Panam%C3%A1_2025.jpg&oldid=1102357002"
+    ]
+  },
+  {
+    "id": "escuela",
+    "name": "Escuela Latinoamericana",
+    "native": "models/skyline/escuela.blend",
+    "export": "models/skyline/escuela.glb",
+    "generator": "models/skyline/escuela.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971338143416425,
+    "lon": -79.53377686033082,
+    "x": -1515,
+    "z": -148,
+    "groundM": 9.75,
+    "heightM": 8.34,
+    "heightBasis": "Model estimate",
+    "modelNote": "2 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w385872850"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.72,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/385872850/history/2"
+    ]
+  },
+  {
+    "id": "referencia",
+    "name": "Laboratorio Central de Referencia en Salud Pública",
+    "native": "models/skyline/referencia.blend",
+    "export": "models/skyline/referencia.glb",
+    "generator": "models/skyline/referencia.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970470158497664,
+    "lon": -79.53345858302946,
+    "x": -1480,
+    "z": -52,
+    "groundM": 10.04,
+    "heightM": 11.9,
+    "heightBasis": "Model estimate",
+    "modelNote": "3 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w385871401"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.75,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/385871401/history/2"
+    ]
+  },
+  {
+    "id": "esquina",
+    "name": "Edificio contiguo a Cristo Rey",
+    "native": "models/skyline/esquina.blend",
+    "export": "models/skyline/esquina.glb",
+    "generator": "models/skyline/esquina.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97082277737091,
+    "lon": -79.53354951940128,
+    "x": -1490,
+    "z": -91,
+    "groundM": 9.73,
+    "heightM": 8.61,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two adjacent parts, one level to the rear and two facing the avenue. Descriptive title only. Entrance, height and finishes estimated.",
+    "replaces": [
+      "w385871402"
+    ],
+    "coveredParts": [
+      "w1572458638",
+      "w1572458637"
+    ],
+    "foundationDepthM": 0.81,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/385871402/history/2",
+      "https://www.openstreetmap.org/way/1572458638/history/1",
+      "https://www.openstreetmap.org/way/1572458637/history/1"
+    ]
   }
 ]

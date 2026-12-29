@@ -133,6 +133,31 @@ test('Hatillo asphalt keeps the existing road widths, verge widths and grade',()
   }
 })
 
+test('Calle 36 changes from asphalt to concrete at Justo, and both Calle 37 segments remain asphalt',()=>{
+  for(const [id,color] of [[calle36,0x686e71],[28878157,0xaaa49a],[380227015,0x686e71],[28878318,0x686e71]]) {
+    const row = road(0,id)
+    assert.equal(row[1],7)
+    const mesh = render(row)
+    const legacy = render([-1,...row.slice(1)])
+    for(const [height,tint,oldTint] of [[lift(7),color,0xf4efe2],[lift(7)-.08,0xabaea6,0xabaea6]]){
+      const actual = trianglesAt(mesh,height,tint)
+      assert.ok(actual.length)
+      assert.deepEqual(actual,trianglesAt(legacy,height,oldTint))
+    }
+    assert.equal(paint(row,mesh).length,0)
+  }
+  for(const [west,east] of [[calle36,28878157],[380227015,28878318]]) {
+    const joint=road(0,west)[3].find(([x,z])=>road(0,east)[3].some(([a,b])=>a===x && b===z))
+    assert.ok(joint)
+    for(const id of [west,east]){
+      const mesh=render(road(0,id))
+      const [x,z]=joint
+      const hits=new Raycaster(new Vector3(x,30,z),new Vector3(0,-1,0)).intersectObject(mesh)
+      assert.ok(hits.some(h=>Math.abs(h.point.y-ground(x,z)-lift(7))<.002))
+    }
+  }
+})
+
 test('avenue pavement spans the tile edge and ties to roads owned by the adjacent tile',()=>{
   const heightAt = (mesh,[x,z]) => new Raycaster(new Vector3(x,30,z),new Vector3(0,-1,0))
     .intersectObject(mesh).find(hit => Math.abs(hit.point.y-ground(x,z)-.455)<.002)?.point.y

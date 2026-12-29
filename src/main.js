@@ -266,6 +266,18 @@ const avenueViews=[
   ['street-gorgas','Facultad Gorgas · Entrada',-1584,-15.5,13.1828,59.4208,-14.2545],
   ['C1-latino','Hotel Latino · Calle 36',-1643,-188,63.7103,-15.4612,40.0562,25],
   ['street-latino','Hotel Latino · Portal',-1651.6,-176.8,13.5333,-28.4742,-7.2931],
+  ['C1-cristorey','Iglesia Cristo Rey · Cubiertas',-1474.3,-117.5,75.3202,-132.9682,32.0775,18],
+  ['street-cristorey','Cristo Rey · Avenida Justo Arosemena',-1485.2,-133.3,24.5086,-120.5792,-20.218],
+  ['street-cristorey-detail','Cristo Rey · Portada',-1487.8,-129.5,9.0393,-120.2564,-22.7596],
+  ['C1-escuela','Escuela Latinoamericana · Vista aérea',-1514.8,-147.5,37.8852,50.4224,31.8644,14],
+  ['street-escuela','Escuela Latinoamericana · Avenida',-1511,-146,16.8286,57.2648,-8.5089],
+  ['street-escuela-detail','Escuela Latinoamericana · Celosía',-1515.9,-137.94,12.5641,61.4116,-8.8825],
+  ['C1-referencia','Laboratorio Central · Vista aérea',-1478.6,-51.5,48.514,142.6137,29.6501,16],
+  ['street-referencia','Laboratorio Central · Calle 36',-1476,-55,13.7636,153.4349,-12.8969],
+  ['street-referencia-detail','Laboratorio Central · Parasoles',-1473,-54,14.1595,126.0274,-16.1394],
+  ['C1-esquina','Junto a Cristo Rey · Dos cubiertas',-1490,-91,48.0208,-9.6888,29.9857,15],
+  ['street-esquina','Junto a Cristo Rey · Calle 36',-1487,-82,11.4152,-15.2551,-2.7818],
+  ['street-esquina-detail','Junto a Cristo Rey · Esquina',-1506,-100,13.212,-98.7462,-5.4202],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -631,7 +643,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

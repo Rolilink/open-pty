@@ -368,3 +368,30 @@ The individual requests for the three leads and the control returned
 HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
 alone cannot verify the subject or the licence of a capture. No
 Mapillary image informed these models.
+
+## Cristo Rey and neighbours
+
+At 10:15 UTC on 29 December 2026 the San Felipe control found the
+known image among 543 IDs and 18 sequences within 50 m. Each of
+the following searches used a radius of 85 m and the projected
+centroid of one outline. These areas overlap. Candidates include
+panoramas and other records whose heading could face a site.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Iglesia Cristo Rey w385872844 | 376 | 15 | 89 | 12 | [2 Oct 2018 panorama](https://www.mapillary.com/app/?pKey=248344977029664) |
+| Escuela Latinoamericana w385872850 | 420 | 15 | 152 | 14 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=391659697251446) |
+| Laboratorio Central w385871401 | 295 | 15 | 39 | 7 | [2 Oct 2018 panorama](https://www.mapillary.com/app/?pKey=300356325016476) |
+| Adjoining corner w385871402 | 374 | 15 | 96 | 12 | [2 Oct 2018 panorama](https://www.mapillary.com/app/?pKey=462423278200085) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9710604 -79.5334072 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9713369 -79.5337744 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9704657 -79.5334556 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9708234 -79.5335497 --radius 85 --facing --examples 3
+```
+
+The individual requests for the four leads and the control returned
+HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
+alone cannot verify the subject or the licence of a capture. No
+Mapillary image informed these models.

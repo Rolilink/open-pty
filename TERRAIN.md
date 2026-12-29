@@ -672,3 +672,24 @@ ground, including uphill, without flattening the block. The
 [model tests](scripts/hatillo.test.js) check heights and the
 [shared probes](scripts/block_checks.mjs) trace each threshold.
 These estimates inherit surface effects from roofs and vegetation.
+
+## Checkpoint 40
+
+The [Cristo Rey block](models/skyline/cristorey.md) uses the same
+50 m grid processed from the Copernicus surface model. Elevations
+below are in metres relative to EGM2008. Each range includes
+intersections with the edges of the terrain triangles. Existing
+site pads have no effect on these four ranges.
+
+| Building | Surface range | Model base | Maximum embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| Iglesia Cristo Rey | 8.966–10.198 | 8.92 | 1.28 | 9.81 |
+| Escuela Latinoamericana | 9.797–10.464 | 9.75 | 0.72 | 10.47 |
+| Laboratorio Central | 10.084–10.788 | 10.04 | 0.75 | 10.55 |
+| Corner building | 9.776–10.532 | 9.73 | 0.81 | 10.40 |
+
+No ground was flattened. Each plinth extends into the slope. The
+[threshold tests](scripts/cristorey.test.js) sample all four approaches
+to the door plane at all three detail levels. Building and vegetation
+returns in the source grid may bias street elevations. The smooth
+entrance ramps are model choices and do not establish accessibility.
