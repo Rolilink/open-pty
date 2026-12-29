@@ -14,11 +14,57 @@ uv pip install --python .cache/mly-tools/bin/python mapbox-vector-tile==2.3.0
 .cache/mly-tools/bin/python -m unittest discover -s scripts -p 'test_map*.py'
 ```
 
-The tests use synthetic data. For live queries, provide a Mapillary client token to the backend through the existing local file `~/.config/open-pty/mapillary.token` (mode 600) or the environment variable `MAPILLARY_ACCESS_TOKEN`. Never put a token in a command argument, frontend variable, source file, trace or output. The coverage endpoint takes a query credential over HTTPS. The helper keeps the request in memory, declines redirects and redacts transport errors. Keep HTTP debug logging off.
+The tests use synthetic data and local audits. For live queries, provide a Mapillary client token to the backend through the existing local file `~/.config/open-pty/mapillary.token` (mode 600) or the environment variable `MAPILLARY_ACCESS_TOKEN`. Never put a token in a command argument, frontend variable, source file, trace or output. The coverage endpoint takes a query credential over HTTPS. The helper keeps the request in memory, declines redirects and redacts transport errors. Keep HTTP debug logging off.
+
+## Automatic discovery
+
+Use one command for every new reference search. It queries only
+OpenStreetMap, Wikimedia Commons and Mapillary. No search agent,
+search engine or manual fallback is part of discovery. Run from the
+project root after setup. In linked worktrees also set `OPEN_PTY_PAUSE`
+to the shared pause marker.
+
+```sh
+.cache/mly-tools/bin/python scripts/map_harness.py discover --block basilica
+.cache/mly-tools/bin/python scripts/map_harness.py discover --block basilica --only granja
+.cache/mly-tools/bin/python scripts/map_harness.py discover --near 8.9515810816749 -79.534695036946 --radius 50 --image 516375032734243
+```
+
+1. **OpenStreetMap** supplies footprint IDs from the audited block. New
+   points query the pinned local city tiles for the nearest three building
+   and road IDs in range. The harness checks the declared snapshot digest.
+   Confirm versions against the source extract before changing geometry.
+2. **Wikimedia Commons** supplies up to three nearby image file IDs per
+   target from one [geosearch](https://www.mediawiki.org/wiki/API:Geosearch)
+   of up to 40 files per block. The [metadata](https://www.mediawiki.org/wiki/API:Imageinfo)
+   filter retains only recognised open licence hints. It also lists up to
+   three existing pinned Commons revisions from a site's source register.
+   Resolve a returned `pageid` at `https://commons.wikimedia.org/?curid=ID`
+   and a registered revision at `https://commons.wikimedia.org/w/index.php?oldid=ID`.
+3. **Mapillary** screens coverage tiles for camera directions. Use
+   `https://www.mapillary.com/app/?pKey=ID` for each returned ID.
+   `--image` requests an exact capture near a point. No Graph call is
+   required. The credential goes only to Mapillary.
+
+The default radius is 85 m. Choose 12–500 m. The output contains candidate
+IDs and never approves a claim. `review` means there is a lead to check.
+`hold` means the screen could not support that part of the work. Check
+the exact record, rights, date, framing and relevance before use. Record
+gaps without broadening the search. Empty results say nothing about
+whether a feature exists. A complete search can return holds. Missing
+Mapillary setup, failed requests or an absent required capture can return
+partial JSON and exit 2. Authentication or rate errors can stop the run.
+
+`--only` selects one site from the shared screen. The last successful
+Commons summary uses `.cache/commons-screen.json` for up to six hours,
+or five minutes for an empty response. Failed requests are not cached.
+`--refresh` bypasses both screens. Keep the summaries local.
+The [workflow diagram](CONTRIBUTING.md#how-discovery-works) shows the
+separate review and authoring steps.
 
 ## Keep one block in scope
 
-The [one-shot harness](scripts/map_harness.py) prepares a compact brief.
+For a local audit or a Mapillary-only diagnostic, the [one-shot harness](scripts/map_harness.py) also supports compact briefs.
 It never starts a worker, changes a model or publishes anything. Only the
 coordinator keeps session history. Use one worktree per area. In a linked
 worktree set `OPEN_PTY_PAUSE` to the shared pause file. The local pause

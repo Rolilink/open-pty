@@ -4,6 +4,12 @@ For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
 zone issue in each mapping PR. Keep partial work open for other contributors.
 
+Use the [automatic discovery command](MAPILLARY.md#automatic-discovery)
+for new mapping references. Search only OpenStreetMap, Wikimedia Commons
+and Mapillary. Do not delegate searches to workers, browse for alternatives
+or fall back to another source. Review the returned items and their terms.
+Record any unresolved claim as a hold. Keep approved terrain inputs pinned.
+
 **Always use verified open licences.** This applies to research and
 visual references as well as distributed material, map data, imagery,
 textures, elevation and land cover, code, .blend scenes and 3D exports.
