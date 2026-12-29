@@ -382,3 +382,57 @@ OpenStreetMap masses at the affected locations. Their captions use
 The verified archive has SHA-256
 `9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e`.
 The exported pictures and film contain no bundled fonts.
+
+## Checkpoint 26
+
+The [Avenida Balboa block](models/skyline/balboa.md) covers Sky Residences,
+Balboa Point, Yacht Club, Edificio Torre Miramar, La Ensenada and their
+public frontage in Calidonia. Five building plots use the 26 December
+2026 Geofabrik Panama extract. © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The projected [17 building outlines](models/skyline/balboa.plan.json)
+and [15 street and landing features](models/skyline/acera.plan.json)
+are derivative geographic data under ODbL 1.0. The plan files retain
+versions, dates, tags and geometry. Each model's register links to the
+exact OSM histories. The source extract, grid, projection, elevation
+processing, terms, credits and disclaimers above still apply.
+
+### Replacing the held tower
+
+The former [Yacht Club evidence and credits](https://github.com/Rolilink/open-pty/blob/997098f3c12061c969b7916dc6172421cf838811/models/skyline/yacht.md)
+remain historical. Their unresolved references stay on hold. We rebuilt
+the generator, Blender scene, GLB and two distance meshes from the
+approved OSM footprints and the observations below. The three old
+fingerprints now guard against restoring the withdrawn files in
+[the regression test](scripts/balboa.test.js). The public model key is
+unchanged. The 12 other native sites on hold and their corresponding
+fingerprints are untouched.
+
+### Individual visual checks
+
+- [Sky Residence.JPG](https://commons.wikimedia.org/w/index.php?title=File:Sky_Residence.JPG&oldid=1257726941) by 123Hollic · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+  We use the photographer’s [original declaration](https://commons.wikimedia.org/w/index.php?oldid=33914708)
+  dated 8 January 2010. The author selected `cc-by-sa-all` alongside GFDL.
+  [The redirect active that day](https://commons.wikimedia.org/w/index.php?oldid=12667874)
+  points to the [multi-licence template](https://commons.wikimedia.org/w/index.php?oldid=19551160)
+  offering versions 3.0, 2.5, 2.0 and 1.0. We chose 3.0. The subsequent
+  [change to the redirect](https://commons.wikimedia.org/w/index.php?oldid=358278310)
+  explains why today's description also lists 4.0.
+- [Panama City financial district.jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543) by Dronepicr · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Panama City 2016.jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_City_2016.jpg&oldid=1150957666) by Dronepicr · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- [Panama City panorama.jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028) by Makelelecba · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+The original Commons pages identify the photographers and their grants.
+We checked the revision, creator statement, licence, dimensions and
+original file hashes. Per-site registers retain the upload and capture
+dates, permanent revision links, file digests, credit and reuse terms.
+The photographs informed building order, form and colour. No photographic
+pixels, third-party textures, corporate marks or photo adaptations are
+distributed. Reuse of the photos must retain attribution and indicate
+changes. Adaptations of share-alike photos must respect the applicable
+share-alike grant. Geographic share-alike requirements are separate.
+
+No Mapillary capture was used here. Nearby index records were insufficient
+to verify the individual images. The visual set uses only registered
+scenes with verified evidence and ordinary OSM context. See checkpoint 25
+for the open font in the review media. Existing holds still apply to
+the wider historical viewer.

@@ -9,6 +9,17 @@ const list=JSON.parse(await readFile('inspections.json','utf8'))
 const registry=JSON.parse(await readFile('models/native.json','utf8'))
 const landmarkCount=40+registry.filter(s=>!s.supersedes).length
 const cards={
+  'C1-skyres':[.5,/Sky Residences.*163 m.*Model estimate.*w146701241/],
+  'street-skyres':[.5,/Sky Residences.*163 m.*Model estimate.*w146701241/],
+  'C1-balboapoint':[.5,/Balboa Point.*29 m.*Model estimate.*w146643247/],
+  'street-balboapoint':[.5,/Balboa Point.*29 m.*Model estimate.*w146643247/],
+  'street-yacht':[.5,/Yacht Club.*196 m.*OSM height tag.*w146641906/],
+  'C1-torremar':[.5,/Edificio Torre Miramar.*48 m.*Model estimate.*w386567271/],
+  'street-torremar':[.5,/Edificio Torre Miramar.*48 m.*Model estimate.*w386567271/],
+  'C1-ensenada':[.5,/La Ensenada.*96 m.*Model estimate.*w146802050/],
+  'street-ensenada':[.5,/La Ensenada.*96 m.*Model estimate.*w146802050/],
+  'C1-acera':[.5,/Acera de Calidonia.*n12753677143/],
+  'street-acera':[.5,/Acera de Calidonia.*n12753677143/],
   'C1-cintanorte':[.5,/Calidonia.*Estimated grades.*w694574408/],
   'C1-cinta-monumento':[.5,/Balboa.*Fuente Anayansi.*n6532623165/],
   'street-cinta-balboa':[.5,/Balboa.*Fuente Anayansi.*n6532623165/],
@@ -79,6 +90,8 @@ try {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
         assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
+        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera'])
+          for(const prefix of ['C1-','street-'])assert.ok(values.includes(prefix+site),prefix+site)
         checkedMenu=true
       }
       if(id==='C1-cinta')assert.ok(status.startsWith('Cinta Costera · Paitilla'))
@@ -96,7 +109,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.match(/^(?:street|C1)-(archivo|loteria)$/)
+      const civic=id.match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

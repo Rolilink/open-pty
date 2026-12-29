@@ -97,7 +97,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         if(m.terrainFollowing) {
           // This asset has a local origin below a sloped park. Footings may
           // enter soil. Individual contact and headroom checks use the GLB.
-          assert.ok(m.id==='urraca'||strip.has(m.id))
+          if(m.id==='acera') {
+            // The new sidewalk has two edge returns on the inland side and
+            // a single footway to the park. It gets no coastal exception.
+            assert.ok(v.x>=-1162 && v.x<=-1058 && v.z>=-260 && v.z<=-61)
+            assert.ok(v.y>=ground(v.x,v.z)-.63 && v.y<=ground(v.x,v.z)+6.85)
+          } else assert.ok(m.id==='urraca'||strip.has(m.id))
           assert.ok(v.y>=ground(v.x,v.z)-.65 || coastalApron(m,v),m.name+' buried '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
       }

@@ -1,4 +1,5 @@
 import park from '../models/skyline/cinta.grades.json' with {type:'json'}
+import balboa from '../models/skyline/balboa.plan.json' with {type:'json'}
 
 // Ground control in project metres. The building sites require
 // narrower transitions than the regional grid can represent.
@@ -30,6 +31,15 @@ const archivo=[[-2002.50,153.04],[-1978.31,166.84],[-1966.82,146.98],
 const loteria=[[-1923.94,130.90],[-1951.73,178.83],[-1890.45,213.89],
   [-1874.75,222.72],[-1866.40,220.49],[-1858.71,218.17],[-1849.17,201.77],
   [-1850.86,194.60],[-1841.32,178.16]]
+// Avenida Balboa. Sky and Balboa Point share a party line. The two
+// aprons meet at one level. La Ensenada has its own lower datum.
+// Discard the closing point before computing segment distances.
+const parcel=id=>{
+  const site=balboa.sites[id]
+  return site.footprints[site.parent].p.slice(0,-1)
+}
+const sky=parcel('skyres'), point=parcel('balboapoint')
+const office=parcel('torremar'), ensenada=parcel('ensenada')
 function outside(x,z,ring) {
   let inside=false,d=Infinity
   for(let i=0,j=ring.length-1;i<ring.length;j=i++) {
@@ -63,6 +73,9 @@ function parkGrade(x,z,y) {
 export function foundationCell(x,z) {
   return (x>=-1800 && x< -850 && z>=-300 && z<1050 &&
           park.pads.some(({cell:[a,b,c,d]})=>x>=a&&x<c&&z>=b&&z<d)) ||
+         (x>=-1150&&x< -1000&&z>=-350&&z< -150) ||
+         (x>=-1250&&x< -1050&&z>=-250&&z< -100) ||
+         (x>=-1250&&x< -1100&&z>=-150&&z<0) ||
          (x>=-2100&&x< -1750&&z>=0&&z<350) ||
          (x>=-850&&x< -650&&z>=-650&&z< -450) ||
          (x>=-7900&&x< -7750&&z>=-3050&&z< -2950) ||
@@ -73,6 +86,14 @@ export function foundationCell(x,z) {
 export function foundation(x,z,y) {
   if(x>=-1800 && x<=-850 && z>=-300 && z<=1050)
     y=parkGrade(x,z,y)
+  if(x>=-1150&&x<=-1000&&z>=-350&&z<=-150) {
+    const d=Math.min(outside(x,z,sky),outside(x,z,point))
+    y=6.03+(y-6.03)*smooth((d-8)/17)
+  }
+  if(x>=-1250&&x<=-1050&&z>=-250&&z<=-100)
+    y=6.03+(y-6.03)*smooth((outside(x,z,office)-8)/17)
+  if(x>=-1250&&x<=-1100&&z>=-150&&z<=0)
+    return 5.75+(y-5.75)*smooth((outside(x,z,ensenada)-8)/21)
   if(x>=-2100&&x<=-1750&&z>=0&&z<=350) {
     // The footprints are over 27 m apart. Keep both 8 m aprons level
     // even where the two 72 m transition zones overlap across the street.
