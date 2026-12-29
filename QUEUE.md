@@ -888,3 +888,16 @@ before choosing an inland block.
 Two new Blender scenes bring the released total to 47. The four
 Godot context blocks contain 39 of them, with stops 41–44 at these
 two scenes. The 768 base tiles and 12 evidence holds are unchanged.
+
+## Checkpoint 35
+
+[La Exposición](models/skyline/exposicion.md) covers the civic buildings
+and Parque Belisario Porras in Calidonia. The original four examples on
+[C1](https://github.com/Rolilink/open-pty/issues/18) now have evidence.
+Check claims before choosing the next piece. The audit lists eight
+more nearby buildings. An open survey of the Pabellón de Cuba entrance
+or an openly licensed view showing the levels of Casa Porras would help.
+
+Five new Blender scenes bring the released total to 52. The four Godot
+context blocks show 44 of them, with stops 45–54 in this area. The 768
+base tiles and 12 evidence holds are unchanged.

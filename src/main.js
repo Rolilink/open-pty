@@ -228,6 +228,16 @@ const avenueViews=[
   ['C1-miramar','Torres Miramar · Bayfront',-737,-549,362,18,12,79],
   ['C1-miramar-entry','Miramar · Street entrance',-765,-550,58,-123,6,12],
   ['C1-calidonia-maranon','Calidonia · Marañón',-2042,1017,445,22,39,36],
+  ['C1-espana','Palacio de España · La Exposición',-1855,52,56.932,140.4774,24.3792,23.5],
+  ['street-espana','Palacio de España · Arcos',-1851,45,14.8119,151.6992,-4.5693],
+  ['C1-gobernacion','Palacio Dr. Belisario Porras',-1798,-57,46.6824,-40.3141,22.0165,23.5],
+  ['street-gobernacion','Gobernación · Galería',-1797,-57,26.7286,-29.4759,-8.7195],
+  ['C1-artes','Antiguo Palacio de Arte',-1745,-28,40.9145,-30.6997,24.5508,23],
+  ['street-artes','Palacio de Arte · Reloj',-1745,-27,25.0047,-30.2062,-9.7102],
+  ['C1-porras','Parque Belisario Porras',-1802.15,11.94,186.6999,-37.7883,56.6748,18],
+  ['street-porras','Parque Porras · Plaza',-1802.15,11.94,25.9472,-29.8854,-6.3224],
+  ['C1-glorieta','Edificio circular · La Exposición',-1771.1,-42.4,25.9653,-29.3297,31.0178,19.62],
+  ['street-glorieta','Cubierta de tejas · La Exposición',-1771.1,-42.4,16.4373,-28.7497,-2.2454],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -593,13 +603,13 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa)$/.test(id)
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta)$/.test(id)
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
@@ -947,7 +957,7 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
-    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa')) return details(m.name,[
+    if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa'||m.id==='porras')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef

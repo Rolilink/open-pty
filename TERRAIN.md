@@ -563,3 +563,27 @@ No gradient, kerb or accessibility measurement was available.
 
 Run `node --test scripts/balboa_access.test.js` to check the joins
 in the native GLBs and both lightweight representations.
+
+## Checkpoint 35
+
+[Parque Porras and La Exposición](models/skyline/exposicion.md) span
+the seam at Z = 0 in the unchanged grid. Over the park the estimated
+ground ranges from 15.029 to 18.783 m in EGM2008. It comes from the
+Copernicus surface model and can include residual tree or roof effects.
+The scene clips its surfaces to the ground triangles. Edited grades
+of +0.39 m for paving and +0.32 m for lawn are display offsets.
+No kerb height or wheelchair route is inferred.
+
+| Footprint | Estimated grade range (m) | Model base (m) | Maximum depth rounded up (m) |
+| --- | ---: | ---: | ---: |
+| Palacio de España | 16.772–18.296 | 16.73 | 1.57 |
+| Palacio Dr. Belisario Porras | 17.339–18.122 | 17.30 | 0.83 |
+| Antiguo Palacio de Arte | 16.049–16.643 | 16.01 | 0.64 |
+| Circular building | 16.932–17.129 | 16.89 | 0.24 |
+
+Each plinth extends a few centimetres below the terrain minimum to
+avoid a visible gap. The two steps inside the España threshold and
+its 18.083 m landing are estimates. The end of the path tucks beneath
+the landing. The [tests](scripts/exposicion.test.js) check the depth
+on every footprint and the path surface at each detail level. No
+height samples, water levels, terrain pads or bridge decks changed.

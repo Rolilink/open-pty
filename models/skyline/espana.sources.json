@@ -1,0 +1,91 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Calidonia · r11381614 v10",
+    "date": "2025-08-21",
+    "url": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "modifications": "Verified local feature centres against this district. No outline change."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Palacio de España · w157402115 v8",
+    "date": "2026-10-19",
+    "url": "https://www.openstreetmap.org/way/157402115/history/8",
+    "modifications": "Retained the footprint, two mapped levels and main entrance axis. Trim, geometry of openings, foundations and height estimated."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Main entrance · n14300169529 v1",
+    "date": "2026-10-19",
+    "url": "https://www.openstreetmap.org/node/14300169529/history/1",
+    "modifications": "Aligned the model landing to the main entrance node. Opening size and threshold estimated."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Frontage walk · w1569787854 v1",
+    "date": "2026-10-19",
+    "url": "https://www.openstreetmap.org/way/1569787854/history/1",
+    "modifications": "Checked the sidewalk and entrance graph. Display widths and elevations estimated."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Frontage walk · w1569787857 v1",
+    "date": "2026-10-19",
+    "url": "https://www.openstreetmap.org/way/1569787857/history/1",
+    "modifications": "Checked the sidewalk and entrance graph. Display widths and elevations estimated."
+  },
+  {
+    "title": "La Sede de la Embajada de España en Panamá.jpg",
+    "creator": "Mabelin",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:La_Sede_de_la_Embajada_de_Espa%C3%B1a_en_Panam%C3%A1.jpg&oldid=1230013821",
+    "date": "2013-09-06",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "La Sede de la Embajada de España en Panamá.jpg by Mabelin, 2013-09-06 via Wikimedia Commons. https://commons.wikimedia.org/w/index.php?title=File:La_Sede_de_la_Embajada_de_Espa%C3%B1a_en_Panam%C3%A1.jpg&oldid=1230013821 · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Factual observation only. Observed arched ground-floor windows, a triple opening, blue awnings, white trim and a rooftop balustrade. Side and rear details estimated. No photograph, traced geometry or texture redistributed.",
+    "shareAlike": "Preserve attribution, source, licence and modification notices if reusing the original. Share photographic adaptations under CC BY-SA 3.0 or a permitted compatible licence.",
+    "verified": true,
+    "fileVersion": "2013-09-28T23:21:48Z",
+    "sha1": "068e18359ed2a9dfc4d6c767f10ab63c628ebd98",
+    "sha256": "470ae4edad2fdcb44cb03588058cf281b6d4c3eafff81d0ff3448d4559b04831",
+    "verification": "Reviewed the individual Commons revision, own-work statement, creator, capture date, licence link and photograph. Matched the original file with the Commons SHA-1 and calculated SHA-256."
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Calidonia · r11381614 v10",
+    "date": "2025-08-21",
+    "url": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "modifications": "Verified local feature centres against this district. No outline change."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Antiguo Palacio de Arte · w255532416 v5",
+    "date": "2026-11-22",
+    "url": "https://www.openstreetmap.org/way/255532416/history/5",
+    "modifications": "Preserved the mapped footprint and interpreted the level count. Exterior articulation, foundation, height and entrances are model estimates."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Frontage walk · w1328469432 v1",
+    "date": "2024-10-26",
+    "url": "https://www.openstreetmap.org/way/1328469432/history/1",
+    "modifications": "Checked the sidewalk and entrance graph. Display widths and elevations estimated."
+  },
+  {
+    "title": "EDIFICIO DE LA PROCURADORIA.JPG",
+    "creator": "Mirna Isabel Jaramillo",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:EDIFICIO_DE_LA_PROCURADORIA.JPG&oldid=1225038491",
+    "date": "2013-09-24",
+    "license": "CC-BY-SA-3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attribution": "EDIFICIO DE LA PROCURADORIA.JPG by Mirna Isabel Jaramillo, 2013-09-24 via Wikimedia Commons. https://commons.wikimedia.org/w/index.php?title=File:EDIFICIO_DE_LA_PROCURADORIA.JPG&oldid=1225038491 · CC BY-SA 3.0 · https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Factual observation only. Observed the clock gable, projecting wings, arched principal windows and the stair arrangement. Height and finish dimensions estimated. No photograph, traced geometry or texture redistributed.",
+    "shareAlike": "Preserve attribution, source, licence and modification notices if reusing the original. Share photographic adaptations under CC BY-SA 3.0 or a permitted compatible licence.",
+    "verified": true,
+    "fileVersion": "2013-09-29T23:50:45Z",
+    "sha1": "6cbb8a19662986e9ee2159f934e98b6b75815b7a",
+    "sha256": "2069d2322cd1927a881c0919798f25ef44b44df0a62bafe5289b1c4c0f319a6b",
+    "verification": "Reviewed the individual Commons revision, own-work statement, creator, capture date, licence link and photograph. Matched the original file with the Commons SHA-1 and calculated SHA-256."
+  },
+  {
+    "title": "Apariencia Hispanica.jpg",
+    "creator": "Bacalao9820",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:Apariencia_Hispanica.jpg&oldid=1247354052",
+    "date": "2016-09-17",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attribution": "Apariencia Hispanica.jpg by Bacalao9820, 2016-09-17 via Wikimedia Commons. https://commons.wikimedia.org/w/index.php?title=File:Apariencia_Hispanica.jpg&oldid=1247354052 · CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "Factual observation only. Observed pale green wall panels, white edging, a pierced gallery rail, curved central crown and dark upper hoods. Openings, clock and trim estimated. No photograph, traced geometry or texture redistributed.",
+    "shareAlike": "Preserve attribution, source, licence and modification notices if reusing the original. Share photographic adaptations under CC BY-SA 4.0 or a permitted compatible licence.",
+    "verified": true,
+    "fileVersion": "2016-09-26T01:22:41Z",
+    "sha1": "a733173f67d64887a33a26ef3dbe48f9a2c99eb5",
+    "sha256": "c2b4c27ade9593d2f1a85c458774438d2de00a6e5126747cadf4690df0f8b001",
+    "verification": "Reviewed the individual Commons revision, own-work statement, creator, capture date, licence link and photograph. Matched the original file with the Commons SHA-1 and calculated SHA-256."
+  }
+]

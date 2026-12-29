@@ -29,6 +29,12 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**La Exposición** opens at `/#C1-porras`. Cross the plaza at
+`/#street-porras`, then inspect the clock above the former Palacio
+de Arte at `/#street-artes`. The [block guide](models/skyline/exposicion.md)
+links the five Blender scenes, the two engines and the remaining
+evidence gaps for [C1](https://github.com/Rolilink/open-pty/issues/18).
+
 **Cinta Costera and Avenida Balboa** have two distinct approaches.
 See the [parking boundary and the marked crossing](models/skyline/balboa-access.md)
 at `/#C1-parqueobalboa` and `/#street-crucebalboa`. The road crossing

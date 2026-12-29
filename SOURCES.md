@@ -833,3 +833,46 @@ The [Mapillary searches](MAPILLARY.md#parking-and-crossings-in-calidonia)
 provide candidate IDs only. No photos, traced details or texture maps
 were imported. The [scene guide](models/skyline/balboa-access.md)
 distinguishes observed map features from estimated geometry.
+
+## Checkpoint 35
+
+### La Exposición and Parque Belisario Porras
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), via the
+[Geofabrik Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf).
+The [block audit](models/skyline/exposicion-audit.json) identifies the
+snapshot, projected measurements and versioned map objects. Keep the
+credits and make any public derivative database or qualifying changes
+available under ODbL. The [terrain](TERRAIN.md#checkpoint-35) retains
+its own terms.
+
+The five source registers cover [España](models/skyline/espana.sources.json),
+[the Gobernación](models/skyline/gobernacion.sources.json),
+[Arte](models/skyline/artes.sources.json),
+[the circular building](models/skyline/glorieta.sources.json)
+and [the park](models/skyline/porras.sources.json).
+Records include exact versions, dates, checksums, credits and changes.
+
+Each of these Wikimedia Commons file pages has an individual own-work
+declaration and a Creative Commons Attribution-ShareAlike grant.
+The uploader and creator matched, and each original matched the file
+digest published by Commons. The dates below are the recorded capture
+dates. These views document historical appearance.
+
+| File revision | Creator and date | Licence | Visual observation |
+| --- | --- | --- | --- |
+| [La Sede de la Embajada de España en Panamá.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1230013821) | Mabelin · 2013-09-06 | [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | España · three arches and blue awnings |
+| [GOBERNACION DE LA REPÚBLICA DE PANAMÁ.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1247895133) | RicardoAndres39 · 2016-09-22 | [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Gobernación · gallery and green hoods |
+| [EDIFICIO DE LA PROCURADORIA.JPG](https://commons.wikimedia.org/wiki/Special:PermanentLink/1225038491) | Mirna Isabel Jaramillo · 2013-09-24 | [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Arte · split stairs and clock gable |
+| [Apariencia Hispanica.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1247354052) | Bacalao9820 · 2016-09-17 | [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Arte · pale green panels and pierced rails |
+| [Monumento del parque Belisario Porras.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1230468853) | Betsali653 · 2013-09-29 | [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Park · stone piers, lantern and lawn edges |
+| [Ciudad de Panama Belisario Porras.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/1247713743) | Rouso488 · 2016-09-08 | [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Park · stepped apron and plinth |
+
+Only architectural and landscape observations informed the original
+geometry. No pixels, textures, silhouettes traced from photographs,
+portraits or copies of sculptures are included. Retain attribution and
+change notices and follow the individual share-alike terms if reusing
+or adapting any photograph. The [Mapillary results](MAPILLARY.md#la-exposición-and-parque-porras)
+are metadata leads only. See the [scene guide](models/skyline/exposicion.md#credits)
+for the terms on the original work.

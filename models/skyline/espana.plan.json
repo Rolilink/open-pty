@@ -1,0 +1,147 @@
+{
+  "id": "espana",
+  "title": "Palacio de España",
+  "base": [
+    -1855,
+    52
+  ],
+  "verified": "2026-12-29",
+  "features": {
+    "w157402115": {
+      "v": 8,
+      "date": "2026-10-19",
+      "t": {
+        "name": "Palacio de España",
+        "building": "civic",
+        "building:levels": "2",
+        "start_date": "1916"
+      },
+      "p": [
+        [
+          -1877.8955,
+          50.7327
+        ],
+        [
+          -1842.651,
+          70.7293
+        ],
+        [
+          -1832.3251,
+          52.7788
+        ],
+        [
+          -1841.0125,
+          47.846
+        ],
+        [
+          -1849.7109,
+          42.9132
+        ],
+        [
+          -1858.4093,
+          37.9804
+        ],
+        [
+          -1867.5806,
+          32.7821
+        ],
+        [
+          -1877.8955,
+          50.7327
+        ]
+      ],
+      "nodes": [
+        1696223588,
+        1696223681,
+        1696223738,
+        14300169527,
+        14300169529,
+        14300169528,
+        1696223638,
+        1696223588
+      ],
+      "url": "https://www.openstreetmap.org/way/157402115/history/8"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected way and tags, projected to metres. Keep adapted databases available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground on 50 m SW–NE triangles, nativePads() and cutTerrain(raw, []) unchanged here. Extrema at footprint vertices 1 and 6 including checks at grid and diagonal crossings.",
+    "rangeM": [
+      16.77234944,
+      18.29597038
+    ],
+    "atNodeM": 17.73306338
+  },
+  "package": "C1",
+  "observations": "Observed in a verified Commons photograph. Mabelin, 2013-09-06, Commons revision 1230013821, CC BY-SA 3.0. White pilasters, barred arches, three deep portals, rectangular windows, cobalt awnings, balcony rails, cornice, open parapet and dark finials. No photographic pixels, textures or traced geometry included.",
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 16.73,
+    "foundationDepthM": 1.57, "baseBelowMinimumM": 0.04234944,
+    "foundationDepthBasis": "Maximum modeled depth below grade, rounded up to the next centimetre. baseBelowMinimumM records the embedment at the lowest ground point. Continuous base to 1.673 m local except recessed entry.",
+    "heightM": 13.38,
+    "heightBasis": "Estimated from two civic levels. First floor at 1.673 m, upper floor at 6.56 m, crown at 11.56 m, railing and finials add 1.82 m. No measured height.",
+    "wallInsetM": 0.88,
+    "bays": [
+      11,
+      5
+    ],
+    "bayPitchM": [
+      3.48,
+      3.62
+    ],
+    "limits": "Bay spacing, colours, all detailing, roof, rear and side arrangements and thresholds estimated.",
+    "entrance": {
+      "node": 14300169529,
+      "axisXZ": [
+        -1849.7109,
+        42.9132
+      ],
+      "inwardXZ": [
+        -0.4933595807262491,
+        0.8698254561149724
+      ],
+      "landingM": 18.083,
+      "landingDepthM": 1.44,
+      "insideXZ": [
+        -1850.20425958,
+        43.78302546
+      ],
+      "insideDepthM": 1,
+      "stepRiseM": 0.16,
+      "secondRiserDepthM": 1.77,
+      "innerFloorM": 18.403,
+      "doorDepthM": 2.85,
+      "archWidthM": 2.63
+    }
+  }
+}
