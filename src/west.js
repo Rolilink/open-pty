@@ -293,6 +293,80 @@ const calidoniaSurfaces=new Map([
   [28878456,0xaaa49a],[28878447,0x686e71]                // Calle 41
 ])
 
+// Geofabrik Panama, 26 Dec 2026. © OpenStreetMap contributors, ODbL 1.0.
+// The optional third value is the display width of the adjoining road or
+// footway, used to match its pavement lift. The mapped vertices are in metres.
+const calle34Axes=new Map([
+  [265035155,[
+    [-1598.4363,37.4827,9], // n317441505
+    [-1576.4759,50.0138,4], // n14431580626
+    [-1549.589,65.3541,4],  // n14431580640
+    [-1533.2479,74.6778,4], // n14431580642
+    [-1494.0776,97.0303],   // n317442450
+    [-1486.4459,100.293],   // n3873491147
+    [-1469.654,110.2803,4], // n1600334124
+    [-1447.9355,122.568,4], // n3835739960
+    [-1345.4243,180.8105],  // n14430784764
+    [-1336.8358,185.6106,10] // n3835739959
+  ]],
+  [28878225,[
+    [-1442.0962,308.6874,10], // n317441665
+    [-1469.0382,293.5904,4],  // n14316687992
+    [-1476.4279,289.4428,4],  // n14316751828
+    [-1565.5122,239.5286],    // n3873491145
+    [-1574.5735,234.2972],    // n317442379
+    [-1677.7225,176.7736,9]   // n247116280
+  ]],
+  [146798984,[
+    [-1441.6894,66.0952],
+    [-1432.738,70.674,2], // n11403494729, w696991672
+    [-1411.6684,80.5175],
+    [-1376.237,84.8752],
+    [-1354.4305,89.6642]
+  ]],
+  [834009786,[
+    [-1472.1172,1.106],
+    [-1453.2689,11.8896,2], // n11403494730, w696991672
+    [-1428.3834,25.0843],
+    [-1424.7105,30.7913],
+    [-1425.6672,37.4384],
+    [-1426.7339,39.3518],   // n14431702394, w1586631586
+    [-1441.6894,66.0952]
+  ]],
+  [1586631586,[
+    [-1426.7339,39.3518],   // n14431702394, w834009786
+    [-1422.3022,41.2099,2], // n14431702397, w696991672
+    [-1417.7605,43.1233],
+    [-1391.0056,45.7999]
+  ]]
+])
+
+function calle34Pavement(batch,axis,width,y,ground) {
+  const joins=axis.filter(p=>p.length===3)
+  const grade=(x,z)=>{
+    let lift=0
+    for(const [u,v,joinWidth] of joins) {
+      const reach=joinWidth===2?3.7:joinWidth===4?4:6
+      const taper=joinWidth===2?.8:reach
+      const blend=1-fraction((Math.hypot(x-u,z-v)-reach)/taper)
+      // Give asphalt priority over pale service ends at seven mouths.
+      // The two independent terrain meshes differ by up to 16 mm here.
+      const offset=width===7&&joinWidth===4?.024:0
+      const delta=(.015*(joinWidth-width)+offset)*blend
+      if(Math.abs(delta)>Math.abs(lift)) lift=delta
+    }
+    return ground(x,z)+lift
+  }
+  const asphalt=width>=7
+  if(asphalt) {
+    batch.tint(0xabaea6)
+    batch.street(axis,width+2,y-.08,grade,.09,true)
+  }
+  // Keep the service ways' generic finish where the surface is untagged.
+  batch.tint(asphalt?0x686e71:0xf4efe2)
+  batch.street(axis,width,y,grade,asphalt?.09:.16,true)
+}
+
 // C1, w1568657988 v1 and facade edge 7 of w386567270 v4.
 // Geofabrik Panama, 26 Dec 2026. © OpenStreetMap contributors, ODbL 1.0.
 // The width and 18 cm setback are paving estimates.
@@ -352,6 +426,11 @@ export function blockStreet(batch,id,points,width,y,ground) {
     return true
   }
   calidoniaFurniture(batch,id,points,ground)
+  const calle34Axis=calle34Axes.get(id)
+  if(calle34Axis) {
+    calle34Pavement(batch,calle34Axis,width,y,ground)
+    return true
+  }
   if(id===619834152) {
     // Retain all five measured vertices, including the two service mouths.
     const axis=hospitalPeruJunctions.map(([x,z])=>[x,z])

@@ -505,3 +505,53 @@ The four individual requests, including the control, returned HTTP 400,
 code 100 and subcode 33. The cause is unknown. No Mapillary image
 was used. The [CC0 hospital photograph](models/skyline/nacional.md#the-photo)
 is a separate source.
+
+## Calles 33 and 34
+
+At 11:26 UTC on 29 December 2026 the control at San Felipe returned
+543 IDs across 18 sequences within 50 m, including the known image.
+Four separate 85 m searches around the Calidonia buildings gave the
+following leads. These searches overlap. Do not add the counts.
+
+| Site | IDs | Sequences | Facing or panorama | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Hospital Maternidad | 112 | 2 | 16 | 2 | [14 Nov 2015](https://www.mapillary.com/app/?pKey=2035303363275809) |
+| Hospital del Niño | 436 | 10 | 83 | 9 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=781274380812964) |
+| Escuela Panamá | 379 | 12 | 56 | 4 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=975695280757920) |
+| Hotel Innfiniti | 189 | 18 | 42 | 7 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=337450072570526) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.96914 -79.533067 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9685471 -79.5330928 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9678428 -79.5338456 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9678585 -79.5347187 --radius 85 --facing --examples 3
+```
+
+Individual requests for those four examples and the control again
+returned HTTP 400, code 100 and subcode 33. The cause remains unknown.
+
+### Looking for a second angle
+
+We checked six separate images on Wikimedia Commons. All six
+are by [edward](https://www.mapillary.com/app/user/edward), 27 August 2025,
+from Mapillary sequence `t95PN0WAXoOs7iJvBujZbg`. Each file has an
+individual [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+statement. The [source records](models/skyline/nino.sources.json) include
+separate credit, revision and file digest for every view.
+
+| UTC | Listed heading | Mapillary | Commons revision |
+| --- | ---: | --- | --- |
+| 14:28:19 | 62° | [789995120082570](https://www.mapillary.com/app/?pKey=789995120082570) | [1316633376](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316633376) |
+| 14:28:49 | 51° | [1068814945401414](https://www.mapillary.com/app/?pKey=1068814945401414) | [1316635743](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316635743) |
+| 14:29:16 | 92° | [775144575012258](https://www.mapillary.com/app/?pKey=775144575012258) | [1316633192](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316633192) |
+| 14:29:32 | 89° | [714753634926443](https://www.mapillary.com/app/?pKey=714753634926443) | [1316632670](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316632670) |
+| 14:29:39 | 90° | [1845255203038397](https://www.mapillary.com/app/?pKey=1845255203038397) | [1316630317](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316630317) |
+| 14:30:00 | 90° | [999406842224248](https://www.mapillary.com/app/?pKey=999406842224248) | [1316633645](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316633645) |
+
+The coordinates follow the Balboa and Ecuador approaches. Some headings
+disagree with the apparent forward view along the road. Trees, fences and
+other buildings obscure much of the campus. None establishes which
+building has the red entrance in [Virpana’s photograph](models/skyline/nino.md#the-red-portal).
+No part of a Mapillary photo was incorporated into geometry or imagery.
+Keep credit, source and licence with any reuse of the photographs,
+identify changes and apply the same or a compatible licence to adaptations.

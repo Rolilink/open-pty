@@ -56,10 +56,10 @@ class CalidoniaBlock:
 
     A building entry holds its name, upper ID, total levels, lower ID and
     base levels. For an unsplit outline both part IDs and base levels are None.
-    Only the requested outlines and parts must be in Calidonia tile -1_-1.
+    Each requested outline and part must be in Calidonia and in the selected tile.
     """
 
-    def __init__(self, pbf, buildings, streets, *, neighbours=(), way_tags=(), node_tags=(), extra_nodes=()):
+    def __init__(self, pbf, buildings, streets, *, neighbours=(), way_tags=(), node_tags=(), extra_nodes=(), tile=TILE):
         self.relation = None
         for obj in osmium.FileProcessor(pbf, osmium.osm.RELATION):
             if obj.id == CALIDONIA:
@@ -117,8 +117,8 @@ class CalidoniaBlock:
             polygon = Polygon(lines[ident])
             require(polygon.is_valid and polygon.area > 0, f"Invalid footprint at w{ident}")
             if ident not in neighbours:
-                require(district.covers(polygon) and TILE.covers(polygon),
-                        f"Footprint w{ident} lies outside Calidonia or tile -1_-1")
+                require(district.covers(polygon) and tile.covers(polygon),
+                        f"Footprint w{ident} lies outside Calidonia or the selected tile")
             self.polygons[ident] = polygon
 
     def way_report(self, ident):
@@ -128,7 +128,8 @@ class CalidoniaBlock:
             "vertices_xz_m": [rounded_point(self.points[node]) for node in self.refs[ident]],
         }
 
-    def scan_context(self, pbf, outlines, watched_nodes, *, check_surroundings=False):
+    def scan_context(self, pbf, outlines, watched_nodes, *, check_surroundings=False,
+                     expected_connections=()):
         """Find every closed part intersecting an outline and every highway
         touching the nodes under review, even when absent from our shortlist.
         """
@@ -141,12 +142,13 @@ class CalidoniaBlock:
         self.highway_owners = {node: set() for node in watched_nodes}
         self.connecting_ways = {}
         rings = {n for w in outlines for n in self.refs[w]} if check_surroundings else set()
+        connections = set()
         ways = osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY))
         for obj in ways:
             if "highway" in obj.tags:
                 for node in obj.nodes:
                     if node.ref in rings:
-                        require(False, f"Check shared highway w{obj.id} at outline node n{node.ref}")
+                        connections.add((obj.id, node.ref))
                     if node.ref in self.highway_owners:
                         self.highway_owners[node.ref].add(obj.id)
                         if obj.id not in self.selected and obj.id not in self.connecting_ways:
@@ -168,6 +170,8 @@ class CalidoniaBlock:
                     require(not other, f"Check building w{obj.id} over w{ident}")
                     if part:
                         self.matches[ident].append(obj.id)
+        require(connections == set(expected_connections),
+                f"Check shared highways at outline nodes {sorted(connections)}")
 
     def outline_access(self, ident):
         nodes = set(self.refs[ident])

@@ -305,6 +305,18 @@ const avenueViews=[
   ['C1-nacional','Hospital Nacional · Vista aérea',-1502,-294,116.8289,-138.1798,29.2022,18],
   ['street-nacional','Hospital Nacional · Avenida Cuba',-1529,-312,23.2479,-94.9697,-6.7488],
   ['street-nacional-detail','Hospital Nacional · Marquesina',-1526,-311,16.5763,-115.0169,-3.0431],
+  ['C1-maternidad','Hospital Maternidad · Vista aérea',-1437,95,100.6827,-168.8453,44.0474,21],
+  ['street-maternidad','Hospital Maternidad · Calle 34 Este',-1438,93,44.6447,-60.9454,-22.713],
+  ['street-maternidad-detail','Hospital Maternidad · Calle 35 Este',-1435,77,15.1864,143.1301,-8.986],
+  ['C1-nino','Hospital del Niño · Dos alas',-1439,158,98.4327,-109.708,43.6956,14],
+  ['street-nino','Hospital del Niño · Calle 34 Este',-1436,153,39.3602,-152.1027,-12.2033],
+  ['street-nino-detail','Hospital del Niño · Entrada',-1440.55,138.12,16.5082,148.8041,-0.7358],
+  ['C1-escuelapanama','Escuela Panamá · Vista aérea',-1522,239,91.1427,-62.354,38.711,11],
+  ['street-escuelapanama','Escuela Panamá · Calle 33',-1524,245,33.1401,-88.2643,-4.9768],
+  ['street-escuelapanama-detail','Escuela Panamá · Galería',-1526,244,18.5821,-29.3578,-8.9161],
+  ['C1-innfiniti','Hotel Innfiniti · Vista aérea',-1619,237,91.4221,75.3432,42.701,36],
+  ['street-innfiniti','Hotel Innfiniti · Calle 33',-1619,234,51.4314,88.7811,-23.9295],
+  ['street-innfiniti-detail','Hotel Innfiniti · Entrada',-1613,225,17.7919,159.444,-16.1699],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -670,7 +682,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

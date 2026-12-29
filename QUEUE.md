@@ -1013,3 +1013,16 @@ Godot blocks, 121 cameras and 768 base tiles. Twelve earlier sites
 remain on evidence hold. A [research task](models/skyline/nacional.md#help-with-one-detail)
 is to pin the hospital canopy to a street using an independent
 open view.
+
+## Checkpoint 44
+
+[Calles 33 and 34](models/skyline/nino.md) add four Blender buildings in
+[C1](https://github.com/Rolilink/open-pty/issues/18). Hospital del Niño
+now has two roof levels beside an open passage under its bridge.
+The other stops are Hospital Maternidad, Escuela Panamá and Hotel
+Innfiniti. The package has 83 verified scenes, 75 detail swaps in
+four terrain blocks, 133 cameras and 768 base tiles. Twelve earlier
+sites remain on evidence hold.
+
+[Help identify the hospital entrance](models/skyline/nino.md#help-with-one-detail)
+with a licensed view that includes a fixed corner or the bridge.

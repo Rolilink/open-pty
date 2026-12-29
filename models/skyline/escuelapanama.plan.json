@@ -1,0 +1,227 @@
+{
+  "id": "escuelapanama",
+  "title": "Escuela Panamá",
+  "package": "C1",
+  "base": [
+    -1523,
+    239
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w146800482",
+  "features": {
+    "w146800482": {
+      "v": 4,
+      "date": "2026-10-24",
+      "t": {
+        "name": "Escuela Panamá",
+        "building": "school",
+        "building:levels": "2",
+        "amenity": "school"
+      },
+      "p": [
+        [
+          -1539.8239,
+          211.9447
+        ],
+        [
+          -1552.822,
+          234.5073
+        ],
+        [
+          -1503.1389,
+          262.7659
+        ],
+        [
+          -1490.7346,
+          241.2318
+        ],
+        [
+          -1505.7451,
+          232.7045
+        ],
+        [
+          -1509.8029,
+          239.7498
+        ],
+        [
+          -1518.9192,
+          234.5626
+        ],
+        [
+          -1518.3254,
+          233.5119
+        ],
+        [
+          -1529.707,
+          227.0417
+        ],
+        [
+          -1525.6492,
+          220.0075
+        ],
+        [
+          -1539.8239,
+          211.9447
+        ]
+      ],
+      "nodes": [
+        1600347892,
+        1600347904,
+        1600347888,
+        1600347905,
+        1600347940,
+        1600347856,
+        14316687985,
+        14316687984,
+        1600347853,
+        1600347923,
+        1600347892
+      ],
+      "url": "https://www.openstreetmap.org/way/146800482/history/4"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outline. Keep adapted databases available under ODbL-1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Metres X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled and smoothed DSM ground estimate, locally adjusted. cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) sampled with plotHeights on 50 m triangles.",
+    "rangeM": [
+      6.076394,
+      6.114872
+    ],
+    "samplesXZHeightM": [
+      [
+        -1539.8239,
+        211.9447,
+        6.114872
+      ],
+      [
+        -1552.822,
+        234.5073,
+        6.099379
+      ],
+      [
+        -1503.1389,
+        262.7659,
+        6.08
+      ],
+      [
+        -1490.7346,
+        241.2318,
+        6.076559
+      ],
+      [
+        -1505.7451,
+        232.7045,
+        6.08
+      ],
+      [
+        -1509.8029,
+        239.7498,
+        6.08
+      ],
+      [
+        -1518.9192,
+        234.5626,
+        6.08
+      ],
+      [
+        -1518.3254,
+        233.5119,
+        6.08
+      ],
+      [
+        -1529.707,
+        227.0417,
+        6.083334
+      ],
+      [
+        -1525.6492,
+        220.0075,
+        6.087057
+      ]
+    ],
+    "anchorM": 6.08,
+    "apronXZHeightM": [
+      -1527.98045,
+      248.6366,
+      6.08
+    ],
+    "rampEndXZHeightM": [
+      -1527.080641,
+      247.054594,
+      6.08
+    ],
+    "doorM": 6.08
+  },
+  "originalDetails": "CC0 1.0 only for original estimated architectural details. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 2,
+    "podiumLevels": 1,
+    "groundM": 6.03,
+    "foundationDepthM": 0.09,
+    "baseBelowMinimumM": 0.046394,
+    "heightM": 7.95,
+    "podiumHeightM": 3.45,
+    "pitchM": 3.25,
+    "roofM": 6.7,
+    "parapetM": 0.38,
+    "serviceHeightM": 1.25,
+    "entrance": {
+      "estimated": true,
+      "edge": 1,
+      "street": "Calle 33",
+      "xz": [
+        -1527.98045,
+        248.6366
+      ],
+      "inwardXZ": [
+        0.49440039223801224,
+        -0.8692342907150521
+      ],
+      "landingM": 6.2,
+      "doorDepthM": 3.45,
+      "rampStartM": 6.1,
+      "rampEndDepthM": 1.82
+    },
+    "estimates": "Two tagged levels total. Estimated heights, facade, roof, colours and entrance location. No field measurements or access determination."
+  }
+}

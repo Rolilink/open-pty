@@ -488,3 +488,52 @@ The position adjustment clears the estimated 10 m carriageway. The
 audit retains the original coordinates. See the [street checks](scripts/hospital_roads.test.js)
 and [stop checks](scripts/hospital_stops.test.js) for the visual offsets,
 footings and clearance.
+
+## Calles 33 and 34 · checkpoint 44
+
+| Aerial | Street | Entrance | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-maternidad` | `/#street-maternidad` | `/#street-maternidad-detail` | 122–124 |
+| `/#C1-nino` | `/#street-nino` | `/#street-nino-detail` | 125–127 |
+| `/#C1-escuelapanama` | `/#street-escuelapanama` | `/#street-escuelapanama-detail` | 128–130 |
+| `/#C1-innfiniti` | `/#street-innfiniti` | `/#street-innfiniti-detail` | 131–133 |
+
+The [street audit](models/skyline/calle34-audit.json) records 15 complete
+ways, 57 junctions and tags from 31 additional ways at those junctions.
+The 62 node entries include three gate positions and both ends of the
+covered walk. Connecting ways provide context, with no inferred direction.
+
+### Below the bridge
+
+Follow Calle 34 Este between the two hospitals. The [bridge](src/hospital_link.js)
+tapers from 5.12 to 4.57 m. Its footprint intersects 4.87 m of the
+street axis. Two enclosed levels span the street. A model floor pitch
+of 3.2 m gives the lower slab a nominal 6.4 m lift. The road has its own
+grade, so the rendered distance to the slab differs. The [tests](scripts/calle34.test.js)
+cast 119 rays upward across the carriageway. These dimensions are
+estimates and must never be used to route vehicles.
+
+Both Calle 34 Este and Calle 33 have one-way and asphalt tags. Neither
+has a lane count. [The renderer](src/west.js) uses 7 m of unstriped
+pavement with two 1 m verges. At seven service entrances the asphalt
+sits 24 mm above the nominal join. This small display offset prevents
+pale slivers of the side streets appearing across the asphalt.
+It leaves the terrain and source coordinates intact.
+
+### The covered walk
+
+The nine-node footway w696991672 starts at n6545724551, on the outline
+of Hospital Maternidad. The entrance tag is at the opposite end,
+n14431580631. The path meets two sections of Calle 35 Este at
+n11403494729 and n11403494730. Only the third meeting, with the
+service road w1586631586 at n14431702397, has a crossing tag. There
+is no marking type. The estimated roof, gutters and support posts
+leave all three road crossings clear. See the [canopy checks](scripts/calle34_footway.test.js)
+and [pavement checks](scripts/calle34_roads.test.js).
+
+The gate on Calle 34 Este (n14430784764) and the swing gate on
+w146798999 (n12242506163) have permissive access tags. The parking
+gate n14431702380 has no access tag. Two points on Calle 34 Este,
+n3835739959 and n3835739960, have private access tags. No route-wide
+access conclusion follows. The gate hardware and parked positions
+are illustrative.

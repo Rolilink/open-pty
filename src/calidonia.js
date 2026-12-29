@@ -38,6 +38,11 @@ const signalJunctions = new Map([
 
 // Hinge setbacks, leaf dimensions and the parked open positions are estimates.
 const gates = new Map([
+  // Calles 33–35. Two permissive gates and one without an access tag.
+  // These parked leaves do not imply the entrance or the road is public.
+  [146798999, [{node: [-1462.242196, 99.032135], side: 1, opensBack: true}]], // n12242506163
+  [265035155, [{node: [-1345.424252, 180.810515], side: -1, setback: 4.94, opensBack: true, segment: 3, leafLength: 3.3}]], // n14430784764
+  [1246878771, [{node: [-1506.185009, 166.907969], side: 1}]], // n14431702380
   [1309108770, [{node: [-1627.2587, -57.2913], side: -1, setback: 3.45}]], // n14290807181 v2, way v4
   [1449281338, [{node: [-1209.9999, -268.5945], side: 1}]], // n13293697218 v3
   [1323034169, [{node: [-1189.733, -257.0146], side: -1}]], // n13293697219 v3
@@ -151,8 +156,65 @@ function stop(batch,ground,points,{node,segment,width,lift}) {
   }
 }
 
+// C1 #18, w696991672 v4 (covered=yes). The tile simplifies nine mapped
+// vertices to seven, dropping the service crossings within segments 2 and 5.
+// Stations are metres along those rendered segments, checked against the
+// full service alignments. Gaps also leave open approaches at both walls.
+const maternityRoofRuns = [
+  [0,2.6,4,-1],
+  [1,3.6,18.6,1],
+  [2,.65,8.9,1],
+  [2,16.1,22.8,1],
+  [3,.65,39.5,1],
+  [5,7.3,19,1]
+]
+
+function maternityCanopy(batch,points,ground) {
+  for(const [segment,start,end,side] of maternityRoofRuns) {
+    const at = frame(points[segment],direction(points[segment],points[segment+1]))
+    const left = side<0 ? -1.53 : -1.1
+    const right = side>0 ? 1.53 : 1.1
+    const post = side*1.25
+    const pitch = .085
+    const height = along => {
+      const [x,,z] = at(0,0,along)
+      return ground(x,z)+3.12
+    }
+    const bays = Math.ceil((end-start)/4.6)
+    for(let i=0;i<bays;i++) {
+      const a = start+(end-start)*i/bays
+      const b = start+(end-start)*(i+1)/bays
+      const ya = height(a), yb = height(b)
+      const sheet = (across,y,along) =>
+        at(across,ya+(yb-ya)*(along-a)/(b-a)-side*across*pitch+y,along)
+      const panel = (l,r,from,to,low,high,color) => {
+        box(batch,sheet,l,r,from,to,low,high,color)
+        batch.quad(sheet(r,low,from),sheet(l,low,from),sheet(l,low,to),sheet(r,low,to))
+      }
+
+      // Estimated standing-seam metal, a low-edge gutter and steel framing.
+      panel(left,right,a,b,0,.055,0xa5b8b7)
+      const gutter = side*1.47
+      panel(gutter-.055,gutter+.055,a,b,-.075,.07,0x627878)
+      panel(post-.065,post+.065,a,b,-.22,-.10,0x526665)
+      for(let s=a+.35;s<b-.12;s+=.7) {
+        box(batch,sheet,left+.03,right-.03,s,s+.018,.055,.077,0x8ca1a0)
+      }
+
+      const mid = (a+b)/2
+      const top = sheet(post,-.10,mid)[1]
+      const [x,,z] = at(post,0,mid)
+      const base = ground(x,z)
+      box(batch,at,post-.12,post+.12,mid-.12,mid+.12,base,base+.14,0x999a8e,ground)
+      box(batch,at,post-.065,post+.065,mid-.065,mid+.065,base+.14,top,0x526665)
+      panel(left+.12,right-.12,mid-.07,mid+.07,-.13,0,0x526665)
+    }
+  }
+}
+
 export function calidoniaFurniture(batch,id,points,ground) {
   // Each installation is owned by one street ribbon.
+  if(id===696991672) maternityCanopy(batch,points,ground)
   for(const [junction,heads] of signalJunctions.get(id) ?? []) {
     for(const [base,approach,height] of heads) signal(batch,ground,junction,base,approach,height)
   }

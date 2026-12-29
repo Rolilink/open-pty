@@ -1101,3 +1101,36 @@ features, uncertain angle and omitted details. No reference image
 or texture was distributed. [Mapillary metadata](MAPILLARY.md#hospital-nacional-and-neighbouring-clinics)
 provided leads only. See the [terrain record](TERRAIN.md#checkpoint-43)
 and [credits](models/skyline/nacional.md#credits).
+
+## Checkpoint 44
+
+### Calles 33 and 34 in Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Geofabrik’s [26 December 2026 Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies the footprints, parts, bridge, paths and street context. The
+[audit](models/skyline/calle34-audit.json) retains versions, projected
+coordinates and the selected tags. Retain attribution and offer
+publicly used derivative databases or qualifying changes under ODbL.
+
+[Hospital Maternidad](models/skyline/maternidad.sources.json) holds the
+shared street and node checks. See [Hospital del Niño](models/skyline/nino.sources.json)
+for the bridge, the other hospital outline, Calle 34 Este and eight image
+checks. [Escuela Panamá](models/skyline/escuelapanama.sources.json) covers
+Calle 33 and the school. [Hotel Innfiniti](models/skyline/innfiniti.sources.json)
+includes its three neighbours. File grouping implies no ownership.
+
+[Virpana](https://commons.wikimedia.org/wiki/User:Virpana) · 1 October 2025
+· Wikimedia Commons · own work · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+[The red entrance](https://commons.wikimedia.org/wiki/Special:PermanentLink/1099692828)
+informed the estimated palette, frame and fins at Hospital del Niño.
+[The curved façade](https://commons.wikimedia.org/wiki/Special:PermanentLink/1101298829)
+could not be assigned to the selected outline. Six [Mapillary views by edward](MAPILLARY.md#looking-for-a-second-angle),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), were
+checked for location only. None resolved the entrance position.
+No pictures or textures from these sources are distributed.
+
+The [terrain notes](TERRAIN.md#checkpoint-44) explain the displayed
+elevations. [Scope and credits](models/skyline/nino.md#credits) cover
+the original work and the separate upstream terms.

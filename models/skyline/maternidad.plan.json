@@ -1,0 +1,203 @@
+{
+  "id": "maternidad",
+  "title": "Hospital Maternidad",
+  "package": "C1",
+  "base": [
+    -1437,
+    95
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w146800483",
+  "features": {
+    "w146800483": {
+      "v": 4,
+      "date": "2026-11-24",
+      "t": {
+        "name": "Hospital Maternidad",
+        "building": "hospital",
+        "building:levels": "9",
+        "roof:shape": "flat"
+      },
+      "p": [
+        [
+          -1433.6178,
+          118.7744
+        ],
+        [
+          -1414.1426,
+          84.9858
+        ],
+        [
+          -1430.9126,
+          75.4409
+        ],
+        [
+          -1432.6281,
+          78.4161
+        ],
+        [
+          -1441.9423,
+          73.1073
+        ],
+        [
+          -1459.713,
+          103.9318
+        ],
+        [
+          -1433.6178,
+          118.7744
+        ]
+      ],
+      "nodes": [
+        1600347881,
+        1600347851,
+        14411107933,
+        6545724551,
+        1600347852,
+        1600347935,
+        1600347881
+      ],
+      "url": "https://www.openstreetmap.org/way/146800483/history/4"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected projected way and tags. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground via cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) on public/relief/heights.bin and plotHeights on way. Samples in vertex order. Apron samples along edge 3, ramp end and door centre.",
+    "rangeM": [
+      6.66217415,
+      7.36154015
+    ],
+    "samplesXZHeightM": [
+      [
+        -1433.6178,
+        118.7744,
+        6.75595991
+      ],
+      [
+        -1414.1426,
+        84.9858,
+        7.25711471
+      ],
+      [
+        -1430.9126,
+        75.4409,
+        7.32759311
+      ],
+      [
+        -1432.6281,
+        78.4161,
+        7.2527573
+      ],
+      [
+        -1441.9423,
+        73.1073,
+        7.36154015
+      ],
+      [
+        -1459.713,
+        103.9318,
+        6.71156225
+      ]
+    ],
+    "anchorM": 6.89399984,
+    "apronXZHeightM": [
+      [
+        -1433.54032852,
+        77.89615854,
+        7.26341144
+      ],
+      [
+        -1435.45166447,
+        76.80675738,
+        7.28573441
+      ],
+      [
+        -1437.36300042,
+        75.71735622,
+        7.30805737
+      ],
+      [
+        -1436.61534298,
+        78.84841169,
+        7.23440734
+      ],
+      [
+        -1437.48191209,
+        80.36879256,
+        7.19618505
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 6.62,
+    "foundationDepthM": 0.75,
+    "baseBelowMinimumM": 0.042174,
+    "heightM": 33,
+    "podiumHeightM": 4.75,
+    "levels": 9,
+    "podiumLevels": 1,
+    "pitchM": 3.25,
+    "roofSlabM": 30.75,
+    "parapetM": 1.05,
+    "entrance": {
+      "estimated": true,
+      "street": "Calle 35 Este",
+      "edge": 3,
+      "alongM": 3.25,
+      "xz": [
+        -1435.45166447,
+        76.80675738
+      ],
+      "inwardXZ": [
+        -0.49518234565,
+        0.86878906793
+      ],
+      "landingM": 7.37,
+      "doorDepthM": 4.1,
+      "widthM": 4.4,
+      "rampLengthM": 2.35
+    },
+    "estimates": "Nine tagged levels total including one estimated lobby. Flat roof tagged. Heights from base, gallery and stair facades, roof equipment and entrance are original estimates. No tagged entrance, access claim or measured heights."
+  }
+}

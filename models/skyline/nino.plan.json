@@ -1,0 +1,349 @@
+{
+  "id": "nino",
+  "title": "Hospital del Niño",
+  "package": "C1",
+  "base": [
+    -1440,
+    161
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w146800484",
+  "towerFeature": "w1583849108",
+  "podiumFeature": "w1583849109",
+  "features": {
+    "w146800484": {
+      "v": 4,
+      "date": "2026-11-24",
+      "t": {
+        "addr:city": "Ciudad de Panamá",
+        "addr:street": "Calle 34 Este",
+        "building": "hospital",
+        "building:levels": "5",
+        "name": "Hospital del Niño"
+      },
+      "p": [
+        [
+          -1448.0125,
+          133.971
+        ],
+        [
+          -1474.6465,
+          181.2087
+        ],
+        [
+          -1461.5494,
+          188.4973
+        ],
+        [
+          -1446.5059,
+          161.8424
+        ],
+        [
+          -1428.3174,
+          171.9624
+        ],
+        [
+          -1415.5282,
+          179.0851
+        ],
+        [
+          -1403.9267,
+          158.5023
+        ],
+        [
+          -1417.6396,
+          150.8819
+        ],
+        [
+          -1422.1042,
+          148.3712
+        ],
+        [
+          -1434.9594,
+          141.2375
+        ],
+        [
+          -1448.0125,
+          133.971
+        ]
+      ],
+      "nodes": [
+        1600347932,
+        1600347910,
+        14411107934,
+        1600347933,
+        14411107945,
+        14411107935,
+        1600347873,
+        3873604709,
+        8483290827,
+        14411107936,
+        1600347932
+      ],
+      "url": "https://www.openstreetmap.org/way/146800484/history/4"
+    },
+    "w1583849108": {
+      "v": 1,
+      "date": "2026-11-24",
+      "t": {
+        "building:levels": "5",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1446.5059,
+          161.8424
+        ],
+        [
+          -1434.9594,
+          141.2375
+        ],
+        [
+          -1422.1042,
+          148.3712
+        ],
+        [
+          -1417.6396,
+          150.8819
+        ],
+        [
+          -1403.9267,
+          158.5023
+        ],
+        [
+          -1415.5282,
+          179.0851
+        ],
+        [
+          -1428.3174,
+          171.9624
+        ],
+        [
+          -1446.5059,
+          161.8424
+        ]
+      ],
+      "nodes": [
+        1600347933,
+        14411107936,
+        8483290827,
+        3873604709,
+        1600347873,
+        14411107935,
+        14411107945,
+        1600347933
+      ],
+      "url": "https://www.openstreetmap.org/way/1583849108/history/1"
+    },
+    "w1583849109": {
+      "v": 1,
+      "date": "2026-11-24",
+      "t": {
+        "building:levels": "1",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1448.0125,
+          133.971
+        ],
+        [
+          -1474.6465,
+          181.2087
+        ],
+        [
+          -1461.5494,
+          188.4973
+        ],
+        [
+          -1446.5059,
+          161.8424
+        ],
+        [
+          -1434.9594,
+          141.2375
+        ],
+        [
+          -1448.0125,
+          133.971
+        ]
+      ],
+      "nodes": [
+        1600347932,
+        1600347910,
+        14411107934,
+        1600347933,
+        14411107936,
+        1600347932
+      ],
+      "url": "https://www.openstreetmap.org/way/1583849109/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected three ways and selected tags. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground from cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) with triangular interpolation and plotHeights on main outline. Foundation intersects the surface intentionally.",
+    "rangeM": [
+      6.155971,
+      6.632091
+    ],
+    "samplesXZHeightM": [
+      [
+        -1448.0125,
+        133.971,
+        6.580016
+      ],
+      [
+        -1474.6465,
+        181.2087,
+        6.232818
+      ],
+      [
+        -1461.5494,
+        188.4973,
+        6.155971
+      ],
+      [
+        -1446.5059,
+        161.8424,
+        6.405425
+      ],
+      [
+        -1428.3174,
+        171.9624,
+        6.385415
+      ],
+      [
+        -1415.5282,
+        179.0851,
+        6.27864
+      ],
+      [
+        -1403.9267,
+        158.5023,
+        6.57509
+      ],
+      [
+        -1417.6396,
+        150.8819,
+        6.621358
+      ],
+      [
+        -1422.1042,
+        148.3712,
+        6.624613
+      ],
+      [
+        -1434.9594,
+        141.2375,
+        6.630262
+      ]
+    ],
+    "anchorM": 6.43917,
+    "apronXZHeightM": [
+      [
+        -1439.022277,
+        138.975746,
+        6.631919
+      ],
+      [
+        -1440.551317,
+        138.124549,
+        6.623091
+      ],
+      [
+        -1442.080357,
+        137.273351,
+        6.614264
+      ],
+      [
+        -1440.636437,
+        138.277453,
+        6.621799
+      ],
+      [
+        -1441.499794,
+        139.828336,
+        6.608688
+      ],
+      [
+        -1442.253712,
+        141.182628,
+        6.59724
+      ]
+    ]
+  },
+  "originalDetails": "Original estimated architectural details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 6.11,
+    "foundationDepthM": 0.53,
+    "baseBelowMinimumM": 0.045971,
+    "heightM": 18.8,
+    "podiumHeightM": 4.13,
+    "levels": 5,
+    "podiumLevels": 1,
+    "firstSlabM": 4.13,
+    "pitchM": 3.25,
+    "roofHeightM": 17.13,
+    "roofScreenM": 1.67,
+    "parapetM": 0.62,
+    "entrance": {
+      "xz": [
+        -1440.55131689,
+        138.12454874
+      ],
+      "inwardXZ": [
+        -0.4863986339694471,
+        0.8737370135645256
+      ],
+      "landingM": 6.64,
+      "doorDepthM": 3.5,
+      "rampLengthM": 1.95,
+      "widthM": 3.5,
+      "edge": 9,
+      "stationM": 6.4,
+      "estimated": true
+    },
+    "estimates": "Tagged levels are totals. One 3.60 m lobby storey across the main outline, four additional floors on the tall part only. All heights, façade, roof services and Calle 34 Este entrance are estimates. No survey or public access claim.",
+    "style": "Original design informed only by supplied written observations of a complex-level photo by Virpana, 2025-10-01, CC0 1.0, https://commons.wikimedia.org/wiki/Special:PermanentLink/1099692828 . Exact building assignment and side unverified."
+  }
+}

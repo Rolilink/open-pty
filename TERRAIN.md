@@ -754,3 +754,24 @@ of the plinth shows on the opposite side. The [checks](scripts/hospital.test.js)
 follow the ramp to the door after each reduction in detail. Copernicus
 is a surface model that can include roofs and trees. The estimated
 entrance, slope and landing give no guidance about real access.
+
+## Checkpoint 44
+
+The [four buildings](models/skyline/nino.md) use the displayed terrain
+in tile `-1_0`. All figures are metres. Elevations use EGM2008.
+The foundation depth rounds the difference between the highest
+displayed ground and the model base up to the next centimetre.
+
+| Building | Raw grid range | Displayed range | Base | Depth | Estimated landing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hospital Maternidad | 6.662–7.362 | 6.662–7.362 | 6.62 | 0.75 | 7.37 |
+| Hospital del Niño | 6.231–6.632 | 6.156–6.632 | 6.11 | 0.53 | 6.64 |
+| Escuela Panamá | 6.049–7.138 | 6.076–6.115 | 6.03 | 0.09 | 6.20 |
+| Hotel Innfiniti | 7.843–8.053 | 6.683–8.012 | 6.64 | 1.38 | 7.75 |
+
+The school and hotel are close to existing terrain adjustments. Using
+the raw 50 m surface model would put the low end of the hotel more
+than a metre above the displayed ground. The [checks](scripts/calle34.test.js)
+sample the actual ground triangles and the approach to every door in
+each detail tier. The existing grid, terrain adjustments and credit
+are unchanged. Heights and access features are estimates.
