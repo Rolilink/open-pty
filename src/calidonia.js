@@ -1,22 +1,35 @@
 // Original fixture geometry and code: CC0-1.0.
 // Positions and approaches: © OpenStreetMap contributors, ODbL-1.0.
 // https://www.openstreetmap.org/copyright
+// https://opendatacommons.org/licenses/odbl/1-0/
 // Geofabrik Panama 2026-12-26, pinned in SOURCES.md.
-const junction = [-1199.4101, -169.3412] // n317441115 v9
+// C1 #18. Support positions, head counts and heights are estimates.
+// Each head faces the preceding node on its incoming way.
+const signalJunctions = new Map([
+  [386567272, [
+    [[-1199.4101, -169.3412], [ // Avenida 5a Sur, n317441115 v9
+      [[-1197, -161], [-1121.2675, -121.5947], 3.85], // Calle 39 w386567272 v3
+      [[-1202, -178], [-1163.1759, -232.8262], 3.65], // Avenida 5a Sur w561329246 v1
+      [[-1208, -168], [-1237.8105, -102.2285], 3.65]  // Avenida 5a Sur w561329247 v1
+    ]]
+  ]],
+  [28878137, [
+    [[-1521.195504, -351.777541], [ // Avenida Cuba, n317441107 v27
+      [[-1512.5, -353], [-1442.074248, -306.530671], 3.65],   // Calle 39 w28878137 v12
+      [[-1524.5, -359.5], [-1485.060348, -415.926121], 3.85] // Avenida Cuba w28878053 v48
+    ]],
+    [[-1411.81133, -290.106423], [ // Avenida Justo Arosemena, n317441114 v24
+      [[-1403, -291.5], [-1368.616292, -265.608301], 3.65], // Calle 39 w28878137 v12
+      [[-1408, -282], [-1449.211106, -224.188227], 3.85]    // Avenida Justo Arosemena w386989162 v5
+    ]]
+  ]]
+])
 
-// Estimated shoulders and heads aimed back along the incoming approaches.
-// w28878137 v12 leaves the junction and therefore has no facing head.
-const signals = [
-  [[-1197, -161], [-1121.2675, -121.5947], 3.85], // Calle 39 w386567272 v3
-  [[-1202, -178], [-1163.1759, -232.8262], 3.65], // Avenida 5a Sur w561329246 v1
-  [[-1208, -168], [-1237.8105, -102.2285], 3.65]  // Avenida 5a Sur w561329247 v1
-]
-
-// Tagged gate nodes (both v3), and the side used to park the open leaf.
-// Hinge setbacks and the angle and dimensions of the leaves are estimates.
+// Hinge setbacks, leaf dimensions and the parked open positions are estimates.
 const gates = new Map([
-  [1449281338, {node: [-1209.9999, -268.5945], side: 1}], // n13293697218
-  [1323034169, {node: [-1189.733, -257.0146], side: -1}]  // n13293697219
+  [1449281338, {node: [-1209.9999, -268.5945], side: 1}], // n13293697218 v3
+  [1323034169, {node: [-1189.733, -257.0146], side: -1}], // n13293697219 v3
+  [1323034165, {node: [-1460.603687, -432.062806], side: -1, setback: 3.75, opensBack: true}] // n14287622799 v1, way v2
 ])
 
 function direction([x,z],[u,v]) {
@@ -44,7 +57,7 @@ function box(batch,at,left,right,back,front,low,high,color,ground) {
   }
 }
 
-function signal(batch,ground,base,approach,height) {
+function signal(batch,ground,junction,base,approach,height) {
   const at = frame(base,direction(junction,approach))
   const y = ground(...base)
   box(batch,at,-.14,.14,-.14,.14,y,y+.13,0x888981,ground)
@@ -59,14 +72,14 @@ function signal(batch,ground,base,approach,height) {
   }
 }
 
-function gate(batch,ground,points,{node,side}) {
+function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false}) {
   // The rendered first segment omits the gate node. Project the hinge station
-  // onto that segment and swing the leaf along the verge, into the parking lot.
+  // onto that segment and park the open leaf along the clear verge.
   const [start,end] = points
   const [dx,dz] = direction(start,end)
   const along = (node[0]-start[0])*dx+(node[1]-start[1])*dz
-  const [x,,z] = frame(start,[dx,dz])(side*2.45,0,along)
-  const at = frame([x,z],[dx,dz])
+  const [x,,z] = frame(start,[dx,dz])(side*setback,0,along)
+  const at = frame([x,z],opensBack ? [-dx,-dz] : [dx,dz])
   const y = ground(x,z)
   box(batch,at,-.15,.15,-.15,.15,y,y+.14,0x888981,ground)
   box(batch,at,-.085,.085,-.085,.085,y+.14,y+1.04,0x666d68)
@@ -75,10 +88,10 @@ function gate(batch,ground,points,{node,side}) {
 }
 
 export function calidoniaFurniture(batch,id,points,ground) {
-  // Only the incoming Calle 39 ribbon owns the junction installation.
-  if(id===386567272) {
-    for(const [base,approach,height] of signals) signal(batch,ground,base,approach,height)
-  } else if(gates.has(id)) {
-    gate(batch,ground,points,gates.get(id))
+  // The Calle 39 ribbon owns each entire junction installation.
+  for(const [junction,heads] of signalJunctions.get(id) ?? []) {
+    for(const [base,approach,height] of heads) signal(batch,ground,junction,base,approach,height)
   }
+  const parkingGate = gates.get(id)
+  if(parkingGate) gate(batch,ground,points,parkingGate)
 }

@@ -114,10 +114,33 @@ const balboaLanes=new Map([
   [82306606,3],[73332664,3],[1422723353,3],[265170931,3],
   [74465920,2],[82106782,2],[1422723375,4],[1422723374,4],[1422723373,4]
 ])
-function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[]) {
-  batch.tint(0xb7bcb6)
-  batch.street(points,width+shoulders,y-.08,ground,.09,true)
-  batch.tint(0x707b80)
+// Junctions from the dated Panama extract, including nodes simplified out
+// of the display axes. The along-road paint clearances are estimates.
+const calle41Avenues=new Map([
+  [28878053,[0x686e71,[
+    [-1423.8527,-524.4368,7], // n317440935
+    [-1447.4406,-481.7337,6], // n317443963
+    [-1472.4251,-438.4998,4], // n12242533599
+    [-1485.0603,-415.9261,6], // n317440987
+    [-1521.1955,-351.7775,6], // n317441107
+    [-1546.7408,-306.6634,4], // n14391581537
+    [-1553.2289,-295.2051,4], // n14391581544
+    [-1558.4303,-286.0363,6]  // n317441105
+  ]]],
+  [386989162,[0xaaa49a,[
+    [-1449.2111,-224.1882,6], // n317441102
+    [-1411.8113,-290.1064,6], // n317441114
+    [-1375.4782,-354.1665,6], // n317441010
+    [-1337.5946,-418.2266,6], // n317440938
+    [-1310.6307,-483.8462,6]  // n4993058164
+  ]]]
+])
+function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2) {
+  if(shoulders) {
+    batch.tint(0xb7bcb6)
+    batch.street(points,width+shoulders,y-.08,ground,.09,true)
+  }
+  batch.tint(pavement)
   batch.street(points,width,y,ground,.09,true)
   // Carry dash phase through bends. End at junctions instead of drawing
   // lines across them. Short segments still keep the original curb.
@@ -131,7 +154,7 @@ function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,
       const east=x+((a-x)*u-(b-z)*v)/d,south=z+((b-z)*u+(a-x)*v)/d
       return [east,ground(east,south)+y+.055,south]
     }
-    for(let start=2-offset;start<d;start+=9) {
+    for(let start=dashStart-offset;start<d;start+=9) {
       // Both segments of Perú meet Calle 32 at their shared endpoint.
       const gap=crossing==null?0:4.5
       const lo=Math.max(i===1?4:gap,start)
@@ -210,6 +233,23 @@ export const promenadeCuts = {
 
 export function blockStreet(batch,id,points,width,y,ground) {
   calidoniaFurniture(batch,id,points,ground)
+  const avenue=calle41Avenues.get(id)
+  if(avenue) {
+    const [pavement,junctions]=avenue
+    // Use the existing 9 m road plus its 2 m verge for the four lanes.
+    // Keep the tile's original lift and its junction ties.
+    // The dash phase fits a full set between the two Cuba driveway mouths.
+    markedAvenue(batch,points,width+2,y,ground,4,null,0,junctions,pavement,2.2)
+    return true
+  }
+  if(id===28878456 || id===28878447) {
+    // Calle 41 has no mapped lane count. Retain both generic ribbons.
+    batch.tint(0xabaea6)
+    batch.street(points,width+2,y-.08,ground)
+    batch.tint(id===28878456?0xaaa49a:0x686e71)
+    batch.street(points,width,y,ground)
+    return true
+  }
   if(id===265048833) {
     // Calle 42 has two mapped lanes. Both internal intersections need
     // a gap even though n14431382476 is absent from the simplified axis.

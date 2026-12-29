@@ -1,0 +1,285 @@
+{
+  "id": "tarraco",
+  "title": "Edificio Tarraco",
+  "package": "C1",
+  "base": [
+    -1529,
+    -415
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1086997954",
+  "features": {
+    "w1086997954": {
+      "v": 2,
+      "date": "2026-10-14",
+      "t": {
+        "building": "apartments",
+        "building:levels": "12",
+        "name": "Edificio Tarraco"
+      },
+      "p": [
+        [
+          -1536.14,
+          -402.3333
+        ],
+        [
+          -1542.1332,
+          -405.3195
+        ],
+        [
+          -1539.1971,
+          -411.1371
+        ],
+        [
+          -1543.8707,
+          -422.0202
+        ],
+        [
+          -1537.0088,
+          -424.929
+        ],
+        [
+          -1534.4905,
+          -419.0782
+        ],
+        [
+          -1532.6871,
+          -418.7686
+        ],
+        [
+          -1517.7315,
+          -425.6811
+        ],
+        [
+          -1514.4875,
+          -418.7686
+        ],
+        [
+          -1513.025,
+          -419.4543
+        ],
+        [
+          -1512.3762,
+          -414.245
+        ],
+        [
+          -1521.4594,
+          -410.7942
+        ],
+        [
+          -1536.14,
+          -402.3333
+        ]
+      ],
+      "nodes": [
+        9959509501,
+        9959509498,
+        14282121391,
+        14282121392,
+        14282121393,
+        14282121394,
+        9959509497,
+        9959509499,
+        14282121396,
+        14282121397,
+        9959509500,
+        14282121395,
+        9959509501
+      ],
+      "url": "https://www.openstreetmap.org/way/1086997954/history/2"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outline. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed, locally adjusted DSM ground estimate. src/relief.js and src/centenario.js, cutTerrain(makeTerrain(grid, bytes, nativePads()), []), extrema by scripts/model_checks.mjs plotHeights. EGM2008 metres, possible roof returns. Plinth intersects the slope.",
+    "rangeM": [
+      14.687619,
+      16.952436
+    ],
+    "samplesXZHeightM": [
+      [
+        -1536.14,
+        -402.3333,
+        15.589451
+      ],
+      [
+        -1542.1332,
+        -405.3195,
+        16.056505
+      ],
+      [
+        -1539.1971,
+        -411.1371,
+        16.121589
+      ],
+      [
+        -1543.8707,
+        -422.0202,
+        16.952436
+      ],
+      [
+        -1537.0088,
+        -424.929,
+        16.639173
+      ],
+      [
+        -1534.4905,
+        -419.0782,
+        16.192126
+      ],
+      [
+        -1532.6871,
+        -418.7686,
+        16.058241
+      ],
+      [
+        -1517.7315,
+        -425.6811,
+        15.45567
+      ],
+      [
+        -1514.4875,
+        -418.7686,
+        14.991019
+      ],
+      [
+        -1513.025,
+        -419.4543,
+        14.933622
+      ],
+      [
+        -1512.3762,
+        -414.245,
+        14.687619
+      ],
+      [
+        -1521.4594,
+        -410.7942,
+        15.076413
+      ]
+    ],
+    "anchorM": 15.681999,
+    "apronXZHeightM": [
+      [
+        -1526.744484,
+        -407.748237,
+        15.261109
+      ],
+      [
+        -1528.217376,
+        -406.899362,
+        15.312582
+      ],
+      [
+        -1529.690268,
+        -406.050487,
+        15.364054
+      ],
+      [
+        -1528.017796,
+        -409.957575,
+        15.423335
+      ],
+      [
+        -1529.490688,
+        -409.1087,
+        15.474807
+      ],
+      [
+        -1530.96358,
+        -408.259825,
+        15.52628
+      ],
+      [
+        -1528.242498,
+        -410.347458,
+        15.451963
+      ],
+      [
+        -1529.71539,
+        -409.498584,
+        15.503435
+      ],
+      [
+        -1531.188283,
+        -408.649709,
+        15.554908
+      ]
+    ],
+    "doorM": 15.503435
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 12,
+    "podiumLevels": 1,
+    "groundM": 14.64,
+    "foundationDepthM": 2.32,
+    "baseBelowMinimumM": 0.047619,
+    "heightM": 44.4,
+    "podiumHeightM": 6.4,
+    "lobbyHeightM": 4.08,
+    "pitchM": 3.2,
+    "roofM": 41.6,
+    "parapetM": 1.02,
+    "serviceHeightM": 2.8,
+    "entrance": {
+      "xz": [
+        -1528.2173758404517,
+        -406.8993620650057
+      ],
+      "inwardXZ": [
+        -0.49933819679414165,
+        -0.8664071590322734
+      ],
+      "landingM": 15.57,
+      "doorDepthM": 3,
+      "rampRunM": 2.55,
+      "lipM": 15.34,
+      "estimated": true,
+      "edge": "p11–p12",
+      "stationM": 7.8,
+      "widthM": 3.4
+    },
+    "estimates": "12 total levels tagged. Height from buried base, one plinth level and 11 regular floors plus roof services. All dimensions, façade, stair, roof details and entrance placement estimated. No access or survey claim."
+  }
+}

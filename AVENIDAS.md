@@ -295,3 +295,33 @@ the display centres omit the gate nodes. The model projects the
 nodes onto the corresponding segments and places the arms beside
 them. The open position conveys no right of passage. The [tests](scripts/calidonia_street.test.js)
 check the existing roads and clearance around the fixtures.
+
+## Calle 41 and Avenida Cuba · checkpoint 38
+
+| Aerial | Street | Look for | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-bonanza` | `/#street-bonanza` | The angle of the screen changes at each bay | 69–70 |
+| `/#C1-habana` | `/#street-habana` | The lower three floors face Avenida Cuba | 71–72 |
+| `/#C1-tarraco` | `/#street-tarraco` | A terracotta frame over the doorway | 73–74 |
+| `/#C1-americana` | `/#street-americana` | A row of pale window shades | 75–76 |
+
+Avenida Cuba w28878053 and Avenida Justo Arosemena w386989162 each
+carry four mapped lanes in one direction. The [road model](src/west.js)
+uses the existing 11 m corridor and leaves breaks in the paint at
+shared nodes. These include driveway mouths absent from the simplified
+lines. Calle 41 changes from asphalt w28878447 to concrete w28878456
+at n317440938. Both ways lack lane counts, so the model leaves them
+unstriped. Colours, widths and dash intervals are estimates.
+
+On Calle 39 Este the [signal models](src/calidonia.js) belong to w28878137.
+At n317441107 and n317441114 each junction has two incoming approaches.
+Each gets one illustrative head. No active signal state is assigned.
+The gate at n14287622799 on service way w1323034165 folds back along
+the verge in the model. That position avoids a building footprint.
+Its dimensions, open state and hardware are estimates. It implies
+no right of passage.
+
+The [road tests](scripts/avenidas41.test.js) and [fixture tests](scripts/cuba_street.test.js)
+check the generated triangles. The [audit](models/skyline/bonanza-audit.json)
+includes 23 shared highway nodes, a separate barrier and the 16
+additional ways that meet the nine selected road segments.

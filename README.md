@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calle 41 and Avenida Cuba** have four new [Blender scenes](models/skyline/bonanza.md)
+in Calidonia. Try `/#C1-bonanza` for the tower setbacks or
+`/#street-americana` for the school entrance. In Godot, visit
+stops 69–76. Door locations and finishes are estimates.
+
 **Calles 39 and 40** in Calidonia now have four [apartment towers](models/skyline/vista.md).
 Open `/#C1-vista` to see the stepped roofline of Vista Balboa, then
 visit `/#street-southbeach` for its neighbour’s slatted screen.

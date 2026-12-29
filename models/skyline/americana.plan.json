@@ -1,0 +1,186 @@
+{
+  "id": "americana",
+  "title": "Escuela Americana",
+  "package": "C1",
+  "base": [
+    -1371,
+    -418
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1568587192",
+  "features": {
+    "w1568587192": {
+      "v": 1,
+      "date": "2026-10-15",
+      "t": {
+        "amenity": "school",
+        "building": "yes",
+        "building:levels": "6",
+        "name": "Escuela Americana"
+      },
+      "p": [
+        [
+          -1374.8844,
+          -431.4434
+        ],
+        [
+          -1354.7385,
+          -420.0073
+        ],
+        [
+          -1361.6444,
+          -408.0071
+        ],
+        [
+          -1381.5044,
+          -408.726
+        ],
+        [
+          -1386.376,
+          -411.48
+        ],
+        [
+          -1374.8844,
+          -431.4434
+        ]
+      ],
+      "nodes": [
+        14287622789,
+        14287622790,
+        14287622791,
+        14287622792,
+        14287622793,
+        14287622789
+      ],
+      "url": "https://www.openstreetmap.org/way/1568587192/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outline. Keep adapted databases available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and adjusted DSM ground estimate. src/relief.js makeTerrain(grid, bytes, nativePads()), then cutTerrain(raw, []) and scripts/model_checks.mjs plotHeights on the closed ring. Heights in metres EGM2008.",
+    "rangeM": [
+      9.525538,
+      10.909674
+    ],
+    "samplesXZHeightM": [
+      [
+        -1374.8844,
+        -431.4434,
+        10.909674
+      ],
+      [
+        -1354.7385,
+        -420.0073,
+        10.118302
+      ],
+      [
+        -1361.6444,
+        -408.0071,
+        9.525538
+      ],
+      [
+        -1381.5044,
+        -408.726,
+        9.723239
+      ],
+      [
+        -1386.376,
+        -411.48,
+        9.910928
+      ]
+    ],
+    "anchorM": 10.14,
+    "apronXZHeightM": [
+      [
+        -1372.318933,
+        -429.987077,
+        10.802465
+      ],
+      [
+        -1371.101423,
+        -429.29594,
+        10.751587
+      ],
+      [
+        -1369.883913,
+        -428.604804,
+        10.70373
+      ]
+    ],
+    "doorM": 10.570143
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 6,
+    "podiumLevels": 1,
+    "groundM": 9.48,
+    "foundationDepthM": 1.43,
+    "baseBelowMinimumM": 0.045538,
+    "heightM": 23.5,
+    "podiumHeightM": 5.13,
+    "lobbyHeightM": 3.7,
+    "pitchM": 3.2,
+    "roofM": 21.13,
+    "parapetM": 0.78,
+    "serviceHeightM": 2.37,
+    "entrance": {
+      "xz": [
+        -1371.101422705945,
+        -429.2959403862552
+      ],
+      "inwardXZ": [
+        -0.4936688767229434,
+        0.8696499526563014
+      ],
+      "landingM": 10.91,
+      "doorDepthM": 4.2,
+      "rampRunM": 2.73,
+      "lipM": 10.77,
+      "lipCrossDropM": 0.08,
+      "widthM": 2.8,
+      "estimated": true,
+      "edge": "Calle 41, p0–p1"
+    },
+    "estimates": "Seis niveles totales según OSM. Alturas desde la base, fachada, servicios de cubierta y ubicación del acceso estimados. La base corta la superficie ajustada intencionalmente. Solo envolvente exterior."
+  }
+}

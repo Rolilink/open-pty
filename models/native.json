@@ -1504,5 +1504,121 @@
     "sources": [
       "https://www.openstreetmap.org/way/1574243699/history/1"
     ]
+  },
+  {
+    "id": "bonanza",
+    "name": "P.H. Bonanza Plaza",
+    "native": "models/skyline/bonanza.blend",
+    "export": "models/skyline/bonanza.glb",
+    "generator": "models/skyline/bonanza.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973914973644,
+    "lon": -79.53281293478952,
+    "x": -1409,
+    "z": -433,
+    "groundM": 10.2,
+    "heightM": 69,
+    "heightBasis": "Model estimate",
+    "modelNote": "20 mapped levels including the 4-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w1315833798"
+    ],
+    "coveredParts": [
+      "w1568393504",
+      "w1568393505"
+    ],
+    "foundationDepthM": 2.38,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1315833798/history/3",
+      "https://www.openstreetmap.org/way/1568393504/history/1",
+      "https://www.openstreetmap.org/way/1568393505/history/2"
+    ]
+  },
+  {
+    "id": "habana",
+    "name": "P.H. Torre Habana",
+    "native": "models/skyline/habana.blend",
+    "export": "models/skyline/habana.glb",
+    "generator": "models/skyline/habana.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974141011383262,
+    "lon": -79.5336313621359,
+    "x": -1499,
+    "z": -458,
+    "groundM": 14.44,
+    "heightM": 56.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "16 mapped levels including the 3-level base. Mapped upper outline. Height, facades, entry and roof details are estimates.",
+    "replaces": [
+      "w1086997955"
+    ],
+    "coveredParts": [
+      "w1570972064",
+      "w1570972065"
+    ],
+    "foundationDepthM": 2.54,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1086997955/history/2",
+      "https://www.openstreetmap.org/way/1570972064/history/1",
+      "https://www.openstreetmap.org/way/1570972065/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Avenida_Cuba_en_Ciudad_de_Panam%C3%A1.jpg&oldid=1098805387",
+      "https://commons.wikimedia.org/w/index.php?title=File:Avenida_Cuba_(Ciudad_de_Panam%C3%A1).jpg&oldid=1098805367"
+    ]
+  },
+  {
+    "id": "tarraco",
+    "name": "Edificio Tarraco",
+    "native": "models/skyline/tarraco.blend",
+    "export": "models/skyline/tarraco.glb",
+    "generator": "models/skyline/tarraco.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973752226471733,
+    "lon": -79.53390417125136,
+    "x": -1529,
+    "z": -415,
+    "groundM": 14.64,
+    "heightM": 44.4,
+    "heightBasis": "Model estimate",
+    "modelNote": "12 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w1086997954"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 2.32,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1086997954/history/2"
+    ]
+  },
+  {
+    "id": "americana",
+    "name": "Escuela Americana",
+    "native": "models/skyline/americana.blend",
+    "export": "models/skyline/americana.glb",
+    "generator": "models/skyline/americana.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973779351000443,
+    "lon": -79.5324673765766,
+    "x": -1371,
+    "z": -418,
+    "groundM": 9.48,
+    "heightM": 23.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "6 mapped levels in a single outline. The first-level plinth, entrance, height and finishes are estimates.",
+    "replaces": [
+      "w1568587192"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.43,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1568587192/history/1"
+    ]
   }
 ]

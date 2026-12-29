@@ -921,3 +921,34 @@ The open photographs checked did not establish the four street frontages.
 No external image, texture or design was used. The [block guide](models/skyline/vista.md#credits)
 describes which details are estimates and the scope of CC0 for the
 original contributions.
+
+## Checkpoint 38
+
+### Calle 41 and Avenida Cuba
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [26 December 2026 Geofabrik Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+provides four outlines, four parts, nine selected roads, 16 connecting
+roads, two signal nodes, one gate and the district boundary. The
+[audit](models/skyline/bonanza-audit.json) includes the extract hash,
+versions and method. Keep attribution and supply publicly used
+derivative databases or qualifying changes under ODbL.
+
+See the individual records for [Bonanza Plaza](models/skyline/bonanza.sources.json),
+[Torre Habana](models/skyline/habana.sources.json), [Tarraco](models/skyline/tarraco.sources.json)
+and [Escuela Americana](models/skyline/americana.sources.json).
+Two photographs by Virpana on Wikimedia Commons document Avenida Cuba
+on 10 October 2025. Both carry individual [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+dedications. The Torre Habana register records the original file digests.
+
+- [Avenida Cuba en Ciudad de Panamá](https://commons.wikimedia.org/wiki/Special:PermanentLink/1098805387)
+- [Avenida Cuba (Ciudad de Panamá)](https://commons.wikimedia.org/wiki/Special:PermanentLink/1098805367)
+
+The photos show grey pavement and white dashes. Their precise positions
+along the avenue are unconfirmed. They provide no site-specific facade,
+door or height evidence. No photos or derived textures ship here.
+The [Mapillary searches](MAPILLARY.md#calle-41-and-avenida-cuba)
+returned metadata only. See [terrain](TERRAIN.md#checkpoint-38) for
+the elevation source and [credits](models/skyline/bonanza.md#credits)
+for original work.
