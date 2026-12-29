@@ -2,7 +2,7 @@
 
 Plan © OpenStreetMap contributors, ODbL 1.0, Geofabrik Panama 2026-12-26.
 Visual observations only, Wikimedia Commons: 123Hollic, Sky Residence.JPG
-(CC BY-SA 4.0, adjacent facade at left), Dronepicr, Panama City financial
+(CC BY-SA 3.0, adjacent facade at left), Dronepicr, Panama City financial
 district.jpg (CC BY 3.0, street order and massing). See balboapoint.sources.json.
 Heights estimated at 3.2 m per mapped level. Storey divisions, returns,
 arcade, entrance, lift enclosure and rooftop detail are interpretations.

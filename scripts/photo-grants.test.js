@@ -30,6 +30,10 @@ test('the historical Commons declarations and licence versions stay paired', () 
       assert.ok(credits.includes('oldid='+id))
     }
   }
+  for (const site of ['skyres','balboapoint']) {
+    const generator = readFileSync('models/skyline/'+site+'.py','utf8')
+    assert.match(generator,/123Hollic, Sky Residence\.JPG[^)]*CC BY-SA 3\.0/)
+  }
   const article = register('casco/roca').find(x => x.url.startsWith('https://es.wikipedia.org/'))
   assert.equal(article.license,'CC-BY-SA-4.0')
   const later = register('skyline/vitri').find(x => x.creator==='123Hollic' && x.date==='2017-07-25')
