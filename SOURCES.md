@@ -952,3 +952,35 @@ The [Mapillary searches](MAPILLARY.md#calle-41-and-avenida-cuba)
 returned metadata only. See [terrain](TERRAIN.md#checkpoint-38) for
 the elevation source and [credits](models/skyline/bonanza.md#credits)
 for original work.
+
+## Checkpoint 39
+
+### Hatillo and neighbours
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [Geofabrik Panama extract of 26 December 2026](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+provides two multipolygons, six rings, two venue points, six roads
+and their 32 connections to other highway ways. The [audit](models/skyline/hatillo-audit.json)
+records the digest, selected tags and measurements. Preserve attribution
+and offer publicly used derivative databases or qualifying changes
+under ODbL. See the individual records for [Hatillo](models/skyline/hatillo.sources.json),
+[Gorgas](models/skyline/gorgas.sources.json) and [Hotel Latino](models/skyline/latino.sources.json).
+
+Nacionpty507pan took the following photographs on 29 September 2020,
+each published as the photographer’s own work on Wikimedia Commons
+under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- [Edificio Hatillo Panama.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/916507687)
+  shows the upper gap, glazed top floor, curved canopy and pale fins.
+- [Alcaldía de Panamá.jpg](https://commons.wikimedia.org/wiki/Special:PermanentLink/788144385)
+  shows the recessed entry, flat canopy and horizontal bands of fins.
+
+File revisions and digests are pinned in the Hatillo register. The
+observations informed independent modelling. No photographs, derived
+textures, insignia or lettering are included. Retain credit and notices
+and use the required share-alike terms if distributing adaptations of
+the photographs. See [the block guide](models/skyline/hatillo.md#credits)
+for original contributions and [terrain](TERRAIN.md#checkpoint-39)
+for elevation data. [Mapillary](MAPILLARY.md#hatillo-and-neighbours)
+provided only metadata.

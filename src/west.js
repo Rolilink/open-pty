@@ -135,6 +135,21 @@ const calle41Avenues=new Map([
     [-1310.6307,-483.8462,6]  // n4993058164
   ]]]
 ])
+// Hatillo junctions from the 26 Dec 2026 Geofabrik Panama extract.
+// © OpenStreetMap contributors, ODbL 1.0. Axes and widths are from
+// the display tiles. Widths, dash dimensions and clearances are estimates.
+const hatilloJustoJunctions=[
+  [-1560.6187,-28.9553,5.5], // n317441450, Calle 35
+  [-1550.5127,-46.7179,4],   // n14411107988, driveway w1583849125
+  [-1533.8637,-75.9718,4],   // n14411107987, driveway w1583849125
+  [-1523.7357,-93.7675,5.5], // n3903298865, Calle 36
+  [-1487.1387,-158.0931,5.5] // n317441222, Calle 37
+]
+const hatilloCubaJunctions=[
+  [-1632.944,-155.8036,4.5], // n317441292, Calle 36: at a display vertex
+  [-1669.2991,-90.9693,4.5]  // n5631428552, Calle 35: omitted from the display axis
+]
+
 function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,junctions=[],pavement=0x707b80,dashStart=2) {
   if(shoulders) {
     batch.tint(0xb7bcb6)
@@ -142,6 +157,9 @@ function markedAvenue(batch,points,width,y,ground,lanes,crossing,shoulders=1.36,
   }
   batch.tint(pavement)
   batch.street(points,width,y,ground,.09,true)
+  avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart)
+}
+function avenueDashes(batch,points,width,y,ground,lanes,crossing,junctions,dashStart=2) {
   // Carry dash phase through bends. End at junctions instead of drawing
   // lines across them. Short segments still keep the original curb.
   batch.tint(0xf2edda)
@@ -285,10 +303,21 @@ export function blockStreet(batch,id,points,width,y,ground) {
     }
     return true
   }
+  if(id===265035144 || id===589716807 || id===386987699 || id===380228814) {
+    // Keep the original ribbons and grade. Justo has four tagged lanes.
+    // Calles 35 and 36 are one-way asphalt without a tagged lane count.
+    batch.tint(0xabaea6)
+    batch.street(points,width+2,y-.08,ground)
+    batch.tint(0x686e71)
+    batch.street(points,width,y,ground)
+    if(id===265035144) avenueDashes(batch,points,width,y,ground,4,null,hatilloJustoJunctions)
+    return true
+  }
   if(id===702927500 || id===619834153) {
     // OSM lanes tags on w702927500 (Perú, 2) and w619834153 (Cuba, 3).
     // Leave the four crossing nodes without markings tags undecorated.
-    markedAvenue(batch,points,width,y,ground,id===702927500?2:3,null)
+    markedAvenue(batch,points,width,y,ground,id===702927500?2:3,null,1.36,
+      id===619834153?hatilloCubaJunctions:[])
     return true
   }
   if(id===1569787857) {

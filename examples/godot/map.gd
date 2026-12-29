@@ -81,6 +81,12 @@ const VIEWS := [
     ["Tarraco · Pórtico", Vector3(-1524.8,16.9144,-400.9), Vector3(-1528.2,18,-406.9), 62.0],
     ["Escuela Americana · Calle 41", Vector3(-1346,51,-456), Vector3(-1370,23,-418), 43.0],
     ["Escuela Americana · Fachada", Vector3(-1366.2,13.23,-438), Vector3(-1371,14,-429.3), 62.0],
+    ["Edificio Hatillo · Alcaldía", Vector3(-1734,86,-122), Vector3(-1605,34,-99), 43.0],
+    ["Edificio Hatillo · Avenida Cuba", Vector3(-1669,16.846,-135), Vector3(-1622,39,-109), 62.0],
+    ["Facultad Gorgas · Calle 35", Vector3(-1568,66,17), Vector3(-1598,22,-22), 45.0],
+    ["Facultad Gorgas · Entrada", Vector3(-1573,13.754,-9), Vector3(-1584,17,-15.5), 62.0],
+    ["Hotel Latino · Calle 36", Vector3(-1656,66,-141), Vector3(-1643,25,-188), 44.0],
+    ["Hotel Latino · Portal", Vector3(-1658,16.282,-165), Vector3(-1651.6,18,-176.8), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

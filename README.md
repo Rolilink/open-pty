@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Edificio Hatillo** has an open courtyard and two upper wings
+joined by a glazed room. See the [municipal block](models/skyline/hatillo.md)
+at `/#C1-hatillo` and `/#street-hatillo`. Godot stops 77–82 also
+visit the Gorgas faculty building and Hotel Latino.
+
 **Calle 41 and Avenida Cuba** have four new [Blender scenes](models/skyline/bonanza.md)
 in Calidonia. Try `/#C1-bonanza` for the tower setbacks or
 `/#street-americana` for the school entrance. In Godot, visit

@@ -1,0 +1,207 @@
+{
+  "id": "latino",
+  "title": "Hotel Latino",
+  "package": "C1",
+  "base": [
+    -1642,
+    -187
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1570975111",
+  "features": {
+    "w1570975111": {
+      "v": 1,
+      "date": "2026-10-23",
+      "t": {
+        "building": "yes",
+        "building:levels": "6",
+        "name": "Hotel Latino",
+        "tourism": "hotel"
+      },
+      "p": [
+        [
+          -1657.4336,
+          -179.8262
+        ],
+        [
+          -1639.8389,
+          -170.5025
+        ],
+        [
+          -1626.7198,
+          -194.9564
+        ],
+        [
+          -1644.3146,
+          -204.269
+        ],
+        [
+          -1657.4336,
+          -179.8262
+        ]
+      ],
+      "nodes": [
+        14311424675,
+        14311424676,
+        14311424677,
+        14311424678,
+        14311424675
+      ],
+      "url": "https://www.openstreetmap.org/way/1570975111/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outline. Retain credit and make derivative databases or qualifying changes available under ODbL-1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Metres X east Z south. Blender local X east Y north Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM ground estimate. src/relief.js cutTerrain(makeTerrain(grid, bytes, nativePads()), []), plotHeights incl. facet crossings. EGM2008, not surveyed bare earth.",
+    "rangeM": [
+      12.86578839,
+      14.08014418
+    ],
+    "samplesXZHeightM": [
+      [
+        -1657.4336,
+        -179.8262,
+        14.08014418
+      ],
+      [
+        -1639.8389,
+        -170.5025,
+        13.60885309
+      ],
+      [
+        -1626.7198,
+        -194.9564,
+        12.86578839
+      ],
+      [
+        -1644.3146,
+        -204.269,
+        13.52664465
+      ]
+    ],
+    "anchorM": 13.52599987,
+    "apronXZHeightM": [
+      [
+        -1652.75049943,
+        -177.34455355,
+        13.99256625
+      ],
+      [
+        -1651.64599458,
+        -176.75925958,
+        13.97191108
+      ],
+      [
+        -1650.54148973,
+        -176.17396561,
+        13.9512559
+      ],
+      [
+        -1651.76720556,
+        -179.2001217,
+        13.95041152
+      ],
+      [
+        -1650.66270071,
+        -178.61482773,
+        13.92975635
+      ],
+      [
+        -1649.55819586,
+        -178.02953375,
+        13.90291592
+      ],
+      [
+        -1651.06485279,
+        -180.52552752,
+        13.920301
+      ],
+      [
+        -1649.96034794,
+        -179.94023355,
+        13.8990907
+      ],
+      [
+        -1648.85584309,
+        -179.35493958,
+        13.86297246
+      ]
+    ],
+    "doorM": 13.8990907
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 6,
+    "podiumLevels": 1,
+    "groundM": 12.82,
+    "foundationDepthM": 1.27,
+    "baseBelowMinimumM": 0.045788,
+    "heightM": 23.4,
+    "podiumHeightM": 5.12,
+    "lobbyHeightM": 3.85,
+    "pitchM": 3.2,
+    "roofM": 21.12,
+    "parapetM": 0.84,
+    "serviceHeightM": 2.28,
+    "entrance": {
+      "edge": 0,
+      "estimated": true,
+      "street": "Calle 36",
+      "xz": [
+        -1651.6459945836234,
+        -176.75925957926694
+      ],
+      "inwardXZ": [
+        0.4682351787378705,
+        -0.8836038803628663
+      ],
+      "stationM": 6.55,
+      "lipM": 14.0,
+      "rampWidthM": 2.5,
+      "rampRunM": 2.1,
+      "doorDepthM": 3.6,
+      "landingM": 14.09
+    },
+    "estimates": "Solo el contorno y los seis niveles proceden de OSM. Altura desde la base enterrada, plinto de un nivel, fachadas, balcones, cubierta técnica y acceso estimados. Sin medición ni afirmación de acceso público."
+  }
+}
