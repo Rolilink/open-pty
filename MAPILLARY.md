@@ -607,3 +607,30 @@ The models use original geometry. No photographic pixels, text, people
 or vehicles were reproduced. Keep individual source, author, licence
 and change notices with any future reuse of the photographs. Release
 adaptations under the same or a compatible licence.
+
+## Basílica Don Bosco and Avenida Central
+
+On 29 December 2026 at 12:09 UTC, the San Felipe control returned
+543 images in 18 sequences within 50 m, including the known image.
+The following searches use a radius of 85 m. Some areas overlap.
+The facing filter includes panoramas. These counts describe metadata.
+
+| Site | IDs | Sequences | Facing or panorama | Candidate sequences | Example |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Basílica Don Bosco | 533 | 25 | 89 | 15 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=802873588524538) |
+| Edificio Central | 620 | 34 | 197 | 25 | [7 Jan 2024](https://www.mapillary.com/app/?pKey=1531194380942092) |
+| La Granja | 629 | 30 | 148 | 20 | [2 Oct 2018](https://www.mapillary.com/app/?pKey=1411569022556217) |
+| Saloon | 710 | 35 | 182 | 24 | [7 Jan 2024](https://www.mapillary.com/app/?pKey=1508707026750420) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9708707 -79.5380701 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9707247 -79.5374515 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9712699 -79.5378167 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9703587 -79.5375525 --radius 85 --facing --examples 3
+```
+
+The individual image endpoint returned HTTP 400, code 100, subcode 33
+for these four examples and the San Felipe control. The cause remains
+unknown. No visual claims here depend on these candidates. The
+[church guide](models/skyline/basilica.md#two-views-of-the-façade)
+identifies the two independent photographs actually inspected.

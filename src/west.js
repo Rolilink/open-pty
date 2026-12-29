@@ -1,4 +1,5 @@
 import {calidoniaFurniture} from './calidonia.js'
+import {basilicaApproach,basilicaAvenue,basilicaAxis,basilicaFurniture,basilicaJunctions} from './basilica_streets.js'
 
 // OSM surface ways cross the roof of the two Sur tunnels. Keep the
 // boulevard on the upper level while the carriageways use the cut below.
@@ -529,6 +530,14 @@ function mundialDriveway(batch,points,y,ground) {
 
 export function blockStreet(batch,id,points,width,y,ground) {
   calidoniaFurniture(batch,id,points,ground)
+  // Original additions in this branch are dedicated under CC0 1.0.
+  if(id===basilicaAvenue) {
+    // w619834155 v8 tags three lanes, one-way and asphalt.
+    markedAvenue(batch,basilicaAxis(points),width,y,ground,3,null,2,basilicaJunctions,0x686e71)
+    basilicaFurniture(batch,ground)
+    return true
+  }
+  if(basilicaApproach(batch,id,points,width,y,ground)) return true
   if(id===1568657988) {
     mundialDriveway(batch,points,y,ground)
     return true

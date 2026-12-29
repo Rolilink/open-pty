@@ -1161,3 +1161,27 @@ The three façades, heights and door positions are estimates.
 
 [Terrain](TERRAIN.md#checkpoint-45) and [original contribution credits](models/skyline/ecuadoroeste.md#credits)
 apply to this pass.
+
+## Checkpoint 46
+
+### Basílica Don Bosco and Avenida Central in Calidonia
+
+[© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [26 December 2026 Geofabrik extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+supplies outlines, parts, levels, the bell tower height, roof tags,
+streets, signal nodes, the bus stop, fence, gate and main entrance.
+Retain attribution and offer publicly used derivative databases or
+qualifying changes under ODbL. See the [audit](models/skyline/basilica-audit.json)
+and registers for [Don Bosco](models/skyline/basilica.sources.json),
+[Central](models/skyline/central34.sources.json),
+[La Granja](models/skyline/granja.sources.json) and
+[Saloon](models/skyline/saloon.sources.json).
+
+[Two Wikimedia Commons views](models/skyline/basilica.md#two-views-of-the-façade)
+by Carmen Miranda S. (CC BY-SA 3.0) and MrJaca26 (CC BY 4.0) informed
+the church façade. Their individual revision links, dates, hashes and
+licence notices are in the Don Bosco register. No photo pixels were used.
+[Mapillary](MAPILLARY.md#basílica-don-bosco-and-avenida-central)
+provided candidate metadata only. See the [terrain calculation](TERRAIN.md#checkpoint-46)
+and [credits](models/skyline/basilica.md#credits).

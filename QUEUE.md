@@ -1040,3 +1040,15 @@ on evidence hold.
 [Verify a frontage](models/skyline/ecuadoroeste.md#check-a-frontage)
 with an open photograph showing a street corner and a clearly
 identifiable building. A short research PR can stand alone.
+
+## Checkpoint 46
+
+[Basílica Don Bosco and Avenida Central](models/skyline/basilica.md)
+add four buildings and a forecourt to
+[C1](https://github.com/Rolilink/open-pty/issues/18). The package has
+91 verified scenes, 83 detail swaps, 157 camera positions, four terrain
+blocks and 768 base tiles. Twelve earlier sites remain on evidence hold.
+
+[Check a side street](models/skyline/basilica.md#check-the-side-streets)
+with an open photograph to help locate an entrance at Central,
+La Granja or Saloon. Claim a single frontage in the issue.

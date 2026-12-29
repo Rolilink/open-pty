@@ -27,6 +27,23 @@ assert.deepEqual(new Set(visible),expected,'Unexpected scene in web output')
 const gzip=list('dist').filter(p=>p.endsWith('.gz'))
 for(const path of gzip)
   same(gunzipSync(read('dist',path)),read('dist',path.slice(0,-3)),'Changed gzip sidecar: '+path)
+// Multi-tile buildings keep one owner in both engines. The owner tile's
+// far mesh must include geometry that crosses the nominal square boundary.
+const owners=new Map()
+const known=new Set(catalog.sites.map(s=>s.id))
+assert.equal(known.size,catalog.sites.length,'Duplicate scene ID')
+for(const tile of catalog.tiles){
+  for(const id of tile.sites){
+    assert(known.has(id) && !owners.has(id),'Missing or duplicate owner for '+id)
+    owners.set(id,tile.key)
+  }
+}
+for(const site of catalog.sites)assert.equal(owners.get(site.id),site.tile,site.id)
+const basilica=catalog.sites.find(s=>s.id==='basilica')
+assert(basilica && basilica.tile==='-1_-1')
+const owner=catalog.tiles.find(t=>t.key===basilica.tile)
+assert(basilica.bounds[0]< -2000 && basilica.bounds[3]> -2000)
+assert(owner.bounds[0]< -2000 && owner.bounds[2]> -2000)
 const contexts=JSON.parse(read(sample,'context.json'))
 assert.deepEqual(contexts.map(c=>c.key).sort(),['-1_-1','-1_0','-2_-1','-2_0'])
 const extra=['.gdignore','context.json']
