@@ -1,0 +1,250 @@
+{
+  "id": "carmana",
+  "title": "Condominio Carmana",
+  "package": "C1",
+  "base": [-1690,-517],
+  "verified": "2026-12-29",
+  "baseFeature": "w1568985181",
+  "towerFeature": "w382572624",
+  "podiumFeature": "w1568985182",
+  "features": {
+    "w1568985181": {
+      "v": 1,
+      "date": "2026-10-16",
+      "t": {
+        "building": "apartments",
+        "building:levels": "10",
+        "name": "Condominio Carmana"
+      },
+      "p": [
+        [-1684.1226,-486.1467],
+        [-1684.7714,-486.6555],
+        [-1701.9263,-500.1377],
+        [-1704.8954,-502.4714],
+        [-1721.9952,-515.8984],
+        [-1696.5379,-547.8952],
+        [-1658.6543,-518.1436],
+        [-1684.1226,-486.1467]
+      ],
+      "nodes": [
+        14291883038,
+        3015813916,
+        3015813915,
+        14291883043,
+        14291883039,
+        14291861398,
+        14291883040,
+        14291883038
+      ],
+      "url": "https://www.openstreetmap.org/way/1568985181/history/1"
+    },
+    "w382572624": {
+      "v": 2,
+      "date": "2026-10-16",
+      "t": {
+        "building:levels": "10",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1706.138,-525.0893],
+        [-1700.8596,-531.6922],
+        [-1693.9097,-526.2174],
+        [-1691.6334,-529.0709],
+        [-1693.2939,-530.376],
+        [-1690.8086,-533.495],
+        [-1689.1371,-532.1788],
+        [-1685.6951,-536.4923],
+        [-1679.2291,-531.4046],
+        [-1684.6175,-524.6469],
+        [-1680.9226,-521.727],
+        [-1675.5342,-528.4848],
+        [-1669.365,-523.6294],
+        [-1672.917,-519.1722],
+        [-1671.4104,-517.9887],
+        [-1673.6208,-515.2126],
+        [-1675.1383,-516.4071],
+        [-1677.8325,-513.0227],
+        [-1671.1795,-507.7913],
+        [-1676.139,-501.5866],
+        [-1681.2855,-505.6457],
+        [-1683.0339,-503.4558],
+        [-1684.5515,-504.6392],
+        [-1686.4539,-502.2502],
+        [-1684.9474,-501.0668],
+        [-1686.8938,-498.6114],
+        [-1688.4113,-499.8059],
+        [-1691.7213,-495.6584],
+        [-1697.8795,-500.5138],
+        [-1693.0739,-506.5415],
+        [-1696.7468,-509.4393],
+        [-1701.5634,-503.4115],
+        [-1708.0734,-508.5545],
+        [-1705.0933,-512.2928],
+        [-1706.7428,-513.5979],
+        [-1704.0486,-516.9712],
+        [-1702.3881,-515.6661],
+        [-1700.9146,-517.5021],
+        [-1702.5641,-518.8072],
+        [-1700.8706,-520.9418],
+        [-1706.138,-525.0893]
+      ],
+      "nodes": [
+        3857772392,
+        3857772393,
+        3857772394,
+        14291883034,
+        14291883035,
+        14291883036,
+        14291883037,
+        3857772395,
+        3857772396,
+        3857772397,
+        3857772398,
+        3857772399,
+        3857772400,
+        14291883027,
+        14291883029,
+        14291883028,
+        14291883026,
+        3857772401,
+        3857772402,
+        14291883017,
+        14291883018,
+        14291883020,
+        14291883025,
+        14291883024,
+        14291883023,
+        14291883022,
+        14291883021,
+        14291883019,
+        3857772406,
+        3857772407,
+        3857772408,
+        3857772409,
+        3857772410,
+        14291883031,
+        14291883032,
+        14291883033,
+        3857772411,
+        3857772412,
+        3857772413,
+        14291883030,
+        3857772392
+      ],
+      "url": "https://www.openstreetmap.org/way/382572624/history/2"
+    },
+    "w1568985182": {
+      "v": 1,
+      "date": "2026-10-16",
+      "t": {
+        "building:levels": "1",
+        "building:part": "yes"
+      },
+      "p": [
+        [-1696.5379,-547.8952],
+        [-1721.9952,-515.8984],
+        [-1704.8954,-502.4714],
+        [-1701.9263,-500.1377],
+        [-1684.7714,-486.6555],
+        [-1684.1226,-486.1467],
+        [-1658.6543,-518.1436],
+        [-1696.5379,-547.8952]
+      ],
+      "nodes": [
+        14291861398,
+        14291883039,
+        14291883043,
+        3015813915,
+        3015813916,
+        14291883038,
+        14291883040,
+        14291861398
+      ],
+      "url": "https://www.openstreetmap.org/way/1568985182/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected ways. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [-79.52,8.97],
+    "metresPerDegree": [109967,110601],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM ground estimate. public/relief/heights.bin via cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) and plotHeights on the closed main ring. No pad changes.",
+    "rangeM": [25.042508,27.80624],
+    "samplesXZHeightM": [
+      [-1684.1226,-486.1467,25.042508],
+      [-1684.7714,-486.6555,25.067312],
+      [-1701.9263,-500.1377,25.717893],
+      [-1704.8954,-502.4714,25.843057],
+      [-1721.9952,-515.8984,26.563298],
+      [-1696.5379,-547.8952,27.80624],
+      [-1658.6543,-518.1436,25.794564]
+    ],
+    "anchorM": 26.202001,
+    "apronXZHeightM": [
+      [-1670.018364,-503.866447,25.508445],
+      [-1671.38845,-502.14515,25.473949],
+      [-1672.758536,-500.423853,25.439454]
+    ],
+    "approachXZHeightM": [
+      [-1671.529283,-502.257248,25.478497],
+      [-1673.344469,-503.702066,25.537103],
+      [-1674.205118,-504.387109,25.564891]
+    ]
+  },
+  "originalDetails": "CC0 1.0 only for original architectural detailing and materials. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 25,
+    "foundationDepthM": 2.81,
+    "baseBelowMinimumM": 0.042508,
+    "heightM": 34.8,
+    "podiumHeightM": 4.2,
+    "levels": 10,
+    "podiumLevels": 1,
+    "pitchM": 3.2,
+    "roofSlabM": 33,
+    "roofScreenM": 1.8,
+    "partyInsetM": 0.075,
+    "entrance": {
+      "xz": [-1671.38845,-502.14515],
+      "inwardXZ": [-0.7824077820467903,-0.6227664591101726],
+      "landingM": 25.63,
+      "doorDepthM": 3.6,
+      "rampLengthM": 2.5,
+      "widthM": 4.4,
+      "edge": 6,
+      "estimated": true
+    },
+    "estimates": "Tagged levels are totals. Estimated height includes one terrace level and nine upper floors plus roof services. Estimated facade, openings, finishes, grade transitions and entrance on Avenida Central. No survey or public access claim."
+  }
+}

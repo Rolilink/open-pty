@@ -1926,5 +1926,93 @@
     "sources": [
       "https://www.openstreetmap.org/way/386998665/history/2"
     ]
+  },
+  {
+    "id": "bellavista",
+    "name": "P.H. Bella Vista",
+    "native": "models/skyline/bellavista.blend",
+    "export": "models/skyline/bellavista.glb",
+    "generator": "models/skyline/bellavista.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976482762362005,
+    "lon": -79.53452253857975,
+    "x": -1597,
+    "z": -717,
+    "groundM": 22.63,
+    "heightM": 69.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "20 levels on the outline. The single-level wing is mapped. Assignment of the full count to the other part, height, entry, roof and finish are estimates.",
+    "replaces": [
+      "w382572620"
+    ],
+    "coveredParts": [
+      "w1431075072",
+      "w1431075073"
+    ],
+    "foundationDepthM": 1.51,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/382572620/history/3",
+      "https://www.openstreetmap.org/way/1431075072/history/1",
+      "https://www.openstreetmap.org/way/1431075073/history/1"
+    ]
+  },
+  {
+    "id": "carmana",
+    "name": "Condominio Carmana",
+    "native": "models/skyline/carmana.blend",
+    "export": "models/skyline/carmana.glb",
+    "generator": "models/skyline/carmana.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974674460447917,
+    "lon": -79.53536824683768,
+    "x": -1690,
+    "z": -517,
+    "groundM": 25,
+    "heightM": 34.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "Ten mapped levels including a full-footprint one-level base. The adjacent seven-level building is separate. Height, doors, railings and finish estimated.",
+    "replaces": [
+      "w1568985181"
+    ],
+    "coveredParts": [
+      "w382572624",
+      "w1568985182"
+    ],
+    "foundationDepthM": 2.81,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1568985181/history/1",
+      "https://www.openstreetmap.org/way/382572624/history/2",
+      "https://www.openstreetmap.org/way/1568985182/history/1"
+    ]
+  },
+  {
+    "id": "connie",
+    "name": "P.H. Connie",
+    "native": "models/skyline/connie.blend",
+    "export": "models/skyline/connie.glb",
+    "generator": "models/skyline/connie.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97433088308424,
+    "lon": -79.5355137450326,
+    "x": -1706,
+    "z": -479,
+    "groundM": 24.22,
+    "heightM": 27.04,
+    "heightBasis": "Model estimate",
+    "modelNote": "Seven mapped levels with no part ways. Shares a wall with Carmana. The entry, plinth, balconies, height and finishes are estimates.",
+    "replaces": [
+      "w297689217"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.5,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/297689217/history/3"
+    ]
   }
 ]

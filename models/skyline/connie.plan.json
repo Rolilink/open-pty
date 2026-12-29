@@ -1,0 +1,227 @@
+{
+  "id": "connie",
+  "title": "P.H. Connie",
+  "package": "C1",
+  "base": [
+    -1706,
+    -479
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w297689217",
+  "features": {
+    "w297689217": {
+      "v": 3,
+      "date": "2026-10-16",
+      "t": {
+        "building": "apartments",
+        "building:levels": "7",
+        "name": "P.H. Connie"
+      },
+      "p": [
+        [
+          -1727.2627,
+          -474.2239
+        ],
+        [
+          -1718.2674,
+          -485.6048
+        ],
+        [
+          -1715.2543,
+          -483.26
+        ],
+        [
+          -1701.9263,
+          -500.1377
+        ],
+        [
+          -1684.7714,
+          -486.6555
+        ],
+        [
+          -1707.0287,
+          -458.4633
+        ],
+        [
+          -1727.2627,
+          -474.2239
+        ]
+      ],
+      "nodes": [
+        3015813914,
+        14291883041,
+        14291883042,
+        3015813915,
+        3015813916,
+        3015813917,
+        3015813914
+      ],
+      "url": "https://www.openstreetmap.org/way/297689217/history/3"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Single way projected in metres, selected tags. Keep adapted databases available under ODbL with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground, cutTerrain(makeTerrain(grid, bytes, nativePads()), []), extrema via plotHeights. No change to pads.",
+    "rangeM": [
+      24.2609082,
+      25.7178927
+    ],
+    "samplesXZHeightM": [
+      [
+        -1727.2627,
+        -474.2239,
+        24.9871888
+      ],
+      [
+        -1718.2674,
+        -485.6048,
+        25.3201679
+      ],
+      [
+        -1715.2543,
+        -483.26,
+        25.2193947
+      ],
+      [
+        -1701.9263,
+        -500.1377,
+        25.7178927
+      ],
+      [
+        -1684.7714,
+        -486.6555,
+        25.0673125
+      ],
+      [
+        -1707.0287,
+        -458.4633,
+        24.2609082
+      ]
+    ],
+    "anchorM": 24.9920002,
+    "apronXZHeightM": [
+      [
+        -1692.6409478,
+        -476.6875405,
+        24.7871612
+      ],
+      [
+        -1693.3845271,
+        -475.745686,
+        24.7606902
+      ],
+      [
+        -1694.1281065,
+        -474.8038316,
+        24.7342192
+      ]
+    ],
+    "doorM": 24.8843305,
+    "approachXZHeightM": [
+      [
+        -1693.5454273,
+        -475.8727142,
+        24.7668722
+      ],
+      [
+        -1694.9935285,
+        -477.0159674,
+        24.8225103
+      ],
+      [
+        -1695.7391632,
+        -477.6046343,
+        24.8511587
+      ],
+      [
+        -1696.5220797,
+        -478.2227346,
+        24.8812395
+      ],
+      [
+        -1696.5703498,
+        -478.2608431,
+        24.8830941
+      ],
+      [
+        -1696.6025298,
+        -478.2862487,
+        24.8843305
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "levels": 7,
+    "podiumLevels": 1,
+    "groundM": 24.22,
+    "foundationDepthM": 1.5,
+    "baseBelowMinimumM": 0.040908,
+    "heightM": 27.04,
+    "podiumHeightM": 5.22,
+    "lobbyHeightM": 3.72,
+    "pitchM": 3.2,
+    "roofM": 24.42,
+    "parapetM": 0.92,
+    "serviceHeightM": 2.62,
+    "entrance": {
+      "xz": [
+        -1693.3845271296987,
+        -475.7456860214003
+      ],
+      "inwardXZ": [
+        -0.7848787034963848,
+        -0.6196494337912638
+      ],
+      "landingM": 24.97,
+      "doorDepthM": 4.1,
+      "rampRunM": 3,
+      "lipM": 24.79,
+      "widthM": 2.4,
+      "stationM": 13.9,
+      "estimated": true,
+      "edge": "Avenida Central, p4–p5"
+    },
+    "estimates": "Seven total levels tagged. Estimated height includes foundation, one gallery level, six typical floors and roof services. All original details, façade, dimensions and entrance location are illustrative. The recessed landing sits below the gallery floor. No survey or public access claim."
+  }
+}

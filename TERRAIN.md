@@ -714,3 +714,24 @@ ground at outline vertices and triangle boundaries, then follow the
 approach from the entrance line to the door in each detail level.
 The grid can include vegetation and roofs. The ramps and displayed
 grades are estimates and do not establish accessibility.
+
+## Checkpoint 42
+
+The [Perejil buildings](models/skyline/bellavista.md) stand on existing
+50 m terrain triangles. Heights in metres refer to EGM2008. The raw
+grid and displayed ranges agree on these three sites. No new pads
+were added. Each model starts about 4 cm below the lowest sampled
+ground within its footprint.
+
+| Building | Ground range | Base | Max embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| P.H. Bella Vista | 22.671–24.138 | 22.63 | 1.51 | 23.73 |
+| Condominio Carmana | 25.043–27.806 | 25.00 | 2.81 | 25.63 |
+| P.H. Connie | 24.261–25.718 | 24.22 | 1.50 | 24.97 |
+
+Carmana has 2.76 m of relief across its footprint. Its estimated
+entrance follows the lower side. The [checks](scripts/perejil.test.js)
+evaluate vertices and crossings of triangle boundaries, then follow
+each ramp from the street-facing wall to its doorway at all three
+detail levels. The surface may contain vegetation and roofs.
+It cannot verify the grade or accessibility of an entrance.

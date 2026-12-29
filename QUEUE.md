@@ -986,3 +986,16 @@ The release has 73 scenes, 65 detail swaps in the four Godot blocks,
 A [research-only task](models/skyline/mundial.md#help-with-one-detail)
 is to check the probable sloping frontage from across the avenue using
 a second independent open source.
+
+## Checkpoint 42
+
+[Perejil](models/skyline/bellavista.md) adds P.H. Bella Vista, Condominio
+Carmana and P.H. Connie to [C1](https://github.com/Rolilink/open-pty/issues/18).
+Three segments of Avenida Central have lane markings. Three gates
+follow mapped locations. One has an explicit restriction.
+
+The release has 76 scenes, 68 detail swaps in four Godot blocks,
+112 cameras and 768 base tiles. Twelve earlier sites remain on hold.
+The next [research task](models/skyline/bellavista.md#help-with-one-detail)
+is to find an openly licensed view of the two roof heights at P.H.
+Bella Vista.

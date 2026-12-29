@@ -29,6 +29,12 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Perejil** has two neighbours that share an edge for almost 22 m.
+Start above [Carmana](models/skyline/carmana.md) at `/#C1-carmana`
+and turn toward [Connie](models/skyline/connie.md) from the street
+at `/#street-connie`. The [tour](models/skyline/bellavista.md) starts
+at P.H. Bella Vista, a 20-level building with a one-level wing.
+
 **Torre Mundial** steps down to a one-level frontage on Avenida
 Balboa. Start with `/#C1-mundial`, then inspect the drive in
 `/#street-mundial-detail`. [Tour the three new buildings](models/skyline/mundial.md)
