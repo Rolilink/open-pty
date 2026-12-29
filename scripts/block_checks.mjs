@@ -74,11 +74,43 @@ export function checkApproach(site,ground,lod) {
   close(prev,e.landingM,.006)
 }
 
-// Named way-based sites with dedicated plans and OSM source records.
+// Project the mesh onto the normal of a finite segment. Clip every edge to
+// the segment's span to account for sloping sides crossing either end.
+export function edgeClearance(o,a,b,sign){
+  const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz)
+  assert.ok(length>0)
+  let edge=Infinity
+  const v=new T.Vector3()
+  o.traverse(c=>{
+    if(!c.isMesh)return
+    const {index,attributes:{position}}=c.geometry
+    const vertex=i=>{
+      v.fromBufferAttribute(position,index?index.getX(i):i).applyMatrix4(c.matrixWorld)
+      const offset=sign*((v.x-a[0])*dz-(v.z-a[1])*dx)/length
+      const station=((v.x-a[0])*dx+(v.z-a[1])*dz)/length
+      return [station,offset]
+    }
+    for(let i=0;i<(index?.count??position.count);i+=3){
+      const tri=[vertex(i),vertex(i+1),vertex(i+2)]
+      for(let j=0;j<3;j++){
+        const [s,d]=tri[j],[u,f]=tri[(j+1)%3]
+        if(s>=0&&s<=length)edge=Math.min(edge,d)
+        for(const end of [0,length]){
+          if((s-end)*(u-end)<0)edge=Math.min(edge,d+(f-d)*(end-s)/(u-s))
+        }
+      }
+    }
+  })
+  assert.ok(Number.isFinite(edge))
+  return edge
+}
+
+// Named ways or single-outer relations with dedicated plans and OSM source records.
 export function checkOutlines({sites,buildings,all,district},owners){
-  for(const [id,[main,count,parts]] of Object.entries(owners)){
+  for(const [id,[main,count,parts,outer]] of Object.entries(owners)){
     const m=sites[id],{plan}=m
-    const tags=district.ways[main].tags
+    const objects={...district.ways,...district.relations}
+    const tags=objects[main].tags
     assert.equal(m.name,plan.title)
     assert.equal(m.name,tags.name)
     assert.equal(plan.package,'C1')
@@ -90,10 +122,12 @@ export function checkOutlines({sites,buildings,all,district},owners){
     assert.equal(plan.design.levels,count)
     assert.equal(tags['building:levels'],count===null?undefined:String(count))
     assert.ok(m.records.some(r=>r.sha256===district.source.sha256))
-    assert.deepEqual(new Set(Object.keys(plan.features)),new Set([main,...parts]))
+    assert.deepEqual(new Set(Object.keys(plan.features)),new Set([main,...parts,...(outer?[outer]:[])]))
     for(const [key,f] of Object.entries(plan.features)){
-      assert.equal(all.filter(s=>s.replaces.includes(key)||s.coveredParts?.includes(key)).length,1)
-      const r=district.ways[key]
+      const owned=all.filter(s=>s.replaces.includes(key)||s.coveredParts?.includes(key))
+      // A relation's outer is a geometry record, never a second replacement.
+      assert.equal(owned.length,key===outer?0:1)
+      const r=objects[key]
       assert.equal(r.tags.height,undefined)
       assert.equal(r.tags['roof:shape'],undefined)
       assert.equal(f.t['building:levels'],r.tags['building:levels'])
@@ -102,6 +136,12 @@ export function checkOutlines({sites,buildings,all,district},owners){
       assert.equal(f.url,r.history_url)
       assert.ok(m.sources.includes(f.url))
       assert.ok(m.records.some(record=>record.url===f.url&&record.license==='ODbL-1.0'))
+      if(key===main&&outer){
+        assert.equal(plan.outerFeature,outer)
+        assert.deepEqual(f.members,r.members)
+        assert.deepEqual(r.members,[[outer,'outer']])
+        continue
+      }
       assert.deepEqual(f.nodes.map(n=>'n'+n),r.nodes)
       assert.equal(f.p.length,r.vertices_xz_m.length)
       f.p.forEach((p,i)=>p.forEach((v,j)=>close(v,r.vertices_xz_m[i][j],.000051)))
@@ -142,7 +182,9 @@ export function checkLanding(m,ground,main){
 // supplies a probe for each part when one podium height is insufficient.
 export function checkTiers(id,site,ground,main,tower,holes=[],checkParts=null) {
   const {plan,levels,groundM}=site
-  const ring=plan.features[main].p,shaft=tower?plan.features[tower].p:ring,d=plan.design
+  const ring=plan.features[main].p,d=plan.design
+  // When OSM supplies only the lower wing, the upper shape is estimated.
+  const shaft=Array.isArray(tower)?tower:(tower?plan.features[tower].p:ring)
   for(const [lod,name] of ['far','mid','near'].entries()) {
     test(id+' '+name+' | the estimated door has a continuous approach inside its outline',()=>{
       checkApproach(site,ground,lod)

@@ -1,0 +1,289 @@
+{
+  "id": "integral",
+  "title": "Centro Médico Integral de Alta Especialidad",
+  "package": "C1",
+  "base": [
+    -1457,
+    -272
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w1569293686",
+  "podiumFeature": "w1569293685",
+  "features": {
+    "w1569293686": {
+      "v": 1,
+      "date": "2026-10-18",
+      "t": {
+        "building": "hospital",
+        "building:levels": "11",
+        "name": "Centro Médico Integral de Alta Especialidad"
+      },
+      "p": [
+        [
+          -1454.8744,
+          -303.8541
+        ],
+        [
+          -1428.4603,
+          -288.9672
+        ],
+        [
+          -1457.4256,
+          -238.2677
+        ],
+        [
+          -1483.8287,
+          -253.1546
+        ],
+        [
+          -1482.795,
+          -254.9685
+        ],
+        [
+          -1484.6645,
+          -256.0192
+        ],
+        [
+          -1458.3164,
+          -302.1066
+        ],
+        [
+          -1456.4689,
+          -301.0559
+        ],
+        [
+          -1454.8744,
+          -303.8541
+        ]
+      ],
+      "nodes": [
+        14295300038,
+        14295300039,
+        14295300040,
+        14295300041,
+        11905639903,
+        11905639902,
+        11905639905,
+        11905639904,
+        14295300038
+      ],
+      "url": "https://www.openstreetmap.org/way/1569293686/history/1"
+    },
+    "w1569293685": {
+      "v": 1,
+      "date": "2026-10-18",
+      "t": {
+        "building:levels": "1",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1458.3164,
+          -302.1066
+        ],
+        [
+          -1456.4689,
+          -301.0559
+        ],
+        [
+          -1482.795,
+          -254.9685
+        ],
+        [
+          -1484.6645,
+          -256.0192
+        ],
+        [
+          -1458.3164,
+          -302.1066
+        ]
+      ],
+      "nodes": [
+        11905639905,
+        11905639904,
+        11905639903,
+        11905639902,
+        11905639905
+      ],
+      "url": "https://www.openstreetmap.org/way/1569293685/history/1"
+    }
+  },
+  "upperXZ": [
+    [
+      -1454.8744,
+      -303.8541
+    ],
+    [
+      -1428.4603,
+      -288.9672
+    ],
+    [
+      -1457.4256,
+      -238.2677
+    ],
+    [
+      -1483.8287,
+      -253.1546
+    ],
+    [
+      -1482.795,
+      -254.9685
+    ],
+    [
+      -1456.4689,
+      -301.0559
+    ],
+    [
+      -1454.8744,
+      -303.8541
+    ]
+  ],
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags, projected ways and derived upper outline by strip subtraction. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated ground from public/relief/heights.bin via cutTerrain(makeTerrain(grid, bytes, nativePads()),[]), plotHeights on main outline. Apron samples along edge 1, then ramp end and door centre.",
+    "rangeM": [
+      8.333299,
+      9.513315
+    ],
+    "samplesXZHeightM": [
+      [
+        -1454.8744,
+        -303.8541,
+        8.950974
+      ],
+      [
+        -1428.4603,
+        -288.9672,
+        8.333299
+      ],
+      [
+        -1457.4256,
+        -238.2677,
+        8.739899
+      ],
+      [
+        -1483.8287,
+        -253.1546,
+        9.485855
+      ],
+      [
+        -1482.795,
+        -254.9685,
+        9.462607
+      ],
+      [
+        -1484.6645,
+        -256.0192,
+        9.513315
+      ],
+      [
+        -1458.3164,
+        -302.1066,
+        9.074568
+      ],
+      [
+        -1456.4689,
+        -301.0559,
+        8.984364
+      ]
+    ],
+    "anchorM": 8.826,
+    "apronXZHeightM": [
+      [
+        -1441.55397219,
+        -266.04865148,
+        8.496961
+      ],
+      [
+        -1442.94295,
+        -263.61745,
+        8.514322
+      ],
+      [
+        -1444.33192781,
+        -261.18624852,
+        8.531684
+      ],
+      [
+        -1445.20049423,
+        -264.90721511,
+        8.553023
+      ],
+      [
+        -1446.58975222,
+        -265.70091671,
+        8.576838
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 8.29,
+    "foundationDepthM": 1.23,
+    "baseBelowMinimumM": 0.043299,
+    "heightM": 40.75,
+    "podiumHeightM": 5.25,
+    "levels": 11,
+    "podiumLevels": 1,
+    "pitchM": 3.35,
+    "roofScreenM": 2,
+    "commonEdgeSetbackM": 0.08,
+    "entrance": {
+      "xz": [
+        -1442.94295,
+        -263.61744999999996
+      ],
+      "inwardXZ": [
+        -0.8682862440001722,
+        -0.4960635024672481
+      ],
+      "landingM": 8.67,
+      "doorDepthM": 4.2,
+      "rampLengthM": 2.6,
+      "widthM": 5.6,
+      "toeM": 8.55,
+      "estimated": true
+    },
+    "estimates": "OSM totals of 11 levels and one on the low strip. Estimated upper remainder, 4.02 m lobby above plinth, ten typical floors, roof screen. All physical heights, facade, services and Avenida Justo Arosemena entrance estimated. Heights above model base except EGM2008 ground, toe and landing. No survey or access claim."
+  }
+}

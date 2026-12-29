@@ -117,6 +117,15 @@ const VIEWS := [
     ["P.H. Connie · Vista aérea", Vector3(-1645,84,-439), Vector3(-1706,37,-479), 39.0],
     ["P.H. Connie · Avenida Central", Vector3(-1689,25.846,-451), Vector3(-1704,37.5,-479), 62.0],
     ["P.H. Connie · Galería", Vector3(-1683,26.306,-465), Vector3(-1696,30,-477), 62.0],
+    ["Clínica Bella Vista · Ala baja", Vector3(-1655,84,-399), Vector3(-1590,29,-418), 37.0],
+    ["Clínica Bella Vista · Vista de esquina", Vector3(-1618,21.336,-404), Vector3(-1594,28,-416), 62.0],
+    ["Clínica Bella Vista · Calle 39 Este", Vector3(-1612,20.552,-394), Vector3(-1596,26,-406), 62.0],
+    ["Centro Médico Integral · Vista aérea", Vector3(-1473,91,-196), Vector3(-1457,28,-272), 48.0],
+    ["Centro Médico Integral · Justo Arosemena", Vector3(-1439,10.44,-227), Vector3(-1456,24,-267), 62.0],
+    ["Centro Médico Integral · Entrada", Vector3(-1422,10.248,-257), Vector3(-1446,15.5,-264), 62.0],
+    ["Hospital Nacional · Vista aérea", Vector3(-1570,75,-370), Vector3(-1502,18,-294), 37.0],
+    ["Hospital Nacional · Avenida Cuba", Vector3(-1552,15.268,-314), Vector3(-1529,18,-312), 62.0],
+    ["Hospital Nacional · Marquesina", Vector3(-1541,14.92,-318), Vector3(-1526,15.8,-311), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

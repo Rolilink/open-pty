@@ -2014,5 +2014,94 @@
     "sources": [
       "https://www.openstreetmap.org/way/297689217/history/3"
     ]
+  },
+  {
+    "id": "clinicabv",
+    "name": "Clínica Bella Vista",
+    "native": "models/skyline/clinicabv.blend",
+    "export": "models/skyline/clinicabv.glb",
+    "generator": "models/skyline/clinicabv.py",
+    "exportOnlyInSource": [],
+    "lat": 8.973779351000443,
+    "lon": -79.53445888311948,
+    "x": -1590,
+    "z": -418,
+    "groundM": 18.01,
+    "heightM": 19.35,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels total with a mapped two-level wing. Assigning five levels to the remaining footprint, height, finishes and entrance are estimates.",
+    "replaces": [
+      "w611285973"
+    ],
+    "coveredParts": [
+      "w1568120388"
+    ],
+    "foundationDepthM": 2.37,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/611285973/history/6",
+      "https://www.openstreetmap.org/way/1568120388/history/1"
+    ]
+  },
+  {
+    "id": "integral",
+    "name": "Centro Médico Integral de Alta Especialidad",
+    "native": "models/skyline/integral.blend",
+    "export": "models/skyline/integral.glb",
+    "generator": "models/skyline/integral.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97245929060316,
+    "lon": -79.53324942937427,
+    "x": -1457,
+    "z": -272,
+    "groundM": 8.29,
+    "heightM": 40.75,
+    "heightBasis": "Model estimate",
+    "modelNote": "Eleven levels total including a one-level strip along Hospital Nacional. Placement of the upper floors, height, façade and entrance estimated.",
+    "replaces": [
+      "w1569293686"
+    ],
+    "coveredParts": [
+      "w1569293685"
+    ],
+    "foundationDepthM": 1.23,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1569293686/history/1",
+      "https://www.openstreetmap.org/way/1569293685/history/1"
+    ]
+  },
+  {
+    "id": "nacional",
+    "name": "Hospital Nacional",
+    "native": "models/skyline/nacional.blend",
+    "export": "models/skyline/nacional.glb",
+    "generator": "models/skyline/nacional.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97267628683285,
+    "lon": -79.5336404557731,
+    "x": -1500,
+    "z": -296,
+    "groundM": 9,
+    "heightM": 18.6,
+    "heightBasis": "Model estimate",
+    "modelNote": "Four levels on one relation and one matching part. Virpana’s CC0 photograph informs the window surrounds, pilasters and canopy. The street, dimensions, entrance and unseen sides are inferred.",
+    "replaces": [
+      "r18042490"
+    ],
+    "coveredParts": [
+      "w1569293684"
+    ],
+    "foundationDepthM": 3.26,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/relation/18042490/history/2",
+      "https://www.openstreetmap.org/way/385872848/history/7",
+      "https://www.openstreetmap.org/way/1569293684/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Hospital_Nacional_(Ciudad_de_Panam%C3%A1).jpg&oldid=1200575837"
+    ]
   }
 ]

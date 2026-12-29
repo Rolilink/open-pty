@@ -134,7 +134,7 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         } else if(m.foundationDepthM!=null) {
           // Bound the soil contact at every vertex. The area tests
           // check extrema along the perimeter and across terrain facets.
-          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38,bayview:1.35,plazapacifico:.60,h2o:1.30,daniela:.88,balboa32:.02,casas32:.08,espana:1.57,gobernacion:.83,artes:.64,glorieta:.24,marina:.05,nuovo:1.70,aquazul:.96,vista:.55,southbeach:.45,balboabay:.19,alexa:.14,bonanza:2.38,habana:2.54,tarraco:2.32,americana:1.43,hatillo:3.81,gorgas:1.52,latino:1.27,cristorey:1.28,escuela:.72,referencia:.75,esquina:.81,mundial:.57,supreme:.49,anayansi:.40,bellavista:1.51,carmana:2.81,connie:1.50})[m.id])
+          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38,bayview:1.35,plazapacifico:.60,h2o:1.30,daniela:.88,balboa32:.02,casas32:.08,espana:1.57,gobernacion:.83,artes:.64,glorieta:.24,marina:.05,nuovo:1.70,aquazul:.96,vista:.55,southbeach:.45,balboabay:.19,alexa:.14,bonanza:2.38,habana:2.54,tarraco:2.32,americana:1.43,hatillo:3.81,gorgas:1.52,latino:1.27,cristorey:1.28,escuela:.72,referencia:.75,esquina:.81,mundial:.57,supreme:.49,anayansi:.40,bellavista:1.51,carmana:2.81,connie:1.50,clinicabv:2.37,integral:1.23,nacional:3.26})[m.id])
           const depth=ground(v.x,v.z)-m.groundM
           assert.ok(depth>=-.001 && depth<=m.foundationDepthM,m.name+' foundation '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())

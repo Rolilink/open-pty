@@ -441,3 +441,50 @@ The scene gives no permission to enter.
 [Road tests](scripts/perejil_roads.test.js) check continuous surfaces
 and lane markings. [Gate tests](scripts/perejil_gates.test.js) check
 the number of gates, clearance, ground contact and the closed span.
+
+## Hospital Nacional · checkpoint 43
+
+| Aerial | Street | Second street view | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-clinicabv` | `/#street-clinicabv` | `/#street-clinicabv-detail` | 113–115 |
+| `/#C1-integral` | `/#street-integral` | `/#street-integral-detail` | 116–118 |
+| `/#C1-nacional` | `/#street-nacional` | `/#street-nacional-detail` | 119–121 |
+
+The [audit](models/skyline/hospital-audit.json) checks eleven complete
+road axes, 56 junction nodes and 49 connecting ways. Eight nodes
+carry signals. Two crossings on Avenida Cuba have no marking type.
+The connecting ways provide selected tags and junction membership.
+
+Avenida Perú w619834152 has three one-way lanes. The [viewer](src/west.js)
+restores two intermediate vertices from the source so that lane
+markings stop near the service roads. At n317444625 the secondary link
+w387000970 and the continuation w383633280 keep their display widths.
+The continuation has no surface tag. Its matching finish and a 12 mm
+rendering offset at the join prevent an overlap from flickering at eye
+level. The source street axes and terrain are unchanged.
+
+Calle 38 w28878129 joins Perú
+and Cuba at pavement height. It has no lane count and remains
+unstriped. The driveway w1581295577 across Avenida Cuba joins the
+road at both ends. Its overlap sits 2 mm below the rendering of the
+avenue. The driveway and parking aisles w1315432490 and w1315432485
+lie across the streets from the buildings. Their proximity gives
+no evidence of a hospital entrance.
+
+### Bus stops
+
+Both stops have their own nodes. Neither shares a node with a highway.
+We checked the nearest of the eleven axes. This does not establish
+an operator, interchange or connection to a building.
+
+| Stop | Nearest selected way | Distance to centreline | Rendering |
+| --- | --- | ---: | --- |
+| Metro Santo Tomas n3578426437 v5 | Avenida Justo Arosemena w386989162 | 7.3749 m | Marker at mapped position |
+| Bella Vista I n3578426438 v1 | Avenida Perú w619834152 | 4.9505 m | Post moved about 49 cm toward the verge |
+
+Only Metro Santo Tomas has the additional platform and bus tags.
+The illustrative [markers](src/calidonia.js) have a neutral bus symbol.
+The position adjustment clears the estimated 10 m carriageway. The
+audit retains the original coordinates. See the [street checks](scripts/hospital_roads.test.js)
+and [stop checks](scripts/hospital_stops.test.js) for the visual offsets,
+footings and clearance.

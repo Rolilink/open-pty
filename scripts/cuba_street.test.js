@@ -54,7 +54,9 @@ test('the two junctions share one Calle 39 owner and the gate has one service-wa
     let vertices = 0
     const batch = {tint(){},quad(){vertices+=6},triangle(){vertices+=3}}
     calidoniaFurniture(batch,id,axis,ground)
-    assert.equal(vertices,counts.get(id)??0,`w${id}`)
+    // The avenue owns the Metro Santo Tomas stop and no separate signal.
+    const stopVertices = id===386989162 ? 174 : 0
+    assert.equal(vertices,(counts.get(id)??0)+stopVertices,`w${id}`)
   }
 })
 

@@ -1,0 +1,267 @@
+{
+  "id": "nacional",
+  "title": "Hospital Nacional",
+  "package": "C1",
+  "base": [
+    -1500,
+    -296
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "r18042490",
+  "outerFeature": "w385872848",
+  "features": {
+    "r18042490": {
+      "v": 2,
+      "date": "2026-10-18",
+      "t": {
+        "building": "hospital",
+        "building:levels": "4",
+        "name": "Hospital Nacional",
+        "type": "multipolygon"
+      },
+      "members": [
+        [
+          "w385872848",
+          "outer"
+        ]
+      ],
+      "url": "https://www.openstreetmap.org/relation/18042490/history/2"
+    },
+    "w385872848": {
+      "v": 7,
+      "date": "2024-09-14",
+      "t": {},
+      "p": [
+        [
+          -1485.6872,
+          -254.2275
+        ],
+        [
+          -1543.2879,
+          -286.7442
+        ],
+        [
+          -1514.3226,
+          -337.3994
+        ],
+        [
+          -1456.7219,
+          -304.8938
+        ],
+        [
+          -1458.3164,
+          -302.1066
+        ],
+        [
+          -1484.6645,
+          -256.0192
+        ],
+        [
+          -1485.6872,
+          -254.2275
+        ]
+      ],
+      "nodes": [
+        11905639901,
+        3892087421,
+        3892087422,
+        11905639900,
+        11905639905,
+        11905639902,
+        11905639901
+      ],
+      "url": "https://www.openstreetmap.org/way/385872848/history/7"
+    },
+    "w1569293684": {
+      "v": 1,
+      "date": "2026-10-18",
+      "t": {
+        "building:levels": "4",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1514.3226,
+          -337.3994
+        ],
+        [
+          -1456.7219,
+          -304.8938
+        ],
+        [
+          -1458.3164,
+          -302.1066
+        ],
+        [
+          -1484.6645,
+          -256.0192
+        ],
+        [
+          -1485.6872,
+          -254.2275
+        ],
+        [
+          -1543.2879,
+          -286.7442
+        ],
+        [
+          -1514.3226,
+          -337.3994
+        ]
+      ],
+      "nodes": [
+        3892087422,
+        11905639900,
+        11905639905,
+        11905639902,
+        11905639901,
+        3892087421,
+        3892087422
+      ],
+      "url": "https://www.openstreetmap.org/way/1569293684/history/1"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected outlines. Keep adapted databases available under ODbL 1.0 with source or qualifying changes."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted Copernicus DSM. Estimated ground only. public/relief/heights.bin via cutTerrain(makeTerrain(grid, bytes, nativePads()),[]), plotHeights on the outer ring. Approach samples along edge 1 across the central walk, ramp end and door.",
+    "rangeM": [
+      9.0410453,
+      12.2590643
+    ],
+    "anchorM": 10.7280001,
+    "samplesXZHeightM": [
+      [
+        -1485.6872,
+        -254.2275,
+        9.536322
+      ],
+      [
+        -1543.2879,
+        -286.7442,
+        12.0207546
+      ],
+      [
+        -1514.3226,
+        -337.3994,
+        12.2590643
+      ],
+      [
+        -1456.7219,
+        -304.8938,
+        9.0410453
+      ],
+      [
+        -1458.3164,
+        -302.1066,
+        9.0745679
+      ],
+      [
+        -1484.6645,
+        -256.0192,
+        9.5133152
+      ]
+    ],
+    "apronXZHeightM": [
+      [
+        -1529.5498357,
+        -310.769651,
+        12.1813653
+      ],
+      [
+        -1528.80525,
+        -312.0718,
+        12.1843226
+      ],
+      [
+        -1528.0606643,
+        -313.373949,
+        12.1872799
+      ],
+      [
+        -1525.7669022,
+        -310.3344334,
+        12.0271686
+      ],
+      [
+        -1524.2911333,
+        -309.4905696,
+        11.9508367
+      ]
+    ]
+  },
+  "originalDetails": "CC0 1.0 for original architectural details only. https://creativecommons.org/publicdomain/zero/1.0/",
+  "observation": {
+    "url": "https://commons.wikimedia.org/wiki/Special:PermanentLink/1200575837",
+    "note": "Architectural observations from a CC0 photo by Virpana, 2025-10-25. Avenida Cuba orientation is tentative. Warm stucco, paired windows, ivory belts, coral recesses, stepped corbels, buttresses and a light ribbed canopy."
+  },
+  "design": {
+    "groundM": 9,
+    "foundationDepthM": 3.26,
+    "baseBelowMinimumM": 0.041045,
+    "heightM": 18.6,
+    "podiumHeightM": 7.4,
+    "levels": 4,
+    "podiumLevels": 1,
+    "pitchM": 3.35,
+    "firstSlabM": 7.4,
+    "roofSlabM": 17.45,
+    "entrance": {
+      "xz": [
+        -1528.80525,
+        -312.0718
+      ],
+      "inwardXZ": [
+        0.8680993622908366,
+        0.49639046847239404
+      ],
+      "landingM": 12.26,
+      "doorDepthM": 5.2,
+      "widthM": 10.8,
+      "walkWidthM": 3,
+      "rampLengthM": 3.5,
+      "startM": 12.2,
+      "estimated": true
+    },
+    "estimates": "One four-level volume. The part repeats the relation total. First level treated as podium. Heights above the 9 m base include the exposed plinth. Estimated 4.14 m lobby and three 3.35 m floors, plus 1.15 m to service tops. All dimensions, facade details, other elevations, roof and Avenida Cuba entrance on edge 1 are estimates. No measured heights or access claim."
+  }
+}

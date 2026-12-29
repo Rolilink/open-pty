@@ -57,6 +57,14 @@ const gates = new Map([
   [1568985178, [{node: [-1694.6355, -554.5534], side: 1, setback: 4.9}]]
 ])
 
+// Standalone OSM points. Owners, fixture dimensions and rendered placements
+// are estimates. The verge lift follows the tile's pavement lift less 8 cm.
+// Justo's 9 m tile width renders as 11 m of pavement on this block.
+const stops = new Map([
+  [386989162, {node: [-1423.1929, -255.1012], segment: 0, width: 11, lift: 0}], // n3578426437 v5, Metro Santo Tomas
+  [619834152, {node: [-1591.8053, -463.3629], segment: 1, width: 10, lift: .39}] // n3578426438 v1, Bella Vista I
+])
+
 function direction([x,z],[u,v]) {
   const length = Math.hypot(u-x,v-z)
   return [(u-x)/length,(v-z)/length]
@@ -114,10 +122,41 @@ function gate(batch,ground,points,{node,side,setback=2.45,opensBack=false,segmen
   box(batch,arm,-.045,.045,tip,leafLength,y+.79,y+.98,0xd4c8a6)
 }
 
+function stop(batch,ground,points,{node,segment,width,lift}) {
+  const start = points[segment]
+  const [dx,dz] = direction(start,points[segment+1])
+  const across = (node[1]-start[1])*dx-(node[0]-start[0])*dz
+  const side = Math.sign(across)
+  const foot = .12
+  const outward = Math.max(0,width/2+.30+Math.SQRT2*foot-Math.abs(across))
+  const base = [node[0]-side*dz*outward,node[1]+side*dx*outward]
+  const at = frame(base,[side*dz,-side*dx])
+  const surface = (x,z) => ground(x,z)+lift
+  const y = surface(...base)
+  box(batch,at,-foot,foot,-foot,foot,y,y+.12,0x888981,surface)
+  box(batch,at,-.04,.04,-.04,.04,y+.12,y+1.68,0x68716e)
+  box(batch,at,-.21,.21,-.026,.026,y+1.53,y+1.90,0xbebeb2)
+
+  // Shallow abstract bus relief on the road-facing side of the panel.
+  box(batch,at,-.145,.145,.026,.039,y+1.665,y+1.815,0x555e5a)
+  batch.tint(0xbebeb2)
+  for(const x of [-.09,0,.09]) {
+    const point = (r,h) => at(x+r,y+h,.040)
+    batch.quad(point(-.033,1.735),point(-.033,1.79),point(.033,1.79),point(.033,1.735))
+  }
+  batch.tint(0x4e5552)
+  for(const x of [-.086,.086]) {
+    const rim = i => at(x+.028*Math.cos(i*Math.PI/4),y+1.64+.028*Math.sin(i*Math.PI/4),.034)
+    for(let i=1;i<7;i++) batch.triangle(rim(0),rim(i+1),rim(i))
+  }
+}
+
 export function calidoniaFurniture(batch,id,points,ground) {
   // Each installation is owned by one street ribbon.
   for(const [junction,heads] of signalJunctions.get(id) ?? []) {
     for(const [base,approach,height] of heads) signal(batch,ground,junction,base,approach,height)
   }
   for(const fixture of gates.get(id) ?? []) gate(batch,ground,points,fixture)
+  const marker = stops.get(id)
+  if(marker) stop(batch,ground,points,marker)
 }

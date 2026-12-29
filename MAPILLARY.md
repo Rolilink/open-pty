@@ -481,3 +481,27 @@ Individual requests for the control and all three examples returned
 HTTP 400, code 100, subcode 33. We could not determine why. No image
 from these searches was used. An [open research task](models/skyline/bellavista.md#help-with-one-detail)
 is to identify the two roof sections of Bella Vista in one verified view.
+
+## Hospital Nacional and neighbouring clinics
+
+At 11:10 UTC on 29 December 2026 the San Felipe control returned
+543 IDs from 18 sequences within 50 m, including the known image.
+These separate 85 m searches overlap. A panorama or a matching
+direction is a lead only.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Clínica Bella Vista w611285973 | 269 | 14 | 48 | 10 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=358167420704751) |
+| Centro Médico w1569293686 | 686 | 19 | 208 | 18 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=419768377510976) |
+| Hospital Nacional r18042490 | 482 | 19 | 158 | 12 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=998717611801504) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9737754 -79.534458 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9724549 -79.5332496 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9726746 -79.5336405 --radius 85 --facing --examples 3
+```
+
+The four individual requests, including the control, returned HTTP 400,
+code 100 and subcode 33. The cause is unknown. No Mapillary image
+was used. The [CC0 hospital photograph](models/skyline/nacional.md#the-photo)
+is a separate source.

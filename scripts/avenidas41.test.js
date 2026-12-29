@@ -67,7 +67,10 @@ const avenues=[
 
 for(const [id,color] of [...avenues,[28878456,concrete],[28878447,asphalt]]) {
   test(`w${id} retains the tile centreline, grade and footprint clearance`,()=>{
-    const object=mesh(id),triangles=faces(object)
+    const object=mesh(id)
+    // The bus marker is emitted before the road and checked independently
+    // in hospital_stops.test.js. Keep every pavement and paint triangle.
+    const triangles=faces(object).slice(id===386989162?174/3:0)
     const [,width,,points]=road(id),axis=frames(points),avenue=width===9
     assert.deepEqual(new Set(triangles.map(t=>t.color)),new Set([color,avenue?paint:verge]))
     const paved=triangles.filter(t=>t.color===color)
