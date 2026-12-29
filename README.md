@@ -11,9 +11,11 @@ or use two to orbit and pinch. Select a building for its height basis and
 source. The compass faces north on click. The scale approximates horizontal
 distance at the camera target.
 
-Open **City tour & districts → Panama City tour** to visit five sights
-in order. The links use stable OSM way IDs. Click the tower, façade or
-deck to inspect its height basis and source.
+Open **City tour & districts → Panama City tour** to visit five sights.
+Stable OSM IDs point to mapped massing or simplified road decks. The
+[approved catalogue](scripts/scenes.mjs) controls the detailed Blender
+models available in the viewer. The [source register](SOURCES.md#checkpoint-28)
+explains which older models remain on hold.
 
 | Stop | Direct link |
 | --- | --- |
@@ -82,8 +84,9 @@ Megapolis Hotel Panama and Supercentro El Dorado.
 
 **Eastern Metro and airport** opens the [checkpoint 07 views](EAST.md)
 including Don Bosco, 24 de Diciembre, Tocumen Terminal 1, its T2 connection
-and Corredor Sur access. The [native asset ledger](models/native.json)
-gives Blender and GLB paths, anchors, heights and footprint ownership.
+and Corredor Sur access. The [authoring ledger](models/native.json)
+includes work on hold. Use the published `scenes/catalog.json` to find
+the models that actually ship.
 
 Select **Vía Centenario** to follow the road from Arraiján Centro into
 Panamá. Choose La Paz for the through overpass or Tumba Muerto for the
@@ -112,6 +115,37 @@ emulated mobile, logs render counters and writes local PNGs in
 `.cache/preview/`. Set `PTY_URL` to test another local port. Run
 `npm run build` for the static site in `dist/`, served at the domain root.
 
+## Three.js and Godot
+
+`npm run build` checks the release inputs, exports one overview mesh
+per occupied 2 km block, and writes `dist/scenes/catalog.json` and
+`dist/scenes/credits.json`. Keep the relative paths and credits together.
+The browser requests nearby, visible overview blocks, then replaces each
+named overview node with its detailed GLB as the camera approaches. When
+serving the optional gzip sidecars, preserve their bytes. Serve the site
+from the root of a local HTTP server.
+
+For a standalone Godot 4 sample, install Chrome and run the following
+after `npm ci`.
+
+```sh
+npm run godot
+```
+
+Open the printed project file in Godot 4.7 and press F5. Use the arrows
+for six viewpoints and Space to compare detail levels. The sample adds
+terrain, roads and building context for two adjacent blocks of Calidonia
+and Avenida Balboa to the detailed model library. Other blocks have their
+surrounding streets in the web viewer only. The cut edges and simplified
+lighting are intentional. See the [sample controls, coordinate system and
+headless verification steps](examples/godot/README.md).
+
+To check a fresh export against the web build, run `npm run build`, then
+`node scripts/check_exports.mjs <project-directory>` with the folder
+containing the printed Godot project. This compares every listed asset,
+source notice and gzip sidecar. Each new export uses a fresh folder.
+Move previous projects out of `.cache` before reaching its 512 MiB cap.
+
 ## Rebuild the geography
 
 Use Python 3.12 and uv. Run from the repo root.
@@ -136,6 +170,7 @@ uv pip install --python .cache/venv/bin/python -r requirements.txt
 .cache/venv/bin/python scripts/pacora.py
 .cache/venv/bin/python scripts/test_pacora.py
 .cache/venv/bin/python scripts/avenidas.py
+.cache/venv/bin/python -B scripts/verified_decks.py
 .cache/venv/bin/python scripts/test_avenidas.py
 .cache/venv/bin/python scripts/test_centenario.py
 .cache/venv/bin/python scripts/test_corredores.py
@@ -176,12 +211,11 @@ arrays of [X, Z] in global metres, exterior first followed by holes.
   building:levels × 3.2 m, then type defaults in scripts/city.py (6 m
   for unknown types). OSM tags may themselves be estimates. The [part compiler](SKYLINE.md)
   refines 172 outlines through checkpoint 17. Rivage now uses a Blender model. Other generic extrusions omit setbacks and roof shapes. The terrain grid sets the base.
-- The viewer suppresses the union of landmark replacement IDs. Independent
-  [skyline](models/skyline/README.md) and [Casco](models/casco/README.md)
-  modules export build(THREE) with ground-centred Groups, WGS84 coordinates,
-  height and references. These are interpretive models. Reuse this interface
-  or invert the coordinate formulas for a future exporter. No external
-  city engine or checkout is required.
+- Only sites in the release catalogue can replace mapped footprints.
+  An overview uses world coordinates. To switch to a detailed GLB,
+  hide that site's overview node and translate the local model once
+  by `[x,groundM,z]`. The catalogue includes IDs, bounds and checksums.
+  Older authoring modules remain in version control for provenance.
 
 ## Terrain and Canal crossings
 
@@ -206,7 +240,8 @@ A low percentile over 5 × 5 source pixels and weighted smoothing reduce
 rooftops and vegetation. Flat water is preserved where detectable. The 50 m
 grid stores unsigned decimetres and is interpolated on shared triangle edges.
 Trees, roofs and cuts still affect the relief. Estimated airport and landmark
-pads and a 240 m transition at deck endpoints adjust it in the viewer.
+pads and local road transitions adjust it in the viewer. See the [terrain
+notes](TERRAIN.md) for the crossing profiles.
 A separate OSM layer in public/corridors.json contains airport surfaces,
 above-ground rail alignments, wetland and mangrove polygons.
 
@@ -214,27 +249,25 @@ Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defenc
 [Copernicus DEM terms and product description](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM).
 The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.
 
-The [Las Américas](models/skyline/bridge.js) and
-[Centenario](models/casco/bridge.js) sources document reconstructed spans,
-deck grades and estimated tide or canal levels. Render each bridge once on
-the sea datum. The [registry](src/models.js) suppresses the corresponding
-road and footway ways. The rendered ground and water approximate a fixed
-state. They cannot establish clearances, tidal conditions or safe routes.
+The [deck compiler](scripts/verified_decks.py) derives road continuations
+from OSM and the terrain grid for Las Américas and Centenario. The viewer
+includes two mapped Las Américas walkways. Towers, cables and trusses
+remain unmodelled in this release. The water is fixed. Deck heights are
+display estimates and cannot establish clearance, tides or safe routes.
 [Connectivity checks](routes.json) use OSM nodes, directions and access
 tags. They check static turn restrictions and exclude gated or restricted
 segments. They cannot account for live conditions or all conditional rules. The
 Centenario east samples are separate nodes on opposite carriageways.
 
-See the source and assumption notes for [Biomuseo](models/amador/README.md),
+Historical references, including work on hold, cover [Biomuseo](models/amador/README.md),
 [Panamá Pacífico](models/pacifico/README.md), [Arraiján](models/arraijan/README.md),
 [Miraflores chambers](models/locks/README.md), [visitor centre](models/casco/mirador.md), [Tocumen](models/tocumen/README.md)
 and [Panamá Viejo](models/viejo/README.md).
 
 ## Metro
 
-Visit `/#S1-transfer`, `/#S1-viaduct` and `/#N1-station` for the first two
-custom sites. The [San Miguelito](models/skyline/station.md) and
-[Villa Zaita](models/casco/station.md) notes credit the reference material.
+Visit `/#S1-transfer`, `/#S1-viaduct` and `/#N1-station` for schematic
+San Miguelito and Villa Zaita platforms and guideways.
 Run `node scripts/inspect.mjs S1-transfer S1-viaduct N1-station S1-1 N1-1
 S3-line E2-line E2-close E2-pedregal C3-line E3-rail N2-1 N2-2` against the preview for a
 targeted desktop and phone check.
@@ -252,8 +285,9 @@ shaft overlaps a same-tile road at least 4 m wide, the viewer shifts it,
 spans the street or omits that support. The check uses estimated road
 widths. It omits footpaths, crossing traffic and neighboring tile geometry.
 
-The remaining 18 generic platform and roof outlines use station building
-polygons intersecting the guideways, including the single-track airport terminus. The Pedregal roof retains its OSM
+The 25 generic platform and roof outlines use station building polygons
+along the guideways, including a San Miguelito wing and the single-track
+airport terminus. The Pedregal roof retains its OSM
 15 m height tag. Its estimated track is 8.2 m above local grade with a
 245 m transition. Elsewhere the renderer adds the level or type estimate
 and 2.1 m for the roof assembly above the estimated guideway.
@@ -271,7 +305,7 @@ model and cannot establish building dimensions or navigable water.
 Map database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The editable derived database includes `public/city/`, `public/corridors.json`,
-`public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
+`public/centenario.json`, `public/woodland/`, `public/crossings.json`, `public/decks.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
 `models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`,

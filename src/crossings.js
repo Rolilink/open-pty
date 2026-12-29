@@ -1,7 +1,7 @@
 // Two graded sections. OSM axes and tidal extents, locally estimated
 // deck furniture, low-water surface and transition heights.
 import * as T from 'three'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from './roadway.js'
 
 export const marine=new Set([26488019,26488153])
 export function stadiumPads(raw) {

@@ -1,0 +1,57 @@
+# Open PTY · Calidonia in Godot 4
+
+In the Open PTY checkout, install the Node dependencies and Chrome, then run
+`npm run godot` from the repository root. Open the printed project path
+with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
+directory and needs no build, API key or online services.
+
+Use the left and right arrow keys to visit six cameras. Drag with the left
+mouse button to orbit and the right button to pan. The wheel zooms. Space
+toggles between the overview meshes and full nearby GLBs. Home resets the
+view. These are inspection cameras and can move through walls.
+
+The demonstration includes two adjacent 2 km blocks of terrain, roads
+and general building outlines around Avenida Balboa and Calidonia. Their
+edges are cuts through a larger city. It uses a flat illustrative sea and
+simpler materials than the web renderer. The sea surface is fixed at
+−1.4 m in model coordinates. The catalogue also carries other
+verified landmarks outside the two blocks. Their surrounding streets and
+terrain are available in the web map.
+
+All positions use metres with X east, Y up and Z south. Use the overview
+GLB as-is. When replacing a named node with its high-detail GLB, give
+the local model exactly one translation of `[x,groundM,z]` in the
+same coordinate system. The datum, projection, tile keys and relative
+filenames are in `scenes/catalog.json`. The hidden `.gdignore` in
+`scenes/` prevents editor pre-import. Keep it when copying the project.
+
+For a headless check run `godot --headless --path . -- --verify` in the
+prepared project. The check covers tile membership, file digests, camera
+positions, model placement and returning to overview. It does not render
+a GPU screenshot.
+
+## Data credits
+
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Derived
+map data and build scripts are in [Open PTY](https://github.com/Rolilink/open-pty).
+Heights, lighting, finishes and water levels include estimates. Elevations
+are derived from a surface model and use EGM2008.
+
+Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
+Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
+Union and ESA; all rights reserved. The organisations in charge of the
+Copernicus programme by law or by delegation do not incur any liability
+for any use of the Copernicus WorldDEM-30.
+
+The shared library credits Zanaga et al.,
+[ESA WorldCover 10 m 2021 v200](https://doi.org/10.5281/zenodo.7254221),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), for sampled
+and filtered canopy estimates where that source applies.
+© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data
+(2021) processed by ESA WorldCover consortium.
+
+Retain `scenes/credits.json` for the exact notices, source versions,
+individual photo credits, terms and changes. These licences cover their
+respective inputs. The owner has not selected a blanket licence for
+original code or models.

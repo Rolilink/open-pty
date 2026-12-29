@@ -5,7 +5,7 @@ import * as T from 'three'
 import {makeTerrain} from '../src/relief.js'
 import {nativePads} from '../src/metro.js'
 import {cutTerrain} from '../src/centenario.js'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from '../src/roadway.js'
 import {tileMeshes} from '../src/geometry.js'
 const read=f=>JSON.parse(readFileSync(f))
 const {source,ways,routes,roofs,openings,widths}=read('public/avenidas.json')

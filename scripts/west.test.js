@@ -7,7 +7,7 @@ import {cutTerrain} from '../src/centenario.js'
 import {nativePads} from '../src/metro.js'
 import {cover} from '../src/west.js'
 import {tileMeshes} from '../src/geometry.js'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from '../src/roadway.js'
 
 const read=f=>JSON.parse(readFileSync(f))
 const {source,routes,ways,wood}=read('public/west.json')

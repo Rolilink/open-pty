@@ -2,9 +2,16 @@
   "name": "open-pty",
   "private": true,
   "type": "module",
+  "imports": {
+    "#scene-list": {
+      "node": "./scripts/authoring.mjs",
+      "default": "./src/catalog.js"
+    }
+  },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "godot": "node scripts/godot.mjs",
     "test": "node --test",
     "preview": "vite preview --host 127.0.0.1",
     "capture": "node scripts/capture.mjs"

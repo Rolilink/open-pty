@@ -133,8 +133,8 @@ test('all generic stations enclose the finished tracks below their canopies',()=
       mesh.material=new T.MeshBasicMaterial({side:T.DoubleSide})
       const box=new T.Box2().setFromPoints(rings[0].map(([x,z])=>new T.Vector2(x,z)))
       const ray=new T.Raycaster()
-      let hits=0
-      for(const [,,,,profile] of tracks) {
+      let hits=0,under=0
+      for(const [kind,,,,profile] of tracks) {
         for(let i=1;i<profile.length;i++) {
           const a=profile[i-1],b=profile[i]
           if(a.x<box.min.x-12 || a.x>box.max.x+12 || a.z<box.min.y-12 || a.z>box.max.y+12) continue
@@ -144,6 +144,16 @@ test('all generic stations enclose the finished tracks below their canopies',()=
             if(!inside(p,rings[0]) || rings.slice(1).some(hole=>inside(p,hole))) continue
             ray.set(p,new T.Vector3(0,-1,0))
             const deck=ray.intersectObject(mesh)[0]
+            // Line 1 sits over the crossing at San Miguelito. The
+            // lower tracks need a clear underpass, not a second floor.
+            if(ref==='w581769337'&&kind!=='metro1') {
+              assert(!deck,ref+' lower line unexpectedly has a deck')
+              ray.set(p,new T.Vector3(0,1,0))
+              const underside=ray.intersectObject(mesh)[0]
+              assert.ok(underside&&underside.distance>4,ref+' low crossing')
+              under++
+              continue
+            }
             assert.ok(deck,ref+' missing deck '+p.toArray())
             ray.set(p,new T.Vector3(0,1,0))
             const roof=ray.intersectObject(mesh)[0]
@@ -153,7 +163,10 @@ test('all generic stations enclose the finished tracks below their canopies',()=
           }
         }
       }
-      assert.ok(hits>50,ref)
+      // The attached wing shares a roof but has no track inside it.
+      if(ref==='w701608039') assert.equal(hits,0)
+      else assert.ok(hits>50,ref+' through probes '+hits)
+      if(ref==='w581769337') assert.ok(under>0,'missing lower line probes')
       checked.add(ref)
     }
   }

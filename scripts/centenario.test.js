@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import * as T from 'three'
 import {cutTerrain,locate,tunnelRoofs,driveHeight,localRoad} from '../src/centenario.js'
 import {makeTerrain,groundGeometry} from '../src/relief.js'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from '../src/roadway.js'
 
 const read=p=>JSON.parse(readFileSync(p))
 const {centenario:trips,source}=read('routes.json')

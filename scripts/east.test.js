@@ -7,7 +7,7 @@ import {landmarks} from '../src/models.js'
 import {makeTerrain} from '../src/relief.js'
 import {nativePads,prepareMetro,stationPads} from '../src/metro.js'
 import {cutTerrain} from '../src/centenario.js'
-import {buildRoad} from '../models/skyline/centenario.js'
+import {buildRoad} from '../src/roadway.js'
 
 const read=f=>JSON.parse(readFileSync(f))
 const grid=read('public/relief/grid.json'),buffer=readFileSync('public/relief/heights.bin').buffer

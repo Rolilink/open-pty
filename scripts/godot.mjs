@@ -1,0 +1,84 @@
+import {createServer} from 'vite'
+import {chromium} from 'playwright-core'
+import {existsSync,lstatSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import {join} from 'node:path'
+import assert from 'node:assert/strict'
+import {scenes} from './scenes.mjs'
+
+function checkPause() {
+  if(existsSync('.cache/PAUSE')||existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'))
+    throw Error('Paused')
+}
+checkPause()
+const {catalog,files}=scenes()
+const {terrain,cover}=JSON.parse(files.get('credits.json'))
+const notice=[
+  'Map data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright',
+  'Derived data: https://github.com/Rolilink/open-pty. Retain scenes/credits.json.',
+  terrain.credit,terrain.disclaimer,terrain.terms,
+  cover.credit,cover.creator,cover.doi,cover.terms,cover.changes
+].join(' ')
+const keys=['-1_-1','-1_0']
+assert(keys.every(key=>catalog.tiles.some(t=>t.key===key)))
+const sha=b=>createHash('sha256').update(b).digest('hex')
+const contexts=[]
+const server=await createServer({logLevel:'error',
+  optimizeDeps:{include:['three/addons/exporters/GLTFExporter.js']},
+  server:{host:'127.0.0.1',port:0,hmr:false,watch:null}})
+let browser
+try {
+  await server.listen()
+  browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+  const page=await browser.newPage({viewport:{width:960,height:700},reducedMotion:'reduce'})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(server.resolvedUrls.local[0]+'#C1-calidonia-sur')
+  await page.waitForSelector('canvas[data-ready=true]',{timeout:60000})
+  const live=await page.evaluate(async()=>await (await fetch('/scenes/catalog.json')).json())
+  assert.deepEqual(live,JSON.parse(files.get('catalog.json')))
+  for(const key of keys) {
+    checkPause()
+    const src=await page.evaluate(async({key,notice})=>{
+      const {contextFile}=await import('/scripts/godot_context.js')
+      return contextFile(...key.split('_').map(Number),notice)
+    },{key,notice})
+    const bytes=Buffer.from(src,'base64')
+    assert.equal(bytes.toString('ascii',0,4),'glTF')
+    assert.equal(bytes.readUInt32LE(8),bytes.length)
+    const meta=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
+    assert.equal(meta.asset.copyright,notice)
+    assert(meta.nodes.some(n=>n.name==='Terrain')&&meta.images?.every(i=>i.bufferView!=null))
+    const path='context/'+key+'.glb'
+    contexts.push({key,path,sha256:sha(bytes),bytes:bytes.length})
+    files.set(path,bytes)
+    console.log(key,meta.nodes.map(n=>n.name).join(' '),bytes.length,'bytes')
+  }
+  assert.deepEqual(errors,[])
+} finally {
+  await browser?.close()
+  await server.close()
+}
+
+checkPause()
+mkdirSync('.cache',{recursive:true})
+const project=new Map([...files].map(([file,blob])=>['scenes/'+file,blob]))
+project.set('scenes/context.json',JSON.stringify(contexts))
+// Avoid pre-import when opening the project in the editor.
+project.set('scenes/.gdignore','')
+for(const file of ['project.godot','Main.tscn','map.gd','README.md'])
+  project.set(file,readFileSync('examples/godot/'+file))
+
+// Count regular files without following links or pruning existing work.
+function usage(path) {
+  const info=lstatSync(path)
+  if(info.isDirectory())return readdirSync(path).reduce((n,f)=>n+usage(join(path,f)),0)
+  return info.isFile()?info.size:0
+}
+const needed=[...project.values()].reduce((n,blob)=>n+Buffer.byteLength(blob),0)
+if(!lstatSync('.cache').isDirectory()||usage('.cache')+needed>512*1024**2)
+  throw Error('The new sample would exceed the 512 MiB cache limit. Move a previous project out of .cache and retry.')
+const folder=mkdtempSync('.cache/open-pty-godot-')
+for(const dir of ['models','tiles','context'])mkdirSync(join(folder,'scenes',dir),{recursive:true})
+for(const [file,blob] of project)writeFileSync(join(folder,file),blob)
+console.log('Open in Godot 4:',join(folder,'project.godot'))

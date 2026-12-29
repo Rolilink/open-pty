@@ -102,13 +102,17 @@ Lago Miraflores r2314152 has median 15.5 m across 352 points. Alajuela
 r1236001 has median 72.5 m across 9,826. At the two Río Chagres crossings
 the 25.68 and 26.17 m base samples become 26 m in the viewer.
 
-At Miraflores the two lanes each use five illustrative water surfaces.
+In the historical Miraflores model the two lanes each use five illustrative water surfaces.
 From a 5.769 m anchor they descend from 16.82 to 6.40 m with different
 intermediate offsets. Across 37,620 probes the smallest separation from
 the edited terrain was 0.701 m. This check detects ground breaking through
 the water. It gives no operating stages, water depth or freeboard.
 
 ### Crossings from Arraiján
+
+The checks below describe the **historical structural meshes**. Their
+widths, clearances and ground adjustments do not apply to the simplified
+[road continuations in the current viewer](#checkpoint-28).
 
 * **Américas** · `#Z2-west`, `#Z2-east`, `#Z2-channel`. Terrain at the
   west and east joins plus a 0.515 m road lift meets the estimated 36 and
@@ -396,3 +400,28 @@ surfaces beneath pedestrians. The Blender crossing meets the first
 ramp and both mapped crossing nodes, then tapers to the retained park
 path. The road markings and island profile are illustrative. Building heights remain separate from
 elevation. Street mesh spans include grade changes and buried edges.
+
+## Checkpoint 28
+
+The public viewer uses [13 ordinary crossing continuations](public/decks.json).
+The [offline builder](scripts/verified_decks.py) checks the source PBF
+and grid hashes before sampling the centre lines. The deck renderer and
+the driving view share display profiles. All heights are model estimates
+in metres in the local Y-up frame. The filtered 50 m surface uses EGM2008.
+The illustrative sea is fixed at −1.4 m in the web and Godot samples.
+
+- Puente de las Américas joins the west at 36 m, crests at 67 m and
+  meets the east at 29 m. Two mapped walkways follow the profile.
+  The east abutment uses a local transition out to 240 m. The western
+  fill adjusts individual grid nodes to preserve the lower Vía Veracruz
+  corridor. A circular fill there would cover the lower road.
+- Puente Centenario joins the two approaches at 104 m. A shared
+  110.5 m crest uses opposite station order on its two carriageways.
+  Both sections meet the existing Vía Centenario driving route.
+- The other continuations match their approach elevations and use
+  small estimated crowns. The mapped endpoints take precedence over
+  nominal widths or uniform lifts.
+
+The fixed water, smoothed surface, roadway profile and clearance checks
+support visual inspection only. Cables, trusses and structural surveys
+are outside the scope of these meshes. See [source records](SOURCES.md#checkpoint-28).
