@@ -861,3 +861,17 @@ low blocks and the walk to Calle 32 before extending the street.
 A verified façade reference for Daniela and the connection from the
 western park through the parking edge remain useful independent tasks.
 Coordinate work in the zone issue and leave it open for the next block.
+
+## Checkpoint 33
+
+[Atalaya, Element and Calle 32 Este](models/skyline/calle32.md) continue
+[C1](https://github.com/Rolilink/open-pty/issues/18) in Calidonia. Two
+towers have new gallery details. Balboa 32, the two adjoining low buildings
+and the southwest walk add three scenes. Godot stops 31–40 cover the
+frontage. The catalogue has 45 detailed scenes, including 37 within the
+four sample blocks. The 768 base tiles and 12 evidence holds are unchanged.
+
+The photographs identify Atalaya. A closer, openly licensed view would
+help confirm Element, the Calle 32 façade treatments and the sidewalk.
+The western parking connection and the survey of La Exposición remain
+separate tasks. Check the C1 issue for current claims before starting.

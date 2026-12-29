@@ -605,7 +605,7 @@
     "groundM": 6.08,
     "heightM": 118.4,
     "heightBasis": "Model estimate",
-    "modelNote": "37 mapped levels with a seven-level base. Height, crown and galleries estimated. Photo identification inferred.",
+    "modelNote": "37 mapped levels including a seven-level base. Probable photo match. Angular galleries, colours, height and crown are estimates.",
     "coveredParts": [
       "w1583834310",
       "w1583834311"
@@ -620,7 +620,8 @@
       "https://www.openstreetmap.org/way/1583834310/history/1",
       "https://www.openstreetmap.org/way/1583834311/history/1",
       "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
-      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802"
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802",
+      "https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201"
     ]
   },
   {
@@ -637,7 +638,7 @@
     "groundM": 6.08,
     "heightM": 41.6,
     "heightBasis": "Model estimate",
-    "modelNote": "13 mapped levels with a two-level wing. Estimated height, balconies and entrance. Photo identification inferred.",
+    "modelNote": "13 mapped levels and a two-level wing. The 2012 photograph identifies Atalaya. Heights, balcony depths and entrance details are estimates.",
     "replaces": [
       "w352060993"
     ],
@@ -648,7 +649,8 @@
       "https://www.openstreetmap.org/way/1583834306/history/1",
       "https://www.openstreetmap.org/way/1583834307/history/1",
       "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055",
-      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802"
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802",
+      "https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201"
     ],
     "coveredParts": [
       "w1583834306",
@@ -1003,6 +1005,92 @@
       "https://www.openstreetmap.org/way/28878254/history/16",
       "https://www.openstreetmap.org/way/1309931599/history/2",
       "https://www.openstreetmap.org/way/1093272146/history/2"
+    ]
+  },
+  {
+    "id": "balboa32",
+    "name": "Edificio Balboa 32",
+    "native": "models/skyline/balboa32.blend",
+    "export": "models/skyline/balboa32.glb",
+    "generator": "models/skyline/balboa32.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966814649053807,
+    "lon": -79.53414219720462,
+    "x": -1555.175,
+    "z": 352.303,
+    "groundM": 6.08,
+    "heightM": 16,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five mapped levels with a step in the front wall. Height, openings, finishes and entry estimated.",
+    "replaces": [
+      "w1093272143"
+    ],
+    "foundationDepthM": 0.02,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1093272143/history/3",
+      "https://www.openstreetmap.org/way/28878221/history/22",
+      "https://www.openstreetmap.org/way/1583834304/history/1"
+    ]
+  },
+  {
+    "id": "casas32",
+    "name": "Calle 32 Este · Dos edificios bajos",
+    "native": "models/skyline/casas32.blend",
+    "export": "models/skyline/casas32.glb",
+    "generator": "models/skyline/casas32.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966863346624352,
+    "lon": -79.53431140251166,
+    "x": -1573.782,
+    "z": 346.917,
+    "groundM": 6.08,
+    "heightM": 6.4,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two adjoining buildings of two and one mapped levels. Heights, openings, finishes and entries estimated.",
+    "replaces": [
+      "w1093272141",
+      "w1093272142"
+    ],
+    "foundationDepthM": 0.08,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1093272141/history/2",
+      "https://www.openstreetmap.org/way/1093272142/history/2",
+      "https://www.openstreetmap.org/way/28878221/history/22"
+    ]
+  },
+  {
+    "id": "paseo32",
+    "name": "Calle 32 Este · Paseo suroeste",
+    "native": "models/skyline/paseo32.blend",
+    "export": "models/skyline/paseo32.glb",
+    "generator": "models/skyline/paseo32.py",
+    "exportOnlyInSource": [],
+    "lat": 8.966971094293903,
+    "lon": -79.53418607400401,
+    "x": -1560,
+    "z": 335,
+    "groundM": 5.93,
+    "heightM": 3.62444,
+    "heightBasis": "Model estimate",
+    "modelNote": "Paving, slopes, street furniture and three door approaches are estimates. The nearby Mapillary views give context only.",
+    "replaces": [],
+    "terrainFollowing": true,
+    "featureRef": "w28878221 · w1583834304",
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/28878221/history/22",
+      "https://www.openstreetmap.org/way/1583834304/history/1",
+      "https://www.openstreetmap.org/node/14410960486/history/1",
+      "https://www.openstreetmap.org/way/1093272141/history/2",
+      "https://www.openstreetmap.org/way/1093272142/history/2",
+      "https://www.openstreetmap.org/way/1093272143/history/3",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1133897431414147%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H29M30S403.jpg&oldid=1316631934",
+      "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1484397109574722%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H30M26S377.jpg&oldid=1316631774"
     ]
   }
 ]

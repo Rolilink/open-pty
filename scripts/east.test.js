@@ -105,6 +105,9 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           } else if(m.id==='paseotreinta') {
             assert.ok(v.x>=-1615 && v.x<=-1549 && v.z>=389.3 && v.z<=480.9)
             assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.63)
+          } else if(m.id==='paseo32') {
+            assert.ok(v.x>=-1577.92 && v.x<=-1541.81 && v.z>=323.84 && v.z<=346.35)
+            assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.49)
           } else if(m.id==='zonapaga') {
             assert.ok(v.x>=-2162.13 && v.x<=-2131.41 && v.z>=944.26 && v.z<=981.49)
             assert.ok(v.y>=ground(v.x,v.z)-.16 && v.y<=ground(v.x,v.z)+3.08)
@@ -122,7 +125,7 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         } else if(m.foundationDepthM!=null) {
           // Bound the soil contact at every vertex. The area tests
           // check extrema along the perimeter and across terrain facets.
-          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38,bayview:1.35,plazapacifico:.60,h2o:1.30,daniela:.88})[m.id])
+          assert.equal(m.foundationDepthM,({officecenter:.78,sands:.38,bayview:1.35,plazapacifico:.60,h2o:1.30,daniela:.88,balboa32:.02,casas32:.08})[m.id])
           const depth=ground(v.x,v.z)-m.groundM
           assert.ok(depth>=-.001 && depth<=m.foundationDepthM,m.name+' foundation '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())

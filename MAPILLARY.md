@@ -169,3 +169,31 @@ The nearest candidates included panoramas 829709045348824 for H2O and
 462702992787269 for Daniela, both dated 6 January 2024. These are search
 leads only. Neither the subject nor the individual grant was confirmed.
 No Mapillary imagery was used for [this block](SOURCES.md#checkpoint-32).
+
+## Atalaya, Element and Calle 32 Este
+
+On 29 December 2026 at 07:29 UTC the 50 m San Felipe control found
+the known capture among 543 IDs in 18 sequences. The three 85 m searches
+below overlap. Counts are unique within each row. The last two columns
+use the direction screen, including panoramas.
+
+| Target | IDs | Sequences | Candidate IDs | Candidate sequences |
+| --- | ---: | ---: | ---: | ---: |
+| Atalaya · w352060993 | 726 | 53 | 244 | 43 |
+| Element · w352060994 | 683 | 46 | 221 | 37 |
+| Balboa 32 · w1093272143 | 626 | 50 | 151 | 27 |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9666221 -79.5338966 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9664637 -79.5341296 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9668165 -79.5341425 --radius 85 --facing --examples 3
+```
+
+Panoramas 1469575143621486, 756712313036436 and 1189801948702088,
+respectively, date from 6 January 2024. They remain search leads only.
+Neither subject visibility nor individual reuse permission was verified.
+No geometry or finishes come from these candidates.
+
+Two separate [verified captures by edward](SOURCES.md#checkpoint-33)
+give context for neighbourhood street materials and lighting. They
+do not establish the appearance of the three Calle 32 buildings.

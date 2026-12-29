@@ -521,3 +521,28 @@ outer lip of each doorway in the full mesh differ from the estimated
 sill by less than 0.01 m. The [section notes](models/skyline/paseotreinta.md#the-narrow-point-at-daniela)
 describe the clearance over the existing shoulder. Heights and kerb
 dimensions are illustrative.
+
+## Checkpoint 33
+
+The [Calle 32 street model](models/skyline/paseo32.md) follows the
+existing Copernicus-derived relief. It adds no terrain pads or edits.
+Sampling the three outlines at the 50 m triangular grid boundaries and
+interior grid nodes gives the following ranges in project metres above
+EGM2008. Rounding is for verification and carries no survey precision.
+
+| Footprint | Terrain range | Base | Maximum allowed burial | Estimated sill |
+| --- | ---: | ---: | ---: | ---: |
+| Balboa 32 · w1093272143 | 6.080–6.094 | 6.08 | 0.02 | 6.57 |
+| Two levels · w1093272141 | 6.082–6.147 | 6.08 | 0.08 | 6.57 |
+| One level · w1093272142 | 6.081–6.147 | 6.08 | 0.08 | 6.57 |
+
+The sidewalk rises from local terrain at both ends to the estimated door
+levels. Its lowest point is 5.93 m. The underside extends about 0.15 m
+below the ground. Its steepest end taper is about 6.73%. The fitted
+course closes the spaces between entrances. The [regression tests](scripts/calle32.test.js)
+probe each opening and both sides of the paving joint at every detail level.
+These model checks do not establish accessibility or drainage in the field.
+
+The service drive keeps its centreline and 0.38 m display lift. A local
+2.8 m display width prevents the 4 m service default cutting through the
+building. No width or physical setback was surveyed.

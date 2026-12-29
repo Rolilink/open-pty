@@ -14,10 +14,13 @@ gives the complete names.
 | --- | --- | --- | --- | ---: | ---: |
 | [Destiny Tower](destiny.md) | `destiny` | -1442.332, 6.08, 248.826 | 182 m OSM tag | 43 | 4,288 / 7,754 / 14,436 |
 | [Café Boulevard Balboa](boulevard.md) | `boulevard` | -1451.114, 6.08, 276.302 | 3.2 m estimate | 17 | 718 / 1,810 / 5,118 |
-| [P.H. Element](element.md) | `element` | -1553.787, 6.08, 391.123 | 118.4 m estimate | 26 | 4,176 / 8,760 / 16,790 |
-| [Edificio Atalaya](atalaya.md) | `atalaya` | -1528.163, 6.08, 373.594 | 41.6 m estimate | 18 | 1,104 / 3,648 / 4,338 |
+| [P.H. Element](element.md) | `element` | -1553.787, 6.08, 391.123 | 118.4 m estimate | 29 | 4,806 / 9,060 / 17,080 |
+| [Edificio Atalaya](atalaya.md) | `atalaya` | -1528.163, 6.08, 373.594 | 41.6 m estimate | 30 | 3,724 / 6,882 / 12,482 |
 | [Avenida Ecuador · Calidonia](ecuador.md) | `ecuador` | -1460, 5.64988, 211 | 14.89278 m span | 52 | 9,210 / 15,760 / 24,268 |
 | [Avenida Balboa · Ecuador a Calle 31 Este](balboasur.md) | `balboasur` | -1467, 5.25155, 338 | 9.28857 m span | 34 | 3,901 / 5,955 / 11,083 |
+
+Atalaya and Element now use the [Calle 32 evidence and revised galleries](calle32.md).
+The original parcel boundaries and vertical extents remain unchanged.
 
 ## Assembly in Godot and Three.js
 

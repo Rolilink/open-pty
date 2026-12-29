@@ -35,6 +35,16 @@ const VIEWS := [
     ["Daniela · Entrada", Vector3(-1585.4586,8.1255,395.0706), Vector3(-1596.6164,8.38,400.5968), 62.0],
     ["Paseo Treinta · Esquina de Calle 31", Vector3(-1526,39,454), Vector3(-1554.35,6.08,433.86), 46.0],
     ["Paseo Treinta · Acera", Vector3(-1553.4738,7.7135,432.3033), Vector3(-1563.8282,6.36,449.4144), 62.0],
+    ["Atalaya · Avenida Balboa", Vector3(-1474,8.08,357.21), Vector3(-1523.95,26.58,370.23), 55.0],
+    ["Atalaya · Galerías", Vector3(-1504.61,33.08,368.57), Vector3(-1518.79,37.28,370.06), 49.0],
+    ["P.H. Element · Perfil", Vector3(-1467,105,479), Vector3(-1550,66,391), 61.0],
+    ["P.H. Element · Terrazas", Vector3(-1503,61,407), Vector3(-1544,57,395), 51.0],
+    ["Edificio Balboa 32 · Calidonia", Vector3(-1532,33,321), Vector3(-1554.6,14,351), 46.0],
+    ["Balboa 32 · Entrada", Vector3(-1544.7,8.12,331), Vector3(-1554.301,10.47,341.392), 63.0],
+    ["Calle 32 Este · Dos edificios bajos", Vector3(-1559.9,35,316.5), Vector3(-1573,10.2,344.5), 45.0],
+    ["Calle 32 Este · Dos portales", Vector3(-1559.15,8.1209,320.84), Vector3(-1566.3,8.95,334.49), 61.0],
+    ["Calle 32 Este · Paseo suroeste", Vector3(-1544.35,26,315.3), Vector3(-1560.83,6.46,334.81), 48.0],
+    ["Calle 32 Este · Acera", Vector3(-1574.85,8.1224,327.28), Vector3(-1557.6,6.48,336.96), 63.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

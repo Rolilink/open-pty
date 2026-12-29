@@ -203,3 +203,25 @@ All existing roads remain. The roof edge steps back beside Calle 23
 Este to keep clear of the rendered shoulder. The station gate leaves
 the bus lanes visible. A continuous route from the gate to a nearby
 crossing still needs evidence.
+
+## Calle 31 Este · checkpoint 32
+
+See [H2O, Edificio Daniela and the corner](models/skyline/treinta.md).
+
+| Exterior | Street | Subject |
+| --- | --- | --- |
+| `#C1-h2o` | `#street-h2o` | Setback and entrance below the tower |
+| `#C1-daniela` | `#street-daniela` | Courtyard block and estimated door |
+| `#C1-paseotreinta` | `#street-paseotreinta` | Paving from the avenue to the side street |
+
+## Calle 32 Este · checkpoint 33
+
+[Compare the balcony treatments](models/skyline/calle32.md) at
+`#C1-atalaya` and `#C1-element`. Then look behind the avenue at the
+three lower buildings and walk southeast along their estimated entrances.
+
+| Exterior | Street | Subject |
+| --- | --- | --- |
+| `#C1-balboa32` | `#street-balboa32` | Five-level Edificio Balboa 32 |
+| `#C1-casas32` | `#street-casas32` | Two storeys next to one |
+| `#C1-paseo32` | `#street-paseo32` | Southwest sidewalk, planters and doorways |

@@ -757,3 +757,58 @@ These are observations only. No photographic content, traced geometry
 or photographic adaptations are distributed. The street-level details
 and Daniela’s façades are original estimates. [Mapillary metadata](MAPILLARY.md#h2o-and-edificio-daniela)
 identified possible follow-up views. No Mapillary image entered this pass.
+
+## Checkpoint 33
+
+### Calidonia between Calles 31 and 32 Este
+
+The 26 December 2026 [Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
+has SHA-256 `1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55`.
+All five building outlines lie within [Calidonia r11381614 v10](https://www.openstreetmap.org/relation/11381614/history/10).
+The [tower](models/skyline/sur.plan.json), [street building](models/skyline/calle32.plan.json)
+and [pavement](models/skyline/paseo32.plan.json) plans retain the feature
+versions, projected coordinates and levels used here. © [OpenStreetMap
+contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Retain attribution, and make the derived database available on the same terms.
+
+* [Atalaya](models/skyline/atalaya.sources.json) uses w352060993 v5 and
+  w1583834306–07 v1. [Element](models/skyline/element.sources.json) uses
+  w352060994 v4 and w1583834310–11 v1. In each case the two parts cover
+  the parent. The respective totals of 13 and 37 levels already include
+  their lower floors. The 3.2 m floor allowance is an estimate.
+* [Edificio Balboa 32](models/skyline/balboa32.sources.json) has five
+  mapped levels on w1093272143 v3. The [two neighbours](models/skyline/casas32.sources.json)
+  have two and one on w1093272141 and w1093272142 v2. Their appearances
+  are original estimates. No unverified photographs informed them.
+* [The street](models/skyline/paseo32.sources.json) uses Calle 32 Este
+  w28878221 v22, driveways w1583834304–05 v1 and gate n14410960486 v1
+  for alignment and clearance. The [terrain and elevation notes](TERRAIN.md#checkpoint-33)
+  distinguish the mapped axes from the estimated width and grades.
+  The gate is a positional constraint. Access rights are unknown.
+
+### Visual references for Calle 32
+
+[Ayaita’s EdificioAtalaya Panama.JPG](https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201),
+21 July 2012, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/),
+identifies the foreground building by name. Repeated inset panels,
+pale slab edges and open, glazed and planted corners inform Atalaya.
+The colourful gallery edges seen to its left probably belong to Element.
+The geotag falls inside Atalaya’s mapped wing. It cannot calibrate a
+camera or establish dimensions. The two [2017 views by Guillaume Baviere](models/skyline/element.md#observations-and-credits)
+remain useful for skyline context. Dates, authors and file hashes are in
+the tower registers.
+
+Mapillary photographer [edward](https://www.mapillary.com/app/user/edward)
+captured [1133897431414147](https://www.mapillary.com/app/?pKey=1133897431414147&focus=photo)
+and [1484397109574722](https://www.mapillary.com/app/?pKey=1484397109574722&focus=photo)
+on 27 August 2025. The [first](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316631934)
+and [second](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316631774)
+Commons revisions and file hashes confirm the credited copies under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Nearby concrete, yellow kerb sections, short posts and silver lamp
+masts informed the palette. The actual paving, planting and lights on
+Calle 32 remain unverified. See the [candidate search](MAPILLARY.md#atalaya-element-and-calle-32-este).
+
+All photographs were inspected as references only. No pixels, traced
+shapes or photographic adaptations are included. The [block guide](models/skyline/calle32.md)
+identifies the scope of original additions and the separate data terms.
