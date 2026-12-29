@@ -287,5 +287,65 @@
     "suppressedRoads": [],
     "evidenceDate": "2026-12-26",
     "sources": ["https://www.openstreetmap.org/way/384909789/history/4","https://www.openstreetmap.org/node/14284373626/history/1","https://www.openstreetmap.org/way/1568313841/history/1","https://commons.wikimedia.org/w/index.php?title=File:Vista_del_edificio_de_los_Archivos_Nacionales_de_Panam%C3%A1.jpg&oldid=1249001830","https://commons.wikimedia.org/w/index.php?title=File:Archivo_Nacional_de_Panam%C3%A1_02.jpg&oldid=815749818","https://commons.wikimedia.org/w/index.php?title=File:Archivo_Nacional_de_Panam%C3%A1_01.jpg&oldid=815749824"]
+  },
+  {
+    "id": "cintanorte", "name": "Cinta Costera · Canchas de Calidonia",
+    "native": "models/skyline/cintanorte.blend", "export": "models/skyline/cintanorte.glb",
+    "generator": "models/skyline/cintanorte.py", "exportOnlyInSource": [],
+    "lat": 8.971311018887715, "lon": -79.52903907535897, "x": -994, "z": -145,
+    "groundM": -1.58, "heightM": 15.48579, "heightBasis": "Model estimate", "terrainFollowing": true,
+    "featureRef": "w694574408", "modelNote": "three basketball courts, play area and pedestrian bridge",
+    "replaces": ["w146659771"],
+    "suppressedRoads": [300746725,300746742,300746733,695250580,695250582,695250581,695250579,695250578,695250583,695250584,695250577,695250590],
+    "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/694574408/history/5","https://www.openstreetmap.org/way/146659771/history/3","https://www.openstreetmap.org/way/300746725/history/1","https://www.openstreetmap.org/way/300746742/history/2","https://www.openstreetmap.org/way/300746733/history/1","https://commons.wikimedia.org/w/index.php?title=File:CintaCostera_Pma.jpg&oldid=1152921312"]
+  },
+  {
+    "id": "cintabalboa", "name": "Cinta Costera · Balboa y Fuente Anayansi",
+    "native": "models/skyline/cintabalboa.blend", "export": "models/skyline/cintabalboa.glb",
+    "generator": "models/skyline/cintabalboa.py", "exportOnlyInSource": [],
+    "lat": 8.967857162231807, "lon": -79.53136704647757, "x": -1250, "z": 237,
+    "groundM": -1.58, "heightM": 14.56, "heightBasis": "Model estimate", "terrainFollowing": true,
+    "featureRef": "n6532623165", "modelNote": "Balboa monument, Fuente Anayansi and pedestrian bridge",
+    "replaces": ["w146809910","w146807908"],
+    "suppressedRoads": [300746730,300746741,300746734,300746758,300746746,300746740,695702196,695668862,695702199,300746726,695702203,695702197,300746735,300746731,695702198,300746750,300746736,300746737,695705852,695705853,695705851,562871138,562871158,562871149,552159023,552159022,552159020,552159021,564165744,552159024,562871141,562871147,695710411,300746753,562871145,300746754,300746764,695229777],
+    "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/node/6532623165/history/1","https://www.openstreetmap.org/way/146809910/history/7","https://www.openstreetmap.org/way/146807908/history/5","https://www.openstreetmap.org/way/300746730/history/2","https://www.openstreetmap.org/way/300746741/history/1","https://www.openstreetmap.org/way/300746734/history/5","https://www.openstreetmap.org/way/562871154/history/2","https://commons.wikimedia.org/w/index.php?title=File:Monumento_a_Vasco_N%C3%BA%C3%B1ez_de_Balboa..jpg&oldid=1230466484"]
+  },
+  {
+    "id": "cintapaseo", "name": "Cinta Costera · Paseo de la bahía",
+    "native": "models/skyline/cintapaseo.blend", "export": "models/skyline/cintapaseo.glb",
+    "generator": "models/skyline/cintapaseo.py", "exportOnlyInSource": [],
+    "lat": 8.964674550863013, "lon": -79.53362226849873, "x": -1498, "z": 589,
+    "groundM": -1.58, "heightM": 14.29066, "heightBasis": "Model estimate", "terrainFollowing": true,
+    "featureRef": "w694574401", "modelNote": "bay walk, cycleway and pedestrian bridge",
+    "replaces": [],
+    "suppressedRoads": [300746761,264349670,264349666,300746739,300746743,300746757,264349671,694574403],
+    "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/694574401/history/4","https://www.openstreetmap.org/way/300746761/history/4","https://www.openstreetmap.org/way/264349670/history/3","https://www.openstreetmap.org/way/264349666/history/5","https://commons.wikimedia.org/w/index.php?title=File:CintaCostera_AvBalboa.jpg&oldid=1152929719"]
+  },
+  {
+    "id": "cintasur", "name": "Cinta Costera · Canchas del sur",
+    "native": "models/skyline/cintasur.blend", "export": "models/skyline/cintasur.glb",
+    "generator": "models/skyline/cintasur.py", "exportOnlyInSource": [],
+    "lat": 8.961654686666487, "lon": -79.53521365500559, "x": -1673, "z": 923,
+    "groundM": -0.03564, "heightM": 14.17148, "heightBasis": "Model estimate", "terrainFollowing": true,
+    "featureRef": "w300746718", "modelNote": "two tennis courts, basketball, gazebo and two-storey sports centre",
+    "replaces": ["w300746718","w695054643"],
+    "suppressedRoads": [300746723,300746756,300746759,695054650,695054647,695054649,695054648,696151092,696151094,700153265,700153268,700153264,700153266,487823860,700153267,487823855,695502390,1588373272],
+    "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/way/300746718/history/6","https://www.openstreetmap.org/way/695054643/history/2","https://www.openstreetmap.org/way/300746723/history/2","https://www.openstreetmap.org/way/300746756/history/1","https://www.openstreetmap.org/way/300746759/history/4","https://www.openstreetmap.org/way/695054646/history/3","https://commons.wikimedia.org/w/index.php?title=File:CintaCostera_Pma.jpg&oldid=1152921312"]
+  },
+  {
+    "id": "cintamirador", "name": "Cinta Costera · Mirador del Pacífico",
+    "native": "models/skyline/cintamirador.blend", "export": "models/skyline/cintamirador.glb",
+    "generator": "models/skyline/cintamirador.py", "exportOnlyInSource": [],
+    "lat": 8.961401524398514, "lon": -79.53436794674765, "x": -1580, "z": 951,
+    "groundM": -1.58, "heightM": 12.65537, "heightBasis": "Model estimate", "terrainFollowing": true,
+    "featureRef": "n14443533404", "modelNote": "cycle loop, play area and terrace overlooking the bay",
+    "replaces": [],
+    "suppressedRoads": [314352673,583575374,583575373,695502392,487823850,487823847,695502391,695054641,695054642,1588385500,1588385499,695054639,695054638,695054637,695054640],
+    "evidenceDate": "2026-12-26",
+    "sources": ["https://www.openstreetmap.org/node/14443533404/history/1","https://www.openstreetmap.org/way/314352673/history/18","https://www.openstreetmap.org/way/583575374/history/4","https://www.openstreetmap.org/way/583575372/history/2","https://commons.wikimedia.org/w/index.php?title=File:Cinta_Costera_de_Panam%C3%A1.jpg&oldid=861160029"]
   }
 ]

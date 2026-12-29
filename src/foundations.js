@@ -1,3 +1,5 @@
+import park from '../models/skyline/cinta.grades.json' with {type:'json'}
+
 // Ground control in project metres. The building sites require
 // narrower transitions than the regional grid can represent.
 const cos=.7460553253, sin=.6658839626
@@ -39,10 +41,29 @@ function outside(x,z,ring) {
   return inside?0:d
 }
 
+// Level the courts, basin and pavilions on the waterfront. Express
+// each taper as odds against the original height. A single taper gives
+// exactly smoothstep. When tapers overlap, the weight of a level apron
+// approaches one continuously as the distance to its edge tends to zero.
+function parkGrade(x,z,y) {
+  let total=1,height=y
+  for(const {cell:[a,b,c,d],ring,margin,taper,grade} of park.pads) {
+    if(x<a || x>c || z<b || z>d) continue
+    const raw=smooth((outside(x,z,ring)-margin)/taper)
+    if(!raw) return grade
+    const weight=(1-raw)/raw
+    total+=weight
+    height+=grade*weight
+  }
+  return height/total
+}
+
 // Whole 50 m cells. End the blend inside these bounds and preserve
 // the original heights at every fine-to-coarse transition.
 export function foundationCell(x,z) {
-  return (x>=-2100&&x< -1750&&z>=0&&z<350) ||
+  return (x>=-1800 && x< -850 && z>=-300 && z<1050 &&
+          park.pads.some(({cell:[a,b,c,d]})=>x>=a&&x<c&&z>=b&&z<d)) ||
+         (x>=-2100&&x< -1750&&z>=0&&z<350) ||
          (x>=-850&&x< -650&&z>=-650&&z< -450) ||
          (x>=-7900&&x< -7750&&z>=-3050&&z< -2950) ||
          (x>=3800&&x<3850&&z>=-4100&&z< -4000) ||
@@ -50,6 +71,8 @@ export function foundationCell(x,z) {
          (x>=-10450&&x< -9900&&z>=-5450&&z< -4900)
 }
 export function foundation(x,z,y) {
+  if(x>=-1800 && x<=-850 && z>=-300 && z<=1050)
+    y=parkGrade(x,z,y)
   if(x>=-2100&&x<=-1750&&z>=0&&z<=350) {
     // The footprints are over 27 m apart. Keep both 8 m aprons level
     // even where the two 72 m transition zones overlap across the street.

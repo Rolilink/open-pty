@@ -321,3 +321,38 @@ a separate 3% regression limit for rise along the road.
 
 These are visual regression checks. They do not describe current road
 conditions.
+
+### 25 · Cinta Costera park in Calidonia
+
+Ten [local grade controls](models/skyline/cinta.grades.json) sit in
+tiles `-1_-1` and `-1_0`. Estimated ground levels range from 1.82 to
+3.78 m EGM2008. The source remains the processed Copernicus WorldDEM-30
+surface at the horizontal and vertical references above. Individual
+court and pavilion aprons taper into the existing surface. The fine
+grid has 5 m spacing. The 50 m height file and the coastline are
+unchanged.
+
+The pre-change suite passed 258 tests. To isolate the foundation change,
+we compared the previous and current terrain functions at the same grid
+coordinates using the same height file and native pads, with no extra
+road cuts. The reference commit was `3a8004b`. Across 1,514,481 samples
+at 50 m spacing, 34 heights changed by more than 0.00000001 m and 71
+cells switched to finer spacing. The largest change was 2.333 m or less.
+The canal, both canal bridge approaches, the lock steps, Gatún, Río
+Chagres, Cerro Azul, Panamá Norte and San Miguelito lie outside the
+changed controls. Heights and spacing outside those controls were
+identical at every regional sample.
+
+We also checked the two affected tiles and a 100 m margin on all sides
+at 5 m spacing. Of 370,881 heights, 3,266 differed by more than the
+same threshold, all inside the controls. At 2,805 positions spaced 5 m
+apart along the shared seam and outer tile edges, each pair of samples
+0.1 mm either side of the edge differed by less than 0.014 mm. This
+tests numerical continuity, not physical survey accuracy.
+
+[Export checks](scripts/east.test.js) limit the submerged breakwater to
+a narrow strip beside w834011716. Only that apron may extend to −1.58 m,
+0.18 m below the illustrated ocean level. [Path and bridge checks](scripts/cinta.test.js)
+use the edited terrain. The [scene guide](models/skyline/cinta.md) records
+the four crossing heights, ramp grades and minimum clearance above the
+modeled pavement and markings.

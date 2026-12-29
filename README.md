@@ -23,6 +23,12 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Cinta Costera park** opens at `/#C1-cinta-calidonia`. Walk the promenade
+with `/#street-cinta-paseo`, see the monument at `/#street-cinta-balboa`,
+or visit `/#C1-cinta-fuente` and `/#street-cinta-mirador`.
+[The five park sections](models/skyline/cinta.md) have separate Blender
+scenes and GLBs, shared terrain and estimated planting and finishes.
+
 **Calidonia** opens with `/#C1-calidonia`. Inspect the [Archivo Nacional](models/skyline/archivo.md)
 from above with `/#C1-archivo` and at the gate with `/#street-archivo`.
 Visit the [Lotería Nacional](models/skyline/loteria.md) from above at
@@ -254,7 +260,8 @@ The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,
 `public/north.json`, `public/north/`, `public/west.json`, `public/east.json`, `east.json`,
-`models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`, `models/lake.json`,
+`models/native.json`, `models/parts.json`, `models/skyline/urraca.plan.json`,
+`models/skyline/cinta.plan.json`, `models/skyline/cinta.grades.json`, `models/lake.json`,
 `src/samaria.json`, `routes.json`, `inspections.json` and the OSM-derived landmark survey coordinates.
 Keep the attribution
 visible and the database available under the same licence when sharing.

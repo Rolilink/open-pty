@@ -712,3 +712,34 @@ and an estimated total height of 16.42 m. See [the source register](SOURCES.md#c
 The rear elevations, roofs and shopfront details are estimates. Most other streets in
 Calidonia still need individual inspection. The seafront park and its
 connections to the promenade need a separate pass.
+
+### 25 · Calidonia waterfront park
+
+[Five independent scenes](models/skyline/cinta.md) follow the Calidonia
+section of the Cinta Costera. The crossing connections, waterfront park
+and Mirador loop complement the civic block. This brings the registry to
+34 native Blender scenes and the viewer to 70 total landmarks, including
+historical assets. The existing evidence holds are unchanged. Public
+renders for this checkpoint show approved sites and ordinary OSM masses.
+
+| Camera | Main feature |
+| --- | --- |
+| `#C1-cinta-calidonia` | Cinta Costera · Calidonia |
+| `#C1-cintanorte` | Calidonia · Canchas del norte |
+| `#street-cinta-cancha` | Canchas · Paseo peatonal |
+| `#C1-cinta-monumento` | Monumento a Vasco Núñez de Balboa |
+| `#street-cinta-balboa` | Balboa · Plaza |
+| `#C1-cinta-fuente` | Fuente Anayansi · Parque |
+| `#street-cinta-fuente` | Fuente Anayansi · Estanque |
+| `#C1-cintapaseo` | Cinta Costera · Pasarela |
+| `#street-cinta-paseo` | Paseo de la bahía |
+| `#C1-cintasur` | Centro Atheyna Bylon · Canchas |
+| `#C1-cinta-atheyna` | Centro de Entrenamiento Atheyna Bylon |
+| `#C1-cintamirador` | Mirador del Pacífico |
+| `#street-cinta-mirador` | Mirador · Bahía de Panamá |
+
+The promenade retains access to Bella Vista. The waterfront park pass
+does not cover the entire coast, yacht marina, all Calidonia buildings
+or every named tower facing Avenida Balboa. The park fittings, grade
+transitions and planting infill are estimated. See
+[the 25th source checkpoint](SOURCES.md#checkpoint-25).

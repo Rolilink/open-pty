@@ -9,6 +9,13 @@ const list=JSON.parse(await readFile('inspections.json','utf8'))
 const registry=JSON.parse(await readFile('models/native.json','utf8'))
 const landmarkCount=40+registry.filter(s=>!s.supersedes).length
 const cards={
+  'C1-cintanorte':[.5,/Calidonia.*Estimated grades.*w694574408/],
+  'C1-cinta-monumento':[.5,/Balboa.*Fuente Anayansi.*n6532623165/],
+  'street-cinta-balboa':[.5,/Balboa.*Fuente Anayansi.*n6532623165/],
+  'C1-cinta-fuente':[.5,/Fuente Anayansi.*n6532623165/],
+  'C1-cintapaseo':[.5,/Paseo de la bahía.*w694574401/],
+  'C1-cinta-atheyna':[.5,/Canchas del sur.*w300746718/],
+  'C1-cintamirador':[.5,/Mirador del Pacífico.*n14443533404/],
   'C1-archivo':[.5,/Archivo Nacional.*16 m.*Model estimate.*w384909789/],
   'street-loteria':[.5,/Lotería Nacional.*90 m.*w157402109/],
   'street-archivo':[.5,/Archivo Nacional.*16 m.*Model estimate.*w384909789/],
@@ -47,6 +54,7 @@ try {
     const viewport=mobile ? {width:390,height:844}:{width:1280,height:800}
     const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'})
     const errors=[]
+    let checkedMenu=false
     page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)})
     page.on('console',e=>{if(e.type()==='error') errors.push(e.text())})
     const base=process.env.PTY_URL || 'http://127.0.0.1:4178/'
@@ -67,6 +75,14 @@ try {
       assert.equal(await page.locator('canvas').evaluate(c=>c.clientWidth),viewport.width)
       const status=await page.locator('#status').textContent()
       assert.ok(status.includes('landmarks') && !status.includes('Explore'))
+      if(!checkedMenu) {
+        const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
+        assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
+        assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
+        checkedMenu=true
+      }
+      if(id==='C1-cinta')assert.ok(status.startsWith('Cinta Costera · Paitilla'))
+      if(id==='C1-cinta-calidonia')assert.ok(status.startsWith('Cinta Costera · Calidonia'))
       if(/^N[234](?:-|$)/.test(id)) {
         const credit=page.locator('#coverage')
         assert.ok(await credit.isVisible())
@@ -81,8 +97,20 @@ try {
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
       const civic=id.match(/^(?:street|C1)-(archivo|loteria)$/)
-      if(civic) {
-        const index=registry.findIndex(s=>s.id===civic[1])
+      const park={
+        'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
+        'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',
+        'C1-cinta-fuente':'cintabalboa','street-cinta-fuente':'cintabalboa',
+        'C1-cintapaseo':'cintapaseo','street-cinta-paseo':'cintapaseo',
+        'C1-cintasur':'cintasur','C1-cinta-atheyna':'cintasur',
+        'C1-cintamirador':'cintamirador','street-cinta-mirador':'cintamirador'
+      }[id]
+      if((civic||park)&&id.startsWith('street-')){
+        const height=Number(await page.locator('canvas').getAttribute('data-eye-above-ground'))
+        assert.ok(Math.abs(height-2.04)<.01,id+' camera height above estimated ground '+height)
+      }
+      if(civic||park) {
+        const index=registry.findIndex(s=>s.id===(park??civic[1]))
         const levels=await page.locator('canvas').getAttribute('data-levels')
         assert.equal(levels.split(',')[index],'near',id+' should show the full Blender export')
         const credit=await page.locator('footer a').boundingBox()

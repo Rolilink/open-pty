@@ -19,6 +19,22 @@ const layers=read('public/corridors.json')
 prepareMetro(layers,ground)
 const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2'||kind==='metro1')
 const sites=nativeSites()
+const park=read('models/skyline/cinta.plan.json')
+const strip=new Set(park.areas.map(m=>m.id))
+// Outside the clipped land mesh the raw DEM still returns a land height.
+// Allow only the protective apron on w834011716 to run down to the sea.
+// Its lower edge must stop within 18 cm below the water plane at -1.4 m.
+function coastalApron(m,{x,y,z}) {
+  if(y< -1.581 || !park.areas.find(a=>a.id===m.id)?.shore) return false
+  const p=park.features.w834011716.p
+  for(let i=1;i<p.length;i++) {
+    const [u,v]=p[i-1],dx=p[i][0]-u,dz=p[i][1]-v
+    if(Math.abs(x-u)>Math.abs(dx)+3.2 || Math.abs(z-v)>Math.abs(dz)+3.2) continue
+    const t=Math.min(1,Math.max(0,((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz)))
+    if(Math.hypot(x-u-t*dx,z-v-t*dz)<=3.2) return true
+  }
+  return false
+}
 for(const m of sites) {
   const bytes=readFileSync(m.url)
   m.object=await loadSite(m,bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength))
@@ -81,8 +97,8 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         if(m.terrainFollowing) {
           // This asset has a local origin below a sloped park. Footings may
           // enter soil. Individual contact and headroom checks use the GLB.
-          assert.equal(m.id,'urraca')
-          assert.ok(v.y>=ground(v.x,v.z)-.65,m.name+' buried '+v.toArray())
+          assert.ok(m.id==='urraca'||strip.has(m.id))
+          assert.ok(v.y>=ground(v.x,v.z)-.65 || coastalApron(m,v),m.name+' buried '+v.toArray())
         } else if(!m.bridge) assert.ok(Math.abs(ground(v.x,v.z)-m.groundM)<.01,m.name+' pad '+v.toArray())
       }
     })

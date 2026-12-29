@@ -1,6 +1,9 @@
 """Bake lighter landmark silhouettes directly from the editable Blender collections."""
+import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
+import sys
 import bpy
 
 
@@ -51,15 +54,51 @@ def write(path,data):
     print(path,path.stat().st_size)
 
 
+# Bake only source-checked sites. Keep older quarantined geometry frozen
+# and allow one independent neighborhood to round-trip without opening
+# any other .blend files. Blender's own CLI ends at the -- separator.
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--only',nargs='+',metavar='ID',help='refresh the listed sites only')
+args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else sys.argv[1:]
+if Path(sys.argv[0]).stem.lower()=='blender' and '--' not in sys.argv:
+    args=[]
+only=parser.parse_args(args).only
+sites=json.loads(Path('models/native.json').read_text())
+held=json.loads(Path('models/held.json').read_text())
+allowed={s['id'] for s in sites if s['native'] not in held}
+selected=set(only or allowed)
+if selected-allowed:
+    parser.error('Unknown or held sites: '+', '.join(sorted(selected-allowed)))
+for site in sites:
+    if site['id'] in selected and not Path(site['native']).with_suffix('.sources.json').is_file():
+        parser.error('Missing source register: '+site['id'])
+
+cache=Path('models/far.json')
+far=json.loads(cache.read_text()) if cache.exists() else {}
+missing={s['id'] for s in sites}-selected-set(far)
+if missing:
+    parser.error('Restore the registered silhouettes for: '+', '.join(sorted(missing)))
+# Complete every bake before publishing any result. A pause, Blender
+# failure or disk error during the batch leaves the existing set in place.
 bpy.ops.wm.read_factory_settings(use_empty=True)
-far={}
-for site in json.loads(Path('models/native.json').read_text()):
+with TemporaryDirectory(prefix='.lod-', dir='.') as directory:
+    staged = {}
+    for site in sites:
+        if site['id'] not in selected:
+            continue
+        if Path('.cache/PAUSE').exists():
+            raise SystemExit('Paused')
+        bpy.ops.wm.open_mainfile(filepath=str(Path(site['native']).resolve()),load_ui=False,use_scripts=False)
+        name=site['id']
+        mid=bake(name,False)
+        far[name]=bake(name,True)
+        print(name,'triangles',len(far[name][2])//4,len(mid[2])//4)
+        target=Path('public')/(name+'-mid.json')
+        staged[target]=Path(directory)/target.name
+        write(staged[target],mid)
+    staged[cache]=Path(directory)/cache.name
+    write(staged[cache],far)
     if Path('.cache/PAUSE').exists():
         raise SystemExit('Paused')
-    bpy.ops.wm.open_mainfile(filepath=str(Path(site['native']).resolve()),load_ui=False,use_scripts=False)
-    name=site['id']
-    mid=bake(name,False)
-    far[name]=bake(name,True)
-    print(name,'triangles',len(far[name][2])//4,len(mid[2])//4)
-    write(Path('public')/(name+'-mid.json'),mid)
-write(Path('models/far.json'),far)
+    for target,source in staged.items():
+        source.replace(target)

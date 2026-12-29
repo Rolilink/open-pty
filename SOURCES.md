@@ -313,3 +313,72 @@ photograph, tracing or external texture is embedded.
 Retain author credit and notices, link the license and identify changes on
 reuse. Share adaptations of the photographs under their respective license
 or a compatible one. Historical holds remain unchanged.
+
+## Checkpoint 25
+
+The [Calidonia waterfront](models/skyline/cinta.md) covers five park scenes.
+Map, road marks, footprint controls and path selection derive from the
+26 December 2026 Geofabrik snapshot credited above. See
+[the plan](models/skyline/cinta.plan.json) and
+[the grade controls](models/skyline/cinta.grades.json).
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Attribute produced works. Release publicly used derivative databases with
+the required source or qualifying changes under the same terms. Continue
+to carry the modified Copernicus WorldDEM-30 credit and disclaimer in the
+elevation and media layers. No new elevation product was introduced.
+
+The five individual registers link each original revision and record file
+hashes, upload dates, authorship checks, observations and reuse obligations.
+The images supplied visual evidence only. All geometry, including the
+abstract emblem, paving, jets, equipment and planting, was built in Blender.
+No photo is included, traced, sampled for a texture or redistributed.
+
+- [Northern courts](models/skyline/cintanorte.sources.json)
+- [Balboa and Anayansi](models/skyline/cintabalboa.sources.json)
+- [Paseo](models/skyline/cintapaseo.sources.json)
+- [Southern sports grounds](models/skyline/cintasur.sources.json)
+- [Mirador](models/skyline/cintamirador.sources.json)
+
+### Visual references for the waterfront
+
+The following Wikimedia Commons authors declare their own work under
+[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+- Ayaita, [CintaCostera Pma.jpg](https://commons.wikimedia.org/w/index.php?title=File:CintaCostera_Pma.jpg&oldid=1152921312) and
+  [CintaCostera AvBalboa.jpg](https://commons.wikimedia.org/w/index.php?title=File:CintaCostera_AvBalboa.jpg&oldid=1152929719), 2012. The views informed the pavilion roof type,
+  pale coping and angular grey sea defences.
+- Ayaita, [FuenteRoja CintaCosteraPanama.JPG](https://commons.wikimedia.org/w/index.php?title=File:FuenteRoja_CintaCosteraPanama.JPG&oldid=1262555362) and
+  [FuenteRoja CintaCosteraPANAMA.jpg](https://commons.wikimedia.org/w/index.php?title=File:FuenteRoja_CintaCosteraPANAMA.jpg&oldid=1152933895), 2012. Dark pool edges, a pale cap and several forms
+  of fountain jet. The exact basin and present operation remain uncertain.
+- Joseph vasquez alen, [Monumento a Vasco Núñez de Balboa..jpg](https://commons.wikimedia.org/w/index.php?title=File:Monumento_a_Vasco_N%C3%BA%C3%B1ez_de_Balboa..jpg&oldid=1230466484), 2013, and
+  Kiwanils, [BALBOA DIRIGIENDO EL TRAFICO.JPG](https://commons.wikimedia.org/w/index.php?title=File:BALBOA_DIRIGIENDO_EL_TRAFICO.JPG&oldid=1224119545), 2012. The views informed the plinth,
+  supports, globe and dark upper silhouette of the Balboa monument.
+
+The following views are under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+- JAVR2020, [Cinta Costera de Panamá.jpg](https://commons.wikimedia.org/w/index.php?title=File:Cinta_Costera_de_Panam%C3%A1.jpg&oldid=861160029), 2018, and
+  ProtoplasmaKid, [Avenida Balboa y Cinta Costera.jpg](https://commons.wikimedia.org/w/index.php?title=File:Avenida_Balboa_y_Cinta_Costera.jpg&oldid=808999916), 2018.
+  Crossed rails, coin viewers and lamp arms are local types. Locations and
+  equipment on the model terrace are illustrative.
+- [edward](https://www.mapillary.com/app/user/edward), Mapillary,
+  [1135215668497200](https://www.mapillary.com/app/?pKey=1135215668497200&focus=photo) and
+  [2327596897688989](https://www.mapillary.com/app/?pKey=2327596897688989&focus=photo), 27 August 2025.
+  Streetside canopy, curb context and branched lamp outlines only.
+  See the pinned Commons revisions for
+  [the first capture](https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(1135215668497200%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H27M58S365.jpg&oldid=1316635855) and
+  [the second](https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(2327596897688989%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H28M42S370.jpg&oldid=1263954515). The source capture, author,
+  image key and license were matched to structured data for each file and
+  checked against the [Mapillary terms](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data).
+  No live service, credentials or user photos are needed to use the park.
+
+Retain the author notices, source and license links, identify changes
+and use the applicable share-alike terms for adaptations of any photo.
+Historical evidence holds continue. The PR renders substitute ordinary
+OpenStreetMap masses at the affected locations. Their captions use
+[Inter 4.1](https://github.com/rsms/inter/releases/tag/v4.1),
+© 2016 The Inter Project Authors, [SIL OFL 1.1](https://github.com/rsms/inter/blob/v4.1/LICENSE.txt).
+The verified archive has SHA-256
+`9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e`.
+The exported pictures and film contain no bundled fonts.
