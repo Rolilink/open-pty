@@ -128,6 +128,12 @@ npm run build
 
 ### Split the work once
 
+[Choose tools by task](../../../CONTRIBUTING.md#choose-tools-by-task).
+Use scripts for repeatable checks. Use a midrange reviewer for evidence
+and reserve high effort for landmarks, render direction and independent
+visual review. A person can fill any role. No model provider, local
+accelerator or parallel workers are required for a block brief.
+
 For a block with an existing audit, prepare a shared brief with the
 [one-shot harness](../../../MAPILLARY.md#keep-one-block-in-scope). Use
 `--near` for new sites. Review the full list of unmatched footprints.

@@ -59,6 +59,51 @@ alone cannot verify an image. Keep reference media and credentials private.
 The [decision table](.agents/skills/map-open-pty/SKILL.md#2-clear-each-input-before-using-it)
 explains attribution, holds and what the checker supports.
 
+### Choose tools by task
+
+You can work alone, use a coding assistant such as Claude Code or Codex,
+or divide the work among people and short-lived agents. The
+[block harness](MAPILLARY.md#keep-one-block-in-scope) runs without a
+model account or a GPU. Blender and the viewer have their own requirements.
+Only live Mapillary screening needs the optional client setup.
+
+| Task | Suggested capability | Return |
+| --- | --- | --- |
+| Coordinate one area | One person or one continuing session | Issue, worktree, owners and accepted changes |
+| Gather open sources | Lightweight search or manual research | Original links, dates, candidate facts and gaps |
+| Review evidence independently | Midrange reasoning or a source reviewer | Creator, exact licence, obligations and a supported fact or hold for each claim |
+| Build repeatable features | Midrange coding or an experienced contributor | Small edits to approved generators for roads, trees and ordinary buildings |
+| Model a landmark or plan renders | Strong visual and coding ability, high effort | Editable scene, generator, GLB and camera choices. Blender renders the views |
+| Review geometry independently | Strong visual judgment, high effort | Check scale, terrain contact, skyline, street views and engine parity |
+| Run checks and build | Scripts | Focused results during edits, then a full check and build on the final tree |
+
+For example, Sonnet, Sol, Luna or Terra can handle evidence review.
+Prefer Astra or Opus for difficult 3D work, render direction and visual
+review when available. Equivalent tools or a qualified person can fill
+the same roles. Local inference is optional. A single computer can run
+one job at a time.
+
+Only the coordinator needs continuity. Hand each worker a small task,
+its inputs, allowed files and a stopping point. Keep evidence and visual
+reviews separate from authoring. If you need an independent reviewer,
+flag that in the PR and leave the review open.
+
+Try one existing block without an agent, network access or optional
+Python packages. Run from the repository root with Python 3.12.
+
+```sh
+python3 scripts/map_harness.py brief --block perejil
+python3 scripts/map_harness.py brief --block perejil --only bellavista
+```
+
+The first command lists the block's matched sites and unmatched footprints.
+The second returns just the P.H. Bella Vista target. To test the offline
+handoff, run `python3 scripts/test_map_harness_cli.py`.
+After installing Node
+dependencies, run `python3 scripts/map_harness.py quick perejil`.
+See the [mapping skill](.agents/skills/map-open-pty/SKILL.md#split-the-work-once)
+for the final checks.
+
 ### Your own work
 
 In the PR and the relevant site notes or source file, identify the author,

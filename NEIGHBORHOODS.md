@@ -79,7 +79,7 @@ Each bridge needs a dedicated model, verified deck profile and bank connections.
 - Record source date, actual footprint or tile IDs, roads, building counts, landmark IDs, measured versus inferred heights, and missing data. Reuse features across borders.
 - Compare at least one overview and two street viewpoints per package with available open references. Record viewpoint coordinates and source links. Identify unobserved streets and uncertain geometry explicitly. Keep credentials, raw reference imagery and temporary captures out of Git.
 - Test desktop and phone-size views, navigation, seams, scale, asset size and geometry. Record physical-device testing separately.
-- Opus reviews location, provenance and attribution. Fable reviews shape, silhouette and rendering. Fix issues and repeat affected checks. Mark stages separately as planned, generated, modeled, reviewed and published, with commit and outstanding limitations.
+- Arrange [independent reviews by task](CONTRIBUTING.md#choose-tools-by-task). Check location, evidence, licences and attribution in one pass. Check geometry, silhouette and rendering in another. Fix issues and repeat affected checks. Record planned, generated, modeled, reviewed and published stages separately, with the commit and outstanding limitations.
 - Keep Open PTY independent. Prepare any OpenCities export separately.
 
 ## Geographic references
