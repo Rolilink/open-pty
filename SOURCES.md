@@ -281,3 +281,35 @@ The lane painting uses the three-lane tags on Avenida Balboa ways
 w697805214 v13, w1124504382 v4, w1227045733 v5, w1262198713 v4,
 w1318180629 v4, w1327549851 v2 and w1329449551 v1, and the two-lane
 link w146688137 v4. Widths and paint spacing are illustrative.
+
+## Checkpoint 24
+
+Calidonia uses the same verified Geofabrik Panama extract of 26 December
+2026. The [archive register](models/skyline/archivo.sources.json) and
+[Lotería register](models/skyline/loteria.sources.json) identify the
+individual OSM versions and original photograph hashes. © OpenStreetMap
+contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+Avenida Perú w1587007436 v1 has two one-way asphalt lanes. Calle 31 Este
+w380227012 v15 and Calle 32 Este w28878221 v22 are one-way asphalt streets.
+Widths, paint, verges and shopfronts are illustrative.
+
+The following Wikimedia Commons photographers declare their own work.
+The models use original geometry based on visual observations. No
+photograph, tracing or external texture is embedded.
+
+- Pierre Garrido, [Vista del edificio de los Archivos Nacionales de Panamá](https://commons.wikimedia.org/w/index.php?title=File:Vista_del_edificio_de_los_Archivos_Nacionales_de_Panam%C3%A1.jpg&oldid=1249001830), 2016.
+  The central portico, fence, palm rows and an earlier crossing near the
+  gate are visible. Its current location and condition are unconfirmed.
+- Randy Navarro B., [Archivo Nacional de Panamá 02](https://commons.wikimedia.org/w/index.php?title=File:Archivo_Nacional_de_Panam%C3%A1_02.jpg&oldid=815749818)
+  and [Archivo Nacional de Panamá 01](https://commons.wikimedia.org/w/index.php?title=File:Archivo_Nacional_de_Panam%C3%A1_01.jpg&oldid=815749824), 2017.
+  The end wall, column relief and wing proportions informed the model.
+  These three archive views use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Ayaita, [EdificioLoteriaPanama.JPG](https://commons.wikimedia.org/w/index.php?title=File:EdificioLoteriaPanama.JPG&oldid=1223640548),
+  and ADelBarrioB, [Edificio la Loteria Panamá 2.jpg](https://commons.wikimedia.org/w/index.php?title=File:Edificio_la_Loteria_Panam%C3%A1_2.jpg&oldid=1282761714),
+  2012. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+  The views show the blue crown, recessed ribbons of glazing, projecting
+  pale shades and a blue podium with shop awnings.
+
+Retain author credit and notices, link the license and identify changes on
+reuse. Share adaptations of the photographs under their respective license
+or a compatible one. Historical holds remain unchanged.

@@ -289,3 +289,35 @@ viewport. The latter rose by 6,164 triangles after the two road fixes.
 The largest single CPU submission sample in the final captures was
 13.6 ms on desktop. These captures use Chrome emulation and do not
 measure sustained frame rate or physical phone performance.
+
+### 24 · Avenida Perú
+
+The two footprints share a local correction to the processed Copernicus
+surface model. The unadjusted archive centroid was 17.70 m EGM2008 and
+the Lotería centroid 13.89 m. Applying those values to both full blocks
+would leave an implausible bank across the road. The estimated levels are
+15.0 m at the archive and 14.8 m at the Lotería. There is no surveyed
+ground control for either site. Both estimates refer to terrain. Building
+heights are measured from each local base.
+
+The archive fence and the Lotería parent outline are separated by at
+least 28 m. Each outline keeps an 8 m apron. A 72 m smooth transition
+combines the two grades with the original terrain. The fine mesh stops
+on 50 m grid edges, within X −2100 to −1750 and Z 0 to 350. The grid
+file is unchanged. [Tests](scripts/calidonia.test.js) sample the outer
+edges and both building perimeters. Every metre along both segments of
+Avenida Perú, the model checks the slope along and across the road.
+We also sample Calle 31 and Calle 32 inside the fine grid. The table
+shows the steepest absolute changes in the model at one-metre intervals,
+including the edges of the road. The first segment of Avenida Perú has
+a separate 3% regression limit for rise along the road.
+
+| Road inside the fine grid | Maximum across | Maximum along |
+| --- | ---: | ---: |
+| Avenida Perú, segment 1 | 3.00% | 1.31% |
+| Avenida Perú, segment 2 | 3.88% | 8.66% |
+| Calle 31 Este | 7.71% | 13.90% |
+| Calle 32 Este | 3.03% | 13.30% |
+
+These are visual regression checks. They do not describe current road
+conditions.

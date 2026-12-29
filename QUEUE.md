@@ -689,3 +689,26 @@ landmarks, with 63 landmarks in the viewer overall. Prior evidence
 holds remain in force. See [sources](SOURCES.md#checkpoint-23).
 The work covers this block. It does not establish coverage of every
 street in Bella Vista or every neighborhood in Panamá Centro.
+
+### 24 · Calidonia civic block
+
+Avenida Perú, Calle 31 Este and Calle 32 Este in C1. Tile `-1_0` contains
+643 base building records and 567 road segments. This pass replaces the
+two generic buildings on opposite sides of Avenida Perú and the Lotería
+parts. It retains the surrounding hotels, alleys and block grid. The
+registry now has 29 Blender landmarks and the viewer has 65 in total.
+
+| Desktop view | Camera X, Y, Z in metres | What to inspect |
+| --- | --- | --- |
+| #C1-calidonia | −1876.68, 313.25, 332.30 | Both sites and the avenue |
+| #C1-archivo | −1916.78, 46.79, 174.16 | [Archivo Nacional](models/skyline/archivo.md), two wings and a raised portico |
+| #street-archivo | −1938.73, 16.84, 154.78 | Gate, four columns and the historical crossing |
+| #C1-loteria | −1688.51, 170.58, 208.54 | [Lotería](models/skyline/loteria.md), an octagonal tower at one corner of a two-level podium |
+| #street-loteria | −1888.23, 16.77, 231.10 | Shopfronts, awnings, pale rails and entrance |
+
+The tower has 25 mapped levels and a tagged 90 m roof. The tallest
+antenna tip is estimated at 94.6 m. The archive has two mapped levels
+and an estimated total height of 16.42 m. See [the source register](SOURCES.md#checkpoint-24).
+The rear elevations, roofs and shopfront details are estimates. Most other streets in
+Calidonia still need individual inspection. The seafront park and its
+connections to the promenade need a separate pass.

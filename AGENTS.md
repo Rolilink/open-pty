@@ -49,3 +49,13 @@ Américas and Puente Centenario, including separation from water and
 roads below. Compare any alternative DTM against the pinned baseline
 only after clearing its exact version, licence and datum. Keep external
 terrain maps and films outside this repository.
+
+## Neighborhood pull requests
+
+Before merging each neighborhood PR, attach views of its current models
+to the PR description. Show the streets at pedestrian height, the area
+from above and close views of the landmarks. Use captioned screenshots
+or a short playable tour that covers those angles. Label estimates and
+credit the open sources. Check the framing and verify that the images
+or video load on GitHub without signing in. Use GitHub attachments
+(`gh pr edit --attach`) and keep captures and films out of Git.

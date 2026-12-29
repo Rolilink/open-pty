@@ -207,6 +207,11 @@ const skylineViews=[
   ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70]
 ]
 const avenueViews=[
+  ['C1-calidonia','Calidonia · Avenida Perú',-1913,175,333,13,61,22],
+  ['C1-loteria','Lotería Nacional · Tower',-1875.05,205.28,220,89,32,54],
+  ['street-loteria','Lotería Nacional · Calle 31',-1872,213.7,24,-43,-7.5],
+  ['C1-archivo','Archivo Nacional · Calidonia',-1971,136.2,70,55,19,24],
+  ['street-archivo','Archivo Nacional · Avenida Perú',-1963.736,140.342,29.25,60,-9.25],
   ['C1-urraca','Bella Vista · Parque Urracá',-882,-584,323,-9,67,9],
   ['C1-balboa','Avenida Balboa · Pasarela',-863.6475,-500.3425,107,-51,13,13.05],
   ['C1-ramp','Urracá · Park approach',-895,-522,42,42,8,8.7],
@@ -426,7 +431,11 @@ function updateTiles() {
     (ready ? (active<0 ? (inspectionName || 'Explore') : views[active][0])+'  ·  '+models.length+' landmarks'+(native.degraded?' · Simplified':'') : 'Loading city…')
 }
 
-function move(x,z,d,bearing,pitch,immediate=false) {
+function move(x,z,d,bearing,pitch,immediate=false,fov=43) {
+  if(camera.fov!==fov) {
+    camera.fov=fov
+    camera.updateProjectionMatrix()
+  }
   const to = new T.Vector3(x,deckY ?? elevation(x,z),z)
   const offset = new T.Vector3().setFromSphericalCoords(d,Math.PI/2-pitch,bearing)
   if(immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -473,8 +482,8 @@ const freeView = new Option('Explore', 'free')
 freeView.disabled = true
 $('#places').add(freeView)
 function adjust(multiplier,north=false) {
-  move(target.x,target.z,T.MathUtils.clamp(controls.getDistance()*multiplier,80,5800),
-    north ? 0 : controls.getAzimuthalAngle(),Math.PI/2-controls.getPolarAngle())
+  move(target.x,target.z,T.MathUtils.clamp(controls.getDistance()*multiplier,controls.minDistance,5800),
+    north ? 0 : controls.getAzimuthalAngle(),Math.PI/2-controls.getPolarAngle(),false,camera.fov)
 }
 $('#north').onclick = ()=>adjust(1,true)
 $('#plus').onclick = ()=>adjust(.68)
@@ -508,14 +517,16 @@ canvas.addEventListener('pointermove',event=>{
 controls.addEventListener('change',()=>{dirty = true})
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   if(id.startsWith('street-')) {
     const radius=d*Math.cos(rad(pitch))
-    const eye=elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+4
+    // Pedestrian height above the pavement on this pair of approaches.
+    const offset=id==='street-loteria'||id==='street-archivo'?2.04:4
+    const eye=elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
   controls.maxPolarAngle=Math.PI*(id.startsWith('street-') ? .64 : deckY==null ? .465 : .499)
@@ -569,6 +580,16 @@ function inspect(id,immediate=true) {
     // Place the sloped crown below the menu on a narrow screen.
     if(id==='C1-yacht') deckY=122
     if(id==='C1-miramar') deckY=106
+    if(id==='C1-calidonia') return move(x-12,z-6,409,rad(65),rad(71),immediate)
+    if(id==='C1-archivo') return move(x,z,200,rad(32),rad(38),immediate)
+    if(id==='C1-loteria') {
+      deckY=67
+      return move(x,z,239,rad(89),rad(32),immediate)
+    }
+    // Keep the eye on the same sidewalk while fitting the four columns
+    // and entrance below the narrow screen's controls.
+    if(id==='street-archivo') return move(x,z,d,rad(b),rad(pitch),immediate,80)
+    if(id==='street-loteria') return move(x,z,d,rad(b),rad(pitch),immediate,59)
     // At a shallow angle the portrait camera lands behind a tower.
     // Look along the carriageway from above the west side instead.
     if(id==='C1-balboa') return move(x,z,336,rad(-47),rad(49),immediate)
@@ -577,6 +598,7 @@ function inspect(id,immediate=true) {
     const factor=({'C1-urraca':2.14,'C1-miramar':1.36,'C1-yacht':1.19,'C1-yacht-street':1.26,'S3-azucar':2,'S3-steps':1,'S3-below':1})[id]??1.43
     move(x,z,d*factor,rad(b),rad(pitch),immediate)
   }
+  else if(id==='street-loteria') move(x,z,d,rad(b),rad(pitch),immediate,55)
   else if(portrait && id==='E4-pacora') move(x,z,323,rad(139),rad(35),immediate)
   else if(portrait && pacoraViews.includes(row)) {
     const factor=({'E4-asphalt':1,'E4-path':1,'E4-cabobre':1.65,'E4-senora':1.8})[id]??1.23
@@ -756,7 +778,7 @@ function draw(now) {
   shadow.updateProjectionMatrix()
   $('#north svg').style.transform = 'rotate('+controls.getAzimuthalAngle()+'rad)'
   const meters = 2*d*Math.tan(rad(camera.fov/2))/innerHeight
-  const scale = [5,10,20,50,100,200,500,1000].find(n=>n/meters>=50) || 1000
+  const scale = [.5,1,2,5,10,20,50,100,200,500,1000].find(n=>n/meters>=50) || 1000
   $('#scale').style.width = scale/meters+'px'
   $('#scale').textContent = scale+' m'
   const started=performance.now()
@@ -831,7 +853,9 @@ canvas.addEventListener('click',e=>{
       'Structure · '+m.suppressedRoads.map(id=>'w'+id).join(' / ')
     ],m.sources)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
-    return details(m.name,[height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis),
+    const dimension=m.roofM!=null ? m.roofM+' m roof · OSM height tag' :
+      height+(m.deckEnds?' m ASL · Estimated profile':' m · '+m.heightBasis)
+    return details(m.name,[dimension,
       station?'Estimated platform, roof, rail and support heights.':m.native?'Blender landmark · '+(m.modelNote??'estimated dimensions'):m.replaces.includes('w516775942')?'Static illustrative pools · estimated stages, not operational levels':'Original landmark reconstruction',
       ...(m.deckEnds?['Selected surface · '+hit.point.y.toFixed(1)+' m ASL','Structure · '+m.replacesRoads.map(id=>'w'+id).join(' / ')]:[m.replaces[0] || m.featureRef || m.name])],m.sources)
   }

@@ -6,8 +6,13 @@ const directory='.cache/inspection'
 await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 // A native upgrade takes the place of a legacy landmark.
-const landmarkCount=40+JSON.parse(await readFile('models/native.json','utf8')).filter(s=>!s.supersedes).length
+const registry=JSON.parse(await readFile('models/native.json','utf8'))
+const landmarkCount=40+registry.filter(s=>!s.supersedes).length
 const cards={
+  'C1-archivo':[.5,/Archivo Nacional.*16 m.*Model estimate.*w384909789/],
+  'street-loteria':[.5,/Lotería Nacional.*90 m.*w157402109/],
+  'street-archivo':[.5,/Archivo Nacional.*16 m.*Model estimate.*w384909789/],
+  'C1-loteria':[.5,/Lotería Nacional.*90 m.*w157402109/],
   'C1-balboa':[.5,/Parque Urracá.*footbridge deck.*estimate/],
   'C1-miramar-entry':[.5,/Miramar Plaza.*176 m.*Model estimate/],
   'S3-azucar':[.5,/Pan de Azúcar.*Model estimate/],
@@ -75,6 +80,15 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
+      const civic=id.match(/^(?:street|C1)-(archivo|loteria)$/)
+      if(civic) {
+        const index=registry.findIndex(s=>s.id===civic[1])
+        const levels=await page.locator('canvas').getAttribute('data-levels')
+        assert.equal(levels.split(',')[index],'near',id+' should show the full Blender export')
+        const credit=await page.locator('footer a').boundingBox()
+        const bar=await page.locator('#scale').boundingBox()
+        assert.ok(credit.height<=20 && bar.x+bar.width<=credit.x,id+' map credit overlaps the scale')
+      }
       await page.screenshot({path,quality:86,type:'jpeg'})
       if(cards[id]) {
         const [ratio,expected]=cards[id]

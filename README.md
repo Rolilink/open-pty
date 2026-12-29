@@ -23,6 +23,12 @@ deck to inspect its height basis and source.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Calidonia** opens with `/#C1-calidonia`. Inspect the [Archivo Nacional](models/skyline/archivo.md)
+from above with `/#C1-archivo` and at the gate with `/#street-archivo`.
+Visit the [Lotería Nacional](models/skyline/loteria.md) from above at
+`/#C1-loteria` or along Calle 31 Este at `/#street-loteria`. The roof is
+tagged at 90 m. The antenna tips and the archive height are estimates.
+
 **Bella Vista** is under **City tour & districts → Avenues and transfers**.
 Open [Parque Urracá](models/skyline/urraca.md) with `/#C1-urraca`,
 `/#C1-balboa` or `/#C1-ramp`. See [Torres Miramar](models/skyline/miramar.md)
