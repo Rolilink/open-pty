@@ -99,6 +99,15 @@ const VIEWS := [
     ["Junto a Cristo Rey · Dos cubiertas", Vector3(-1497,39,-50), Vector3(-1490,15,-91), 42.0],
     ["Junto a Cristo Rey · Calle 36", Vector3(-1490,12.446,-71), Vector3(-1487,13,-82), 62.0],
     ["Junto a Cristo Rey · Esquina", Vector3(-1519,12.752,-102), Vector3(-1506,14,-100), 62.0],
+    ["Torre Mundial · Cubierta en T", Vector3(-1110,105,-340), Vector3(-1077,28,-296), 42.0],
+    ["Torre Mundial · Avenida Balboa", Vector3(-1050,7.834,-256), Vector3(-1067,22,-290), 62.0],
+    ["Torre Mundial · Entrada", Vector3(-1049,8.396,-282), Vector3(-1061.5,11.651,-287), 62.0],
+    ["Supreme Storage · Vista aérea", Vector3(-1084,84,-307), Vector3(-1153,30,-287), 43.0],
+    ["Supreme Storage · Calle 41", Vector3(-1111,8.7121,-301), Vector3(-1146,25.8,-287), 62.0],
+    ["Supreme Storage · Accesos", Vector3(-1130,8.4432,-280), Vector3(-1141,12,-290), 62.0],
+    ["Condominio Anayansi · Vista aérea", Vector3(-1181,68,-94), Vector3(-1242,25,-132), 40.0],
+    ["Condominio Anayansi · Avenida 5a Sur", Vector3(-1206,7.6963,-107), Vector3(-1236,24,-130), 62.0],
+    ["Condominio Anayansi · Balcones", Vector3(-1223,8.0362,-125), Vector3(-1235,12,-129), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

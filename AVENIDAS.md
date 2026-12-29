@@ -387,3 +387,28 @@ The verge, barrier type, open position and dimensions are estimates.
 No public access or institutional association is implied. The
 [street tests](scripts/cristorey_street.test.js) check the estimated
 hardware separately from the [parking aisle clearance](models/skyline/referencia.md).
+
+## Torre Mundial · checkpoint 41
+
+| Aerial | Street | Second street view | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-mundial` | `/#street-mundial` | `/#street-mundial-detail` | 95–97 |
+| `/#C1-supreme` | `/#street-supreme` | `/#street-supreme-detail` | 98–100 |
+| `/#C1-anayansi` | `/#street-anayansi` | `/#street-anayansi-detail` | 101–103 |
+
+The [road audit](models/skyline/mundial-audit.json) follows seven ways,
+24 adjoining ways and 27 shared nodes. The one-way service drive
+w1568657988 turns off Avenida Balboa at n14288483488 and rejoins at
+n14288483494. Both ends lie on the three-lane w860209444. Its crossing
+n3048489750 and the signal at n317441115 on Avenida 5a Sur were
+already mapped. The drive has no width or access tag in the checked
+records.
+
+The drive axis passes 0.995 m from the building. A centred strip
+4 m wide would run through the entrance wall. The [pavement](src/west.js)
+keeps the display axis and the ends in place. It clips the inner edge
+against an estimated 18 cm setback, then samples ground at each new
+point. Its display lift decreases from 38 cm at the joins to 2 cm
+near the estimated entry. The [tests](scripts/mundial_street.test.js) check the height across the central approach, contact at both joins
+and the strip around the bend. The dimensions describe
+the rendering and are unsuitable for deciding where to drive.

@@ -693,3 +693,24 @@ No ground was flattened. Each plinth extends into the slope. The
 to the door plane at all three detail levels. Building and vegetation
 returns in the source grid may bias street elevations. The smooth
 entrance ramps are model choices and do not establish accessibility.
+
+## Checkpoint 41
+
+The [three towers](models/skyline/mundial.md) sit on the existing 50 m
+terrain triangles. Heights are metres relative to EGM2008. Compare the
+raw Copernicus surface with the displayed ground, which already blends
+nearby site pads. No new leveling was applied. The model base is just
+below the lowest displayed surface under the footprint.
+
+| Building | Raw grid range | Displayed range | Base | Max embedment rounded up | Estimated landing |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Torre Mundial | 5.714–6.781 | 6.214–6.740 | 6.17 | 0.57 | 6.74 |
+| Supreme Storage | 7.158–7.361 | 6.255–6.692 | 6.21 | 0.49 | 6.70 |
+| Anayansi | 6.048–6.488 | 6.086–6.437 | 6.04 | 0.40 | 6.44 |
+
+Using the raw grid for the Supreme Storage entry would put it above
+the displayed street. The [checks](scripts/mundial.test.js) sample the
+ground at outline vertices and triangle boundaries, then follow the
+approach from the entrance line to the door in each detail level.
+The grid can include vegetation and roofs. The ramps and displayed
+grades are estimates and do not establish accessibility.

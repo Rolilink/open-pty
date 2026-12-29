@@ -395,3 +395,65 @@ The individual requests for the four leads and the control returned
 HTTP 400, code 100, subcode 33. The reason remains unknown. Metadata
 alone cannot verify the subject or the licence of a capture. No
 Mapillary image informed these models.
+
+## Torre Mundial and Avenida 5a Sur
+
+### Checking the approach
+
+Six photographs by [edward](https://www.mapillary.com/app/user/edward)
+from Mapillary sequence `t95PN0WAXoOs7iJvBujZbg` cover part of the
+southbound approach on Avenida Balboa. Each has a separate Wikimedia
+Commons file record with a [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+grant. The [register](models/skyline/mundial.sources.json) retains the
+file titles, page revisions, original links, creator, terms and SHA-256
+hashes. MGeog2022 transferred these files to Commons. The times below
+are seconds within 14:27 UTC on 27 August 2025.
+
+| Time | Mapillary key | Commons revision | Visible context |
+| --- | --- | --- | --- |
+| 12 s | [1303114594599958](https://www.mapillary.com/app/?pKey=1303114594599958&focus=photo) | [1316635307](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316635307) | Approach along the avenue |
+| 14 s | [1471796557189985](https://www.mapillary.com/app/?pKey=1471796557189985&focus=photo) | [1313513473](https://commons.wikimedia.org/wiki/Special:PermanentLink/1313513473) | Light frame emerging |
+| 16 s | [1495258881467920](https://www.mapillary.com/app/?pKey=1495258881467920&focus=photo) | [1316635483](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316635483) | Inclined glazing above the drive |
+| 18 s | [1061582535792736](https://www.mapillary.com/app/?pKey=1061582535792736&focus=photo) | [1316635084](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316635084) | Trees and a pale side frame |
+| 19 s | [1747272059494094](https://www.mapillary.com/app/?pKey=1747272059494094&focus=photo) | [1316635618](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316635618) | Curved canopy further on |
+| 21 s | [1102187991897220](https://www.mapillary.com/app/?pKey=1102187991897220&focus=photo) | [1316636839](https://commons.wikimedia.org/wiki/Special:PermanentLink/1316636839) | Fence along a later frontage |
+
+The capture positions move about 41 m west and 76 m south. This gives
+a travel bearing near 208°. The recorded headings are 114°–121°. The
+road ahead is visible, so projecting a line of sight from those headings
+alone would give an unreliable result. Positions can also fall several
+metres away from the road axis.
+
+The diagonal frame is visible just before a different frontage with a
+curved canopy. The sequence order, the turn at the drive and the two
+shallow mapped sections support a tentative match with Torre Mundial.
+They do not identify a door, show all floors or establish dimensions.
+We used the inclined glazing, pale diagonal supports and blue band as
+qualitative clues only. The model omits the later canopy, logos, text
+and all photograph pixels. The other two sites have no verified image
+match. The [next check](models/skyline/mundial.md#help-with-one-detail)
+is a separate angle across the avenue.
+
+### Nearby metadata
+
+At 10:38 UTC on 29 December 2026 the San Felipe control found the
+known image among 543 IDs and 18 sequences within 50 m. These separate
+85 m searches overlap. Candidate headings and panorama flags cannot
+verify an image subject or its reuse terms.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Example metadata |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Torre Mundial w386567270 | 804 | 48 | 283 | 36 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=348201051403876) |
+| Supreme Storage w1315833350 | 398 | 8 | 83 | 7 | [6 Jan 2024 panorama](https://www.mapillary.com/app/?pKey=339817542484033) |
+| Condominio Anayansi w386998665 | 140 | 4 | 35 | 3 | [14 Nov 2015](https://www.mapillary.com/app/?pKey=475884783667140) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9726750 -79.5297955 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9725980 -79.5304828 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9711968 -79.5312978 --radius 85 --facing --examples 3
+```
+
+Individual requests for the control and these three leads returned
+HTTP 400, code 100, subcode 33. The cause remains unknown. The
+separately licensed Commons files above come from a different sequence
+than these three examples.

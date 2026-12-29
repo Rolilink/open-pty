@@ -76,7 +76,9 @@ export function checkApproach(site,ground,lod) {
 
 // Use plan way IDs here, even for buildings assembled from OSM relations.
 // Roof samples skip perimeter trim and the open space of courtyards.
-export function checkTiers(id,site,ground,main,tower,holes=[]) {
+// A stepped building can have several separate low roofs. Its caller
+// supplies a probe for each part when one podium height is insufficient.
+export function checkTiers(id,site,ground,main,tower,holes=[],checkParts=null) {
   const {plan,levels,groundM}=site
   const ring=plan.features[main].p,shaft=tower?plan.features[tower].p:ring,d=plan.design
   for(const [lod,name] of ['far','mid','near'].entries()) {
@@ -85,6 +87,7 @@ export function checkTiers(id,site,ground,main,tower,holes=[]) {
     })
     test(id+' '+name+' | rays reach the tower roof or the exposed podium at the correct height',()=>{
       const o=levels[lod]
+      if(checkParts)return checkParts(o,site)
       let top=0,base=0
       const xs=ring.map(p=>p[0]),zs=ring.map(p=>p[1])
       for(let x=Math.min(...xs);x<Math.max(...xs);x+=2.5)for(let z=Math.min(...zs);z<Math.max(...zs);z+=2.5){
