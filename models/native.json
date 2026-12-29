@@ -1151,5 +1151,146 @@
       "https://www.openstreetmap.org/way/265170931/history/28",
       "https://www.openstreetmap.org/way/82306606/history/42"
     ]
+  },
+  {
+    "id": "espana",
+    "name": "Palacio de España",
+    "native": "models/skyline/espana.blend",
+    "export": "models/skyline/espana.glb",
+    "generator": "models/skyline/espana.py",
+    "exportOnlyInSource": [],
+    "lat": 8.969529841502338,
+    "lon": -79.53686869697272,
+    "x": -1855,
+    "z": 52,
+    "groundM": 16.73,
+    "heightM": 13.38,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two mapped levels and main entrance. Triple arcade, blue awnings and balustrades based on a 2013 view. Height, materials and rear estimated.",
+    "replaces": [
+      "w157402115"
+    ],
+    "foundationDepthM": 1.57,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/157402115/history/8",
+      "https://www.openstreetmap.org/node/14300169529/history/1",
+      "https://www.openstreetmap.org/way/1569787857/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:La_Sede_de_la_Embajada_de_Espa%C3%B1a_en_Panam%C3%A1.jpg&oldid=1230013821"
+    ]
+  },
+  {
+    "id": "gobernacion",
+    "name": "Palacio Dr. Belisario Porras",
+    "native": "models/skyline/gobernacion.blend",
+    "export": "models/skyline/gobernacion.glb",
+    "generator": "models/skyline/gobernacion.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970515366045516,
+    "lon": -79.53634126601617,
+    "x": -1797,
+    "z": -57,
+    "groundM": 17.3,
+    "heightM": 14.55,
+    "heightBasis": "Model estimate",
+    "modelNote": "Three mapped levels. Raised entry, green awnings and gallery from a 2016 view. Height, plinth and rear estimated.",
+    "replaces": [
+      "w1283072522"
+    ],
+    "foundationDepthM": 0.83,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1283072522/history/4",
+      "https://commons.wikimedia.org/w/index.php?title=File:GOBERNACION_DE_LA_REP%C3%9ABLICA_DE_PANAM%C3%81.jpg&oldid=1247895133"
+    ]
+  },
+  {
+    "id": "artes",
+    "name": "Antiguo Palacio de Arte",
+    "native": "models/skyline/artes.blend",
+    "export": "models/skyline/artes.glb",
+    "generator": "models/skyline/artes.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970253162267973,
+    "lon": -79.53586839688269,
+    "x": -1745,
+    "z": -28,
+    "groundM": 16.01,
+    "heightM": 16.1,
+    "heightBasis": "Model estimate",
+    "modelNote": "Three mapped levels. Clock crown, pale panels and round balcony openings from 2013 and 2016 views. Height and stair layout estimated.",
+    "replaces": [
+      "w255532416"
+    ],
+    "foundationDepthM": 0.64,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/255532416/history/5",
+      "https://commons.wikimedia.org/w/index.php?title=File:EDIFICIO_DE_LA_PROCURADORIA.JPG&oldid=1225038491",
+      "https://commons.wikimedia.org/w/index.php?title=File:Apariencia_Hispanica.jpg&oldid=1247354052"
+    ]
+  },
+  {
+    "id": "porras",
+    "name": "Parque Belisario Porras",
+    "native": "models/skyline/porras.blend",
+    "export": "models/skyline/porras.glb",
+    "generator": "models/skyline/porras.py",
+    "exportOnlyInSource": [],
+    "lat": 8.969891501885156,
+    "lon": -79.53638673420207,
+    "x": -1802,
+    "z": 12,
+    "groundM": 15.028998,
+    "heightM": 15.0862,
+    "heightBasis": "Model estimate",
+    "modelNote": "Park, six walks and paved square. Monument and busts are abstract markers. Grades, planting and furniture estimated.",
+    "replaces": [],
+    "terrainFollowing": true,
+    "featureRef": "w304803492 · r18213897 · n12290861992",
+    "suppressedRoads": [
+      495101923,
+      495101924,
+      495101926,
+      559134077,
+      559134081,
+      559134083
+    ],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/304803492/history/4",
+      "https://www.openstreetmap.org/relation/18213897/history/1",
+      "https://www.openstreetmap.org/node/12290861992/history/4",
+      "https://commons.wikimedia.org/w/index.php?title=File:Monumento_del_parque_Belisario_Porras.jpg&oldid=1230468853",
+      "https://commons.wikimedia.org/w/index.php?title=File:Ciudad_de_Panama_Belisario_Porras.jpg&oldid=1247713743"
+    ]
+  },
+  {
+    "id": "glorieta",
+    "name": "Edificio circular · La Exposición",
+    "native": "models/skyline/glorieta.blend",
+    "export": "models/skyline/glorieta.glb",
+    "generator": "models/skyline/glorieta.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97037974340196,
+    "lon": -79.53610483144944,
+    "x": -1771,
+    "z": -42,
+    "groundM": 16.89,
+    "heightM": 6.64,
+    "heightBasis": "Model estimate",
+    "modelNote": "One mapped level with a sienna tiled cone. Neoclassical style from the map. Openings, height and trim are estimates. The name describes the shape.",
+    "replaces": [
+      "w1569539368"
+    ],
+    "foundationDepthM": 0.24,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1569539368/history/1"
+    ]
   }
 ]

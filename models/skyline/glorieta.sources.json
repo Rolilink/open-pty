@@ -1,0 +1,63 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Calidonia · r11381614 v10",
+    "date": "2025-08-21",
+    "url": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "modifications": "Verified local feature centres against this district. No outline change."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Edificio circular · La Exposición (descriptive) · w1569539368 v1",
+    "date": "2026-10-18",
+    "url": "https://www.openstreetmap.org/way/1569539368/history/1",
+    "modifications": "One level and neoclassical style. Preserved the footprint and sienna conical roof with roof tiles. Wall treatments, height, openings and base are estimates."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Garden context · w1569539369 v1",
+    "date": "2026-10-18",
+    "url": "https://www.openstreetmap.org/way/1569539369/history/1",
+    "modifications": "Checked spatial context only. No route, entrance or access permission inferred."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Mapped fence around the block · w1569539367 v1",
+    "date": "2026-10-18",
+    "url": "https://www.openstreetmap.org/way/1569539367/history/1",
+    "modifications": "Checked spatial context only. No route, entrance or access permission inferred."
+  }
+]

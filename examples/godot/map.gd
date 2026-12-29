@@ -49,6 +49,16 @@ const VIEWS := [
     ["Estacionamiento · Pasillo", Vector3(-1652,4.254,703), Vector3(-1636,2.33,676), 62.0],
     ["Cruce de Calidonia · Dos calzadas", Vector3(-1704,66,880), Vector3(-1759.77,5.081,831), 53.0],
     ["Cruce de Calidonia · Pulsadores", Vector3(-1772.9,6.5832,824.34), Vector3(-1759.77,5.081,831), 62.0],
+    ["Palacio de España · La Exposición", Vector3(-1822,47,12), Vector3(-1855,23.5,52), 48.0],
+    ["Palacio de España · Arcos", Vector3(-1844,19.82,32), Vector3(-1851,21,45), 62.0],
+    ["Palacio Dr. Belisario Porras", Vector3(-1826,41,-24), Vector3(-1798,23.5,-57), 48.0],
+    ["Gobernación · Galería", Vector3(-1810,19.848,-34), Vector3(-1797,23.9,-57), 62.0],
+    ["Antiguo Palacio de Arte", Vector3(-1764,40,4), Vector3(-1745,23,-28), 52.0],
+    ["Palacio de Arte · Reloj", Vector3(-1757.4,18.2826,-5.7), Vector3(-1745,22.5,-27), 62.0],
+    ["Parque Belisario Porras", Vector3(-1865,174,93), Vector3(-1802.15,18,11.94), 51.0],
+    ["Parque Porras · Plaza", Vector3(-1815,18.9426,34.3), Vector3(-1802.15,21.8,11.94), 62.0],
+    ["Edificio circular · La Exposición", Vector3(-1782,33,-23), Vector3(-1771.1,19.62,-42.4), 46.0],
+    ["Cubierta de tejas · La Exposición", Vector3(-1779,19.056,-28), Vector3(-1771.1,19.7,-42.4), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

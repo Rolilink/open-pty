@@ -1,0 +1,203 @@
+{
+  "id": "artes",
+  "title": "Antiguo Palacio de Arte",
+  "package": "C1",
+  "base": [
+    -1745,
+    -28
+  ],
+  "verifiedDate": "2026-12-29",
+  "credit": "© OpenStreetMap contributors ODbL-1.0 | https://www.openstreetmap.org/copyright",
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "license": "ODbL-1.0",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "changes": "Projected selection. Keep derivative databases available under ODbL."
+  },
+  "projection": {
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "anchorLatLon": [
+      8.970253162267973,
+      -79.53586839688269
+    ],
+    "axes": "City X east, Z south in metres. Blender local X east, Y north, Z up."
+  },
+  "features": {
+    "w255532416": {
+      "v": 5,
+      "date": "2026-11-22",
+      "t": {
+        "name": "Antiguo Palacio de Arte",
+        "building": "civic",
+        "building:architecture": "neoclassicism",
+        "building:levels": "3",
+        "roof:shape": "flat",
+        "roof:colour": "#ffffff"
+      },
+      "p": [
+        [
+          -1752.918,
+          -41.3648
+        ],
+        [
+          -1761.2315,
+          -26.8871
+        ],
+        [
+          -1753.9846,
+          -22.7838
+        ],
+        [
+          -1752.3571,
+          -25.6041
+        ],
+        [
+          -1743.5708,
+          -20.6271
+        ],
+        [
+          -1745.1983,
+          -17.7957
+        ],
+        [
+          -1738.0174,
+          -13.7366
+        ],
+        [
+          -1729.7149,
+          -28.2143
+        ],
+        [
+          -1752.918,
+          -41.3648
+        ]
+      ],
+      "nodes": [
+        2612144673,
+        2612144670,
+        2612144669,
+        2612144671,
+        2612144668,
+        2612144667,
+        2612144666,
+        2612144672,
+        2612144673
+      ],
+      "url": "https://www.openstreetmap.org/way/255532416/history/5",
+      "license": "ODbL-1.0"
+    }
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "sourceSpacingArcSeconds": 1,
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "step": 50,
+    "sha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "format": "little-endian uint16 decimetres, north to south",
+    "method": "DSM resampled and smoothed to 50 m estimated ground. public/relief/heights.bin via makeTerrain with nativePads(), cutTerrain(raw, []). Unchanged here. Checked corners and SW-NE triangle crossings. No pad.",
+    "gridXZMetres": [
+      [
+        -1800,
+        -50,
+        17.7
+      ],
+      [
+        -1750,
+        -50,
+        16.7
+      ],
+      [
+        -1700,
+        -50,
+        16.1
+      ],
+      [
+        -1800,
+        0,
+        17.1
+      ],
+      [
+        -1750,
+        0,
+        16
+      ],
+      [
+        -1700,
+        0,
+        15.4
+      ]
+    ],
+    "rangeM": [
+      16.04852132,
+      16.64330385
+    ]
+  },
+  "evidence": "Mapped outline, three levels, neoclassical civic use and white flat roof. Commons revisions 1225038491 and 1247354052 show paired wings, arches, sage and white render, burgundy hoods, pierced rails, gallery, split stair, end gables and clock. No photographic pixels, textures or traced geometry included. Heights, entry, trim, side and rear elevations are estimates.",
+  "design": {
+    "groundM": 16.01,
+    "foundationDepthM": 0.64, "baseBelowMinimumM": 0.03852132,
+    "foundationDepthBasis": "Maximum modeled depth below grade, rounded up to the next centimetre. baseBelowMinimumM records the embedment at the lowest ground point.",
+    "heightM": 16.1,
+    "levelsM": [
+      0,
+      2.12,
+      7.32
+    ],
+    "roofM": 12.36,
+    "parapetM": 13.45,
+    "clockSpringM": 13.45,
+    "clockRadiusM": 2.65,
+    "wallSetbackM": {
+      "wingsApprox": 0.94,
+      "centre": 2.92
+    },
+    "heightBasis": "Partly raised basement, two civic storeys of 5.20 and 5.04 m to flat roof, parapet and semicircular crown. All heights local from base.",
+    "entrance": {
+      "edge": [
+        3,
+        4
+      ],
+      "wallCentreXZ": [
+        -1746.5248,
+        -25.6563
+      ],
+      "doorXZ": [
+        -1746.4065,
+        -25.8651
+      ],
+      "outwardXZ": [
+        -0.49286989,
+        0.87010302
+      ],
+      "openingM": 1.88,
+      "sillM": 2.12,
+      "thresholdEGM2008M": 18.13,
+      "stepsPerFlight": 10
+    }
+  },
+  "original": "Original architectural details only: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/"
+}

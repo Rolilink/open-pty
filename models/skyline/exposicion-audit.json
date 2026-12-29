@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "issue": 18,
+  "package": "C1",
+  "tiles": [
+    "-1_-1",
+    "-1_0"
+  ],
+  "tile_seam_z_m": 0,
+  "source": {
+    "title": "Geofabrik Panama 2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "credit": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "share_alike": "Make publicly used adapted databases or qualifying changes available under ODbL."
+  },
+  "script_license": "CC0 1.0",
+  "script_terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "method": {
+    "projection": "WGS84 to local project metres: X=(lon+79.52)*109967, Z=(8.97-lat)*110601.",
+    "measurements": "Planar estimates from full PBF coordinates. Round after geometry checks and distance selection.",
+    "topology": "Links use shared OSM node IDs. Entrances are tags on footprint ring nodes.",
+    "markings": "Explicit crossing:markings on way or crossing node. Missing on both is unknown.",
+    "gaps": "Empty onward_footways, entrances or entrance_footways entries indicate missing mapped evidence.",
+    "physical_scope": "Physical links, crossing paint and accessibility have no field verification.",
+    "building_scope": "Closed building ways only. Excludes building parts and multipolygon buildings. Missing levels are unknown."
+  },
+  "park": {
+    "way": "w304803492",
+    "name": "Parque Belisario Porras",
+    "area_m2": 6567.72,
+    "within": "r11381614",
+    "boundary_ways": [
+      "w1317806373",
+      "w860377467",
+      "w834032650",
+      "w834040230",
+      "w834011716",
+      "w833957319",
+      "w146803164",
+      "w265048833",
+      "w860209443",
+      "w860209442",
+      "w148286766",
+      "w860209441",
+      "w860209440",
+      "w860378952",
+      "w265048835",
+      "w1423785818",
+      "w29426452",
+      "w146990454",
+      "w834011715",
+      "w834044260"
+    ]
+  },
+  "paving": {
+    "relation": "r18213897",
+    "outer": "w1328469418",
+    "holes": [
+      "w1328469421",
+      "w1328469420",
+      "w1328469419",
+      "w1328469415"
+    ],
+    "area_m2": 3123.1,
+    "surface": "paved"
+  },
+  "lawns": [
+    {
+      "way": "w1328469410",
+      "area_m2": 758.09,
+      "paired_paving_hole": "w1328469419",
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469411",
+      "area_m2": 769.93,
+      "paired_paving_hole": "w1328469420",
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469412",
+      "area_m2": 730.0,
+      "paired_paving_hole": "w1328469421",
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469413",
+      "area_m2": 117.68,
+      "paired_paving_hole": null,
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469414",
+      "area_m2": 99.2,
+      "paired_paving_hole": null,
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469415",
+      "area_m2": 747.54,
+      "paired_paving_hole": "w1328469415",
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469416",
+      "area_m2": 108.78,
+      "paired_paving_hole": null,
+      "paving_overlap_m2": 0.0
+    },
+    {
+      "way": "w1328469417",
+      "area_m2": 113.4,
+      "paired_paving_hole": null,
+      "paving_overlap_m2": 0.0
+    }
+  ],
+  "internal_footways": [
+    {
+      "way": "w495101923",
+      "start": "n4868912191",
+      "end": "n4868912191",
+      "length_m": 307.66
+    },
+    {
+      "way": "w495101924",
+      "start": "n4868912196",
+      "end": "n5393350500",
+      "length_m": 41.32
+    },
+    {
+      "way": "w495101926",
+      "start": "n4868912198",
+      "end": "n5393350502",
+      "length_m": 14.73
+    },
+    {
+      "way": "w559134077",
+      "start": "n5393350501",
+      "end": "n5393350501",
+      "length_m": 79.94
+    },
+    {
+      "way": "w559134081",
+      "start": "n5393350496",
+      "end": "n4868912195",
+      "length_m": 40.58
+    },
+    {
+      "way": "w559134083",
+      "start": "n5393350498",
+      "end": "n4868912199",
+      "length_m": 16.64
+    }
+  ],
+  "crossing_approaches": [
+    {
+      "way": "w1323022995",
+      "park_end": "n4868912193",
+      "far_end": "n12290884261",
+      "road": "w223218418",
+      "road_name": "Calle de la Concordia",
+      "crossing_node": "n12242458359",
+      "markings": "yes",
+      "onward_footways": [
+        "w1328469432"
+      ]
+    },
+    {
+      "way": "w1323022997",
+      "park_end": "n12242458362",
+      "far_end": "n12242458361",
+      "road": "w619834153",
+      "road_name": "Avenida Cuba",
+      "crossing_node": "n12242458361",
+      "markings": "unknown",
+      "onward_footways": []
+    },
+    {
+      "way": "w1323022998",
+      "park_end": "n12242458364",
+      "far_end": "n12242458363",
+      "road": "w619834153",
+      "road_name": "Avenida Cuba",
+      "crossing_node": "n12242458363",
+      "markings": "unknown",
+      "onward_footways": []
+    },
+    {
+      "way": "w1323022999",
+      "park_end": "n12242458366",
+      "far_end": "n12242458365",
+      "road": "w702927500",
+      "road_name": "Avenida Perú",
+      "crossing_node": "n12242458365",
+      "markings": "unknown",
+      "onward_footways": []
+    },
+    {
+      "way": "w1323023000",
+      "park_end": "n12242458368",
+      "far_end": "n12242458367",
+      "road": "w702927500",
+      "road_name": "Avenida Perú",
+      "crossing_node": "n12242458367",
+      "markings": "unknown",
+      "onward_footways": []
+    },
+    {
+      "way": "w1569787855",
+      "park_end": "n4868912192",
+      "far_end": "n14300169530",
+      "road": "w179816301",
+      "road_name": "Calle 34 Este",
+      "crossing_node": "n14300169535",
+      "markings": "no",
+      "onward_footways": [
+        "w1569787854"
+      ]
+    },
+    {
+      "way": "w1569787856",
+      "park_end": "n4868912191",
+      "far_end": "n14300169531",
+      "road": "w179816301",
+      "road_name": "Calle 34 Este",
+      "crossing_node": "n14300169537",
+      "markings": "no",
+      "onward_footways": [
+        "w1569787854"
+      ]
+    }
+  ],
+  "main_entry": {
+    "building": "w157402115",
+    "entrance": "n14300169529",
+    "spur": "w1569787857",
+    "sidewalk": "w1569787854",
+    "junction": "n14300169538",
+    "via_approaches": [
+      "w1569787855",
+      "w1569787856"
+    ]
+  },
+  "building_radius_m": 32.0,
+  "buildings": [
+    {
+      "way": "w157402115",
+      "version": 8,
+      "name": "Palacio de España",
+      "building:levels": "2",
+      "area_m2": 839.25,
+      "distance_m": 20.64,
+      "entrances": {
+        "n14300169529": "main"
+      }
+    },
+    {
+      "way": "w157402116",
+      "version": 6,
+      "name": "Antiguo Edificio del Tribunal Electoral",
+      "building:levels": "4",
+      "area_m2": 893.28,
+      "distance_m": 20.46,
+      "entrances": {}
+    },
+    {
+      "way": "w255532411",
+      "version": 6,
+      "name": null,
+      "building:levels": "2",
+      "area_m2": 407.04,
+      "distance_m": 25.88,
+      "entrances": {}
+    },
+    {
+      "way": "w255532416",
+      "version": 5,
+      "name": "Antiguo Palacio de Arte",
+      "building:levels": "3",
+      "area_m2": 412.38,
+      "distance_m": 24.03,
+      "entrances": {}
+    },
+    {
+      "way": "w384909793",
+      "version": 3,
+      "name": null,
+      "building:levels": "2",
+      "area_m2": 314.43,
+      "distance_m": 21.79,
+      "entrances": {}
+    },
+    {
+      "way": "w384909794",
+      "version": 2,
+      "name": "Edificio María",
+      "building:levels": "4",
+      "area_m2": 429.31,
+      "distance_m": 21.51,
+      "entrances": {}
+    },
+    {
+      "way": "w387001969",
+      "version": 5,
+      "name": "Banco General",
+      "building:levels": "5",
+      "area_m2": 1128.53,
+      "distance_m": 23.41,
+      "entrances": {}
+    },
+    {
+      "way": "w387001970",
+      "version": 3,
+      "name": "Cámara de Comercio, Industrias, y Agricultura de Panamá",
+      "building:levels": "3",
+      "area_m2": 941.69,
+      "distance_m": 20.11,
+      "entrances": {}
+    },
+    {
+      "way": "w611272755",
+      "version": 8,
+      "name": "Pabellón de Cuba",
+      "building:levels": "2",
+      "area_m2": 418.94,
+      "distance_m": 25.24,
+      "entrances": {
+        "n14374545394": "main"
+      }
+    },
+    {
+      "way": "w698721737",
+      "version": 2,
+      "name": "Casa Porras",
+      "area_m2": 333.31,
+      "distance_m": 28.06,
+      "entrances": {}
+    },
+    {
+      "way": "w1283072522",
+      "version": 4,
+      "name": "Palacio Dr. Belisario Porras",
+      "building:levels": "3",
+      "area_m2": 390.95,
+      "distance_m": 23.92,
+      "entrances": {}
+    },
+    {
+      "way": "w1569539368",
+      "version": 1,
+      "name": null,
+      "building:levels": "1",
+      "area_m2": 53.42,
+      "distance_m": 28.36,
+      "entrances": {}
+    }
+  ],
+  "excluded_building_parts": [
+    "w1571751622",
+    "w1578813533",
+    "w1578813534"
+  ],
+  "entrance_footways": {
+    "n14300169529": [
+      "w1569787857"
+    ],
+    "n14374545394": []
+  },
+  "osm_history": {
+    "n12242458359": "https://www.openstreetmap.org/node/12242458359/history/3",
+    "n12242458361": "https://www.openstreetmap.org/node/12242458361/history/2",
+    "n12242458362": "https://www.openstreetmap.org/node/12242458362/history/1",
+    "n12242458363": "https://www.openstreetmap.org/node/12242458363/history/2",
+    "n12242458364": "https://www.openstreetmap.org/node/12242458364/history/1",
+    "n12242458365": "https://www.openstreetmap.org/node/12242458365/history/1",
+    "n12242458366": "https://www.openstreetmap.org/node/12242458366/history/1",
+    "n12242458367": "https://www.openstreetmap.org/node/12242458367/history/1",
+    "n12242458368": "https://www.openstreetmap.org/node/12242458368/history/1",
+    "n12290884261": "https://www.openstreetmap.org/node/12290884261/history/1",
+    "n14300169529": "https://www.openstreetmap.org/node/14300169529/history/1",
+    "n14300169530": "https://www.openstreetmap.org/node/14300169530/history/1",
+    "n14300169531": "https://www.openstreetmap.org/node/14300169531/history/1",
+    "n14300169535": "https://www.openstreetmap.org/node/14300169535/history/1",
+    "n14300169537": "https://www.openstreetmap.org/node/14300169537/history/1",
+    "n14300169538": "https://www.openstreetmap.org/node/14300169538/history/1",
+    "n14374545394": "https://www.openstreetmap.org/node/14374545394/history/1",
+    "n4868912191": "https://www.openstreetmap.org/node/4868912191/history/3",
+    "n4868912192": "https://www.openstreetmap.org/node/4868912192/history/3",
+    "n4868912193": "https://www.openstreetmap.org/node/4868912193/history/2",
+    "n4868912195": "https://www.openstreetmap.org/node/4868912195/history/2",
+    "n4868912196": "https://www.openstreetmap.org/node/4868912196/history/2",
+    "n4868912198": "https://www.openstreetmap.org/node/4868912198/history/3",
+    "n4868912199": "https://www.openstreetmap.org/node/4868912199/history/3",
+    "n5393350496": "https://www.openstreetmap.org/node/5393350496/history/3",
+    "n5393350498": "https://www.openstreetmap.org/node/5393350498/history/3",
+    "n5393350500": "https://www.openstreetmap.org/node/5393350500/history/3",
+    "n5393350501": "https://www.openstreetmap.org/node/5393350501/history/2",
+    "n5393350502": "https://www.openstreetmap.org/node/5393350502/history/3",
+    "r11381614": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "r18213897": "https://www.openstreetmap.org/relation/18213897/history/1",
+    "w1283072522": "https://www.openstreetmap.org/way/1283072522/history/4",
+    "w1317806373": "https://www.openstreetmap.org/way/1317806373/history/1",
+    "w1323022995": "https://www.openstreetmap.org/way/1323022995/history/3",
+    "w1323022997": "https://www.openstreetmap.org/way/1323022997/history/2",
+    "w1323022998": "https://www.openstreetmap.org/way/1323022998/history/2",
+    "w1323022999": "https://www.openstreetmap.org/way/1323022999/history/2",
+    "w1323023000": "https://www.openstreetmap.org/way/1323023000/history/2",
+    "w1328469410": "https://www.openstreetmap.org/way/1328469410/history/1",
+    "w1328469411": "https://www.openstreetmap.org/way/1328469411/history/1",
+    "w1328469412": "https://www.openstreetmap.org/way/1328469412/history/1",
+    "w1328469413": "https://www.openstreetmap.org/way/1328469413/history/1",
+    "w1328469414": "https://www.openstreetmap.org/way/1328469414/history/1",
+    "w1328469415": "https://www.openstreetmap.org/way/1328469415/history/1",
+    "w1328469416": "https://www.openstreetmap.org/way/1328469416/history/1",
+    "w1328469417": "https://www.openstreetmap.org/way/1328469417/history/1",
+    "w1328469418": "https://www.openstreetmap.org/way/1328469418/history/3",
+    "w1328469419": "https://www.openstreetmap.org/way/1328469419/history/1",
+    "w1328469420": "https://www.openstreetmap.org/way/1328469420/history/1",
+    "w1328469421": "https://www.openstreetmap.org/way/1328469421/history/1",
+    "w1328469432": "https://www.openstreetmap.org/way/1328469432/history/1",
+    "w1423785818": "https://www.openstreetmap.org/way/1423785818/history/1",
+    "w146803164": "https://www.openstreetmap.org/way/146803164/history/7",
+    "w146990454": "https://www.openstreetmap.org/way/146990454/history/13",
+    "w148286766": "https://www.openstreetmap.org/way/148286766/history/10",
+    "w1569539368": "https://www.openstreetmap.org/way/1569539368/history/1",
+    "w1569787854": "https://www.openstreetmap.org/way/1569787854/history/1",
+    "w1569787855": "https://www.openstreetmap.org/way/1569787855/history/1",
+    "w1569787856": "https://www.openstreetmap.org/way/1569787856/history/1",
+    "w1569787857": "https://www.openstreetmap.org/way/1569787857/history/1",
+    "w1571751622": "https://www.openstreetmap.org/way/1571751622/history/1",
+    "w157402115": "https://www.openstreetmap.org/way/157402115/history/8",
+    "w157402116": "https://www.openstreetmap.org/way/157402116/history/6",
+    "w1578813533": "https://www.openstreetmap.org/way/1578813533/history/2",
+    "w1578813534": "https://www.openstreetmap.org/way/1578813534/history/2",
+    "w179816301": "https://www.openstreetmap.org/way/179816301/history/4",
+    "w223218418": "https://www.openstreetmap.org/way/223218418/history/5",
+    "w255532411": "https://www.openstreetmap.org/way/255532411/history/6",
+    "w255532416": "https://www.openstreetmap.org/way/255532416/history/5",
+    "w265048833": "https://www.openstreetmap.org/way/265048833/history/5",
+    "w265048835": "https://www.openstreetmap.org/way/265048835/history/17",
+    "w29426452": "https://www.openstreetmap.org/way/29426452/history/26",
+    "w304803492": "https://www.openstreetmap.org/way/304803492/history/4",
+    "w384909793": "https://www.openstreetmap.org/way/384909793/history/3",
+    "w384909794": "https://www.openstreetmap.org/way/384909794/history/2",
+    "w387001969": "https://www.openstreetmap.org/way/387001969/history/5",
+    "w387001970": "https://www.openstreetmap.org/way/387001970/history/3",
+    "w495101923": "https://www.openstreetmap.org/way/495101923/history/2",
+    "w495101924": "https://www.openstreetmap.org/way/495101924/history/6",
+    "w495101926": "https://www.openstreetmap.org/way/495101926/history/4",
+    "w559134077": "https://www.openstreetmap.org/way/559134077/history/4",
+    "w559134081": "https://www.openstreetmap.org/way/559134081/history/3",
+    "w559134083": "https://www.openstreetmap.org/way/559134083/history/3",
+    "w611272755": "https://www.openstreetmap.org/way/611272755/history/8",
+    "w619834153": "https://www.openstreetmap.org/way/619834153/history/12",
+    "w698721737": "https://www.openstreetmap.org/way/698721737/history/2",
+    "w702927500": "https://www.openstreetmap.org/way/702927500/history/4",
+    "w833957319": "https://www.openstreetmap.org/way/833957319/history/5",
+    "w834011715": "https://www.openstreetmap.org/way/834011715/history/4",
+    "w834011716": "https://www.openstreetmap.org/way/834011716/history/10",
+    "w834032650": "https://www.openstreetmap.org/way/834032650/history/3",
+    "w834040230": "https://www.openstreetmap.org/way/834040230/history/2",
+    "w834044260": "https://www.openstreetmap.org/way/834044260/history/4",
+    "w860209440": "https://www.openstreetmap.org/way/860209440/history/1",
+    "w860209441": "https://www.openstreetmap.org/way/860209441/history/6",
+    "w860209442": "https://www.openstreetmap.org/way/860209442/history/1",
+    "w860209443": "https://www.openstreetmap.org/way/860209443/history/3",
+    "w860377467": "https://www.openstreetmap.org/way/860377467/history/8",
+    "w860378952": "https://www.openstreetmap.org/way/860378952/history/2"
+  }
+}

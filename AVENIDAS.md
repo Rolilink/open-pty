@@ -235,3 +235,18 @@ the walkway endpoint from the branch that reaches Avenida Balboa.
 | --- | --- | --- |
 | `#C1-parqueobalboa` | `#street-parqueobalboa` | Mapped parking boundary and service aisle |
 | `#C1-crucebalboa` | `#street-crucebalboa` | Two signalised crossings and the median |
+
+## La Exposición · checkpoint 35
+
+Open a link in the [local viewer](README.md). Follow the park from
+Calle 34 Este to Calle de la Concordia. The
+[block audit](models/skyline/exposicion.md) distinguishes the seven
+mapped crossing approaches and the evidence for their markings.
+
+| Godot | Aerial view | Street view | Look for |
+| --- | --- | --- | --- |
+| 45–46 | `/#C1-espana` | `/#street-espana` | Three portals under the blue awnings |
+| 47–48 | `/#C1-gobernacion` | `/#street-gobernacion` | Green awnings and a raised gallery |
+| 49–50 | `/#C1-artes` | `/#street-artes` | The clock gable and split stair |
+| 51–52 | `/#C1-porras` | `/#street-porras` | The two stone piers across the plaza |
+| 53–54 | `/#C1-glorieta` | `/#street-glorieta` | A sienna tiled cone between the palaces |

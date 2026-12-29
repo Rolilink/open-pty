@@ -229,3 +229,36 @@ unverified. No visual information, photographs or derived assets from
 these searches went into either model. An independently verified open
 view of the parking end could help a future contributor assess the
 unmapped gap.
+
+## La Exposición and Parque Porras
+
+The San Felipe control returned the known image among 543 IDs in 18
+sequences on 29 December 2026 at 08:23 UTC. These six overlapping
+85 m searches returned the following candidate metadata. The last
+two targets are possible future additions to this block.
+
+| Target | IDs | Sequences | Candidates | Candidate sequences | Panorama lead |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Monument n12290861992 | 455 | 22 | 58 | 7 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=377156918078872) |
+| Palacio de España w157402115 | 283 | 18 | 46 | 13 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=1273193844085126) |
+| Gobernación w1283072522 | 513 | 15 | 118 | 14 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=805488801178349) |
+| Palacio de Arte w255532416 | 217 | 13 | 51 | 7 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=457933270180291) |
+| Former Tribunal Electoral w157402116 | 462 | 14 | 128 | 9 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=756884616613714) |
+| Pabellón de Cuba w611272755 | 292 | 10 | 78 | 8 | [6 Jan 2024](https://www.mapillary.com/app/?pKey=307673265613948) |
+
+```sh
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.969892 -79.5363881 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9695321 -79.5368697 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9705198 -79.5363421 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9702533 -79.5358703 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9692895 -79.5364451 --radius 85 --facing --examples 3
+.cache/mly-tools/bin/python scripts/mapillary_refs.py --near 8.9692456 -79.5358049 --radius 85 --facing --examples 3
+```
+
+The separate Graph requests for the control and the linked monument,
+España and Arte images returned HTTP 400, code 100, subcode 33.
+This response does not establish why access failed. Metadata coverage
+was available. The depicted subjects, individual permissions and dates
+of capture have not been independently verified from the originals.
+No Mapillary view supplied any model detail. See the six separately
+checked [Commons sources](SOURCES.md#checkpoint-35).

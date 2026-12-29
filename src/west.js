@@ -202,6 +202,48 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===179816301 || id===223218418) {
+    // The residential streets at Parque Porras retain 7 m display widths.
+    // Avoid implying marked crossings on Calle 34 Este (both tagged no).
+    markedAvenue(batch,points,width,y,ground,1,null)
+    if(id===223218418) {
+      // Calle de la Concordia, n12242458359. The markings are tagged.
+      // The tile simplifies this entire way to two points. Project onto
+      // that single rendered segment. Bar dimensions are estimates.
+      const [[x,z],[u,v]]=points
+      const len=Math.hypot(u-x,v-z),dx=(u-x)/len,dz=(v-z)/len
+      const s=(-1828.2014-x)*dx+(-45.2247-z)*dz
+      const point=(along,r)=>[x+along*dx-r*dz,z+along*dz+r*dx]
+      batch.tint(0xfff6da)
+      for(let i=0;i<8;i++) {
+        const r=(i-3.5)*.84
+        batch.street([point(s-1.16,r),point(s+1.16,r)],.42,y+.028,ground,0,true)
+      }
+    }
+    return true
+  }
+  if(id===702927500 || id===619834153) {
+    // OSM lanes tags on w702927500 (Perú, 2) and w619834153 (Cuba, 3).
+    // Leave the four crossing nodes without markings tags undecorated.
+    markedAvenue(batch,points,width,y,ground,id===702927500?2:3,null)
+    return true
+  }
+  if(id===1569787857) {
+    // Mapped entrance of Palacio de España. Stop the path just beneath
+    // the threshold to keep the ribbon out of the hall.
+    const [front,walk]=points,dx=walk[0]-front[0],dz=walk[1]-front[1]
+    const d=Math.hypot(dx,dz)
+    const p=t=>[front[0]+t*dx/d,front[1]+t*dz/d]
+    const deck=(x,z)=>{
+      const along=(x-front[0])*dx/d+(z-front[1])*dz/d
+      const blend=fraction(along/(d-1))
+      // Estimated landing in espana.plan.json, less 12 mm for clearance.
+      return (18.083-.012)*(1-blend)+(ground(x,z)+y-.015)*blend
+    }
+    batch.tint(0xe8d8bf)
+    batch.street([p(-.04),p(d-1),walk],1.86,0,deck,0,true)
+    return true
+  }
   if(id===1224666127 || id===1034557646) {
     // Service aisle and approach at the Cinta Costera car park. Retain
     // the 4 m ribbon and its existing grade over the Blender underlay.
