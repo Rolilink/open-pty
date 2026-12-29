@@ -1,10 +1,11 @@
 """P.H. Element, Calidonia. Run with .venv-blender/bin/python -B models/skyline/element.py.
 
 Plan and counts © OpenStreetMap contributors, ODbL 1.0, Panama 2026-12-26.
-Observation only from the supplied crop of Guillaume Baviere's 19 March
+Observations from the supplied crop of Guillaume Baviere's 19 March
 2017 waterfront photography (Commons CC BY-SA 2.0, grants 1195159055
-and 932743802). Identification by skyline order is tentative. See
-element.sources.json. No image content is used in the meshes.
+and 932743802) and the probable neighbour in Ayaita's 21 July 2012
+Atalaya view (Commons CC0, page revision 1223640201). Identification
+by skyline order is tentative. No image content is used in the meshes.
 
 The pale shaft, punctuated flank, grey bands, paired terrace rhythm and
 blade above the flying eave inform this interpretation. Height, proportions,
@@ -38,6 +39,9 @@ PALETTE = {
     "Deep": ("Glass", "1c3344"), "Haze": ("Glass", "8fabb7"),
     "Pewter": ("Metal", "748391"), "Silver": ("Metal", "cad2d3"),
     "Bronze": ("Metal", "b28b5b"), "Graphite": ("Metal", "364654"),
+    "Charcoal": ("Metal", "414451"), "Smoke": ("Glass", "546073"),
+    "Sky": ("Glass", "58aac4"), "Citron": ("Glass", "cbd566"),
+    "Coral": ("Glass", "d87c68"), "Berry": ("Glass", "a66086"),
 }
 
 
@@ -70,6 +74,31 @@ def ribbon(part, path, z,t, width, color, lid="Silver"):
     plate(part,path+inner[::-1],z,t,color,lid,color)
 
 
+def parking_screen(base,mid,fine):
+    # The dark panel turns the corner towards Atalaya. Both ends of the
+    # folded screen run back into the recessed parking enclosure.
+    a,b = (-3.96,-17.52),(14.13,-21.53)
+    top = GROUND+5*PARK+.08
+    plate(base,[a,b,(14.09,-16.16),(13.28,-16.16),(13.28,-20.47),
+                (-3.28,-16.81),(-3.28,-14.32),(-3.96,-14.32)],
+          GROUND-.3,top,"Charcoal","Slate","Shade")
+    # Narrow coloured lights in a mostly unbroken field. The number and
+    # spacing are estimates where the planting obscures the lower screen.
+    for k in range(5):
+        z = GROUND+k*PARK
+        for j in range(4):
+            u = .075+j*.126
+            line = (mix(a,b,u),mix(a,b,u+.087))
+            strip(mid,"Deep",line,z+.4,z+2.38,.025)
+            strip(mid,("Sky","Citron","Coral","Smoke")[(j+2*k)%4],
+                  line,z+.45,z+2.33,.04,.12,.39)
+            bars(fine,"Graphite",line,z+.4,z+2.38,3,.062,.078)
+        for line in ((mix(a,b,.59),b),(b,(14.09,-16.16))):
+            for i in range(6):
+                h = z+.12+i*.45
+                strip(fine,"Slate",line,h,h+.034,.02,.015,.985)
+
+
 def plinth():
     # The shared deck follows all survey corners. Both part polygons tile
     # the lid. Pull the walls back behind the outline at the two doglegs.
@@ -92,6 +121,8 @@ def plinth():
         plate(base,rim,z-.34,z+.07,"Porcelain" if k else "Stone")
         for i,(a,b) in edges(line):
             wall(base,"Slate" if i in (1,3) else "Shade",a,b,z+.07,z+PARK-(.42 if k==5 else .34))
+            if i==4 and k<5:
+                continue  # Behind the uninterrupted dark street screen.
             wall(base,"Fog" if i in (5,6,7) else "Stone",*outward(a,b,.025),z+.07,z+.76)
             n = max(1, round(dist(a,b)/3.65))
             for j in range(n):
@@ -110,6 +141,7 @@ def plinth():
                     p,q = mix(a,b,(j+.012)/n), mix(a,b,(j+.083)/n)
                     mid.prism("Porcelain",[*outward(p,q,.26),*reversed(outward(p,q,-.06))],
                               GROUND-.05,DECK-.24)
+    parking_screen(base,mid,fine)
     # Low protective wall around the exposed courtyard and angled street tip.
     ribbon(base,[(-3.82,-14.54),(-3.8,-17.33),(13.95,-21.26),
                  (13.8,17.36),(-15.44,17.32),(-15.4,3.6)],DECK-.08,DECK+.94,.19,"Porcelain")
@@ -266,6 +298,25 @@ def casements():
         part.finish()
 
 
+def corner_lights():
+    # Local +X faces Atalaya. Keep this narrow glazed return separate
+    # from the earlier punched elevation on the opposite end.
+    bay = Part(4,"Northeast corner casements and pale spandrels")
+    fine = Part(4,"Near Corner meeting stiles and transoms")
+    bay.box("Smoke",8.12,9.09,-10.59,-9.12,DECK,EAVE,"Porcelain")
+    for line in ([(8.12,-10.59),(9.09,-10.59)],[(9.09,-10.59),(9.09,-9.12)]):
+        for u in (0,.94):
+            strip(bay,"Silver",line,DECK,EAVE,.022,u,u+.06)
+        bars(fine,"Silver",line,DECK,EAVE,2,.028,.054)
+        for k in range(30):
+            z = DECK+k*STEP
+            strip(bay,"Porcelain",line,z,z+.27,.031)
+            strip(fine,"Silver",line,z+1.12,z+1.18,.026)
+            strip(fine,"Graphite",line,z+.28,z+1.12,.012,.065,.475)
+    bay.finish()
+    fine.finish()
+
+
 def shaft():
     skin = Part(4,"Thirty residential levels and shadowed sliding walls")
     mid = Part(4,"Mid Corner pilasters and inland lights")
@@ -274,7 +325,7 @@ def shaft():
     for i,(a,b) in edges(SHELL):
         if i == 7:
             continue  # Perforated wall modelled separately.
-        color = "Atlantic" if i in (0,2,3) else "Chalk"
+        color = "Atlantic" if i in (0,2,3) else "Porcelain" if i==1 else "Chalk"
         wall(skin,color,a,b,DECK,EAVE)
     skin.face("Cement", *((x,y,EAVE) for x,y in SHELL))
     for line in (FRONT,BACK[:2],BACK[1:3]):
@@ -293,30 +344,72 @@ def shaft():
             strip(trim,"Pewter",line,z+2.51,z+2.58,.052)
         if k in (15,18,29):
             strip(mid,"Fog",east,z,z+STEP,.018)
-        for j,(u,v) in enumerate(((.038,.228),(.31,.439),(.552,.68),(.766,.957))):
+        for j,(u,v) in enumerate(((.19,.226),(.235,.447),(.552,.68),(.766,.957))):
             p,q = mix(*east,u),mix(*east,v)
-            lo,hi = z+(.74 if j in (0,3) else 1.16),z+2.46
+            lo,hi = z+(.74 if j in (0,3) else 1.73 if j==1 else 1.16),z+2.46
             strip(skin,"Deep" if (j+k)%3 else "Blue",(p,q),lo,hi,.04)
-            strip(mid,"Pewter",(p,q),lo-.102,lo,.11)
-            bars(trim,"Silver",(p,q),lo,hi,3,.075)
+            if j==1:
+                # Short shade over the high light beside the drop sash.
+                plate(trim,[*outward(p,q,.19),q,p],hi-.06,hi+.04,"Fog","Silver","Slate")
+            elif j==3:
+                strip(mid,("Sky","Coral","Citron","Berry")[k%4],(p,q),lo,hi,
+                      .058,.02 if k%2 else .78,.22 if k%2 else .98)
+            else:
+                strip(mid,"Pewter",(p,q),lo-.102,lo,.11)
+            if j>=2:
+                bars(trim,"Silver",(p,q),lo,hi,3,.075)
             strip(trim,"Silver",(p,q),hi-.32,hi-.263,.076)
     for part in (skin,mid,trim):
         part.finish()
 
 
-def haunch(part,x,z,y):
-    # A tapered cheek under each projecting sunshade, deepest at the wall.
-    # In the YZ plane the profile is CCW when viewed from the northeast.
-    profile = [(y,z-.08),(-10.34,z-2.21),(-10.34,z-.08)]
-    left = [(x,u,v) for u,v in profile]
-    right = [(x+.29,u,v) for u,v in profile]
+def haunch(part,x,shift,z):
+    # The deep edge folds down to the shorter slab one level below.
+    # Leave the alternate end open, with the guard visible in the reveal.
+    left = [(x,-13.93,z-.1),(x+shift,-11.84,z-STEP+.04),
+            (x+shift,-10.37,z-STEP+.04),(x,-10.37,z-.1)]
+    right = [(u+.28,v,w) for u,v,w in left]
     part.face("Porcelain",*reversed(left))
     part.face("Chalk",*right)
     for i,(a,b) in edges(left):
-        part.face("Soffit",a,b,right[(i+1)%3],right[i])
+        part.face("Porcelain" if i==0 else "Soffit",a,b,right[(i+1)%4],right[i])
+
+
+def street_guard(slabs,glass,trim,z,k):
+    # A closed front band survives at distance. Fit the short returns to
+    # its inside face and bury their other ends in the sliding wall.
+    wide = k%2==0
+    x1,x2,y = (-13.18,8.68,-14.34) if wide else (-12.51,8.04,-12.6)
+    line = [(x1,y),(x2,y)]
+    base = "Reef" if wide else "Smoke"
+    slabs.box(base,x1,x2,y,y+.1,z+.04,z+1.02,"Silver")
+    hues = ("Sky","Berry","Coral","Citron","Sky","Coral","Berry","Citron")
+    offset = (k//2+3*(k%2))%len(hues)
+    for i in range(10):
+        if i in (2,5,8):
+            continue
+        strip(glass,hues[(offset+i)%len(hues)],line,z+.095,z+1.,.012,i/10,(i+1)/10)
+    strip(trim,"Silver",line,z+.978,z+1.025,.021)
+    bars(trim,"Silver",line,z+.09,z+.978,10,.02,.043)
+    for x,side in ((x1,1),(x2,-1)):
+        u,v = sorted((x,x+.1*side))
+        glass.box(hues[(offset+side)%len(hues)],u,v,y+.1,-10.39,z+.04,z+1.02,"Silver")
+        edge = [(x,y+.1),(x,-10.46)]
+        if side==1:
+            edge.reverse()
+        strip(trim,"Silver",edge,z+.978,z+1.025,.015)
+        bars(trim,"Pewter",edge,z+.09,z+.978,2,.016,.04)
 
 
 def terraces():
+    # The oblique view suggests recessed fins but doesn't resolve their
+    # spacing. Follow the three existing front pilasters. The slabs divide
+    # these continuous solids into bays, ending below the open roof gallery.
+    screens = Part(6,"Near Recessed gallery privacy screens")
+    for i in (1,2,3):
+        x,y = mix(*FRONT,i/4)
+        screens.box("Soffit",x-.09,x+.09,y-1.51,y+.04,DECK+.05,EAVE-STEP-.04)
+    screens.finish()
     for first in (0,10,20):
         label = f" L{first+8:02} to L{first+17:02}"
         slabs = Part(6,"Paired brise soleil and return slabs"+label)
@@ -326,40 +419,27 @@ def terraces():
             z = DECK + k*STEP
             wide = k%2 == 0
             if wide:
-                front = [(-13.61,-10.27),(-13.61,-13.11),(-11.22,-14.52),
-                         (6.94,-14.52),(9.12,-12.74),(9.12,-10.26)]
+                front = [(-13.61,-10.27),(-13.61,-13.98),(-13.18,-14.52),
+                         (8.68,-14.52),(9.12,-13.98),(9.12,-10.26)]
                 if k:
-                    haunch(slabs,-13.57,z,-13.03)
-                    haunch(slabs,8.73,z,-12.67)
+                    haunch(slabs,-13.57,.67,z)
+                    haunch(slabs,8.79,-.64,z)
             else:
-                front = [(-12.94,-10.27),(-12.94,-11.61),(-8.74,-12.78),
-                         (4.32,-12.78),(8.48,-11.92),(8.48,-10.26)]
+                front = [(-12.94,-10.27),(-12.94,-12.18),(-12.51,-12.78),
+                         (8.04,-12.78),(8.48,-12.18),(8.48,-10.26)]
             rear = TOWER[:4]+[(-13.55,3.55),(-13.55,2.08),
                               (-12.26,2.08),(-8.98,6.38),(9.06,6.38)]
-            plate(slabs,front,z-(.29 if wide else .17),z+.09,
+            plate(slabs,front,z-(.145 if wide else .115),z+.09,
                   "Chalk" if wide else "Porcelain","Stone")
             plate(slabs,rear,z-.21,z+.076,"Porcelain","Soffit")
-            for j,path in enumerate((front,rear[:6])):
-                # Inset from the arris. Terminate into the sliding wall.
-                rail = [mix(p,(-2,0),.011) for p in path]
-                if j:
-                    rail.insert(0,(8.86,6.56))
-                    rail[-1] = (-13.38,2.19)
-                else:
-                    rail[0] = (max(rail[0][0],-13.26),-10.39)
-                    rail[-1] = (min(rail[-1][0],8.92),-10.39)
-                color = "Porcelain" if j else ("Reef" if wide else "Blue")
-                ribbon(glass,rail,z+.031,z+1.105,.107,color)
-                for m,(a,b) in enumerate(zip(rail,rail[1:])):
-                    strip(trim,"Silver",(a,b),z+1.045,z+1.105,.016)
-                    if j:
-                        strip(trim,"Fog",(a,b),z+.82,z+.93,.024,.02,.98)
-                    else:
-                        bars(trim,"Silver",(a,b),z+.09,z+1.045,
-                             max(1,round(dist(a,b)/1.52)),.019,.045)
-                    if wide and not j and m==2:
-                        for u,accent in ((.054,"Lagoon"),(.883,"Guava")):
-                            strip(glass,accent,(a,b),z+.14,z+1.01,.012,u,u+.053)
+            street_guard(slabs,glass,trim,z,k)
+            rail = [mix(p,(-2,0),.011) for p in rear[:6]]
+            rail.insert(0,(8.86,6.56))
+            rail[-1] = (-13.38,2.19)
+            ribbon(glass,rail,z+.031,z+1.105,.107,"Porcelain")
+            for a,b in zip(rail,rail[1:]):
+                strip(trim,"Silver",(a,b),z+1.045,z+1.105,.016)
+                strip(trim,"Fog",(a,b),z+.82,z+.93,.024,.02,.98)
         for part in (slabs,glass,trim):
             part.finish()
 
@@ -425,6 +505,7 @@ def model():
     arrival()
     benches()
     shaft()
+    corner_lights()
     casements()
     terraces()
     sail()

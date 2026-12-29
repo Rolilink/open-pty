@@ -83,7 +83,12 @@ test('only verified records, embedded geometry and exact OSM versions are used',
     const photos=src.filter(s=>s.url.startsWith('https://commons.wikimedia.org/'))
     assert.ok(photos.length>0)
     for(const r of photos) {
-      assert.match(r.license,/^CC-BY-SA-(2|3|4)\.0$/)
+      if(r.license==='CC0-1.0'){
+        assert.ok(['atalaya','element'].includes(id))
+        assert.equal(r.creator,'Ayaita')
+        assert.match(r.url,/File:EdificioAtalaya_Panama\.JPG&oldid=1223640201$/)
+        assert.equal(r.sha256,'08d91b358e535db077672a1988c1db7f50b8b48e116122182081487740a267c3')
+      }else assert.match(r.license,/^CC-BY-SA-(2|3|4)\.0$/)
       assert.match(r.url,/&oldid=\d+$/)
       assert.match(r.sha256,/^[0-9a-f]{64}$/)
       assert.match(r.sha1,/^[0-9a-f]{40}$/)

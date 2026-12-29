@@ -1,0 +1,176 @@
+{
+  "credit": "Derived from © OpenStreetMap contributors, ODbL 1.0, Geofabrik Panama 2026-12-26. See SOURCES.md. Local coordinates in metres, x east and z south.",
+  "sites": {
+    "balboa32": {
+      "title": "Edificio Balboa 32",
+      "origin": [
+        -1555.175,
+        352.303
+      ],
+      "angle": 150.43753323,
+      "heightM": 16,
+      "heightBasis": "Model estimate",
+      "parent": "w1093272143",
+      "footprints": {
+        "w1093272143": {
+          "v": 3,
+          "date": "2026-11-24",
+          "t": {
+            "building": "apartments",
+            "building:levels": "5",
+            "name": "Edificio Balboa 32"
+          },
+          "p": [
+            [
+              -1557.5616,
+              339.534
+            ],
+            [
+              -1551.0405,
+              343.2502
+            ],
+            [
+              -1550.5127,
+              342.3433
+            ],
+            [
+              -1542.749,
+              346.7563
+            ],
+            [
+              -1553.3169,
+              365.0718
+            ],
+            [
+              -1567.6016,
+              356.9426
+            ],
+            [
+              -1557.5616,
+              339.534
+            ]
+          ]
+        }
+      },
+      "doors": [
+        {
+          "way": "w1093272143",
+          "indices": [
+            0,
+            1
+          ],
+          "centreXZ": [
+            -1554.30105,
+            341.3921
+          ],
+          "sillM": 6.57,
+          "openingM": 1.8,
+          "estimate": true
+        }
+      ]
+    },
+    "casas32": {
+      "title": "Calle 32 Este · Dos edificios bajos",
+      "origin": [
+        -1573.782,
+        346.917
+      ],
+      "angle": 150.43753323,
+      "heightM": 6.4,
+      "heightBasis": "Model estimate",
+      "parent": "w1093272141",
+      "footprints": {
+        "w1093272141": {
+          "v": 2,
+          "date": "2026-11-24",
+          "t": {
+            "building": "yes",
+            "building:levels": "2"
+          },
+          "p": [
+            [
+              -1566.326,
+              334.4906
+            ],
+            [
+              -1580.8856,
+              359.5749
+            ],
+            [
+              -1589.8149,
+              354.6421
+            ],
+            [
+              -1575.3433,
+              329.4251
+            ],
+            [
+              -1566.326,
+              334.4906
+            ]
+          ]
+        },
+        "w1093272142": {
+          "v": 2,
+          "date": "2026-11-24",
+          "t": {
+            "building": "yes",
+            "building:levels": "1"
+          },
+          "p": [
+            [
+              -1572.3412,
+              364.4082
+            ],
+            [
+              -1580.8856,
+              359.5749
+            ],
+            [
+              -1566.326,
+              334.4906
+            ],
+            [
+              -1557.7485,
+              339.2243
+            ],
+            [
+              -1572.3412,
+              364.4082
+            ]
+          ]
+        }
+      },
+      "doors": [
+        {
+          "way": "w1093272141",
+          "indices": [
+            3,
+            0
+          ],
+          "centreXZ": [
+            -1570.83465,
+            331.95785
+          ],
+          "sillM": 6.57,
+          "openingM": 1.6,
+          "estimate": true
+        },
+        {
+          "way": "w1093272142",
+          "indices": [
+            2,
+            3
+          ],
+          "centreXZ": [
+            -1562.03725,
+            336.85745
+          ],
+          "sillM": 6.57,
+          "openingM": 1.6,
+          "estimate": true
+        }
+      ]
+    }
+  }
+}

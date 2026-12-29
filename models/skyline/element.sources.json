@@ -79,5 +79,21 @@
     "sha1": "6894095e49c417a2b4980ff957cfefc8dd0dd392",
     "sha256": "21bbdfdc1c355d403f092993674d47e12867969cb1499c0d12b1a42e01ee979f",
     "verification": "Commons credits the original Flickr photographer. FlickreviewR 2 confirmed CC BY-SA 2.0 on 2018-10-02. Canon EOS 80D metadata matches capture date. Original bytes matched Commons SHA-1."
+  },
+  {
+    "title": "File:EdificioAtalaya Panama.JPG",
+    "creator": "Ayaita",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201",
+    "date": "2012-07-21",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "attribution": "EdificioAtalaya Panama.JPG, Ayaita, 21 July 2012. Wikimedia Commons. https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201 · CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/",
+    "shareAlike": "No share-alike obligation under the CC0 dedication. Keep the provenance for verification.",
+    "verified": true,
+    "fileVersion": "2012-07-23T15:01:56Z · 8840900 bytes",
+    "sha1": "a0f9cf7002fe10b3bc053264f3708bd46f17ff7a",
+    "sha256": "08d91b358e535db077672a1988c1db7f50b8b48e116122182081487740a267c3",
+    "verification": "Own work uploaded by Ayaita. Matched the CC0 dedication and date in the individual Commons revision and the SHA-1 of the original file. The approximate geotag falls inside the mapped wing and is unsuitable for camera calibration.",
+    "modifications": "Compared the probable adjacent tower at left, with angular white frames and multicoloured gallery edges. Identification is inferred. This view cannot verify the upper storeys. Dimensions, placement of details and occluded surfaces are estimated. Reduced for inspection only. No tracing or reproduced pixels."
   }
 ]

@@ -6,7 +6,10 @@ The stepped upper shaft occupies the mapped high part. The second
 part sets out the base. The model interprets the light piers, horizontal
 galleries, screened parking and sloping roofline of a tower in the
 2017 bay views. The identification follows the skyline order and is
-uncertain. Street glazing, canopy, crown, balcony depth and rear
+uncertain. The neighbour at left in Ayaita’s 2012 photograph of Atalaya
+has angled white gallery ends and multicoloured guards. Its position
+makes Element a probable match. The number, sequence and exact colours
+of the panels, street glazing, canopy, crown, balcony depth and rear
 elevations are estimates.
 
 ## Files and placement
@@ -23,7 +26,10 @@ Use `/#C1-element` for the exterior and `/#street-element` at street level.
 Plan © OpenStreetMap contributors, [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 The [project register](../../SOURCES.md#checkpoint-27) records the
 geographic and visual sources separately. These photographs provided
-visual context only. No photographic pixels are embedded.
+visual context only. No photographic pixels are embedded. See the
+[updated source notes](../../SOURCES.md#checkpoint-33) and [Calle 32
+guide](calle32.md) for feature versions, estimates and model changes.
 
+- [EdificioAtalaya Panama.JPG](https://commons.wikimedia.org/w/index.php?title=File:EdificioAtalaya_Panama.JPG&oldid=1223640201) by Ayaita · 21 July 2012 · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [Panama 2017-03-19 (33861734570).jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(33861734570).jpg&oldid=1195159055) by Guillaume Baviere · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
 - [Panama 2017-03-19 (34226616836).jpg](https://commons.wikimedia.org/w/index.php?title=File:Panama_2017-03-19_(34226616836).jpg&oldid=932743802) by Guillaume Baviere · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)

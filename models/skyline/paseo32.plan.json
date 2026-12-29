@@ -1,0 +1,415 @@
+{
+  "id": "paseo32",
+  "title": "Calle 32 Este · Paseo suroeste",
+  "package": "C1",
+  "base": [
+    -1560,
+    335
+  ],
+  "credit": "Derived from © OpenStreetMap contributors, ODbL 1.0, Geofabrik Panama 2026-12-26.",
+  "database": {
+    "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "https://www.openstreetmap.org/copyright",
+    "changes": "Selected vertices and building rings projected to the project grid. Retain attribution on produced works and make adapted databases available under ODbL 1.0 with source or qualifying changes.",
+    "extractDate": "2026-12-26",
+    "verifiedDate": "2026-12-26"
+  },
+  "terrain": {
+    "product": "Copernicus WorldDEM-30 GLO-30 DSM, COP-DEM-GLO-30-F",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "sourceSpacingArcSeconds": 1,
+    "releasedGridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "processing": "Smoothed, 50 m resampled decimetre ground estimate derived from a DSM. Evaluated with the released native pads and no local corridor cuts. The generator samples the released evaluator on a local 1 m lattice, bilinearly interpolates to mesh positions and buries the edges 0.15 m. Elevations are metres EGM2008.",
+    "releaseSpacingM": 50
+  },
+  "projection": {
+    "datum": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Project x east, z south in metres. Blender X east, Y north, Z up from minimum mesh elevation. No rotation.",
+    "anchorLatLon": [
+      8.9669710943,
+      -79.534186074
+    ]
+  },
+  "features": {
+    "w28878221": {
+      "v": 22,
+      "date": "2026-11-27",
+      "tags": {
+        "highway": "residential",
+        "name": "Calle 32 Este",
+        "oneway": "yes",
+        "source": "KG Ground Survey 2015",
+        "surface": "asphalt"
+      },
+      "url": "https://www.openstreetmap.org/way/28878221/history/22",
+      "indices": [
+        9,
+        10
+      ],
+      "nodes": [
+        3873491144,
+        14410960483
+      ],
+      "p": [
+        [
+          -1602.0103,
+          304.2302
+        ],
+        [
+          -1537.6246,
+          340.7506
+        ]
+      ]
+    },
+    "w1583834304": {
+      "v": 1,
+      "date": "2026-11-24",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "url": "https://www.openstreetmap.org/way/1583834304/history/1",
+      "indices": [
+        0,
+        1,
+        2
+      ],
+      "nodes": [
+        14410960483,
+        14410960486,
+        14410960484
+      ],
+      "p": [
+        [
+          -1537.6246,
+          340.7506
+        ],
+        [
+          -1541.3964,
+          347.5083
+        ],
+        [
+          -1554.0976,
+          369.9935
+        ]
+      ]
+    },
+    "w1093272141": {
+      "v": 2,
+      "date": "2026-11-24",
+      "tags": {
+        "building": "yes",
+        "building:levels": "2"
+      },
+      "url": "https://www.openstreetmap.org/way/1093272141/history/2",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "nodes": [
+        10012502997,
+        10012502996,
+        10012502995,
+        10012502994,
+        10012502997
+      ],
+      "p": [
+        [
+          -1566.326,
+          334.4906
+        ],
+        [
+          -1580.8856,
+          359.5749
+        ],
+        [
+          -1589.8149,
+          354.6421
+        ],
+        [
+          -1575.3433,
+          329.4251
+        ],
+        [
+          -1566.326,
+          334.4906
+        ]
+      ]
+    },
+    "w1093272142": {
+      "v": 2,
+      "date": "2026-11-24",
+      "tags": {
+        "building": "yes",
+        "building:levels": "1"
+      },
+      "url": "https://www.openstreetmap.org/way/1093272142/history/2",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "nodes": [
+        10012503001,
+        10012502996,
+        10012502997,
+        10012503000,
+        10012503001
+      ],
+      "p": [
+        [
+          -1572.3412,
+          364.4082
+        ],
+        [
+          -1580.8856,
+          359.5749
+        ],
+        [
+          -1566.326,
+          334.4906
+        ],
+        [
+          -1557.7485,
+          339.2243
+        ],
+        [
+          -1572.3412,
+          364.4082
+        ]
+      ]
+    },
+    "w1093272143": {
+      "v": 3,
+      "date": "2026-11-24",
+      "tags": {
+        "building": "apartments",
+        "building:levels": "5",
+        "name": "Edificio Balboa 32"
+      },
+      "url": "https://www.openstreetmap.org/way/1093272143/history/3",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "nodes": [
+        10012503005,
+        14410960479,
+        14410960480,
+        10012503002,
+        10012503003,
+        10012503004,
+        10012503005
+      ],
+      "p": [
+        [
+          -1557.5616,
+          339.534
+        ],
+        [
+          -1551.0405,
+          343.2502
+        ],
+        [
+          -1550.5127,
+          342.3433
+        ],
+        [
+          -1542.749,
+          346.7563
+        ],
+        [
+          -1553.3169,
+          365.0718
+        ],
+        [
+          -1567.6016,
+          356.9426
+        ],
+        [
+          -1557.5616,
+          339.534
+        ]
+      ]
+    }
+  },
+  "releasedTile": {
+    "id": "-1_0",
+    "roads": {
+      "w28878221": {
+        "widthM": 7,
+        "p": [
+          [
+            -1602.01,
+            304.23
+          ],
+          [
+            -1491.97,
+            366.63
+          ]
+        ],
+        "asphaltM": 7,
+        "shoulderEachSideM": 0.8,
+        "asphaltLiftM": 0.425,
+        "shoulderLiftM": 0.345
+      },
+      "w1583834304": {
+        "widthM": 4,
+        "p": [
+          [
+            -1537.62,
+            340.75
+          ],
+          [
+            -1554.1,
+            369.99
+          ]
+        ],
+        "renderedWidthM": 2.8,
+        "liftM": 0.38
+      }
+    }
+  },
+  "doors": [
+    {
+      "way": "w1093272141",
+      "indices": [
+        3,
+        0
+      ],
+      "centreXZ": [
+        -1570.83465,
+        331.95785
+      ],
+      "sillM": 6.57,
+      "openingM": 1.6,
+      "estimate": true,
+      "groundM": 6.08
+    },
+    {
+      "way": "w1093272142",
+      "indices": [
+        2,
+        3
+      ],
+      "centreXZ": [
+        -1562.03725,
+        336.85745
+      ],
+      "sillM": 6.57,
+      "openingM": 1.6,
+      "estimate": true,
+      "groundM": 6.08
+    },
+    {
+      "way": "w1093272143",
+      "indices": [
+        0,
+        1
+      ],
+      "centreXZ": [
+        -1554.30105,
+        341.3921
+      ],
+      "sillM": 6.57,
+      "openingM": 1.8,
+      "estimate": true,
+      "groundM": 6.08
+    }
+  ],
+  "design": {
+    "stationAxis": {
+      "way": "w28878221",
+      "indices": [
+        9,
+        10
+      ],
+      "positiveOffset": "Southwest, to the right looking southeast."
+    },
+    "stationRangeM": [
+      32,
+      71.7
+    ],
+    "offsetRangeM": [
+      4.4,
+      7.58
+    ],
+    "furnishingLimitM": 5.68,
+    "riseRunsM": [
+      [
+        32,
+        39.7
+      ],
+      [
+        62.3,
+        71.7
+      ]
+    ],
+    "burialM": 0.15,
+    "assumptions": [
+      "Original illustrative sidewalk, furniture and drainage design; paving and street furniture have no field survey.",
+      "Door locations, openings and sill heights follow the estimated calle32.plan.json design. The three building placements use an estimated ground level of 6.08 m.",
+      "The walk follows released ground with smooth changes of grade at the ends. Approaches extend to the exact estimated sill openings. Crossfall drains toward the street-side slot grates.",
+      "The existing paved shoulder and the service driveway are kept open. No drainage connection or downstream pipe is modeled.",
+      "Continuous fitted paving follows the selected facade segments, including the short Balboa 32 return, with a straight tie between the two nearest corners across the narrow gap. The tie ends at the frontage and preserves access behind it.",
+      "The northwest edge fans out from the existing terrain taper to the first facade corner. The southeast wall course stops at the terrain taper before the driveway. The fitted course is flush through each estimated door opening.",
+      "The planter palms use original illustrative pinnate fronds with unequal lengths and crown angles."
+    ],
+    "wallFronts": {
+      "w1093272141": [
+        3,
+        0
+      ],
+      "w1093272142": [
+        2,
+        3
+      ],
+      "w1093272143": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "originalAdditions": {
+    "creator": "OpenAI Codex for the Open PTY contribution",
+    "license": "CC0 1.0",
+    "terms": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "scope": "Newly authored generator code and original paving and street furniture geometry. The OpenStreetMap-derived data, terrain and shared writer retain their respective terms."
+  }
+}

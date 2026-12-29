@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Atalaya and Calle 32 Este** start at `/#C1-atalaya`. Compare the
+terracotta panels with Element’s colourful gallery edges, then follow
+the [street behind the two towers](models/skyline/calle32.md) at
+`/#street-paseo32`. The matching Godot views are stops 31–40.
+
 **Calle 30 to Calle 31 Este** on Avenida Balboa opens at `/#C1-h2o`.
 See how the narrower tower rises behind the open terrace. Follow the
 [street around the block](models/skyline/treinta.md) at `/#street-paseotreinta`

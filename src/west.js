@@ -202,6 +202,14 @@ export const promenadeCuts = {
 }
 
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===1583834304) {
+    // The Calle 32 driveway runs 1.52 m from the Balboa 32 outline.
+    // Keep its centreline and grade, with 12 cm of model clearance
+    // instead of carrying the generic 4 m service strip into the wall.
+    batch.tint(0xf4efe2)
+    batch.street(points,Math.min(width,2.8),y,ground,.09,true)
+    return true
+  }
   if(id===264349667) {
     // The Balboa crossing scene includes both lane crossings and the
     // landing to 1.6 m past the turn at n6521715176. See balboasur.py.
