@@ -795,3 +795,24 @@ bottom faces with the terrain triangles to verify contact. The lowest
 palm foliage clears the highest nominal pavement in this plot by more
 than 7.36 m in all three meshes. These model estimates cannot establish
 clearance for travel. The DEM and grade adjustments are unchanged.
+
+## Checkpoint 46
+
+The [Don Bosco block](models/skyline/basilica.md) crosses the western
+edge of `-1_-1` into `-2_-1`. The displayed ground equals the raw grid
+on these four outlines. Values use metres relative to EGM2008. The
+depth column bounds the buried foundation at the high point.
+
+| Site | Terrain range | Base | Depth | Estimated landing |
+| --- | ---: | ---: | ---: | ---: |
+| Basílica Don Bosco | 16.669–20.276 | 16.62 | 3.66 | 20.22 |
+| Edificio Central | 20.611–20.907 | 20.57 | 0.34 | 20.91 |
+| La Granja | 16.648–20.383 | 16.60 | 3.79 | 20.39 |
+| Saloon | 20.029–20.585 | 19.98 | 0.61 | 20.59 |
+
+The [bell tower](https://www.openstreetmap.org/way/1490874655/history/3)
+stands on a patch between 19.394 and 19.704 m. Its mapped 30 m height
+above an estimated local grade of 19.55 m places the cornice at
+49.55 m EGM2008. The model measures 32.93 m above its lower base.
+A 30 m extrusion of the entire church would misplace the tower top
+and all seven surrounding roofs. No terrain samples were edited.

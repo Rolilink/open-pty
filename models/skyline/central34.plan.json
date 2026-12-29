@@ -1,0 +1,189 @@
+{
+  "id": "central34",
+  "title": "Edificio Central",
+  "package": "C1",
+  "base": [
+    -1919,
+    -80
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w255532410",
+  "features": {
+    "w255532410": {
+      "v": 4,
+      "date": "2026-11-22",
+      "p": [
+        [
+          -1924.6094,
+          -99.1649
+        ],
+        [
+          -1899.8889,
+          -85.4061
+        ],
+        [
+          -1913.5688,
+          -61.1402
+        ],
+        [
+          -1938.2893,
+          -74.8879
+        ],
+        [
+          -1924.6094,
+          -99.1649
+        ]
+      ],
+      "nodes": [
+        14319590148,
+        2612144693,
+        14319590149,
+        14319590150,
+        14319590148
+      ],
+      "t": {
+        "building": "yes",
+        "building:levels": "5",
+        "name": "Edificio Central",
+        "roof:shape": "flat",
+        "roof:colour": "#3b3d38"
+      },
+      "url": "https://www.openstreetmap.org/way/255532410/history/4"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated ground from resampled, smoothed and locally adjusted Copernicus DSM. public/relief/heights.bin with cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) and plotHeights including facet crossings. Apron samples across Calle Basilica threshold, then centre at 5%, ramp end and door.",
+    "rangeM": [
+      20.611402,
+      20.906641
+    ],
+    "samplesXZHeightM": [
+      [
+        -1924.6094,
+        -99.1649,
+        20.849004
+      ],
+      [
+        -1899.8889,
+        -85.4061,
+        20.851172
+      ],
+      [
+        -1913.5688,
+        -61.1402,
+        20.611402
+      ],
+      [
+        -1938.2893,
+        -74.8879,
+        20.669816
+      ]
+    ],
+    "anchorM": 20.57,
+    "apronXZHeightM": [
+      [
+        -1930.423788,
+        -70.513689,
+        20.699512
+      ],
+      [
+        -1928.894383,
+        -69.663147,
+        20.696631
+      ],
+      [
+        -1927.364978,
+        -68.812606,
+        20.688126
+      ],
+      [
+        -1928.733996,
+        -69.951549,
+        20.699515
+      ],
+      [
+        -1925.978242,
+        -74.906822,
+        20.743758
+      ],
+      [
+        -1925.686628,
+        -75.431189,
+        20.747605
+      ]
+    ]
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "estimated": true,
+    "groundM": 20.57,
+    "foundationDepthM": 0.34,
+    "baseBelowMinimumM": 0.041402,
+    "heightM": 20.14,
+    "levels": 5,
+    "podiumLevels": 1,
+    "podiumHeightM": 4.54,
+    "firstSlabM": 4.54,
+    "pitchM": 3.25,
+    "roofCapM": 17.54,
+    "roofScreenM": 2.6,
+    "entrance": {
+      "edge": 2,
+      "xz": [
+        -1928.894383275242,
+        -69.66314739964992
+      ],
+      "inwardXZ": [
+        0.4860234977069845,
+        -0.873945741837941
+      ],
+      "landingM": 20.91,
+      "doorDepthM": 6.6,
+      "rampLengthM": 6,
+      "widthM": 3.5,
+      "estimated": true
+    },
+    "estimates": "Mapped five levels and flat roof. Estimated 4.20 m commercial level plus four 3.25 m floors and 2.60 m stairhead above the roof. Palette, fins, bays, Avenida Central arcade, Calle Basilica entry and plant are conjectural. No verified photographs, surveyed dimensions or access claims."
+  }
+}

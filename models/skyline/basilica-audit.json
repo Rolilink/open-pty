@@ -1,0 +1,1940 @@
+{
+  "schema_version": 1,
+  "issue": 18,
+  "package": "C1",
+  "checkpoint": 46,
+  "tile": "-1_-1",
+  "calidonia": {
+    "relation": "r11381614",
+    "version": 10,
+    "timestamp_utc": "2025-08-21T03:29:49+00:00",
+    "history_url": "https://www.openstreetmap.org/relation/11381614/history/10",
+    "tags": {
+      "name": "Calidonia",
+      "boundary": "administrative",
+      "admin_level": "8"
+    }
+  },
+  "source": {
+    "title": "Geofabrik Panama extract of 26 December 2026",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "credit": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "terms": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "modifications": "Selected tags and full way geometry, projected and measured. Coordinates rounded for display.",
+    "share_alike": "Retain attribution and make publicly used adapted databases or qualifying changes available under ODbL."
+  },
+  "method": {
+    "projection": "WGS84 to local metres. X=(lon+79.52)*109967 and Z=(8.97-lat)*110601.",
+    "parts": "Closed part ways with positive-area intersection. Heights in metres differ from levels.",
+    "access": "Point spacing does not establish a path, accessibility or access rights.",
+    "coverage": "The tile field identifies the display owner. Areas in both tiles are recorded."
+  },
+  "buildings": {
+    "w255532408": {
+      "name": "Basílica Don Bosco",
+      "levels": null,
+      "area_m2": 1540.8662,
+      "area_by_tile_m2": {
+        "-2_-1": 300.0339,
+        "-1_-1": 1240.8322
+      },
+      "parts_m2": {
+        "w1490874654": 133.5416,
+        "w1490874655": 31.9333,
+        "w1490874657": 168.846,
+        "w1490874658": 142.3319,
+        "w1490874659": 739.5218,
+        "w1490874660": 123.1754,
+        "w1490874661": 118.4526,
+        "w1583038175": 83.0635
+      },
+      "entrance_tags_on_outline": {
+        "n13663758892": {
+          "version": 1,
+          "timestamp_utc": "2026-03-20T01:07:36+00:00",
+          "history_url": "https://www.openstreetmap.org/node/13663758892/history/1",
+          "tags": {
+            "entrance": "main"
+          }
+        }
+      },
+      "footway_connections": []
+    },
+    "w255532410": {
+      "name": "Edificio Central",
+      "levels": 5,
+      "area_m2": 788.1457,
+      "area_by_tile_m2": {
+        "-1_-1": 788.1457
+      },
+      "parts_m2": {},
+      "entrance_tags_on_outline": {},
+      "footway_connections": []
+    },
+    "w255532413": {
+      "name": "Edificio La Granja",
+      "levels": 5,
+      "area_m2": 650.1958,
+      "area_by_tile_m2": {
+        "-1_-1": 650.1958
+      },
+      "parts_m2": {},
+      "entrance_tags_on_outline": {},
+      "footway_connections": []
+    },
+    "w698721736": {
+      "name": "Edificio Saloon",
+      "levels": 5,
+      "area_m2": 1016.6776,
+      "area_by_tile_m2": {
+        "-1_-1": 1016.6776
+      },
+      "parts_m2": {},
+      "entrance_tags_on_outline": {},
+      "footway_connections": []
+    }
+  },
+  "approach": {
+    "tower_neighbour": {
+      "from": "w1490874655",
+      "to": "w387026452",
+      "nodes": [
+        "n3903689138",
+        "n3903689139"
+      ],
+      "length_m": 5.7765
+    },
+    "door_to_gate_m": 3.7567,
+    "stop_to_avenida_axis_m": 9.1383,
+    "fence_length_m": 38.6771
+  },
+  "street_nodes": {
+    "n247116244": {
+      "version": 22,
+      "timestamp_utc": "2025-02-18T22:57:23+00:00",
+      "history_url": "https://www.openstreetmap.org/node/247116244/history/22",
+      "tags": {},
+      "xz_m": [
+        -2069.567943,
+        -190.897326
+      ],
+      "ways": [
+        "w29426452",
+        "w223218417",
+        "w1361020793"
+      ]
+    },
+    "n317441290": {
+      "version": 19,
+      "timestamp_utc": "2018-10-03T16:27:23+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441290/history/19",
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "xz_m": [
+        -1846.169983,
+        -279.953251
+      ],
+      "ways": [
+        "w380228813",
+        "w618626188",
+        "w619834155",
+        "w1427235705"
+      ]
+    },
+    "n317441503": {
+      "version": 30,
+      "timestamp_utc": "2026-11-21T19:17:00+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441503/history/30",
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals": "signal"
+      },
+      "xz_m": [
+        -1915.614143,
+        -144.88731
+      ],
+      "ways": [
+        "w28878182",
+        "w223218417",
+        "w619834155"
+      ]
+    },
+    "n317441504": {
+      "version": 18,
+      "timestamp_utc": "2024-10-26T23:07:42+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441504/history/18",
+      "tags": {},
+      "xz_m": [
+        -1815.896068,
+        -88.071576
+      ],
+      "ways": [
+        "w28878153",
+        "w28878182",
+        "w702927500"
+      ]
+    },
+    "n317441508": {
+      "version": 18,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441508/history/18",
+      "tags": {},
+      "xz_m": [
+        -1853.856676,
+        -20.151502
+      ],
+      "ways": [
+        "w28878183",
+        "w702927500"
+      ]
+    },
+    "n317441511": {
+      "version": 27,
+      "timestamp_utc": "2026-11-29T16:56:25+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441511/history/27",
+      "tags": {},
+      "xz_m": [
+        -1948.351319,
+        -73.627086
+      ],
+      "ways": [
+        "w28878183",
+        "w619834155"
+      ]
+    },
+    "n317441553": {
+      "version": 26,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441553/history/26",
+      "tags": {},
+      "xz_m": [
+        -1983.133881,
+        -18.337646
+      ],
+      "ways": [
+        "w28878196",
+        "w619834155"
+      ]
+    },
+    "n317441602": {
+      "version": 15,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317441602/history/15",
+      "tags": {},
+      "xz_m": [
+        -1886.044017,
+        35.624582
+      ],
+      "ways": [
+        "w28878196",
+        "w702927500"
+      ]
+    },
+    "n317442587": {
+      "version": 24,
+      "timestamp_utc": "2024-03-19T21:59:45+00:00",
+      "history_url": "https://www.openstreetmap.org/node/317442587/history/24",
+      "tags": {},
+      "xz_m": [
+        -1999.288034,
+        6.326377
+      ],
+      "ways": [
+        "w223218416",
+        "w619827512",
+        "w619834155"
+      ]
+    },
+    "n3042300820": {
+      "version": 3,
+      "timestamp_utc": "2026-10-22T04:09:14+00:00",
+      "history_url": "https://www.openstreetmap.org/node/3042300820/history/3",
+      "tags": {},
+      "xz_m": [
+        -1883.591753,
+        -243.941566
+      ],
+      "ways": [
+        "w619834155",
+        "w1570554155"
+      ]
+    },
+    "n3049758951": {
+      "version": 3,
+      "timestamp_utc": "2025-09-05T02:43:18+00:00",
+      "history_url": "https://www.openstreetmap.org/node/3049758951/history/3",
+      "tags": {
+        "highway": "bus_stop",
+        "name": "Iglesia Don Bosco",
+        "public_transport": "platform",
+        "bus": "yes"
+      },
+      "xz_m": [
+        -1942.808982,
+        -107.581593
+      ],
+      "ways": []
+    },
+    "n11380850432": {
+      "version": 2,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/11380850432/history/2",
+      "tags": {},
+      "xz_m": [
+        -1925.280243,
+        13.814065
+      ],
+      "ways": [
+        "w28878196",
+        "w1227287760"
+      ]
+    },
+    "n13663758891": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/node/13663758891/history/1",
+      "tags": {
+        "barrier": "gate"
+      },
+      "xz_m": [
+        -1962.745999,
+        -81.689899
+      ],
+      "ways": []
+    },
+    "n13663758892": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/node/13663758892/history/1",
+      "tags": {
+        "entrance": "main"
+      },
+      "xz_m": [
+        -1966.099993,
+        -83.382094
+      ],
+      "ways": []
+    },
+    "n14374516269": {
+      "version": 1,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14374516269/history/1",
+      "tags": {
+        "barrier": "gate"
+      },
+      "xz_m": [
+        -1989.500971,
+        -157.285682
+      ],
+      "ways": [
+        "w1578815077"
+      ]
+    },
+    "n14374516270": {
+      "version": 1,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14374516270/history/1",
+      "tags": {},
+      "xz_m": [
+        -1987.191664,
+        -166.189063
+      ],
+      "ways": [
+        "w223218417",
+        "w1578815077"
+      ]
+    },
+    "n14376217180": {
+      "version": 1,
+      "timestamp_utc": "2026-11-14T05:28:58+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14376217180/history/1",
+      "tags": {
+        "barrier": "gate"
+      },
+      "xz_m": [
+        -1994.284535,
+        -159.597243
+      ],
+      "ways": [
+        "w1579118219"
+      ]
+    },
+    "n14376217181": {
+      "version": 1,
+      "timestamp_utc": "2026-11-14T05:28:58+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14376217181/history/1",
+      "tags": {},
+      "xz_m": [
+        -1992.052205,
+        -167.648996
+      ],
+      "ways": [
+        "w223218417",
+        "w1579118219"
+      ]
+    },
+    "n14403614849": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T19:17:00+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14403614849/history/1",
+      "tags": {},
+      "xz_m": [
+        -1879.40201,
+        -253.066148
+      ],
+      "ways": [
+        "w619834155",
+        "w1582878860"
+      ]
+    },
+    "n14403918419": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T20:35:02+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14403918419/history/1",
+      "tags": {},
+      "xz_m": [
+        -1998.540258,
+        5.198247
+      ],
+      "ways": [
+        "w619834155",
+        "w1582915817"
+      ]
+    },
+    "n14403918421": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T20:35:02+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14403918421/history/1",
+      "tags": {},
+      "xz_m": [
+        -1990.666621,
+        10.230593
+      ],
+      "ways": [
+        "w1582915814",
+        "w1582915817"
+      ]
+    },
+    "n14458791200": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14458791200/history/1",
+      "tags": {},
+      "xz_m": [
+        -1962.767993,
+        -50.710558
+      ],
+      "ways": [
+        "w619834155",
+        "w1590523666"
+      ]
+    },
+    "n14458812401": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14458812401/history/1",
+      "tags": {},
+      "xz_m": [
+        -1984.409498,
+        -64.015859
+      ],
+      "ways": [
+        "w1590523665",
+        "w1590523667"
+      ]
+    },
+    "n14458812406": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/node/14458812406/history/1",
+      "tags": {},
+      "xz_m": [
+        -1975.689115,
+        -58.518989
+      ],
+      "ways": [
+        "w1590523666",
+        "w1590523667"
+      ]
+    }
+  },
+  "connecting_ways": {
+    "w28878153": {
+      "version": 40,
+      "timestamp_utc": "2024-10-26T23:07:42+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878153/history/40",
+      "tags": {
+        "name": "Avenida Perú",
+        "highway": "secondary",
+        "lanes": "3",
+        "surface": "asphalt"
+      }
+    },
+    "w29426452": {
+      "version": 26,
+      "timestamp_utc": "2026-12-01T19:29:18+00:00",
+      "history_url": "https://www.openstreetmap.org/way/29426452/history/26",
+      "tags": {
+        "name": "Avenida Simón Bolívar",
+        "highway": "primary",
+        "lanes": "4",
+        "surface": "asphalt"
+      }
+    },
+    "w223218416": {
+      "version": 8,
+      "timestamp_utc": "2024-04-02T23:03:38+00:00",
+      "history_url": "https://www.openstreetmap.org/way/223218416/history/8",
+      "tags": {
+        "name": "Calle U",
+        "highway": "tertiary",
+        "surface": "asphalt"
+      }
+    },
+    "w380228813": {
+      "version": 2,
+      "timestamp_utc": "2015-11-25T17:02:17+00:00",
+      "history_url": "https://www.openstreetmap.org/way/380228813/history/2",
+      "tags": {
+        "name": "Calle 36",
+        "highway": "residential",
+        "surface": "asphalt"
+      }
+    },
+    "w618626188": {
+      "version": 2,
+      "timestamp_utc": "2024-03-04T21:32:59+00:00",
+      "history_url": "https://www.openstreetmap.org/way/618626188/history/2",
+      "tags": {
+        "name": "Calle Juan Antonio Guisado",
+        "highway": "residential"
+      }
+    },
+    "w619827512": {
+      "version": 4,
+      "timestamp_utc": "2026-11-20T17:43:20+00:00",
+      "history_url": "https://www.openstreetmap.org/way/619827512/history/4",
+      "tags": {
+        "name": "Avenida Central",
+        "highway": "secondary",
+        "lanes": "3",
+        "surface": "asphalt"
+      }
+    },
+    "w702927500": {
+      "version": 4,
+      "timestamp_utc": "2024-10-10T22:33:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/702927500/history/4",
+      "tags": {
+        "name": "Avenida Perú",
+        "highway": "secondary",
+        "lanes": "2",
+        "surface": "asphalt"
+      }
+    },
+    "w1227287760": {
+      "version": 2,
+      "timestamp_utc": "2026-11-13T18:19:49+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1227287760/history/2",
+      "tags": {
+        "highway": "service"
+      }
+    },
+    "w1361020793": {
+      "version": 1,
+      "timestamp_utc": "2025-02-18T22:57:23+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1361020793/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      }
+    },
+    "w1427235705": {
+      "version": 3,
+      "timestamp_utc": "2026-11-21T15:53:17+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1427235705/history/3",
+      "tags": {
+        "name": "Avenida Central",
+        "highway": "secondary",
+        "lanes": "3",
+        "surface": "asphalt"
+      }
+    },
+    "w1570554155": {
+      "version": 1,
+      "timestamp_utc": "2026-10-22T04:09:14+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1570554155/history/1",
+      "tags": {
+        "highway": "service"
+      }
+    },
+    "w1582878860": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T19:17:00+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1582878860/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      }
+    },
+    "w1582915814": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T20:35:02+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1582915814/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      }
+    }
+  },
+  "ways": {
+    "w28878182": {
+      "version": 12,
+      "timestamp_utc": "2015-12-21T20:02:38+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878182/history/12",
+      "tags": {
+        "name": "Calle 34 Este",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n317441503",
+        "n317441504"
+      ],
+      "vertices_xz_m": [
+        [
+          -1915.614143,
+          -144.88731
+        ],
+        [
+          -1815.896068,
+          -88.071576
+        ]
+      ]
+    },
+    "w28878183": {
+      "version": 7,
+      "timestamp_utc": "2015-12-21T20:02:37+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878183/history/7",
+      "tags": {
+        "name": "Calle Basilica",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n317441508",
+        "n317441511"
+      ],
+      "vertices_xz_m": [
+        [
+          -1853.856676,
+          -20.151502
+        ],
+        [
+          -1948.351319,
+          -73.627086
+        ]
+      ]
+    },
+    "w28878196": {
+      "version": 9,
+      "timestamp_utc": "2023-11-28T06:43:44+00:00",
+      "history_url": "https://www.openstreetmap.org/way/28878196/history/9",
+      "tags": {
+        "name": "Calle 33 Este",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n317441553",
+        "n11380850432",
+        "n317441602"
+      ],
+      "vertices_xz_m": [
+        [
+          -1983.133881,
+          -18.337646
+        ],
+        [
+          -1925.280243,
+          13.814065
+        ],
+        [
+          -1886.044017,
+          35.624582
+        ]
+      ]
+    },
+    "w223218417": {
+      "version": 4,
+      "timestamp_utc": "2026-11-14T05:28:58+00:00",
+      "history_url": "https://www.openstreetmap.org/way/223218417/history/4",
+      "tags": {
+        "name": "Calle V",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n247116244",
+        "n14376217181",
+        "n14374516270",
+        "n317441503"
+      ],
+      "vertices_xz_m": [
+        [
+          -2069.567943,
+          -190.897326
+        ],
+        [
+          -1992.052205,
+          -167.648996
+        ],
+        [
+          -1987.191664,
+          -166.189063
+        ],
+        [
+          -1915.614143,
+          -144.88731
+        ]
+      ]
+    },
+    "w255532408": {
+      "version": 10,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/255532408/history/10",
+      "tags": {
+        "name": "Basílica Don Bosco",
+        "building": "church",
+        "amenity": "place_of_worship",
+        "religion": "christian"
+      },
+      "nodes": [
+        "n2612144695",
+        "n2612144701",
+        "n2612144702",
+        "n13663758876",
+        "n13663758877",
+        "n2612144709",
+        "n2612144712",
+        "n6537557802",
+        "n6537557803",
+        "n2612144711",
+        "n6537557805",
+        "n6537557801",
+        "n2612144720",
+        "n2612144717",
+        "n2612144718",
+        "n2612144716",
+        "n2612144710",
+        "n13663758878",
+        "n13663758874",
+        "n13663758892",
+        "n13663758875",
+        "n3903689139",
+        "n3903689138",
+        "n2612144684",
+        "n2612144689",
+        "n2612144687",
+        "n2612144695"
+      ],
+      "vertices_xz_m": [
+        [
+          -2009.789882,
+          -88.679882
+        ],
+        [
+          -2010.911546,
+          -93.844949
+        ],
+        [
+          -2007.86546,
+          -99.054256
+        ],
+        [
+          -2009.976826,
+          -100.270867
+        ],
+        [
+          -2008.151374,
+          -103.411935
+        ],
+        [
+          -2013.803678,
+          -106.674664
+        ],
+        [
+          -2014.232549,
+          -111.397327
+        ],
+        [
+          -2012.846965,
+          -113.985391
+        ],
+        [
+          -2008.184364,
+          -115.06928
+        ],
+        [
+          -2003.059902,
+          -112.116234
+        ],
+        [
+          -2001.157473,
+          -115.390023
+        ],
+        [
+          -1999.430991,
+          -114.405674
+        ],
+        [
+          -1996.637829,
+          -119.172577
+        ],
+        [
+          -1991.183466,
+          -121.074915
+        ],
+        [
+          -1984.926343,
+          -117.23706
+        ],
+        [
+          -1984.431492,
+          -112.315315
+        ],
+        [
+          -1962.691016,
+          -99.773162
+        ],
+        [
+          -1963.625736,
+          -98.180508
+        ],
+        [
+          -1959.007122,
+          -95.515024
+        ],
+        [
+          -1966.099993,
+          -83.382094
+        ],
+        [
+          -1973.192865,
+          -71.249164
+        ],
+        [
+          -1975.986026,
+          -66.537562
+        ],
+        [
+          -1980.989525,
+          -69.424248
+        ],
+        [
+          -1978.284337,
+          -74.191151
+        ],
+        [
+          -1999.914845,
+          -86.678004
+        ],
+        [
+          -2004.643427,
+          -85.560934
+        ],
+        [
+          -2009.789882,
+          -88.679882
+        ]
+      ]
+    },
+    "w255532410": {
+      "version": 4,
+      "timestamp_utc": "2026-11-22T03:39:32+00:00",
+      "history_url": "https://www.openstreetmap.org/way/255532410/history/4",
+      "tags": {
+        "name": "Edificio Central",
+        "building": "yes",
+        "building:levels": "5",
+        "roof:shape": "flat",
+        "roof:colour": "#3b3d38"
+      },
+      "nodes": [
+        "n14319590148",
+        "n2612144693",
+        "n14319590149",
+        "n14319590150",
+        "n14319590148"
+      ],
+      "vertices_xz_m": [
+        [
+          -1924.609444,
+          -99.164857
+        ],
+        [
+          -1899.888862,
+          -85.406092
+        ],
+        [
+          -1913.568757,
+          -61.140233
+        ],
+        [
+          -1938.289339,
+          -74.887937
+        ],
+        [
+          -1924.609444,
+          -99.164857
+        ]
+      ]
+    },
+    "w255532413": {
+      "version": 4,
+      "timestamp_utc": "2026-11-22T03:39:32+00:00",
+      "history_url": "https://www.openstreetmap.org/way/255532413/history/4",
+      "tags": {
+        "name": "Edificio La Granja",
+        "building": "apartments",
+        "building:levels": "5",
+        "roof:shape": "gabled",
+        "roof:colour": "#c96858"
+      },
+      "nodes": [
+        "n2612144726",
+        "n2612144733",
+        "n2612144731",
+        "n2612144727",
+        "n2612144722",
+        "n2612144719",
+        "n2612144726"
+      ],
+      "vertices_xz_m": [
+        [
+          -1934.682421,
+          -140.330549
+        ],
+        [
+          -1987.730502,
+          -156.478295
+        ],
+        [
+          -1990.589644,
+          -147.740816
+        ],
+        [
+          -1947.097695,
+          -133.915691
+        ],
+        [
+          -1952.563055,
+          -121.428838
+        ],
+        [
+          -1943.512771,
+          -118.685933
+        ],
+        [
+          -1934.682421,
+          -140.330549
+        ]
+      ]
+    },
+    "w387026452": {
+      "version": 5,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/387026452/history/5",
+      "tags": {
+        "building": "yes",
+        "building:levels": "3",
+        "addr:street": "Avenida Central"
+      },
+      "nodes": [
+        "n3903689136",
+        "n3903689137",
+        "n14458812401",
+        "n3903689138",
+        "n3903689139",
+        "n13663758888",
+        "n14458791199",
+        "n6537557819",
+        "n14458812406",
+        "n3903689136"
+      ],
+      "vertices_xz_m": [
+        [
+          -1979.329023,
+          -52.546535
+        ],
+        [
+          -1988.126383,
+          -58.154006
+        ],
+        [
+          -1984.409498,
+          -64.015859
+        ],
+        [
+          -1980.989525,
+          -69.424248
+        ],
+        [
+          -1975.986026,
+          -66.537562
+        ],
+        [
+          -1974.633432,
+          -65.630633
+        ],
+        [
+          -1973.830673,
+          -64.303421
+        ],
+        [
+          -1974.050607,
+          -61.206593
+        ],
+        [
+          -1975.689115,
+          -58.518989
+        ],
+        [
+          -1979.329023,
+          -52.546535
+        ]
+      ]
+    },
+    "w619834155": {
+      "version": 8,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/619834155/history/8",
+      "tags": {
+        "name": "Avenida Central",
+        "highway": "secondary",
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        "n317441290",
+        "n3042300819",
+        "n3042300818",
+        "n14403614849",
+        "n3042300820",
+        "n14403614883",
+        "n317441503",
+        "n317441511",
+        "n14458791200",
+        "n317441553",
+        "n14403918419",
+        "n317442587"
+      ],
+      "vertices_xz_m": [
+        [
+          -1846.169983,
+          -279.953251
+        ],
+        [
+          -1870.494683,
+          -264.955756
+        ],
+        [
+          -1878.720215,
+          -254.548201
+        ],
+        [
+          -1879.40201,
+          -253.066148
+        ],
+        [
+          -1883.591753,
+          -243.941566
+        ],
+        [
+          -1894.368519,
+          -210.672785
+        ],
+        [
+          -1915.614143,
+          -144.88731
+        ],
+        [
+          -1948.351319,
+          -73.627086
+        ],
+        [
+          -1962.767993,
+          -50.710558
+        ],
+        [
+          -1983.133881,
+          -18.337646
+        ],
+        [
+          -1998.540258,
+          5.198247
+        ],
+        [
+          -1999.288034,
+          6.326377
+        ]
+      ]
+    },
+    "w696196647": {
+      "version": 3,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/696196647/history/3",
+      "tags": {
+        "amenity": "parking"
+      },
+      "nodes": [
+        "n2612144684",
+        "n2612144689",
+        "n2612144687",
+        "n2612144695",
+        "n2612144701",
+        "n6537557810",
+        "n6537557811",
+        "n6537557812",
+        "n6537557813",
+        "n6537557814",
+        "n3903689137",
+        "n14458812401",
+        "n3903689138",
+        "n2612144684"
+      ],
+      "vertices_xz_m": [
+        [
+          -1978.284337,
+          -74.191151
+        ],
+        [
+          -1999.914845,
+          -86.678004
+        ],
+        [
+          -2004.643427,
+          -85.560934
+        ],
+        [
+          -2009.789882,
+          -88.679882
+        ],
+        [
+          -2010.911546,
+          -93.844949
+        ],
+        [
+          -2042.878952,
+          -105.07095
+        ],
+        [
+          -2049.65292,
+          -84.421743
+        ],
+        [
+          -2029.759889,
+          -77.874164
+        ],
+        [
+          -1995.428192,
+          -55.223079
+        ],
+        [
+          -1991.942238,
+          -60.598288
+        ],
+        [
+          -1988.126383,
+          -58.154006
+        ],
+        [
+          -1984.409498,
+          -64.015859
+        ],
+        [
+          -1980.989525,
+          -69.424248
+        ],
+        [
+          -1978.284337,
+          -74.191151
+        ]
+      ]
+    },
+    "w698721736": {
+      "version": 3,
+      "timestamp_utc": "2026-11-22T03:39:32+00:00",
+      "history_url": "https://www.openstreetmap.org/way/698721736/history/3",
+      "tags": {
+        "name": "Edificio Saloon",
+        "building": "civic",
+        "building:levels": "5",
+        "roof:shape": "flat",
+        "roof:colour": "#e6e2e0"
+      },
+      "nodes": [
+        "n6561277218",
+        "n14374520793",
+        "n14374525706",
+        "n14374525707",
+        "n6561277219",
+        "n6561277220",
+        "n14374525701",
+        "n6561277218"
+      ],
+      "vertices_xz_m": [
+        [
+          -1915.185272,
+          -18.669449
+        ],
+        [
+          -1919.946843,
+          -21.379173
+        ],
+        [
+          -1934.15458,
+          -29.486227
+        ],
+        [
+          -1937.981431,
+          -31.665066
+        ],
+        [
+          -1956.027016,
+          -41.950959
+        ],
+        [
+          -1945.206263,
+          -60.675709
+        ],
+        [
+          -1904.364519,
+          -37.394198
+        ],
+        [
+          -1915.185272,
+          -18.669449
+        ]
+      ]
+    },
+    "w1490874654": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874654/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "1"
+      },
+      "nodes": [
+        "n13663758878",
+        "n13663758874",
+        "n13663758892",
+        "n13663758875",
+        "n2612144684",
+        "n13663758879",
+        "n13663758880",
+        "n13663758881",
+        "n13663758882",
+        "n13663758878"
+      ],
+      "vertices_xz_m": [
+        [
+          -1963.625736,
+          -98.180508
+        ],
+        [
+          -1959.007122,
+          -95.515024
+        ],
+        [
+          -1966.099993,
+          -83.382094
+        ],
+        [
+          -1973.192865,
+          -71.249164
+        ],
+        [
+          -1978.284337,
+          -74.191151
+        ],
+        [
+          -1974.864363,
+          -80.030884
+        ],
+        [
+          -1973.401802,
+          -79.190316
+        ],
+        [
+          -1964.560455,
+          -94.320533
+        ],
+        [
+          -1965.550158,
+          -94.884598
+        ],
+        [
+          -1963.625736,
+          -98.180508
+        ]
+      ]
+    },
+    "w1490874655": {
+      "version": 3,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874655/history/3",
+      "tags": {
+        "building:part": "bell_tower",
+        "height": "30",
+        "tower:type": "bell_tower",
+        "tower:construction": "brick",
+        "man_made": "tower"
+      },
+      "nodes": [
+        "n13663758875",
+        "n3903689139",
+        "n3903689138",
+        "n2612144684",
+        "n13663758875"
+      ],
+      "vertices_xz_m": [
+        [
+          -1973.192865,
+          -71.249164
+        ],
+        [
+          -1975.986026,
+          -66.537562
+        ],
+        [
+          -1980.989525,
+          -69.424248
+        ],
+        [
+          -1978.284337,
+          -74.191151
+        ],
+        [
+          -1973.192865,
+          -71.249164
+        ]
+      ]
+    },
+    "w1490874656": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874656/history/1",
+      "tags": {
+        "barrier": "wall"
+      },
+      "nodes": [
+        "n2612144722",
+        "n13663758884",
+        "n13663758885"
+      ],
+      "vertices_xz_m": [
+        [
+          -1952.563055,
+          -121.428838
+        ],
+        [
+          -1998.10039,
+          -134.468696
+        ],
+        [
+          -1991.50237,
+          -158.20367
+        ]
+      ]
+    },
+    "w1490874657": {
+      "version": 3,
+      "timestamp_utc": "2026-11-22T03:36:21+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874657/history/3",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "2",
+        "roof:shape": "skillion",
+        "roof:colour": "#8f9a7c",
+        "roof:direction": "225"
+      },
+      "nodes": [
+        "n2612144689",
+        "n13663758886",
+        "n13663758879",
+        "n2612144684",
+        "n2612144689"
+      ],
+      "vertices_xz_m": [
+        [
+          -1999.914845,
+          -86.678004
+        ],
+        [
+          -1996.505869,
+          -92.506676
+        ],
+        [
+          -1974.864363,
+          -80.030884
+        ],
+        [
+          -1978.284337,
+          -74.191151
+        ],
+        [
+          -1999.914845,
+          -86.678004
+        ]
+      ]
+    },
+    "w1490874658": {
+      "version": 3,
+      "timestamp_utc": "2026-11-22T03:36:21+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874658/history/3",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "2",
+        "roof:shape": "skillion",
+        "roof:colour": "#8f9a7c",
+        "roof:direction": "45"
+      },
+      "nodes": [
+        "n13663758882",
+        "n13663758887",
+        "n2612144716",
+        "n2612144710",
+        "n13663758878",
+        "n13663758882"
+      ],
+      "vertices_xz_m": [
+        [
+          -1965.550158,
+          -94.884598
+        ],
+        [
+          -1987.301631,
+          -107.415691
+        ],
+        [
+          -1984.431492,
+          -112.315315
+        ],
+        [
+          -1962.691016,
+          -99.773162
+        ],
+        [
+          -1963.625736,
+          -98.180508
+        ],
+        [
+          -1965.550158,
+          -94.884598
+        ]
+      ]
+    },
+    "w1490874659": {
+      "version": 3,
+      "timestamp_utc": "2026-11-22T03:36:21+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874659/history/3",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "3",
+        "roof:shape": "gabled",
+        "roof:colour": "#8f9a7c"
+      },
+      "nodes": [
+        "n13663758880",
+        "n13663758879",
+        "n13663758886",
+        "n2612144702",
+        "n13663758876",
+        "n13663758877",
+        "n2612144711",
+        "n6537557805",
+        "n6537557801",
+        "n13663758887",
+        "n13663758882",
+        "n13663758881",
+        "n13663758880"
+      ],
+      "vertices_xz_m": [
+        [
+          -1973.401802,
+          -79.190316
+        ],
+        [
+          -1974.864363,
+          -80.030884
+        ],
+        [
+          -1996.505869,
+          -92.506676
+        ],
+        [
+          -2007.86546,
+          -99.054256
+        ],
+        [
+          -2009.976826,
+          -100.270867
+        ],
+        [
+          -2008.151374,
+          -103.411935
+        ],
+        [
+          -2003.059902,
+          -112.116234
+        ],
+        [
+          -2001.157473,
+          -115.390023
+        ],
+        [
+          -1999.430991,
+          -114.405674
+        ],
+        [
+          -1987.301631,
+          -107.415691
+        ],
+        [
+          -1965.550158,
+          -94.884598
+        ],
+        [
+          -1964.560455,
+          -94.320533
+        ],
+        [
+          -1973.401802,
+          -79.190316
+        ]
+      ]
+    },
+    "w1490874660": {
+      "version": 2,
+      "timestamp_utc": "2026-11-22T03:36:21+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874660/history/2",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "3",
+        "roof:colour": "#8f9a7c"
+      },
+      "nodes": [
+        "n6537557801",
+        "n2612144720",
+        "n2612144717",
+        "n2612144718",
+        "n2612144716",
+        "n13663758887",
+        "n6537557801"
+      ],
+      "vertices_xz_m": [
+        [
+          -1999.430991,
+          -114.405674
+        ],
+        [
+          -1996.637829,
+          -119.172577
+        ],
+        [
+          -1991.183466,
+          -121.074915
+        ],
+        [
+          -1984.926343,
+          -117.23706
+        ],
+        [
+          -1984.431492,
+          -112.315315
+        ],
+        [
+          -1987.301631,
+          -107.415691
+        ],
+        [
+          -1999.430991,
+          -114.405674
+        ]
+      ]
+    },
+    "w1490874661": {
+      "version": 3,
+      "timestamp_utc": "2026-11-22T03:44:19+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874661/history/3",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "3",
+        "roof:colour": "#8f9a7c"
+      },
+      "nodes": [
+        "n2612144702",
+        "n2612144701",
+        "n2612144695",
+        "n2612144687",
+        "n2612144689",
+        "n13663758886",
+        "n2612144702"
+      ],
+      "vertices_xz_m": [
+        [
+          -2007.86546,
+          -99.054256
+        ],
+        [
+          -2010.911546,
+          -93.844949
+        ],
+        [
+          -2009.789882,
+          -88.679882
+        ],
+        [
+          -2004.643427,
+          -85.560934
+        ],
+        [
+          -1999.914845,
+          -86.678004
+        ],
+        [
+          -1996.505869,
+          -92.506676
+        ],
+        [
+          -2007.86546,
+          -99.054256
+        ]
+      ]
+    },
+    "w1490874662": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874662/history/1",
+      "tags": {
+        "barrier": "fence"
+      },
+      "nodes": [
+        "n13663758888",
+        "n13663758889",
+        "n13663758891",
+        "n13663758890",
+        "n13663758874"
+      ],
+      "vertices_xz_m": [
+        [
+          -1974.633432,
+          -65.630633
+        ],
+        [
+          -1971.906251,
+          -65.586393
+        ],
+        [
+          -1962.745999,
+          -81.689899
+        ],
+        [
+          -1955.906052,
+          -93.723287
+        ],
+        [
+          -1959.007122,
+          -95.515024
+        ]
+      ]
+    },
+    "w1490874664": {
+      "version": 2,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874664/history/2",
+      "tags": {
+        "barrier": "wall"
+      },
+      "nodes": [
+        "n2612144733",
+        "n14374516269",
+        "n13663758885"
+      ],
+      "vertices_xz_m": [
+        [
+          -1987.730502,
+          -156.478295
+        ],
+        [
+          -1989.500971,
+          -157.285682
+        ],
+        [
+          -1991.50237,
+          -158.20367
+        ]
+      ]
+    },
+    "w1490874665": {
+      "version": 1,
+      "timestamp_utc": "2026-03-20T01:07:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1490874665/history/1",
+      "tags": {
+        "barrier": "wall"
+      },
+      "nodes": [
+        "n2612144719",
+        "n13663758896",
+        "n13663758897",
+        "n2612144710"
+      ],
+      "vertices_xz_m": [
+        [
+          -1943.512771,
+          -118.685933
+        ],
+        [
+          -1954.21256,
+          -96.24499
+        ],
+        [
+          -1956.125986,
+          -95.868947
+        ],
+        [
+          -1962.691016,
+          -99.773162
+        ]
+      ]
+    },
+    "w1578815077": {
+      "version": 1,
+      "timestamp_utc": "2026-11-13T18:29:47+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1578815077/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "nodes": [
+        "n14374516267",
+        "n14374516268",
+        "n14374516269",
+        "n14374516270"
+      ],
+      "vertices_xz_m": [
+        [
+          -1960.590646,
+          -127.965357
+        ],
+        [
+          -1994.86736,
+          -137.941567
+        ],
+        [
+          -1989.500971,
+          -157.285682
+        ],
+        [
+          -1987.191664,
+          -166.189063
+        ]
+      ]
+    },
+    "w1579118219": {
+      "version": 1,
+      "timestamp_utc": "2026-11-14T05:28:58+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1579118219/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "nodes": [
+        "n14376217181",
+        "n14376217180",
+        "n14376217182"
+      ],
+      "vertices_xz_m": [
+        [
+          -1992.052205,
+          -167.648996
+        ],
+        [
+          -1994.284535,
+          -159.597243
+        ],
+        [
+          -2004.53346,
+          -122.74499
+        ]
+      ]
+    },
+    "w1582915817": {
+      "version": 1,
+      "timestamp_utc": "2026-11-21T20:35:02+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1582915817/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "nodes": [
+        "n14403918419",
+        "n14403918421"
+      ],
+      "vertices_xz_m": [
+        [
+          -1998.540258,
+          5.198247
+        ],
+        [
+          -1990.666621,
+          10.230593
+        ]
+      ]
+    },
+    "w1583038175": {
+      "version": 1,
+      "timestamp_utc": "2026-11-22T03:00:51+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1583038175/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "3"
+      },
+      "nodes": [
+        "n2612144711",
+        "n13663758877",
+        "n2612144709",
+        "n2612144712",
+        "n6537557802",
+        "n6537557803",
+        "n2612144711"
+      ],
+      "vertices_xz_m": [
+        [
+          -2003.059902,
+          -112.116234
+        ],
+        [
+          -2008.151374,
+          -103.411935
+        ],
+        [
+          -2013.803678,
+          -106.674664
+        ],
+        [
+          -2014.232549,
+          -111.397327
+        ],
+        [
+          -2012.846965,
+          -113.985391
+        ],
+        [
+          -2008.184364,
+          -115.06928
+        ],
+        [
+          -2003.059902,
+          -112.116234
+        ]
+      ]
+    },
+    "w1590523665": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1590523665/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "nodes": [
+        "n14458812401",
+        "n14458812402",
+        "n14458812403",
+        "n14458812404",
+        "n14458812405"
+      ],
+      "vertices_xz_m": [
+        [
+          -1984.409498,
+          -64.015859
+        ],
+        [
+          -1999.20006,
+          -72.377294
+        ],
+        [
+          -2013.088892,
+          -78.338688
+        ],
+        [
+          -2027.956431,
+          -86.866025
+        ],
+        [
+          -2037.710503,
+          -90.471618
+        ]
+      ]
+    },
+    "w1590523666": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1590523666/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "nodes": [
+        "n14458791200",
+        "n14458812406"
+      ],
+      "vertices_xz_m": [
+        [
+          -1962.767993,
+          -50.710558
+        ],
+        [
+          -1975.689115,
+          -58.518989
+        ]
+      ]
+    },
+    "w1590523667": {
+      "version": 1,
+      "timestamp_utc": "2026-12-06T21:35:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1590523667/history/1",
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle"
+      },
+      "nodes": [
+        "n14458812406",
+        "n14458812401"
+      ],
+      "vertices_xz_m": [
+        [
+          -1975.689115,
+          -58.518989
+        ],
+        [
+          -1984.409498,
+          -64.015859
+        ]
+      ]
+    }
+  }
+}

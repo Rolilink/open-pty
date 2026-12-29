@@ -2334,5 +2334,128 @@
       "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(3867444936732429%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H31M01S409.jpg&oldid=1316629962",
       "https://commons.wikimedia.org/w/index.php?title=File:Mapillary_(654468153848091%2C_t95PN0WAXoOs7iJvBujZbg)_(edward)_2025-08-27_14H31M05S429.jpg&oldid=1316632528"
     ]
+  },
+  {
+    "id": "basilica",
+    "name": "Basílica Don Bosco",
+    "native": "models/skyline/basilica.blend",
+    "export": "models/skyline/basilica.glb",
+    "generator": "models/skyline/basilica.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970867984918762,
+    "lon": -79.53806905708076,
+    "x": -1987,
+    "z": -96,
+    "groundM": 16.62,
+    "heightM": 32.93,
+    "heightBasis": "Model estimate",
+    "modelNote": "Bell tower w1490874655 has a mapped height of 30 m. Estimated local grade at its centre is 19.55 m, above the western foundation base. Eight mapped parts, main entrance and gate. Other heights and architectural details estimated from open evidence.",
+    "replaces": [
+      "w255532408"
+    ],
+    "coveredParts": [
+      "w1490874654",
+      "w1490874655",
+      "w1490874657",
+      "w1490874658",
+      "w1490874659",
+      "w1490874660",
+      "w1490874661",
+      "w1583038175"
+    ],
+    "foundationDepthM": 3.66,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/255532408/history/10",
+      "https://www.openstreetmap.org/way/1490874654/history/1",
+      "https://www.openstreetmap.org/way/1490874655/history/3",
+      "https://www.openstreetmap.org/way/1490874657/history/3",
+      "https://www.openstreetmap.org/way/1490874658/history/3",
+      "https://www.openstreetmap.org/way/1490874659/history/3",
+      "https://www.openstreetmap.org/way/1490874660/history/2",
+      "https://www.openstreetmap.org/way/1490874661/history/3",
+      "https://www.openstreetmap.org/way/1583038175/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Basilica_Menor_de_Don_Bosco_-_Panam%C3%A1.JPG&oldid=1283835583",
+      "https://commons.wikimedia.org/w/index.php?title=File:Fachada_Bas%C3%ADlica_Don_Bosco_Panam%C3%A1.jpg&oldid=1220900228"
+    ]
+  },
+  {
+    "id": "central34",
+    "name": "Edificio Central",
+    "native": "models/skyline/central34.blend",
+    "export": "models/skyline/central34.glb",
+    "generator": "models/skyline/central34.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970723320765636,
+    "lon": -79.53745068975238,
+    "x": -1919,
+    "z": -80,
+    "groundM": 20.57,
+    "heightM": 20.14,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels and flat roof. Entrance, arcade, finishes and height estimated.",
+    "replaces": [
+      "w255532410"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.34,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/255532410/history/4"
+    ]
+  },
+  {
+    "id": "granja",
+    "name": "Edificio La Granja",
+    "native": "models/skyline/granja.blend",
+    "export": "models/skyline/granja.glb",
+    "generator": "models/skyline/granja.py",
+    "exportOnlyInSource": [],
+    "lat": 8.971274852849433,
+    "lon": -79.5378417161512,
+    "x": -1962,
+    "z": -141,
+    "groundM": 16.6,
+    "heightM": 22.1,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five levels with a gabled roof. The roof pitch, height, finishes and access are estimates.",
+    "replaces": [
+      "w255532413"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 3.79,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/255532413/history/4"
+    ]
+  },
+  {
+    "id": "saloon",
+    "name": "Edificio Saloon",
+    "native": "models/skyline/saloon.blend",
+    "export": "models/skyline/saloon.glb",
+    "generator": "models/skyline/saloon.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970361660382817,
+    "lon": -79.53755071976138,
+    "x": -1930,
+    "z": -40,
+    "groundM": 19.98,
+    "heightM": 21.22,
+    "heightBasis": "Model estimate",
+    "modelNote": "Five civic levels with flat roof. Height, street entrance and façade details estimated.",
+    "replaces": [
+      "w698721736"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.61,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/698721736/history/3"
+    ]
   }
 ]

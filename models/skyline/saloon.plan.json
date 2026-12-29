@@ -1,0 +1,218 @@
+{
+  "id": "saloon",
+  "title": "Edificio Saloon",
+  "package": "C1",
+  "base": [
+    -1930,
+    -40
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w698721736",
+  "features": {
+    "w698721736": {
+      "v": 3,
+      "date": "2026-11-22",
+      "t": {
+        "building": "civic",
+        "building:levels": "5",
+        "name": "Edificio Saloon",
+        "roof:colour": "#e6e2e0",
+        "roof:shape": "flat"
+      },
+      "p": [
+        [
+          -1915.1853,
+          -18.6694
+        ],
+        [
+          -1919.9468,
+          -21.3792
+        ],
+        [
+          -1934.1546,
+          -29.4862
+        ],
+        [
+          -1937.9814,
+          -31.6651
+        ],
+        [
+          -1956.027,
+          -41.951
+        ],
+        [
+          -1945.2063,
+          -60.6757
+        ],
+        [
+          -1904.3645,
+          -37.3942
+        ],
+        [
+          -1915.1853,
+          -18.6694
+        ]
+      ],
+      "nodes": [
+        6561277218,
+        14374520793,
+        14374525706,
+        14374525707,
+        6561277219,
+        6561277220,
+        14374525701,
+        6561277218
+      ],
+      "url": "https://www.openstreetmap.org/way/698721736/history/3"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected way and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Local Blender X east, Y north, Z up. Metres."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted DSM. Estimated grade from public/relief/heights.bin via cutTerrain(makeTerrain(grid, bytes, nativePads()), []). Range includes grid crossings via plotHeights. Apron samples span the lip, then follow the entrance normal at 5%, slope end and door.",
+    "rangeM": [
+      20.029081,
+      20.585401
+    ],
+    "samplesXZHeightM": [
+      [
+        -1915.1853,
+        -18.6694,
+        20.029081
+      ],
+      [
+        -1919.9468,
+        -21.3792,
+        20.081961
+      ],
+      [
+        -1934.1546,
+        -29.4862,
+        20.212806
+      ],
+      [
+        -1937.9814,
+        -31.6651,
+        20.243311
+      ],
+      [
+        -1956.027,
+        -41.951,
+        20.242666
+      ],
+      [
+        -1945.2063,
+        -60.6757,
+        20.571465
+      ],
+      [
+        -1904.3645,
+        -37.3942,
+        20.307036
+      ]
+    ],
+    "anchorM": 20.36,
+    "apronXZHeightM": [
+      [
+        -1923.395381,
+        -48.242582,
+        20.475396
+      ],
+      [
+        -1924.7854,
+        -49.03495,
+        20.486489
+      ],
+      [
+        -1926.175419,
+        -49.827318,
+        20.497582
+      ],
+      [
+        -1924.916636,
+        -48.804728,
+        20.483266
+      ],
+      [
+        -1927.013935,
+        -45.125521,
+        20.431757
+      ],
+      [
+        -1927.410119,
+        -44.430512,
+        20.422027
+      ]
+    ]
+  },
+  "originalDetails": "Original estimated architectural details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 19.98,
+    "foundationDepthM": 0.61,
+    "baseBelowMinimumM": 0.049081,
+    "heightM": 21.22,
+    "levels": 5,
+    "podiumLevels": 1,
+    "podiumHeightM": 4.93,
+    "firstSlabM": 4.93,
+    "pitchM": 3.46,
+    "roofCapM": 18.77,
+    "roofScreenM": 2.45,
+    "entrance": {
+      "edge": 5,
+      "xz": [
+        -1924.7854,
+        -49.034949999999995
+      ],
+      "inwardXZ": [
+        -0.49522991999802224,
+        0.8687619503285998
+      ],
+      "landingM": 20.59,
+      "doorDepthM": 5.3,
+      "rampLengthM": 4.5,
+      "widthM": 3.2,
+      "estimated": true
+    },
+    "estimates": "OSM tags give civic use, five levels, flat roof and roof colour. Height includes embedded base, a 4.32 m arcade level, four 3.46 m upper levels and a 2.45 m service enclosure. Solid shared rear edges 1–3. Calle Basilica entrance, dimensions, screens, glazing, finishes and equipment are original estimates. No photographic or survey evidence or access claim."
+  }
+}

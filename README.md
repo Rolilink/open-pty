@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Basílica Don Bosco** spans two tiles. From `/#street-basilica`, look for
+the rose window above the portal. [Eight parts](models/skyline/basilica.md)
+form one model. A [small research task](models/skyline/basilica.md#check-the-side-streets)
+can help place a neighbouring entrance.
+
 **Avenida Ecuador** now has a [four-palm median](models/skyline/ecuadoroeste.md)
 across from Residencial México. Visit `/#street-ecuadoroeste` and
 look across Calle 33 from `/#street-cancun`. A [small research task](models/skyline/ecuadoroeste.md#check-a-frontage)

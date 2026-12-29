@@ -579,3 +579,33 @@ that point about 0.83 m inside the displayed asphalt. More accurate
 width measurements could change the offset. The four palms and six
 hedge groups [on Avenida Ecuador](models/skyline/ecuadoroeste.md)
 are separate landscape estimates.
+
+## Don Bosco · checkpoint 46
+
+| Aerial | Street | Detail | Godot |
+| --- | --- | --- | ---: |
+| `/#C1-basilica` | `/#street-basilica` | `/#street-basilica-detail` | 146–148 |
+| `/#C1-central34` | `/#street-central34` | `/#street-central34-detail` | 149–151 |
+| `/#C1-granja` | `/#street-granja` | `/#street-granja-detail` | 152–154 |
+| `/#C1-saloon` | `/#street-saloon` | `/#street-saloon-detail` | 155–157 |
+
+The [audit](models/skyline/basilica-audit.json) checks 11 road ways,
+19 junctions and 13 additional connecting ways. [Avenida Central](https://www.openstreetmap.org/way/619834155/history/8)
+has three one-way asphalt lanes. Four vertices omitted from the
+simplified road reappear in the [street layer](src/basilica_streets.js).
+The 10 m width and divider positions are estimates. The three street
+mouths meet the avenue at its display grade. The blend extends 12 m.
+
+The two signal heads represent one control at Calle 34 Este and Calle V,
+node n317441503. Their positions, number and orientation are illustrative.
+Calle V has no one-way tag in the selected data. The audit also records
+a signal at Calle 36. No phase or traffic rule is inferred. The Iglesia
+Don Bosco stop n3049758951 is 9.14 m from the mapped avenue axis.
+The pole uses that point. The sign dimensions and direction are estimates.
+
+The [forecourt](src/basilica_forecourt.js) follows the mapped fence,
+gate and main entrance. Its four shallow treads, railing, three palms
+and opening width are illustrative. The 3.76 m between gate and door
+is straight-line spacing. The map has no connecting footway at that
+entrance. None of these details establishes a right of access or an
+accessible route.

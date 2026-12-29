@@ -1,3 +1,4 @@
+import {basilicaForecourt,basilicaForecourtOwner} from './basilica_forecourt.js'
 import {mexicoTree,mexicoTreeOwner,mexicoTrees} from './mexico_trees.js'
 
 // Original fixture geometry and code: CC0-1.0.
@@ -216,6 +217,7 @@ function maternityCanopy(batch,points,ground) {
 
 export function calidoniaFurniture(batch,id,points,ground) {
   // Each installation is owned by one street ribbon.
+  if(id===basilicaForecourtOwner) basilicaForecourt(batch,ground)
   if(id===mexicoTreeOwner) {
     for(const tree of mexicoTrees) mexicoTree(batch,ground,tree)
   }

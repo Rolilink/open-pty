@@ -150,6 +150,18 @@ const VIEWS := [
     ["Avenida Ecuador · Isleta oeste", Vector3(-1530,68,95), Vector3(-1563.35,14,148.515), 38.0],
     ["Avenida Ecuador · Palmeras", Vector3(-1536,9.1434,154), Vector3(-1554.45,11.5,153.52), 62.0],
     ["Avenida Ecuador · Setos", Vector3(-1537,8.7802,169), Vector3(-1554.45,13,153.52), 62.0],
+    ["Basílica Don Bosco · Vista aérea", Vector3(-1910,87,-48), Vector3(-1984,28,-91), 41.0],
+    ["Basílica Don Bosco · Fachada", Vector3(-1922,22.61,-57), Vector3(-1972.5,30.8,-81.7), 62.0],
+    ["Basílica Don Bosco · Portal", Vector3(-1951,22.606,-76), Vector3(-1969,27.4,-85), 62.0],
+    ["Edificio Central · Vista aérea", Vector3(-1962,72,-144), Vector3(-1919,30,-80), 36.0],
+    ["Edificio Central · Avenida Central", Vector3(-1937,22.746,-112), Vector3(-1918,28,-80), 62.0],
+    ["Edificio Central · Galería", Vector3(-1938,22.63,-59), Vector3(-1924,27.7,-79), 62.0],
+    ["Edificio La Granja · Vista aérea", Vector3(-1959,91,-214), Vector3(-1963,27,-141), 40.0],
+    ["Edificio La Granja · Avenida Central", Vector3(-1916,22.454,-145), Vector3(-1944,30,-132), 62.0],
+    ["Edificio La Granja · Entrada", Vector3(-1927,22.764,-119), Vector3(-1942,25.3,-128), 62.0],
+    ["Edificio Saloon · Vista aérea", Vector3(-1955,82,-105), Vector3(-1930,29,-40), 37.0],
+    ["Edificio Saloon · Calle Basílica", Vector3(-1965,21.974,-51), Vector3(-1934,29,-42), 62.0],
+    ["Edificio Saloon · Detalle", Vector3(-1926,22.66,-62), Vector3(-1925,24.9,-49), 62.0],
 ]
 var camera := Camera3D.new()
 var caption := Label.new()

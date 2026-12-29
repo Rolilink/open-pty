@@ -1,0 +1,208 @@
+{
+  "id": "granja",
+  "title": "Edificio La Granja",
+  "package": "C1",
+  "base": [
+    -1962,
+    -141
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w255532413",
+  "features": {
+    "w255532413": {
+      "v": 4,
+      "date": "2026-11-22",
+      "t": {
+        "building": "apartments",
+        "building:levels": "5",
+        "name": "Edificio La Granja",
+        "roof:shape": "gabled"
+      },
+      "p": [
+        [
+          -1934.6824,
+          -140.3305
+        ],
+        [
+          -1987.7305,
+          -156.4783
+        ],
+        [
+          -1990.5896,
+          -147.7408
+        ],
+        [
+          -1947.0977,
+          -133.9157
+        ],
+        [
+          -1952.5631,
+          -121.4288
+        ],
+        [
+          -1943.5128,
+          -118.6859
+        ],
+        [
+          -1934.6824,
+          -140.3305
+        ]
+      ],
+      "nodes": [
+        2612144726,
+        2612144733,
+        2612144731,
+        2612144727,
+        2612144722,
+        2612144719,
+        2612144726
+      ],
+      "url": "https://www.openstreetmap.org/way/255532413/history/4"
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Selected tags and projected geometry. Retain attribution and make adapted databases or qualifying changes available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Local Blender X east, Y north, Z up. Metres."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled and smoothed surface model. Estimated display ground from public/relief/heights.bin with nativePads(), makeTerrain and cutTerrain(raw, []). Outline extrema from plotHeights. Apron samples at left, centre and right of edge opening, then centre at 5%, end of slope and door.",
+    "rangeM": [
+      16.648377,
+      20.382834
+    ],
+    "samplesXZHeightM": [
+      [
+        -1934.6824,
+        -140.3305,
+        20.049665
+      ],
+      [
+        -1987.7305,
+        -156.4783,
+        16.648377
+      ],
+      [
+        -1990.5896,
+        -147.7408,
+        16.888116
+      ],
+      [
+        -1947.0977,
+        -133.9157,
+        19.893652
+      ],
+      [
+        -1952.5631,
+        -121.4288,
+        20.00957
+      ],
+      [
+        -1943.5128,
+        -118.6859,
+        20.382834
+      ]
+    ],
+    "anchorM": 18.974,
+    "apronXZHeightM": [
+      [
+        -1941.133003,
+        -124.51913,
+        20.293045
+      ],
+      [
+        -1940.604159,
+        -125.815403,
+        20.273092
+      ],
+      [
+        -1940.075316,
+        -127.111676,
+        20.253139
+      ],
+      [
+        -1940.789341,
+        -125.890952,
+        20.266313
+      ],
+      [
+        -1943.659661,
+        -127.061963,
+        20.161238
+      ],
+      [
+        -1944.307797,
+        -127.326385,
+        20.137512
+      ]
+    ]
+  },
+  "originalDetails": "Original estimated architectural details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "design": {
+    "groundM": 16.6,
+    "foundationDepthM": 3.79,
+    "baseBelowMinimumM": 0.048377,
+    "heightM": 22.1,
+    "levels": 5,
+    "podiumLevels": 1,
+    "podiumHeightM": 7.39,
+    "pitchM": 3.15,
+    "roofSoffitM": 19.99,
+    "eavesHeightM": 20.16,
+    "ridgeHeightM": 22.04,
+    "estimated": true,
+    "entrance": {
+      "edge": 5,
+      "xz": [
+        -1940.604159439641,
+        -125.8154027940688
+      ],
+      "inwardXZ": [
+        -0.9259094537751679,
+        -0.37774552731934496
+      ],
+      "doorDepthM": 4,
+      "rampLengthM": 3.3,
+      "landingM": 20.39,
+      "widthM": 2.8,
+      "estimated": true
+    },
+    "estimates": "Five tagged apartment levels including a first level with an estimated Avenida Central lobby. Heights above embedded base include 3.79 m foundation, 3.60 m first floor and four 3.15 m floors. Gabled form tagged. Paired ridges, end flashings, balconies, sage and lime plaster, cream sunshades and access are estimates without verified images or measured heights. No surveyed grade or access claim."
+  }
+}

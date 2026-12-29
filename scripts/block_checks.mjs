@@ -106,7 +106,7 @@ export function edgeClearance(o,a,b,sign){
 }
 
 // Named ways or single-outer relations with dedicated plans and OSM source records.
-export function checkOutlines({sites,buildings,all,district},owners){
+export function checkOutlines({sites,buildings,all,district},owners,roofShapes={}){
   for(const [id,[main,count,parts,outer]] of Object.entries(owners)){
     const m=sites[id],{plan}=m
     const objects={...district.ways,...district.relations}
@@ -130,7 +130,8 @@ export function checkOutlines({sites,buildings,all,district},owners){
       const r=objects[key]
       assert.equal(r.tags.height,undefined)
       assert.equal(f.t['roof:shape'],r.tags['roof:shape'])
-      assert.ok([undefined,'flat'].includes(r.tags['roof:shape']))
+      if(Object.hasOwn(roofShapes,key))assert.equal(r.tags['roof:shape'],roofShapes[key])
+      else assert.ok([undefined,'flat'].includes(r.tags['roof:shape']))
       assert.equal(f.t['building:levels'],r.tags['building:levels'])
       assert.equal(f.v,r.version)
       assert.equal(f.date,r.timestamp_utc.slice(0,10))

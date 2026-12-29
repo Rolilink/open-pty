@@ -1,0 +1,947 @@
+{
+  "id": "basilica",
+  "title": "Basílica Don Bosco",
+  "package": "C1",
+  "base": [
+    -1987,
+    -96
+  ],
+  "verified": "2026-12-29",
+  "baseFeature": "w255532408",
+  "features": {
+    "w255532408": {
+      "v": 10,
+      "date": "2026-12-06",
+      "t": {
+        "building": "church",
+        "name": "Basílica Don Bosco"
+      },
+      "p": [
+        [
+          -2009.7899,
+          -88.6799
+        ],
+        [
+          -2010.9115,
+          -93.8449
+        ],
+        [
+          -2007.8655,
+          -99.0543
+        ],
+        [
+          -2009.9768,
+          -100.2709
+        ],
+        [
+          -2008.1514,
+          -103.4119
+        ],
+        [
+          -2013.8037,
+          -106.6747
+        ],
+        [
+          -2014.2325,
+          -111.3973
+        ],
+        [
+          -2012.847,
+          -113.9854
+        ],
+        [
+          -2008.1844,
+          -115.0693
+        ],
+        [
+          -2003.0599,
+          -112.1162
+        ],
+        [
+          -2001.1575,
+          -115.39
+        ],
+        [
+          -1999.431,
+          -114.4057
+        ],
+        [
+          -1996.6378,
+          -119.1726
+        ],
+        [
+          -1991.1835,
+          -121.0749
+        ],
+        [
+          -1984.9263,
+          -117.2371
+        ],
+        [
+          -1984.4315,
+          -112.3153
+        ],
+        [
+          -1962.691,
+          -99.7732
+        ],
+        [
+          -1963.6257,
+          -98.1805
+        ],
+        [
+          -1959.0071,
+          -95.515
+        ],
+        [
+          -1966.1,
+          -83.3821
+        ],
+        [
+          -1973.1929,
+          -71.2492
+        ],
+        [
+          -1975.986,
+          -66.5376
+        ],
+        [
+          -1980.9895,
+          -69.4242
+        ],
+        [
+          -1978.2843,
+          -74.1912
+        ],
+        [
+          -1999.9148,
+          -86.678
+        ],
+        [
+          -2004.6434,
+          -85.5609
+        ],
+        [
+          -2009.7899,
+          -88.6799
+        ]
+      ],
+      "nodes": [
+        2612144695,
+        2612144701,
+        2612144702,
+        13663758876,
+        13663758877,
+        2612144709,
+        2612144712,
+        6537557802,
+        6537557803,
+        2612144711,
+        6537557805,
+        6537557801,
+        2612144720,
+        2612144717,
+        2612144718,
+        2612144716,
+        2612144710,
+        13663758878,
+        13663758874,
+        13663758892,
+        13663758875,
+        3903689139,
+        3903689138,
+        2612144684,
+        2612144689,
+        2612144687,
+        2612144695
+      ],
+      "url": "https://www.openstreetmap.org/way/255532408/history/10"
+    },
+    "w1490874654": {
+      "v": 1,
+      "date": "2026-03-20",
+      "t": {
+        "building:levels": "1",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1963.6257,
+          -98.1805
+        ],
+        [
+          -1959.0071,
+          -95.515
+        ],
+        [
+          -1966.1,
+          -83.3821
+        ],
+        [
+          -1973.1929,
+          -71.2492
+        ],
+        [
+          -1978.2843,
+          -74.1912
+        ],
+        [
+          -1974.8644,
+          -80.0309
+        ],
+        [
+          -1973.4018,
+          -79.1903
+        ],
+        [
+          -1964.5605,
+          -94.3205
+        ],
+        [
+          -1965.5502,
+          -94.8846
+        ],
+        [
+          -1963.6257,
+          -98.1805
+        ]
+      ],
+      "nodes": [
+        13663758878,
+        13663758874,
+        13663758892,
+        13663758875,
+        2612144684,
+        13663758879,
+        13663758880,
+        13663758881,
+        13663758882,
+        13663758878
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874654/history/1"
+    },
+    "w1490874655": {
+      "v": 3,
+      "date": "2026-12-06",
+      "t": {
+        "building:part": "bell_tower",
+        "height": "30",
+        "man_made": "tower",
+        "tower:construction": "brick",
+        "tower:type": "bell_tower"
+      },
+      "p": [
+        [
+          -1973.1929,
+          -71.2492
+        ],
+        [
+          -1975.986,
+          -66.5376
+        ],
+        [
+          -1980.9895,
+          -69.4242
+        ],
+        [
+          -1978.2843,
+          -74.1912
+        ],
+        [
+          -1973.1929,
+          -71.2492
+        ]
+      ],
+      "nodes": [
+        13663758875,
+        3903689139,
+        3903689138,
+        2612144684,
+        13663758875
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874655/history/3"
+    },
+    "w1490874657": {
+      "v": 3,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "2",
+        "building:part": "yes",
+        "roof:colour": "#8f9a7c",
+        "roof:direction": "225",
+        "roof:shape": "skillion"
+      },
+      "p": [
+        [
+          -1999.9148,
+          -86.678
+        ],
+        [
+          -1996.5059,
+          -92.5067
+        ],
+        [
+          -1974.8644,
+          -80.0309
+        ],
+        [
+          -1978.2843,
+          -74.1912
+        ],
+        [
+          -1999.9148,
+          -86.678
+        ]
+      ],
+      "nodes": [
+        2612144689,
+        13663758886,
+        13663758879,
+        2612144684,
+        2612144689
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874657/history/3"
+    },
+    "w1490874658": {
+      "v": 3,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "2",
+        "building:part": "yes",
+        "roof:colour": "#8f9a7c",
+        "roof:direction": "45",
+        "roof:shape": "skillion"
+      },
+      "p": [
+        [
+          -1965.5502,
+          -94.8846
+        ],
+        [
+          -1987.3016,
+          -107.4157
+        ],
+        [
+          -1984.4315,
+          -112.3153
+        ],
+        [
+          -1962.691,
+          -99.7732
+        ],
+        [
+          -1963.6257,
+          -98.1805
+        ],
+        [
+          -1965.5502,
+          -94.8846
+        ]
+      ],
+      "nodes": [
+        13663758882,
+        13663758887,
+        2612144716,
+        2612144710,
+        13663758878,
+        13663758882
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874658/history/3"
+    },
+    "w1490874659": {
+      "v": 3,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes",
+        "roof:colour": "#8f9a7c",
+        "roof:shape": "gabled"
+      },
+      "p": [
+        [
+          -1973.4018,
+          -79.1903
+        ],
+        [
+          -1974.8644,
+          -80.0309
+        ],
+        [
+          -1996.5059,
+          -92.5067
+        ],
+        [
+          -2007.8655,
+          -99.0543
+        ],
+        [
+          -2009.9768,
+          -100.2709
+        ],
+        [
+          -2008.1514,
+          -103.4119
+        ],
+        [
+          -2003.0599,
+          -112.1162
+        ],
+        [
+          -2001.1575,
+          -115.39
+        ],
+        [
+          -1999.431,
+          -114.4057
+        ],
+        [
+          -1987.3016,
+          -107.4157
+        ],
+        [
+          -1965.5502,
+          -94.8846
+        ],
+        [
+          -1964.5605,
+          -94.3205
+        ],
+        [
+          -1973.4018,
+          -79.1903
+        ]
+      ],
+      "nodes": [
+        13663758880,
+        13663758879,
+        13663758886,
+        2612144702,
+        13663758876,
+        13663758877,
+        2612144711,
+        6537557805,
+        6537557801,
+        13663758887,
+        13663758882,
+        13663758881,
+        13663758880
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874659/history/3"
+    },
+    "w1490874660": {
+      "v": 2,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes",
+        "roof:colour": "#8f9a7c"
+      },
+      "p": [
+        [
+          -1999.431,
+          -114.4057
+        ],
+        [
+          -1996.6378,
+          -119.1726
+        ],
+        [
+          -1991.1835,
+          -121.0749
+        ],
+        [
+          -1984.9263,
+          -117.2371
+        ],
+        [
+          -1984.4315,
+          -112.3153
+        ],
+        [
+          -1987.3016,
+          -107.4157
+        ],
+        [
+          -1999.431,
+          -114.4057
+        ]
+      ],
+      "nodes": [
+        6537557801,
+        2612144720,
+        2612144717,
+        2612144718,
+        2612144716,
+        13663758887,
+        6537557801
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874660/history/2"
+    },
+    "w1490874661": {
+      "v": 3,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes",
+        "roof:colour": "#8f9a7c"
+      },
+      "p": [
+        [
+          -2007.8655,
+          -99.0543
+        ],
+        [
+          -2010.9115,
+          -93.8449
+        ],
+        [
+          -2009.7899,
+          -88.6799
+        ],
+        [
+          -2004.6434,
+          -85.5609
+        ],
+        [
+          -1999.9148,
+          -86.678
+        ],
+        [
+          -1996.5059,
+          -92.5067
+        ],
+        [
+          -2007.8655,
+          -99.0543
+        ]
+      ],
+      "nodes": [
+        2612144702,
+        2612144701,
+        2612144695,
+        2612144687,
+        2612144689,
+        13663758886,
+        2612144702
+      ],
+      "url": "https://www.openstreetmap.org/way/1490874661/history/3"
+    },
+    "w1583038175": {
+      "v": 1,
+      "date": "2026-11-22",
+      "t": {
+        "building:levels": "3",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -2003.0599,
+          -112.1162
+        ],
+        [
+          -2008.1514,
+          -103.4119
+        ],
+        [
+          -2013.8037,
+          -106.6747
+        ],
+        [
+          -2014.2325,
+          -111.3973
+        ],
+        [
+          -2012.847,
+          -113.9854
+        ],
+        [
+          -2008.1844,
+          -115.0693
+        ],
+        [
+          -2003.0599,
+          -112.1162
+        ]
+      ],
+      "nodes": [
+        2612144711,
+        13663758877,
+        2612144709,
+        2612144712,
+        6537557802,
+        6537557803,
+        2612144711
+      ],
+      "url": "https://www.openstreetmap.org/way/1583038175/history/1"
+    }
+  },
+  "entranceFeature": {
+    "v": 1,
+    "date": "2026-03-20",
+    "t": {
+      "entrance": "main"
+    },
+    "p": [
+      -1966.1,
+      -83.3821
+    ],
+    "url": "https://www.openstreetmap.org/node/13663758892/history/1"
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected ways, entrance and selected tags. Keep adapted databases or qualifying changes available under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "Metres. X east, Z south. Blender X east, Y north, Z up."
+  },
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Resampled, smoothed and locally adjusted Copernicus DSM. Estimated display ground from public/relief/heights.bin via cutTerrain(makeTerrain(grid, bytes, nativePads()),[]) and plotHeights. Apron samples in order across the lip, then on axis every 5% to door.",
+    "rangeM": [
+      16.669265,
+      20.276481
+    ],
+    "samplesXZHeightM": [
+      [
+        -2009.7899,
+        -88.6799,
+        17.645387
+      ],
+      [
+        -2010.9115,
+        -93.8449,
+        17.471608
+      ],
+      [
+        -2007.8655,
+        -99.0543,
+        17.570221
+      ],
+      [
+        -2009.9768,
+        -100.2709,
+        17.39133
+      ],
+      [
+        -2008.1514,
+        -103.4119,
+        17.39975
+      ],
+      [
+        -2013.8037,
+        -106.6747,
+        16.880103
+      ],
+      [
+        -2014.2325,
+        -111.3973,
+        16.670628
+      ],
+      [
+        -2012.847,
+        -113.9854,
+        16.669265
+      ],
+      [
+        -2008.1844,
+        -115.0693,
+        16.954459
+      ],
+      [
+        -2003.0599,
+        -112.1162,
+        17.425392
+      ],
+      [
+        -2001.1575,
+        -115.39,
+        17.434155
+      ],
+      [
+        -1999.431,
+        -114.4057,
+        17.589
+      ],
+      [
+        -1996.6378,
+        -119.1726,
+        17.586622
+      ],
+      [
+        -1991.1835,
+        -121.0749,
+        17.86341
+      ],
+      [
+        -1984.9263,
+        -117.2371,
+        18.409707
+      ],
+      [
+        -1984.4315,
+        -112.3153,
+        18.589364
+      ],
+      [
+        -1962.691,
+        -99.7732,
+        20.042337
+      ],
+      [
+        -1963.6257,
+        -98.1805,
+        20.009659
+      ],
+      [
+        -1959.0071,
+        -95.515,
+        20.276481
+      ],
+      [
+        -1966.1,
+        -83.3821,
+        20.021729
+      ],
+      [
+        -1973.1929,
+        -71.2492,
+        19.703667
+      ],
+      [
+        -1975.986,
+        -66.5376,
+        19.578683
+      ],
+      [
+        -1980.9895,
+        -69.4242,
+        19.394305
+      ],
+      [
+        -1978.2843,
+        -74.1912,
+        19.487305
+      ],
+      [
+        -1999.9148,
+        -86.678,
+        18.237651
+      ],
+      [
+        -2004.6434,
+        -85.5609,
+        17.975074
+      ]
+    ],
+    "anchorM": 18.816,
+    "apronXZHeightM": [
+      [
+        -1966.798594,
+        -82.226736,
+        19.990561
+      ],
+      [
+        -1966.117266,
+        -83.392194,
+        20.021113
+      ],
+      [
+        -1965.435939,
+        -84.557652,
+        20.051666
+      ],
+      [
+        -1966.253337,
+        -83.555721,
+        20.016597
+      ],
+      [
+        -1966.406673,
+        -83.729341,
+        20.00956
+      ],
+      [
+        -1966.56001,
+        -83.902962,
+        19.99985
+      ],
+      [
+        -1966.713347,
+        -84.076582,
+        19.990141
+      ],
+      [
+        -1966.866684,
+        -84.250203,
+        19.980431
+      ],
+      [
+        -1967.02002,
+        -84.423823,
+        19.970721
+      ],
+      [
+        -1967.173357,
+        -84.597444,
+        19.961012
+      ],
+      [
+        -1967.326694,
+        -84.771065,
+        19.951302
+      ],
+      [
+        -1967.48003,
+        -84.944685,
+        19.941592
+      ],
+      [
+        -1967.633367,
+        -85.118306,
+        19.931882
+      ],
+      [
+        -1967.786704,
+        -85.291926,
+        19.922173
+      ],
+      [
+        -1967.940041,
+        -85.465547,
+        19.912463
+      ],
+      [
+        -1968.093377,
+        -85.639167,
+        19.902753
+      ],
+      [
+        -1968.246714,
+        -85.812788,
+        19.893044
+      ],
+      [
+        -1968.400051,
+        -85.986409,
+        19.883334
+      ],
+      [
+        -1968.553387,
+        -86.160029,
+        19.873624
+      ],
+      [
+        -1968.706724,
+        -86.33365,
+        19.863914
+      ],
+      [
+        -1968.860061,
+        -86.50727,
+        19.854205
+      ],
+      [
+        -1969.013398,
+        -86.680891,
+        19.844495
+      ],
+      [
+        -1969.166734,
+        -86.854511,
+        19.834785
+      ]
+    ],
+    "towerCentreXZHeightM": [
+      -1977.087366,
+      -70.33358,
+      19.552015
+    ]
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "observations": "Supplied written observations only. Separate map audit for Commons page IDs 145396518 and 21856955. No images used.",
+  "design": {
+    "groundM": 16.62,
+    "foundationDepthM": 3.66,
+    "baseBelowMinimumM": 0.049265,
+    "heightM": 32.93,
+    "levels": null,
+    "podiumLevels": null,
+    "podiumHeightM": 8.8,
+    "entrance": {
+      "node": "n13663758892",
+      "edge": 18,
+      "xz": [
+        -1966.1,
+        -83.3821
+      ],
+      "inwardXZ": [
+        -0.6619664630969604,
+        -0.7495334560477758
+      ],
+      "doorDepthM": 4.632763753959401,
+      "landingM": 20.22,
+      "rampLengthM": 4.123159741023867,
+      "widthM": 2.7,
+      "estimated": true,
+      "locationMeasured": true,
+      "basis": "Measured map node at the porch edge. Estimated diagonal to nave centre, slope, clear width, landing and door setback."
+    },
+    "belfry": {
+      "way": "w1490874655",
+      "taggedHeightM": 30,
+      "estimatedGradeM": 19.55,
+      "peakM": 49.55,
+      "datum": "EGM2008",
+      "sharedEdge": [
+        21,
+        22
+      ],
+      "neighbour": "w387026452"
+    },
+    "roofDatum": "Estimated metres above embedded base. Skillion planes fall along mapped compass bearings. Gallery height includes parapet.",
+    "roofM": {
+      "w1490874654": 8.8,
+      "w1490874655": 32.93,
+      "w1490874657": 14.8,
+      "w1490874658": 13.3,
+      "w1490874659": 21.3,
+      "w1490874660": 18.1,
+      "w1490874661": 17.9,
+      "w1583038175": 16.6
+    },
+    "estimates": "Level counts apply to individual mapped parts. Skillion heights at the front nave junction. The two rear wings and apse use estimated faceted roofs. Proportions, colours except tagged roofs, side and rear bays, tower detailing and grades are illustrative. Exterior steps, planting, gate and fencing excluded."
+  }
+}
