@@ -2754,7 +2754,7 @@
     "groundM": 4.98,
     "heightM": 246.07,
     "heightBasis": "Model estimate",
-    "modelNote": "68 mapped levels. The staggered crown, shoulder and framed waterfront wing follow three cleared skyline views. Total height, partial heights, entrances and rear geometry are estimates.",
+    "modelNote": "68 mapped levels. Three skyline references inform the crown and shoulder. Nine street photographs inform the gold central bay, glass returns and change to the hotel frontage. Total and partial heights, bay dimensions, entrance and rear are estimates.",
     "replaces": [
       "w387006639"
     ],
@@ -2766,7 +2766,16 @@
       "https://www.openstreetmap.org/way/387006639/history/5",
       "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
       "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583",
-      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028"
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_panorama.jpg&oldid=1244242028",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281285221976312064%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M01S439.jpg&oldid=1316634600",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28757351747224937%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M02S420.jpg&oldid=1316632406",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281136374938418753%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M05S389.jpg&oldid=1316636979",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%2824306680948996662%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M06S367.jpg&oldid=1310413925",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281065873352372227%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M07S348.jpg&oldid=1316635368",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28758951403503336%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M08S361.jpg&oldid=1316631885",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281486519092770606%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M09S454.jpg&oldid=1304930792",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281078323431075363%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M10S413.jpg&oldid=1316637002",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281534270474621765%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M12S418.jpg&oldid=1316636358"
     ],
     "supersedes": "w387006639"
   },

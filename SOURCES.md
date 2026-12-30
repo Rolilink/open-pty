@@ -1408,3 +1408,9 @@ Mariordo (Mario Roberto Duran Ortiz), three photographs via Wikimedia Commons, C
 [The two registered views](evidence/streets/oceanveintisiete.json) provide island and coastal context. Ruud Kuijer’s photograph of the Ocean Reef roundabout is available via Wikimedia Commons under CC BY-SA 4.0. The city panorama is by Lucas Martínez Farra… via Wikimedia Commons under CC BY-SA 3.0. The model contains no image textures or copy of the sculpture.
 
 OpenStreetMap supplies the island outlines and the name, five levels and separate footprint of P.H. Ocean 27. Its external detailing is approximate.
+
+## BICSA bank frontage on Avenida Balboa
+
+[Source file and image revisions](models/skyline/bicsa68.sources.json) · [Observation notes](models/skyline/bicsa68.md)
+
+Street observations © edward via Mapillary and Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Skyline observations © Dronepicr [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), RB Photo [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and Makelelecba [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) via Wikimedia Commons. The street sequence covers the westbound approach through the junction to the Hilton. Only visual observations guided the reconstruction. No photographs, text or textures were copied into the model. The 68 levels and the site boundary are credited to [OpenStreetMap contributors](https://www.openstreetmap.org/way/387006639/history/5) under ODbL 1.0.

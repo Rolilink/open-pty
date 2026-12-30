@@ -683,3 +683,11 @@ estimates. The mapped envelopes are unchanged. See each building record for late
 | [PH Waters on the Bay](models/skyline/waters.md) | 0.44 | 1.60 | 1.60 | Two recessed balcony stacks share a pale upright above the blue and silver screen |
 | [PH Los Delfines · Norte](models/skyline/delfinesnorte.md) | 0.44 | 1.38 | 1.39 | The northern model reverses the balcony returns relative to the seaward model |
 | [P.H. Parque Urracá](models/skyline/parqueurraca.md) | 0.44 | 1.13 | 1.14 | Gallery slabs project from the longer wall with separate guards and side returns |
+
+## BICSA at the Hilton edge
+
+The corner of the bank has its own vertical frame. The gold bay sits between two recessed panes of cool glass. The parking bands turn away from the bay before the hotel frontage. A diagonal support and pale piers mark the street corner. The outline and 68 levels come from OSM. The 246.07 m height, entrance, framing depths, partial roofs and finishes are estimates.
+
+[Credits, photographs and model history](https://rolilink.github.io/open-pty/contributors/#scene/bicsa68) · [Street view](https://rolilink.github.io/open-pty/map/#street-bicsa68) · [Upper wings](https://rolilink.github.io/open-pty/map/#C1-bicsa68)
+
+Astra’s first comparison found the entrance too generic and the hotel transition difficult to see. I recessed the side glazing, gave the gold wall a shaded return and added the splayed corner supports, their connecting beam and recessed palm beds. The second comparison prompted a solid support tied into the pier, a deeper side wall and additional bronze courses near the crown. The wider camera includes the adjoining hotel. The doorway is partly hidden in the references, so its treatment is illustrative.

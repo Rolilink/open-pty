@@ -1,0 +1,28 @@
+{
+  "key": "balboa-bicsa-podium",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Rebuilt BICSA’s gold bay, recessed side glazing, entrance and eastern supports from nine street photographs. The staggered wings have three different roof heights. The exact entrance, planting and dimensions remain estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/bicsa68": {
+      "before": "c9675ba1a0211c559bfd4f2dec994012695f0c721c2f2e64470bcb7ea31f1946",
+      "after": "2987c505819b606b43cdb60b039b2c6d238f083933cb650695ed0501a73312ba"
+    }
+  }
+}

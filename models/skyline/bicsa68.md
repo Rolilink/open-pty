@@ -24,13 +24,18 @@ Run `node scripts/facade_review.mjs bicsa68 --bearing=-12`.
 | Web view | Bearing from target | Pitch | Godot stop |
 | --- | ---: | ---: | ---: |
 | `/#C1-bicsa68` | -12.00° | 17.00° | 182 |
-| `/#street-bicsa68` | 21.79° | -17.00° | 183 |
-| `/#street-bicsa68-detail` | 0.79° | -6.50° | 184 |
+| `/#street-bicsa68` | 35.00° | -16.50° | 183 |
+| `/#street-bicsa68-detail` | 19.00° | -8.00° | 184 |
 
-For a follow-up, identify a specific façade or doorway from a verified
-open photograph showing both the building and a fixed street corner.
-Reference [C1](https://github.com/Rolilink/open-pty/issues/18) and cite
-the creator, licence, pinned file version and camera direction.
+## The bank and the hotel
+
+The [nine street photographs](bicsa68.sources.json) follow the approach west along Avenida Balboa. The first views establish the position of the dark podium by the junction. The next frames show pale uprights, a diagonal support and a gold vertical bay between two cooler glass panels. The last views establish where the horizontal parking bands continue into the neighboring Hilton frontage. The hotel frontage keeps its existing district approximation around the mapped hotel point. Waters has its own model. No signs or temporary advertising were reproduced.
+
+The bank has a 1.68 m curtain-wall recess behind the front edge of the podium and projecting pale piers. This depth, the size of each bay, the upper transition and the entrance are estimates. The gold panel has a dark return where it meets the cooler glazing. A 1.67 m inset along the eastern face reveals the depth of the splayed support. The upper bronze wing has small horizontal changes in finish. Palm fronds partly conceal the entrance in the photographs. The number of palms and their planting positions are illustrative. The parked-car decks stop before the corner. From street level the vertical frame should continue up the front without a horizontal stack of slabs across the glass.
+
+Compare the [contributor record and photos](https://rolilink.github.io/open-pty/contributors/#scene/bicsa68), [the bay view](https://rolilink.github.io/open-pty/map/#C1-bicsa68) and [the banking hall](https://rolilink.github.io/open-pty/map/#street-bicsa68-detail). Check both the web and Godot exports. Use [issue #18](https://github.com/Rolilink/open-pty/issues/18) to share stronger evidence of the upper transition.
+
+Street observations © edward, Mapillary via Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The individual source records include the pinned files, terms, creator and changes. No photograph is included in the mesh.
 
 Map geometry © OpenStreetMap contributors, ODbL 1.0. See the linked
 records for exact versions and attribution. The original details are

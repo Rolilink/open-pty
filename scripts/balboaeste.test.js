@@ -70,7 +70,7 @@ for(const [id,[key,floors]] of Object.entries(expected)){
 test('Street imagery stays pinned to licensed files and does not supply tower heights',()=>{
   for(const [id,m] of Object.entries(sites)){
     const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0' && (id!=='bicsa68'||r.title.includes('Mapillary')))
-    assert.equal(photos.length,({meridien:6,vistamarina:7,contraloria:3,davivienda:7,villamar:6,princesa:7,waters:9})[id]??0)
+    assert.equal(photos.length,({meridien:6,vistamarina:7,contraloria:3,davivienda:7,villamar:6,princesa:7,waters:9,bicsa68:9})[id]??0)
     for(const r of photos){
       assert.equal(r.creator,'edward')
       assert.match(r.url,/commons\.wikimedia\.org.*[&?]oldid=\d+/)
@@ -85,7 +85,7 @@ test('BICSA is rebuilt from new open evidence. The two Los Delfines outlines rem
   assert.equal(sites.bicsa68.heightBasis,'Model estimate')
   const records=sites.bicsa68.records
   assert.ok(records.slice(0,2).every(r=>r.license==='ODbL-1.0'))
-  assert.deepEqual(records.slice(2).map(r=>[r.creator,r.license,r.sha256]),[
+  assert.deepEqual(records.slice(2,5).map(r=>[r.creator,r.license,r.sha256]),[
     [
       "Dronepicr",
       "CC-BY-3.0",
@@ -102,6 +102,10 @@ test('BICSA is rebuilt from new open evidence. The two Los Delfines outlines rem
       "d84d28bf044fc1b09199140ebcb1377c10aee4fbecebede0995ed6d556989872"
     ]
   ])
+  const road=records.slice(5)
+  assert.equal(road.length,9)
+  assert.equal(new Set(road.map(r=>r.sha256)).size,9)
+  assert(road.every(r=>r.title.includes('Mapillary')&&r.creator==='edward'&&r.license==='CC-BY-SA-4.0'))
   for(const row of records.slice(2)){
     assert.ok(row.verified && sites.bicsa68.sources.includes(row.url))
     assert.match(row.url,/commons[.]wikimedia[.]org.*oldid=\d+/)
@@ -205,5 +209,53 @@ test('Davivienda has a widening screen below the diagonal and Villa del Mar has 
         for(const side of [.21,.79])assert.ok(depth(side,46.4)-depth(.5,46.4)>.77)
       }
     }
+  }
+})
+
+test('the bank has a recessed curtain wall and two full-height pale uprights at every distance',()=>{
+  const {plan,levels,groundM}=sites.bicsa68
+  const outline=plan.features[plan.baseFeature].p
+  const [a,b]=outline.slice(-2).map(([x,z])=>new Vector3(x,0,z))
+  const along=b.clone().sub(a).normalize()
+  const toward=new Vector3(-along.z,0,along.x)
+  for(const mesh of levels){
+    for(const h of [11.91,18.98,30.71,36.15]){
+      const cast=x=>{
+        const origin=a.clone().lerp(b,.5).addScaledVector(toward,6).addScaledVector(along,x)
+        origin.y=groundM+h
+        const [hit]=new Raycaster(origin,toward.clone().negate()).intersectObject(mesh,true)
+        assert.ok(hit,'missing glass at '+[x,h])
+        return hit.distance
+      }
+      const central=cast(1.12)
+      assert.ok(cast(5.31)-central>1.6,'dark glazed reveal on the east approach')
+      for(const side of [-1,1]){
+        const pane=cast(9.251*side),post=cast(15.55*side)
+        assert.ok(pane-central>1.66&&pane-central<1.86,'cool bay set back from gold center')
+        assert.ok(Math.abs(pane-post-(plan.design.bankInsetM+.488))<.115,'full-height portal depth')
+      }
+    }
+  }
+})
+
+test('a solid corner support flares from the pier and meets the landing below the upper glazing',()=>{
+  const {plan,levels,groundM}=sites.bicsa68
+  const [a,b]=plan.features[plan.baseFeature].p.slice(0,2).map(([x,z])=>new Vector3(x,0,z))
+  const along=b.clone().sub(a).normalize()
+  const face=new Vector3(-along.z,0,along.x)
+  for(const mesh of levels){
+    const depth=(x,h)=>{
+      const v=a.clone().addScaledVector(face,5).addScaledVector(along,x)
+      v.y=groundM+h
+      const [hit]=new Raycaster(v,face.clone().negate()).intersectObject(mesh,true)
+      assert.ok(hit,'missing corner at '+[x,h])
+      return hit.distance-5
+    }
+    const pier=depth(7.99,12.43)
+    const glass=depth(10.01,12.43)
+    assert.ok(Math.abs(glass-pier-(plan.design.sideInsetM+.461))<.12, 'inset structural glazing')
+    assert.ok(depth(10.01,4.76)<.09, 'splayed corner carries the lower beam')
+    assert.ok(depth(10.01,8.96)<.09, 'continuous beam above the support')
+    assert.ok(depth(10.01,2.02)>1.8, 'open below the diagonal')
   }
 })
