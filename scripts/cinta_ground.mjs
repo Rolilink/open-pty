@@ -14,10 +14,12 @@ const buffer=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLeng
 const base=makeTerrain(grid,buffer,nativePads())
 const elevation=cutTerrain(base,[])
 const heights=[]
-const west=-1850,north=-395,step=5
-for(let z=north;z<=1260;z+=step) {
+const bay=process.argv.includes('--bay')
+const west=bay?-2050:-1850,north=bay?-800:-395,step=5
+const east=bay?500:-610,south=bay?1840:1260
+for(let z=north;z<=south;z+=step) {
   const row=[]
-  for(let x=west;x<=-610;x+=step) row.push(+elevation(x,z).toFixed(5))
+  for(let x=west;x<=east;x+=step) row.push(+elevation(x,z).toFixed(5))
   heights.push(row)
 }
 process.stdout.write(JSON.stringify({west,north,step,heights}))

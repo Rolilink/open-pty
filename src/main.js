@@ -163,6 +163,14 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
+  ['C1-clubdeyates','Club de Yates y Pesca · Desde la bahía',-764,-146,613,28,49,0.6],
+  ['street-cinta-yates','Club de Yates y Pesca · Pantalanes',-818,-161,35,31,0.65,0.95],
+  ['street-cinta-yates-detail','Club de Yates y Pesca · Lanchas',-901,-44,36,85,0.4,1.055],
+  ['C1-yates-miramar','Muelle de Miramar · Club de Yates y Pesca',-577,-275,161,-151,38,0.36],
+  ['C1-puertofiscal','Puerto Fiscal y Mercado de Mariscos',-1739,1258,378,108,43,1.88],
+  ['street-cinta-puerto','Puerto Fiscal · Muelle',-1738,1253,44,38,-1.47,0.97],
+  ['street-cinta-puerto-detail','Mercado de Mariscos · Entrada',-1945,1218,42,-148,-7.25],
+  ['C1-puerto-lanchas','Puerto Fiscal · Lanchas',-1723,1255,128,24,32,0.5],
   ['sky-centro-infante','Hospital del Niño · Obra desde arriba',-1243,-60,213,23,26,30],
   ['street-centro-infante','Hospital del Niño · Obra desde la calle',-1226,-44,136,52,-13.5],
   ['sky-centro-outlets','Megapolis Outlets · Desde arriba',251,-705,344,-31,38,17],
@@ -798,7 +806,10 @@ function inspect(id,immediate=true) {
     const offset=atPavement(id)?pavementEye:4
     // At the western crossing the ground is a second walk beneath the
     // span. Anchor this pose 1.69 m above the verified deck surface.
-    const eye=id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    // Harbor eye heights use the floating dock or water datum. The
+    // processed land grid continues beneath the clipped sea surface.
+    const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
+    const eye=afloat ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -1150,6 +1161,11 @@ canvas.addEventListener('click',e=>{
   const item = hit?.object.userData
   const m = item?.landmark
   if(m) {
+    if(m.id==='clubdeyates'||m.id==='puertofiscal')return details(m.name,[
+      'Blender waterfront · '+m.featureRef,
+      m.modelNote,
+      'Static water at −1.4 m · illustrative positions'
+    ],m.sources,'scene/'+m.id)
     if(m.terrainFollowing && (m.id.startsWith('cinta')||m.id==='acera'||m.id==='ecuador'||m.id==='ecuadoroeste'||m.id==='balboasur'||m.id==='balboaoeste'||m.id==='paseotreinta'||m.id==='paseo32'||m.id==='parqueobalboa'||m.id==='crucebalboa'||m.id==='porras')) return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,

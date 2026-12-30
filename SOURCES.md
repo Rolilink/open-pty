@@ -1284,3 +1284,22 @@ and outline records are unaltered. Map data © OpenStreetMap contributors,
 [ODbL 1.0](https://www.openstreetmap.org/copyright). Preserve attribution
 and share database adaptations on those terms. Original details by
 Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Cinta Costera harbors
+
+[The harbor plan](models/skyline/cinta_water.plan.json) contains a projected
+selection of the 26 December 2026 Geofabrik Panama extract. Plans and
+footprints © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Preserve attribution
+and provide public derivative databases on those terms. The modified
+Copernicus grade is the same as for the [west park](#checkpoint-25).
+
+[Club de Yates y Pesca](models/skyline/clubdeyates.sources.json) and
+[Puerto Fiscal and Mercado de Mariscos](models/skyline/puertofiscal.sources.json)
+list the OSM feature versions, photo creators, Commons revisions, checksums,
+terms and use. Images informed the design. No photographs are embedded in
+the meshes. The public source gallery links to the credited Commons files.
+The interior and exterior evidence for the market roof differs from its
+flat roof tag. See [the modeled interpretation](models/skyline/puertofiscal.md).
+Boat placement and tide are illustrative. Original modeling by Rolilink
+uses [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

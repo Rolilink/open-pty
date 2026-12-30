@@ -148,6 +148,13 @@ Club comes from OSM. The other four heights use mapped levels.
 See [the source register](SOURCES.md#checkpoint-26) for the scope of
 this replacement and outstanding historical holds.
 
+**Cinta Costera harbors** open at [the yacht club](models/skyline/clubdeyates.md)
+and [the fishing pier and market](models/skyline/puertofiscal.md). Try
+`/#street-cinta-yates-detail` beside the boats or `/#street-cinta-puerto-detail`
+at the blue market entrance. All 78 watercraft are illustrative. Compare
+[the contributor records](https://rolilink.github.io/open-pty/contributors/#scene/clubdeyates)
+with the original photographs.
+
 **Cinta Costera park** opens at `/#C1-cinta-calidonia`. Walk the promenade
 with `/#street-cinta-paseo`, see the monument at `/#street-cinta-balboa`,
 or visit `/#C1-cinta-fuente` and `/#street-cinta-mirador`.

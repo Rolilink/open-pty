@@ -1,0 +1,32 @@
+{
+  "key": "balboa-club-puerto",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Detailed the marina, fishing pier and market with 78 illustrative watercraft. Fixed structures use mapped geometry. Berths, tide and boat sizes are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/clubdeyates": {
+      "before": null,
+      "after": "d15291adaeee5bde4fb038c58236879b92b8459c053e1bee123c34ed1c20d9b1"
+    },
+    "scene/puertofiscal": {
+      "before": null,
+      "after": "21944f5644b15efddc0729b04b2a0a1afe28f4d627683b2d76e581fc1e1be207"
+    }
+  }
+}

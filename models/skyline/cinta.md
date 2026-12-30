@@ -132,3 +132,8 @@ Three.js and Godot. This checkpoint produced the same triangle counts,
 complete vertex colours and world-space bounding boxes within 0.1 mm.
 Game collision, routing and scene streaming outside the viewer require
 separate integration.
+
+## By water
+
+Continue to the [yacht club](clubdeyates.md) or the [fishing pier and market](puertofiscal.md).
+Their separate Blender files share the same waterfront datum.
