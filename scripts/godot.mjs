@@ -20,8 +20,8 @@ const notice=[
   cover.credit,cover.creator,cover.doi,cover.terms,cover.changes
 ].join(' ')
 // Context blocks contain terrain even when they have no detailed buildings.
-const {streetViews}=await import('./street_views.mjs')
-const visits=[...streetViews().values()]
+const {engineViews}=await import('./street_views.mjs')
+const visits=engineViews()
 const keys=[...new Set(['-1_-1','-1_0','-2_-1','-2_0',...visits.map(v=>v.tile)])]
 const extra=[]
 const map=JSON.parse(readFileSync('public/city/manifest.json'))

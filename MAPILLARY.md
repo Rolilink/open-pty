@@ -757,3 +757,9 @@ licensed frames from two groups contributed observations. The two
 neighbour assignments are tentative. All other matches, including
 records that could not be retrieved after a rate limit, were excluded.
 See [source notes](SOURCES.md#checkpoint-48).
+
+## Direct photographs in a model record
+
+Follow the approved discovery command first. Resolve a selected public capture with the local backend and confirm its original ID, UTC timestamp, contributor and subject. Review the applicable [image notice](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data) and linked terms for that use. For a panorama, check the bearing against the street. An image under a roof or inside the neighboring property can pass an angle filter.
+
+The [Decapolis register](models/skyline/decapolis.sources.json) shows the required metadata. Record the SHA-256 of the reviewed image rendition, width, date, observation, stable capture and creator links. Keep tokens, signed CDN addresses and downloaded pictures out of the project. The gallery opens a reviewed direct capture on Mapillary. Wikimedia Commons files keep their credited thumbnails. Run `node scripts/check_sources.mjs` and check the record on the contributor map.

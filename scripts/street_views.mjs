@@ -27,3 +27,28 @@ export function streetViews(rows=read('models/street_views.json')){
   }
   return result
 }
+
+// Native scenes with the same naming convention get the three authored
+// cameras on their credit card and in the offline engine. Append in registry
+// order so adding a scene leaves the original street tour intact.
+export function sceneViews(){
+  const source=readFileSync('src/main.js','utf8'),held=read('models/held.json')
+  const result=new Map()
+  for(const {id,name,x,z,native,generator} of read('models/native.json')){
+    if(native in held||generator in held)continue
+    const street='street-centro-'+id
+    const cameras=['C1-'+id,street,street+'-detail']
+    // Earlier sites can have a different prefix or an entirely manual tour.
+    if(!cameras.every(k=>source.includes("['"+k+"',")))continue
+    for(const k of cameras)assert.equal(source.split("['"+k+"',").length,2,'Duplicate '+k)
+    result.set(id,{name,cameras,tile:Math.floor(x/2000)+'_'+Math.floor(z/2000)})
+  }
+  return result
+}
+
+export function engineViews(){
+  const rows=[...streetViews().values(),...sceneViews().values()]
+  const cameras=rows.flatMap(v=>v.cameras)
+  assert.equal(new Set(cameras).size,cameras.length,'Duplicate exported camera')
+  return rows
+}

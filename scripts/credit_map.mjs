@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Geographic data © OpenStreetMap contributors, ODbL 1.0.
 import assert from 'node:assert/strict'
+import {checkCapture} from './mapillary_capture.mjs'
 import {execFileSync} from 'node:child_process'
 import {read} from './credit_inventory.mjs'
-import {streetViews} from './street_views.mjs'
+import {streetViews,sceneViews} from './street_views.mjs'
 import {streetSurvey} from './street_survey.mjs'
 import {verify,checkEntry} from './credits.mjs'
 import {writeFileSync} from 'node:fs'
@@ -29,6 +30,15 @@ export function images(rows,thumbs,photos){
   const assigned=[]
   for(const entry of rows){
     const {url,title,creator,date,license,licenseUrl,verified,sha1,sha256,attribution}=entry
+    if(url&&new URL(url).hostname==='www.mapillary.com'){
+      checkCapture(entry)
+      const photo={id:sha256,url,title,creator,date,license,licenseUrl,attribution,
+        captureId:entry.captureId,profile:entry.profile,panorama:entry.panorama}
+      if(photos.has(sha256))assert.deepEqual(photos.get(sha256),photo,'Conflicting capture credits')
+      else photos.set(sha256,photo)
+      assigned.push(sha256)
+      continue
+    }
     if(!url || new URL(url).hostname!=='commons.wikimedia.org')continue
     assert(verified===true&&url.startsWith('https://commons.wikimedia.org/')&&
       licenseUrl.startsWith('https://creativecommons.org/')&&
@@ -101,7 +111,7 @@ export function records(ledger=verify()){
     edits[event.key]=publishEvent(event)
   }
   corrections(state,edits,base,read('credits/corrections.json'))
-  const views=streetViews()
+  const views=streetViews(),nativeViews=sceneViews()
   const places=[]
   for(const [id,m] of items){
     const item=state.get(id)
@@ -127,6 +137,7 @@ export function records(ledger=verify()){
     if(kind==='scene'){
       const scene=row.id.slice('scene/'.length)
       row.camera='credit-'+scene
+      if(nativeViews.has(scene))row.views=nativeViews.get(scene).cameras
     }else if(kind==='district'&&views.has(ref)){
       row.name=views.get(ref).name
       row.views=views.get(ref).cameras

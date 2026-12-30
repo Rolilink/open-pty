@@ -2,6 +2,7 @@
 import {createHash} from 'node:crypto'
 import {globSync,readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {checkCapture} from './mapillary_capture.mjs'
 
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const held=new Set('diciembre/station casco/donbosco skyline/t1 skyline/megapolis casco/dorado skyline/andes casco/lucre casco/transistmica skyline/chagres skyline/pacora casco/senora casco/azucar'.split(' ').map(s=>'models/'+s))
@@ -40,7 +41,9 @@ function validate(r) {
     assert(/OpenStreetMap/i.test(r.attribution))
     return
   }
-  if(u.hostname==='commons.wikimedia.org'){
+  if(u.hostname==='www.mapillary.com'){
+    checkCapture(r)
+  }else if(u.hostname==='commons.wikimedia.org'){
     assert(u.pathname.startsWith('/wiki/File:')||
       (u.pathname==='/w/index.php'&&/^\d+$/.test(u.searchParams.get('oldid'))&&u.searchParams.get('title')?.startsWith('File:')))
     assert(r.fileVersion||/^[a-f0-9]{40}$/i.test(r.sha1)||/^[a-f0-9]{64}$/i.test(r.sha256),'Exact file version required')

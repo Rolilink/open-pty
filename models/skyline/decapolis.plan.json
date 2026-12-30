@@ -1,0 +1,330 @@
+{
+  "id": "decapolis",
+  "title": "Decapolis Hotel Panama City",
+  "package": "C1",
+  "base": [
+    323,
+    -829
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w366748213",
+  "features": {
+    "w366748213": {
+      "p": [
+        [
+          305.34537,
+          -844.16213
+        ],
+        [
+          305.42235,
+          -813.87958
+        ],
+        [
+          333.94779,
+          -813.93488
+        ],
+        [
+          341.07365,
+          -813.94594
+        ],
+        [
+          341.00767,
+          -846.94928
+        ],
+        [
+          330.32987,
+          -846.9161
+        ],
+        [
+          330.34087,
+          -844.21743
+        ],
+        [
+          305.34537,
+          -844.16213
+        ]
+      ],
+      "version": 3,
+      "timestamp_utc": "2025-03-03T07:33:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/366748213/history/3",
+      "tags": {
+        "addr:street": "Avenida Balboa",
+        "building": "yes",
+        "name": "Decapolis Hotel Panama City",
+        "tourism": "hotel"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      6.95,
+      6.95
+    ],
+    "extremaXZHeightM": [
+      [
+        305.34537,
+        -844.16213,
+        6.95
+      ],
+      [
+        305.5726,
+        -844.16263,
+        6.95
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        305.34537,
+        -844.16213,
+        6.95
+      ],
+      [
+        305.42235,
+        -813.87958,
+        6.95
+      ],
+      [
+        333.94779,
+        -813.93488,
+        6.95
+      ],
+      [
+        341.07365,
+        -813.94594,
+        6.95
+      ],
+      [
+        341.00767,
+        -846.94928,
+        6.95
+      ],
+      [
+        330.32987,
+        -846.9161,
+        6.95
+      ],
+      [
+        330.34087,
+        -844.21743,
+        6.95
+      ]
+    ],
+    "crossing": {
+      "rangeM": [
+        6.95,
+        7.44049
+      ],
+      "extremaXZHeightM": [
+        [
+          333.94779,
+          -813.93488,
+          6.95
+        ],
+        [
+          341.35956,
+          -774.62728,
+          7.44049
+        ]
+      ],
+      "samplesXZHeightM": [
+        [
+          333.94779,
+          -813.93488,
+          6.95
+        ],
+        [
+          334.12373,
+          -774.5388,
+          7.23097
+        ],
+        [
+          341.35956,
+          -774.62728,
+          7.44049
+        ],
+        [
+          341.07365,
+          -813.94594,
+          6.95
+        ]
+      ]
+    },
+    "cornerCheck": {
+      "rangeM": [
+        6.95,
+        7.151
+      ],
+      "extremaXZHeightM": [
+        [
+          342,
+          -814,
+          6.95
+        ],
+        [
+          371,
+          -819,
+          7.151
+        ]
+      ],
+      "samplesXZHeightM": [
+        [
+          342,
+          -814,
+          6.95
+        ],
+        [
+          355,
+          -814,
+          6.995
+        ],
+        [
+          366,
+          -812,
+          7.118
+        ],
+        [
+          371,
+          -819,
+          7.151
+        ],
+        [
+          371,
+          -833,
+          7.139
+        ],
+        [
+          367,
+          -839,
+          7.103
+        ],
+        [
+          342,
+          -839,
+          6.95
+        ],
+        [
+          342,
+          -814,
+          6.95
+        ]
+      ]
+    }
+  },
+  "design": {
+    "levels": 29,
+    "levelBasis": "Visual estimate",
+    "estimated": true,
+    "groundM": 6.89,
+    "foundationDepthM": 0.64,
+    "firstSlabM": 5.2,
+    "pitchM": 3.22,
+    "podiumLevels": 4,
+    "heightM": 105.4,
+    "glazing": "539486",
+    "shadow": "215758",
+    "wall": "ebe2cf",
+    "trim": "b4b4a4",
+    "style": "hotel",
+    "frontXZ": [
+      322,
+      -814
+    ],
+    "widthM": 8.6,
+    "depthM": 3.1,
+    "estimates": "The OSM hotel has no height or level count. The 29 tiers and 105.4 m including fins are visual estimates, as are the roof, unseen walls, entry and skybridge elevations. The hotel and its crossing form one scene. The curved silver frontage and palms are neighboring context with no ownership assigned.",
+    "facadeProfile": {
+      "type": "Green ribbon windows, low glazed stair corner, offset service tower and two narrow roof fins",
+      "bayWidthM": 10.1,
+      "atriumTopM": 56.1,
+      "bridgeUndersideM": 8.85,
+      "bridgeRoofM": 14.15,
+      "bridgeStepM": 1.92,
+      "bridgeContactM": 1.05,
+      "glazingInsetM": 0,
+      "streetContext": {
+        "basis": "Approximate location of the rounded ventilation screen, green link and palms from the eastern avenue and southeast drive. Ownership unresolved. No building area or floors added to the OSM study.",
+        "estimatedXZ": [
+          341,
+          -839,
+          375,
+          -810
+        ]
+      }
+    }
+  },
+  "adjacent": {
+    "w1316005333": {
+      "p": [
+        [
+          333.94779,
+          -813.93488
+        ],
+        [
+          334.12373,
+          -774.5388
+        ],
+        [
+          341.35956,
+          -774.62728
+        ],
+        [
+          341.07365,
+          -813.94594
+        ],
+        [
+          333.94779,
+          -813.93488
+        ]
+      ],
+      "version": 2,
+      "timestamp_utc": "2024-09-19T19:32:56+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1316005333/history/2",
+      "tags": {
+        "building": "bridge"
+      }
+    }
+  }
+}

@@ -239,3 +239,7 @@ The two confirmed sites above two floors on Isla Este now have models. Nineteen 
 Open [Madison 50’s record](https://rolilink.github.io/open-pty/contributors/#district/w383679710). The three links show its roof, the approach and a detail from the street. The photos below the contributor credit explain the scope of the references.
 
 In the [Godot 4 project](examples/godot), press **End** to jump to the street buildings, then use the arrow keys. Each group of three stops uses the same desktop camera positions as the web viewer. The [camera index](models/street_views.json) identifies the OSM building.
+
+## Decapolis and the mall crossing
+
+[Walk under the bridge](https://rolilink.github.io/open-pty/map/#street-centro-decapolis-detail) or [look toward the glass corner](https://rolilink.github.io/open-pty/map/#street-centro-decapolis). The hotel and crossing share one scene. [The street record](https://rolilink.github.io/open-pty/contributors/survey.html#w366748213) still has unknown floors. [Model notes](models/skyline/decapolis.md) explain the estimated street frontage.

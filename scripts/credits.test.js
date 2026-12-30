@@ -46,6 +46,20 @@ test('unregistered changes are caught even for two buildings sharing a tile',()=
   }
 })
 
+test('authored native stops follow the existing street tour in both engines',async()=>{
+  const {streetViews,sceneViews,engineViews}=await import('./street_views.mjs')
+  const native=sceneViews(),list=engineViews()
+  assert.deepEqual([...native.keys()].slice(0,4),['bayfront','grandbay','bahiabalboa','decapolis'])
+  const first=[...streetViews().values()]
+  assert.deepEqual(list.slice(0,first.length),first)
+  assert.deepEqual(list.slice(first.length),[...native.values()])
+  for(const [id,stop] of native){
+    assert.deepEqual(row('scene/'+id).views,stop.cameras)
+    assert.equal(stop.cameras[2],stop.cameras[1]+'-detail')
+    assert.equal(stop.cameras.length,3)
+  }
+})
+
 const fixture={key:'test-change',day:'2026-12-30',issue:18,summary:'Test case',by:'Test mapper',detail:'detailed',
   agents:[{agent:'Test client',model:'Example',openWeights:'yes',role:'modeling',scope:'Steps'}]}
 const id='scene/example',delta={[id]:{before:null,after:'a'.repeat(64)}}
@@ -108,7 +122,12 @@ test('one Commons frame can inform two buildings with different source digest fo
 test('no arbitrary thumbnail hosts, credentials or missing creators',()=>{
   assert(Object.keys(data.photos).length>=100)
   for(const p of Object.values(data.photos)){
-    assert(p.creator&&p.title&&p.license&&p.url.startsWith('https://commons.wikimedia.org/'))
+    assert(p.creator&&p.title&&p.license)
+    if(p.captureId){
+      assert.equal(p.url,'https://www.mapillary.com/app/?pKey='+p.captureId)
+      assert.equal(p.profile,'https://www.mapillary.com/app/user/'+p.creator)
+      assert(!p.thumbnail)
+    }else assert(p.url.startsWith('https://commons.wikimedia.org/'))
     if(p.thumbnail)assert(!new URL(p.thumbnail).search)
   }
   const photo=read(row('scene/princesa').register).find(s=>s.url.includes('commons.wikimedia.org'))
