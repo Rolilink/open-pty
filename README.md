@@ -31,7 +31,7 @@ explains which older models remain on hold.
 
 **[Panamá Centro · six floors and up](CENTRO.md)** covers 964 sites with
 mapped counts and eight additional tall buildings with height tags.
-The map streams 911 generated Blender meshes alongside 61 individual scenes.
+The map streams 910 generated Blender meshes alongside 62 individual scenes.
 Try `/#sky-centro-financial` and `/#street-centro-outlets`.
 
 **Eastern Avenida Balboa** adds [twelve waterfront buildings](AVENIDAS.md#eastern-avenida-balboa--checkpoint-48).

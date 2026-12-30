@@ -221,3 +221,16 @@ At the new Hospital del Niño, the first street view lost the 16-storey
 roof. Back the camera away until both the high and low rooflines fit,
 then use a separate close view for the open work level. Verify that the
 old hospital still selects its own footprint.
+
+
+### Raised shopping galleries and sloping roads
+
+- Follow the same glazed bay around its corner. Compare the thickness of the
+  surrounding solid frame, grille and opaque return in two successive frames.
+  A thin exposed truss can lose a substantial perimeter frame at middle range.
+- Check a gallery's minimum height against the highest sample under that
+  section. Subtract its footprint from the lower volume, then cast rays
+  from below the soffit at all three detail distances.
+- Check the street camera against adjacent roofs and elevated lanes. Show
+  the actual turn in an oblique overview if a neighboring property blocks
+  a pedestrian view. Keep signs and displays on their own parcels.
