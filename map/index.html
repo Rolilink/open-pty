@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e9f4f4">
+  <title>Open PTY · Panama City in 3D</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-DXdB8OWo.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.core-BYoksY3U.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-webgl-CTaI0WRT.js">
+  <link rel="modulepreload" crossorigin href="./assets/geography-B7X_0czo.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-zrojnahL.css">
+</head>
+<body>
+  <canvas id="city" aria-label="Interactive 3D map of Panama City" tabindex="0"></canvas>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M0 22V12l7-4v14zm10 0V4l7-4v22zm10 0V9l7 4v9z"/></svg>OPEN PTY</div>
+    <h1>Panama City</h1>
+    <div id="status" role="status">Loading city…</div>
+    <select id="areas" aria-label="Panama City tour and 24 survey areas"><option value="">City tour & districts</option></select>
+    <button id="journey">Vía Centenario ↗</button>
+    <div hidden id="coverage"></div>
+  </header>
+  <aside>
+    <button id="north" title="Face north" aria-label="Face north"><span>N</span><svg viewBox="0 0 24 24"><path d="M12 1 4 22l8-5 8 5Z" fill="#e06945" stroke="none"/><path d="M12 1v16l8 5Z" fill="#a64531" stroke="none"/></svg></button>
+    <div class="group">
+      <button id="plus" title="Zoom in" aria-label="Zoom in">+</button>
+      <button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+    </div>
+    <button id="info" title="Map guide and sources" aria-label="Map guide and sources">i</button>
+  </aside>
+  <article hidden><button aria-label="Close details">×</button><div id="details"></div></article>
+  <nav aria-label="Camera bookmarks"></nav>
+  <div class="picker">
+    <button id="prev" aria-label="Previous view">‹</button>
+    <select id="places" aria-label="Camera bookmarks"></select>
+    <button id="next" aria-label="Next view">›</button>
+  </div>
+  <section id="drive" aria-label="Vía Centenario corridor">
+    <div>
+      <select id="direction" aria-label="Route and direction">
+        <option value="east">Arraiján → La Paz</option>
+        <option value="west">La Paz → Arraiján</option>
+        <option value="toAlfaro">Arraiján → Tumba Muerto</option>
+        <option value="fromAlfaro">Tumba Muerto → Arraiján</option>
+      </select>
+      <button id="zoom-road" aria-label="Switch between road and overview"></button>
+      <button id="exit-drive" aria-label="Exit corridor">×</button>
+    </div>
+    <div id="stops">
+      <button value="start">Town</button><button value="tunnel">Tunnel</button>
+      <button value="west">West</button><button value="bridge">Bridge</button>
+      <button value="east">East</button><button value="city">City</button>
+    </div>
+    <div><input type="range" aria-label="Distance along route in metres" id="distance" min="0" step="1"><output for="distance" id="km"></output></div>
+  </section>
+  <footer><div id="scale"></div><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></footer>
+<div id="load-hint" role="status" style="position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);padding:12px 19px;background:#fff;color:#07364b;border-radius:8px;max-width:74vw;font:16px system-ui;z-index:7">Loading nearby blocks…</div><script src="./entry.js"></script></body>
+</html>

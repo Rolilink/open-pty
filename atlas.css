@@ -1,0 +1,165 @@
+/* SPDX-License-Identifier: CC0-1.0 */
+:root {
+  --ink:#082f40;
+  --ocean:#006979;
+  --gold:#ffdc55;
+  --foam:#e1f7f3;
+  --mist:#f1f6f7;
+  --edge:#d6e3e5;
+  --muted:#446171;
+  font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:white;
+}
+* { box-sizing:border-box }
+body, h1, h2, h3, p { margin:0 }
+a { text-decoration-thickness:1px; text-underline-offset:.2em; color:var(--ocean); font-weight:650 }
+a:hover { color:#024b58 }
+img { display:block }
+:focus-visible { outline:3px solid #1571e8; outline-offset:3px }
+button, a { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+.skip { position:absolute; top:-12rem; z-index:10; padding:.8rem; background:white }
+.skip:focus { top:1rem }
+main, header, footer { width:min(1400px,92%); margin:auto }
+header, .logo, header nav, .actions, .playerbar, .meta, .note, .coord, .actions a { display:flex; align-items:center }
+header { min-height:86px; gap:22px }
+header a { text-decoration:none; color:inherit }
+.logo { font-size:1.6rem; letter-spacing:-.036em; font-weight:750; gap:10px }
+.tag { border-left:1px solid var(--edge); padding-left:22px; color:var(--muted) }
+header nav { margin-left:auto; gap:clamp(18px,3vw,50px); font-size:.94rem }
+.watch span, .clip span { font-size:.78em; margin-right:4px }
+.watch span { color:var(--ocean) }
+.git { background:var(--ink); color:white; padding:10px 18px; border-radius:30px }
+.git:hover { background:var(--ocean); color:white }
+.atlas {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(284px,25%,359px);
+  overflow:hidden;
+  border-radius:19px;
+  background:var(--mist);
+}
+.scene { position:relative; isolation:isolate; min-height:clamp(480px,41vw,655px); background:#8dbabf }
+.scene>img, .scene::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.scene>img { z-index:-2 }
+.scene::after { content:""; z-index:-1; background:linear-gradient(180deg,transparent 35%,#00243922 48%,#062c43 92%) }
+.coord {
+  position:absolute; top:24px; left:clamp(20px,3vw,50px);
+  gap:8px; font-weight:650; background:#fffffff5; padding:7px 14px; border-radius:21px; font-size:.88rem;
+}
+.coord span:first-child { width:11px; height:11px; border-radius:100% 100% 0; transform:rotate(45deg); border:3px solid var(--ocean) }
+.intro { position:absolute; left:clamp(20px,3vw,50px); right:12px; bottom:clamp(28px,3.35vw,61px) }
+h1 { color:white; font-size:clamp(3rem,5.6vw,6rem); line-height:1.02; letter-spacing:-.037em; font-weight:700; text-wrap:balance }
+.actions { gap:14px; margin-top:24px; flex-wrap:wrap }
+.actions a { gap:8px; padding:14px 23px; color:white; text-decoration:none; font-size:1rem; border-radius:32px; font-weight:750 }
+.actions .open { background:var(--gold); color:#082c3d }
+.open:hover { background:#ffec98 }
+.actions .clip { border:1px solid #ffffffbb; background:#06233477 }
+.clip:hover { background:#07364b }
+.actions :focus-visible, dialog :focus-visible { outline-color:white }
+.zones { padding:24px 16px 16px; display:flex; flex-direction:column; gap:14px }
+.zones h2 { font-size:1.18rem; padding:0 12px; letter-spacing:-.024em }
+.routes { display:grid; flex:1; grid-template-rows:repeat(5,1fr); gap:4px }
+.routes a {
+  display:grid;
+  grid-template-columns:clamp(55px,5vw,75px) 1fr 14px;
+  align-items:center;
+  gap:12px;
+  padding:10px;
+  border-radius:12px;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:620;
+  font-size:clamp(.94rem,1.15vw,1.06rem);
+  line-height:1.2;
+}
+.routes img { width:100%; object-fit:cover; height:clamp(46px,3.85vw,61px); border-radius:6px }
+.routes a:hover { background:#e0ecef }
+.routes a[aria-current=true] { color:white; background:var(--ink) }
+.routes a[aria-current=true]::after { content:'✓'; color:var(--gold) }
+.note { justify-content:space-between; font-size:.88rem; color:var(--muted); gap:15px; padding-top:14px }
+.note a { flex-shrink:0 }
+#neighborhoods { display:grid; grid-template-columns:.88fr 1.4fr; gap:clamp(40px,7vw,115px); padding:64px 0; scroll-margin-top:16px }
+.lead { max-width:28rem }
+.lead h2 { font-size:clamp(2.2rem,3.35vw,3.4rem); letter-spacing:-.035em; line-height:1.08; text-wrap:balance }
+.lead p { margin:18px 0; font-size:1.08rem; color:var(--muted) }
+h3 { font-size:1.22rem; margin-bottom:10px; letter-spacing:-.025em }
+#tasks { margin:0 0 20px }
+#tasks article { display:grid; align-items:center; border-bottom:1px solid var(--edge); gap:15px; padding:14px 0; grid-template-columns:98px 1fr auto }
+#tasks p { color:var(--muted); font-size:.93rem; line-height:1.43; margin-top:3px }
+#tasks img { object-fit:cover; width:100%; height:68px; border-radius:6px }
+#tasks .task { color:var(--ink); font-weight:750; text-decoration:none }
+#tasks .task:hover { text-decoration:underline }
+.issue { background:var(--foam); padding:7px 13px; border-radius:6px; text-decoration:none; font-size:.92rem; white-space:nowrap }
+.issue:hover { background:#bce8e5 }
+footer { font-size:.86rem; border-top:1px solid var(--edge); padding:24px 0; color:var(--muted) }
+footer p { margin-bottom:10px; max-width:95ch }
+dialog { padding:0; border:0; background:var(--ink); color:white; width:min(1100px,95vw); border-radius:18px }
+dialog::backdrop { background:#001724d9 }
+dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9; background:black }
+.playerbar,.meta { padding:10px 20px; justify-content:space-between }
+.playerbar h2 { font-size:1.18rem; letter-spacing:-.02em }
+#close { background:transparent; border:0; color:white; height:44px; width:44px; cursor:pointer; font-size:2rem }
+.meta { min-height:54px }
+.meta a { font-size:.93rem; color:white }
+@media(max-width:980px){
+  header { min-height:74px }
+  .tag { display:none }
+  .atlas { grid-template-columns:minmax(0,1fr) 263px }
+  .routes a { grid-template-columns:52px 1fr 12px; gap:9px; padding:8px }
+  .scene { min-height:455px }
+  .zones { padding:15px 9px 9px; gap:7px }
+  #neighborhoods { grid-template-columns:1fr; gap:26px; padding:40px 0 }
+  .lead { max-width:56ch }
+  #tasks article { grid-template-columns:116px 1fr auto }
+}
+@media(max-width:740px){
+  header { gap:10px; min-height:68px }
+  main, header, footer { width:92% }
+  .atlas { display:flex; flex-direction:column; border-radius:14px }
+  .scene { min-height:clamp(320px,82vw,445px) }
+  .coord { font-size:.78rem; top:19px }
+  .intro { bottom:25px }
+  h1 { font-size:clamp(2.1rem,8.5vw,3.4rem) }
+  .actions { gap:8px; margin-top:18px }
+  .actions a { padding:11px 15px; font-size:.9rem; min-height:45px }
+  .actions svg { width:17px }
+  .routes { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,auto); gap:5px }
+  .routes a { display:flex; padding:7px; gap:8px; font-size:.85rem; border-radius:8px }
+  .routes img { width:36px; height:34px; flex:none; border-radius:4px }
+  .routes a[aria-current=true]::after { content:none }
+  .zones h2 { font-size:1rem; padding-left:6px }
+  .note { font-size:.79rem; align-items:start }
+  .note a { max-width:72px; text-align:right }
+  .logo { font-size:1.3rem; gap:7px }
+  .logo img { width:34px; height:34px }
+  header nav { font-size:.83rem; gap:16px }
+  .git { background:none; color:var(--ink); padding:0 }
+  .contribute { display:none }
+  #tasks article { grid-template-columns:76px 1fr; align-items:start; gap:8px 13px }
+  #tasks .issue { grid-column:2; justify-self:start }
+  #tasks article>a:first-child { grid-row:span 2 }
+  #tasks img { height:65px }
+  #neighborhoods { padding:32px 0 }
+  .lead p { font-size:1rem }
+}
+@media(max-width:420px){
+  header nav { gap:9px }
+  .git span { display:none }
+  .actions a { padding:10px 11px; gap:5px; font-size:.83rem }
+  .routes a { font-size:.8rem }
+  .logo { font-size:1.19rem }
+  .routes img { width:30px }
+}
+@media(max-width:355px){
+  .git { display:none }
+  .actions a { padding:9px; font-size:.8rem }
+  .routes img { display:none }
+}
+.zone-label { display:block; font-size:.88rem; color:var(--muted); margin-bottom:6px }
+#area { background:white; border:1px solid #a8bfc5; border-radius:8px; padding:10px 12px; width:100%; color:var(--ink); font:inherit; font-weight:650 }
+#tasks .plain { display:grid; grid-template-columns:1fr auto }
+@media(max-width:740px){
+  .routes a:last-child { grid-column:1/-1 }
+  #tasks .plain { grid-template-columns:minmax(0,1fr) }
+  #tasks .plain .issue { grid-column:1 }
+}

@@ -1,0 +1,23 @@
+{
+  "scenes": 111,
+  "areas": 6,
+  "previews": [
+    "C1",
+    "C2",
+    "C4",
+    "H2",
+    "E1"
+  ],
+  "media": {
+    "open-pty.mp4": "fd4505445b1dc7c66efc55005fa560c99ddf6799971159ccd85e22a4a5a7f856",
+    "film-cover.jpg": "9c732219c2c75afc22952b0d56b3da2027d12380a7ac99bc8d8034399ef42a84",
+    "panama-centro.mp4": "c21b9e80e0f2265454946c37dd90218bc7c4bf7df76beb6361baef1a190752f2",
+    "casco-antiguo.mp4": "cfd69918aa37ed78ee8bfa2c92ec32afbba2df33b8c4a617d61d52f227948a38",
+    "panama-este.mp4": "12695411e4baee744c757cd858e6a98647fd88dcefeb7105f820b53ef8754ac6",
+    "C1.jpg": "8300379f786cae2b6eb0a1f8b9e63856257d8c84c544fbc9cc7c9643b473afd7",
+    "C2.jpg": "4759cd0898b65e80c1ccc636c14832d0aa4be31f2e26e9a2b98966a042e40ebe",
+    "C4.jpg": "cfe92f1db9d2133ac9fa7ba1f2c696bbfa54cf29d69fd9baf38f8054e7387b5e",
+    "H2.jpg": "508b759a089ca7b82a3aa221667cce905ae4542814c691a9d4f4848ff252ccdd",
+    "E1.jpg": "d5262f07a31980ef69ef5d129747ee9d6f66083fdd0d3a812fd7cb601cfb7125"
+  }
+}
