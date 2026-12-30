@@ -1,0 +1,54 @@
+{
+  "key": "calle-cincuenta-centro-fachadas",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "detailed",
+  "summary": "Rebuilt seven façades from 40 captures. Two gables, display boxes, a round canopy, green fin, glass gallery, dark central pier and a slatted driveway distinguish the sites. Hidden sides and dimensions are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared gables, staggered displays, fins, spandrels and side entrances to street photos"
+    }
+  ],
+  "changes": {
+    "district/w383673784": {
+      "before": "92c0df3d2c11f1305feec31b57125e499bd04e92e9abb2b2cb0448fbe5016ebb",
+      "after": "42cf99b9a66d9416d68ddb435c862a206eb2da149b5017a25fd0a9eb7df47dce"
+    },
+    "district/w383647797": {
+      "before": "f8b9e5f876fe162a09341d71f096c51b61374ff805fc525dcb364cb21d323ed4",
+      "after": "f33f38c16f96718c8af940b3dcc7f015a424a3bbf6d2455802842b35c71bfe04"
+    },
+    "district/w383673788": {
+      "before": "82a60f3f224e74309b15bc9bf46e0b9b04691f55b159405cd543b5e62aa3237f",
+      "after": "df56e6bd9d5ed45199cd20f603760e211227e697594f918f5fcf8a3dbd365330"
+    },
+    "district/w383673793": {
+      "before": "1a905591d8ae4bbf7bc89d3d38320a3f79d00ef59b222f1534520ac10ab233e0",
+      "after": "d5383e64692268158838682ce0e3bd2a3617ce2e4a2cf93c83b67012a8476822"
+    },
+    "district/w383673792": {
+      "before": "8235fc22f7eec0f0c912b49f08059e4b5bb553807c728f4d137fb57bd5ba3cad",
+      "after": "31e186eb722e37e125421a18f13f1b36e4f760f7b22efa3c76fc6ebe69c48701"
+    },
+    "district/w383679710": {
+      "before": "ea068d38435439310c8f09ffa7791e0f86ab0207abd8fd753ad42abf2ae3d07d",
+      "after": "35f0c9af4951bd341b40994cbb11bcdc510425473a0c45f51e0c672ce4a6e8a1"
+    },
+    "district/w383673789": {
+      "before": "0ffd49ce607113e85c07a156ababa87c40ff09294cd08954c55c57b9b52ce230",
+      "after": "8fd6bdc3ab19556fb93bad9464ec27654d5152306c39e5ec185cee784ae3f91f"
+    }
+  }
+}

@@ -75,7 +75,7 @@ for(const z of zones){
       ]:[]),
       ...(id==='C2'?[
         '## Central Calle 50','',
-        '[Galería 50]('+view('C2-galeriacincuenta')+') · [Madison 50 from above]('+view('C2-madison')+') · [Banco Pichincha at street level]('+view('street-centro-pichincha')+') · [Models and estimates](../../../STREETS.md#central-calle-50)',''
+        '[Galería 50]('+view('C2-galeriacincuenta')+') · [Grupo Tova]('+view('street-centro-grupotova-detail')+') · [Madison 50 from above]('+view('C2-madison')+') · [Banco Pichincha at street level]('+view('street-centro-pichincha')+') · [Side screen]('+view('street-centro-pichincha-detail')+') · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w383673789) · [Models and estimates](../../../STREETS.md#central-calle-50)',''
       ]:[]),
       ...(id==='C2'?[
         '## East of Obarrio','',

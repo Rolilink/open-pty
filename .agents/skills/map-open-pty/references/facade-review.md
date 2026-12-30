@@ -390,3 +390,9 @@ Trace the permanent wall behind street stalls. An umbrella or cart can hide a sh
 Compare the [west end of Calle 50](../../../../STREETS.md#western-calle-50) from both directions. Match a corner, driveway or roof step to the outline before placing a screen or canopy. A panorama may show two buildings on opposite sides of a junction. Verify which wall the feature belongs to. Follow it in a second view and check the order of openings from the sidewalk.
 
 A mapped level count can describe a local peak. If a stair or a round corner rises over a lower roof, model the change in height and identify the estimate. Inspect the silhouette from above and the landing or arch from the road. Check that a nearby tower does not hide the target in the public camera.
+
+## Side entrances and projecting screens
+
+At [central Calle 50](../../../../STREETS.md#central-calle-50), compare the main approach with a view down each cross street. Use the turn of a roof edge, the change in window depth and the shared wall to locate each feature. Look above an awning for a small vent before extending it into a full gable. Compare both ends of a long ridge.
+
+Give a projecting screen a shaded underside, side returns and real gaps between fins. Use an oblique street view and check the exported mesh through a gap and against a slat. For a diagonal panel or round canopy, test at multiple heights. A flat rectangle should fail those checks.

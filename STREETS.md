@@ -198,13 +198,13 @@ Seven façades have direct street references. The two wings behind trees at [w38
 
 ## Central Calle 50
 
-[Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Madison 50](https://rolilink.github.io/open-pty/map/#C2-madison) · [Banco Pichincha Panamá](https://rolilink.github.io/open-pty/map/#street-centro-pichincha)
+[Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Grupo Tova](https://rolilink.github.io/open-pty/map/#street-centro-grupotova) · [Madison 50](https://rolilink.github.io/open-pty/map/#street-centro-madison) · [Banco Pichincha Panamá](https://rolilink.github.io/open-pty/map/#street-centro-pichincha) · [Photo register](evidence/streets/callecincuentacentro.json)
 
-Follow the seven commercial sites from Galería 50 past Grupo Tova to Banco Pichincha. The upper volume of Madison 50 has five floors. Its two low wings stop at the first level. Nearby, the three-storey gallery opens to a two-storey inset and the corner block steps down to a single-storey annex.
+The two central display boxes at Galería 50 stand proud of the dark outer openings. At Grupo Tova, follow the long tiled ridge. One end has a recessed terrace. The other has a projecting window bay. A smaller vent and awning mark the side entrance.
 
-These are quick models. The [Calle 50 photographs](evidence/streets/callecincuentacentro.json) show the commercial setting. They do not establish the names of the three unnamed properties. The labels for those sites describe their shapes. OpenStreetMap supplies outlines, parts and floor counts. The distances between windows, storefront materials and entrances are estimates.
+The curved red canopy, green vertical fin and blue gallery belong to three different commercial properties. Look across the avenue to distinguish the horizontal gallery rails from the window grid beside the green fin. Madison’s dark pier follows the bend between its red bands. At Banco Pichincha, the pointed yellow panel faces the main avenue. A separate bank of vertical slats projects above the side drive.
 
-The upper and lower roofs share the same perimeter junctions. This prevents a thin wall from rising above the tips of Madison’s two wings. The new camera looks back at them from the opposite side of the building. At Galería 50 and the bank, adjoining taller buildings cover the shared end walls.
+All seven have detailed models. OpenStreetMap supplies the outlines, parts and level counts. The five-storey core at Madison keeps its two single-storey wings. The gallery retains a two-storey inset and the green-fronted shop a one-storey annex. The three unnamed properties have descriptive labels. The roof pitch, storefront divisions, recess depths, materials and unseen rear openings are estimates. Check the exported geometry with `node --test scripts/calle50_central.test.js`.
 
 ## East of Obarrio
 
