@@ -3696,5 +3696,41 @@
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281465768034463433%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M24S831.jpg&oldid=1263953978",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28802235235488325%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M26S379.jpg&oldid=1316633757"
     ]
+  },
+  {
+    "id": "decapolis",
+    "name": "Decapolis Hotel Panama City",
+    "native": "models/skyline/decapolis.blend",
+    "export": "models/skyline/decapolis.glb",
+    "generator": "models/skyline/decapolis.py",
+    "exportOnlyInSource": [],
+    "lat": 8.977495411433894,
+    "lon": -79.5170627551902,
+    "x": 323,
+    "z": -829,
+    "groundM": 6.89,
+    "heightM": 105.4,
+    "heightBasis": "Model estimate",
+    "modelNote": "The OSM hotel has no height or level count. The 29 tiers and 105.4 m including fins are visual estimates, as are the roof, unseen walls, entry and skybridge elevations. The hotel and its crossing form one scene. The curved silver frontage and palms are neighboring context with no ownership assigned.",
+    "replaces": [
+      "w366748213",
+      "w1316005333"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.64,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/366748213/history/3",
+      "https://www.openstreetmap.org/way/1316005333/history/2",
+      "https://www.mapillary.com/app/?pKey=692708223074741",
+      "https://www.mapillary.com/app/?pKey=989267159485937",
+      "https://www.mapillary.com/app/?pKey=715125383957426",
+      "https://www.mapillary.com/app/?pKey=1016631679834921",
+      "https://www.mapillary.com/app/?pKey=886050621978598",
+      "https://www.mapillary.com/app/?pKey=1170314473986927",
+      "https://www.mapillary.com/app/?pKey=936192364898671",
+      "https://www.mapillary.com/app/?pKey=702813541835475"
+    ]
   }
 ]

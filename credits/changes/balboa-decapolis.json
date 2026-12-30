@@ -1,0 +1,30 @@
+{
+  "key": "balboa-decapolis",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Built the green hotel, recessed service spine and elevated crossing in Blender. The 29 tiers, 105.4 m, bridge elevations and neighboring silver frontage are estimates. Eight direct Mapillary photographs support the street views.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Geometry, camera placement, photo records and checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Photo comparison of hotel, silver corner and crossing"
+    }
+  ],
+  "changes": {
+    "scene/decapolis": {
+      "before": null,
+      "after": "2f3647b63beccdbdfac80419ad6bd8aa4463075b20b23f0aef0ff59e5230c9d9"
+    }
+  }
+}

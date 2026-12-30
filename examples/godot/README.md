@@ -60,6 +60,10 @@ links on the [contributor map](https://rolilink.github.io/open-pty/contributors/
 The [street register](https://github.com/Rolilink/open-pty/blob/main/STREETS.md)
 explains the estimates and references.
 
+The tour also includes Bayfront, Grandbay, PH Bahía Balboa and Decapolis.
+Follow the glass bridge between Decapolis and the mall. Drive beneath it
+to check the opening against the two separate landings.
+
 The demonstration starts at Marañón. It contains the four original
 two-kilometer blocks plus the blocks that own the street models. This
 sample has edges where the wider city continues in the web viewer.

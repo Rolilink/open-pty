@@ -249,3 +249,11 @@ Use the [paired photo and render review](references/facade-review.md#group-revie
 before publication. Send the complete group to a fresh reviewer. Never
 substitute a screenshot of the 3D scene for a real view. Feed the verified
 lesson back into this skill before starting another group.
+
+### Matching Blender cameras
+
+For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
+
+### Direct street imagery
+
+Follow the [direct photo record](../../../MAPILLARY.md#direct-photographs-in-a-model-record) when a cleared frame is available only on Mapillary. A coverage tile or image key alone cannot pass this check. Link public captures and creator profiles. Keep signed addresses and source pixels private. Test the photo links alongside the survey and scene on the contributor map.

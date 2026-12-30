@@ -354,3 +354,9 @@ Compare the [BICSA references](../../../../models/skyline/bicsa68.sources.json) 
 Use the [Hilton podium](../../../../models/frontages/hilton.json) as an example. The open photographs establish the lower façade, while the hotel point identifies a location. Neither gives an authoritative floor count. Leave the parent in **Unknown floors** and link its existing credit under **Quick · Partial frontage**. Include the original block change in history. Avoid placing a second building on the lot.
 
 Compare the thickness of bright slab edges, dark panels and metal bands from across the street. Then check the return and depth of the shaded canopy at a walking angle. Inspect the final material in the viewer. Procedural windows can change a baked panel’s color. Verify the roofline in a wider shot and keep entrances hidden by palms or vehicles labeled as estimates. Test the 3D pick, its contributor record, photographs, survey link and original PR on the published build.
+
+## Hotels with glazed links across a street
+
+Check the [Decapolis example](../../../../models/skyline/decapolis.md). A panorama directly over a hotel can come from inside a garage. Compare the same approach from two outdoor camera positions. Look for the wall behind the glass, the gap between a service spine and a shorter corner bay, the roof edge and the width of the bridge braces. Model a curved louvered frontage only when several views support the return. Mark uncertain ownership and planting separately.
+
+Check whether a mapped building is a crossing. Preserve the OSM parent ID and replace the solid ground extrusion. Probe the underside at several points, verify the open drive and trace the landing into the next detailed mesh at all three distances. Select the street camera from actual pavement and check for a viaduct overhead.
