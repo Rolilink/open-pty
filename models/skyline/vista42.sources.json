@@ -1,0 +1,66 @@
+[
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "Geofabrik Panama extract, 2026-12-26T21:21:21Z",
+    "date": "2026-12-26",
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "modifications": "Rechecked the pinned extract, projected WGS84 geometry to the local city grid and selected features for the block. No linked media."
+  },
+  {
+    "creator": "OpenStreetMap contributors",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+    "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+    "verified": true,
+    "title": "P.H. Bella Vista · w146645039 v5",
+    "date": "2026-10-16",
+    "url": "https://www.openstreetmap.org/way/146645039/history/5",
+    "modifications": "Projected the outline and checked the recorded floor count and material tags. The design and dimensions beyond these records are estimates."
+  },
+  {
+    "title": "File:Mapillary (1282108283408299, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M15S353.jpg",
+    "creator": "edward",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281282108283408299%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M15S353.jpg&oldid=1316636968",
+    "date": "2025-08-27",
+    "sha1": "45faa6268dc45b890feac0994dd3af2ac344eaad",
+    "attribution": "File:Mapillary (1282108283408299, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M15S353.jpg by edward via Mapillary and Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281282108283408299%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M15S353.jpg&oldid=1316636968",
+    "shareAlike": "Retain credit and licence. Adapted imagery must use CC BY-SA 4.0 or a compatible licence.",
+    "verified": true,
+    "modifications": "Checked the full file and used a reduced private preview for evidence of street frontage only. No photograph, texture or tracing is included."
+  },
+  {
+    "title": "File:Mapillary (1495258881467920, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M16S367.jpg",
+    "creator": "edward",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281495258881467920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M16S367.jpg&oldid=1316635483",
+    "date": "2025-08-27",
+    "sha1": "1a0c4f39ba42c853d6bc05e830ff8d1698520dd3",
+    "attribution": "File:Mapillary (1495258881467920, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M16S367.jpg by edward via Mapillary and Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281495258881467920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M16S367.jpg&oldid=1316635483",
+    "shareAlike": "Retain credit and licence. Adapted imagery must use CC BY-SA 4.0 or a compatible licence.",
+    "verified": true,
+    "modifications": "Checked the full file and used a reduced private preview for evidence of street frontage only. No photograph, texture or tracing is included."
+  },
+  {
+    "title": "File:Mapillary (1297902111799119, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M17S447.jpg",
+    "creator": "edward",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "url": "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281297902111799119%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M17S447.jpg&oldid=1316632789",
+    "date": "2025-08-27",
+    "sha1": "24aa78f8c15cb557c5844ba62511c75f28f8936d",
+    "attribution": "File:Mapillary (1297902111799119, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H27M17S447.jpg by edward via Mapillary and Wikimedia Commons, CC BY-SA 4.0. https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281297902111799119%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M17S447.jpg&oldid=1316632789",
+    "shareAlike": "Retain credit and licence. Adapted imagery must use CC BY-SA 4.0 or a compatible licence.",
+    "verified": true,
+    "modifications": "Checked the full file and used a reduced private preview for evidence of street frontage only. No photograph, texture or tracing is included."
+  }
+]

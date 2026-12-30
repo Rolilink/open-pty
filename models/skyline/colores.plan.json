@@ -1,0 +1,413 @@
+{
+  "id": "colores",
+  "title": "PH Colores de Bella Vista",
+  "package": "C1",
+  "base": [
+    -1052,
+    -499
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w1237090401",
+  "features": {
+    "w1237090401": {
+      "version": 3,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1237090401/history/3",
+      "tags": {
+        "name": "PH Colores de Bella Vista",
+        "building": "apartments",
+        "building:levels": "40",
+        "building:material": "glass",
+        "roof:shape": "flat",
+        "addr:street": "Calle 43"
+      },
+      "p": [
+        [
+          -1067.40568,
+          -522.10308
+        ],
+        [
+          -1065.23933,
+          -521.56114
+        ],
+        [
+          -1060.54374,
+          -520.39983
+        ],
+        [
+          -1059.88394,
+          -523.05425
+        ],
+        [
+          -1035.52625,
+          -517.07074
+        ],
+        [
+          -1036.19705,
+          -514.33889
+        ],
+        [
+          -1031.58943,
+          -513.1997
+        ],
+        [
+          -1028.92823,
+          -512.53609
+        ],
+        [
+          -1038.71529,
+          -474.00271
+        ],
+        [
+          -1057.6736,
+          -478.71431
+        ],
+        [
+          -1057.12377,
+          -480.89315
+        ],
+        [
+          -1076.56593,
+          -485.72641
+        ],
+        [
+          -1067.40568,
+          -522.10308
+        ]
+      ],
+      "nodes": [
+        11489013164,
+        12604555920,
+        12604555921,
+        12604555924,
+        12604555923,
+        12604555922,
+        12604555919,
+        11489013163,
+        11489013162,
+        12604555915,
+        12604555914,
+        11489013161,
+        11489013164
+      ]
+    },
+    "w1361498438": {
+      "version": 1,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1361498438/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "40"
+      },
+      "p": [
+        [
+          -1068.53834,
+          -508.28902
+        ],
+        [
+          -1060.45577,
+          -506.2982
+        ],
+        [
+          -1061.03859,
+          -503.96452
+        ],
+        [
+          -1043.80676,
+          -499.7285
+        ],
+        [
+          -1043.23494,
+          -502.06218
+        ],
+        [
+          -1034.87744,
+          -500.01606
+        ],
+        [
+          -1031.58943,
+          -513.1997
+        ],
+        [
+          -1036.19705,
+          -514.33889
+        ],
+        [
+          -1035.52625,
+          -517.07074
+        ],
+        [
+          -1059.88394,
+          -523.05425
+        ],
+        [
+          -1060.54374,
+          -520.39983
+        ],
+        [
+          -1065.23933,
+          -521.56114
+        ],
+        [
+          -1068.53834,
+          -508.28902
+        ]
+      ],
+      "nodes": [
+        12604555917,
+        12604555926,
+        12604555928,
+        12604555927,
+        12604555925,
+        12604555918,
+        12604555919,
+        12604555922,
+        12604555923,
+        12604555924,
+        12604555921,
+        12604555920,
+        12604555917
+      ]
+    },
+    "w1361498439": {
+      "version": 1,
+      "timestamp_utc": "2025-02-20T18:16:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1361498439/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "5"
+      },
+      "p": [
+        [
+          -1067.40568,
+          -522.10308
+        ],
+        [
+          -1076.56593,
+          -485.72641
+        ],
+        [
+          -1057.12377,
+          -480.89315
+        ],
+        [
+          -1057.6736,
+          -478.71431
+        ],
+        [
+          -1038.71529,
+          -474.00271
+        ],
+        [
+          -1028.92823,
+          -512.53609
+        ],
+        [
+          -1031.58943,
+          -513.1997
+        ],
+        [
+          -1034.87744,
+          -500.01606
+        ],
+        [
+          -1043.23494,
+          -502.06218
+        ],
+        [
+          -1043.80676,
+          -499.7285
+        ],
+        [
+          -1061.03859,
+          -503.96452
+        ],
+        [
+          -1060.45577,
+          -506.2982
+        ],
+        [
+          -1068.53834,
+          -508.28902
+        ],
+        [
+          -1065.23933,
+          -521.56114
+        ],
+        [
+          -1067.40568,
+          -522.10308
+        ]
+      ],
+      "nodes": [
+        11489013164,
+        11489013161,
+        12604555914,
+        12604555915,
+        11489013162,
+        11489013163,
+        12604555919,
+        12604555918,
+        12604555925,
+        12604555927,
+        12604555928,
+        12604555926,
+        12604555917,
+        12604555920,
+        11489013164
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      7.46865,
+      9.26757
+    ],
+    "extremaXZHeightM": [
+      [
+        -1038.71529,
+        -474.00271,
+        7.46865
+      ],
+      [
+        -1067.40568,
+        -522.10308,
+        9.26757
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -1067.40568,
+        -522.10308,
+        9.26757
+      ],
+      [
+        -1065.23933,
+        -521.56114,
+        9.22748
+      ],
+      [
+        -1060.54374,
+        -520.39983,
+        9.14114
+      ],
+      [
+        -1059.88394,
+        -523.05425,
+        9.24735
+      ],
+      [
+        -1035.52625,
+        -517.07074,
+        8.74329
+      ],
+      [
+        -1036.19705,
+        -514.33889,
+        8.6366
+      ],
+      [
+        -1031.58943,
+        -513.1997,
+        8.60641
+      ],
+      [
+        -1028.92823,
+        -512.53609,
+        8.59315
+      ],
+      [
+        -1038.71529,
+        -474.00271,
+        7.46865
+      ],
+      [
+        -1057.6736,
+        -478.71431,
+        7.67111
+      ],
+      [
+        -1057.12377,
+        -480.89315,
+        7.72796
+      ],
+      [
+        -1076.56593,
+        -485.72641,
+        8.04883
+      ],
+      [
+        -1067.40568,
+        -522.10308,
+        9.26757
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 40,
+    "groundM": 7.35,
+    "foundationDepthM": 2.04,
+    "firstSlabM": 6.64,
+    "pitchM": 3.25,
+    "roofScreenM": 4.2,
+    "heightM": 137.59,
+    "style": "terrace",
+    "glazing": "488293",
+    "shadow": "22415c",
+    "wall": "f3f4ee",
+    "trim": "e69b4d",
+    "estimates": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "frontXZ": [
+      -1047,
+      -519
+    ],
+    "frontRiseM": 1.986,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 5
+  }
+}

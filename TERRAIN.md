@@ -816,3 +816,13 @@ above an estimated local grade of 19.55 m places the cornice at
 49.55 m EGM2008. The model measures 32.93 m above its lower base.
 A 30 m extrusion of the entire church would misplace the tower top
 and all seven surrounding roofs. No terrain samples were edited.
+
+## Avenida Balboa and Calle 43 · checkpoint 47
+
+The [six plans](AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47)
+sample the existing adjusted Copernicus grid at the corners and at
+intervals of at most 25 cm along each mapped outline. The recorded
+extrema are samples. Each flat underside starts at least 11 cm below
+the lowest perimeter sample, with an allowance at the high side.
+The BAC approach connects the estimated bank threshold to the driveway
+surface. No grid, datum, pad or water treatment changed.

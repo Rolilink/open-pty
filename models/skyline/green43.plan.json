@@ -1,0 +1,250 @@
+{
+  "id": "green43",
+  "title": "PH 43 Green View",
+  "package": "C1",
+  "base": [
+    -1102,
+    -473
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w1237114191",
+  "features": {
+    "w1237114191": {
+      "version": 3,
+      "timestamp_utc": "2026-10-14T18:29:40+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1237114191/history/3",
+      "tags": {
+        "name": "PH 43 Green View",
+        "building": "apartments",
+        "building:levels": "34"
+      },
+      "p": [
+        [
+          -1117.74857,
+          -490.54862
+        ],
+        [
+          -1080.48076,
+          -481.75584
+        ],
+        [
+          -1086.63891,
+          -455.95262
+        ],
+        [
+          -1123.90673,
+          -464.7454
+        ],
+        [
+          -1117.74857,
+          -490.54862
+        ]
+      ],
+      "nodes": [
+        11489171821,
+        11489171820,
+        11489171819,
+        11489171818,
+        11489171821
+      ]
+    },
+    "w1431059304": {
+      "version": 2,
+      "timestamp_utc": "2026-10-14T18:29:40+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1431059304/history/2",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "34"
+      },
+      "p": [
+        [
+          -1088.25543,
+          -460.37666
+        ],
+        [
+          -1117.77057,
+          -467.57679
+        ],
+        [
+          -1113.86674,
+          -483.34849
+        ],
+        [
+          -1086.07808,
+          -476.57971
+        ],
+        [
+          -1086.88084,
+          -473.3391
+        ],
+        [
+          -1085.15436,
+          -472.91882
+        ],
+        [
+          -1088.25543,
+          -460.37666
+        ]
+      ],
+      "nodes": [
+        13154443813,
+        13154443814,
+        13154443815,
+        13154443816,
+        13154443817,
+        13154443818,
+        13154443813
+      ]
+    },
+    "w1431059305": {
+      "version": 2,
+      "timestamp_utc": "2026-10-14T18:29:40+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1431059305/history/2",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "8"
+      },
+      "p": [
+        [
+          -1117.74857,
+          -490.54862
+        ],
+        [
+          -1123.90673,
+          -464.7454
+        ],
+        [
+          -1086.63891,
+          -455.95262
+        ],
+        [
+          -1080.48076,
+          -481.75584
+        ],
+        [
+          -1117.74857,
+          -490.54862
+        ]
+      ],
+      "nodes": [
+        11489171821,
+        11489171818,
+        11489171819,
+        11489171820,
+        11489171821
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      7.34468,
+      8.78254
+    ],
+    "extremaXZHeightM": [
+      [
+        -1086.63891,
+        -455.95262,
+        7.34468
+      ],
+      [
+        -1117.74857,
+        -490.54862,
+        8.78254
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -1117.74857,
+        -490.54862,
+        8.78254
+      ],
+      [
+        -1080.48076,
+        -481.75584,
+        7.97897
+      ],
+      [
+        -1086.63891,
+        -455.95262,
+        7.34468
+      ],
+      [
+        -1123.90673,
+        -464.7454,
+        8.31085
+      ],
+      [
+        -1117.74857,
+        -490.54862,
+        8.78254
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 34,
+    "groundM": 7.23,
+    "foundationDepthM": 1.68,
+    "firstSlabM": 6.33,
+    "pitchM": 3.15,
+    "roofScreenM": 3.25,
+    "heightM": 113.53,
+    "style": "ribbon",
+    "glazing": "4e7e77",
+    "shadow": "20484c",
+    "wall": "f6f3e5",
+    "trim": "80ae88",
+    "estimates": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "frontXZ": [
+      -1098,
+      -461
+    ],
+    "frontRiseM": 0.647,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 8
+  }
+}

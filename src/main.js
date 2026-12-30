@@ -341,6 +341,24 @@ const avenueViews=[
   ['C1-saloon','Edificio Saloon · Vista aérea',-1930,-40,87.5157,-158.9625,37.2724,29],
   ['street-saloon','Edificio Saloon · Calle Basílica',-1934,-42,33.0358,-106.1892,-12.2794],
   ['street-saloon-detail','Edificio Saloon · Detalle',-1925,-49,13.2294,-175.6013,-9.7483],
+  ['C1-bac','Torre BAC · Vista aérea',-963.316,-480.694,196,18,32,69.63],
+  ['street-bac','Torre BAC · Avenida Balboa',-948.033,-465.917,33.4621,72.4022,-17],
+  ['street-bac-detail','Torre BAC · Autocajero',-948.033,-465.917,13.0841,51.4022,-6.5],
+  ['C1-rocamar','P.H. Roca Mar · Vista aérea',-1028.644,-452.181,142,26,36,52.16],
+  ['street-rocamar','P.H. Roca Mar · Desde la calle',-1031.036,-438.327,33.4621,11.0579,-17],
+  ['street-rocamar-detail','P.H. Roca Mar · Acceso',-1031.036,-438.327,13.0841,-9.9421,-6.5],
+  ['C1-colores','PH Colores de Bella Vista · Vista aérea',-1050.065,-510.744,235,148,38,83.02],
+  ['street-colores','PH Colores de Bella Vista · Desde la calle',-1047.83,-519.558,33.4621,120.1985,-17],
+  ['street-colores-detail','PH Colores de Bella Vista · Acceso',-1047.83,-519.558,13.0841,171.1985,-6.5],
+  ['C1-green43','PH 43 Green View · Vista aérea',-1101.462,-470.248,194,-104,49,69.67],
+  ['street-green43','PH 43 Green View · Desde la calle',-1105.152,-460.855,33.4621,25.7247,-17],
+  ['street-green43-detail','PH 43 Green View · Acceso',-1105.152,-460.855,13.0841,-8.2753,-6.5],
+  ['C1-belle43','PH Belle View · Vista aérea',-1122.646,-511.463,176,195,47,65.19],
+  ['street-belle43','PH Belle View · Desde la calle',-1117.317,-534.079,33.4621,-167.6585,-17],
+  ['street-belle43-detail','PH Belle View · Acceso',-1117.317,-534.079,13.0841,171.3415,-6.5],
+  ['C1-vista42','P.H. Bella Vista · Calle 42 · Vista aérea',-1049.752,-317.585,93,81,41,24.64],
+  ['street-vista42','P.H. Bella Vista · Calle 42 · Desde la calle',-1042.463,-313.731,32.8155,87.7959,-12.8],
+  ['street-vista42-detail','P.H. Bella Vista · Calle 42 · Acceso',-1042.463,-313.731,13.0841,66.7959,-6.5],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -706,7 +724,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

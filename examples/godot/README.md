@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 157 cameras. Drag with the left
+Use the left and right arrow keys to visit 175 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -48,6 +48,8 @@ Stops 122–133 cover [Calles 33 and 34](https://github.com/Rolilink/open-pty/bl
 Stops 134–145 visit [Avenida Ecuador west of Avenida México](https://github.com/Rolilink/open-pty/blob/main/models/skyline/ecuadoroeste.md). Start above Las Dunas and Cancún, then compare the two frontages from Calle 33. Cross to Residencial México and the row of four palms. Each sequence has one aerial and two street views. Façades, doors, heights and the landscaping are estimates.
 
 Stops 146–157 visit [Basílica Don Bosco and Avenida Central](https://github.com/Rolilink/open-pty/blob/main/models/skyline/basilica.md). Compare the white arches from street level with the eight mapped parts from above. Continue to Edificio Central, La Granja and Saloon. The 30 m height applies only to the bell tower. The other heights and the side street entrances are estimates.
+
+Stops 158–175 visit [Avenida Balboa and Calles 42–43](https://github.com/Rolilink/open-pty/blob/main/AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47). Each group of three covers the skyline, the street and an estimated entrance.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

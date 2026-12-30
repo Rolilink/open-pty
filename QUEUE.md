@@ -1052,3 +1052,12 @@ blocks and 768 base tiles. Twelve earlier sites remain on evidence hold.
 [Check a side street](models/skyline/basilica.md#check-the-side-streets)
 with an open photograph to help locate an entrance at Central,
 La Granja or Saloon. Claim a single frontage in the issue.
+
+## Checkpoint 47
+
+[Six C1 buildings near Avenida Balboa](AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47)
+add 18 stops at Calles 42–43. The package has 97 approved scenes,
+89 detail swaps, 175 cameras and four Godot terrain blocks. Twelve earlier
+sites remain on evidence hold. The next research task in
+[issue 18](https://github.com/Rolilink/open-pty/issues/18) is to verify
+the upper façade of Torre BAC and a street-level entrance at Roca Mar.
