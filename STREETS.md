@@ -209,3 +209,11 @@ The six eastern sites have independent models. The four-level bank faces the ave
 With this group, all 38 Calle 50 sites with confirmed floor counts above two in the pinned survey have a model. Another 151 footprints in the corridor have no recorded count. The [four area references](evidence/streets/callecincuentaeste.json) inform the contrast between office bays and shaded balconies. No individual entrance or balcony is verified.
 
 Check the bank’s return and the sides of the narrow five-storey block opposite. They abut lower buildings. Glazing starts 6.4 m up on those elevations, using the two neighboring levels and the project’s estimated 3.2 m storey height.
+
+## Punta Paitilla
+
+[Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#C2-terraras) · [The corner building](https://rolilink.github.io/open-pty/map/#street-centro-paitillaesquina) · [Four storeys by the bay](https://rolilink.github.io/open-pty/map/#C2-paitillaorilla)
+
+These three small buildings sit near the southern tip of the study area. Maresias and Crillón rise behind the group. The two apartment buildings have three mapped levels each. The larger, irregular outline beside them has four. The label “Terraras del Mar” follows the spelling in the pinned OpenStreetMap extract. A future contributor can check it against an openly licensed photo of the entrance.
+
+All 23 sites with confirmed counts of three or more floors in the Paitilla study area have models. Another 204 footprints need floor counts. The study boundary is approximate. [The four views](evidence/streets/paitillapunta.json) establish neighborhood scale only. Balcony depths, entrances and exterior colors are estimates.

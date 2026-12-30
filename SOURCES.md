@@ -1396,3 +1396,9 @@ OpenStreetMap records the church on [way 1286594653](https://www.openstreetmap.o
 The [district and street images](evidence/streets/callecincuentaeste.json) show different types of fronts in Panama City. Use them for context only. The mapped building uses, parcel shapes and floor counts come from OpenStreetMap. Office fins and the residential bays are estimates.
 
 Ayaita, Lucas Martínez Farra… and James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons, CC0 1.0. See the source record for the image-to-site assignments, review history, version links and terms.
+
+## Punta Paitilla
+
+[Four licensed views of Punta Paitilla](evidence/streets/paitillapunta.json) provide context for its shoreline, apartment blocks and balcony shadows. None establishes individual entrances or exact wall dimensions. OpenStreetMap supplies the floor counts and outlines.
+
+Mariordo (Mario Roberto Duran Ortiz), three photographs via Wikimedia Commons, CC BY-SA 3.0. Guillaume Baviere from Uppsala, Sweden, one photograph via Wikimedia Commons, CC BY-SA 2.0. The register keeps the creator names and original version links for each file.

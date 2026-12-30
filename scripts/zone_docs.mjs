@@ -80,6 +80,10 @@ for(const z of zones){
         '## Eastern Calle 50','',
         '[Edificio MultiBank 50]('+view('C2-multibank')+') · [Condominio Leda]('+view('street-centro-leda')+') · [P.H. Oldy]('+view('C2-oldy')+') · [Models and estimates](../../../STREETS.md#eastern-calle-50)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Punta Paitilla','',
+        '[Calle Roberto Lewis]('+view('C2-terraras')+') · [Corner building at street level]('+view('street-centro-paitillaesquina')+') · [Looking back from the bay]('+view('C2-paitillaorilla')+') · [Models and estimates](../../../STREETS.md#punta-paitilla)',''
+      ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
       '**Also in scope** — '+focus+'.','',

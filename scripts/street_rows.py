@@ -16,6 +16,9 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w342631432':('porch',3.2,0xecdbcc,[(315,-47),(335,-53),(308,-60),(311,-69),(327,-22),(325,-39),(342,-35),(320,-77)]),
+    'w342631460':('stack',3.68,0xd5c1ac,[(354,-79),(339,-94),(324,-78),(339,-64)]),
+    'w1470028832':('gallery',4.3,0xe4e3d6,[(299,8),(280,-62),(255,-40),(310,-15),(259,-33),(311,-24)]),
     'w1319998977':('bank',4.16,0xece6da,[(2242,-2670),(2196,-2661),(2238,-2691),(2214,-2686)]),
     'w1328660444':('porch',3.34,0xf0d4bc,[(2210,-2598),(2229,-2599),(2228,-2607),(2229,-2616)]),
     'w1328660445':('stack',3.47,0xc7d6d6,[(2230,-2633),(2240,-2635),(2233,-2618),(2243,-2620)]),
@@ -127,6 +130,40 @@ class Row:
             pa,pb=self.pt(a,.006),self.pt(b,.006)
             self.m.face(STONE,[(*pa,0),(*pa,ha),(*pb,hb),(*pb,0)])
 
+    def shore_return(self,lot,levels,top):
+        """A shallow loggia for a narrow, angled face on the bay."""
+        left=min(.63,self.length*.145)
+        right=self.length-left
+        depth=self.fit(lot,left-.05,.72)-.05
+        if depth<.36:
+            return False
+        self.quad(0,left,0,top,0,FACE)
+        self.quad(right,self.length,0,top,0,FACE)
+        self.reveal(left,right,0,top,depth,PANE)
+        self.apron(left,right,depth)
+        width=right-left
+        posts=max(2,round(width/.83))
+        for n in range(levels):
+            y=n*top/levels
+            head=(n+1)*top/levels
+            foot=y+.164 if n else max(self.datum(left),self.datum(right))+.039
+            self.sill(left,right,head-.25,head,.048,depth+.025,EDGE)
+            if n:
+                self.sill(left,right,y+.016,foot,.025,depth+.01,EDGE)
+                self.sill(left+.018,right-.018,foot+.89,foot+.976,.054,.174,METAL)
+                # End posts sit inside the two full-height corner jambs.
+                for j in range(posts+1):
+                    t=left+.08+(width-.16)*j/posts
+                    self.sill(t-.034,t+.034,foot-.01,foot+.904,.083,.154,METAL)
+                self.sill(left,right,foot,foot+.078,depth-.087,depth+.02,METAL)
+            else:
+                self.sill(left,right,foot-.023,foot+.85,.081,depth+.02,FACE)
+            count=max(2,round(width/1.42))
+            for j in range(1,count):
+                t=left+width*j/count
+                self.sill(t-.052,t+.052,foot+.01,head-.232,depth-.156,depth+.031,EDGE)
+        return True
+
     def sanctuary(self,left,right,depth,top,graded):
         """A tall colonnade and one shaded portal. No unverified symbols."""
         bays=max(5,round((right-left)/3.1)//2*2+1)
@@ -183,7 +220,8 @@ class Row:
         width=min(.38 if style in ('cornice','porch','stack') else .212,depth*.4)
         self.sill(left,right,drop,hi,.031,depth+.014,EDGE)
         q=lo+1.03 if not entrance else lo+.48
-        sliding=residential and not entrance and self.m.row['district']=='callecincuentaeste'
+        sliding=(residential and not entrance and self.m.row['district'] in
+                 ('callecincuentaeste','paitillapunta'))
         if not entrance and not sliding:
             self.sill(left+.037,right-.037,q-.17,q,depth-width,depth+.028,FACE)
         if style=='shopband' and not entrance:
@@ -194,7 +232,9 @@ class Row:
         entry_edge={'w227992362':(45,-1367),'w1433563271':(524,-1650),
                         'w1319998977':(2242,-2670),'w1328660444':(2210,-2598),
                         'w1328660445':(2230,-2633),'w1328660456':(2257,-2603),
-                        'w385888308':(2330,-2679),'w1317288363':(2324,-2649)}
+                        'w385888308':(2330,-2679),'w1317288363':(2324,-2649),
+                        'w342631432':(315,-47),'w342631460':(354,-79),
+                        'w1470028832':(299,8)}
         y=left
         for k,w in enumerate(widths):
             x,space=y,scale*w
@@ -239,10 +279,13 @@ class Row:
                          ('santaanacentral','santaanaeste','callecincuentaoeste'))):
                 # A deep framed lobby and a projecting hood distinguish
                 # the door from tinted shop windows on the same frontage.
-                for t in (x+pier+.05,y-pier-.05):
-                    self.sill(t-.119,t+.119,lo+.062,drop-.415,.154,depth-.04,ACCENT)
-                self.sill(x-.04,y+.04,drop-.665,drop-.445,.008,depth*.924,EDGE)
-                self.sill(x-.014,y+.014,drop-.827,drop-.672,.017,depth*.814,METAL)
+                compact=self.m.ref=='w342631460'
+                a,b=(center-.94,center+.94) if compact else (x,y)
+                post=.076 if compact else .119
+                for t in (a+pier+.05,b-pier-.05):
+                    self.sill(t-post,t+post,lo+.062,drop-.415,.154,depth-.04,ACCENT)
+                self.sill(a-.04,b+.04,drop-.665,drop-.445,.008,depth*.924,EDGE)
+                self.sill(a-.014,b+.014,drop-.827,drop-.672,.017,depth*.814,METAL)
                 for t in (center-.127,center+.127):
                     self.sill(t-.035,t+.035,lo+.795,lo+1.385,depth-.244,depth-.038,EDGE)
             if opening:
@@ -368,7 +411,7 @@ class Row:
         # opening at one end. Try wider jambs before leaving it unglazed.
         # The cap spans 94 mm past the jamb, and its facing projects
         # slightly behind the glass. Test the trim in the acute corner too.
-        trim=.127 if self.m.row['district'].startswith('calle') else 0.
+        trim=0. if self.m.row['district'] in ('santaanaeste','santaanacentral') else .127
         depth=self.fit(lot,pad-trim,wanted+trim)-trim
         while depth<.27 and 2*(pad+.35)+5.4<=self.length and pad<3.8:
             pad+=.35
@@ -690,6 +733,14 @@ def street_row(m):
                                  ('w383673784',(-532,-1006))):
                 # These returns share all or part of a wall with a neighbor.
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER)
+                continue
+            if m.ref in ('w1470028832','w342631432') and start not in fronts:
+                # Follow all the short turns in the waterfront contour.
+                # A standard full-depth balcony would crowd these corners.
+                edge=Row(m,(a,b,c,d,lo,hi))
+                if not edge.shore_return(polygons[0].buffer(.017),levels,top):
+                    raise ValueError((m.ref,start,'Bay return does not fit'))
+                count+=1
                 continue
             if start in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
                 # The two sides of the north apartment and the return of

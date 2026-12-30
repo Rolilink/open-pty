@@ -224,7 +224,8 @@ test('shared side elevations start above the adjoining two-level roofs',()=>{
 })
 
 test('balcony access starts at the deck and clears the window-height wall',()=>{
-  for(const id of ['w1328660444','w1328660445','w1328660456','w1317288363']){
+  for(const id of ['w1328660444','w1328660445','w1328660456','w1317288363',
+                   'w342631432','w342631460','w1470028832']){
     const m=models[id]
     // The door tracks have a low, 5 cm metal return at each occupied floor.
     const tracks=m.faces.filter(([mat,...v])=>mat===7 && v.some(i=>m.vertices[i][2]===339)
@@ -248,5 +249,18 @@ test('the passage in front of the south apartment is clear to both jambs',()=>{
         }
       }
     }
+  }
+})
+
+test('Paitilla low-rise sites keep their mapped volumes and unobstructed cameras',()=>{
+  checkRow(blocks.paitillapunta,["terraras","paitillaesquina","paitillaorilla"],[3,3,4],'C2')
+})
+
+test('the irregular waterfront and narrow end of Terraras have recessed returns on every bend',()=>{
+  for(const [ref,n] of [['w1470028832',14],['w342631432',11]]){
+    const model=models[ref]
+    const panes=model.faces.filter(([mat])=>mat===5)
+    assert.equal(panes.length,n,ref+' one recessed face on every edge')
+    assert.equal(polygon.get(ref)[0].length-1,n)
   }
 })
