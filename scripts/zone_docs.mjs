@@ -49,10 +49,16 @@ for(const z of zones){
         '## Along the park','',
         '[Fish market]('+view('street-cinta-puerto-detail')+') · [Fishing wharf]('+view('street-cinta-puerto')+') · [Yacht club]('+view('street-cinta-yates-detail')+')','',
         '[Courts]('+view('street-cinta-canchas')+') · [Miramar]('+view('street-cinta-miramar')+') · [Marbella footbridge]('+view('street-cinta-marbella-detail')+') · [Plaza de la Democracia]('+view('C1-cintaplaza')+')','',
+        '[Western end at Avenida Central](../../casco-antiguo/H4/) · [Curved bank frontage]('+view('street-centro-bancocentral')+')','',
         '[Edificio La Abeja]('+view('C1-abeja')+') · [Hospital colonnade]('+view('street-centro-abeja-detail')+') · [Photos and field notes](../../../STREETS.md#edificio-la-abeja)','',
         '[Bayfront court]('+view('C1-bayfront')+') · [Grandbay approach]('+view('street-centro-grandbay')+') · [Tower plans and reference photos](../../../models/skyline/bayfront.md)','',
         '[Marbella shops from above]('+view('C1-baymall')+') · [Arcade at street level]('+view('street-centro-baymall')+') · [Street survey](../../../STREETS.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
+      ]:[]),
+      ...(id==='H4'?[
+        '## Avenida Central and Balboa','',
+        '[Banco Nacional from above]('+view('H4-bancocentral')+') · [Street view]('+view('street-centro-bancocentral')+') · [Doors and canopy]('+view('street-centro-bancocentral-detail')+')','',
+        '[Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)',''
       ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',

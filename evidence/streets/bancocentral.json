@@ -1,0 +1,48 @@
+{
+  "block": "bancocentral",
+  "sites": [
+    "w385160877"
+  ],
+  "photos": [
+    {
+      "title": "File:SUCURSAL BANCO NACIONAL DE PANAMÁ.jpg",
+      "creator": "RicardoAndres39",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3ASUCURSAL_BANCO_NACIONAL_DE_PANAM%C3%81.jpg&oldid=1248809612",
+      "date": "2016-09-30",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "fd3f6be94ed82711dd5d3da9b4713c1f9ff7dacb",
+      "sha256": "38fe15c56ac5cc052b5f40992bd9a51b59a61d7a24f20b39d9f55513679e4225",
+      "fileVersion": "2016-09-30T21:04:08Z",
+      "authority": "The photographer identifies this as their own work and grants the listed terms on Commons.",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "File:SUCURSAL BANCO NACIONAL DE PANAMÁ.jpg by RicardoAndres39 via Wikimedia Commons, CC-BY-SA-4.0. https://commons.wikimedia.org/w/index.php?title=File%3ASUCURSAL_BANCO_NACIONAL_DE_PANAM%C3%81.jpg&oldid=1248809612",
+      "modifications": "The 2015 photograph identifies the Avenida Central branch. Three entrance bays meet a continuous canopy. A high circular parapet rises above the rounded face and the projecting eave turns back along the sides. Sepia tones have not been used to infer colors. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Retain credits, license and changes. Adaptations of the photograph require compatible share-alike terms.",
+      "verified": true,
+      "appliesTo": [
+        "w385160877"
+      ]
+    },
+    {
+      "title": "File:Panama City Art Deco (4206589579).jpg",
+      "creator": "Sandra Cohen-Rose and Colin Rose from Montreal, Canada",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3APanama_City_Art_Deco_%284206589579%29.jpg&oldid=1174757263",
+      "date": "2025-12-27",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "f77e2123193efa685a182240452ef85927c8fc7d",
+      "sha256": "1e2db97f53eb4b9e4b92a2a74beb5c12dd6f1dc8fea0b9290d8f00599bac327a",
+      "fileVersion": "2025-12-27T14:27:32Z",
+      "authority": "Commons records a passed license review of this Flickr import.",
+      "license": "CC-BY-SA-2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "attribution": "File:Panama City Art Deco (4206589579).jpg by Sandra Cohen-Rose and Colin Rose from Montreal, Canada via Wikimedia Commons, CC-BY-SA-2.0. https://commons.wikimedia.org/w/index.php?title=File%3APanama_City_Art_Deco_%284206589579%29.jpg&oldid=1174757263",
+      "modifications": "The oblique 2009 view confirms the dark block courses, pairs of recessed sashes, long vertical fins, repeated square ornaments, raised curved screen and upper side windows. Neither picture resolves the rear or measures the five mapped levels. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Retain credits, license and changes. Adaptations of the photograph require compatible share-alike terms.",
+      "verified": true,
+      "appliesTo": [
+        "w385160877"
+      ]
+    }
+  ]
+}

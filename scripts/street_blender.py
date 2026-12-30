@@ -7,6 +7,7 @@ All profile dimensions and material choices are illustrative. See STREETS.md.
 import argparse
 import json
 from math import hypot
+from street_bank import bank
 from street_abeja import hospital
 from street_canopy import canopy,forecourt
 from functools import cache
@@ -260,6 +261,8 @@ class StreetBuilder(Builder):
                 self.trim(edge,.25,length-.25,y-.36,y-.06,.16,2)
 
     def build(self):
+        if self.ref=="w385160877":
+            return bank(self)
         if self.ref=="w913235074":
             return hospital(self)
         result = super().build()

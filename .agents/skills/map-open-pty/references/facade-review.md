@@ -286,3 +286,7 @@ Check the court width in structural bays, jamb color, exposed bracing, underside
 ### Colonnades and curved returns
 
 Check an oblique approach and the next view past the corner. Compare how much of the window each column hides as the camera moves. Match the shadow behind the columns, the capital and the offset of the glazing before adding individual panes. Carry a visible curve into the eaves. Verify the arch is open below its soffit with a solid pier on each side. In the street tile shader, palette slot zero draws automatic window bands. Give a plain end wall or a modeled opening its own material. See [Edificio La Abeja](../../../../STREETS.md#edificio-la-abeja).
+
+### Rounded corners at a junction
+
+Locate the radius against the turning vertices in the footprint. Compare the door widths, solids between them and canopy shadow in two different views. Count window rows independently from the mapped level count. A clerestory or upper screen may conceal a level. Carry the eave around the return and check the base against both road edges. Date older views and say which present-day details are unresolved. See [the bank on Avenida Central](../../../../STREETS.md#banco-nacional-on-avenida-central).
