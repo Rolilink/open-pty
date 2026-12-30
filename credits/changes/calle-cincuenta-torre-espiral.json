@@ -1,0 +1,34 @@
+{
+  "key": "calle-cincuenta-torre-espiral",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "detailed",
+  "summary": "F&F Tower on Calle 50. Rotating glass floor plates, a straight podium with split ledges, a recessed drive and a tapered spire. OSM supplies 52 levels and 243 m. Floor turns and the podium split are estimated.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Comparison of the twisted skyline, base and entrance against street and Commons photographs"
+    }
+  ],
+  "changes": {
+    "district/w383703904": {
+      "before": "e92c45226ff2b56a2dece1517665e29c060bf21f3812d3bb02ec5c52eaab8784",
+      "after": null
+    },
+    "scene/ffbella": {
+      "before": null,
+      "after": "f74179105b3cd2190ae5f5f025e052b5e1b6acaa68eaa56d323594a0c29bddb0"
+    }
+  }
+}

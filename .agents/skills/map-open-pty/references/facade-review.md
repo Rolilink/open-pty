@@ -402,3 +402,9 @@ Give a projecting screen a shaded underside, side returns and real gaps between 
 The [buildings east of Obarrio](../../../../STREETS.md#east-of-obarrio) show how to use a side view. A shop screen can end at a plain corner and start again on the next wall. Check both directions before wrapping it. Follow each short turn of a glazed office to keep a narrow return from becoming a solid pier.
 
 When trees block an entrance, follow the side street and compare the railings, canopy supports and roof steps against the footprint. Model the parts you can identify and describe the limits on the source record. A nearby place name alone is insufficient to name an unnamed building.
+
+## Twisted towers and corner projections
+
+Use a [low view and a distant profile](../../../../models/skyline/ffbella.md#photographs) together. Follow a corner upward to check the direction of rotation. Count the narrow sections visible above the straight base. Match bearings before inferring a turn per floor. Record that turn and the split between shaft and podium as estimates unless tagged or measured.
+
+When the underside of a corner forms a triangle above the previous floor, model the projection and its underside on each plate. Check that the steps survive the far export. Inspect a separate entrance view for where ledges stop, where glazing continues and how far back the doors sit. Keep sign locations distinct from any protected lettering. Preserve old tour links when changing the scene owner and check the new cameras in both engines.

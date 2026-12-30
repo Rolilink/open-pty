@@ -261,3 +261,7 @@ In the [Godot 4 project](examples/godot), press **End** to jump to the street bu
 ## Plaza Paitilla
 
 Look up at the two projecting wall ends from the [side street](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla). The second stack is farther east. Follow the [inclined walkway](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla-detail) north to the four rows of vents above the [recessed drive](https://rolilink.github.io/open-pty/map/#street-centro-paitillanorte-detail). The [plaza](models/skyline/plazapaitilla.md) and [glass building](models/skyline/paitillanorte.md) load independently. All heights are estimates.
+
+## F&F Tower on Calle 50
+
+[The tower](models/skyline/ffbella.md) takes over the 52-level parent in Bella Vista. The public [survey](https://rolilink.github.io/open-pty/contributors/survey.html#w383703904) still counts a single building. The original [tour stop](https://rolilink.github.io/open-pty/map/#w383703904) and the [new street approach](https://rolilink.github.io/open-pty/map/#street-centro-ffbella) share the same model.

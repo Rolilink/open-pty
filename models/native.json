@@ -3839,5 +3839,45 @@
       "https://www.mapillary.com/app/?pKey=778078001179738",
       "https://www.mapillary.com/app/?pKey=1168275287654355"
     ]
+  },
+  {
+    "id": "ffbella",
+    "supersedes": "w383703904",
+    "name": "F&F Tower",
+    "native": "models/skyline/ffbella.blend",
+    "export": "models/skyline/ffbella.glb",
+    "generator": "models/skyline/ffbella.py",
+    "exportOnlyInSource": [],
+    "lat": 8.982866068118733,
+    "lon": -79.51839951985595,
+    "x": 176,
+    "z": -1423,
+    "groundM": 11.53,
+    "heightM": 243,
+    "heightBasis": "OSM height tag",
+    "modelNote": "OSM supplies the 243 m height, 52 levels and base outline. The height is assigned to the tip. The split between base and shaft, rotation per floor, setbacks, glazing, unobserved elevations and top profile are visual estimates. Signs and billboard artwork omitted.",
+    "replaces": [
+      "w383703904"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.96,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/383703904/history/9",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AThe_Corkscrew_Office_Tower_-_panoramio.jpg&oldid=1257251282",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AThe_Corkscrew_Tower%2C_Panama_City_-_panoramio.jpg&oldid=1219226447",
+      "https://www.mapillary.com/app/?pKey=1401698204036468",
+      "https://www.mapillary.com/app/?pKey=896529718921524",
+      "https://www.mapillary.com/app/?pKey=239509849210771",
+      "https://www.mapillary.com/app/?pKey=850555920237282",
+      "https://www.mapillary.com/app/?pKey=714113847174465",
+      "https://www.mapillary.com/app/?pKey=1414713775794447",
+      "https://www.mapillary.com/app/?pKey=1090578642023780",
+      "https://www.mapillary.com/app/?pKey=785978963576501",
+      "https://www.mapillary.com/app/?pKey=1183497039733673",
+      "https://www.mapillary.com/app/?pKey=818895306956202",
+      "https://www.mapillary.com/app/?pKey=2474085946105387"
+    ]
   }
 ]
