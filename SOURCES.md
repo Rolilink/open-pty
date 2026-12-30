@@ -1390,3 +1390,9 @@ James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons,
 - AnyGang via Wikimedia Commons, CC0 1.0.
 
 OpenStreetMap records the church on [way 1286594653](https://www.openstreetmap.org/way/1286594653) and the name of the nearby grounds separately.
+
+## Eastern Calle 50
+
+The [district and street images](evidence/streets/callecincuentaeste.json) show different types of fronts in Panama City. Use them for context only. The mapped building uses, parcel shapes and floor counts come from OpenStreetMap. Office fins and the residential bays are estimates.
+
+Ayaita, Lucas Martínez Farra… and James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons, CC0 1.0. See the source record for the image-to-site assignments, review history, version links and terms.

@@ -328,3 +328,7 @@ Inspect the corners at maximum zoom. If a thin face rises above the end of the a
 Check both the building outline and the surrounding grounds in the permitted OSM extract. A site name can locate a group of buildings without confirming which entrance belongs to which structure. Record the specific building as the owner. Do not infer symbols, inscriptions, towers or a roof profile from a nearby place name. Keep an unconfirmed elevation in the quick category and identify the photo needed to improve it.
 
 Use one street view for the whole elevation and one oblique view for the returns. Follow each shade to its ends. Stop it at a jamb and omit it where the bay is solid. A large hall needs a recognizable threshold and a single clear public entrance, even if the upper floors use repeating fins.
+
+### Closely spaced apartments
+
+Keep separate buildings as separate owners, even on a narrow block. Check the distance to the next wall before adding a side entrance. Test the view to both outer corners of the frontage as well as the center. A center ray alone can miss a nearby corner that blocks an entire wing. Preserve gaps and shared edges as surveyed. A partial party wall can have windows above the adjoining roof. Test the lowest glazing vertex against that roof on both sides. In a narrow passage use a shorter camera distance and check the rendered frame after orbit limits apply. At balcony bays, run each sliding door down to the deck. A solid sill behind the rail leaves no way out.
