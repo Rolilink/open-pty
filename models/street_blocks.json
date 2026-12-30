@@ -99,5 +99,18 @@
       "w1286594653"
     ],
     "evidence": "evidence/streets/callecincuentafrontenac.json"
+  },
+  "callecincuentaeste": {
+    "issue": 19,
+    "region": "Calle 50",
+    "sites": [
+      "w1319998977",
+      "w1328660444",
+      "w1328660445",
+      "w1328660456",
+      "w385888308",
+      "w1317288363"
+    ],
+    "evidence": "evidence/streets/callecincuentaeste.json"
   }
 }

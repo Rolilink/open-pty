@@ -16,6 +16,12 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w1319998977':('bank',4.16,0xece6da,[(2242,-2670),(2196,-2661),(2238,-2691),(2214,-2686)]),
+    'w1328660444':('porch',3.34,0xf0d4bc,[(2210,-2598),(2229,-2599),(2228,-2607),(2229,-2616)]),
+    'w1328660445':('stack',3.47,0xc7d6d6,[(2230,-2633),(2240,-2635),(2233,-2618),(2243,-2620)]),
+    'w1328660456':('gallery',3.19,0xd8bda0,[(2257,-2603),(2239,-2599),(2254,-2620),(2235,-2617)]),
+    'w385888308':('ribbon',3.1,0xe3ddd1,[(2330,-2679),(2320,-2677),(2325,-2705)]),
+    'w1317288363':('stack',3.38,0xe5cdba,[(2324,-2649),(2340,-2628),(2336,-2652),(2327,-2635)]),
     'w227992362':('pier',3.17,0xe3ddd3,[(45,-1367),(55,-1372),(45,-1345),(73,-1350),(60,-1342),(67,-1360),(70,-1378),(37,-1358),(64,-1374),(78,-1365),(52,-1350)]),
     'w1433563271':('warehouse',4.83,0xd4cfbf,[(524,-1650),(556,-1596),(579,-1609)]),
     'w1286594653':('sanctuary',3.24,0xf1e5d6,[(1126,-2407),(1130,-2386),(1161,-2381)]),
@@ -177,14 +183,18 @@ class Row:
         width=min(.38 if style in ('cornice','porch','stack') else .212,depth*.4)
         self.sill(left,right,drop,hi,.031,depth+.014,EDGE)
         q=lo+1.03 if not entrance else lo+.48
-        if not entrance:
+        sliding=residential and not entrance and self.m.row['district']=='callecincuentaeste'
+        if not entrance and not sliding:
             self.sill(left+.037,right-.037,q-.17,q,depth-width,depth+.028,FACE)
         if style=='shopband' and not entrance:
             # One supported horizontal shade from jamb to jamb. A
             # separate transom used to cut back through the infill.
             self.sill(left,right,drop-.325,drop-.151,.065,depth+.013,ACCENT)
             self.sill(left,right,q-.095,q+.077,.079,depth+.014,EDGE)
-        entry_edge={'w227992362':(45,-1367),'w1433563271':(524,-1650)}
+        entry_edge={'w227992362':(45,-1367),'w1433563271':(524,-1650),
+                        'w1319998977':(2242,-2670),'w1328660444':(2210,-2598),
+                        'w1328660445':(2230,-2633),'w1328660456':(2257,-2603),
+                        'w385888308':(2330,-2679),'w1317288363':(2324,-2649)}
         y=left
         for k,w in enumerate(widths):
             x,space=y,scale*w
@@ -249,6 +259,17 @@ class Row:
                               depth-.136,depth+.016,METAL)
                 self.sill(x+pier,y-pier,drop-.31,drop-.184,
                           depth-.17,depth+.083,ACCENT)
+            elif (sliding and (style!='porch' or k not in (0,bays-1))
+                  and (style!='stack' or (k+n)%2)):
+                # A sliding door needs a low track, not a window-height
+                # wall hidden immediately behind the balcony rail.
+                self.sill(x+pier,y-pier,lo+.19,lo+.237,depth-.14,depth+.01,METAL)
+                self.sill(x+pier,y-pier,drop-.39,drop-.294,depth-.119,depth+.01,EDGE)
+                for u in (x+pier+.078,center,y-pier-.078):
+                    self.sill(u-.049,u+.049,lo+.204,drop-.313,
+                              depth-.143,depth+.014,EDGE)
+                self.sill(center+.121,center+.169,lo+1.04,lo+1.46,
+                          depth-.208,depth-.061,METAL)
             else:
                 self.sill(x+pier,y-pier,lo+.036,q-.04,depth-.105,depth+.02,
                           STONE if entrance else FACE)
@@ -671,6 +692,14 @@ def street_row(m):
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER)
                 continue
             if start in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
+                # The two sides of the north apartment and the return of
+                # MultiBank share walls with mapped lower buildings.
+                # Keep the lower two floors solid. Upper bays sit inside
+                # their own parcel and start at the neighboring roof.
+                if ((m.ref=='w1328660445' and start in ((2233,-2618),(2240,-2635)))
+                    or (m.ref=='w1319998977' and start in ((2214,-2686),(2238,-2691)))):
+                    Builder.wall(m,a,b,c,d,lo,6.4,PLASTER)
+                    lo=6.4
                 # Textura abuts the first three floors of its taller neighbor.
                 # The ribbon of glazing starts above that roof.
                 if m.ref=='w1049492516' and (round(a),round(b))==(-2251,1353):

@@ -199,3 +199,13 @@ The upper and lower roofs share the same perimeter junctions. This prevents a th
 These three sites follow Calle 50 east from Obarrio. Frontenac has five mapped levels around a recessed plan, and Casa de Materiales has four. The third footprint has three levels and a church tag. The model uses tall bays around a shaded entry. The building’s roof, glazing and colonnade are estimates.
 
 [Area photographs](evidence/streets/callecincuentafrontenac.json) give context for the contrast between offices and smaller commercial fronts. The unnamed church footprint lies near [Parroquia Nuestra Señora de Guadalupe](https://www.openstreetmap.org/way/600785884). The register keeps these records separate until a matching image establishes the exact building.
+
+## Eastern Calle 50
+
+[Edificio MultiBank 50](https://rolilink.github.io/open-pty/map/#C2-multibank) · [Condominio Leda](https://rolilink.github.io/open-pty/map/#street-centro-leda) · [P.H. Oldy](https://rolilink.github.io/open-pty/map/#C2-oldy) · [Condominio Monitat](https://rolilink.github.io/open-pty/map/#street-centro-monitat)
+
+The six eastern sites have independent models. The four-level bank faces the avenue. Across the street, Leda has three mapped levels and the two smaller apartment buildings have five each. The latter have no name in the extract, so the labels describe their location. P.H. Oldy and Monitat have four levels each.
+
+With this group, all 38 Calle 50 sites with confirmed floor counts above two in the pinned survey have a model. Another 151 footprints in the corridor have no recorded count. The [four area references](evidence/streets/callecincuentaeste.json) inform the contrast between office bays and shaded balconies. No individual entrance or balcony is verified.
+
+Check the bank’s return and the sides of the narrow five-storey block opposite. They abut lower buildings. Glazing starts 6.4 m up on those elevations, using the two neighboring levels and the project’s estimated 3.2 m storey height.

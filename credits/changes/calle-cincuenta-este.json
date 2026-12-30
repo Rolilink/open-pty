@@ -1,0 +1,48 @@
+{
+  "key": "calle-cincuenta-este",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "The six eastern Calle 50 quick models preserve independent footprints and levels. Broad office bays and residential balcony profiles are estimates informed by four area photos.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1317288363": {
+      "before": null,
+      "after": "521f720d71cc3704bffc191c3a2226cb29bdb1ec9a00417f4626fc1e29ba543f"
+    },
+    "district/w1319998977": {
+      "before": null,
+      "after": "e9087620bec9a333ed29befd3e0b558581167f3607e872c2977d023e36a26ae6"
+    },
+    "district/w1328660444": {
+      "before": null,
+      "after": "3a328dfc0a0c0d514aa9ef7f48a4362232770f0dca4839c1871697ce7937aac4"
+    },
+    "district/w1328660445": {
+      "before": null,
+      "after": "bc39967dadb7afeba1056c5cbdaf7310639dff8e1b3dc995c1ca840dbf3e57c9"
+    },
+    "district/w1328660456": {
+      "before": null,
+      "after": "4b68becb488fac1c3eb6d97a01e80dc8e5cb20a78dcb5264d7d3f898f26be66f"
+    },
+    "district/w385888308": {
+      "before": null,
+      "after": "e75d0ecadc4a228dcb86fe68e2688988ba72a66f091b00e1bbbfa1971208939e"
+    }
+  }
+}

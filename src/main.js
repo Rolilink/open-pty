@@ -287,6 +287,24 @@ const skylineViews=[
   ['C2-cincuentatemplo','Calle 50 · Templo',1143.94,-2393.44,56,-131.3,42,21.37],
   ['street-centro-cincuentatemplo','Calle 50 · Templo · Calle',1137,-2409,28.4,-106,-7.4],
   ['street-centro-cincuentatemplo-detail','Calle 50 · Templo · Fachada',1141.5,-2410.18,12.8,171,-9.4],
+  ['C2-multibank','Edificio MultiBank 50',2216.71,-2677.1,63,49.4,42,21.74],
+  ['street-centro-multibank','Edificio MultiBank 50 · Calle',2219.09,-2665.47,34.44,40.37,-8.51],
+  ['street-centro-multibank-detail','Edificio MultiBank 50 · Fachada',2219.09,-2665.47,13.17,-1.63,-9.13],
+  ['C2-leda','Condominio Leda',2218.47,-2603.06,44,-39.9,42,19.25],
+  ['street-centro-leda','Condominio Leda · Calle',2208.45,-2603.31,18.32,-48.93,-10.69],
+  ['street-centro-leda-detail','Condominio Leda · Fachada',2208.45,-2603.31,13.17,-90.93,-9.13],
+  ['C2-ledanorte','Calle 50 · Edificio norte',2236.63,-2625.47,44,-130.6,42,22.39],
+  ['street-centro-ledanorte','Calle 50 · Edificio norte · Calle',2234.86,-2634.19,26.02,-139.63,-15.13],
+  ['street-centro-ledanorte-detail','Calle 50 · Edificio norte · Fachada',2234.86,-2634.19,13.17,178.37,-9.13],
+  ['C2-ledasur','Calle 50 · Edificio sur',2246.18,-2609.77,44,28.9,42,22.08],
+  ['street-centro-ledasur','Calle 50 · Edificio sur · Calle',2247.95,-2600.99,5.44,10.86,-24.3],
+  ['street-centro-ledasur-detail','Calle 50 · Edificio sur · Fachada',2251.72,-2601.68,5.51,-24.8,-11.32],
+  ['C2-oldy','P.H. Oldy',2322.65,-2691.31,44,49.1,42,17.91],
+  ['street-centro-oldy','P.H. Oldy · Calle',2325.22,-2678.43,20.73,40.12,-14.22],
+  ['street-centro-oldy-detail','P.H. Oldy · Fachada',2325.22,-2678.43,13.17,-1.88,-9.13],
+  ['C2-monitat','Condominio Monitat',2332.35,-2637.82,44,-131.1,42,17.18],
+  ['street-centro-monitat','Condominio Monitat · Calle',2329.86,-2650.61,20.73,-140.1,-14.22],
+  ['street-centro-monitat-detail','Condominio Monitat · Fachada',2329.86,-2650.61,13.17,177.9,-9.13],
   ['C1-cintacanchas','Bella Vista · Parque junto a las canchas',-780,-423,322,34,52,4.4],
   ['street-cinta-canchas','Bella Vista · Canchas de baloncesto',-807.9,-446.5,17,174.3,-3.6],
   ['street-cinta-canchas-detail','Bella Vista · Senderos',-764.7,-379.2,37.95,-53.18,0.15],
@@ -935,6 +953,10 @@ function inspect(id,immediate=true) {
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
+  // Some apartment fronts face a passage only five metres wide.
+  // Keep the eye in the passage, even after OrbitControls updates.
+  const closeFront=id.startsWith('street-centro-')&&d<12
+  if(closeFront) controls.minDistance=5
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   if(id.startsWith('street-')) {
     const radius=d*Math.cos(rad(pitch))
@@ -1004,6 +1026,7 @@ function inspect(id,immediate=true) {
     deckY=139
     move(x,z,514,rad(b),rad(9),immediate)
   }
+  else if(closeFront) move(x,z,d,rad(b),rad(pitch),immediate,portrait?93:78)
   else if(id.startsWith('street-centro-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(balboaStreet(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)

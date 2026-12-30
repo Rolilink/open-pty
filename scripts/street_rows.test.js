@@ -46,7 +46,12 @@ function checkRow(block,ids,levels,area='H4'){
       assert.ok(row,camera)
       const [x,z,d,b,p]=row.trim().slice(1,-2).split(',').slice(2).map(Number)
       const r=d*Math.cos(rad(p)),dx=r*Math.sin(rad(b)),dz=r*Math.cos(rad(b))
-      assert.ok(d>=12&&Number.isFinite(dx+dz),camera)
+      assert.ok(d>5&&Number.isFinite(dx+dz),camera)
+      if(d<12){
+        // Sub-12 m poses must use the viewer's close-focus branch.
+        assert.ok(src.includes("if(closeFront) controls.minDistance=5"))
+        assert.ok(Math.abs(p)<25.2)
+      }
       // Follow the ray from the eye back to the façade. Allow the target
       // to be slightly recessed, but never put the eye in a building.
       for(const [ref,[outline,...inner]]of polygon){
@@ -201,4 +206,47 @@ test('only the Calle 50 side of the church carries a recessed door',()=>{
   const points=c.faces.filter(([mat])=>mat===7).flatMap(([, ...v])=>v.map(i=>c.vertices[i]))
   assert.ok(points.length)
   assert.ok(points.every(([,z])=>c.center[1]+z/100 < -2405))
+})
+
+test('the six eastern Calle 50 sites have separate camera views and no overlapping plots',()=>{
+  checkRow(blocks.callecincuentaeste,["multibank","leda","ledanorte","ledasur","oldy","monitat"],[4,3,5,5,4,4],'C2')
+})
+
+test('shared side elevations start above the adjoining two-level roofs',()=>{
+  for(const id of ['w1319998977','w1328660445']){
+    const m=models[id]
+    const panes=m.faces.filter(f=>f[0]===5||f[0]===6)
+    const low=panes.map(([, ...v])=>Math.min(...v.map(i=>m.vertices[i][2])))
+    assert.ok(low.filter(y=>y===640).length>=2,id+' windows above the neighbor')
+    assert.ok(low.some(y=>y<50),id+' street windows')
+    assert.ok(low.every(y=>y<50||y===640),id+' opening base')
+  }
+})
+
+test('balcony access starts at the deck and clears the window-height wall',()=>{
+  for(const id of ['w1328660444','w1328660445','w1328660456','w1317288363']){
+    const m=models[id]
+    // The door tracks have a low, 5 cm metal return at each occupied floor.
+    const tracks=m.faces.filter(([mat,...v])=>mat===7 && v.some(i=>m.vertices[i][2]===339)
+      && v.some(i=>m.vertices[i][2]===344))
+    assert.ok(tracks.length>=2,id+' sliding tracks above first balcony')
+  }
+})
+
+test('the passage in front of the south apartment is clear to both jambs',()=>{
+  for(const suffix of ['','-detail']){
+    const row=src.split('\n').find(line=>line.includes("['street-centro-ledasur"+suffix+"',"))
+    const [x,z,d,b,p]=row.trim().slice(1,-2).split(',').slice(2).map(Number)
+    const r=d*Math.cos(rad(p)),eye=[x+r*Math.sin(rad(b)),z+r*Math.cos(rad(b))]
+    assert.ok(d<6)
+    for(const a of [[2238.6,-2599.2],[2257.2,-2602.7]]){
+      for(const ref of ['w1328660449','w1328660452','w1328660447']){
+        const wall=polygon.get(ref)[0]
+        for(let i=0;i<=20;i++){
+          const f=i/20
+          assert.ok(signedClearance(eye[0]*(1-f)+f*a[0],eye[1]*(1-f)+f*a[1],wall)<0,ref)
+        }
+      }
+    }
+  }
 })
