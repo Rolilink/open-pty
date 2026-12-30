@@ -146,12 +146,12 @@
     "pitchM": 3.2,
     "roofScreenM": 4.15,
     "heightM": 99.48,
-    "style": "ribbon",
-    "glazing": "6996a6",
-    "shadow": "284a5b",
-    "wall": "e6edee",
-    "trim": "7997ae",
-    "estimates": "29 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "style": "framed",
+    "glazing": "41596a",
+    "shadow": "1e2d39",
+    "wall": "eaeeed",
+    "trim": "dfb94f",
+    "estimates": "29 mapped levels. Height estimated. The blue and charcoal base, short yellow bands, pale upper frame and central bays are based on open imagery. Entrance, projection, hidden surfaces and rooftop plant are approximate.",
     "upperInsetM": 1.7,
     "frontXZ": [
       -531,
@@ -162,12 +162,10 @@
     "depthM": 3.55,
     "podiumLevels": 5,
     "facadeProfile": {
-      "type": "water-bands",
+      "type": "central-balcony",
       "projectionM": 1.33,
-      "bayM": 4.13,
-      "course": 5,
       "glazingInsetM": 0,
-      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+      "basis": "Pale upper frame and offset dark corner bays. Estimated sections inside the mapped rectangle."
     }
   }
 }

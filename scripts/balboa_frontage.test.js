@@ -42,3 +42,20 @@ test('The estimated Princesa podium link closes the frontage and has solid soffi
     }
   }
 })
+
+test('The raised hotel connection spans the short gap and leaves the road to Villa del Mar free',()=>{
+  const data=JSON.parse(readFileSync('public/city/-1_-1.json'))
+  const ids=['w146803176','w146803177']
+  const [site]=tileMeshes(data,new Set(ids),()=>5.62)
+  const sight=(x,z,y)=>new Raycaster(new Vector3(x,y,z),new Vector3(0,0,-1),0,9)
+  for(const h of [7.62,10.36,16.5,24.8]){
+    assert.ok(sight(-606.97,-634,h).intersectObject(site).length,'unfilled portal at '+h)
+  }
+  assert.equal(sight(-606.97,-634,28).intersectObject(site).length,0)
+  const [solo]=tileMeshes(data,new Set(ids.slice(0,1)),()=>5.62)
+  assert.equal(sight(-606.97,-634,13).intersectObject(solo).length,0)
+  const street=data.roads.find(([id])=>id===251418151)
+  assert.ok(street)
+  const a=street[3].reduce((p,q)=>Math.abs(q[1]+654)<Math.abs(p[1]+654)?q:p)
+  assert.equal(new Raycaster(new Vector3(a[0],8,a[1]),new Vector3(0,1,0),0,18).intersectObject(site).length,0)
+})
