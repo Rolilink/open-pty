@@ -118,3 +118,22 @@ test('street records link the three matching cameras and keep their ledger ident
   ids[first].above='https://invalid.example'
   assert.throws(()=>streetViews(ids),/invalid view/)
 })
+
+test('the hotel has one partial frontage with its original credit, cameras and five photographs',async()=>{
+  const {streetSurvey}=await import('./street_survey.mjs')
+  const site=streetSurvey(data).sites.find(r=>r.id==='w1221217345')
+  assert.equal(site.levels,null)
+  assert.equal(site.frontage,true)
+  assert.equal(site.owner,'district/w1221217345')
+  const m=row(site.owner),old=data.edits[m.edits.at(-1)]
+  assert.equal(old.pr,62)
+  assert.equal(old.commit,read('models/frontages/hilton.json').original)
+  assert.equal(m.photos.length,5)
+  assert.equal(m.photos.filter(k=>data.photos[k].title.includes('Mapillary')).length,4)
+  assert.deepEqual(m.views,['C1-hilton','street-centro-hilton','street-centro-hilton-detail'])
+  assert.equal(m.asset,'models/frontages/hilton.blend')
+  assert.equal(m.detail,'quick')
+  assert.equal(m.frontage,true)
+  assert.equal(data.places.filter(r=>r.ref===site.id).length,1)
+  assert(!data.places.some(r=>r.kind==='scene'&&r.ref?.includes(site.id)))
+})

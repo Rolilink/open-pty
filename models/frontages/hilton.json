@@ -1,0 +1,24 @@
+{
+  "ref": "w1221217345",
+  "version": 2,
+  "outline": "https://www.openstreetmap.org/way/1221217345/history/2",
+  "point": "https://www.openstreetmap.org/node/8243944690",
+  "hotelPoint": [
+    -300.5728,
+    -680.83764
+  ],
+  "name": "Hilton Panama · Street frontage",
+  "tile": "-1_-1",
+  "credit": "Map data © OpenStreetMap contributors, ODbL 1.0. Original architectural details CC0 1.0.",
+  "original": "eb562a74e5874d1a454b2bae7ef0535a509cc74b",
+  "register": "models/frontages/hilton.sources.json",
+  "frames": [
+    "7b65672ee6114d23dfc64bc7362570f90fd0a7b0",
+    "89ec076f3f97e0d891ee57304e2d1ad00500194c",
+    "8f657678f7aabe3b13b649e94294544481fa9627",
+    "b1b9602836b4f4b07197344c5ef06ebae00b8f23",
+    "a3f22187bdef8cd4369910b0d3d4c28cb710dd40"
+  ],
+  "views": "C1-hilton",
+  "note": "Partial model of the podium at the mapped Hilton point. The two closest views show the canopy, dark panels, pale slab edges, gold strips and planting. The approach and bay views establish the surrounding block. Height, internal structure, landscaping and doorway locations are estimates. The survey has no floor count. No signage, image textures or protected marks are embedded."
+}

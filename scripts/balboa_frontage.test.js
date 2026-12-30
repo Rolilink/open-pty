@@ -133,3 +133,49 @@ test('Estimated roadside trees and their low companions clear every mapped lane'
     }
   }
 })
+
+test('the Blender entrance recesses the glazing and steps the gold strips behind the pale slab edges',()=>{
+  const read=p=>JSON.parse(readFileSync(p))
+  const data=read('public/city/-1_-1.json')
+  const plan=read('models/frontages/hilton.json')
+  const mesh=data.hotelFrontage=read('public/frontages/hilton.json')
+  assert.equal(mesh.ref,hotel)
+  assert.deepEqual(plan.hotelPoint,hiltonPoint)
+  const faces=data.buildings.find(b=>b[0]===hotel)[3][0]
+  const [[x,z],[u,v]]=faces
+  const w=Math.hypot(u-x,v-z),dx=(u-x)/w,dz=(v-z)/w
+  const point=(s,d,h)=>new Vector3(x+dx*s+dz*d,5+h,z+dz*s-dx*d)
+  const groups=new Map(mesh.groups.map(([color,vertices,indices])=>[color,{vertices,indices}]))
+  assert(groups.size>10)
+  const glb=readFileSync('models/frontages/hilton.glb')
+  assert.equal(glb.toString('ascii',0,4),'glTF')
+  const meta=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)))
+  const triangles=meta.meshes.flatMap(m=>m.primitives).reduce((n,p)=>n+meta.accessors[p.indices].count/3,0)
+  assert.equal(triangles,mesh.groups.reduce((n,g)=>n+g[2].length/3,0))
+  assert(meta.asset.copyright.includes('OpenStreetMap'))
+  assert(!meta.images?.length&&!meta.textures?.length)
+  for(const {vertices,indices} of groups.values()){
+    assert.equal(indices.length%3,0)
+    assert.equal(vertices.length%3,0)
+    assert(indices.every(i=>Number.isInteger(i)&&i>=0&&3*i<vertices.length))
+    for(let i=0;i<vertices.length;i+=3){
+      const p=point(vertices[i]/100,vertices[i+1]/100,vertices[i+2]/100)
+      assert(signedClearance(p.x,p.z,[...faces,faces[0]])>-.001)
+      assert(p.y<45&&p.y>4)
+    }
+  }
+  const sites=read('models/native.json')
+  const meshes=tileMeshes(data,new Set(sites.flatMap(r=>r.replaces)),()=>5)
+  const part=meshes.find(m=>m.userData.records?.some(b=>b.hotelPoint))
+  assert(part)
+  const ray=new Raycaster()
+  function depth(h){
+    ray.set(point(11.74,-2,h),new Vector3(dz,0,-dx))
+    const [hit]=ray.intersectObject(part)
+    assert.equal(part.userData.records.find(b=>b.end>hit.faceIndex).ref,hotel)
+    return hit.distance-2
+  }
+  assert(depth(2.24)-depth(4.46)>1.29,'canopy over entrance')
+  assert(depth(20.21)-depth(19.42)>.39,'gold behind slab edge')
+  assert(depth(21.73)-depth(20.21)>.14,'graphite behind gold')
+})

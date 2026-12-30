@@ -73,3 +73,9 @@ Search the [street survey](https://rolilink.github.io/open-pty/contributors/surv
 For each new [street model](../models/streets.json), add its OSM key to [the camera index](../models/street_views.json). Use the public name or a descriptive label if the survey has no name. The `above` value `C2-madison` selects the roof view and links it to `street-centro-madison` and `street-centro-madison-detail`.
 
 Keep those three positions in [the viewer](../src/main.js). Check the [Godot export](../examples/godot) and browser preview on the same revision. The contributor page reads the index at build time.
+
+## Record a partial frontage
+
+The [Hilton record](https://rolilink.github.io/open-pty/contributors/#district/w1221217345) covers the podium and entrance between Waters and BICSA. It shares the existing district geometry. The survey counts the single parent, whose floor count stays unknown. [The first block PR](https://github.com/Rolilink/open-pty/pull/62) remains in the history with its own agents. The next change credits the person and tools that added the Blender entrance and photo links.
+
+When refining it, keep the same district ID. Update [the plan](../models/frontages/hilton.json), keep the licensed photographs in the [source register](../models/frontages/hilton.sources.json), run the Blender generator, and record the change with the usual credit command. A new camera link or a frontage does not establish a floor count. Check the **Street survey** link from each building’s 3D details. For ordinary base geometry, **Base survey credits** identifies the tile author without implying anyone modeled that specific property by hand.

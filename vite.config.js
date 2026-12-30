@@ -18,6 +18,7 @@ function publicFiles() {
   for(const name of ['avenidas','centenario','corridors','crossings','decks','east','north','pacora','west'])
     add(name+'.json')
   for(const file of ['relief/heights.bin','relief/grid.json','city/manifest.json'])add(file)
+  add('frontages/hilton.json')
   for(const dir of ['avenidas','city','north','pacora','woodland'])
     for(const file of globSync('*.json',{cwd:'public/'+dir}))if(/^-?\d+_-?\d+\.json$/.test(file))add(dir+'/'+file)
   for(const t of json('public/city/manifest.json').tiles)

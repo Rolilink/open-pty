@@ -1,0 +1,28 @@
+{
+  "key": "balboa-hotel-frontage",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "quick",
+  "summary": "Modeled the hotel’s gold bands, entrance canopy and palms in Blender. This partial frontage keeps the block placement from PR #62. The survey has no floor count, and the entrance dimensions and height are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1221217345": {
+      "before": null,
+      "after": "7228403e2025217788d9da237f036578f78587f7683ef39203448f3ba286e182"
+    }
+  }
+}

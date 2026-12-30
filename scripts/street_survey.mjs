@@ -45,6 +45,7 @@ export function streetSurvey({places,edits}){
       item.by=edit.by
       if(edit.issue)item.issue=edit.issue
       item.modelName=model.name
+      if(model.frontage)item.frontage=true
     }
     return item
   })

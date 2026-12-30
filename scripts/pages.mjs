@@ -49,8 +49,10 @@ copy('site/map.js','map/entry.js')
 copy('site/contributors.html','contributors/index.html')
 for(const f of ['credits.css','credits.js','cartography.js','survey.html','survey.js'])copy('site/'+f,'contributors/'+f)
 const contributions=publishRecords(tmp+'/contributors')
+const study=JSON.parse(read(tmp+'/contributors/survey.json')).sites.map(s=>s.id)
+assert(study.every(id=>/^[wr][1-9]\d*$/.test(id)))
 put('map/index.html',read('dist/index.html')
-  .replace('</head>','<meta name="open-pty-contributors" content="../contributors/"></head>')
+  .replace('</head>','<meta name="open-pty-contributors" content="../contributors/"><meta name="open-pty-study" content="'+study.join(' ')+'"></head>')
   .replace('</body>',
   '<div id="load-hint" role="status" style="position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);padding:12px 19px;background:#fff;color:#07364b;border-radius:8px;max-width:74vw;font:16px system-ui;z-index:7">Loading nearby blocks…</div><script src="./entry.js"></script></body>'))
 
