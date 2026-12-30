@@ -170,7 +170,9 @@ To refine one building, collect multiple identified viewpoints, update its [prof
 
 [Las Gemelas 1](https://www.openstreetmap.org/way/1050667713/history/4) has 13 mapped levels in total. A broad two-storey podium supports eleven more levels and a core that projects on the landward side. The long, low building in front is a different OSM feature. Look through the gap at its eastern end to see the entrance. [Costa Sur](https://www.openstreetmap.org/way/385158350/history/4) has a five-level body with a four-level eastern wing. The position of the break comes from the part boundary. The steps are visible from the street and overhead.
 
-Both are quick models. [Three district views](SOURCES.md#santa-ana-east) guide the scale. Balcony stacks, doors and finishes are illustrative. The paving inside the openings rises with the terrain. The [Blender generator](scripts/street_rows.py) and `node --test scripts/street_rows.test.js` cover this pair and the adjoining shops.
+Both models now use building-specific [Mapillary views and district photographs](SOURCES.md#santa-ana-east). On Las Gemelas 1, follow the continuous pale slab edges. The doors are set back behind the gallery rail. On Costa Sur, the red fins stand ahead of gray wall panels. The end windows return around the corner above yellow shutters. [Costa Sur record and photos](https://rolilink.github.io/open-pty/contributors/#district/w385158350).
+
+The [Blender profiles](scripts/santa_ana_fronts.py) preserve the OSM parts and existing grade. Some street photos are partly obscured. Rail spacing, panel openings, equipment, shutter colors, entrances and the faces away from the street remain illustrative. Run `node --test scripts/street_rows.test.js scripts/santa_ana_fronts.test.js` to check the roof steps, street cameras, screen depth and per-building photo scope.
 
 Every building in the 49-parent Balboa survey with at least three mapped levels now has Blender geometry. The 29 footprints without confirmed levels remain a separate research queue. The total counts OSM parents, including both quick and detailed models.
 
