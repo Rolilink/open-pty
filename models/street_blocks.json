@@ -17,5 +17,13 @@
         "reason": "A shaded terrace, an upper commercial level and a ground level appear in the westbound sequence. OSM gives no floor count. The shaded front is attributed by parcel order and setback, with moderate confidence. It remains outside floor-count statistics."
       }
     }
+  },
+  "abeja": {
+    "issue": 18,
+    "region": "Balboa",
+    "sites": [
+      "w913235074"
+    ],
+    "evidence": "evidence/streets/abeja.json"
   }
 }

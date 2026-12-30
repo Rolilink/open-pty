@@ -282,3 +282,7 @@ for every overlapping volume. See the [Marbella example](../../../../STREETS.md)
 Use the direction of travel, the order in which openings become visible and at least two stable neighboring roofs to assign each silhouette to its parcel. Verify the order with an oblique or overhead view. Document ambiguity. If the podium is obscured, call the entrance provisional.
 
 Check the court width in structural bays, jamb color, exposed bracing, underside, staggered returns and crown steps separately. Where there is evidence for an opening, test rays through the space and through both side walls at each detail level. Keep the opening clear of hidden floor plates. Compare both buildings side by side with the sequence at street and roof height. See [Bayfront and Grandbay](../../../../models/skyline/bayfront.md).
+
+### Colonnades and curved returns
+
+Check an oblique approach and the next view past the corner. Compare how much of the window each column hides as the camera moves. Match the shadow behind the columns, the capital and the offset of the glazing before adding individual panes. Carry a visible curve into the eaves. Verify the arch is open below its soffit with a solid pier on each side. In the street tile shader, palette slot zero draws automatic window bands. Give a plain end wall or a modeled opening its own material. See [Edificio La Abeja](../../../../STREETS.md#edificio-la-abeja).

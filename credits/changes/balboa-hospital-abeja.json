@@ -1,0 +1,28 @@
+{
+  "key": "balboa-hospital-abeja",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Edificio La Abeja, a five-level hospital with a curved east face, separate street columns and a recessed west arch. The height, porch, landscaping and opening dimensions are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w913235074": {
+      "before": null,
+      "after": "5d5654f26cf9853e4c81713eb84ff12f7cbc2ee0e58329411871f39f080aed63"
+    }
+  }
+}
