@@ -1,0 +1,164 @@
+{
+  "id": "ffbella",
+  "title": "F&F Tower",
+  "package": "C2",
+  "base": [
+    176,
+    -1423
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w383703904",
+  "features": {
+    "w383703904": {
+      "p": [
+        [
+          148.12555,
+          -1431.59722
+        ],
+        [
+          170.65779,
+          -1394.015
+        ],
+        [
+          203.98878,
+          -1413.73516
+        ],
+        [
+          181.44555,
+          -1451.31738
+        ],
+        [
+          148.12555,
+          -1431.59722
+        ]
+      ],
+      "version": 9,
+      "timestamp_utc": "2026-11-22T21:22:32+00:00",
+      "history_url": "https://www.openstreetmap.org/way/383703904/history/9",
+      "tags": {
+        "building": "commercial",
+        "building:levels": "52",
+        "height": "243",
+        "name": "F&F Tower"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Perimeter sampled on the adjusted Copernicus grid, including road cuts and pads following scripts/centro_grade.mjs. No local flattening.",
+    "rangeM": [
+      11.6073,
+      13.34238
+    ],
+    "extremaXZHeightM": [
+      [
+        170.65779,
+        -1394.015,
+        11.6073
+      ],
+      [
+        181.44555,
+        -1451.31738,
+        13.34238
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        148.12555,
+        -1431.59722,
+        12.91403
+      ],
+      [
+        170.65779,
+        -1394.015,
+        11.6073
+      ],
+      [
+        203.98878,
+        -1413.73516,
+        11.76819
+      ],
+      [
+        181.44555,
+        -1451.31738,
+        13.34238
+      ]
+    ]
+  },
+  "design": {
+    "levels": 52,
+    "levelBasis": "OSM building:levels",
+    "estimated": false,
+    "groundM": 11.53,
+    "foundationDepthM": 1.96,
+    "firstSlabM": 6.2,
+    "pitchM": 4.1,
+    "podiumLevels": 12,
+    "heightM": 243,
+    "glazing": "457982",
+    "wall": "e4e1d6",
+    "trim": "c7a06c",
+    "shadow": "142634",
+    "style": "office",
+    "frontXZ": [
+      165,
+      -1441
+    ],
+    "widthM": 9,
+    "depthM": 4.2,
+    "estimates": "OSM supplies the 243 m height, 52 levels and base outline. The height is assigned to the tip. The split between base and shaft, rotation per floor, setbacks, glazing, unobserved elevations and top profile are visual estimates. Signs and billboard artwork omitted.",
+    "facadeProfile": {
+      "type": "Glazed square plates rotate above a straight podium with projecting side blades and a recessed drive",
+      "glazingInsetM": 0,
+      "turnDegrees": 8.2,
+      "startDegrees": 30.6,
+      "shaftSideM": 26.6,
+      "shaftPitchM": 4.2,
+      "bladeDepthM": 1.54,
+      "taperStart": 35,
+      "spireFootM": 222.3,
+      "spireWidthM": 3.32
+    }
+  }
+}
