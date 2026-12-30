@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {read} from './credit_inventory.mjs'
+import {streetViews} from './street_views.mjs'
 import {verify,checkEntry} from './credits.mjs'
 import {writeFileSync} from 'node:fs'
 
@@ -86,6 +87,7 @@ export function records(ledger=verify()){
     edits[event.key]=publishEvent(event)
   }
   corrections(state,edits,base,read('credits/corrections.json'))
+  const views=streetViews()
   const places=[]
   for(const [id,m] of items){
     const item=state.get(id)
@@ -102,6 +104,9 @@ export function records(ledger=verify()){
     if(kind==='scene'){
       const scene=row.id.slice('scene/'.length)
       row.camera='credit-'+scene
+    }else if(kind==='district'&&views.has(ref)){
+      row.name=views.get(ref).name
+      row.views=views.get(ref).cameras
     }else if(kind==='district')row.camera='block-'+Math.round(x)+'_'+Math.round(z)
     places.push(row)
   }

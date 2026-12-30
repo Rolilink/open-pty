@@ -217,6 +217,7 @@ const VIEWS := [
     ["P.H. Parque Urracá · Desde la calle", Vector3(-794.1068,8.5055,-609.3514), Vector3(-792.56,15.7757,-641.314), 62.0],
     ["P.H. Parque Urracá · Acceso", Vector3(-797.8,9.024,-629.4168), Vector3(-792.56,10.5052,-641.314), 62.0],
 ]
+var views: Array = VIEWS.duplicate()
 var camera := Camera3D.new()
 var caption := Label.new()
 var stops := {}
@@ -254,7 +255,7 @@ func load_glb(record: Dictionary) -> Node3D:
     return root
 
 func setup_map() -> void:
-    for file in ["catalog.json", "context.json"]:
+    for file in ["catalog.json", "context.json", "street_views.json"]:
         if not FileAccess.file_exists(ROOT + file):
             fail("Missing scenes/" + file + ". Run npm run godot from the repository root.")
             return
@@ -271,6 +272,23 @@ func setup_map() -> void:
         add_child(geometry)
         geometry.name = "Context_"+str(block.key)
         stops[block.key] = true
+    var poses = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"street_views.json"))
+    if not poses is Array or poses.is_empty() or poses.size()%3!=0:
+        fail("Missing street camera triplets")
+        return
+    for pose in poses:
+        if not pose is Dictionary or not stops.has(pose.get("tile","")):
+            fail("Street camera outside exported terrain")
+            return
+        if not pose.get("eye") is Array or not pose.get("at") is Array or pose.eye.size()!=3 or pose.at.size()!=3:
+            fail("Invalid camera coordinates")
+            return
+        var eye := Vector3(pose.eye[0],pose.eye[1],pose.eye[2])
+        var look := Vector3(pose.at[0],pose.at[1],pose.at[2])
+        if not eye.is_finite() or not look.is_finite() or eye.distance_to(look)<5:
+            fail("Invalid street position")
+            return
+        views.append([pose.name,eye,look,pose.fov])
     for tile in catalog.tiles:
         if not stops.has(tile.key): continue
         var mesh := load_glb(tile.far)
@@ -306,16 +324,18 @@ func setup_light() -> void:
     sun.light_color = Color("fff2db")
     sun.shadow_enabled = true
     sun.directional_shadow_max_distance = 950
-    var sea := MeshInstance3D.new()
     var plane := PlaneMesh.new()
-    plane.size = Vector2(4000,4000)
+    plane.size = Vector2(2000,2000)
     var material := StandardMaterial3D.new()
     material.albedo_color = Color("539da9")
     plane.material = material
-    sea.mesh = plane
-    sea.position = Vector3(-2000,-1.4,0)
-    sea.name = "IllustrativeSea"
-    add_child(sea)
+    for key in stops:
+        var cells: PackedStringArray = str(key).split("_")
+        var sea := MeshInstance3D.new()
+        sea.mesh = plane
+        sea.position = Vector3((int(cells[0])+.5)*2000,-1.4,(int(cells[1])+.5)*2000)
+        sea.name = "IllustrativeSea_"+str(key)
+        add_child(sea)
     camera.near = .24
     camera.far = 8000
     add_child(camera)
@@ -348,21 +368,21 @@ func setup_labels() -> void:
     credit.text = "© OpenStreetMap contributors · ODbL 1.0 · openstreetmap.org/copyright\nEstimated elevations · Copernicus GLO-30 · Full credits in scenes/credits.json"
 
 func choose(i: int) -> void:
-    view = posmod(i,VIEWS.size())
-    var start: Vector3 = VIEWS[view][1]
-    target = VIEWS[view][2]
+    view = posmod(i,views.size())
+    var start: Vector3 = views[view][1]
+    target = views[view][2]
     var delta := start-target
     distance = delta.length()
     pitch = asin(delta.y/distance)
     yaw = atan2(delta.x,delta.z)
-    camera.fov = VIEWS[view][3]
+    camera.fov = views[view][3]
     frame()
 
 func frame() -> void:
     var r := distance*cos(pitch)
     camera.position = target+Vector3(r*sin(yaw),distance*sin(pitch),r*cos(yaw))
     camera.look_at(target,Vector3.UP)
-    caption.text = "OPEN PTY   /   " + str(VIEWS[view][0]) + ("   ·   Overview" if overview_only else "") + "\n← →  View      Drag  Orbit      Right drag  Pan      Wheel  Zoom      Space  Detail"
+    caption.text = "OPEN PTY   /   " + str(views[view][0]) + ("   ·   Overview" if overview_only else "") + "\n← →  View      End  Streets      Drag  Orbit      Right drag  Pan      Wheel  Zoom      Space  Detail"
     refresh = true
 
 func install(id: String) -> void:
@@ -394,9 +414,9 @@ func update_detail() -> void:
     if refresh: install(first)
 
 func verify() -> void:
-    for i in VIEWS.size():
+    for i in views.size():
         choose(i)
-        if camera.position.distance_to(VIEWS[i][1])>.01:
+        if camera.position.distance_to(views[i][1])>.01:
             fail("Camera pose failed")
             return
     for id in coarse:
@@ -410,7 +430,7 @@ func verify() -> void:
     if not detail.is_empty() or coarse.values().any(func(n): return not n.visible):
         fail("Overview restore failed")
         return
-    print("Verified ",stops.size()," terrain blocks, ",coarse.size()," detail swaps and ",VIEWS.size()," camera poses")
+    print("Verified ",stops.size()," terrain blocks, ",coarse.size()," detail swaps and ",views.size()," camera poses")
     get_tree().quit(0)
 
 func _ready() -> void:
@@ -431,6 +451,7 @@ func _unhandled_input(event: InputEvent) -> void:
             KEY_LEFT: choose(view-1)
             KEY_RIGHT: choose(view+1)
             KEY_HOME: choose(0)
+            KEY_END: choose(VIEWS.size())
             KEY_SPACE:
                 overview_only = not overview_only
                 frame()
@@ -441,7 +462,9 @@ func _unhandled_input(event: InputEvent) -> void:
     elif event is InputEventMouseMotion:
         if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
             yaw -= event.relative.x*.005
-            pitch = clamp(pitch+event.relative.y*.005,-.18,1.45)
+            # Keep the full upward angle of the pavement views on first drag.
+            var low := -.14*PI if view>=VIEWS.size() else -.18
+            pitch = clamp(pitch+event.relative.y*.005,low,1.45)
             frame()
         elif event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
             var pan := Vector3(-event.relative.x,0,-event.relative.y).rotated(Vector3.UP,yaw)

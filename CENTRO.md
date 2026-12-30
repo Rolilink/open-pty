@@ -55,7 +55,8 @@ audit of one map snapshot and cannot certify every real building.
   vertices in centimetres relative to each building and retains its face
   order and materials. The 18 JSON files follow the existing 2 km tile
   grid. The web viewer only requests them with their owner tile.
-  Godot uses the same mesh batches within the four existing context blocks.
+  Godot uses the same mesh batches in the original four blocks and any
+  block that owns a registered neighborhood view.
   Keep the [credits](SOURCES.md) with exports. The other blocks can be
   opened directly in Blender after running the local build.
 

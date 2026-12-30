@@ -63,3 +63,9 @@ The initial detail classification is based on the type of asset. A detailed scen
 ## Rights and reuse
 
 Map geometry and coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Open PTY's original code and contributor declarations follow the [project terms](../GUIDE.md#coverage-and-attribution). Reference photos retain their individual terms and credits. The gallery uses unmodified Commons-hosted previews, with the author, source and license beside each image. Model weights and their licensing are separate from the licenses for the geometry, photographs, map data and code.
+
+## Link the three street views
+
+For each new [street model](../models/streets.json), add its OSM key to [the camera index](../models/street_views.json). Use the public name or a descriptive label if the survey has no name. The `above` value `C2-madison` selects the roof view and links it to `street-centro-madison` and `street-centro-madison-detail`.
+
+Keep those three positions in [the viewer](../src/main.js). Check the [Godot export](../examples/godot) and browser preview on the same revision. The contributor page reads the index at build time.

@@ -1,11 +1,11 @@
-# Open PTY · Calidonia in Godot 4
+# Open PTY · Panamá Centro in Godot 4
 
 In the Open PTY checkout, install the Node dependencies and Chrome, then run
 `npm run godot` from the repository root. Open the printed project path
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 211 cameras. Drag with the left
+Use the left and right arrow keys to visit the cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -53,13 +53,18 @@ Stops 158–175 visit [Avenida Balboa and Calles 42–43](https://github.com/Rol
 
 Stops 176–211 follow [eastern Avenida Balboa](https://github.com/Rolilink/open-pty/blob/main/AVENIDAS.md#eastern-avenida-balboa--checkpoint-48). The two buildings called Los Delfines are separate mapped footprints.
 
-The demonstration starts at Marañón and includes a 4 km square made of
-four 2 km blocks of terrain, roads and building outlines. Their
-edges are cuts through a larger city. It uses a flat illustrative sea and
-simpler materials than the web renderer. The sea surface is fixed at
-−1.4 m in model coordinates. The catalogue also carries other
-verified landmarks outside the four blocks. Their surrounding streets and
-terrain are available in the web map.
+Press **End** to reach the first neighborhood model. Each site has three
+views in order. Look down at the roof, move to street level and then
+inspect the façade. The export reads the same camera positions as the web
+links on the [contributor map](https://rolilink.github.io/open-pty/contributors/).
+The [street register](https://github.com/Rolilink/open-pty/blob/main/STREETS.md)
+explains the estimates and references.
+
+The demonstration starts at Marañón. It contains the four original
+two-kilometer blocks plus the blocks that own the street models. This
+sample has edges where the wider city continues in the web viewer.
+The sea is a flat plane at −1.4 m and the renderer uses simpler materials.
+The full catalog can include sites outside the demo boundary.
 
 All positions use metres with X east, Y up and Z south. Use the overview
 GLB as-is. When replacing a named node with its high-detail GLB, give

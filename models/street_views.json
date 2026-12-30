@@ -1,0 +1,194 @@
+{
+  "r16653463": {
+    "name": "Avenida Balboa · Galería oeste",
+    "above": "C1-balboaportal"
+  },
+  "w385314619": {
+    "name": "Innova Soft Latama",
+    "above": "C1-innova"
+  },
+  "w385314617": {
+    "name": "PH Bay Mall",
+    "above": "C1-baymall"
+  },
+  "w385314616": {
+    "name": "Sky Business Center",
+    "above": "C1-skybiz"
+  },
+  "w386406802": {
+    "name": "Marbella · Terraza comercial",
+    "above": "C1-balboavelo"
+  },
+  "w913235074": {
+    "name": "Edificio La Abeja",
+    "above": "C1-abeja"
+  },
+  "w385160877": {
+    "name": "Banco Nacional · Avenida Central",
+    "above": "H4-bancocentral"
+  },
+  "w1049492533": {
+    "name": "Balboa · Esquina de Avenida Central",
+    "above": "H4-esquinacentral"
+  },
+  "w386030128": {
+    "name": "Avenida Central · Galería angosta",
+    "above": "H4-centralgaleria"
+  },
+  "r18298959": {
+    "name": "Vendela Central",
+    "above": "H4-vendela"
+  },
+  "w1049492516": {
+    "name": "Balboa · Cinco niveles",
+    "above": "H4-balboacinco"
+  },
+  "w385158354": {
+    "name": "Textura Telas y Costura",
+    "above": "H4-textura"
+  },
+  "w385158357": {
+    "name": "Pantera",
+    "above": "H4-pantera"
+  },
+  "r18226470": {
+    "name": "Edificio Kodak",
+    "above": "H4-kodak"
+  },
+  "w385158361": {
+    "name": "Avenida Balboa · Apartamentos",
+    "above": "H4-centralapart"
+  },
+  "w385158364": {
+    "name": "Chichi",
+    "above": "H4-chichi"
+  },
+  "w385158367": {
+    "name": "Plaza La Central",
+    "above": "H4-plazacentral"
+  },
+  "w384093930": {
+    "name": "Plaza Lulu",
+    "above": "H4-plazalulu"
+  },
+  "w1050667713": {
+    "name": "Las Gemelas 1",
+    "above": "H4-gemelas"
+  },
+  "w385158350": {
+    "name": "Costa Sur",
+    "above": "H4-costasur"
+  },
+  "w383638699": {
+    "name": "Arti Muebles",
+    "above": "C2-artimuebles"
+  },
+  "w383638704": {
+    "name": "Justo Arosemena · Esquina de Calle 50",
+    "above": "C2-justocalle"
+  },
+  "w1315717693": {
+    "name": "Calle 50 · Edificio en L",
+    "above": "C2-cincuentapatio"
+  },
+  "w383639826": {
+    "name": "P.H. Koroni 23",
+    "above": "C2-koroni"
+  },
+  "w383639824": {
+    "name": "Calle 50 · Las dos alas",
+    "above": "C2-cincuentaalas"
+  },
+  "w383809412": {
+    "name": "Fundación Gabriel Lewis Galindo",
+    "above": "C2-galindo"
+  },
+  "w383809408": {
+    "name": "Edificio Pedrechi & Pedrechi",
+    "above": "C2-pedrechi"
+  },
+  "w384887909": {
+    "name": "Edificio Pacifico",
+    "above": "C2-pacificocalle"
+  },
+  "w383673784": {
+    "name": "Galería 50",
+    "above": "C2-galeriacincuenta"
+  },
+  "w383647797": {
+    "name": "Edificio Grupo Tova",
+    "above": "C2-grupotova"
+  },
+  "w383673788": {
+    "name": "Calle 50 · Esquina comercial",
+    "above": "C2-cincuentaesquina"
+  },
+  "w383673793": {
+    "name": "Calle 50 · Galería interior",
+    "above": "C2-cincuentainterior"
+  },
+  "w383673792": {
+    "name": "Calle 50 · Local con anexo",
+    "above": "C2-cincuentaanexo"
+  },
+  "w383679710": {
+    "name": "Madison 50",
+    "above": "C2-madison"
+  },
+  "w383673789": {
+    "name": "Banco Pichincha Panamá",
+    "above": "C2-pichincha"
+  },
+  "w227992362": {
+    "name": "Edificio Frontenac",
+    "above": "C2-frontenac"
+  },
+  "w1433563271": {
+    "name": "Casa de Materiales · Calle 50",
+    "above": "C2-materiales"
+  },
+  "w1286594653": {
+    "name": "Calle 50 · Templo",
+    "above": "C2-cincuentatemplo"
+  },
+  "w1319998977": {
+    "name": "Edificio MultiBank 50",
+    "above": "C2-multibank"
+  },
+  "w1328660444": {
+    "name": "Condominio Leda",
+    "above": "C2-leda"
+  },
+  "w1328660445": {
+    "name": "Calle 50 · Edificio norte",
+    "above": "C2-ledanorte"
+  },
+  "w1328660456": {
+    "name": "Calle 50 · Edificio sur",
+    "above": "C2-ledasur"
+  },
+  "w385888308": {
+    "name": "P.H. Oldy",
+    "above": "C2-oldy"
+  },
+  "w1317288363": {
+    "name": "Condominio Monitat",
+    "above": "C2-monitat"
+  },
+  "w342631432": {
+    "name": "Terraras del Mar",
+    "above": "C2-terraras"
+  },
+  "w342631460": {
+    "name": "Paitilla · Edificio de esquina",
+    "above": "C2-paitillaesquina"
+  },
+  "w1470028832": {
+    "name": "Paitilla · Edificio de cuatro pisos",
+    "above": "C2-paitillaorilla"
+  },
+  "w1488880363": {
+    "name": "P.H. Ocean 27",
+    "above": "C2-oceanveintisiete"
+  }
+}
