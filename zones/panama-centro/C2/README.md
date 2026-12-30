@@ -26,6 +26,8 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 ## Eastern Calle 50
 
+[MultiBank 50 on Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-multibank) · [Covered side drive](https://rolilink.github.io/open-pty/map/#street-centro-multibank-detail) · [Model notes](../../../STREETS.md#edificio-multibank-50) · [Six reference photos](https://rolilink.github.io/open-pty/contributors/#district/w1319998977)
+
 [Edificio MultiBank 50](https://rolilink.github.io/open-pty/map/#C2-multibank) · [Condominio Leda](https://rolilink.github.io/open-pty/map/#street-centro-leda) · [P.H. Oldy](https://rolilink.github.io/open-pty/map/#C2-oldy) · [Models and estimates](../../../STREETS.md#eastern-calle-50)
 
 ## Punta Paitilla

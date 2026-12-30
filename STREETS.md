@@ -265,3 +265,11 @@ Look up at the two projecting wall ends from the [side street](https://rolilink.
 ## F&F Tower on Calle 50
 
 [The tower](models/skyline/ffbella.md) takes over the 52-level parent in Bella Vista. The public [survey](https://rolilink.github.io/open-pty/contributors/survey.html#w383703904) still counts a single building. The original [tour stop](https://rolilink.github.io/open-pty/map/#w383703904) and the [new street approach](https://rolilink.github.io/open-pty/map/#street-centro-ffbella) share the same model.
+
+## Edificio MultiBank 50
+
+[From above](https://rolilink.github.io/open-pty/map/#C2-multibank) · [Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-multibank) · [Side drive](https://rolilink.github.io/open-pty/map/#street-centro-multibank-detail) · [Contributor card](https://rolilink.github.io/open-pty/contributors/#district/w1319998977)
+
+The [mapped building](https://www.openstreetmap.org/way/1319998977/history/1) has four levels. The [street profile](scripts/calle50_multibank.py) sets a 12.8 m illustrative height. The red beam across the front turns into a solid red volume at the side. An inset slot cuts into that wall. The glass spans the upper corner below the pale roof. A lower, separate white canopy marks the entrance.
+
+The [source register](evidence/streets/callecincuentaeste.json) separates six direct views from wider city references. The rear beyond the turn, the canopy depths and the glass divisions are estimates. The smaller business behind the bank has its own footprint. The five other sites in this block retain preliminary models.

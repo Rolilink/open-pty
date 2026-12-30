@@ -1,0 +1,30 @@
+{
+  "key": "calle-cincuenta-multibank",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "detailed",
+  "summary": "The MultiBank corner has a red double beam, a separate white canopy and a slot over the side drive. Six Mapillary views. Setbacks, heights and the hidden rear remain estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared the two projecting frames, glass return and sheltered drive against the six source views"
+    }
+  ],
+  "changes": {
+    "district/w1319998977": {
+      "before": "e9087620bec9a333ed29befd3e0b558581167f3607e872c2977d023e36a26ae6",
+      "after": "ac746a3ae6019661666fae7ae1158e58bf5de645a1bb1de1aee9198669c6b103"
+    }
+  }
+}
