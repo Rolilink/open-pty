@@ -13,6 +13,18 @@ The scene rises 159.00 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+The recessed end bays, colonnade and balustrade follow the adjoining
+frontage as a provisional design. The separate OSM outline and height are
+fixed. Matching arches, finish, balconies and entrance alignment on this
+particular building still need a clear second angle.
+
+Run `node scripts/facade_review.mjs vistamarina --bearing 59`.
+The [profile generator](hotel_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

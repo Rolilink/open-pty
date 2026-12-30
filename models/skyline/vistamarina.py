@@ -1,22 +1,11 @@
-"""Edificio Vista Marina · projected OSM footprint and original, editable detail."""
+"""Edificio Vista Marina · original geometric façade relief and masked portico."""
 # SPDX-License-Identifier: CC0-1.0
-from waterfront_kit import Waterfront
-
-
-def frontage(tower):
-    tower.street()
-    tower.arcade()
+from hotel_relief import Hotel
 
 
 def build():
-    tower = Waterfront(__file__)
-    tower.setup()
-    tower.structure()
-    tower.facade()
-    frontage(tower)
-    tower.plant()
-    tower.finish()
+    Hotel(__file__).build()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     build()

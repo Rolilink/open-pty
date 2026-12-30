@@ -13,6 +13,19 @@ The scene rises 159.00 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+The portico sets the lobby 2.16 m behind the footprint. The shaft has a 1.34
+m recessed end bay, paired windows and projecting balcony slabs with
+returns. The street evidence shows arches, a covered walk, brackets and a
+balustrade. Upper repetition, the rear wall, the recess depth and exact
+doorway positions remain estimates.
+
+Run `node scripts/facade_review.mjs meridien --bearing 59`.
+The [profile generator](hotel_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

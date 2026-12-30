@@ -67,6 +67,15 @@ roads below. Compare any alternative DTM against the pinned baseline
 only after clearing its exact version, licence and datum. Keep external
 terrain maps and films outside this repository.
 
+## Building depth and visual review
+
+For towers and landmarks, follow the [façade review](.agents/skills/map-open-pty/references/facade-review.md).
+Give modeling and visual workers the visible geometry, evidence limits
+and one testable change. Use an oblique comparison and a close-up for
+reported flatness. Preserve distinct tower profiles and real recesses
+through export. Treat generated context and individually reviewed models
+as separate stages.
+
 ## Neighborhood pull requests
 
 Before merging each neighborhood PR, attach views of its current models

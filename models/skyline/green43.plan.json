@@ -245,6 +245,14 @@
     "frontRiseM": 0.647,
     "widthM": 7.55,
     "depthM": 3.55,
-    "podiumLevels": 8
+    "podiumLevels": 8,
+    "facadeProfile": {
+      "type": "water-bands",
+      "projectionM": 1.22,
+      "bayM": 4.6,
+      "course": 3,
+      "glazingInsetM": 0.8,
+      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+    }
   }
 }

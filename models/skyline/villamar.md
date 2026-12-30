@@ -13,6 +13,17 @@ The scene rises 99.48 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+The stacked balconies step out every fifth storey. Look behind the rails
+toward the inner glazing. The slab sequence and concealed faces remain
+estimates.
+
+Run `node scripts/facade_review.mjs villamar --bearing 59`.
+The [profile generator](balboa_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

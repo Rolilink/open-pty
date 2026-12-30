@@ -13,6 +13,17 @@ The scene rises 137.59 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+Alternating groups of four loggias expose vertical returns. Look past the
+coloured edges to the recessed glazing and guards. The rhythm and concealed
+faces remain estimates.
+
+Run `node scripts/facade_review.mjs colores --bearing 59`.
+The [profile generator](balboa_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

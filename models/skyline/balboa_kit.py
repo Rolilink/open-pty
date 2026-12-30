@@ -108,6 +108,18 @@ class Tower:
             assert not shape.is_empty and shape.is_valid and self.lot.covers(shape)
             self.tiers.append((prev,n,shape))
             prev = n
+        if 'facadeProfile' in d and 'upperInsetM' not in d:
+            # Pull the glazing plane inward to fit real balcony slabs within
+            # the mapped exterior. Keep the ground contact and all step heights.
+            if len(self.tiers) == 1 and self.tall > self.podium:
+                shape = self.tiers[0][2]
+                self.tiers = [(0,self.podium,shape),(self.podium,self.tall,shape)]
+            for i,(start,end,shape) in enumerate(self.tiers):
+                if start and end > self.podium:
+                    amount = d['facadeProfile']['glazingInsetM']
+                    glass = shape.buffer(-amount,join_style='mitre').simplify(.014)
+                    if glass.is_valid and glass.area > .5*shape.area and self.lot.covers(glass):
+                        self.tiers[i] = (start,end,glass)
         focus = d['frontXZ']
         goal = Point(focus[0]-self.x,self.z-focus[1])
         choices = [e for e in edges(self.tiers[0][2]) if e.length > 6]
@@ -256,6 +268,10 @@ class Tower:
         for obj in (shade,glass,metal,balcony,spine,ground):
             if obj.faces:
                 obj.finish()
+
+        if 'facadeProfile' in self.d:
+            from balboa_relief import embellish
+            embellish(self)
 
     def street(self, bank=False):
         e = self.entrance

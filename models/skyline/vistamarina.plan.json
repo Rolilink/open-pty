@@ -193,7 +193,7 @@
     "shadow": "345260",
     "wall": "e7ad8e",
     "trim": "f3dfbe",
-    "estimates": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "estimates": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation. The covered walk, arched glazing, recessed end bays, balcony projection, rails, corbels and upper repetition are illustrative. End bays are inspired by the visible east elevation. The continuation onto Vista Marina is tentative.",
     "upperInsetM": 1.3,
     "frontXZ": [
       -627,
@@ -202,6 +202,9 @@
     "frontRiseM": 0.482,
     "widthM": 7.55,
     "depthM": 3.55,
-    "podiumLevels": 6
+    "podiumLevels": 6,
+    "revealM": 1.34,
+    "balconyM": 1.48,
+    "porticoM": 2.16
   }
 }

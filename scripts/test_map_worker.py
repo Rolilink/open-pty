@@ -76,6 +76,18 @@ class Worker(unittest.TestCase):
                     w.dispatch(self.args("evidence", only=ids))
             self.assertEqual(self.ask.call_count, 1)
 
+    def test_facade_briefs_include_physical_checks_without_calls(self):
+        frame = self.cache / "model.jpg"
+        frame.write_bytes(b"\xff\xd8\xfffixture")
+        model, _ = w.prepare(self.args("model"))
+        visual, _ = w.prepare(self.args("visual", image=[str(frame)]))
+        for detail in ("silhouette", "undersides", "returns", "estimated dimensions"):
+            self.assertIn(detail, model)
+        for detail in ("podium", "balcony projection", "window reveals", "corner returns",
+                       "painted bands", "untextured", "unseen sides"):
+            self.assertIn(detail, visual)
+        self.ask.assert_not_called()
+
     def test_visual_key_tracks_image_bytes(self):
         frame = self.cache / "test.png"
         a = self.args("visual", image=[str(frame)])
