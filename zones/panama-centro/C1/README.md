@@ -26,6 +26,10 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [Hotel Las Américas Golden Tower Panamá](https://rolilink.github.io/open-pty/map/#C1-goldentower) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-goldentower) · [Detail](https://rolilink.github.io/open-pty/map/#street-centro-goldentower-detail) · [Model and estimates](../../../models/skyline/goldentower.md)
 
+[Plaza Paitilla](https://rolilink.github.io/open-pty/map/#C1-plazapaitilla) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla) · [Detail](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla-detail) · [Model and estimates](../../../models/skyline/plazapaitilla.md)
+
+[Plaza Paitilla · edificio norte](https://rolilink.github.io/open-pty/map/#C1-paitillanorte) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-paitillanorte) · [Detail](https://rolilink.github.io/open-pty/map/#street-centro-paitillanorte-detail) · [Model and estimates](../../../models/skyline/paitillanorte.md)
+
 [PH Bahía Balboa](https://rolilink.github.io/open-pty/map/#C1-bahiabalboa) · [From the viaduct](https://rolilink.github.io/open-pty/map/#C1-bahia-elevado) · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)
 
 [Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)

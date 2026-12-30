@@ -247,3 +247,7 @@ In the [Godot 4 project](examples/godot), press **End** to jump to the street bu
 ## Via Italia and Avenida Balboa
 
 [Golden Tower](https://rolilink.github.io/open-pty/map/#C1-goldentower) curves toward the junction. The upper surface changes depth across a diagonal seam. Compare [the entrance](https://rolilink.github.io/open-pty/map/#street-centro-goldentower-detail) with the [street views and author record](https://rolilink.github.io/open-pty/contributors/#scene/goldentower). This hotel and Decapolis have separate footprints. Both remain outside confirmed floor totals.
+
+## Plaza Paitilla
+
+Look up at the two projecting wall ends from the [side street](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla). The second stack is farther east. Follow the [inclined walkway](https://rolilink.github.io/open-pty/map/#street-centro-plazapaitilla-detail) north to the four rows of vents above the [recessed drive](https://rolilink.github.io/open-pty/map/#street-centro-paitillanorte-detail). The [plaza](models/skyline/plazapaitilla.md) and [glass building](models/skyline/paitillanorte.md) load independently. All heights are estimates.

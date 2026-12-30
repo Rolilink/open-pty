@@ -1,0 +1,34 @@
+{
+  "key": "balboa-plaza-paitilla",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Two plaza stacks, raised shops and a separate glass building with four vent courses. Seventeen Mapillary views. Heights, levels, ramps and roofs are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Photo review of the arcade, wall ends, balconies and open drive"
+    }
+  ],
+  "changes": {
+    "scene/paitillanorte": {
+      "before": null,
+      "after": "71b13cb0267277a9b7c7788974b24f93662e5ea684910536c461e4dbcd9311ba"
+    },
+    "scene/plazapaitilla": {
+      "before": null,
+      "after": "21c8773119d44ac9265c3e338147915a78c3fb33b76d06577c1e88840c8f4486"
+    }
+  }
+}

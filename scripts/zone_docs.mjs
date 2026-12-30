@@ -55,6 +55,8 @@ for(const z of zones){
         '[Marbella shops from above]('+view('C1-baymall')+') · [Arcade at street level]('+view('street-centro-baymall')+') · [Street survey](../../../STREETS.md)','',
         '[Decapolis Hotel Panama City]('+view('C1-decapolis')+') · [Street view]('+view('street-centro-decapolis')+') · [Detail]('+view('street-centro-decapolis-detail')+') · [Model and estimates](../../../models/skyline/decapolis.md)','',
         '[Hotel Las Américas Golden Tower Panamá]('+view('C1-goldentower')+') · [Street view]('+view('street-centro-goldentower')+') · [Detail]('+view('street-centro-goldentower-detail')+') · [Model and estimates](../../../models/skyline/goldentower.md)','',
+        '[Plaza Paitilla]('+view('C1-plazapaitilla')+') · [Street view]('+view('street-centro-plazapaitilla')+') · [Detail]('+view('street-centro-plazapaitilla-detail')+') · [Model and estimates](../../../models/skyline/plazapaitilla.md)','',
+        '[Plaza Paitilla · edificio norte]('+view('C1-paitillanorte')+') · [Street view]('+view('street-centro-paitillanorte')+') · [Detail]('+view('street-centro-paitillanorte-detail')+') · [Model and estimates](../../../models/skyline/paitillanorte.md)','',
         '[PH Bahía Balboa]('+view('C1-bahiabalboa')+') · [From the viaduct]('+view('C1-bahia-elevado')+') · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
       ]:[]),
