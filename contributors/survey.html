@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07364b">
+  <meta name="description" content="Find buildings that still need open evidence on Avenida Balboa, Calle 50, Punta Paitilla and Ocean Reef.">
+  <title>Street survey · Open PTY</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./credits.css">
+  <script type="module" src="./survey.js"></script>
+</head>
+<body class="survey">
+<a href="#filters" class="skip">Skip to the map filters</a>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="40" height="40">Open PTY</a>
+  <h1>Street survey</h1>
+  <nav aria-label="Project">
+    <a href="./">Contributor map</a>
+    <a href="../map/#sky-balboa">Explore in 3D</a>
+    <a href="https://github.com/Rolilink/open-pty/tree/main/credits">How to contribute</a>
+  </nav>
+</header>
+<main>
+  <div class="surveylinks"><a href="./">Contributor map</a><a href="https://github.com/Rolilink/open-pty/blob/main/STREETS.md">Survey guide</a></div>
+  <form id="filters" role="search" aria-label="Find a survey site">
+    <label class="query">Find a site
+      <input id="query" type="search" placeholder="Name or OSM ID" autocomplete="off">
+    </label>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="options">Filters</button>
+    <div id="options">
+      <label>Study area<select id="zone">
+        <option value="">All areas</option>
+        <option value="Balboa">Avenida Balboa</option>
+        <option>Calle 50</option>
+        <option value="Paitilla">Punta Paitilla</option>
+        <option>Isla Oeste</option>
+        <option>Isla Este</option>
+      </select></label>
+      <label>Floor count<select id="floors">
+        <option value="">All sites</option>
+        <option value="unknown">Unknown</option>
+        <option value="known">3 or more</option>
+        <option value="below">1 or 2</option>
+      </select></label>
+      <label>Model record<select id="owner">
+        <option value="">Any status</option>
+        <option value="no">No model linked</option>
+        <option value="yes">Model linked</option>
+        <option value="quick">Quick</option>
+        <option value="detailed">Detailed</option>
+      </select></label>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+  <section class="workspace" aria-label="Street survey by location">
+    <div class="left">
+      <div id="surface">
+        <canvas id="map" tabindex="0" aria-label="Panama City street survey. Drag to pan, use plus or minus to zoom, or choose a result below." aria-describedby="keyboard"></canvas>
+        <div class="locations">
+          <button id="city" type="button">Centro</button>
+          <button id="all" type="button">Whole study</button>
+          <button id="fit" type="button">Fit</button>
+        </div>
+        <div class="zoom">
+          <button id="in" type="button" aria-label="Zoom in">+</button>
+          <button id="out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <div class="key"><span><i></i>3+ floors</span><span><i></i>Unknown</span><span><i></i>1–2</span></div>
+        <div class="credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</div>
+        <div id="tip" hidden></div>
+        <p id="status" role="status">Drawing the coast…</p>
+      </div>
+      <div class="browse">
+        <output id="count" for="query zone floors owner"></output>
+        <select id="results" aria-label="Choose a result"></select>
+        <button type="button" id="prev" aria-label="Previous result">‹</button>
+        <button type="button" id="next" aria-label="Next result">›</button>
+      </div>
+    </div>
+    <aside id="card" tabindex="-1" aria-label="Selected site"></aside>
+  </section>
+  <details id="legend">
+    <summary>What does the survey cover?</summary>
+    <p>Each site is one OpenStreetMap building in the pinned street survey. Areas overlap, so a site can appear in two area filters but counts once across the study. The street corridors include buildings within 30 metres of the road and buildings with an address on the road up to 150 metres away.</p>
+    <p>The highest mapped floor count on the parent or its associated parts determines eligibility. An estimated height, photo or existing 3D model cannot establish a mapped floor count. Numbered circles group nearby sites. Zoom in for individual outlines and select a marker or a result.</p>
+    <p id="keyboard">Use the arrow keys to pan the map and plus or minus to zoom. Every building is reachable through the result list.</p>
+    <p><a href="./survey.json">Download the survey</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/STREETS.md">Method and study edges</a> · <a href="../#credits">Project credits</a></p>
+  </details>
+</main>
+<noscript>Enable JavaScript for the map or <a href="./survey.json">read the survey data</a>.</noscript>
+</body>
+</html>
