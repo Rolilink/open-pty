@@ -36,7 +36,7 @@ function details(card,m){
   field(dl,'Survey version',link(source+'/history','v'+m.version))
   if(m.owner){
     field(dl,'Linked model',m.modelName)
-    field(dl,'Model detail',m.detail==='detailed'?'Detailed':'Quick')
+    field(dl,'Model detail',m.frontage?'Quick · Partial frontage':m.detail==='detailed'?'Detailed':'Quick')
     field(dl,'Last edit by',m.by)
   }else field(dl,'Linked model','None recorded')
   const actions=el('div',null,'actions')
@@ -67,7 +67,7 @@ async function start(){
     s.state=s.levels===null?'unknown':s.levels<minimum?'below':'known'
     s.symbol={known:true,below:'diamond',unknown:false}[s.state]
     s.color={known:'#006978',below:'#606f83',unknown:'#ac511d'}[s.state]
-    s.name=s.name||'Building '+s.id
+    s.name=s.name||s.modelName||'Building '+s.id
     s.terms=clean([s.id,s.name,s.modelName||'',...s.areas.map(label)].join(' '))
   }
   const lookup=new Map(sites.map(m=>[m.id,m]))

@@ -45,6 +45,26 @@ export function inventory(){
       }
     }
   }
+  // This podium already has geometry in the shared block. Its dedicated
+  // Blender treatment, exact footprint and evidence now have one record.
+  const file='models/frontages/hilton'
+  const plan=read(file+'.json')
+  const {ref,version,tile,register,name,note,frames,original}=plan
+  const source=file+'.blend'
+  const study=read('models/streets.json').survey[ref]
+  assert.equal(study.version,version,ref+' survey version')
+  assert.equal(plan.outline,'https://www.openstreetmap.org/way/'+ref.slice(1)+'/history/'+version)
+  assert.equal(plan.point,'https://www.openstreetmap.org/node/8243944690')
+  const [x,z]=study.center
+  const outline=read('public/city/'+tile+'.json').buildings.find(b=>b[0]===ref)
+  const extra=read('public/frontages/hilton.json')
+  assert(outline&&extra.ref===ref&&extra.groups.length)
+  const cited=read(register)
+  const photos=frames.map(hash=>cited.find(r=>r.sha1===hash))
+  assert(photos.length>=2&&photos.every(r=>r?.verified)&&new Set(frames).size===photos.length)
+  add('district/'+ref,{kind:'district',name,source,x,z,ref,register,note,district:'Balboa',
+    detail:'quick',frontage:true,frames,original},
+    [outline,plan,extra,cited,...[source,file+'.py',file+'.glb','src/balboa_frontage.js'].map(f=>readFileSync(f))])
   for(const m of read('models/native.json')){
     if(m.native in held || m.generator in held) continue
     const root=m.native.slice(0,-6)

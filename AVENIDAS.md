@@ -691,3 +691,11 @@ The corner of the bank has its own vertical frame. The gold bay sits between two
 [Credits, photographs and model history](https://rolilink.github.io/open-pty/contributors/#scene/bicsa68) · [Street view](https://rolilink.github.io/open-pty/map/#street-bicsa68) · [Upper wings](https://rolilink.github.io/open-pty/map/#C1-bicsa68)
 
 Astra’s first comparison found the entrance too generic and the hotel transition difficult to see. I recessed the side glazing, gave the gold wall a shaded return and added the splayed corner supports, their connecting beam and recessed palm beds. The second comparison prompted a solid support tied into the pier, a deeper side wall and additional bronze courses near the crown. The wider camera includes the adjoining hotel. The doorway is partly hidden in the references, so its treatment is illustrative.
+
+## Hilton Panama · Partial frontage
+
+[Above the block](https://rolilink.github.io/open-pty/map/#C1-hilton) · [Street level](https://rolilink.github.io/open-pty/map/#street-centro-hilton) · [Entrance](https://rolilink.github.io/open-pty/map/#street-centro-hilton-detail) · [Photographs and credits](https://rolilink.github.io/open-pty/contributors/#district/w1221217345)
+
+From east to west the frontage runs from BICSA past the Hilton entrance to Waters, YOO and the shared Princesa and Condesa base. The [survey](https://rolilink.github.io/open-pty/contributors/survey.html#w1221217345) has no floor count for the hotel footprint. The podium height of about 40 m, planting and canopy dimensions are illustrative. This is a partial entrance and podium study. It does not add an independent high-rise to the count.
+
+Rebuild with Blender’s Python environment using `python models/frontages/hilton.py`. The script reopens the editable Blender model, exports the local-coordinate GLB and writes the grouped centimetre geometry to `public/frontages/hilton.json`. Only the surrounding tile requests it. Godot receives the same geometry through the context export and the same three visits via the End key.

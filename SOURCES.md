@@ -1414,3 +1414,9 @@ OpenStreetMap supplies the island outlines and the name, five levels and separat
 [Source file and image revisions](models/skyline/bicsa68.sources.json) · [Observation notes](models/skyline/bicsa68.md)
 
 Street observations © edward via Mapillary and Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Skyline observations © Dronepicr [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), RB Photo [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and Makelelecba [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) via Wikimedia Commons. The street sequence covers the westbound approach through the junction to the Hilton. Only visual observations guided the reconstruction. No photographs, text or textures were copied into the model. The 68 levels and the site boundary are credited to [OpenStreetMap contributors](https://www.openstreetmap.org/way/387006639/history/5) under ODbL 1.0.
+
+## Hilton Panama · Entrance at the Balboa waterfront
+
+[Source register](models/frontages/hilton.sources.json) · [Original block](https://github.com/Rolilink/open-pty/pull/62) · [Current study](models/frontages/hilton.json)
+
+The [hotel point](https://www.openstreetmap.org/node/8243944690) and [version 2 outline](https://www.openstreetmap.org/way/1221217345/history/2) come from the pinned extract © OpenStreetMap contributors, ODbL 1.0. Four street photographs by edward from Mapillary via Wikimedia Commons carry [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The bay view by Dronepicr via Wikimedia Commons carries [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Source revisions, terms and the observations used for each image are in the register. The model contains no photo textures, advertising or lettering. Only the podium’s frontage was studied.

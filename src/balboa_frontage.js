@@ -144,7 +144,7 @@ function gardens(site,elevation){
   }
 }
 
-export function waterfront(blocks,site,rings,elevation,low,high){
+export function waterfront(blocks,site,rings,elevation,low,high,frontage){
   const base=(low+high)/2
   gardens(site,elevation)
   const height=39.6
@@ -155,37 +155,32 @@ export function waterfront(blocks,site,rings,elevation,low,high){
   }
   // Estimated street treatment anchored to the mapped frontage. See the
   // registered westbound Mapillary series and bay views in waters.sources.json.
-  shell(.076,low-base-1,5.3,0x26373e)
-  shell(.035,5.3,height,0x393f46)
+  shell(.16,low-base-1,5.3,0x26373e)
+  shell(.061,5.3,33.55,0x393f46)
+  shell(.124,33.55,height,0x26373e)
   for(let j=0;j<8;j++)shell(.002,5+j*3.55,5.35+j*3.55,0xd8d8d4)
   shell(.002,32.9,33.7,0xd8d9da)
   shell(.002,39.1,height+.1,0xe3e1da)
-  const [[x,z],[u,v]]=rings[0]
-  const w=Math.hypot(u-x,v-z),dx=(u-x)/w,dz=(v-z)/w
-  const place=(s,d)=>[x+s*dx+d*dz,z+s*dz-d*dx]
-  const course=(a,b,front,back,lo,hi,color)=>{
-    const p=[place(a,front),place(b,front),place(b,back),place(a,back)]
-    blocks.tint(color)
-    blocks.polygon([p],base+hi,base+lo)
-    if(lo>0)blocks.quad(...p.reverse().map(([x,z])=>[x,base+lo,z]))
-  }
-  for(let i=0;i<6;i++){
-    const c=(.025+.19*i)*w
-    course(c-.29,c+.29,.14,1.41,33.46,39.19,0xe5e5df)
-  }
-  // Gold glazing above the dark lower bands, recessed behind pale edges.
-  for(let j=0;j<4;j++){
-    const y=19.2+3.55*j
-    course(.41,w-.41,.46,1.26,y+.64,y+3.42,0xb69554)
-    for(let i=1;i<11;i++){
-      const t=i*w/11
-      course(t-.04,t+.04,.41,.59,y+.62,y+3.42,0x6c604d)
+  // Only the containing tile requests the Blender detail. Vertex triples
+  // are centimetres along the frontage, inward, and above its fitted datum.
+  if(frontage){
+    if(frontage.ref!==hotel)throw Error('Unexpected podium mesh')
+    const [[x,z],[u,v]]=rings[0]
+    const w=Math.hypot(u-x,v-z),dx=(u-x)/w,dz=(v-z)/w
+    const first=blocks.position.length/3
+    for(const [tint,vertices,indices] of frontage.groups){
+      blocks.tint(tint)
+      const points=[]
+      for(let i=0;i<vertices.length;i+=3){
+        const s=vertices[i]/100,d=vertices[i+1]/100
+        points.push([x+s*dx+d*dz,base+vertices[i+2]/100,z+s*dz-d*dx])
+      }
+      for(let j=0;j<indices.length;j+=3)
+        blocks.triangle(points[indices[j]],points[indices[j+1]],points[indices[j+2]])
     }
+    // The component has its own glazing and panels. Suppress synthetic windows.
+    blocks.plain.push([first,blocks.position.length/3-first])
   }
-  course(.24,w-.28,.002,1.16,5.27,6.49,0xd3d6d8)
-  course(2.16,w-2.36,.16,2.25,4.32,5.14,0x393a40)
-  course(2.06,w-2.23,.04,2.18,4.93,5.11,0xd3b870)
-  for(const s of [1.4,w-1.54])course(s-.5,s+.5,.24,2.15,-.39,5.28,0xd8d9da)
   // Infill is separate from all five mapped shapes. Recess each connection
   // behind the access drives. Its depth and height are illustrative.
   for(const [i,[a,b,z]] of frontageStops.entries()){
@@ -208,6 +203,6 @@ export function waterfront(blocks,site,rings,elevation,low,high){
     fill(a,b,.295,cap,cap+.28,0xbfc2bc)
   }
   while(blocks.bases.length<blocks.position.length/3)blocks.bases.push(base)
-  blocks.records.push({ref:hotel,end:blocks.position.length/9,h:height+.1,source:'type',
+  blocks.records.push({ref:hotel,end:blocks.position.length/9,h:frontage?39.99:height+.1,source:'type',
     name:'Hilton Panama',hotelPoint:'n8243944690'})
 }

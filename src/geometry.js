@@ -343,7 +343,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       high=Math.max(y,high)
     }
     if(ref===hotel){
-      waterfront(blocks,site,rings,elevation,low,high)
+      waterfront(blocks,site,rings,elevation,low,high,data.hotelFrontage)
       continue
     }
     if(ref==='w913228418') {

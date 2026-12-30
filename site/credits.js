@@ -109,7 +109,7 @@ function inspect(m,{photos,edits}){
     return
   }
   const edit=edits[m.edits[0]]
-  const category=m.kind==='tile'?'Survey tile':m.kind==='district'?'District building':m.landscape?'Landscape':'Blender scene'
+  const category=m.frontage?'Partial frontage':m.kind==='tile'?'Survey tile':m.kind==='district'?'District building':m.landscape?'Landscape':'Blender scene'
   const tier=node('div','profile '+m.detail)
   tier.append(node('i'),(m.detail==='quick'?'Quick':'Detailed')+' · '+category)
   const actions=node('div','actions')
@@ -117,6 +117,7 @@ function inspect(m,{photos,edits}){
     const labels=['From above','Street level','Façade detail']
     m.views.forEach((id,index)=>actions.append(anchor('../map/#'+id,labels[index])))
   }else if(m.camera)actions.append(anchor('../map/#'+m.camera,'View in 3D'))
+  if(m.frontage)actions.append(anchor('./survey.html#'+m.ref,'Street survey'),proof(edits[m.edits.at(-1)]))
   actions.append(proof(edit),anchor(file(m.register||m.asset),m.register?'Sources':'Map data'))
   const point=(8.97-m.z/110601).toFixed(5)+'° N, '+(79.52-m.x/109967).toFixed(5)+'° W'
   const coordinates=node('p','meta',point)

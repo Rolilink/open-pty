@@ -348,3 +348,9 @@ Check where the street changes character. Trace the panels, changes of use, part
 The first BICSA pass made the gold and blue panels easy to spot but lost the dark edge beside the gold and the change to horizontal parking courses. Keep a dedicated oblique camera showing both façades. If palms or cars hide an entrance, mark the threshold, finishes and planting as estimates. Inset planters and check the outermost leaf against the lot at each detail level.
 
 Compare the [BICSA references](../../../../models/skyline/bicsa68.sources.json) with the [bank and hotel](../../../../models/skyline/bicsa68.md). Check the actual mesh from the same approach at near, middle and far distances. Measure depths in the triangles when color alone could hide a flat wall.
+
+## When a street model covers only the entrance
+
+Use the [Hilton podium](../../../../models/frontages/hilton.json) as an example. The open photographs establish the lower façade, while the hotel point identifies a location. Neither gives an authoritative floor count. Leave the parent in **Unknown floors** and link its existing credit under **Quick · Partial frontage**. Include the original block change in history. Avoid placing a second building on the lot.
+
+Compare the thickness of bright slab edges, dark panels and metal bands from across the street. Then check the return and depth of the shaded canopy at a walking angle. Inspect the final material in the viewer. Procedural windows can change a baked panel’s color. Verify the roofline in a wider shot and keep entrances hidden by palms or vehicles labeled as estimates. Test the 3D pick, its contributor record, photographs, survey link and original PR on the published build.

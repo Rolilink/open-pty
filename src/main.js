@@ -656,7 +656,10 @@ const avenueViews=[
   ['street-yoo','YOO Panamá · Desde la calle',-376.98,-672.65,35.16,27,-15],
   ['street-yoo-detail','YOO Panamá · Pórtico',-379.14,-676.84,13.76,2,-17.25],
   ['street-centro-infante-detail','Hospital del Niño · Vallado de obra',-1186.25,-27.38,26.9,72,-10.9],
-  ['street-centro-outlets-detail','Megapolis Outlets · Aletas y celosía',275,-641,23,26,-21.3]
+  ['street-centro-outlets-detail','Megapolis Outlets · Aletas y celosía',275,-641,23,26,-21.3],
+  ['C1-hilton','Hilton Panama · Fachada estimada',-303,-674,96,-4,26,24],
+  ['street-centro-hilton','Hilton Panama · Avenida Balboa',-303.1,-661.55,42,-3,-19.8],
+  ['street-centro-hilton-detail','Hilton Panama · Marquesina',-303.1,-661.55,15.6,-22,-7.2]
 ]
 const pacoraViews=[
   ['E4-pacora','Panamericana · Río Pacora',26678.3,-14565.6,176,17,29,12],
@@ -830,7 +833,9 @@ function updateTiles() {
     const key=t.x+'_'+t.z
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
     const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
-    Promise.all([load(t.file),wood,districtTile(key,resource)]).then(([data,trees,centro])=>{
+    const hotel=key==='-1_-1'?resource('frontages/hilton.json'):null
+    Promise.all([load(t.file),wood,districtTile(key,resource),hotel]).then(([data,trees,centro,facade])=>{
+      if(facade)data.hotelFrontage=facade
       if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return
       data.lakeOutlet=key==='-5_-2'
@@ -857,6 +862,7 @@ function updateTiles() {
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
       for(const m of meshes) {
         m.geometry.computeBoundingBox()
+        if(m.userData.records?.length)m.userData.surveyTile='tile/'+key
         m.userData.detailBounds=m.geometry.boundingBox
         m.visible=!streetView || m.userData.detailBounds.distanceToPoint(target)<1600/streetView
       }
@@ -1289,7 +1295,7 @@ function draw(now) {
 }
 requestAnimationFrame(draw)
 
-function details(title,body,links=[],record) {
+function details(title,body,links=[],record,refs=[]) {
   const el = $('#details')
   el.replaceChildren()
   const heading = document.createElement('h2')
@@ -1304,8 +1310,20 @@ function details(title,body,links=[],record) {
   if(record&&index){
     const a=document.createElement('a')
     a.href=index.content+'#'+record
-    a.textContent='Contributor and references'
+    a.textContent=record.startsWith('tile/')?'Base survey credits':'Contributor and references'
     el.append(a,document.createElement('br'))
+  }
+  // This small, generated index avoids downloading the entire ledger
+  // in the progressive 3D viewer. Other builds omit these web links.
+  if(index&&refs.length){
+    const known=new Set(document.querySelector('meta[name="open-pty-study"]')?.content.split(' ')||[])
+    for(const ref of new Set(refs)){
+      if(!known.has(ref))continue
+      const a=document.createElement('a')
+      a.href=index.content+'survey.html#'+ref
+      a.textContent='Street survey · '+ref
+      el.append(a,document.createElement('br'))
+    }
   }
   links.forEach((url,i)=>{
     const a = document.createElement('a')
@@ -1362,7 +1380,7 @@ canvas.addEventListener('click',e=>{
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     const dimension=m.roofM!=null ? m.roofM+' m roof · OSM height tag' : height+' m · '+m.heightBasis
     return details(m.name,[dimension,'Blender landmark · '+(m.modelNote??'Estimated details'),
-      m.replaces[0] || m.featureRef || m.name],m.sources,'scene/'+m.id)
+      m.replaces[0] || m.featureRef || m.name],m.sources,'scene/'+m.id,m.replaces)
   }
   const deck=item?.decks?.find(r=>r.first<=hit.faceIndex && r.end>hit.faceIndex)
   if(deck)return details(deck.name || 'Mapped footway',[
@@ -1376,7 +1394,8 @@ canvas.addEventListener('click',e=>{
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type','visual estimate':'Visual estimate from open photos · floor count unknown'}
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
   const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
-  if(b.hotelPoint) lines.splice(1,1,'Hilton Panama · n8243944690 · estimated frontage and height')
+  if(b.hotelPoint) lines.splice(1,1,'Hilton Panama · n8243944690 · estimated frontage and height',
+    'Partial model · entrance and podium only · floor count unknown')
   if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
   if(b.centro){
     lines.push('Generated Blender mesh · estimated finishes')
@@ -1388,6 +1407,7 @@ canvas.addEventListener('click',e=>{
   }
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
   const name=b.name||tour.find(([id])=>refs.includes(id))?.[1]
-  details((name?name+' · ':'')+b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)),
-    b.centro?'district/'+(b.parent||b.ref):undefined)
+  const height=b.hotelPoint?'≈'+Math.round(b.h):b.h
+  details((name?name+' · ':'')+height+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)),
+    b.centro||b.hotelPoint?'district/'+(b.parent||b.ref):item.surveyTile,refs)
 })
