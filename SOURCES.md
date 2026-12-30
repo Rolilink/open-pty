@@ -1402,3 +1402,9 @@ Ayaita, Lucas Martínez Farra… and James Castle via Wikimedia Commons, CC BY-S
 [Four licensed views of Punta Paitilla](evidence/streets/paitillapunta.json) provide context for its shoreline, apartment blocks and balcony shadows. None establishes individual entrances or exact wall dimensions. OpenStreetMap supplies the floor counts and outlines.
 
 Mariordo (Mario Roberto Duran Ortiz), three photographs via Wikimedia Commons, CC BY-SA 3.0. Guillaume Baviere from Uppsala, Sweden, one photograph via Wikimedia Commons, CC BY-SA 2.0. The register keeps the creator names and original version links for each file.
+
+## Ocean Reef
+
+[The two registered views](evidence/streets/oceanveintisiete.json) provide island and coastal context. Ruud Kuijer’s photograph of the Ocean Reef roundabout is available via Wikimedia Commons under CC BY-SA 4.0. The city panorama is by Lucas Martínez Farra… via Wikimedia Commons under CC BY-SA 3.0. The model contains no image textures or copy of the sculpture.
+
+OpenStreetMap supplies the island outlines and the name, five levels and separate footprint of P.H. Ocean 27. Its external detailing is approximate.

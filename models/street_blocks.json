@@ -122,5 +122,13 @@
       "w1470028832"
     ],
     "evidence": "evidence/streets/paitillapunta.json"
+  },
+  "oceanveintisiete": {
+    "issue": 19,
+    "region": "Isla Este",
+    "sites": [
+      "w1488880363"
+    ],
+    "evidence": "evidence/streets/oceanveintisiete.json"
   }
 }

@@ -264,3 +264,27 @@ test('the irregular waterfront and narrow end of Terraras have recessed returns 
     assert.equal(polygon.get(ref)[0].length-1,n)
   }
 })
+
+test('Ocean 27 has five levels within its mapped island site',()=>{
+  checkRow(blocks.oceanveintisiete,["oceanveintisiete"],[5],'C2')
+})
+
+test('Ocean 27 crosses the 2 km tile seam without splitting or duplicating its roof',()=>{
+  const ref='w1488880363'
+  const m=models[ref]
+  assert.equal(sites[ref].tile,'0_0')
+  assert.equal(tiles.filter(key=>Object.hasOwn(read('public/streets/'+key+'.json'),ref)).length,1)
+  const x=m.vertices.map(([u])=>m.center[0]+u/100)
+  assert.ok(Math.min(...x)<1976&&Math.max(...x)>2008)
+  const top=highest(ref)
+  for(const [x,z] of [[1980,400],[2004,397]])assert.ok(Math.abs(top(x,z)-15.76)<.02)
+  const cap=m.faces.filter(([slot,...v])=>slot===3 && v.every(i=>m.vertices[i][2]===1600))
+  assert.ok(cap.length>=18,'coping follows both ends of all nine edges')
+  assert.equal(Math.max(...m.vertices.map(p=>p[2])),1600)
+})
+
+test('Ocean 27 continues the recesses around the short northern and eastern returns',()=>{
+  const model=models.w1488880363
+  const bays=model.faces.filter(([material])=>material===5)
+  assert.equal(bays.length,polygon.get('w1488880363')[0].length-1)
+})

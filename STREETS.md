@@ -217,3 +217,13 @@ Check the bank’s return and the sides of the narrow five-storey block opposite
 These three small buildings sit near the southern tip of the study area. Maresias and Crillón rise behind the group. The two apartment buildings have three mapped levels each. The larger, irregular outline beside them has four. The label “Terraras del Mar” follows the spelling in the pinned OpenStreetMap extract. A future contributor can check it against an openly licensed photo of the entrance.
 
 All 23 sites with confirmed counts of three or more floors in the Paitilla study area have models. Another 204 footprints need floor counts. The study boundary is approximate. [The four views](evidence/streets/paitillapunta.json) establish neighborhood scale only. Balcony depths, entrances and exterior colors are estimates.
+
+## Ocean Reef
+
+[P.H. Ocean 27 from above](https://rolilink.github.io/open-pty/map/#C2-oceanveintisiete) · [Street level](https://rolilink.github.io/open-pty/map/#street-centro-oceanveintisiete) · [Façade](https://rolilink.github.io/open-pty/map/#street-centro-oceanveintisiete-detail)
+
+The five floors of [P.H. Ocean 27](https://www.openstreetmap.org/way/1488880363) occupy the tip of Isla Este. The model follows the irregular shoreline footprint across the tile boundary. The street-facing grid, balcony rails, recessed openings and roof finish are estimates. The estimated rim reaches 16 m above grade. The roof deck sits 24 cm below it.
+
+[Two photographs](evidence/streets/oceanveintisiete.json) show the island setting and the city beyond. The image of the island roundabout includes a nearby residential building but does not conclusively identify Ocean 27. The sculpture in that image is outside this model.
+
+The two confirmed sites above two floors on Isla Este now have models. Nineteen other footprints lack counts there. Isla Oeste has 13 footprints without counts and no confirmed sites above two floors in this extract. Each island still needs a survey of actual building heights.

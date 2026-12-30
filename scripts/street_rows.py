@@ -16,6 +16,7 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w1488880363':('island',3.5,0xe9e4d9,[(1979,412),(1992,410),(1975,382),(2009,400),(1985,382)]),
     'w342631432':('porch',3.2,0xecdbcc,[(315,-47),(335,-53),(308,-60),(311,-69),(327,-22),(325,-39),(342,-35),(320,-77)]),
     'w342631460':('stack',3.68,0xd5c1ac,[(354,-79),(339,-94),(324,-78),(339,-64)]),
     'w1470028832':('gallery',4.3,0xe4e3d6,[(299,8),(280,-62),(255,-40),(310,-15),(259,-33),(311,-24)]),
@@ -134,7 +135,8 @@ class Row:
         """A shallow loggia for a narrow, angled face on the bay."""
         left=min(.63,self.length*.145)
         right=self.length-left
-        depth=self.fit(lot,left-.05,.72)-.05
+        wanted=1.02 if self.m.ref=='w1488880363' else .72
+        depth=self.fit(lot,left-.05,wanted)-.05
         if depth<.36:
             return False
         self.quad(0,left,0,top,0,FACE)
@@ -163,6 +165,46 @@ class Row:
                 t=left+width*j/count
                 self.sill(t-.052,t+.052,foot+.01,head-.232,depth-.156,depth+.031,EDGE)
         return True
+
+    def island_level(self,n,lo,hi,depth,left,right,bays,graded):
+        """Pale perimeter frame, dark terrace recess and a thin rail."""
+        width=(right-left)/bays
+        street=(round(self.a),round(self.b))==(1979,412)
+        self.sill(left,right,hi-.235,hi-.022,.013,depth+.021,EDGE)
+        for j in range(bays):
+            a,b=left+j*width,left+(j+1)*width
+            mid=(a+b)/2
+            entrance=street and n==0 and j==bays//2
+            x=lo if not graded else max(self.datum(a),self.datum(b))+.045
+            if j==0:
+                self.sill(a,a+.142,lo,hi-.237,.021,depth+.019,EDGE)
+            self.sill(b-.131,b if j==bays-1 else b+.13,lo,hi-.237,.021,depth+.019,EDGE)
+            self.sill(mid-.047,mid+.047,x+.046,hi-.24,depth-.177,depth+.024,METAL)
+            if entrance:
+                self.sill(a+.147,b-.147,x-.161,x+.068,.085,depth+.012,STEP)
+                self.sill(a+.125,b-.125,hi-.568,hi-.322,.008,depth-.04,METAL)
+                for t in (a+.225,b-.225):
+                    self.sill(t-.09,t+.09,x+.067,hi-.565,.112,depth-.015,STONE)
+                for t in (mid-.66,mid+.66):
+                    self.sill(t-.065,t+.065,x+.071,hi-.502,depth-.252,depth+.016,EDGE)
+            elif n==0:
+                self.sill(a+.153,b-.153,x+.01,x+.79,.134,depth,FACE)
+                self.sill(a+.16,b-.16,x+.802,x+.899,.11,depth-.03,STONE)
+            elif (j==0 and not street) or (j+n)%6==1:
+                # Short screens at staggered corners, wholly inside the lot.
+                self.sill(a+.156,b-.158,lo+.028,hi-.235,.31,depth-.026,FACE)
+                self.sill(mid-.094,mid+.094,lo+.093,hi-.269,.16,.331,STONE)
+            else:
+                self.sill(a+.13,b-.13,lo+.028,lo+.19,.012,depth-.01,EDGE)
+                # A door track and jambs sit behind each usable terrace.
+                self.sill(a+.166,b-.166,lo+.187,lo+.254,depth-.124,depth+.018,METAL)
+                for t in (a+.248,b-.248):
+                    self.sill(t-.074,t+.074,lo+.221,hi-.218,depth-.18,depth+.016,FACE)
+                self.sill(mid+.133,mid+.192,lo+.976,lo+1.44,depth-.24,depth-.068,EDGE)
+                self.sill(a+.152,b-.151,lo+.185,lo+.584,.078,.242,STONE)
+                for t in (a+.216,mid,b-.216):
+                    self.sill(t-.028,t+.029,lo+.582,lo+1.057,.12,.214,METAL)
+                self.sill(a+.147,b-.146,lo+1.054,lo+1.119,.081,.231,METAL)
 
     def sanctuary(self,left,right,depth,top,graded):
         """A tall colonnade and one shaded portal. No unverified symbols."""
@@ -400,7 +442,7 @@ class Row:
                 self.sill(y-.133,y+.038,lo+.02,hi-.015,.009,depth-.038,EDGE)
 
     def draw(self,lot,style,bay,levels,top):
-        residential=style in ('porch','stack','gallery','slab')
+        residential=style in ('porch','stack','gallery','slab','island')
         pad=min(.94,self.length*.094)
         wanted=1.83 if style=='slab' else (1.47 if residential else 1.1)
         graded=not self.base and (self.m.ref in ('w1050667713','w385158350')
@@ -437,6 +479,9 @@ class Row:
         for j in range(num):
             lo=self.base+j*dy
             hi=self.base+(j+1)*dy
+            if style=='island':
+                self.island_level(first+j,lo,hi,depth,left,right,bays,graded and j==0)
+                continue
             if style=='slab':
                 self.gallery_level(first+j,lo,hi,depth,left,right)
                 continue
@@ -680,6 +725,19 @@ def wing_profile(ref,key,a,b,length,style,bay):
     return style,bay
 
 
+def island_roof(m,p,h):
+    """A continuous coping finishes the five storeys at their full height."""
+    deck=p.buffer(-.42,join_style='mitre')
+    assert deck.geom_type=='Polygon' and not deck.interiors
+    # Top the reveals below a single rim. No trim shares a plane with the roof.
+    m.roof(p.difference(deck),h,EDGE)
+    m.roof(deck,h-.24,ROOF)
+    for polygon,sign,base in ((p,1,h-.34),(deck,-1,h-.24)):
+        ring=list(orient(polygon,sign=sign).exterior.coords)
+        for a,b in zip(ring,ring[1:]):
+            Builder.wall(m,*a,*b,base,h,EDGE)
+
+
 def street_row(m):
     style,bay,finish,fronts=PROFILES[m.ref]
     tags=m.row['tags']
@@ -709,8 +767,12 @@ def street_row(m):
         gable=Gable(m,h) if level_tags.get('roof:shape')=='gabled' else None
         hip=Hip(m,h) if level_tags.get('roof:shape')=='hipped' else None
         top=hip.eave if hip else gable.eave if gable else h
+        if style=='island':
+            top=h-.34
         for p in polygons:
-            if gable:
+            if style=='island':
+                island_roof(m,p,h)
+            elif gable:
                 gable.cap(p)
             elif hip:
                 hip.cap(p)
@@ -734,7 +796,7 @@ def street_row(m):
                 # These returns share all or part of a wall with a neighbor.
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER)
                 continue
-            if m.ref in ('w1470028832','w342631432') and start not in fronts:
+            if m.ref in ('w1470028832','w342631432','w1488880363') and start not in fronts:
                 # Follow all the short turns in the waterfront contour.
                 # A standard full-depth balcony would crowd these corners.
                 edge=Row(m,(a,b,c,d,lo,hi))

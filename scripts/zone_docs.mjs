@@ -84,6 +84,10 @@ for(const z of zones){
         '## Punta Paitilla','',
         '[Calle Roberto Lewis]('+view('C2-terraras')+') · [Corner building at street level]('+view('street-centro-paitillaesquina')+') · [Looking back from the bay]('+view('C2-paitillaorilla')+') · [Models and estimates](../../../STREETS.md#punta-paitilla)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Ocean Reef','',
+        '[P.H. Ocean 27 from above]('+view('C2-oceanveintisiete')+') · [Island street]('+view('street-centro-oceanveintisiete')+') · [Façade detail]('+view('street-centro-oceanveintisiete-detail')+') · [Sources and remaining work](../../../STREETS.md#ocean-reef)',''
+      ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
       '**Also in scope** — '+focus+'.','',
