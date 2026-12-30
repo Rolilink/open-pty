@@ -85,3 +85,11 @@ or a short playable tour that covers those angles. Label estimates and
 credit the open sources. Check the framing and verify that the images
 or video load on GitHub without signing in. Use GitHub attachments
 (`gh pr edit --attach`) and keep captures and films out of Git.
+
+## Review each completed group
+
+For the Mac mini run, send the completed group to one independent
+GPT-6.3-Astra reviewer at high effort. Supply [matched open photographs
+and project renders](.agents/skills/map-open-pty/references/facade-review.md#group-review).
+The agent returns feedback only. The coordinator corrects failures and
+records the reusable lesson in the mapping skill before the next group.

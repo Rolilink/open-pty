@@ -1,5 +1,6 @@
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import {addCentro} from './centro.js'
+import {waterfront,hotel} from './balboa_frontage.js'
 import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
@@ -333,6 +334,10 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       const y=elevation(px,pz)
       low=Math.min(y,low)
       high=Math.max(y,high)
+    }
+    if(ref===hotel){
+      waterfront(blocks,site,rings,elevation,low,high)
+      continue
     }
     if(ref==='w913228418') {
       const link=hospitalLink(blocks,rings[0],(low+high)/2)
