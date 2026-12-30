@@ -1185,3 +1185,24 @@ licence notices are in the Don Bosco register. No photo pixels were used.
 [Mapillary](MAPILLARY.md#basílica-don-bosco-and-avenida-central)
 provided candidate metadata only. See the [terrain calculation](TERRAIN.md#checkpoint-46)
 and [credits](models/skyline/basilica.md#credits).
+
+## Checkpoint 47
+
+[Six buildings along Avenida Balboa and Calles 42–43](AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47)
+use the [pinned OSM extract](#cleared-geographic-inputs). Reproduce the
+[19-way audit](models/skyline/balboatowers-audit.json) with
+`python3 scripts/check_balboatowers.py --pbf .cache/panama-latest.osm.pbf`
+in the OSM environment. Each scene has its own versioned records.
+
+For [Torre BAC](models/skyline/bac.sources.json) and [P.H. Bella Vista](models/skyline/vista42.sources.json),
+edward's 27 August 2025 Mapillary frames on Wikimedia Commons are
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+All six originals matched the pinned file hashes. Street observations
+informed the canopy and colour studies. The Calle 42 match remains
+tentative. The camera coordinates provide no surveyed elevation or
+upper-floor detail. No image, texture or tracing ships with these scenes.
+A 2009 church view near Calle 43 was excluded as evidence of its towers.
+
+Original architectural details, generators, approach geometry and tests
+contributed by Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The map database, photographic references and terrain retain their own terms.

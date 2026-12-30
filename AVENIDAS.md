@@ -609,3 +609,19 @@ and opening width are illustrative. The 3.76 m between gate and door
 is straight-line spacing. The map has no connecting footway at that
 entrance. None of these details establishes a right of access or an
 accessible route.
+
+## Avenida Balboa and Calles 42–43 · checkpoint 47
+
+Follow Torre BAC from the park side of Avenida Balboa to the service
+bay, then compare the setbacks on Calle 43. The names in the first
+column link to the individual camera angles and source records.
+Each height includes the embedded base and the estimated roof plant.
+
+| Building | Levels by section | Estimated m | Aerial | Street | Detail | Godot |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Torre BAC](models/skyline/bac.md) | 30, 8, 3, 2, 1 | 114.89 | `/#C1-bac` | `/#street-bac` | `/#street-bac-detail` | 158–160 |
+| [P.H. Roca Mar](models/skyline/rocamar.md) | 25, 4 | 82.76 | `/#C1-rocamar` | `/#street-rocamar` | `/#street-rocamar-detail` | 161–163 |
+| [PH Colores de Bella Vista](models/skyline/colores.md) | 40, 5 | 137.59 | `/#C1-colores` | `/#street-colores` | `/#street-colores-detail` | 164–166 |
+| [PH 43 Green View](models/skyline/green43.md) | 34, 8 | 113.53 | `/#C1-green43` | `/#street-green43` | `/#street-green43-detail` | 167–169 |
+| [PH Belle View](models/skyline/belle43.md) | 30, 7 | 102.77 | `/#C1-belle43` | `/#street-belle43` | `/#street-belle43-detail` | 170–172 |
+| [P.H. Bella Vista](models/skyline/vista42.md) | 9 | 32.76 | `/#C1-vista42` | `/#street-vista42` | `/#street-vista42-detail` | 173–175 |

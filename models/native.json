@@ -2457,5 +2457,198 @@
     "sources": [
       "https://www.openstreetmap.org/way/698721736/history/3"
     ]
+  },
+  {
+    "id": "bac",
+    "name": "Torre BAC",
+    "native": "models/skyline/bac.blend",
+    "export": "models/skyline/bac.glb",
+    "generator": "models/skyline/bac.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974240467988537,
+    "lon": -79.52879354715505,
+    "x": -967,
+    "z": -469,
+    "groundM": 6.44,
+    "heightM": 114.89,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. Five mapped sections. Glass tagged on both towers. A red drive-through canopy and pale balcony bands are interpreted from open street views. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w146655141"
+    ],
+    "coveredParts": [
+      "w1361074758",
+      "w1361074759",
+      "w1361074760",
+      "w1361074761",
+      "w1431059306"
+    ],
+    "foundationDepthM": 1.79,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146655141/history/3",
+      "https://www.openstreetmap.org/way/1361074758/history/2",
+      "https://www.openstreetmap.org/way/1361074759/history/2",
+      "https://www.openstreetmap.org/way/1361074760/history/1",
+      "https://www.openstreetmap.org/way/1361074761/history/1",
+      "https://www.openstreetmap.org/way/1431059306/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28806836491768215%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H26M30S366.jpg&oldid=1316633543",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281315072853302331%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H26M32S443.jpg&oldid=1263953812",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28636427432789091%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H26M33S581.jpg&oldid=1316631761"
+    ]
+  },
+  {
+    "id": "rocamar",
+    "name": "P.H. Roca Mar",
+    "native": "models/skyline/rocamar.blend",
+    "export": "models/skyline/rocamar.glb",
+    "generator": "models/skyline/rocamar.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974086762325838,
+    "lon": -79.52933916538598,
+    "x": -1027,
+    "z": -452,
+    "groundM": 6.64,
+    "heightM": 82.76,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w146645077"
+    ],
+    "coveredParts": [
+      "w1361498440",
+      "w1361498441"
+    ],
+    "foundationDepthM": 0.86,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146645077/history/4",
+      "https://www.openstreetmap.org/way/1361498440/history/1",
+      "https://www.openstreetmap.org/way/1361498441/history/1"
+    ]
+  },
+  {
+    "id": "colores",
+    "name": "PH Colores de Bella Vista",
+    "native": "models/skyline/colores.blend",
+    "export": "models/skyline/colores.glb",
+    "generator": "models/skyline/colores.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97451171327565,
+    "lon": -79.52956650631553,
+    "x": -1052,
+    "z": -499,
+    "groundM": 7.35,
+    "heightM": 137.59,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w1237090401"
+    ],
+    "coveredParts": [
+      "w1361498438",
+      "w1361498439"
+    ],
+    "foundationDepthM": 2.04,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1237090401/history/3",
+      "https://www.openstreetmap.org/way/1361498438/history/1",
+      "https://www.openstreetmap.org/way/1361498439/history/1"
+    ]
+  },
+  {
+    "id": "green43",
+    "name": "PH 43 Green View",
+    "native": "models/skyline/green43.blend",
+    "export": "models/skyline/green43.glb",
+    "generator": "models/skyline/green43.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974276634026818,
+    "lon": -79.53002118817463,
+    "x": -1102,
+    "z": -473,
+    "groundM": 7.23,
+    "heightM": 113.53,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w1237114191"
+    ],
+    "coveredParts": [
+      "w1431059304",
+      "w1431059305"
+    ],
+    "foundationDepthM": 1.68,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1237114191/history/3",
+      "https://www.openstreetmap.org/way/1431059304/history/2",
+      "https://www.openstreetmap.org/way/1431059305/history/2"
+    ]
+  },
+  {
+    "id": "belle43",
+    "name": "PH Belle View",
+    "native": "models/skyline/belle43.blend",
+    "export": "models/skyline/belle43.glb",
+    "generator": "models/skyline/belle43.py",
+    "exportOnlyInSource": [],
+    "lat": 8.974647335919206,
+    "lon": -79.53020306091827,
+    "x": -1122,
+    "z": -514,
+    "groundM": 8.67,
+    "heightM": 102.77,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. No verified façade image. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w1237114192"
+    ],
+    "coveredParts": [
+      "w1431059293",
+      "w1431059294"
+    ],
+    "foundationDepthM": 2.52,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1237114192/history/2",
+      "https://www.openstreetmap.org/way/1431059293/history/1",
+      "https://www.openstreetmap.org/way/1431059294/history/1"
+    ]
+  },
+  {
+    "id": "vista42",
+    "name": "P.H. Bella Vista",
+    "native": "models/skyline/vista42.blend",
+    "export": "models/skyline/vista42.glb",
+    "generator": "models/skyline/vista42.py",
+    "exportOnlyInSource": [],
+    "lat": 8.9728752000434,
+    "lon": -79.52954831904117,
+    "x": -1050,
+    "z": -318,
+    "groundM": 6.62,
+    "heightM": 32.76,
+    "heightBasis": "Model estimate",
+    "modelNote": "Registered perimeter and storeys. Orange bands and dark glazing tentatively match the street photographs. Heights, windows, balconies, roof equipment, door positions and finishes are estimates.",
+    "replaces": [
+      "w146645039"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.25,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146645039/history/5",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281282108283408299%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M15S353.jpg&oldid=1316636968",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281495258881467920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M16S367.jpg&oldid=1316635483",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281297902111799119%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M17S447.jpg&oldid=1316632789"
+    ]
   }
 ]

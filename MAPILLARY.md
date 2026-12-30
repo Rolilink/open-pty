@@ -737,3 +737,12 @@ for these four examples and the San Felipe control. The cause remains
 unknown. No visual claims here depend on these candidates. The
 [church guide](models/skyline/basilica.md#two-views-of-the-façade)
 identifies the two independent photographs actually inspected.
+
+## Balboa and Calles 42–43 · checkpoint 47
+
+The automatic screens observed 1,587 nearby capture IDs at Torre BAC,
+847 around Calle 43 and 609 at the Calle 42 stop. Respectively 668, 314
+and 281 passed the directional filter. These counts can include overlapping
+coverage. Six individual Commons copies of Mapillary frames were checked
+separately. See the [evidence notes](SOURCES.md#checkpoint-47) for limits.
+No Mapillary tiles, keys or photographs are in the model files.
