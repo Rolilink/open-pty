@@ -47,7 +47,7 @@ for(const path of readdirSync('dist',{recursive:true}).sort()){
 for(const file of ['mark.svg','atlas.js','atlas.css'])copy('site/'+file,file)
 copy('site/map.js','map/entry.js')
 copy('site/contributors.html','contributors/index.html')
-for(const f of ['credits.css','credits.js','cartography.js'])copy('site/'+f,'contributors/'+f)
+for(const f of ['credits.css','credits.js','cartography.js','survey.html','survey.js'])copy('site/'+f,'contributors/'+f)
 const contributions=publishRecords(tmp+'/contributors')
 put('map/index.html',read('dist/index.html')
   .replace('</head>','<meta name="open-pty-contributors" content="../contributors/"></head>')

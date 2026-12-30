@@ -63,6 +63,23 @@ export function cartography(canvas,tiles,pick){
         g.stroke()
       }
     }
+    // Street survey markers carry the exact outline in the same projection.
+    // Keep openings in courtyard polygons transparent.
+    if(markers[0]?.shape){
+      for(const m of markers){
+        if((k<.39&&m!==active)||!visible(m.x,m.z,260))continue
+        g.beginPath()
+        for(const ring of m.shape){
+          drawPath(ring)
+          g.closePath()
+        }
+        g.fillStyle=m.color+(m===active?'87':'42')
+        g.fill('evenodd')
+        g.lineWidth=(m===active?2.6:1.1)/k
+        g.strokeStyle=m===active?'#082f40':m.color
+        g.stroke()
+      }
+    }
     g.restore()
     for(const [x,z,name] of labels){
       if(!visible(x,z)||k<.065&&Math.hypot(x,z)<2800)continue
@@ -98,7 +115,13 @@ export function cartography(canvas,tiles,pick){
     }
     const pin=(x,y,r,color,circle)=>{
       g.beginPath()
-      if(circle)g.arc(x,y,r,0,2*Math.PI)
+      if(circle==='diamond'){
+        g.moveTo(x,y-r-1)
+        g.lineTo(x+r+1,y)
+        g.lineTo(x,y+r+1)
+        g.lineTo(x-r-1,y)
+        g.closePath()
+      }else if(circle)g.arc(x,y,r,0,2*Math.PI)
       else g.rect(x-r,y-r,r*2,r*2)
       g.fillStyle=color
       g.fill()
@@ -110,9 +133,12 @@ export function cartography(canvas,tiles,pick){
       const n=rows.length,x=a/n,y=b/n
       const detail=rows.filter(m=>m.detail==='detailed').length
       const r=n===1?(detail?6.2:4.3):Math.min(16,8+Math.log2(n)*1.25)
-      pin(x,y,r,detail?accents[0]:accents[1],!!detail||n>1)
+      if(rows[0].shape){
+        const color=rows.every(m=>m.color===rows[0].color)?rows[0].color:'#123d52'
+        pin(x,y,r,color,n>1||rows[0].symbol)
+      }else pin(x,y,r,detail?accents[0]:accents[1],!!detail||n>1)
       if(n>1){
-        if(detail&&detail<n){
+        if(!rows[0].shape&&detail&&detail<n){
           g.beginPath()
           g.arc(x,y,r-1.6,-Math.PI/2,Math.PI*(1.5-2*detail/n))
           g.strokeStyle='#d5b1fb'
@@ -140,7 +166,8 @@ export function cartography(canvas,tiles,pick){
         g.lineWidth=2
         g.fill()
         g.stroke()
-        pin(x,y-28,7,active.detail==='detailed'?accents[0]:accents[1],active.detail==='detailed')
+        if(active.shape)pin(x,y-28,7,active.color,active.symbol)
+        else pin(x,y-28,7,active.detail==='detailed'?accents[0]:accents[1],active.detail==='detailed')
         hits.push({a:x,b:y-28,rows:[active],r:16})
       }
     }
@@ -166,6 +193,9 @@ export function cartography(canvas,tiles,pick){
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h)return
+    // The initial observer notification can follow the first paint. Reassigning
+    // the same canvas size would clear it for one frame.
+    if(w===width&&h===height&&pixels===Math.min(devicePixelRatio,2))return
     pixels=Math.min(devicePixelRatio,2)
     if(width)k*=w/width
     width=w
@@ -173,7 +203,9 @@ export function cartography(canvas,tiles,pick){
     canvas.width=Math.round(w*pixels)
     canvas.height=Math.round(h*pixels)
     if(!k)k=Math.min(w/4160,h/3220)
-    request()
+    if(dirty)cancelAnimationFrame(dirty)
+    tip.hidden=true
+    paint()
   }
   function zoom(f,x=width/2,y=height/2){
     const [a,b]=project(x,y)
@@ -223,7 +255,7 @@ export function cartography(canvas,tiles,pick){
       canvas.style.cursor=hit?'pointer':'grab'
       tip.hidden=!hit
       if(hit){
-        tip.textContent=hit.rows.length===1?hit.rows[0].name:hit.rows.length+' models · click to zoom'
+        tip.textContent=hit.rows.length===1?hit.rows[0].name:hit.rows.length+(hit.rows[0].shape?' sites':' models')+' · click to zoom'
         tip.style.left=limits(x+12,6,width-tip.offsetWidth-7)+'px'
         tip.style.top=limits(y-tip.offsetHeight-9,5,height-tip.offsetHeight-7)+'px'
       }
@@ -270,12 +302,13 @@ export function cartography(canvas,tiles,pick){
   return (list,current,focus)=>{
     markers=list
     active=current
-    if(focus==='all')frame(markers)
+    if(Array.isArray(focus))frame(focus)
+    else if(focus==='all')frame(markers)
     else if(active&&(focus||!visible(active.x,active.z))){
       cx=active.x
       cz=active.z
       if(active.kind==='tile')k=Math.min(width/7500,height/5600)
-      else if(focus==='zoom')k=Math.min(width/840,height/720)
+      else if(focus==='zoom')k=active.shape?Math.min(width/275,height/240):Math.min(width/840,height/720)
     }
     request()
   }

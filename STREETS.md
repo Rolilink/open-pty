@@ -6,6 +6,12 @@ A storefront can sit under a much taller skyline. The shop entrance, the edge of
 upper floor and the wall behind it should still be readable from the sidewalk.
 Our street models preserve the steps and courtyards in the mapped outlines.
 
+## Find a building to work on
+
+Open the [street survey map](https://rolilink.github.io/open-pty/contributors/survey.html). Choose a study area and filter by **Unknown** floors. Select **No model linked** to find sites without a separate model record. Zoom in to check the exact footprint, open the OSM version history, then follow the issue and evidence guide.
+
+The two totals on the card cover the selected study area, including sites outside the current search results. The result count below the map follows every filter. The [JSON download](https://rolilink.github.io/open-pty/contributors/survey.json) preserves the source URL, extract digest and OSM version for each site.
+
 ## How to read the survey
 
 The [street ledger](models/streets.json) pins an OpenStreetMap extract and records

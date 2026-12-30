@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {read} from './credit_inventory.mjs'
 import {streetViews} from './street_views.mjs'
+import {streetSurvey} from './street_survey.mjs'
 import {verify,checkEntry} from './credits.mjs'
 import {writeFileSync} from 'node:fs'
 
@@ -146,5 +147,7 @@ export function publishRecords(path){
   const tiles=geography()
   writeFileSync(path+'/register.json',JSON.stringify(data))
   writeFileSync(path+'/coast.json',JSON.stringify(tiles))
-  return {features:data.places.length,photos:Object.keys(data.photos).length}
+  const study=streetSurvey(data)
+  writeFileSync(path+'/survey.json',JSON.stringify(study))
+  return {features:data.places.length,photos:Object.keys(data.photos).length,surveySites:study.sites.length}
 }

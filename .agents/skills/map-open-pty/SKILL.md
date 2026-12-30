@@ -197,6 +197,8 @@ engine checks and independent reviews still apply. Recheck a changed tree.
 
 ### Credit the work before opening the PR
 
+For work in the [street survey](https://rolilink.github.io/open-pty/contributors/survey.html), check the exact OSM parent ID and version. An unknown floor count can already have a model. Link to its existing record and improve that owner. Keep visual estimates separate from mapped levels. Check the same ID in the generated survey and credit map, then include the links and renders in the PR.
+
 For each new street model, add the OSM key, name and overhead camera ID to [the street camera index](../../../models/street_views.json). Test the three links from its contributor record. Run `npm run godot` and verify the exported project with the same view positions. The [record guide](../../../credits/README.md#link-the-three-street-views) explains the naming convention.
 
 - Follow the [recording guide](../../../credits/README.md). Run `npm run credits -- status`. Every changed scene, generated district mesh and survey tile needs a contribution record in the same PR.
