@@ -195,6 +195,13 @@ the source gate, `npm test` and `npm run build` once. Use it in place of
 those three separate commands. Source audits, Blender, visual checks,
 engine checks and independent reviews still apply. Recheck a changed tree.
 
+### Credit the work before opening the PR
+
+- Follow the [recording guide](../../../credits/README.md). Run `npm run credits -- status`. Every changed scene, generated district mesh and survey tile needs a contribution record in the same PR.
+- Distinguish a quick generated pass from detailed site work. Group only features with the same public contributor, issue, detail and agents. Preserve the author of prior work. List every agent's tool, model, role, scope and open-weight status. Do not infer a model from the name of its client or silently omit an assistant used for research or review.
+- Link the actual photos used through the registered open references. Record digests, creator, credit, terms and changes. Run `python3 scripts/credit_pictures.py` for new approved Commons references and check the original links and gallery. Do not add raw evidence files.
+- Run `npm run credits -- record .cache/entry.json` for each group. Then run `npm run credits`, include the change file in the PR and link the contributor map at the feature ID. For a Pages preview, check the signed-out record on desktop and phone with `npm run check:credits`.
+
 ## 5. Check the result and link it back
 
 For a reported flat façade, compare the same oblique camera before and

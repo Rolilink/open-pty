@@ -4,6 +4,12 @@ For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
 zone issue in each mapping PR. Keep partial work open for other contributors.
 
+## Contribution register
+
+Every PR that changes mapped assets must update the [contributor register](credits/README.md) in the same PR. Run `npm run credits -- status` and record the public contributor, zone issue, quick or detailed pass and every agent's role, model and open-weight status. Separate modeling from review. Identify the relevant part under `scope`. Use `unknown` when weights are uncertain. The historical Astra assumption applies only to the imported baseline.
+
+Link the exact approved photo versions and credits in the source register. Run `python3 scripts/credit_pictures.py` for new Commons photos, check the previews and commit the metadata only. Run `npm run credits`, then the normal source and test checks. Include the specific map entry and evidence in the PR.
+
 ## Scope and budget
 
 Use the contributor's own checkout, credentials and stated budget. Ask for a

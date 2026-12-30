@@ -13,6 +13,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
 import {nativeSites,controller} from './native.js'
+import {creditCamera} from './credit_camera.js'
 import {tiles as skylineTiles,terrainBytes} from '#scene-list'
 import {skyline,screenDemand} from './skyline.js'
 import {binary} from './binary.js'
@@ -787,7 +788,7 @@ const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
   controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta'].includes(id)||id.startsWith('street-')?12:80
-  const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id)
+  const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
@@ -1094,7 +1095,7 @@ function draw(now) {
 }
 requestAnimationFrame(draw)
 
-function details(title,body,links=[]) {
+function details(title,body,links=[],record) {
   const el = $('#details')
   el.replaceChildren()
   const heading = document.createElement('h2')
@@ -1104,6 +1105,13 @@ function details(title,body,links=[]) {
     const p = document.createElement('p')
     p.textContent = line
     el.append(p)
+  }
+  const index=document.querySelector('meta[name="open-pty-contributors"]')
+  if(record&&index){
+    const a=document.createElement('a')
+    a.href=index.content+'#'+record
+    a.textContent='Contributor and references'
+    el.append(a,document.createElement('br'))
   }
   links.forEach((url,i)=>{
     const a = document.createElement('a')
@@ -1146,16 +1154,16 @@ canvas.addEventListener('click',e=>{
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated grades and details · '+m.modelNote,
       'Blender landscape · '+m.featureRef
-    ],m.sources)
+    ],m.sources,'scene/'+m.id)
     if(m.id==='urraca') return details(m.name,[
       'Selected surface · '+hit.point.y.toFixed(1)+' m ASL',
       'Estimated terrain and canopy · footbridge deck at 13.05 m ASL (estimate)',
       'Blender landscape · '+m.featureRef
-    ],m.sources)
+    ],m.sources,'scene/'+m.id)
     const height=m.heightBasis==='Model estimate'?Math.round(m.heightM):m.heightM
     const dimension=m.roofM!=null ? m.roofM+' m roof · OSM height tag' : height+' m · '+m.heightBasis
     return details(m.name,[dimension,'Blender landmark · '+(m.modelNote??'Estimated details'),
-      m.replaces[0] || m.featureRef || m.name],m.sources)
+      m.replaces[0] || m.featureRef || m.name],m.sources,'scene/'+m.id)
   }
   const deck=item?.decks?.find(r=>r.first<=hit.faceIndex && r.end>hit.faceIndex)
   if(deck)return details(deck.name || 'Mapped footway',[
@@ -1181,5 +1189,6 @@ canvas.addEventListener('click',e=>{
   }
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
   const name=b.name||tour.find(([id])=>refs.includes(id))?.[1]
-  details((name?name+' · ':'')+b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
+  details((name?name+' · ':'')+b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)),
+    b.centro?'district/'+(b.parent||b.ref):undefined)
 })

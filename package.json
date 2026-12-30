@@ -17,7 +17,9 @@
     "capture": "node scripts/capture.mjs",
     "zones": "node scripts/zone_docs.mjs --write",
     "pages": "vite build --base=./ && node scripts/pages.mjs",
-    "check:pages": "node scripts/pages_smoke.mjs"
+    "check:pages": "node scripts/pages_smoke.mjs",
+    "credits": "node scripts/credits.mjs",
+    "check:credits": "node scripts/credits_smoke.mjs"
   },
   "dependencies": {
     "three": "0.188.0"
