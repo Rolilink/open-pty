@@ -826,3 +826,12 @@ extrema are samples. Each flat underside starts at least 11 cm below
 the lowest perimeter sample, with an allowance at the high side.
 The BAC approach connects the estimated bank threshold to the driveway
 surface. No grid, datum, pad or water treatment changed.
+
+## Eastern Avenida Balboa · checkpoint 48
+
+The [twelve buildings](AVENIDAS.md#eastern-avenida-balboa--checkpoint-48)
+use perimeter samples on the existing adjusted Copernicus grid at
+intervals of at most 25 cm. No terrain pads were added. BICSA has a
+3.44 m range along its perimeter. Both Los Delfines scenes stay in their
+original western tile, with continuous terrain underneath their east
+corners. The height basis in each plan is separate from the surface model.

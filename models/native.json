@@ -2650,5 +2650,332 @@
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281495258881467920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M16S367.jpg&oldid=1316635483",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281297902111799119%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M17S447.jpg&oldid=1316632789"
     ]
+  },
+  {
+    "id": "meridien",
+    "name": "Le Méridien Panama",
+    "native": "models/skyline/meridien.blend",
+    "export": "models/skyline/meridien.glb",
+    "generator": "models/skyline/meridien.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975895064239927,
+    "lon": -79.52534705866304,
+    "x": -588,
+    "z": -652,
+    "groundM": 5.63,
+    "heightM": 159.0,
+    "heightBasis": "OSM height tag",
+    "modelNote": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "replaces": [
+      "w146803177"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.59,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146803177/history/7",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281101149245499465%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M44S409.jpg&oldid=1316636348",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203"
+    ]
+  },
+  {
+    "id": "vistamarina",
+    "name": "Edificio Vista Marina",
+    "native": "models/skyline/vistamarina.blend",
+    "export": "models/skyline/vistamarina.glb",
+    "generator": "models/skyline/vistamarina.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975822732163362,
+    "lon": -79.52571989778751,
+    "x": -629,
+    "z": -644,
+    "groundM": 5.62,
+    "heightM": 159.0,
+    "heightBasis": "OSM height tag",
+    "modelNote": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "replaces": [
+      "w146803176"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.72,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146803176/history/6",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281101149245499465%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M44S409.jpg&oldid=1316636348",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203"
+    ]
+  },
+  {
+    "id": "bicsa68",
+    "name": "BICSA",
+    "native": "models/skyline/bicsa68.blend",
+    "export": "models/skyline/bicsa68.glb",
+    "generator": "models/skyline/bicsa68.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976347139718449,
+    "lon": -79.52250984386225,
+    "x": -276,
+    "z": -702,
+    "groundM": 4.98,
+    "heightM": 246.07,
+    "heightBasis": "Model estimate",
+    "modelNote": "68 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w387006639"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 3.68,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/387006639/history/5"
+    ],
+    "supersedes": "w387006639"
+  },
+  {
+    "id": "princesa",
+    "name": "Princesa y Condesa del Mar",
+    "native": "models/skyline/princesa.blend",
+    "export": "models/skyline/princesa.glb",
+    "generator": "models/skyline/princesa.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976220558584462,
+    "lon": -79.52401938763447,
+    "x": -442,
+    "z": -688,
+    "groundM": 4.98,
+    "heightM": 109.3,
+    "heightBasis": "Model estimate",
+    "modelNote": "33 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w146804082"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.4,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146804082/history/4"
+    ]
+  },
+  {
+    "id": "villamar",
+    "name": "PH Villa del Mar",
+    "native": "models/skyline/villamar.blend",
+    "export": "models/skyline/villamar.glb",
+    "generator": "models/skyline/villamar.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976121101979187,
+    "lon": -79.5248650958924,
+    "x": -535,
+    "z": -677,
+    "groundM": 5.33,
+    "heightM": 99.48,
+    "heightBasis": "Model estimate",
+    "modelNote": "29 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w386998074"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.03,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/386998074/history/3"
+    ]
+  },
+  {
+    "id": "contraloria",
+    "name": "Contraloría General de la República",
+    "native": "models/skyline/contraloria.blend",
+    "export": "models/skyline/contraloria.glb",
+    "generator": "models/skyline/contraloria.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975750400086799,
+    "lon": -79.52612001782353,
+    "x": -673,
+    "z": -636,
+    "groundM": 5.78,
+    "heightM": 61.25,
+    "heightBasis": "OSM height tag",
+    "modelNote": "18 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Dark blue frontage band and deep window surrounds from open imagery.",
+    "replaces": [
+      "w146803165"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.72,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146803165/history/4",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281823783771878805%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M54S401.jpg&oldid=1316635412",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28790017333486613%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M55S379.jpg&oldid=1316631209",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281288754235980555%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M56S395.jpg&oldid=1316636728"
+    ]
+  },
+  {
+    "id": "davivienda",
+    "name": "Torre Davivienda",
+    "native": "models/skyline/davivienda.blend",
+    "export": "models/skyline/davivienda.glb",
+    "generator": "models/skyline/davivienda.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976139184998328,
+    "lon": -79.52451953767948,
+    "x": -497,
+    "z": -679,
+    "groundM": 5.07,
+    "heightM": 86.01,
+    "heightBasis": "Model estimate",
+    "modelNote": "24 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. The blue podium and light band are tentative interpretations of the adjacent frontage.",
+    "replaces": [
+      "w1212917411"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.57,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1212917411/history/2",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321"
+    ]
+  },
+  {
+    "id": "delfinesmar",
+    "name": "PH Los Delfines · Mar",
+    "native": "models/skyline/delfinesmar.blend",
+    "export": "models/skyline/delfinesmar.glb",
+    "generator": "models/skyline/delfinesmar.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975886022730355,
+    "lon": -79.52013640455773,
+    "x": -15,
+    "z": -651,
+    "groundM": 3.27,
+    "heightM": 188.12,
+    "heightBasis": "Model estimate",
+    "modelNote": "58 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w146656954"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.83,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146656954/history/4"
+    ]
+  },
+  {
+    "id": "gusromares",
+    "name": "Edificio Gusromares",
+    "native": "models/skyline/gusromares.blend",
+    "export": "models/skyline/gusromares.glb",
+    "generator": "models/skyline/gusromares.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975795607634652,
+    "lon": -79.52643829512489,
+    "x": -708,
+    "z": -641,
+    "groundM": 6.11,
+    "heightM": 31.68,
+    "heightBasis": "OSM height tag",
+    "modelNote": "10 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w146803181"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.77,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146803181/history/3"
+    ]
+  },
+  {
+    "id": "waters",
+    "name": "PH Waters on the Bay",
+    "native": "models/skyline/waters.blend",
+    "export": "models/skyline/waters.glb",
+    "generator": "models/skyline/waters.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976338098208878,
+    "lon": -79.52307364936753,
+    "x": -338,
+    "z": -701,
+    "groundM": 4.98,
+    "heightM": 232.0,
+    "heightBasis": "OSM height tag",
+    "modelNote": "69 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w844316664"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.24,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/844316664/history/4"
+    ]
+  },
+  {
+    "id": "delfinesnorte",
+    "name": "PH Los Delfines · Norte",
+    "native": "models/skyline/delfinesnorte.blend",
+    "export": "models/skyline/delfinesnorte.glb",
+    "generator": "models/skyline/delfinesnorte.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976238641603603,
+    "lon": -79.5201454981949,
+    "x": -16,
+    "z": -690,
+    "groundM": 2.65,
+    "heightM": 188.7,
+    "heightBasis": "Model estimate",
+    "modelNote": "58 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w1220677923"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 2.41,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/1220677923/history/1"
+    ]
+  },
+  {
+    "id": "parqueurraca",
+    "name": "P.H. Parque Urracá",
+    "native": "models/skyline/parqueurraca.blend",
+    "export": "models/skyline/parqueurraca.glb",
+    "generator": "models/skyline/parqueurraca.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975849856692074,
+    "lon": -79.52707484972764,
+    "x": -778,
+    "z": -647,
+    "groundM": 6.39,
+    "heightM": 30.32,
+    "heightBasis": "Model estimate",
+    "modelNote": "8 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "replaces": [
+      "w146826465"
+    ],
+    "coveredParts": [
+      "w1355388726",
+      "w1355388727"
+    ],
+    "foundationDepthM": 1.59,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146826465/history/2",
+      "https://www.openstreetmap.org/way/1355388726/history/1",
+      "https://www.openstreetmap.org/way/1355388727/history/1"
+    ]
   }
 ]

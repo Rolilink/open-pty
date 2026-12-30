@@ -1,0 +1,360 @@
+{
+  "id": "parqueurraca",
+  "title": "P.H. Parque Urracá",
+  "package": "C1",
+  "base": [
+    -778,
+    -647
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146826465",
+  "features": {
+    "w146826465": {
+      "version": 2,
+      "timestamp_utc": "2025-01-30T14:42:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146826465/history/2",
+      "tags": {
+        "name": "P.H. Parque Urracá",
+        "building": "apartments",
+        "building:levels": "8"
+      },
+      "p": [
+        [
+          -809.66503,
+          -650.11268
+        ],
+        [
+          -776.87287,
+          -632.10684
+        ],
+        [
+          -778.65433,
+          -628.89941
+        ],
+        [
+          -764.4356,
+          -621.09098
+        ],
+        [
+          -755.20937,
+          -629.02107
+        ],
+        [
+          -763.48988,
+          -663.606
+        ],
+        [
+          -768.26245,
+          -666.22724
+        ],
+        [
+          -780.32583,
+          -672.85224
+        ],
+        [
+          -790.39881,
+          -654.74686
+        ],
+        [
+          -803.17697,
+          -661.77002
+        ],
+        [
+          -809.66503,
+          -650.11268
+        ]
+      ],
+      "nodes": [
+        1600593072,
+        1600593071,
+        12543865385,
+        12543865384,
+        1600593031,
+        12543865393,
+        12543865390,
+        12543865391,
+        12543865392,
+        1600593063,
+        1600593072
+      ]
+    },
+    "w1355388726": {
+      "version": 1,
+      "timestamp_utc": "2025-01-30T14:42:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1355388726/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "8"
+      },
+      "p": [
+        [
+          -809.66503,
+          -650.11268
+        ],
+        [
+          -776.87287,
+          -632.10684
+        ],
+        [
+          -770.38482,
+          -643.75312
+        ],
+        [
+          -780.4468,
+          -649.28317
+        ],
+        [
+          -778.86327,
+          -652.12562
+        ],
+        [
+          -776.7629,
+          -650.97537
+        ],
+        [
+          -768.26245,
+          -666.22724
+        ],
+        [
+          -780.32583,
+          -672.85224
+        ],
+        [
+          -790.39881,
+          -654.74686
+        ],
+        [
+          -803.17697,
+          -661.77002
+        ],
+        [
+          -809.66503,
+          -650.11268
+        ]
+      ],
+      "nodes": [
+        1600593072,
+        1600593071,
+        12543865386,
+        12543865387,
+        12543865388,
+        12543865389,
+        12543865390,
+        12543865391,
+        12543865392,
+        1600593063,
+        1600593072
+      ]
+    },
+    "w1355388727": {
+      "version": 1,
+      "timestamp_utc": "2025-01-30T14:42:16+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1355388727/history/1",
+      "tags": {
+        "building:part": "yes",
+        "building:levels": "2"
+      },
+      "p": [
+        [
+          -768.26245,
+          -666.22724
+        ],
+        [
+          -776.7629,
+          -650.97537
+        ],
+        [
+          -778.86327,
+          -652.12562
+        ],
+        [
+          -780.4468,
+          -649.28317
+        ],
+        [
+          -770.38482,
+          -643.75312
+        ],
+        [
+          -776.87287,
+          -632.10684
+        ],
+        [
+          -778.65433,
+          -628.89941
+        ],
+        [
+          -764.4356,
+          -621.09098
+        ],
+        [
+          -755.20937,
+          -629.02107
+        ],
+        [
+          -763.48988,
+          -663.606
+        ],
+        [
+          -768.26245,
+          -666.22724
+        ]
+      ],
+      "nodes": [
+        12543865390,
+        12543865389,
+        12543865388,
+        12543865387,
+        12543865386,
+        1600593071,
+        12543865385,
+        12543865384,
+        1600593031,
+        12543865393,
+        12543865390
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      6.50843,
+      7.85171
+    ],
+    "extremaXZHeightM": [
+      [
+        -764.4356,
+        -621.09098,
+        6.50843
+      ],
+      [
+        -780.32583,
+        -672.85224,
+        7.85171
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -809.66503,
+        -650.11268,
+        7.61868
+      ],
+      [
+        -776.87287,
+        -632.10684,
+        6.83929
+      ],
+      [
+        -778.65433,
+        -628.89941,
+        6.78013
+      ],
+      [
+        -764.4356,
+        -621.09098,
+        6.50843
+      ],
+      [
+        -755.20937,
+        -629.02107,
+        6.61168
+      ],
+      [
+        -763.48988,
+        -663.606,
+        7.46144
+      ],
+      [
+        -768.26245,
+        -666.22724,
+        7.57208
+      ],
+      [
+        -780.32583,
+        -672.85224,
+        7.85171
+      ],
+      [
+        -790.39881,
+        -654.74686,
+        7.51791
+      ],
+      [
+        -803.17697,
+        -661.77002,
+        7.8206
+      ],
+      [
+        -809.66503,
+        -650.11268,
+        7.61868
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 8,
+    "groundM": 6.39,
+    "foundationDepthM": 1.59,
+    "firstSlabM": 5.84,
+    "pitchM": 3.1,
+    "roofScreenM": 2.78,
+    "heightM": 30.32,
+    "style": "gallery",
+    "glazing": "638295",
+    "shadow": "364856",
+    "wall": "f2ebd0",
+    "trim": "b9a287",
+    "estimates": "8 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "frontXZ": [
+      -785,
+      -636
+    ],
+    "frontRiseM": 0.972,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 3
+  }
+}

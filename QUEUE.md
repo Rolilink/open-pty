@@ -1061,3 +1061,12 @@ add 18 stops at Calles 42–43. The package has 97 approved scenes,
 sites remain on evidence hold. The next research task in
 [issue 18](https://github.com/Rolilink/open-pty/issues/18) is to verify
 the upper façade of Torre BAC and a street-level entrance at Roca Mar.
+
+## Checkpoint 48
+
+[Twelve waterfront buildings](AVENIDAS.md#eastern-avenida-balboa--checkpoint-48)
+add 36 viewpoints to [C1](https://github.com/Rolilink/open-pty/issues/18).
+The release now includes 109 approved scenes, 101 detail swaps,
+211 cameras and four Godot terrain blocks. Twelve earlier scenes stay
+on evidence hold. Verify the upper BICSA setback and the exact boundary
+between the two hotel frontages in a later evidence pass.

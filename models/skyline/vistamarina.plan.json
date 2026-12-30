@@ -1,0 +1,207 @@
+{
+  "id": "vistamarina",
+  "title": "Edificio Vista Marina",
+  "package": "C1",
+  "base": [
+    -629,
+    -644
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146803176",
+  "features": {
+    "w146803176": {
+      "version": 6,
+      "timestamp_utc": "2024-03-22T21:17:01+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146803176/history/6",
+      "tags": {
+        "name": "Edificio Vista Marina",
+        "building": "public",
+        "building:levels": "48",
+        "height": "159",
+        "addr:street": "Avenida Balboa"
+      },
+      "p": [
+        [
+          -613.83579,
+          -658.40775
+        ],
+        [
+          -609.56907,
+          -637.55946
+        ],
+        [
+          -617.42072,
+          -635.96681
+        ],
+        [
+          -616.89288,
+          -633.34557
+        ],
+        [
+          -635.32335,
+          -629.61831
+        ],
+        [
+          -635.73022,
+          -631.57595
+        ],
+        [
+          -644.70353,
+          -629.76209
+        ],
+        [
+          -649.10221,
+          -651.27399
+        ],
+        [
+          -613.83579,
+          -658.40775
+        ]
+      ],
+      "nodes": [
+        1600383598,
+        1600383589,
+        11753856924,
+        11753856925,
+        11753856926,
+        11753856927,
+        1600383569,
+        1600383572,
+        1600383598
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      5.73489,
+      6.21395
+    ],
+    "extremaXZHeightM": [
+      [
+        -616.89288,
+        -633.34557,
+        5.73489
+      ],
+      [
+        -649.10221,
+        -651.27399,
+        6.21395
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -613.83579,
+        -658.40775,
+        6.10072
+      ],
+      [
+        -609.56907,
+        -637.55946,
+        5.76985
+      ],
+      [
+        -617.42072,
+        -635.96681,
+        5.77999
+      ],
+      [
+        -616.89288,
+        -633.34557,
+        5.73489
+      ],
+      [
+        -635.32335,
+        -629.61831,
+        5.78583
+      ],
+      [
+        -635.73022,
+        -631.57595,
+        5.8196
+      ],
+      [
+        -644.70353,
+        -629.76209,
+        5.84441
+      ],
+      [
+        -649.10221,
+        -651.27399,
+        6.21395
+      ],
+      [
+        -613.83579,
+        -658.40775,
+        6.10072
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 48,
+    "groundM": 5.62,
+    "foundationDepthM": 0.72,
+    "firstSlabM": 5.22,
+    "pitchM": 3.1889362,
+    "roofScreenM": 3.9,
+    "heightM": 159.0,
+    "style": "fins",
+    "glazing": "568895",
+    "shadow": "345260",
+    "wall": "e7ad8e",
+    "trim": "f3dfbe",
+    "estimates": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "upperInsetM": 1.3,
+    "frontXZ": [
+      -627,
+      -632
+    ],
+    "frontRiseM": 0.482,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 6
+  }
+}

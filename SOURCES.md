@@ -1206,3 +1206,29 @@ A 2009 church view near Calle 43 was excluded as evidence of its towers.
 Original architectural details, generators, approach geometry and tests
 contributed by Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 The map database, photographic references and terrain retain their own terms.
+
+## Checkpoint 48
+
+The [eastern Avenida Balboa audit](models/skyline/balboaeste-audit.json)
+records twelve outlines and two building parts. Reproduce it with
+`python3 scripts/check_balboatowers.py --block balboaeste --pbf .cache/panama-latest.osm.pbf`.
+Five heights come from OSM. Seven are estimates. The new [BICSA](models/skyline/bicsa68.md)
+model uses only the pinned extract and original detail. The older
+procedural geometry stays frozen. Its historical measurements and
+photographs did not enter the new model.
+
+The [Le Méridien](models/skyline/meridien.sources.json),
+[Vista Marina](models/skyline/vistamarina.sources.json),
+[Contraloría](models/skyline/contraloria.sources.json) and
+[Davivienda](models/skyline/davivienda.sources.json) registers identify
+the specific 27 August 2025 street frames by edward from Mapillary via
+Wikimedia Commons. The originals matched the recorded hashes.
+Credit the photographer and retain [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+for photographic adaptations. Only general observations inform the
+original geometry. No files, textures or tracings are distributed.
+
+Map data © OpenStreetMap contributors, ODbL 1.0. Retain attribution
+and share derivative databases or qualifying changes under ODbL.
+Original model details, code and tests contributed by Rolilink use
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Terrain and imagery retain their existing terms.

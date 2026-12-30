@@ -1,0 +1,246 @@
+{
+  "id": "contraloria",
+  "title": "Contraloría General de la República",
+  "package": "C1",
+  "base": [
+    -673,
+    -636
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146803165",
+  "features": {
+    "w146803165": {
+      "version": 4,
+      "timestamp_utc": "2024-03-22T21:17:01+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146803165/history/4",
+      "tags": {
+        "name": "Contraloría General de la República",
+        "building": "yes",
+        "building:levels": "18",
+        "height": "61.25"
+      },
+      "p": [
+        [
+          -689.17419,
+          -622.26335
+        ],
+        [
+          -673.06402,
+          -625.84682
+        ],
+        [
+          -674.02073,
+          -630.11602
+        ],
+        [
+          -668.4564,
+          -631.35475
+        ],
+        [
+          -667.43371,
+          -626.85329
+        ],
+        [
+          -651.63145,
+          -630.3704
+        ],
+        [
+          -655.75521,
+          -648.63062
+        ],
+        [
+          -671.68943,
+          -645.09139
+        ],
+        [
+          -670.7987,
+          -641.17612
+        ],
+        [
+          -675.38432,
+          -640.14753
+        ],
+        [
+          -676.31904,
+          -644.32825
+        ],
+        [
+          -693.29795,
+          -640.55675
+        ],
+        [
+          -689.17419,
+          -622.26335
+        ]
+      ],
+      "nodes": [
+        1600383730,
+        1600385327,
+        1600385331,
+        1600385323,
+        1600385336,
+        1600383629,
+        1600383775,
+        11753856930,
+        11753856931,
+        11753856929,
+        11753856928,
+        1600383673,
+        1600383730
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      5.89572,
+      6.3764
+    ],
+    "extremaXZHeightM": [
+      [
+        -651.63145,
+        -630.3704,
+        5.89572
+      ],
+      [
+        -693.29795,
+        -640.55675,
+        6.3764
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -689.17419,
+        -622.26335,
+        6.01413
+      ],
+      [
+        -673.06402,
+        -625.84682,
+        5.95193
+      ],
+      [
+        -674.02073,
+        -630.11602,
+        6.03425
+      ],
+      [
+        -668.4564,
+        -631.35475,
+        6.01241
+      ],
+      [
+        -667.43371,
+        -626.85329,
+        5.93425
+      ],
+      [
+        -651.63145,
+        -630.3704,
+        5.89572
+      ],
+      [
+        -655.75521,
+        -648.63062,
+        6.22139
+      ],
+      [
+        -671.68943,
+        -645.09139,
+        6.28516
+      ],
+      [
+        -670.7987,
+        -641.17612,
+        6.20756
+      ],
+      [
+        -675.38432,
+        -640.14753,
+        6.22573
+      ],
+      [
+        -676.31904,
+        -644.32825,
+        6.30846
+      ],
+      [
+        -693.29795,
+        -640.55675,
+        6.3764
+      ],
+      [
+        -689.17419,
+        -622.26335,
+        6.01413
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 18,
+    "groundM": 5.78,
+    "foundationDepthM": 0.72,
+    "firstSlabM": 4.84,
+    "pitchM": 3.1629412,
+    "roofScreenM": 2.64,
+    "heightM": 61.25,
+    "style": "fins",
+    "glazing": "6291a1",
+    "shadow": "293944",
+    "wall": "d6d6cf",
+    "trim": "284966",
+    "estimates": "18 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Dark blue frontage band and deep window surrounds from open imagery.",
+    "upperInsetM": 0.8,
+    "frontXZ": [
+      -681,
+      -624
+    ],
+    "frontRiseM": 0.541,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 2
+  }
+}

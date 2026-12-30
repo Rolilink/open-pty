@@ -1,0 +1,307 @@
+{
+  "id": "gusromares",
+  "title": "Edificio Gusromares",
+  "package": "C1",
+  "base": [
+    -708,
+    -641
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146803181",
+  "features": {
+    "w146803181": {
+      "version": 3,
+      "timestamp_utc": "2024-03-22T21:17:01+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146803181/history/3",
+      "tags": {
+        "name": "Edificio Gusromares",
+        "building": "yes",
+        "building:levels": "10",
+        "height": "31.68",
+        "addr:street": "Avenida Balboa"
+      },
+      "p": [
+        [
+          -717.90856,
+          -649.21681
+        ],
+        [
+          -720.7897,
+          -643.44344
+        ],
+        [
+          -720.96565,
+          -638.86456
+        ],
+        [
+          -720.4378,
+          -636.53088
+        ],
+        [
+          -718.04052,
+          -632.21744
+        ],
+        [
+          -712.48719,
+          -628.26898
+        ],
+        [
+          -707.94555,
+          -627.41735
+        ],
+        [
+          -705.59226,
+          -627.59431
+        ],
+        [
+          -701.69943,
+          -628.87729
+        ],
+        [
+          -698.01553,
+          -631.66443
+        ],
+        [
+          -696.15709,
+          -634.21931
+        ],
+        [
+          -694.48559,
+          -640.23601
+        ],
+        [
+          -695.15639,
+          -644.78171
+        ],
+        [
+          -696.23407,
+          -647.19281
+        ],
+        [
+          -699.47809,
+          -650.95325
+        ],
+        [
+          -705.60326,
+          -653.67403
+        ],
+        [
+          -710.22187,
+          -653.62979
+        ],
+        [
+          -712.68513,
+          -652.92194
+        ],
+        [
+          -717.90856,
+          -649.21681
+        ]
+      ],
+      "nodes": [
+        1600383654,
+        1600383780,
+        1600383736,
+        1600383696,
+        1600383581,
+        1600383602,
+        1600383726,
+        1600383578,
+        1600383584,
+        1600383740,
+        1600383646,
+        1600383742,
+        1600383786,
+        1600383744,
+        1600383772,
+        1600383747,
+        1600383634,
+        1600383787,
+        1600383654
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      6.22999,
+      6.75992
+    ],
+    "extremaXZHeightM": [
+      [
+        -701.69943,
+        -628.87729,
+        6.22999
+      ],
+      [
+        -712.68513,
+        -652.92194,
+        6.75992
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -717.90856,
+        -649.21681,
+        6.7276
+      ],
+      [
+        -720.7897,
+        -643.44344,
+        6.63519
+      ],
+      [
+        -720.96565,
+        -638.86456,
+        6.54502
+      ],
+      [
+        -720.4378,
+        -636.53088,
+        6.49412
+      ],
+      [
+        -718.04052,
+        -632.21744,
+        6.38867
+      ],
+      [
+        -712.48719,
+        -628.26898,
+        6.28376
+      ],
+      [
+        -707.94555,
+        -627.41735,
+        6.24119
+      ],
+      [
+        -705.59226,
+        -627.59431,
+        6.23025
+      ],
+      [
+        -701.69943,
+        -628.87729,
+        6.22999
+      ],
+      [
+        -698.01553,
+        -631.66443,
+        6.25408
+      ],
+      [
+        -696.15709,
+        -634.21931,
+        6.2852
+      ],
+      [
+        -694.48559,
+        -640.23601,
+        6.38013
+      ],
+      [
+        -695.15639,
+        -644.78171,
+        6.46732
+      ],
+      [
+        -696.23407,
+        -647.19281,
+        6.51934
+      ],
+      [
+        -699.47809,
+        -650.95325,
+        6.61385
+      ],
+      [
+        -705.60326,
+        -653.67403,
+        6.71831
+      ],
+      [
+        -710.22187,
+        -653.62979,
+        6.75437
+      ],
+      [
+        -712.68513,
+        -652.92194,
+        6.75992
+      ],
+      [
+        -717.90856,
+        -649.21681,
+        6.7276
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 10,
+    "groundM": 6.11,
+    "foundationDepthM": 0.77,
+    "firstSlabM": 4.65,
+    "pitchM": 2.7311111,
+    "roofScreenM": 2.45,
+    "heightM": 31.68,
+    "style": "gallery",
+    "glazing": "588094",
+    "shadow": "323f4f",
+    "wall": "d2d2c7",
+    "trim": "a6bbb6",
+    "estimates": "10 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "upperInsetM": 0.92,
+    "frontXZ": [
+      -709,
+      -628
+    ],
+    "frontRiseM": 0.482,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 1
+  }
+}

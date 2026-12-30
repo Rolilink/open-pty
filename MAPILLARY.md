@@ -746,3 +746,14 @@ and 281 passed the directional filter. These counts can include overlapping
 coverage. Six individual Commons copies of Mapillary frames were checked
 separately. See the [evidence notes](SOURCES.md#checkpoint-47) for limits.
 No Mapillary tiles, keys or photographs are in the model files.
+
+## Eastern Avenida Balboa · checkpoint 48
+
+Five automatic screens found nearby coverage. Candidate counts were
+475 near the hotel pair, 325 near Waters, 511 near Los Delfines, 298
+near Villa del Mar and 590 near Parque Urracá. These neighborhoods
+overlap and the counts are not unique photographs. Six distinct
+licensed frames from two groups contributed observations. The two
+neighbour assignments are tentative. All other matches, including
+records that could not be retrieved after a rate limit, were excluded.
+See [source notes](SOURCES.md#checkpoint-48).

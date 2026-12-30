@@ -625,3 +625,25 @@ Each height includes the embedded base and the estimated roof plant.
 | [PH 43 Green View](models/skyline/green43.md) | 34, 8 | 113.53 | `/#C1-green43` | `/#street-green43` | `/#street-green43-detail` | 167–169 |
 | [PH Belle View](models/skyline/belle43.md) | 30, 7 | 102.77 | `/#C1-belle43` | `/#street-belle43` | `/#street-belle43-detail` | 170–172 |
 | [P.H. Bella Vista](models/skyline/vista42.md) | 9 | 32.76 | `/#C1-vista42` | `/#street-vista42` | `/#street-vista42-detail` | 173–175 |
+
+## Eastern Avenida Balboa · checkpoint 48
+
+The west end of this tour begins near Parque Urracá. Compare the two
+48-level towers and continue toward BICSA and the two Los Delfines
+buildings. Heights include the embedded foundation. The last column
+lists the corresponding Godot camera numbers.
+
+| Building | Mapped levels | Height m and basis | Aerial | Street | Detail | Godot |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Le Méridien Panama](models/skyline/meridien.md) | 48 | 159.00 (OSM height tag) | `/#C1-meridien` | `/#street-meridien` | `/#street-meridien-detail` | 176–178 |
+| [Edificio Vista Marina](models/skyline/vistamarina.md) | 48 | 159.00 (OSM height tag) | `/#C1-vistamarina` | `/#street-vistamarina` | `/#street-vistamarina-detail` | 179–181 |
+| [BICSA](models/skyline/bicsa68.md) | 68 | 246.07 (Model estimate) | `/#C1-bicsa68` | `/#street-bicsa68` | `/#street-bicsa68-detail` | 182–184 |
+| [Princesa y Condesa del Mar](models/skyline/princesa.md) | 33 | 109.30 (Model estimate) | `/#C1-princesa` | `/#street-princesa` | `/#street-princesa-detail` | 185–187 |
+| [PH Villa del Mar](models/skyline/villamar.md) | 29 | 99.48 (Model estimate) | `/#C1-villamar` | `/#street-villamar` | `/#street-villamar-detail` | 188–190 |
+| [Contraloría General de la República](models/skyline/contraloria.md) | 18 | 61.25 (OSM height tag) | `/#C1-contraloria` | `/#street-contraloria` | `/#street-contraloria-detail` | 191–193 |
+| [Torre Davivienda](models/skyline/davivienda.md) | 24 | 86.01 (Model estimate) | `/#C1-davivienda` | `/#street-davivienda` | `/#street-davivienda-detail` | 194–196 |
+| [PH Los Delfines · Mar](models/skyline/delfinesmar.md) | 58 | 188.12 (Model estimate) | `/#C1-delfinesmar` | `/#street-delfinesmar` | `/#street-delfinesmar-detail` | 197–199 |
+| [Edificio Gusromares](models/skyline/gusromares.md) | 10 | 31.68 (OSM height tag) | `/#C1-gusromares` | `/#street-gusromares` | `/#street-gusromares-detail` | 200–202 |
+| [PH Waters on the Bay](models/skyline/waters.md) | 69 | 232.00 (OSM height tag) | `/#C1-waters` | `/#street-waters` | `/#street-waters-detail` | 203–205 |
+| [PH Los Delfines · Norte](models/skyline/delfinesnorte.md) | 58 | 188.70 (Model estimate) | `/#C1-delfinesnorte` | `/#street-delfinesnorte` | `/#street-delfinesnorte-detail` | 206–208 |
+| [P.H. Parque Urracá](models/skyline/parqueurraca.md) | 8, 2 | 30.32 (Model estimate) | `/#C1-parqueurraca` | `/#street-parqueurraca` | `/#street-parqueurraca-detail` | 209–211 |
