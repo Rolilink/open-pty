@@ -147,3 +147,13 @@ This corner belongs to the [Santa Ana task](https://github.com/Rolilink/open-pty
 The [Blender generator](scripts/street_bank.py) fits a curve to six points on the corner. The canopy projects beyond the entrances. Upstairs, two tall window rows sit above the mezzanine. A curved parapet screens the front of the top level. The red roof color and five levels come from OSM. The shape follows [two historical views](evidence/streets/bancocentral.json), taken in 2009 and 2015. The 16 m height, radius, finishes, rear volume and entrances are estimates. The narrow ends step in from the outline to clear both walking routes. Current signage, furnishings and later alterations are unverified.
 
 Use `node --test scripts/banco_central.test.js` to check the exported curve, façade depth, ownership and ground clearance.
+
+## Commercial rows in Santa Ana
+
+[Edificio Kodak](https://rolilink.github.io/open-pty/map/#H4-kodak) · [Vendela courtyard](https://rolilink.github.io/open-pty/map/#H4-vendela) · [Plaza La Central at street level](https://rolilink.github.io/open-pty/map/#street-centro-plazacentral) · [Record and area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)
+
+The eleven quick models in the [Santa Ana group](evidence/streets/santaanacentral.json) follow the named road into the older commercial blocks. The row includes two three-storey buildings at Avenida Central, Vendela Central, a five-storey neighbor, Textura, Pantera, Edificio Kodak, a six-storey apartment block, Chichi, Plaza La Central and Plaza Lulu. Each OSM parent appears once.
+
+At Vendela the eight-storey section rises above a seven-storey roof with an open courtyard. Kodak has a lower two-storey section facing the street, a red gable and a small light well. The five-storey building next to Textura has glazing above the shared wall. Look across the row to compare depth, grouping and the rhythm of the doors. These features are schematic until photographs identify each building. The four current [area photos](SOURCES.md#santa-ana-commercial-rows) support only a neighborhood comparison.
+
+To refine one building, collect multiple identified viewpoints, update its [profile](scripts/street_rows.py) and record the evidence and detail change in the same PR. Run `node --test scripts/street_rows.test.js` to check roof sections, lot boundaries and all 22 approach and detail views.

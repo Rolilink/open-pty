@@ -33,5 +33,23 @@
       "w385160877"
     ],
     "evidence": "evidence/streets/bancocentral.json"
+  },
+  "santaanacentral": {
+    "issue": 33,
+    "region": "Balboa",
+    "sites": [
+      "w1049492533",
+      "w386030128",
+      "r18298959",
+      "w1049492516",
+      "w385158354",
+      "w385158357",
+      "r18226470",
+      "w385158361",
+      "w385158364",
+      "w385158367",
+      "w384093930"
+    ],
+    "evidence": "evidence/streets/santaanacentral.json"
   }
 }

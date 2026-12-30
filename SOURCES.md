@@ -1346,3 +1346,9 @@ is shown in the 3D tiles.
 ## Avenida Central bank
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The pinned [way 385160877 v8](https://www.openstreetmap.org/way/385160877/history/8) supplies the outline, five levels and red roof color. [Two historical photographs](evidence/streets/bancocentral.json) show the rounded frontage, masonry piers, canopy and projecting eave. RicardoAndres39 photographed the branch in 2015 ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Sandra Cohen-Rose and Colin Rose photographed the oblique view in 2009 ([CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)). Both records come from Wikimedia Commons. The color image informs material choices. The sepia image helps place the openings. The [model](scripts/street_bank.py) includes no photographs, text or logos. See [terrain sources](TERRAIN.md).
+
+## Santa Ana commercial rows
+
+The [11 building records](evidence/streets/santaanacentral.json) cite four neighborhood photos via Wikimedia Commons. The district view is by 123Hollic. Two Avenida Central views are by Mónica J. Mora. The Plaza 5 de Mayo view is by CuentaPty507. All four are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each entry links the original revision and records the creator, file checksums, license and intended use. The viewer labels these as **Area photos**. They show street character and roof scale. Individual façades remain unverified.
+
+OSM supplies the footprints, parts, floor counts and Kodak roof tags. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The height convention, gable pitch and ridge, door and balcony positions, materials without a mapped color and all other relief are estimates. The lower part of Kodak extends to the adjoining wall at a seam smaller than 5.5 cm in the projected data. No photograph is embedded in a mesh.

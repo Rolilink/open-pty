@@ -14,6 +14,10 @@ Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
 [Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)
 
+[Kodak from above](https://rolilink.github.io/open-pty/map/#H4-kodak) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-kodak) · [Vendela courtyard](https://rolilink.github.io/open-pty/map/#H4-vendela) · [Plaza La Central](https://rolilink.github.io/open-pty/map/#street-centro-plazacentral-detail)
+
+[Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)
+
 ## One task to try
 
 Check a junction where the compact historic blocks meet the wider avenues.

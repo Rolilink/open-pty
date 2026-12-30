@@ -98,6 +98,7 @@ export function records(ledger=verify()){
     const row={id,kind,x,z,name,ref,levels,district,register,note,landscape,counts,
       asset,detail:item.detail||m.detail,edits:item.edits,agentSource:item.agentSource}
     if(references.length)row.photos=references
+    if(m.kind==='district'&&source.context)row.photoContext=source.context
     if(kind==='scene'){
       const scene=row.id.slice('scene/'.length)
       row.camera='credit-'+scene
