@@ -1,0 +1,36 @@
+{
+  "key": "punta-paitilla",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Three quick buildings on the Paitilla waterfront. Four licensed area views guide proposed residential detailing and scale, with the mapped three-, three- and four-level massing preserved.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1470028832": {
+      "before": null,
+      "after": "ea167b6d5284527185cd6217135f4a898fca608a4e1bc0fad607d5b7427ad42b"
+    },
+    "district/w342631432": {
+      "before": null,
+      "after": "cb559a281c3e474016b8ec61e553ba9729527332a0daa1e728e0f0aa55c37a4e"
+    },
+    "district/w342631460": {
+      "before": null,
+      "after": "ffceec59b323348ef4088537a4d7ab1aacd5688513367490ed819b887357c548"
+    }
+  }
+}

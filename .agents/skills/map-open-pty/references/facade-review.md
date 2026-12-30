@@ -332,3 +332,7 @@ Use one street view for the whole elevation and one oblique view for the returns
 ### Closely spaced apartments
 
 Keep separate buildings as separate owners, even on a narrow block. Check the distance to the next wall before adding a side entrance. Test the view to both outer corners of the frontage as well as the center. A center ray alone can miss a nearby corner that blocks an entire wing. Preserve gaps and shared edges as surveyed. A partial party wall can have windows above the adjoining roof. Test the lowest glazing vertex against that roof on both sides. In a narrow passage use a shorter camera distance and check the rendered frame after orbit limits apply. At balcony bays, run each sliding door down to the deck. A solid sill behind the rail leaves no way out.
+
+### Low buildings in front of a skyline
+
+From a bay panorama, the floor bands of a tower can appear to belong to a lower block in front of it. Check individual footprints and sight lines before attributing a roof or façade to a specific model. Preserve separately mapped lower volumes. Use distant photos as neighborhood context unless the subject is clearly identifiable. Follow the actual waterfront perimeter. Even a short, angled return needs a finish. Test both ends of the railing, the depth at the inside corner and the view back toward the entrance from the bay.

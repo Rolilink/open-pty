@@ -24,6 +24,10 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 [Edificio MultiBank 50](https://rolilink.github.io/open-pty/map/#C2-multibank) · [Condominio Leda](https://rolilink.github.io/open-pty/map/#street-centro-leda) · [P.H. Oldy](https://rolilink.github.io/open-pty/map/#C2-oldy) · [Models and estimates](../../../STREETS.md#eastern-calle-50)
 
+## Punta Paitilla
+
+[Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#C2-terraras) · [Corner building at street level](https://rolilink.github.io/open-pty/map/#street-centro-paitillaesquina) · [Looking back from the bay](https://rolilink.github.io/open-pty/map/#C2-paitillaorilla) · [Models and estimates](../../../STREETS.md#punta-paitilla)
+
 ## One task to try
 
 Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.

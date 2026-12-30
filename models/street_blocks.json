@@ -112,5 +112,15 @@
       "w1317288363"
     ],
     "evidence": "evidence/streets/callecincuentaeste.json"
+  },
+  "paitillapunta": {
+    "issue": 19,
+    "region": "Paitilla",
+    "sites": [
+      "w342631432",
+      "w342631460",
+      "w1470028832"
+    ],
+    "evidence": "evidence/streets/paitillapunta.json"
   }
 }
