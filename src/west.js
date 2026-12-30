@@ -111,6 +111,8 @@ const streets=new Set([28878221,380227012,...twoLane,...threeLane,28878111,28878
 const balboaLanes=new Map([
   [1227045733,3],[1329449551,3],[1262198713,3],[1327549851,3],
   [1124504382,3],[1318180629,3],[697805214,3],[146688137,2],
+  // Balboa near YOO and Hilton. OSM ways v5, v1, v2 and v6 respectively.
+  [1124504383,3],[1327549853,3],[1575137198,3],[146688136,2],
   // Calidonia. Only one-way carriageways with explicit OSM lane counts.
   [82306606,3],[73332664,3],[1422723353,3],[265170931,3],
   [74465920,2],[82106782,2],[1422723375,4],[1422723374,4],[1422723373,4]
@@ -530,6 +532,24 @@ function mundialDriveway(batch,points,y,ground) {
 
 export function blockStreet(batch,id,points,width,y,ground) {
   calidoniaFurniture(batch,id,points,ground)
+  // Service drives w793806352 v3 and w1211499197 v3 are both tagged
+  // one-way and paving stones. Reuse the mapped points and road height.
+  if(id===793806352||id===1211499197){
+    batch.tint(0xb3afa3)
+    batch.street(points,width+.52,y-.042,ground,.115,true)
+    batch.tint(0x797877)
+    batch.street(points,width,y,ground,.105,true)
+    for(let i=1;i<points.length;i++){
+      const [x,z]=points[i-1],[u,v]=points[i]
+      const l=Math.hypot(u-x,v-z),dx=(u-x)/l,dz=(v-z)/l
+      for(let s=1.15;s<l-1;s+=.72){
+        const q=k=>[x+dx*s+dz*k,z+dz*s-dx*k]
+        batch.tint(0x93938f)
+        batch.street([q(-width*.493),q(width*.493)],.032,y+.019,ground,.008,true)
+      }
+    }
+    return true
+  }
   // Original additions in this branch are dedicated under CC0 1.0.
   if(id===basilicaAvenue) {
     // w619834155 v8 tags three lanes, one-way and asphalt.

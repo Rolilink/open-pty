@@ -680,6 +680,6 @@ estimates. The mapped envelopes are unchanged. See each building record for late
 | [Torre Davivienda](models/skyline/davivienda.md) | 1.20 | 1.23 | 1.23 | A sloping screen with individual lips gives way to a diagonal break in the glass |
 | [PH Los Delfines · Mar](models/skyline/delfinesmar.md) | 0.44 | 1.41 | 1.41 | The seaward tower has tiered balcony bands with returns at the opposite end from the northern model |
 | [Edificio Gusromares](models/skyline/gusromares.md) | 0.44 | 0.88 | 0.89 | The short facets around the curved perimeter carry gallery edges, supports and guards |
-| [PH Waters on the Bay](models/skyline/waters.md) | 0.44 | 1.59 | 1.59 | Recessed glazing sits behind the rail and edge of each balcony |
+| [PH Waters on the Bay](models/skyline/waters.md) | 0.44 | 1.60 | 1.60 | Two recessed balcony stacks share a pale upright above the blue and silver screen |
 | [PH Los Delfines · Norte](models/skyline/delfinesnorte.md) | 0.44 | 1.38 | 1.39 | The northern model reverses the balcony returns relative to the seaward model |
 | [P.H. Parque Urracá](models/skyline/parqueurraca.md) | 0.44 | 1.13 | 1.14 | Gallery slabs project from the longer wall with separate guards and side returns |

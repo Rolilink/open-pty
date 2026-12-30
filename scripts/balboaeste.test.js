@@ -70,7 +70,7 @@ for(const [id,[key,floors]] of Object.entries(expected)){
 test('Street imagery stays pinned to licensed files and does not supply tower heights',()=>{
   for(const [id,m] of Object.entries(sites)){
     const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0' && (id!=='bicsa68'||r.title.includes('Mapillary')))
-    assert.equal(photos.length,({meridien:6,vistamarina:7,contraloria:3,davivienda:7,villamar:6,princesa:7})[id]??0)
+    assert.equal(photos.length,({meridien:6,vistamarina:7,contraloria:3,davivienda:7,villamar:6,princesa:7,waters:9})[id]??0)
     for(const r of photos){
       assert.equal(r.creator,'edward')
       assert.match(r.url,/commons\.wikimedia\.org.*[&?]oldid=\d+/)

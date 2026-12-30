@@ -3,7 +3,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {Raycaster,Vector3} from 'three'
-import {hotel,hiltonPoint,frontageStops} from '../src/balboa_frontage.js'
+import {hotel,hiltonPoint,frontageStops,frontageGroves,plantingStations} from '../src/balboa_frontage.js'
 import {tileMeshes} from '../src/geometry.js'
 import {signedClearance} from './block_checks.mjs'
 
@@ -58,4 +58,78 @@ test('The raised hotel connection spans the short gap and leaves the road to Vil
   assert.ok(street)
   const a=street[3].reduce((p,q)=>Math.abs(q[1]+654)<Math.abs(p[1]+654)?q:p)
   assert.equal(new Raycaster(new Vector3(a[0],8,a[1]),new Vector3(0,1,0),0,18).intersectObject(site).length,0)
+})
+
+// Test the actual district layer, including terrain. Keep the portals and
+// drives clear in front of the estimated recessed party screens.
+test('The four Balboa seams close to the podium line and leave two frontage drives usable',()=>{
+  const data=JSON.parse(readFileSync('public/city/-1_-1.json'))
+  const sites=JSON.parse(readFileSync('models/native.json'))
+  const [site]=tileMeshes(data,new Set(sites.flatMap(r=>r.replaces)),()=>5.1)
+  for(const [i,[a,b,z]] of frontageStops.entries()){
+    for(const p of [.23,.51,.8]){
+      const x=a+(b-a)*p
+      const hit=h=>new Raycaster(new Vector3(x,5.1+h,z+1),new Vector3(0,0,-1),0,2).intersectObject(site).length
+      assert.ok(hit(1.73)&&hit(12.25),'open seam '+i+' at '+p)
+      assert.equal(hit(43),0)
+    }
+  }
+  for(const id of [793806352,1211499197]){
+    const path=data.roads.find(([ref])=>ref===id)[3]
+    for(let i=1;i<path.length;i++)for(let j=0;j<=8;j++){
+      const [x,z]=path[i-1].map((v,k)=>v+(path[i][k]-v)*j/8)
+      const ray=new Raycaster(new Vector3(x,5.72,z),new Vector3(0,1,0),0,3.28)
+      assert.equal(ray.intersectObject(site).length,0,'obstructed driveway '+[id,x,z])
+    }
+  }
+})
+
+// At YOO the wraps are single chamfered slabs. Sampling rectangular
+// underside triangles alone misses the actual distance to the glazing.
+test('YOO keeps a projecting balcony and an open, roofed entrance at both inspection distances',async()=>{
+  const {nativeSites,loadSite,silhouette}=await import('../src/native.js')
+  const m=nativeSites().find(r=>r.id==='yoo')
+  const theta=11.077244697*Math.PI/180
+  const front=new Vector3(Math.sin(theta),0,Math.cos(theta))
+  const edge=new Vector3(front.z,0,-front.x)
+  const origin=(x,s,y)=>new Vector3(m.x,m.groundM+y,m.z).addScaledVector(front,s).addScaledVector(edge,x)
+  const read=path=>JSON.parse(readFileSync(path))
+  const records=read('models/casco/yoo.sources.json').filter(r=>r.title.includes('Mapillary'))
+  assert.equal(records.length,14)
+  for(const r of records){
+    assert.equal(r.creator,'edward')
+    assert.equal(r.license,'CC-BY-SA-4.0')
+    assert.ok(m.sources.includes(r.url)&&r.verified&&/oldid=\d+/.test(r.url))
+    assert.match(r.sha1,/^[a-f0-9]{40}$/)
+  }
+  for(const mesh of [silhouette(read('public/yoo-mid.json')),await loadSite(m,Uint8Array.from(readFileSync(m.url)).buffer)]){
+    mesh.position.set(m.x,m.groundM,m.z)
+    mesh.updateMatrixWorld(true)
+    const depth=(x,h)=>new Raycaster(origin(x,48,h),front.clone().negate()).intersectObject(mesh,true)[0].distance
+    assert.ok(depth(0,3.5)-depth(-18,3.5)>6.8,'deep central opening')
+    const under=(x,s,h)=>new Raycaster(origin(x,s,h),new Vector3(0,1,0)).intersectObject(mesh,true)[0].distance
+    assert.ok(Math.abs(under(0,44,8)-5.16)<.02,'gray lintel underside')
+    assert.ok(Math.abs(under(-8,43,18)-2.59)<.02,'projecting panels')
+    for(const x of [-11.1,9.94]){
+      const projection=depth(x,92.09)-depth(x,90.14)
+      assert.ok(projection>2.27&&projection<2.66,'recess behind bay balcony '+projection)
+    }
+  }
+})
+
+test('Estimated roadside trees and their low companions clear every mapped lane',()=>{
+  const {roads}=JSON.parse(readFileSync('public/city/-1_-1.json'))
+  assert.ok(frontageGroves.length>=10)
+  for(const [x,z] of frontageGroves){
+    for(const [,width,,points] of roads)for(let i=1;i<points.length;i++){
+      const [a,b]=points[i-1],[c,d]=points[i],dx=c-a,dz=d-b
+      const length2=dx*dx+dz*dz
+      if(length2<1e-8)continue
+      for(const [px,pz] of plantingStations(x,z)){
+        const t=Math.max(0,Math.min(1,((px-a)*dx+(pz-b)*dz)/length2))
+        const gap=Math.hypot(px-a-t*dx,pz-b-t*dz)-width/2
+        assert.ok(gap>.34,'tree base crosses road at '+[px,pz,gap])
+      }
+    }
+  }
 })

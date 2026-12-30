@@ -149,11 +149,11 @@
     "roofScreenM": 4.9,
     "heightM": 232.0,
     "style": "ribbon",
-    "glazing": "61869e",
-    "shadow": "2b465e",
-    "wall": "eae9e3",
-    "trim": "82b1bf",
-    "estimates": "69 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "glazing": "497886",
+    "shadow": "304654",
+    "wall": "e1e0d9",
+    "trim": "789497",
+    "estimates": "69 levels and 232 m are mapped. Light and darker striped screen beside the hotel, narrow upright frame and stacked turquoise balconies inferred from the frontage sequence and two skyline views. Bay widths, entrance, top, side returns and internal levels are estimates.",
     "upperInsetM": 2.1,
     "frontXZ": [
       -332,
@@ -164,12 +164,10 @@
     "depthM": 3.55,
     "podiumLevels": 8,
     "facadeProfile": {
-      "type": "water-bands",
+      "type": "paired-water-bays",
       "projectionM": 1.6,
-      "bayM": 4.01,
-      "course": 6,
       "glazingInsetM": 0,
-      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+      "basis": "Two stacks divided by a projecting blade and set behind pale outer uprights. Offset first bays, blade widths and depth estimated."
     }
   }
 }
