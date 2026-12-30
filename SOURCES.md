@@ -7,7 +7,7 @@ Public visibility and a working download do not establish rights.
 
 The following checks apply to these versions and transformations only.
 Checksums are SHA-256 over the downloaded bytes, rechecked 2026-12-28.
-The public credit and liability notices in [README](README.md) travel
+The public credit and liability notices in [viewer guide](GUIDE.md) travel
 with the data. Do not remove them from redistributions.
 
 * © OpenStreetMap contributors, [copyright and attribution](https://www.openstreetmap.org/copyright),

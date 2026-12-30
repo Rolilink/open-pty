@@ -1,5 +1,5 @@
 // The Vite runtime only sees the outputs of scripts/scenes.mjs.
-const root=new URL('/scenes/',location.origin)
+const root=new URL('./scenes/',document.baseURI)
 const res=await fetch(new URL('catalog.json',root))
 if(!res.ok)throw Error('Missing scene catalogue')
 const data=await res.json()

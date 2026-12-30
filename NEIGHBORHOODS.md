@@ -7,6 +7,8 @@ Use the [open-data mapping skill](.agents/skills/map-open-pty/SKILL.md) for
 evidence checks, Blender scenes and PRs. Use the numeric issue reference
 in your PR and leave the rest of the package available.
 
+[Browse zone galleries, live cameras and open tasks](zones/)
+
 ## Starting point
 
 At checkpoint 02, 75 tiles passed geometry checks and 13 custom landmarks were integrated. Eight camera views were tested on desktop and emulated mobile. Terrain was flat. The 168-tile metro candidate still needed review. The [coverage ledger](QUEUE.md) tracks subsequent builds. A tile count alone does not establish neighborhood completion.
@@ -79,7 +81,7 @@ Each bridge needs a dedicated model, verified deck profile and bank connections.
 - Record source date, actual footprint or tile IDs, roads, building counts, landmark IDs, measured versus inferred heights, and missing data. Reuse features across borders.
 - Compare at least one overview and two street viewpoints per package with available open references. Record viewpoint coordinates and source links. Identify unobserved streets and uncertain geometry explicitly. Keep credentials, raw reference imagery and temporary captures out of Git.
 - Test desktop and phone-size views, navigation, seams, scale, asset size and geometry. Record physical-device testing separately.
-- Arrange [independent reviews by task](CONTRIBUTING.md#choose-tools-by-task). Check location, evidence, licences and attribution in one pass. Check geometry, silhouette and rendering in another. Fix issues and repeat affected checks. Record planned, generated, modeled, reviewed and published stages separately, with the commit and outstanding limitations.
+- Arrange [independent reviews by task](.agents/skills/map-open-pty/references/workers.md#choose-tools-by-task). Check location, evidence, licences and attribution in one pass. Check geometry, silhouette and rendering in another. Fix issues and repeat affected checks. Record planned, generated, modeled, reviewed and published stages separately, with the commit and outstanding limitations.
 - Keep Open PTY independent. Prepare any OpenCities export separately.
 
 ## Geographic references

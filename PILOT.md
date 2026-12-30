@@ -53,7 +53,7 @@ generator and published URLs are unchanged.
 ## Reproduce
 
 Use the same Node 24, npm dependencies and local Chrome as the
-[main viewer](README.md). Run the comparisons sequentially from the root.
+[main viewer](GUIDE.md). Run the comparisons sequentially from the root.
 
 ```sh
 mkdir -p .cache/pilot13
@@ -70,7 +70,7 @@ Other stops include `#C3-line`, `#S3-azucar`, `#S1-viaduct`,
 `#S4-lucre`, `#E2-close`, `#E2-pedregal`, `#view-9` and `#view-15`.
 The one-off fault injection and assertions described below were separate local checks. Metrics and inspection frames stay in the ignored pilot directory.
 No credentials or remote tiles are required. The existing open data
-[credits and licences](README.md) apply to the in-memory derived data.
+[credits and licences](GUIDE.md) apply to the in-memory derived data.
 
 ## Results on 013fada
 

@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: CC0-1.0
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import {resolve,relative,dirname} from 'node:path'
+import './zone_docs.mjs'
+const read=f=>readFileSync(f,'utf8')
+const zones=JSON.parse(read('zones/areas.json'))
+const film=JSON.parse(read('site/film.json'))
+const anchors=JSON.parse(read('inspections.json'))
+const views=read('src/main.js')+read('src/tour.js')
+const available=new Set([...Object.keys(anchors),...Array.from(views.matchAll(/\['([\w-]+)','/g),m=>m[1])])
+
+test('The film and featured views reference real camera IDs',()=>{
+  assert.equal(film.length,9)
+  for(const s of film)assert(available.has(s.camera),s.camera)
+  assert.equal(new Set(zones.map(z=>z.slug)).size,6)
+  assert.equal(new Set(zones.flatMap(z=>z.places.map(p=>p.issue))).size,24)
+  for(const zone of zones){
+    const previews=zone.places.filter(p=>p.preview)
+    if(zone.details.length)assert(previews.some(p=>p.id===zone.cover))
+    else assert.equal(previews.length,0)
+    for(const p of [...zone.places,...zone.details])assert(available.has(p.camera),p.camera)
+    for(const d of zone.details)assert(previews.some(p=>p.id===d.id),d.id)
+  }
+})
+
+test('All local links from the contributor pages resolve inside the checkout',()=>{
+  const skill='.agents/skills/map-open-pty'
+  const names=['README.md','AGENTS.md','GUIDE.md','CONTRIBUTING.md','NEIGHBORHOODS.md',
+    'site/README.md',skill+'/SKILL.md',skill+'/references/workers.md',
+    ...readdirSync('zones',{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>'zones/'+f)]
+  for(const name of names){
+    const md=read(name).replace(/```[\s\S]*?```/g,'')
+    for(const [,path]of md.matchAll(/\]\(([^\s)]+)\)/g)){
+      if(/^(https?:|#)/.test(path))continue
+      const [file,fragment]=path.split('#')
+      const target=resolve(dirname(name),file)
+      assert(!relative('.',target).startsWith('..')&&existsSync(target),name+' → '+file)
+      if(fragment&&file.endsWith('.md')){
+        const ids=read(target).split('\n').filter(line=>line.startsWith('#')).map(line=>line
+          .replace(/^#+\s*/,'').toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replaceAll(' ','-'))
+        assert(ids.includes(fragment),name+' → '+path)
+      }
+    }
+  }
+})
+
+test('The front page uses only published film and image paths',()=>{
+  const media=['open-pty.mp4','film-cover.jpg']
+  for(const z of zones){
+    if(z.details.length)media.push(z.slug+'.mp4')
+    for(const p of z.places.filter(p=>p.preview))media.push(p.id+'.jpg')
+  }
+  const files=['README.md',...readdirSync('zones',{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>'zones/'+f)]
+  for(const file of files){
+    const doc=read(file)
+    assert(!/\.ts\.net|\/Users\/|\.cache\/|\.token\b/.test(doc),file)
+    for(const [,name]of doc.matchAll(/github\.io\/open-pty\/media\/([^)]+)/g))assert(media.includes(name),file+' '+name)
+  }
+  assert(read('README.md').includes('/open-pty/#film'))
+})

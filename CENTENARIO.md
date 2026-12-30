@@ -95,7 +95,7 @@ edges are illustrative. The planting band ends abruptly in some overviews.
 
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 via [Geofabrik Panama](https://download.geofabrik.de/central-america/panama.html),
-December 26, 2026. The [README](README.md) supplies the ODbL 1.0 terms
+December 26, 2026. The [viewer guide](GUIDE.md) supplies the ODbL 1.0 terms
 and Copernicus WorldDEM-30 credit. The model directories include other
 source credits. The [reference helper](MAPILLARY.md) returned the following
 unique image and sequence counts within 175 m. Proximity alone does not
@@ -115,7 +115,7 @@ No photos or raw coverage tiles are distributed.
 
 ## Reproduction
 
-Use the [regional build sequence](README.md#rebuild-the-geography) first.
+Use the [regional build sequence](GUIDE.md#rebuild-the-geography) first.
 The ignored area cache is keyed to the PBF SHA-256. Rebuild it explicitly
 with `.cache/venv/bin/python scripts/woodland.py` after changing extracts.
 For the reviewed input, rerun the following from the repository root.

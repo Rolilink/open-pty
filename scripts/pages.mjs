@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: CC0-1.0
+// Copy only reviewed release output and named gallery assets. Never publish
+// the worktree, cached evidence, authoring scenes or third-party media.
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {mkdirSync,copyFileSync,existsSync,lstatSync,readFileSync,writeFileSync,
+        readdirSync,renameSync,rmSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+import './zone_docs.mjs'
+
+const guard=()=>assert(!existsSync('.cache/PAUSE')&&!existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'),'Paused')
+guard()
+const read=f=>readFileSync(f,'utf8')
+const zones=JSON.parse(read('zones/areas.json'))
+const shots=JSON.parse(read('site/film.json'))
+const root='.cache/pages'
+const tmp=root+'-building'
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const revision=JSON.parse(read('dist/scenes/catalog.json'))
+assert(revision.sites.length>0)
+assert(!/["']\/(assets|scenes)\//.test(read('dist/index.html')),'Use vite build --base=./')
+assert(!lstatSync('.cache').isSymbolicLink())
+function removeGenerated(path){
+  if(!existsSync(path))return
+  assert(!lstatSync(path).isSymbolicLink()&&read(path+'/.nojekyll')==='Open PTY static build\n')
+  rmSync(path,{recursive:true})
+}
+function put(file,text){writeFileSync(tmp+'/'+file,text)}
+function copy(file,target){
+  assert(lstatSync(file).isFile()&&lstatSync(file).size<98000000,file)
+  copyFileSync(file,tmp+'/'+target)
+}
+removeGenerated(tmp)
+mkdirSync(tmp)
+put('.nojekyll','Open PTY static build\n')
+for(const name of ['media','mini','map'])mkdirSync(tmp+'/'+name)
+for(const path of readdirSync('dist',{recursive:true}).sort()){
+  const info=lstatSync('dist/'+path)
+  assert(!info.isSymbolicLink()&&!path.split('/').some(k=>k.startsWith('.')))
+  if(info.isDirectory())mkdirSync(tmp+'/map/'+path,{recursive:true})
+  else{
+    assert(/\.(html|css|js|txt|glb|json|bin|gz)$/.test(path),path)
+    copy('dist/'+path,'map/'+path)
+  }
+}
+for(const file of ['mark.svg','atlas.js','atlas.css'])copy('site/'+file,file)
+copy('site/map.js','map/entry.js')
+put('map/index.html',read('dist/index.html').replace('</body>',
+  '<div id="load-hint" role="status" style="position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);padding:12px 19px;background:#fff;color:#07364b;border-radius:8px;max-width:74vw;font:16px system-ui;z-index:7">Loading nearby blocks…</div><script src="./entry.js"></script></body>'))
+
+const source=process.env.PTY_MEDIA_DIR||'.cache/share/media'
+assert(!lstatSync(source).isSymbolicLink())
+const files=['open-pty.mp4','film-cover.jpg']
+const views=zones.flatMap(z=>z.places.filter(p=>p.preview))
+for(const z of zones){
+  if(!z.details.length)continue
+  assert(/^[a-z-]+$/.test(z.slug))
+  files.push(z.slug+'.mp4')
+}
+for(const v of views)files.push(v.id+'.jpg')
+const hashes={}
+for(const file of files){
+  guard()
+  const input=source+'/'+file
+  copy(input,'media/'+file)
+  hashes[file]=createHash('sha256').update(readFileSync(input)).digest('hex')
+  if(file.endsWith('.mp4')){
+    const streams=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',input])).streams
+    const launch=file==='open-pty.mp4'
+    const seconds=launch?shots.length*4:zones.find(z=>z.slug+'.mp4'===file).details.length*3
+    assert.equal(streams[0].codec_name,'h264')
+    assert.equal(+streams[0].nb_frames,seconds*24)
+    assert.equal(streams.length,launch?2:1)
+    if(launch)assert(streams[1].codec_name==='aac'&&Math.abs(+streams[1].duration-seconds)<.05)
+  }else if(file!=='film-cover.jpg'){
+    execFileSync('ffmpeg',['-nostdin','-loglevel','error','-i',input,'-vf','scale=304:-2','-q:v','4','-frames:v','1',tmp+'/mini/'+file])
+  }
+}
+const rows=views.map(p=>'<a data-id="'+p.id+'" href="#show-'+p.id+'" aria-current="'+(p.id==='C1')+'"><img alt="" src="./mini/'+p.id+'.jpg" width="74" height="48">'+esc(p.preview)+'</a>').join('\n')
+const select=zones.map(z=>'<option value="'+z.slug+'">'+esc(z.name)+'</option>').join('')
+const notices=read('TERRAIN.md').split('## Credits\n')[1].split('[Product licence]')[0].trim()
+assert(notices.includes('WorldDEM-30')&&notices.includes('European Union'))
+const data=JSON.stringify(zones).replaceAll('<','\\u003c')
+put('index.html',read('site/atlas.html').replace('%ZONES%',rows).replace('%OPTIONS%',select)
+  .replace('%TERRAIN%',esc(notices)).replace('</body>','<script type="application/json" id="atlas-data">'+data+'</script></body>'))
+put('release.json',JSON.stringify({scenes:revision.sites.length,areas:zones.length,previews:views.map(v=>v.id),media:hashes},null,2)+'\n')
+guard()
+removeGenerated(root)
+renameSync(tmp,root)
+console.log('Published files ready at',root,revision.sites.length,'3D scenes,',views.length,'featured views,',files.length,'media files')

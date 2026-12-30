@@ -54,7 +54,7 @@ is claimed for these assets.
 
 Plan geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 under ODbL 1.0 via [Geofabrik Panama](https://download.geofabrik.de/central-america/panama.html),
-snapshot 2026-12-26. The 50 m surface follows the [base terrain credits](README.md).
+snapshot 2026-12-26. The 50 m surface follows the [base terrain credits](GUIDE.md).
 The study areas are work packages. They do not assert district boundaries.
 
 - [Los Andes w533186421](https://www.openstreetmap.org/way/533186421)
@@ -100,7 +100,7 @@ The study areas are work packages. They do not assert district boundaries.
 
 ## Rebuild and audit
 
-Use the [regional base](README.md#rebuild-the-geography) and
+Use the [regional base](GUIDE.md#rebuild-the-geography) and
 [Blender setup](EAST.md#rebuild-and-verify). Run from the project root.
 
 ```sh

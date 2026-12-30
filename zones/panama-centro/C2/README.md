@@ -1,0 +1,34 @@
+[Panamá Centro](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)
+
+# C2 · Calle 50 and Paitilla
+
+El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Punta Pacífica.
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#sky-point) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · Issue [#19](https://github.com/Rolilink/open-pty/issues/19)
+
+[![Calle 50 and Paitilla in Open PTY](https://rolilink.github.io/open-pty/media/C2.jpg)](https://rolilink.github.io/open-pty/map/#sky-point)
+
+## One task to try
+
+Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.
+
+Read the discussion on [#19](https://github.com/Rolilink/open-pty/issues/19) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+
+**Also in scope** — Tower heights, podiums, Parque Omar and waterfront.
+
+## Inspect the sample
+
+The survey starts at [Obarrio](https://rolilink.github.io/open-pty/map/#C2) (8.98286, -79.5184). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+
+| Street view | OSM road | Camera bearing |
+| --- | --- | --- |
+| [View 1](https://rolilink.github.io/open-pty/map/#C2-1) | [Way 1124505942](https://www.openstreetmap.org/way/1124505942) | 149.2° |
+| [View 2](https://rolilink.github.io/open-pty/map/#C2-2) | [Way 368474195](https://www.openstreetmap.org/way/368474195) | 149.3° |
+
+Sample tiles from [inspections.json](../../../inspections.json) — `-1_-1`, `-1_-2`, `0_-1`, `0_-2`.
+
+In your PR, use `Refs #19`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+
+Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
+
+[Next in this zone](../C3/)

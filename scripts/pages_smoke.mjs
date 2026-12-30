@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: CC0-1.0
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+import {existsSync,readFileSync} from 'node:fs'
+import {preview} from 'vite'
+const guard=()=>assert(!existsSync('.cache/PAUSE')&&!existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'))
+guard()
+const online=process.argv.includes('--public')
+const host=online?null:await preview({configFile:false,root:process.cwd(),base:'/open-pty/',
+  preview:{port:0,host:'127.0.0.1'},build:{outDir:'.cache/pages'},logLevel:'error'})
+const base=online?'https://rolilink.github.io/open-pty/':host.resolvedUrls.local[0]
+assert(base.endsWith('/open-pty/'),base)
+const zones=JSON.parse(readFileSync('zones/areas.json'))
+const cameras=zones.flatMap(z=>z.places.filter(p=>p.preview))
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+  for(const mobile of [false,true]){
+    const name=(online?'public-':'local-')+(mobile?'phone':'desktop')
+    const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:1440,height:960},
+      reducedMotion:'reduce',hasTouch:mobile,isMobile:mobile})
+    const failures=[],files=[]
+    page.on('pageerror',e=>failures.push(e.message.slice(0,180)))
+    page.on('response',res=>{
+      if(!res.url().startsWith(base)||res.status()>=400)failures.push([res.status(),res.url().slice(0,122)])
+      files.push(res.url().slice(base.length))
+    })
+    await page.goto(base,{waitUntil:'load',timeout:70000})
+    await page.waitForFunction(()=>document.querySelector('#image')?.naturalWidth>300)
+    await page.screenshot({path:'.cache/'+name+'.jpg',type:'jpeg',quality:91,fullPage:mobile})
+    assert.deepEqual(failures,[])
+    assert(!files.some(p=>p.startsWith('map/')||p.endsWith('.mp4')))
+    assert.equal(await page.locator('.routes a').count(),cameras.length)
+    for(const p of cameras){
+      guard()
+      await page.locator('[data-id="'+p.id+'"]').click()
+      assert.equal(await page.locator('#title').textContent(),p.preview)
+      assert.equal(await page.locator('#enter').getAttribute('href'),'./map/#'+p.camera)
+      await page.locator('#image').evaluate(img=>img.decode())
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+    }
+    for(const z of zones){
+      await page.selectOption('#area',z.slug)
+      assert.deepEqual(await page.locator('.issue').evaluateAll(ns=>ns.map(a=>+a.href.split('/').pop())),z.places.map(p=>p.issue))
+    }
+    const shots=mobile?['film']:['film',...zones.filter(z=>z.details.length).map(z=>'tour-'+z.slug)]
+    for(const hash of shots){
+      await page.goto(base+'#'+hash)
+      const v=page.locator('video')
+      await v.waitFor({state:'visible'})
+      const duration=await v.evaluate(async video=>{
+        video.muted=true
+        await video.play()
+        return video.duration
+      })
+      assert(Math.abs(duration-(hash==='film'?36:zones.find(z=>'tour-'+z.slug===hash).details.length*3))<.1)
+      await page.waitForFunction(()=>document.querySelector('video').currentTime>.16)
+      await page.keyboard.press('Escape')
+      assert.equal(await page.locator('dialog[open]').count(),0)
+    }
+    await page.locator('[data-id="C1"]').click()
+    console.log(name,'five views and 24 issues,',shots.length,'videos, no preloaded video or 3D')
+    const siteRequests=files.length
+    await page.locator('#enter').click()
+    await page.waitForURL('**/map/#sky-balboa')
+    await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
+    const status=await page.locator('#status').textContent()
+    assert(status.includes('Blender scenes')&&!status.includes('Simplified'),status)
+    const first=await page.evaluate(()=>({
+      tiles:JSON.parse(document.querySelector('#city').dataset.stats).tiles,
+      bytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.encodedBodySize,0),
+      width:innerWidth}))
+    const firstFiles=files.slice(siteRequests)
+    assert(first.tiles>0&&first.tiles<100)
+    assert.equal(await page.locator('#load-hint').isVisible(),false)
+    await page.screenshot({path:'.cache/'+name+'-3d.jpg',type:'jpeg',quality:90})
+    const start=files.length
+    for(const hash of ['street-yoo','sky-costa']){
+      await page.goto(base+'map/#'+hash)
+      await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
+      const label=await page.locator('#status').textContent()
+      assert(label.includes('Blender scenes')&&!label.includes('Simplified'),label)
+    }
+    console.log(name,first,firstFiles.length,'initial files,',files.length-start,'on demand',
+      files.filter(f=>f.endsWith('.glb.gz')).length,'compressed meshes')
+    assert(files.length>start&&files.slice(start).some(p=>p.startsWith('map/city/')))
+    assert.deepEqual(failures,[])
+    await page.locator('.brand').click()
+    await page.waitForURL(base)
+    await page.close()
+  }
+}finally{await browser.close();await host?.close()}
+console.log('ATLAS_OK')

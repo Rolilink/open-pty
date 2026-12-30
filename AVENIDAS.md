@@ -93,7 +93,7 @@ lane widths without tags and the position of supports are inferred.
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 ODbL, [Geofabrik Panama](https://download.geofabrik.de/central-america/panama.html)
 2026-12-26. The [source ledger](public/city/manifest.json) records the
-PBF checksum. See the [WorldCover credit and terms](README.md) for the
+PBF checksum. See the [WorldCover credit and terms](GUIDE.md) for the
 2021 class mask. Open architectural credits and photo dates are in the
 two model notes above. Public Mapillary viewer comparisons below are
 attributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
@@ -136,7 +136,7 @@ loading pilot should measure these costs before any production change.
 
 ## Reproduce
 
-Use the [base rebuild](README.md) through checkpoint 11, including
+Use the [base rebuild](GUIDE.md) through checkpoint 11, including
 `west.json` and the verified WorldCover raster. The Blender commands use
 Python 3.13 and Blender Foundation bpy 5.3.1. The native check reopens
 the scenes and imports their exported GLBs.
@@ -238,7 +238,7 @@ the walkway endpoint from the branch that reaches Avenida Balboa.
 
 ## La Exposición · checkpoint 35
 
-Open a link in the [local viewer](README.md). Follow the park from
+Open a link in the [local viewer](GUIDE.md). Follow the park from
 Calle 34 Este to Calle de la Concordia. The
 [block audit](models/skyline/exposicion.md) distinguishes the seven
 mapped crossing approaches and the evidence for their markings.

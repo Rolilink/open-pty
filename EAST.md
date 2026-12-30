@@ -83,7 +83,7 @@ current access or provide navigation advice.
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 ODbL 1.0 via [Geofabrik](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf).
-See [README](README.md) for Copernicus attribution. Detailed OSM and
+See [viewer guide](GUIDE.md) for Copernicus attribution. Detailed OSM and
 Commons credits accompany each native source above. These are direct
 public viewer observations using [backend discovery](MAPILLARY.md).
 Counts are unique nearby IDs and sequences within 175 m. They do not
@@ -132,7 +132,7 @@ thresholds are 700 m desktop or 510 m phone. Medium thresholds are
 ## Rebuild and verify
 
 The included files run without Blender. To regenerate them, first follow
-the [geography rebuild](README.md#rebuild-the-geography). Use Python 3.13
+the [geography rebuild](GUIDE.md#rebuild-the-geography). Use Python 3.13
 and Blender Foundation bpy 5.3.1 in an isolated environment. Run the
 following from the root. Rebuilding overwrites the generated scenes and
 exports. Preserve manual edits separately.

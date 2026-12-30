@@ -14,7 +14,10 @@
     "godot": "node scripts/godot.mjs",
     "test": "node --test",
     "preview": "vite preview --host 127.0.0.1",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "zones": "node scripts/zone_docs.mjs --write",
+    "pages": "vite build --base=./ && node scripts/pages.mjs",
+    "check:pages": "node scripts/pages_smoke.mjs"
   },
   "dependencies": {
     "three": "0.188.0"
