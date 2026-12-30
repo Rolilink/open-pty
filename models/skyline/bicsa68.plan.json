@@ -177,30 +177,12 @@
     "roofScreenM": 4.8,
     "heightM": 246.07,
     "style": "office",
-    "glazing": "387d92",
-    "shadow": "173f58",
-    "wall": "b4bdbf",
-    "trim": "cb9e4d",
-    "estimates": "68 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
-    "upperInsetM": 3.4,
-    "upperClipXZ": [
-      [
-        -292,
-        -705
-      ],
-      [
-        -245,
-        -702
-      ],
-      [
-        -249,
-        -642
-      ],
-      [
-        -299,
-        -647
-      ]
-    ],
+    "glazing": "446575",
+    "shadow": "304656",
+    "wall": "b6bfc3",
+    "trim": "946637",
+    "estimates": "Only 68 levels and the base perimeter are tagged. The stepped silhouette and concentrated bronze glazing are informed by three independently cleared skyline views. Wing limits, level breaks, depth, height, rear and lobby are estimates.",
+    "upperInsetM": 1.47,
     "frontXZ": [
       -273,
       -649
@@ -210,12 +192,55 @@
     "depthM": 3.55,
     "podiumLevels": 10,
     "facadeProfile": {
-      "type": "central-spine",
+      "type": "offset-wings",
       "projectionM": 1.41,
-      "bayM": 3.2,
-      "course": 6,
-      "glazingInsetM": 0,
-      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
-    }
+      "basis": "Illustrative front jamb depth within the OSM outline."
+    },
+    "masses": [
+      {
+        "role": "frente",
+        "rect": [
+          -9.1,
+          -49.5,
+          17.5,
+          -27
+        ],
+        "levels": 51,
+        "glass": "Vidrio"
+      },
+      {
+        "role": "enlace",
+        "rect": [
+          -3,
+          -27,
+          14.6,
+          10.7
+        ],
+        "levels": 49,
+        "glass": "Humo"
+      },
+      {
+        "role": "hombro",
+        "rect": [
+          -27.8,
+          12.4,
+          -8.9,
+          30
+        ],
+        "levels": 61,
+        "glass": "Vidrio"
+      },
+      {
+        "role": "corona",
+        "rect": [
+          -8.9,
+          10.7,
+          14.2,
+          33.4
+        ],
+        "levels": 68,
+        "glass": "Humo"
+      }
+    ]
   }
 }

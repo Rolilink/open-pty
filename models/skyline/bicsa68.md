@@ -2,7 +2,7 @@
 
 [Generator](bicsa68.py) · [Plan](bicsa68.plan.json) · [Evidence](bicsa68.sources.json) · [Block audit](balboaeste-audit.json)
 
-The 68 levels are tagged. The tall glazed shaft, metallic ribs, gold spine and cutback above the ten-level podium are original estimates within the mapped lot. This clean build supersedes the old procedural record for w387006639. It uses no geometry or measurements from that record.
+The 68 levels are tagged. Three pinned skyline views show a high bronze crown, a silver-blue shoulder and a lower framed slab facing the bay. Their relative arrangement guides this independent model. Wing boundaries, connections and partial heights are estimates. No measurements or mesh were taken from the frozen older asset.
 
 The [mapped outline](https://www.openstreetmap.org/way/387006639/history/5) covers 4,129.26 m².
 The mapped level counts are 68. Each section includes its lower
@@ -15,20 +15,15 @@ The footprint has no tagged entrance node in the pinned extract.
 
 ## Inspect the relief
 
-The shaft uses a projecting spine and framed courses every six levels. Check
-their junction with the glazed corner above the podium. Depths, corner
-spacing and unseen faces remain estimates.
+Compare the bay-facing frame and inset bronze panel with the higher rear wing. The blue shoulder terminates between those two roofs. Use the same bearing on all three detail meshes. Inspect the grouped frontage from the bay.
 
-Run `node scripts/facade_review.mjs bicsa68 --bearing 59`.
-The [profile generator](balboa_relief.py) builds the projecting geometry.
-The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
-records the near and middle distance measurements.
+Run `node scripts/facade_review.mjs bicsa68 --bearing=-12`.
 
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |
 | --- | ---: | ---: | ---: |
-| `/#C1-bicsa68` | 29.00° | 28.00° | 182 |
+| `/#C1-bicsa68` | -12.00° | 17.00° | 182 |
 | `/#street-bicsa68` | 21.79° | -17.00° | 183 |
 | `/#street-bicsa68-detail` | 0.79° | -6.50° | 184 |
 

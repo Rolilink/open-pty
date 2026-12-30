@@ -380,7 +380,7 @@ const avenueViews=[
   ['C1-vistamarina','Edificio Vista Marina · Vista aérea',-629.336,-644.416,278,-30,28,93.07],
   ['street-vistamarina','Edificio Vista Marina · Desde la calle',-626.212,-631.991,33.4621,37.4329,-17],
   ['street-vistamarina-detail','Edificio Vista Marina · Acceso',-626.212,-631.991,13.0841,16.4329,-6.5],
-  ['C1-bicsa68','BICSA · Vista aérea',-269.762,-678.102,354,29,28,140.32],
+  ['C1-bicsa68','BICSA · Vista aérea',-315,-688,396,-12,17,133],
   ['street-bicsa68','BICSA · Desde la calle',-272.671,-649.237,33.4621,21.7915,-17],
   ['street-bicsa68-detail','BICSA · Acceso',-272.671,-649.237,13.0841,0.7915,-6.5],
   ['C1-princesa','Princesa y Condesa del Mar · Vista aérea',-452.31,-687.86,191,-12,28,65.09],
@@ -1165,6 +1165,7 @@ canvas.addEventListener('click',e=>{
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
   const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
+  if(b.hotelPoint) lines.splice(1,1,'Hilton Panama · n8243944690 · estimated frontage and height')
   if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
   if(b.centro){
     lines.push('Generated Blender mesh · estimated finishes')

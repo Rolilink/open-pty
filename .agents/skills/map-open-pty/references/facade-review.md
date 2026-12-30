@@ -114,3 +114,40 @@ shoots those three rays at Le Méridien.
   preserve the uncertainty and ask the coordinator to review the gap.
   Keep photos and temporary captures outside Git and attach only credited
   project renders to a public PR.
+
+## Group review
+
+After each group, the Mac mini coordinator sends one bounded comparison
+to GPT-6.3-Astra at high effort. Use an ephemeral, read-only Codex session
+with no tools or delegation. Other setups can use their strongest independent
+visual reviewer. A cheap preliminary review cannot sign off a group.
+
+1. Index every site in street order and state the direction. Attach real
+   photographs from verified OSM-linked evidence, Mapillary or Wikimedia
+   Commons alongside the group's aerial, street and clay renders. Give
+   creator, licence, pinned revision, direction and landmarks for each.
+   Keep references private. Never send tokens or raw metadata. Use only
+   permitted open photographs. Missing or ambiguous views mean an open
+   evidence gap for that site. Do not invent the obscured side.
+2. Ask for feedback only. For each ID report the frame pair, severity,
+   visible mismatch, uncertainty, one correction and a way to verify it.
+   Start with roof height order and offsets. Check the same silhouette
+   from two angles, then check overlaps, street continuity, shared bases,
+   entrances, physical returns, arches and finally material zones.
+3. The coordinator checks the claims, fixes the model and repeats the
+   affected views. Add one validated rule here before the next group.
+   Flag unresolved mismatches on the PR. Keep source imagery out of Git.
+
+### Lessons from Avenida Balboa
+
+BICSA passed a slab measurement while its upper volumes still formed a
+box. Compare the low framed waterfront section, silver shoulder and rear
+bronze crown separately. From east to west check BICSA, Hilton, Waters,
+YOO and Princesa/Condesa together. A small separation between outlines
+does not prove a usable passage. Inspect the pedestrian sightline and
+mapped roads before adding any closure. Treat local reports as observations,
+not measurements. Check the common arcade under both residential wings.
+
+For each adjacent pair on Avenida Balboa, check pinned OSM streets, paths and
+open lots against cleared Mapillary street views. Preserve true breaks. Never
+fill the whole corridor automatically. Keep uncertain connections flagged.

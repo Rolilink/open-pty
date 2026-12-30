@@ -69,7 +69,7 @@ for(const [id,[key,floors]] of Object.entries(expected)){
 }
 test('Street imagery stays pinned to licensed files and does not supply tower heights',()=>{
   for(const [id,m] of Object.entries(sites)){
-    const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0')
+    const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0' && (id!=='bicsa68'||r.title.includes('Mapillary')))
     assert.equal(photos.length,({meridien:3,vistamarina:2,contraloria:3,davivienda:1})[id]??0)
     for(const r of photos){
       assert.equal(r.creator,'edward')
@@ -83,8 +83,45 @@ test('Street imagery stays pinned to licensed files and does not supply tower he
 test('BICSA is rebuilt from new open evidence. The two Los Delfines outlines remain distinct',()=>{
   assert.equal(sites.bicsa68.supersedes,'w387006639')
   assert.equal(sites.bicsa68.heightBasis,'Model estimate')
-  assert.ok(sites.bicsa68.records.every(r=>r.license==='ODbL-1.0'))
+  const records=sites.bicsa68.records
+  assert.ok(records.slice(0,2).every(r=>r.license==='ODbL-1.0'))
+  assert.deepEqual(records.slice(2).map(r=>[r.creator,r.license,r.sha256]),[
+    [
+      "Dronepicr",
+      "CC-BY-3.0",
+      "7da791e3220a3682e04782baea63f26c826a4a9f0c3437cae92209b1fb3108e8"
+    ],
+    [
+      "RB Photo",
+      "CC-BY-2.0",
+      "03b8cd4a3c5e76cb242f916fc94ff8a4e83e4eee460df3cb2d1d03c5841ac1ff"
+    ],
+    [
+      "Makelelecba",
+      "CC-BY-SA-4.0",
+      "d84d28bf044fc1b09199140ebcb1377c10aee4fbecebede0995ed6d556989872"
+    ]
+  ])
+  for(const row of records.slice(2)){
+    assert.ok(row.verified && sites.bicsa68.sources.includes(row.url))
+    assert.match(row.url,/commons[.]wikimedia[.]org.*oldid=\d+/)
+  }
   assert.notEqual(sites.delfinesmar.z,sites.delfinesnorte.z)
   assert.equal(sites.delfinesmar.plan.design.levels,58)
   assert.equal(sites.delfinesnorte.plan.design.levels,58)
+})
+
+test('BICSA keeps a low seaward slab, tall west shoulder and highest rear crown in every mesh',()=>{
+  const {levels,groundM,heightM}=sites.bicsa68
+  for(const mesh of levels){
+    const roof=(x,y)=>{
+      const [hit]=sample(-276+x,groundM+heightM+10,-702-y).intersectObject(mesh,true)
+      assert.ok(hit,'missing wing at '+[x,y])
+      return hit.point.y-groundM
+    }
+    const front=roof(3,-38), shoulder=roof(-18,22), crown=roof(3,20)
+    assert.ok(front>160 && front<196 && shoulder-front>25 && crown-shoulder>16)
+    assert.ok(crown>heightM-1)
+    assert.ok(roof(-35,22)<55,'west podium should be well below the shoulder')
+  }
 })

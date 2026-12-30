@@ -40,3 +40,9 @@ the creator, licence, pinned file version and camera direction.
 Map geometry © OpenStreetMap contributors, ODbL 1.0. See the linked
 records for exact versions and attribution. The original details are
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Shared frontage
+
+The two wings retain a common base. A resident described the arches.
+The pier spacing, arch count and reveal depths are estimated. Inspect
+the curved soffits from street level and check the frontage toward YOO.

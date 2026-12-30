@@ -215,3 +215,10 @@ Inspect the local files in `.cache/inspection/`.
   the zone's **issue number**, record limits and leave the issue open for
   remaining work. Report generated, modeled, reviewed and published stages
   separately. Maintainers handle final provenance and visual reviews.
+
+## 6. Review every completed group
+
+Use the [paired photo and render review](references/facade-review.md#group-review)
+before publication. Send the complete group to a fresh reviewer. Never
+substitute a screenshot of the 3D scene for a real view. Feed the verified
+lesson back into this skill before starting another group.

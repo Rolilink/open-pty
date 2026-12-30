@@ -28,3 +28,7 @@ Keep reference images, credentials, test captures and videos out of Git.
 For evidence or docs only, explain why the scene did not change. -->
 
 [Contributor guide](https://github.com/Rolilink/open-pty/blob/main/CONTRIBUTING.md) · [Open-data mapping skill](https://github.com/Rolilink/open-pty/blob/main/.agents/skills/map-open-pty/SKILL.md)
+
+<!-- For a completed group, name the independent reviewer, matched source
+views, building order, unresolved mismatches, corrections and guide update.
+Attach only credited project views. -->

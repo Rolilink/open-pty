@@ -1264,3 +1264,23 @@ Preserve attribution and share public database adaptations under ODbL.
 The original geometry details, code, guide and tests contributed by Rolilink
 use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 Terrain and all third-party material retain their terms.
+
+## Checkpoint 51
+
+The [BICSA register](models/skyline/bicsa68.sources.json) pins three
+hash-verified skyline views by Dronepicr (CC BY 3.0), RB Photo (CC BY 2.0)
+and Makelelecba (CC BY-SA 4.0). Internal crops informed the relative
+silhouette and bronze glazing. No photo or tracing ships. The old asset
+remains frozen. Partial heights and wing assignments are estimates.
+
+[Hilton Panama](https://www.openstreetmap.org/node/8243944690/history/5)
+falls inside [this outline](https://www.openstreetmap.org/way/1221217345/history/2).
+No floor count is inferred. Its 39.7 m contextual podium is illustrative.
+Resident feedback informs the non-through frontage and shared arches at
+[Princesa and Condesa](https://www.openstreetmap.org/way/146804082/history/4).
+The screens represent reported access, with estimated positions and sizes.
+This is a visual model, not pedestrian routing information. The street
+and outline records are unaltered. Map data © OpenStreetMap contributors,
+[ODbL 1.0](https://www.openstreetmap.org/copyright). Preserve attribution
+and share database adaptations on those terms. Original details by
+Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
