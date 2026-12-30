@@ -129,3 +129,11 @@ a visual estimate. A measured or tagged count requires another survey.
 ### Modeling a tower with no floor tags
 
 [Bayfront and Grandbay](models/skyline/bayfront.md) have detailed individual scenes. Their source outlines still have no recorded floor count. Each scene stores the assumed tiers, height, translated footprint and reasons in its own plan. Look up both by OSM identifier in the survey and by scene in the [contribution map](https://rolilink.github.io/open-pty/contributors/#scene/bayfront). Keep these separate from the confirmed three-storey tally until a source establishes the count.
+
+## Edificio La Abeja
+
+[From above](https://rolilink.github.io/open-pty/map/#C1-abeja) · [Approach from the east](https://rolilink.github.io/open-pty/map/#street-centro-abeja) · [West entrance](https://rolilink.github.io/open-pty/map/#street-centro-abeja-detail) · [Contribution record and photos](https://rolilink.github.io/open-pty/contributors/#district/w913235074)
+
+On the hospital site, the sequence starts with the curve in the eastern glass wall. The white end pier turns towards Avenida Balboa. Circular columns with blue collars run along the street before a multicolored arch frames the west entrance. These are parts of one [five-level footprint](https://www.openstreetmap.org/way/913235074/history/2). The construction site farther west has its own record.
+
+[Nine street views](evidence/streets/abeja.json) support the shape and order of the three frontages. Height is estimated at 16 m. The radius, door and stair positions, hidden side walls, roof profile, colors and planting are approximate. A bus stop obscures the base of the arch. [The building generator](scripts/street_abeja.py) produces the street mesh in tile `-1_0`. Run `node --test scripts/abeja.test.js` to compare the exported recesses and road clearance.
