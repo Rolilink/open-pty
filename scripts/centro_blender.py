@@ -363,15 +363,17 @@ def save_json(path, obj):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def run(write, save):
+def run(write, save, group="centro", builder=Builder):
+    if group not in ("centro","streets"):
+        raise ValueError(group)
     check()
-    data = json.loads((ROOT / ".cache/centro-plan.json").read_text())
+    data = json.loads((ROOT / f".cache/{group}-plan.json").read_text())
     if data["pin"] != PIN:
         raise ValueError("Unexpected plan")
-    grade = json.loads((ROOT / ".cache/centro-grades.json").read_text())
-    export = ROOT / "public/centro" if write else ROOT / ".cache/centro-output"
+    grade = json.loads((ROOT / f".cache/{group}-grades.json").read_text())
+    export = ROOT / f"public/{group}" if write else ROOT / f".cache/{group}-output"
     export.mkdir(exist_ok=True)
-    bundle = ROOT / ".cache/centro-scenes"
+    bundle = ROOT / f".cache/{group}-scenes"
     if save:
         bundle.mkdir(exist_ok=True)
     tiles = defaultdict(list)
@@ -383,6 +385,8 @@ def run(write, save):
         entry = {k:row[k] for k in ["name", "district", "balboa", "levels", "model", "tile"]}
         entry.update(version=row["tags"]["version"], kind=row["tags"]["building"],
                      parts={p:r["tags"]["version"] for p,r in row["parts"].items()})
+        if "observed" in row:
+            entry["observed"] = row["observed"]
         ledger[key] = entry
         if not row["model"]:
             tiles[row["tile"]].append(key)
@@ -392,15 +396,17 @@ def run(write, save):
         check()
         bpy.ops.wm.read_factory_settings(use_empty=True)
         scene = bpy.context.scene
-        scene.name = "Centro " + tile
+        scene.name = group.title() + " " + tile
         scene.unit_settings.system = "METRIC"
         scene["notice"] = "© OpenStreetMap contributors / ODbL 1.0. See CENTRO.md and TERRAIN.md."
         meshes = {}
         for key in tiles[tile]:
             check()
-            building = Builder(key, data["buildings"][key])
+            building = builder(key, data["buildings"][key])
             try:
                 result, method = building.bake(*grade[key])
+                if group == "streets":
+                    bpy.data.objects[key]["note"]="Illustrative finishes and relief. See STREETS.md for evidence and grade."
             except Exception:
                 print("Failed", key, flush=True)
                 raise
@@ -427,7 +433,7 @@ def run(write, save):
     index.update(source="https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
                  attribution="© OpenStreetMap contributors", license="ODbL-1.0",
                  tiles=catalog, sites=ledger)
-    manifest = ROOT / "models/centro.json" if write else export / "centro.json"
+    manifest = ROOT / f"models/{group}.json" if write else export / f"{group}.json"
     save_json(manifest, index)
     print("Blender", bpy.app.version_string, "buildings", sum(summary.values()), "tiles", len(tiles))
     print("Methods", dict(summary), "triangles", sum(t["triangles"] for t in catalog.values()))

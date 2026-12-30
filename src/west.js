@@ -543,7 +543,43 @@ function mundialDriveway(batch,points,y,ground) {
   }
 }
 
+// Sky Business Center w385314616 faces three through lanes and a
+// one-way service slip. The centre lines are only 4 m apart. Trim the
+// inferred edges and the painted lines against supporting lines along
+// the actual footprint. Keep the mapped paths and the through markings.
+function shopEdge(batch,id) {
+  const line=id===1124504384?x=>-612.42+.18*(x-110.54):
+    id===1315956188?x=>-614.28-.078*(x-226.37):x=>-610.52+.08*(x-133.77)
+  const frontage=Object.create(batch)
+  frontage.quad=function(...vertices){
+    const clipped=[]
+    let a=vertices.at(-1),u=a[2]-line(a[0])
+    for(const b of vertices){
+      const v=b[2]-line(b[0])
+      if((u<0)!==(v<0)){
+        const t=u/(u-v)
+        clipped.push(a.map((n,i)=>n+(b[i]-n)*t))
+      }
+      if(v>=0)clipped.push(b)
+      a=b
+      u=v
+    }
+    for(let i=2;i<clipped.length;i++)this.triangle(clipped[0],clipped[i-1],clipped[i])
+  }
+  return frontage
+}
+
 export function blockStreet(batch,id,points,width,y,ground) {
+  if(id===1294569980||id===1315956188){
+    const edge=shopEdge(batch,id)
+    edge.tint(0x818584)
+    edge.street(points,3.15,y+.035,ground,.08,true)
+    return true
+  }
+  if(id===1124504384||id===1294569978){
+    markedAvenue(shopEdge(batch,id),points,9.35,y,ground,cintaRoads.get(id),null,.54,[],0x686e71)
+    return true
+  }
   calidoniaFurniture(batch,id,points,ground)
   // Service drives w793806352 v3 and w1211499197 v3 are both tagged
   // one-way and paving stones. Reuse the mapped points and road height.

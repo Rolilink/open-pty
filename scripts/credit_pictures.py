@@ -55,6 +55,8 @@ def title(r):
 
 
 def eligible():
+    for block in read('models/street_blocks.json').values():
+        yield from read(block['evidence'])['photos']
     held=read('models/held.json')
     for site in read('models/native.json'):
         if site['native'] in held or site['generator'] in held:

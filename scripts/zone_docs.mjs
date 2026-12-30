@@ -49,6 +49,7 @@ for(const z of zones){
         '## Along the park','',
         '[Fish market]('+view('street-cinta-puerto-detail')+') · [Fishing wharf]('+view('street-cinta-puerto')+') · [Yacht club]('+view('street-cinta-yates-detail')+')','',
         '[Courts]('+view('street-cinta-canchas')+') · [Miramar]('+view('street-cinta-miramar')+') · [Marbella footbridge]('+view('street-cinta-marbella-detail')+') · [Plaza de la Democracia]('+view('C1-cintaplaza')+')','',
+        '[Marbella shops from above]('+view('C1-baymall')+') · [Arcade at street level]('+view('street-centro-baymall')+') · [Street survey](../../../STREETS.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
       ]:[]),
       '## One task to try','',task,'',

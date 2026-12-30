@@ -92,7 +92,8 @@ export function records(ledger=verify()){
     const source=m.register?read(m.register):[]
     const entries=Array.isArray(source)?source:source.photos
     assert(Array.isArray(entries),'Missing picture register in '+id)
-    const references=images(entries,thumbs,photos)
+    const relevant=m.kind==='district'?entries.filter(row=>row.appliesTo.includes(m.ref)):entries
+    const references=images(relevant,thumbs,photos)
     const {kind,x,z,source:asset,name,ref,levels,district,register,note,landscape,counts}=m
     const row={id,kind,x,z,name,ref,levels,district,register,note,landscape,counts,
       asset,detail:item.detail||m.detail,edits:item.edits,agentSource:item.agentSource}

@@ -1,0 +1,21 @@
+{
+  "marbella": {
+    "issue": 18,
+    "region": "Balboa",
+    "sites": [
+      "r16653463",
+      "w385314619",
+      "w385314617",
+      "w385314616",
+      "w386406802"
+    ],
+    "evidence": "evidence/streets/marbella.json",
+    "observed": {
+      "w386406802": {
+        "tiers": 3,
+        "heightM": 11.7,
+        "reason": "A shaded terrace, an upper commercial level and a ground level appear in the westbound sequence. OSM gives no floor count. The shaded front is attributed by parcel order and setback, with moderate confidence. It remains outside floor-count statistics."
+      }
+    }
+  }
+}

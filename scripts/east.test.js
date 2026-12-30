@@ -1,4 +1,5 @@
 import {test} from 'node:test'
+import {roofMask} from './roof_mask.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as T from 'three'
@@ -316,15 +317,7 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
   for(const m of sites) {
     const full=new T.Box3().setFromObject(m.object)
     const height=m.groundM+m.heightM
-    const sample=(mesh)=>{
-      const p=new Set()
-      for(let i=0;i<24;i++) for(let j=0;j<24;j++) {
-        const x=full.min.x+(i+.5)*(full.max.x-full.min.x)/24
-        const z=full.min.z+(j+.5)*(full.max.z-full.min.z)/24
-        if(ray(x,height+2,z,-1).intersectObject(mesh)[0]) p.add(i*24+j)
-      }
-      return p
-    }
+    const sample=mesh=>roofMask(mesh,full,height+2)
     const roof=sample(m.object)
     let previous=0
     for(const data of [far[m.id],read('public/'+m.id+'-mid.json')]) {

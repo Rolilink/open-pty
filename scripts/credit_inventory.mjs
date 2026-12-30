@@ -40,7 +40,7 @@ export function inventory(){
         const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:null
         const evidence=register?read(register):null
         add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
-          district:meta.district,detail:'quick',register,levels:meta.levels},
+          district:meta.district,detail:'quick',register,levels:meta.levels,note:meta.observed?.reason},
           [ledger.pin,meta,mesh,evidence])
       }
     }

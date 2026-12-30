@@ -84,5 +84,26 @@ for(const site of releaseSites) {
   assert(/^models\/[a-z0-9_-]+\/[a-z0-9_-]+\.blend$/.test(site.native),site.native)
   for(const path of [site.native,site.generator,site.export])assert(!Object.hasOwn(frozen,path),path+' on hold')
 }
+// Block photos have the same terms and file checks as landmark photos.
+// Require precise scope so neighboring shops do not inherit each other's references.
+const blocks=json('models/street_blocks.json')
+for(const [key,block] of Object.entries(blocks)){
+  assert(/^[a-z][a-z0-9-]+$/.test(key))
+  assert.equal(block.evidence,'evidence/streets/'+key+'.json')
+  const log=json(block.evidence)
+  assert.equal(log.block,key)
+  assert.deepEqual(log.sites,block.sites)
+  assert(Array.isArray(log.photos))
+  const versions=new Set()
+  for(const photo of log.photos){
+    validate(photo)
+    assert.equal(new URL(photo.url).hostname,'commons.wikimedia.org')
+    assert(/^[a-f0-9]{64}$/.test(photo.sha256)&&!versions.has(photo.sha256))
+    versions.add(photo.sha256)
+    assert(Array.isArray(photo.appliesTo)&&photo.appliesTo.length)
+    assert(photo.appliesTo.every(ref=>block.sites.includes(ref)))
+    checked++
+  }
+}
 assert(releaseSites.length>0,'Empty approved register')
 console.log(checked,'source records structurally checked.',held.size,'earlier native sites on evidence hold.')
