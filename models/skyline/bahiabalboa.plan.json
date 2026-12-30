@@ -1,0 +1,201 @@
+{
+  "id": "bahiabalboa",
+  "title": "PH Bahía Balboa",
+  "package": "C1",
+  "base": [
+    271,
+    -544
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w918964589",
+  "features": {
+    "w918964589": {
+      "p": [
+        [
+          259.5991,
+          -520.80905
+        ],
+        [
+          257.86162,
+          -523.97224
+        ],
+        [
+          245.33638,
+          -546.78922
+        ],
+        [
+          234.99948,
+          -565.62457
+        ],
+        [
+          268.85832,
+          -568.3343
+        ],
+        [
+          271.84942,
+          -562.88167
+        ],
+        [
+          282.27429,
+          -568.53338
+        ],
+        [
+          297.27379,
+          -541.21493
+        ],
+        [
+          259.5991,
+          -520.80905
+        ]
+      ],
+      "version": 3,
+      "timestamp_utc": "2021-12-28T20:37:34+00:00",
+      "history_url": "https://www.openstreetmap.org/way/918964589/history/3",
+      "tags": {
+        "building": "yes",
+        "name": "PH Bahia Balboa"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      5.10163,
+      7.42979
+    ],
+    "extremaXZHeightM": [
+      [
+        245.88573,
+        -545.78848,
+        5.10163
+      ],
+      [
+        297.27379,
+        -541.21493,
+        7.42979
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        259.5991,
+        -520.80905,
+        5.19936
+      ],
+      [
+        257.86162,
+        -523.97224,
+        5.18902
+      ],
+      [
+        245.33638,
+        -546.78922,
+        5.11943
+      ],
+      [
+        234.99948,
+        -565.62457,
+        5.13998
+      ],
+      [
+        268.85832,
+        -568.3343,
+        6.48749
+      ],
+      [
+        271.84942,
+        -562.88167,
+        6.55965
+      ],
+      [
+        282.27429,
+        -568.53338,
+        7.10702
+      ],
+      [
+        297.27379,
+        -541.21493,
+        7.42979
+      ]
+    ]
+  },
+  "design": {
+    "levels": 28,
+    "groundM": 4.98,
+    "foundationDepthM": 2.63,
+    "firstSlabM": 6.68,
+    "pitchM": 3.12,
+    "roofScreenM": 7.88,
+    "glazing": "455965",
+    "shadow": "313f47",
+    "wall": "ece9d9",
+    "trim": "d9d1bc",
+    "frontRiseM": 2.52,
+    "podiumLevels": 2,
+    "facadeProfile": {
+      "type": "broad light service wall between two narrow galleries",
+      "glazingInsetM": 0,
+      "projectionM": 1.32,
+      "front": 13.68,
+      "wing": 15.96,
+      "left": 10.17,
+      "right": 35.42,
+      "back": 38.17,
+      "coreWidth": 17.42,
+      "basis": "Successive westbound road frames from the Megapolis frontage. The axial view shows about 26 narrow balcony intervals above the lower deck. The pale core continues through two rooftop setbacks."
+    },
+    "estimated": true,
+    "heightM": 98.8,
+    "style": "ribbon",
+    "estimates": "The footprint and name come from OSM. The 28 modeled tiers and height of 98.8 m are visual estimates. About 26 repeated intervals flank a central service wall above a low base. The upper footprint, unseen walls, entrance and roof equipment are approximate. The temporary advertisement is omitted.",
+    "levelBasis": "Visual estimate",
+    "upperInsetM": 1.85,
+    "frontXZ": [
+      289.78,
+      -554.88
+    ],
+    "widthM": 8.8,
+    "depthM": 3.72
+  }
+}

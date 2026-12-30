@@ -53,6 +53,7 @@ for(const z of zones){
         '[Edificio La Abeja]('+view('C1-abeja')+') · [Hospital colonnade]('+view('street-centro-abeja-detail')+') · [Photos and field notes](../../../STREETS.md#edificio-la-abeja)','',
         '[Bayfront court]('+view('C1-bayfront')+') · [Grandbay approach]('+view('street-centro-grandbay')+') · [Tower plans and reference photos](../../../models/skyline/bayfront.md)','',
         '[Marbella shops from above]('+view('C1-baymall')+') · [Arcade at street level]('+view('street-centro-baymall')+') · [Street survey](../../../STREETS.md)','',
+        '[PH Bahía Balboa]('+view('C1-bahiabalboa')+') · [From the viaduct]('+view('C1-bahia-elevado')+') · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
       ]:[]),
       ...(id==='H4'?[

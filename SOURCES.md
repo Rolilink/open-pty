@@ -1358,3 +1358,9 @@ OSM supplies the footprints, parts, floor counts and Kodak roof tags. Map data �
 [Three registered area photos](evidence/streets/santaanaeste.json) from Wikimedia Commons provide district context for Las Gemelas 1 and Costa Sur. 123Hollic, Mónica J. Mora and CuentaPty507 licensed their photos under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each entry links the specific file revision, credit, license and checksum. The views inform the general street scale and shadows. No image is embedded and the individual façades remain unconfirmed.
 
 The two parents and their parts come from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Mapped levels set the step heights at an estimated 3.2 m per level. The lower wing of Costa Sur meets both outside edges within 5 cm of the projected vertices. Thresholds follow the adjusted Copernicus terrain described above. The curb height, entry locations, relief and finishes are estimates.
+
+## PH Bahia Balboa
+
+[Way 918964589, version 3](https://www.openstreetmap.org/way/918964589/history/3) supplies the outline and name. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [plan](models/skyline/bahiabalboa.plan.json) records the extract digest, Copernicus inputs, terrain range, design estimates and camera-facing profile. The site has no verified height or level count.
+
+[Twelve street captures](models/skyline/bahiabalboa.sources.json) by edward via Mapillary and Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), support a visual estimate. Each record links its exact file revision and records the original key, creator, license, checksums and visual observations. The tower contains no photo textures or advertising artwork. [Comparison method](models/skyline/bahiabalboa.md).

@@ -1,0 +1,28 @@
+{
+  "key": "balboa-bahia",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Pale service spine and narrow side galleries, side balconies, podium slats and a stepped crown. Twelve Mapillary captures via Commons support the profile. The 28 tiers, 98.8 m, entry and unseen façades are visual estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/bahiabalboa": {
+      "before": null,
+      "after": "fe025db72fd8d4370e18132c84cea64aa485f81bdcb4fdbd91718cbaaccd1313"
+    }
+  }
+}

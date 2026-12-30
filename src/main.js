@@ -229,6 +229,10 @@ const skylineViews=[
   ['H4-costasur','Costa Sur',-1997,1155,85,-48,38,19],
   ['street-centro-costasur','Costa Sur · Calle',-2001,1160,28,-14,-12],
   ['street-centro-costasur-detail','Costa Sur · Fachada',-1997,1161,13,-42,-7],
+  ['C1-bahiabalboa','PH Bahía Balboa',269,-547,171,83,25,51],
+  ['street-centro-bahiabalboa','PH Bahía Balboa · Calle',274,-548,92,55,-23],
+  ['street-centro-bahiabalboa-detail','PH Bahía Balboa · Fachada',290,-556,21.5,114,-9],
+  ['C1-bahia-elevado','PH Bahía Balboa · Paso elevado',268,-548,150.077927,131.153139,-12.862829,52],
   ['C1-cintacanchas','Bella Vista · Parque junto a las canchas',-780,-423,322,34,52,4.4],
   ['street-cinta-canchas','Bella Vista · Canchas de baloncesto',-807.9,-446.5,17,174.3,-3.6],
   ['street-cinta-canchas-detail','Bella Vista · Senderos',-764.7,-379.2,37.95,-53.18,0.15],
@@ -891,7 +895,10 @@ function inspect(id,immediate=true) {
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
-  controls.maxPolarAngle=Math.PI*(id.startsWith('street-') ? .64 : deckY==null ? .465 : .499)
+  // The elevated Balboa approach uses a sampled road point 16.9 m
+  // above datum. Looking up from it needs the street polar range.
+  const looksUp=id.startsWith('street-')||id==='C1-bahia-elevado'
+  controls.maxPolarAngle=Math.PI*(looksUp ? .64 : deckY==null ? .465 : .499)
   const area=inspections[id.split('-')[0]]
   inspectionName=label
   const sample=area && /^[A-Z]\d(-[12])?$/.test(id)
