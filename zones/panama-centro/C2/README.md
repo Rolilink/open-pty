@@ -14,7 +14,7 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 ## Central Calle 50
 
-[Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Madison 50 from above](https://rolilink.github.io/open-pty/map/#C2-madison) · [Banco Pichincha at street level](https://rolilink.github.io/open-pty/map/#street-centro-pichincha) · [Models and estimates](../../../STREETS.md#central-calle-50)
+[Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Grupo Tova](https://rolilink.github.io/open-pty/map/#street-centro-grupotova-detail) · [Madison 50 from above](https://rolilink.github.io/open-pty/map/#C2-madison) · [Banco Pichincha at street level](https://rolilink.github.io/open-pty/map/#street-centro-pichincha) · [Side screen](https://rolilink.github.io/open-pty/map/#street-centro-pichincha-detail) · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w383673789) · [Models and estimates](../../../STREETS.md#central-calle-50)
 
 ## East of Obarrio
 

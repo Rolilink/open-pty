@@ -1382,7 +1382,7 @@ Mapped roof form, color, levels and building parts use the project OpenStreetMap
 
 ## Central Calle 50
 
-[Three photographs on the route](evidence/streets/callecincuentacentro.json) show the local mix of shaded storefronts and glass offices. They inform the estimated detailing of this group. Every photo links to a source revision and the specific sites where it was used. The records share existing thumbnails by file digest.
+[The photo register](evidence/streets/callecincuentacentro.json) includes 40 distinct Mapillary captures by kaart_1, kaart_2 and kaart_4 (CC BY-SA 4.0) for the seven commercial buildings. Three Wikimedia Commons photographs provide street context. Compare the bank’s main elevation with the fins over the side driveway, and the two gables of Grupo Tova with its smaller entrance canopy. Each record lists the source, author, license, image digest, observations and applicable properties. The project distributes no Mapillary image files.
 
 James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons, CC0 1.0. Christian Córdova via Wikimedia Commons, CC BY 2.0. Floor counts and the stepped plan are from the OpenStreetMap extract.
 
