@@ -1,0 +1,54 @@
+{
+  "key": "calle-cincuenta-oeste-fachadas",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "detailed",
+  "summary": "Rebuilt seven façades from 35 photos. Look for the shop crest, balcony stacks, gate screen, arches, round corner, stepped wings and exterior stair. Hidden faces, internal roof steps and heights are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared arches, stepped rooflines, grilles, retail bays and balconies to street views"
+    }
+  ],
+  "changes": {
+    "district/w383638699": {
+      "before": "7fd917ac848a920ceeba3811df10bc91915bf107bf29c37adc7c6079a59e30c0",
+      "after": "4c614e373c333985959b8db5c50a70d5cdad4c47b40b5acd8b81b18831ddd1a4"
+    },
+    "district/w383638704": {
+      "before": "c9d3354b120f3b479bafd8a8a3d23557d299c4df35a13bb4d10936054a379ec8",
+      "after": "052aa6e5e6d743ddd3c2971f2a07a5d7b1465e75fc1c3f1f721176f625bea69c"
+    },
+    "district/w1315717693": {
+      "before": "d7aaf8067d290443d777fd31c190c75802436b54c6185e025a08b111fb513279",
+      "after": "91df75580ee03bd873b7daac33c82a164affc648bd855113d0052af979bab474"
+    },
+    "district/w383639826": {
+      "before": "974a69e0bbbc591c2048d4496f7f23f3f595f2dc61ae56328767481b84e31704",
+      "after": "1b0243d7ed388240d68ee198007682959fd6c15b6c47fa52131b3bd0fd82c8b8"
+    },
+    "district/w383809412": {
+      "before": "e33d315ff1551efdeb94347f123c632f81c5b4447734346bd8309fc0eb4dee29",
+      "after": "28789eb8a2645efd4baa527b50977de2ced9ba233d3184d4f4de840fc23b084d"
+    },
+    "district/w383809408": {
+      "before": "d290ec1623c32c26537edfedc5bc3ec16d1fc636e7019991f49b00d4c812a1ae",
+      "after": "e2e5506cd9611b402b496853c7705e6712fabb12ecd58eda2001398c1a22dd39"
+    },
+    "district/w384887909": {
+      "before": "810673ed10a7f08b23e65c5d1f934fb49e515c90758a42ee671ff24b5cede838",
+      "after": "a16c37e0489d47a6898a9d6734f668f5304ebcd698c246741eac292697c249fe"
+    }
+  }
+}

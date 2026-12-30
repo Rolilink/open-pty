@@ -188,11 +188,13 @@ The same [site](models/skyline/bahiabalboa.md) appears in the Balboa and Paitill
 
 ## Western Calle 50
 
-[Arti Muebles](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [Koroni at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Galindo from above](https://rolilink.github.io/open-pty/map/#C2-galindo)
+[Arti Muebles](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [Koroni at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Galindo from above](https://rolilink.github.io/open-pty/map/#C2-galindo) · [Photo register](evidence/streets/callecincuentaoeste.json)
 
-The eight sites between Arti Muebles and Edificio Pacifico use the outlines and three or four levels recorded by OpenStreetMap. At Fundación Gabriel Lewis Galindo, look down from above to see the four adjoining roof heights. At P.H. Koroni 23 and the neighboring wings the roofs slope on every side. Where a wing narrows, its ridge is lower. Three roof colors follow the mapped tags.
+Start at the curved crest and angled shop entrance of Arti Muebles. Across Justo Arosemena, a green band follows the corner below a tall arch. The L-shaped building opposite has a fine screen over a vehicle entrance. At P.H. Koroni 23, compare the white window grid with the open balconies on the other half of the building.
 
-These are quick models. [Four neighborhood photographs](evidence/streets/callecincuentaoeste.json) guide the depth of the shopfronts and balcony shadows. The entrances, glazing, ridges, heights in meters and exterior finishes without tags are estimates. A matching street photo could confirm the number of bays, eaves and setbacks.
+Three nearby buildings have different rooflines. Fundación Gabriel Lewis Galindo steps up around a tall glazed arch. Edificio Pedrechi & Pedrechi has two smaller arches around a raised round corner and a lower wing. At Edificio Pacifico, the stair and landing rise above a three-storey main roof.
+
+Seven façades have direct street references. The two wings behind trees at [w383639824](https://rolilink.github.io/open-pty/contributors/#district/w383639824) still use a quick model. The eight footprints, mapped level counts and tagged roof colors come from OpenStreetMap. The roof steps within a single outline, heights in meters, grille spacing, surface finishes and hidden walls are estimates. Run `node --test scripts/calle50_west.test.js` to check the relief in the exported tile.
 
 ## Central Calle 50
 

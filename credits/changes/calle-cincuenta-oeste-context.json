@@ -1,0 +1,23 @@
+{
+  "key": "calle-cincuenta-oeste-context",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Updated the shared photo register. Trees and walls obscure the two wings here. Their quick geometry is unchanged and the new building-specific photographs apply only to other properties.",
+  "agents": [
+    {
+      "role": "research",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Shared photo register and limits of the obscured two-wing building"
+    }
+  ],
+  "changes": {
+    "district/w383639824": {
+      "before": "e5dc5d201844918c93d79d99189bb28496164712cec11163388e6fdcf7364e07",
+      "after": "aea45ded1ee25ee6a365465c6194e208c65bf0c4d5848e48a737b30107952a71"
+    }
+  }
+}

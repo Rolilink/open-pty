@@ -10,7 +10,7 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 ## Western Calle 50
 
-[Arti Muebles from above](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [P.H. Koroni 23 at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Fundación Gabriel Lewis Galindo](https://rolilink.github.io/open-pty/map/#C2-galindo) · [Models and estimates](../../../STREETS.md#western-calle-50)
+[Arti Muebles from above](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [P.H. Koroni 23 at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Fundación Gabriel Lewis Galindo](https://rolilink.github.io/open-pty/map/#C2-galindo) · [Pedrechi corner](https://rolilink.github.io/open-pty/map/#street-centro-pedrechi) · [Pacifico stair](https://rolilink.github.io/open-pty/map/#street-centro-pacificocalle-detail) · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w383809412) · [Models and estimates](../../../STREETS.md#western-calle-50)
 
 ## Central Calle 50
 

@@ -14,6 +14,7 @@ from shapely.ops import split
 from centro_blender import Builder, make_poly, surfaces, pieces
 import santa_ana_fronts as santa
 import central_fronts as central
+import calle50_west as west
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
@@ -38,14 +39,17 @@ PROFILES = {
     'w383673792':('ribbon',3.24,0xe5dbca,[(-364,-1172),(-388,-1182)]),
     'w383679710':('gallery',3.14,0xc9dce3,[(-355,-1123),(-345,-1131),(-335,-1136),(-348,-1112),(-340,-1115),(-336,-1108),(-327,-1125),(-333,-1119),(-329,-1113)]),
     'w383673789':('bank',4.35,0xe1dac9,[(-295,-1212),(-343,-1192)]),
-    'w383638699':('shopband',4.52,0xe3dacb,[(-1262,-894),(-1228,-884)]),
-    'w383638704':('gallery',3.78,0xefe3cc,[(-1167,-913),(-1169,-922)]),
+    'w383638699':('shopband',4.52,0xe3dacb,[(-1262,-894),(-1230,-887),(-1228,-884)]),
+    'w383638704':('gallery',3.78,0xefe3cc,[(-1167,-913),(-1169,-922),(-1191,-908),
+                  (-1193,-910),(-1193,-913)]),
     'w1315717693':('pier',3.36,0xdae0df,[(-1183,-881),(-1158,-886),(-1166,-875),(-1161,-852)]),
-    'w383639826':('porch',3.43,0xe3d5bb,[(-1039,-939),(-1078,-931)]),
+    'w383639826':('porch',3.43,0xe3d5bb,[(-1039,-939),(-1078,-931),(-1042,-951)]),
     'w383639824':('cornice',3.16,0xe5c4a9,[(-870,-941),(-840,-933),(-843,-918)]),
-    'w383809412':('canopy',3.64,0xefeadb,[(-837,-983),(-840,-1000),(-878,-1016)]),
-    'w383809408':('ribbon',3.89,0xccd6d9,[(-759,-959),(-751,-962),(-753,-974)]),
-    'w384887909':('stack',3.17,0xd8d2bc,[(-700,-960),(-687,-963),(-715,-980),(-692,-987)]),
+    'w383809412':('canopy',3.64,0xefeadb,[(-837,-983),(-840,-1000),(-878,-1016),
+                  (-842,-1007),(-845,-1023)]),
+    'w383809408':('ribbon',3.89,0xccd6d9,[(-759,-959),(-751,-962),(-753,-974),
+                  (-783,-968),(-788,-962),(-786,-953)]),
+    'w384887909':('stack',3.17,0xd8d2bc,[(-700,-960),(-687,-963),(-715,-980),(-703,-985),(-692,-987)]),
     'w1050667713':('slab',3.38,0xe6dec8,[(-2058,1259),(-2116,1277),
                   (-2113,1285),(-2062,1251),(-2084,1261),(-2096,1262),(-2052,1262),(-2118,1294),(-2059,1248)]),
     'w385158350':('terrace',3.23,0xf0d9c4,[(-1992,1163),(-1971,1172),
@@ -422,6 +426,8 @@ class Row:
                     central.TEXTURA:2.22}.get(self.m.ref,1.92)
             if self.m.ref==central.TEXTURA and self.v<0:
                 pad=2.33
+        if self.m.ref in west.WALLS:
+            wanted=west.depth(self)
         # A small return where a lower part joins the wall can clip the
         # opening at one end. Try wider jambs before leaving it unglazed.
         # The cap spans 94 mm past the jamb, and its facing projects
@@ -443,6 +449,11 @@ class Row:
                 self.quad(x,y,self.base,top,1.28,FACE)
             Builder.wall(self.m,*self.pt(0,0),*self.pt(0,1.28),self.base,top,FACE)
             Builder.wall(self.m,*self.pt(self.length,1.28),*self.pt(self.length,0),self.base,top,FACE)
+        elif self.m.ref==west.JUSTO and not self.base:
+            for x,z in ((0,left),(right,self.length)):
+                self.quad(x,z,0,2.24,0,FACE)
+                self.quad(x,z,2.24,2.99,0,ACCENT)
+                self.quad(x,z,2.99,top,0,FACE)
         else:
             self.quad(0,pad,self.base,top,0,FACE)
             self.quad(right,self.length,self.base,top,0,FACE)
@@ -463,6 +474,9 @@ class Row:
             self.quad(left,right,0,.029,.015,STONE)
         if self.m.ref in central.FINISHES:
             central.decorate(self,left,right,depth,dy,top,num)
+            return True
+        if self.m.ref in west.WALLS:
+            west.decorate(self,left,right,depth,dy,top,num)
             return True
         if self.m.ref in (santa.GEMELAS,santa.COSTA):
             santa.decorate(self,left,right,depth,dy,top,first,num)
@@ -745,6 +759,7 @@ def street_row(m):
                0xe6dece,low]
     santa.finishes(m)
     central.finishes(m)
+    west.finishes(m)
     groups,method=surfaces(m.ref,m.row)
     if m.ref in JOINED:
         join_annexes(groups,m.row['outline'])
@@ -762,9 +777,19 @@ def street_row(m):
         top=hip.eave if hip else gable.eave if gable else h
         if style=='island':
             top=h-.34
+        if m.ref==west.PACIFIC:
+            top=h-3.81
+        if m.ref==west.ARTI:
+            top=h-1.035
         for p in polygons:
             if style=='island':
                 island_roof(m,p,h)
+            elif m.ref==west.PEDRECHI:
+                walls=west.ped_sections(m,p,h)
+            elif m.ref==west.ARTI:
+                m.roof(p,top,ROOF)
+            elif m.ref==west.PACIFIC:
+                west.stair_roof(m,p,top,h)
             elif gable:
                 gable.cap(p)
             elif hip:
@@ -778,6 +803,8 @@ def street_row(m):
             else:
                 m.roof(p,h,ROOF)
         for a,b,c,d,lo,hi in walls:
+            if m.ref==west.PEDRECHI:
+                top=hi
             if gable:
                 gable.close((a,b),(c,d))
             # This edge list is already split at adjacent parts. Skip
@@ -797,7 +824,10 @@ def street_row(m):
                     raise ValueError((m.ref,start,'Bay return does not fit'))
                 count+=1
                 continue
-            if start in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
+            chamfer=m.ref==west.ARTI and start==(-1230,-887)
+            corner=m.ref==west.JUSTO and key=='w1360499187' and hypot(c-a,d-b)>2.4
+            if ((start in fronts or m.ref==west.PEDRECHI) and
+                    (hypot(c-a,d-b)>6 or chamfer or corner) and hi-lo>5):
                 # The two sides of the north apartment and the return of
                 # MultiBank share walls with mapped lower buildings.
                 # Keep the lower two floors solid. Upper bays sit inside
@@ -811,16 +841,22 @@ def street_row(m):
                 if m.ref=='w1049492516' and (round(a),round(b))==(-2251,1353):
                     Builder.wall(m,a,b,c,d,lo,9.6,PLASTER)
                     lo=9.6
+                floors=levels
+                if m.ref==west.PACIFIC:
+                    floors=3
+                    hi=top
+                if m.ref==west.PEDRECHI and top<7:
+                    floors=2
                 edge=Row(m,(a,b,c,d,lo,hi))
                 kind,width=wing_profile(m.ref,key,a,b,edge.length,style,bay)
                 for p in polygons:
-                    if edge.draw(p.buffer(.017),kind,width,levels,top):
+                    if edge.draw(p.buffer(.017),kind,width,floors,top):
                         count+=1
                         break
                 else:
                     Builder.wall(m,a,b,c,d,lo,top,PLASTER)
             else:
-                blank=m.ref=='w227992362' or hi-lo<=4
+                blank=m.ref=='w227992362' or hi-lo<=4 or m.ref in west.WALLS
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER if blank else AUTO)
         m.groups.append([key,h,basis,minimum,levels,len(m.faces)])
     if not count:
