@@ -366,3 +366,9 @@ Check whether a mapped building is a crossing. Preserve the OSM parent ID and re
 On [Golden Tower](../../../../models/skyline/goldentower.md), the dark panel wraps farther around the rounded nose at the top than at the base. Compare a low approach with a wide view. Trace the line at multiple heights and end each slit against its own jamb. A straight color stripe on the glass loses the shadow. Give the skin a real underside above the lobby columns. Check the canopy from below.
 
 Build a continuous strip where courses meet to avoid coincident caps. Probe a bright band and the slot below it at several positions around the corner on all three meshes. For a street view near a viaduct, check both the crown and the entrance in the production frame.
+
+## Count stacks from more than one approach
+
+At [Plaza Paitilla](../../../../models/skyline/plazapaitilla.md), two projecting wall ends on one block can look like separate towers. Follow the slabs around the corner, locate the other stack and compare the rooflines. Leave the dark returns visible between the wall ends. Confirm that a raised approach, railings and the dark plinth remain continuous across a change in the footprint. Check at least one view along the ramp and one across it.
+
+For a [garage under glass](../../../../models/skyline/paitillanorte.md), trace the incline beside the gate. Match the number of ventilation courses and separate the sheltered columns from the glazing behind. Probe each recess in the exported scene, including the far version. Use a second street angle if a viaduct, ramp or terrain face hides the entrance. Preserve unknown floor counts even when the visual estimate is convincing.

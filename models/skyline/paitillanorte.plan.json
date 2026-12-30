@@ -1,0 +1,189 @@
+{
+  "id": "paitillanorte",
+  "title": "Plaza Paitilla · edificio norte",
+  "package": "C1",
+  "base": [
+    451,
+    -855
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w919360747",
+  "features": {
+    "w919360747": {
+      "p": [
+        [
+          433.65486,
+          -876.11476
+        ],
+        [
+          435.02945,
+          -834.89377
+        ],
+        [
+          467.8546,
+          -837.33805
+        ],
+        [
+          466.67795,
+          -862.89794
+        ],
+        [
+          466.28207,
+          -870.03171
+        ],
+        [
+          451.99736,
+          -869.2575
+        ],
+        [
+          451.56849,
+          -877.09911
+        ],
+        [
+          433.65486,
+          -876.11476
+        ]
+      ],
+      "version": 1,
+      "timestamp_utc": "2021-03-19T20:36:42+00:00",
+      "history_url": "https://www.openstreetmap.org/way/919360747/history/1",
+      "tags": {
+        "building": "yes"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      8.29819,
+      9.02138
+    ],
+    "extremaXZHeightM": [
+      [
+        434.52822,
+        -849.92463,
+        8.29819
+      ],
+      [
+        467.8546,
+        -837.33805,
+        9.02138
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        433.65486,
+        -876.11476,
+        8.43171
+      ],
+      [
+        435.02945,
+        -834.89377,
+        8.40059
+      ],
+      [
+        467.8546,
+        -837.33805,
+        9.02138
+      ],
+      [
+        466.67795,
+        -862.89794,
+        9.0002
+      ],
+      [
+        466.28207,
+        -870.03171,
+        9.01558
+      ],
+      [
+        451.99736,
+        -869.2575,
+        8.83951
+      ],
+      [
+        451.56849,
+        -877.09911,
+        8.88142
+      ]
+    ],
+    "viewerEdges": {
+      "w919360747": [
+        8.1,
+        9.02138
+      ]
+    }
+  },
+  "design": {
+    "levels": 12,
+    "levelBasis": "Visual estimate",
+    "estimated": true,
+    "groundM": 8.02,
+    "foundationDepthM": 1.18,
+    "firstSlabM": 5.77,
+    "pitchM": 3.2,
+    "podiumLevels": 5,
+    "heightM": 45.76,
+    "glazing": "314965",
+    "wall": "e2e5e4",
+    "trim": "9babad",
+    "shadow": "20344a",
+    "style": "office",
+    "frontXZ": [
+      434,
+      -854
+    ],
+    "widthM": 9.4,
+    "depthM": 3.2,
+    "estimates": "Descriptive location only. No verified building name, ownership, floor count or height. Twelve modeled tiers and 45.76 m are visual estimates. Four ventilation courses and a raised blue-glass volume appear in open imagery. The unseen walls and garage ramp are approximate.",
+    "facadeProfile": {
+      "glazingInsetM": 0,
+      "deckM": 18.57,
+      "vents": 4,
+      "windowLevels": 7,
+      "shoulderM": 42.7
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "id": "plazapaitilla",
+  "title": "Plaza Paitilla",
+  "package": "C1",
+  "base": [
+    479,
+    -796
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w387015498",
+  "features": {
+    "w387015498": {
+      "p": [
+        [
+          440.02195,
+          -810.09702
+        ],
+        [
+          442.56219,
+          -762.91464
+        ],
+        [
+          526.65396,
+          -767.11748
+        ],
+        [
+          512.38024,
+          -815.48329
+        ],
+        [
+          440.02195,
+          -810.09702
+        ]
+      ],
+      "version": 1,
+      "timestamp_utc": "2015-12-21T20:47:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/387015498/history/1",
+      "tags": {
+        "building": "retail",
+        "name": "Plaza Paitilla"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      8.50044,
+      10.43892
+    ],
+    "extremaXZHeightM": [
+      [
+        440.02195,
+        -810.09702,
+        8.50044
+      ],
+      [
+        526.65396,
+        -767.11748,
+        10.43892
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        440.02195,
+        -810.09702,
+        8.50044
+      ],
+      [
+        442.56219,
+        -762.91464,
+        9.01135
+      ],
+      [
+        526.65396,
+        -767.11748,
+        10.43892
+      ],
+      [
+        512.38024,
+        -815.48329,
+        9.91139
+      ]
+    ],
+    "northWing": {
+      "rangeM": [
+        8.40059,
+        9.91139
+      ],
+      "extremaXZHeightM": [
+        [
+          435.02945,
+          -834.89377,
+          8.40059
+        ],
+        [
+          512.38024,
+          -815.48329,
+          9.91139
+        ]
+      ],
+      "samplesXZHeightM": [
+        [
+          435.02945,
+          -834.89377,
+          8.40059
+        ],
+        [
+          436.92088,
+          -809.86476,
+          8.43842
+        ],
+        [
+          440.02195,
+          -810.09702,
+          8.50044
+        ],
+        [
+          512.38024,
+          -815.48329,
+          9.91139
+        ],
+        [
+          510.48881,
+          -840.52336,
+          9.78475
+        ],
+        [
+          497.75463,
+          -839.57219,
+          9.59231
+        ],
+        [
+          488.15451,
+          -838.86434,
+          9.38678
+        ],
+        [
+          480.32486,
+          -838.27816,
+          9.24585
+        ],
+        [
+          474.08973,
+          -837.80257,
+          9.13362
+        ],
+        [
+          467.8546,
+          -837.33805,
+          9.02138
+        ]
+      ]
+    },
+    "viewerEdges": {
+      "w387015498": [
+        8.50044,
+        10.43892
+      ],
+      "w919360748": [
+        8.12085,
+        9.91139
+      ]
+    }
+  },
+  "design": {
+    "levels": 16,
+    "levelBasis": "Visual estimate",
+    "estimated": true,
+    "groundM": 8.02,
+    "foundationDepthM": 2.62,
+    "firstSlabM": 6.3,
+    "pitchM": 3.23,
+    "podiumLevels": 2,
+    "heightM": 62.8,
+    "glazing": "50636a",
+    "wall": "e2e0d7",
+    "trim": "c1c2bc",
+    "shadow": "263840",
+    "style": "residential",
+    "frontXZ": [
+      441,
+      -790
+    ],
+    "widthM": 8.8,
+    "depthM": 2.82,
+    "estimates": "Two apparent apartment wings above a raised retail frontage. The plaza name and two parent outlines are mapped. The 16 tiers of the higher stack, 62.8 m, rear profile, balcony positions, podium continuity and site use above the shops are visual estimates. No parcel ownership is inferred.",
+    "facadeProfile": {
+      "glazingInsetM": 0,
+      "shopTopM": 13.9,
+      "frontSlabM": 2.59,
+      "shopHeadM": 7.02,
+      "apartmentPitchM": 3.17,
+      "stacks": [
+        {
+          "minX": -26.6,
+          "maxX": -3.2,
+          "minY": -26.8,
+          "maxY": 2.7,
+          "tiers": 14,
+          "capM": 62.8
+        },
+        {
+          "minX": 9.8,
+          "maxX": 29.6,
+          "minY": -24.8,
+          "maxY": 7.8,
+          "tiers": 13,
+          "capM": 58.7
+        }
+      ]
+    }
+  },
+  "adjacent": {
+    "w919360748": {
+      "p": [
+        [
+          435.02945,
+          -834.89377
+        ],
+        [
+          436.92088,
+          -809.86476
+        ],
+        [
+          440.02195,
+          -810.09702
+        ],
+        [
+          512.38024,
+          -815.48329
+        ],
+        [
+          510.48881,
+          -840.52336
+        ],
+        [
+          497.75463,
+          -839.57219
+        ],
+        [
+          488.15451,
+          -838.86434
+        ],
+        [
+          480.32486,
+          -838.27816
+        ],
+        [
+          474.08973,
+          -837.80257
+        ],
+        [
+          467.8546,
+          -837.33805
+        ],
+        [
+          435.02945,
+          -834.89377
+        ]
+      ],
+      "version": 2,
+      "timestamp_utc": "2026-08-22T16:13:36+00:00",
+      "history_url": "https://www.openstreetmap.org/way/919360748/history/2",
+      "tags": {
+        "building": "yes"
+      }
+    }
+  }
+}

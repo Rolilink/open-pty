@@ -3766,5 +3766,78 @@
       "https://www.mapillary.com/app/?pKey=1641188403346259",
       "https://www.mapillary.com/app/?pKey=800129138501016"
     ]
+  },
+  {
+    "id": "plazapaitilla",
+    "name": "Plaza Paitilla",
+    "native": "models/skyline/plazapaitilla.blend",
+    "export": "models/skyline/plazapaitilla.glb",
+    "generator": "models/skyline/plazapaitilla.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97719704161807,
+    "lon": -79.51564414778979,
+    "x": 479,
+    "z": -796,
+    "groundM": 8.02,
+    "heightM": 62.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "Two apparent apartment wings above a raised retail frontage. The plaza name and two parent outlines are mapped. The 16 tiers of the higher stack, 62.8 m, rear profile, balcony positions, podium continuity and site use above the shops are visual estimates. No parcel ownership is inferred.",
+    "replaces": [
+      "w387015498",
+      "w919360748"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 2.62,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/387015498/history/1",
+      "https://www.openstreetmap.org/way/919360748/history/2",
+      "https://www.mapillary.com/app/?pKey=359327603489236",
+      "https://www.mapillary.com/app/?pKey=834662414796363",
+      "https://www.mapillary.com/app/?pKey=871756594785972",
+      "https://www.mapillary.com/app/?pKey=995341239266747",
+      "https://www.mapillary.com/app/?pKey=1431057474210611",
+      "https://www.mapillary.com/app/?pKey=939771687927644",
+      "https://www.mapillary.com/app/?pKey=1497714797803493",
+      "https://www.mapillary.com/app/?pKey=1205911060789355",
+      "https://www.mapillary.com/app/?pKey=335986119271458",
+      "https://www.mapillary.com/app/?pKey=992136789024634",
+      "https://www.mapillary.com/app/?pKey=779432850945273",
+      "https://www.mapillary.com/app/?pKey=3735288756740009",
+      "https://www.mapillary.com/app/?pKey=258011624037553"
+    ]
+  },
+  {
+    "id": "paitillanorte",
+    "name": "Plaza Paitilla · edificio norte",
+    "native": "models/skyline/paitillanorte.blend",
+    "export": "models/skyline/paitillanorte.glb",
+    "generator": "models/skyline/paitillanorte.py",
+    "exportOnlyInSource": [],
+    "lat": 8.977730490682726,
+    "lon": -79.51589876963088,
+    "x": 451,
+    "z": -855,
+    "groundM": 8.02,
+    "heightM": 45.76,
+    "heightBasis": "Model estimate",
+    "modelNote": "Descriptive location only. No verified building name, ownership, floor count or height. Twelve modeled tiers and 45.76 m are visual estimates. Four ventilation courses and a raised blue-glass volume appear in open imagery. The unseen walls and garage ramp are approximate.",
+    "replaces": [
+      "w919360747"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 1.18,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/919360747/history/1",
+      "https://www.mapillary.com/app/?pKey=871756594785972",
+      "https://www.mapillary.com/app/?pKey=1431057474210611",
+      "https://www.mapillary.com/app/?pKey=1546173285936070",
+      "https://www.mapillary.com/app/?pKey=3712218422327974",
+      "https://www.mapillary.com/app/?pKey=778078001179738",
+      "https://www.mapillary.com/app/?pKey=1168275287654355"
+    ]
   }
 ]
