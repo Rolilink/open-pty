@@ -336,3 +336,7 @@ Keep separate buildings as separate owners, even on a narrow block. Check the di
 ### Low buildings in front of a skyline
 
 From a bay panorama, the floor bands of a tower can appear to belong to a lower block in front of it. Check individual footprints and sight lines before attributing a roof or façade to a specific model. Preserve separately mapped lower volumes. Use distant photos as neighborhood context unless the subject is clearly identifiable. Follow the actual waterfront perimeter. Even a short, angled return needs a finish. Test both ends of the railing, the depth at the inside corner and the view back toward the entrance from the bay.
+
+### Buildings at a shoreline or tile seam
+
+Keep one owner for a building that extends into a second tile. Test the farthest vertices in world coordinates after loading the neighboring tile. Verify that no roof is cut at the boundary and no duplicate slab appears. Check the land edge and the street view. A photo of another apartment on the same island can support an estimate but cannot verify a specific floor count. Look down each roof edge in the aerial view. Cap the short returns and the longer façade as one continuous rim. Keep trim below that rim so it cannot overlap the roof. Check the deck and rim on both sides of a tile seam.

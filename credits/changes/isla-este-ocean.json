@@ -1,0 +1,28 @@
+{
+  "key": "isla-este-ocean",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "A quick P.H. Ocean 27 model from the mapped outline and five floors. The nearby island photograph guides the estimated balcony and opening depths. The remaining island floor counts need evidence.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1488880363": {
+      "before": null,
+      "after": "de67e0c10907c49f1f36300c7aae6a88ded40028215e739e8d5b2110f390db33"
+    }
+  }
+}

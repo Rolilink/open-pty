@@ -1,0 +1,49 @@
+{
+  "block": "oceanveintisiete",
+  "sites": [
+    "w1488880363"
+  ],
+  "context": "An Ocean Reef roundabout photograph shows a nearby mid-rise. The second photograph provides distant city context. Neither identifies Ocean 27 with certainty. Its five floors and outline are from OpenStreetMap. Façades and roof finishes are illustrative.",
+  "photos": [
+    {
+      "title": "File:Panamá City - panoramio.jpg",
+      "creator": "Lucas Martínez Farra…",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3APanam%C3%A1_City_-_panoramio.jpg&oldid=899321718",
+      "date": "2016-12-20",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "a7abecc305464986d3e68521b8e7f9e078e69226",
+      "sha256": "4011ea3de79969c76e8df6de525be4a3705edb336e5bb42c04c6b31e1c45b25f",
+      "fileVersion": "2016-12-20T08:58:12Z",
+      "authority": "The Commons file includes a completed Panoramio review for this creator under the listed license.",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "File:Panamá City - panoramio.jpg by Lucas Martínez Farra… via Wikimedia Commons, CC-BY-SA-3.0. https://commons.wikimedia.org/w/index.php?title=File%3APanam%C3%A1_City_-_panoramio.jpg&oldid=899321718",
+      "modifications": "Distant coastal context only. The skyline and bay show the difference in scale between the shore and offshore structures. The image does not verify a particular island building. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Retain credits, license and changes. Adaptations of the photograph require compatible share-alike terms.",
+      "verified": true,
+      "appliesTo": [
+        "w1488880363"
+      ]
+    },
+    {
+      "title": "File:Ocean Reef I Ruud Kuijer Panama City.jpg",
+      "creator": "Ruud Kuijer",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AOcean_Reef_I_Ruud_Kuijer_Panama_City.jpg&oldid=970228437",
+      "date": "2017-05-02",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "d67b9a41596440126e5dfe131f04b5559c22e0cc",
+      "sha256": "a2c7aa98ded6efa65fad8843f96d2e5c7167fbb6e6e63e543fe16fcf143970ea",
+      "fileVersion": "2017-05-02T19:01:33Z",
+      "authority": "The photographer identifies this as their own work and grants the listed terms on Commons.",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "File:Ocean Reef I Ruud Kuijer Panama City.jpg by Ruud Kuijer via Wikimedia Commons, CC-BY-SA-4.0. https://commons.wikimedia.org/w/index.php?title=File%3AOcean_Reef_I_Ruud_Kuijer_Panama_City.jpg&oldid=970228437",
+      "modifications": "On-island context. A pale mid-rise by the roundabout has deep dark openings behind a full-height frame. Its identity is unconfirmed. The sculpture is not part of the model. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Retain credits, license and changes. Adaptations of the photograph require compatible share-alike terms.",
+      "verified": true,
+      "appliesTo": [
+        "w1488880363"
+      ]
+    }
+  ]
+}
