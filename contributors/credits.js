@@ -76,7 +76,12 @@ function photoGallery(card,photos,m){
     const caption=node('figcaption')
     const title=pic.title.replace(/^File:/,'').replace(/\.(jpe?g|png)$/i,'')
     const source=title.startsWith('Mapillary')?'Mapillary · '+pic.date:title
-    caption.append(anchor(pic.url,source),' by '+pic.creator+' · ',anchor(pic.licenseUrl,pic.license),' · Wikimedia Commons')
+    if(pic.captureId){
+      caption.append(anchor(pic.url,'Open '+(pic.panorama?'360° view':'street photo')+' · '+pic.date),
+        ' by ',anchor(pic.profile,pic.creator),' · ',anchor(pic.licenseUrl,pic.license),' · Mapillary')
+    }else{
+      caption.append(anchor(pic.url,source),' by '+pic.creator+' · ',anchor(pic.licenseUrl,pic.license),' · Wikimedia Commons')
+    }
     fig.replaceChildren()
     if(pic.thumbnail){
       const a=anchor(pic.url,'')
