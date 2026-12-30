@@ -263,6 +263,7 @@ class StreetBuilder(Builder):
 
     def build(self):
         if self.ref in PROFILES:
+            self.curb=curbs()[self.ref]
             return street_row(self)
         if self.ref=="w385160877":
             return bank(self)

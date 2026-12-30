@@ -15,6 +15,10 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w1050667713':('slab',3.38,0xe6dec8,[(-2058,1259),(-2116,1277),
+                  (-2084,1261),(-2096,1262),(-2052,1262),(-2118,1294),(-2059,1248)]),
+    'w385158350':('terrace',3.23,0xf0d9c4,[(-1992,1163),(-1971,1172),
+                  (-1966,1161),(-2024,1137),(-1987,1152),(-2028,1149)]),
     'w1049492533':('cornice',3.41,0xdfc99e, [(-2299,1355)]),
     'w386030128':('gallery',3.06,0xbfcfc9, [(-2290,1372)]),
     'r18298959':('warehouse',4.36,0xddd7c9, [(-2278,1354),(-2277,1293)]),
@@ -76,7 +80,29 @@ class Row:
             depth*=.67
         return 0
 
-    def level(self,style,n,lo,hi,depth,left,right,bays,entrance):
+    def datum(self,t):
+        x,z=self.pt(t,0)
+        v=min(self.m.curb,key=lambda p:(p[0]-x)**2+(p[1]-z)**2)
+        h=round(v[2]-self.m.ground+.146,2)
+        # The exporter lowers exactly zero to the building's foundation toe.
+        return .01 if h==0 else h
+
+    def apron(self,left,right,depth):
+        """An in-lot walk and curb, tied to the same sampled grade as the viewer."""
+        count=max(2,round((right-left)/1.4))
+        for j in range(count):
+            a=left+(right-left)*j/count
+            b=left+(right-left)*(j+1)/count
+            ha,hb=self.datum(a),self.datum(b)
+            def band(d,e,slot):
+                self.m.face(slot,[(*self.pt(a,e),ha),(*self.pt(b,e),hb),
+                                  (*self.pt(b,d),hb),(*self.pt(a,d),ha)])
+            band(.006,.135,EDGE)
+            band(.135,depth,STEP)
+            pa,pb=self.pt(a,.006),self.pt(b,.006)
+            self.m.face(STONE,[(*pa,0),(*pa,ha),(*pb,hb),(*pb,0)])
+
+    def level(self,style,n,lo,hi,depth,left,right,bays,entrance,graded=False):
         # Keep groups aligned vertically while varying the bay rhythm
         # from one building to the next. Widths are relative estimates.
         pattern={'cornice':(.86,1.28,.86),'gallery':(1.08,.92),
@@ -101,6 +127,13 @@ class Row:
             y=x+space
             center=(x+y)/2
             opening=entrance and (k==bays//2 or k%3==1)
+            if graded:
+                lo=max(self.datum(x),self.datum(y))+.037
+                q=lo+.48
+                if opening:
+                    # A shallow contrasting landing behind the public edge.
+                    self.sill(x+.301,y-.301,lo-.207,lo+.047,depth*.48,depth+.03,STONE)
+                    self.sill(x+.279,y-.279,lo+.054,lo+.112,depth*.473,depth-.008,EDGE)
             pier=.135 if residential else .172
             if style in ('pier','warehouse'):
                 pier=.265
@@ -108,10 +141,11 @@ class Row:
                 pier=space*(.144 if style=='gable' else .103)
             inside=depth*.23 if entrance else depth*(.27 if style in ('pier','warehouse','stack') else .48)
             # One structural pier per jamb shared by adjacent spans.
+            foot=0 if graded else lo+.03
             if not k:
-                self.sill(x,x+pier,lo+.03,drop-.03,inside,depth+.016,FACE)
+                self.sill(x,x+pier,foot,drop-.03,inside,depth+.016,FACE)
             end=y if k==bays-1 else y+pier
-            self.sill(y-pier,end,lo+.03,drop-.03,inside,depth+.016,FACE)
+            self.sill(y-pier,end,foot,drop-.03,inside,depth+.016,FACE)
             if opening:
                 # The awning and the returned door surround sit entirely
                 # inside the lot. Recess selected entry bays further than
@@ -122,7 +156,7 @@ class Row:
                               depth*.74,depth+.019,STONE)
                 for k2 in (-1,0,1):
                     t=center+k2*min(.74,.26*space)
-                    self.sill(t-.044,t+.044,lo+.09,drop-.22,
+                    self.sill(t-.044,t+.044,lo+(.135 if graded else .09),drop-.22,
                               depth-.136,depth+.016,METAL)
                 self.sill(x+pier,y-pier,drop-.31,drop-.184,
                           depth-.17,depth+.083,ACCENT)
@@ -174,12 +208,50 @@ class Row:
             elif style in ('pier','ribbon') and not entrance:
                 self.sill(x+.1,y-.1,drop-.14,drop-.04,.066,depth-.035,EDGE)
 
+
+    def gallery_level(self,n,lo,hi,depth,left,right):
+        """Pair deep balconies around vertical screens on the long elevation."""
+        groups=6
+        width=(right-left)/groups
+        for i in range(groups):
+            u,v=left+width*i,left+width*(i+1)
+            x,y=u+.047,v-.047
+            a=x+.22 if i%2==0 else x+width*.357
+            b=y-width*.357 if i%2==0 else y-.22
+            jamb=a-.09 if i%2 else b+.09
+            center=(a+b)/2
+            self.sill(x,y,lo+.012,lo+.275,.019,depth,EDGE)
+            self.sill(a+.031,b-.031,hi-.334,hi-.178,.052,depth-.011,FACE)
+            self.sill(x,y,hi-.173,hi-.012,.133,depth-.043,EDGE)
+            # Paired doors are recessed behind their own rail and divider.
+            for t in (a+.09,center,b-.09):
+                self.sill(t-.046,t+.046,lo+.208,hi-.169,depth-.112,depth+.031,METAL)
+            self.sill(jamb-.089,jamb+.089,lo+.214,hi-.172,.123,depth,FACE)
+            self.sill(a,b,lo+.205,lo+.518,.056,.239,ACCENT)
+            self.sill(a,b,lo+1.119,lo+1.2,.041,.205,METAL)
+            for j in range(5):
+                t=a+.058+(b-a-.116)*j/4
+                self.sill(t-.031,t+.031,lo+.515,lo+1.12,.08,.173,METAL)
+            # A side panel contrasts with each wide pair of balcony doors.
+            j,k=(x,a-.19) if i%2 else (b+.19,y)
+            self.sill(j,k,lo+.209,lo+1.075,.195,depth,FACE)
+            self.sill(j,k,hi-.75,hi-.165,.214,depth-.056,FACE)
+            t=k-.165 if i%2 else j+.165
+            self.sill(t-.09,t+.09,lo+1.07,hi-.733,.205,depth-.033,ACCENT)
+            if not i%2:
+                self.sill(x-.038,x+.133,lo+.02,hi-.015,.009,depth-.038,EDGE)
+            else:
+                self.sill(y-.133,y+.038,lo+.02,hi-.015,.009,depth-.038,EDGE)
+
     def draw(self,lot,style,bay,levels,top):
-        residential=style in ('porch','stack','gallery')
+        residential=style in ('porch','stack','gallery','slab')
         pad=min(.94,self.length*.094)
         left,right=pad,self.length-pad
         bays=max(2,round((right-left)/bay))
-        depth=self.fit(lot,pad,1.47 if residential else 1.1)
+        depth=self.fit(lot,pad,1.83 if style=='slab' else (1.47 if residential else 1.1))
+        graded=not self.base and self.m.ref in ('w1050667713','w385158350')
+        if graded:
+            depth=self.fit(lot,pad,2.46 if self.m.ref=='w1050667713' else 2.08)
         if depth<.27:
             return False
         self.quad(0,pad,self.base,top,0,FACE)
@@ -188,13 +260,18 @@ class Row:
         num=max(1,levels-first)
         dy=(top-self.base)/num
         self.reveal(left,right,self.base,top,depth,PANE if residential else SMOKE)
-        if not self.base:
+        if graded:
+            self.apron(left,right,depth)
+        elif not self.base:
             self.slab(left,right,0,depth,.029,STEP)
             self.quad(left,right,0,.029,.015,STONE)
         for j in range(num):
             lo=self.base+j*dy
             hi=self.base+(j+1)*dy
-            self.level(style,first+j,lo,hi,depth,left,right,bays,j==0 and not self.base)
+            if style=='slab':
+                self.gallery_level(first+j,lo,hi,depth,left,right)
+                continue
+            self.level(style,first+j,lo,hi,depth,left,right,bays,j==0 and not self.base,graded and j==0)
         if not self.base:
             self.sill(left-.094,right+.094,dy-.39,dy-.215,.007,depth+.014,
                       ACCENT if style!='transom' else EDGE)
@@ -288,6 +365,45 @@ def kodak_front(groups):
     return [(round(r[0]),round(r[1])),(round(l[0]),round(l[1]))]
 
 
+def costa_sur(groups):
+    """Snap the dividing line to the two edges of the OSM parent.
+
+    The rounded rear edge otherwise leaves a millimetre strip at five
+    storeys behind the lower wing and obscures the roof step.
+    """
+    ((lower,lh,_,_,low,low_walls),(higher,hh,_,_,high,high_walls))=groups
+    assert lower=='w1334922805' and higher=='w385158350'
+    # Walk the two roofs with the same winding as the source.
+    a,b,back,front,_=low[0][0]
+    _,d,c,*_=high[0][0]
+    def snap(q,r,v):
+        s=LineString((q,r))
+        assert s.distance(Point(v))<.05
+        return tuple(s.interpolate(s.project(Point(v))).coords[0])
+    g=snap(a,c,front)
+    f=snap(b,d,back)
+    low[0][0]=[a,b,f,g]
+    high[0][0]=[g,f,d,c]
+    low_walls[:]=[[*a,*g,0,lh],[*b,*a,0,lh],[*f,*b,0,lh]]
+    high_walls[:]=[[*g,*c,0,hh],[*c,*d,0,hh],[*d,*f,0,hh],[*f,*g,lh,hh]]
+
+
+def wing_profile(ref,key,a,b,length,style,bay):
+    if ref=='w1050667713':
+        if key=='w1328051320':
+            return 'pier',4.51
+        if length>53:
+            return 'slab',bay
+        if (round(a),round(b))==(-2096,1262):
+            return 'transom',2.8
+        return 'ribbon',3.1
+    if ref=='w385158350':
+        if (round(a),round(b)) in ((-1992,1163),(-1971,1172)):
+            return ('porch' if key==ref else 'stack'),bay
+        return 'ribbon',3.04
+    return style,bay
+
+
 def street_row(m):
     style,bay,finish,fronts=PROFILES[m.ref]
     tags=m.row['tags']
@@ -300,6 +416,8 @@ def street_row(m):
                ('cornice','stack','canopy','pier') else 0x638288,0xbbafa0,
                0xe6dece,low]
     groups,method=surfaces(m.ref,m.row)
+    if m.ref=='w385158350':
+        costa_sur(groups)
     if m.ref=='r18226470':
         fronts=fronts+kodak_front(groups)
     count=0
@@ -328,8 +446,9 @@ def street_row(m):
                     Builder.wall(m,a,b,c,d,lo,9.6,PLASTER)
                     lo=9.6
                 edge=Row(m,(a,b,c,d,lo,hi))
+                kind,width=wing_profile(m.ref,key,a,b,edge.length,style,bay)
                 for p in polygons:
-                    if edge.draw(p.buffer(.017),style,bay,levels,top):
+                    if edge.draw(p.buffer(.017),kind,width,levels,top):
                         count+=1
                         break
                 else:
