@@ -79,7 +79,7 @@ for(const z of zones){
       ]:[]),
       ...(id==='C2'?[
         '## East of Obarrio','',
-        '[Edificio Frontenac]('+view('C2-frontenac')+') · [Casa de Materiales at street level]('+view('street-centro-materiales')+') · [Church on Calle 50]('+view('C2-cincuentatemplo')+') · [Models and estimates](../../../STREETS.md#east-of-obarrio)',''
+        '[Edificio Frontenac]('+view('C2-frontenac')+') · [Casa de Materiales at street level]('+view('street-centro-materiales')+') · [Church on Calle 50]('+view('C2-cincuentatemplo')+') · [West gallery]('+view('street-centro-cincuentatemplo')+') · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w1286594653) · [Models and estimates](../../../STREETS.md#east-of-obarrio)',''
       ]:[]),
       ...(id==='C2'?[
         '## Eastern Calle 50','',

@@ -208,11 +208,13 @@ All seven have detailed models. OpenStreetMap supplies the outlines, parts and l
 
 ## East of Obarrio
 
-[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [Church on Calle 50](https://rolilink.github.io/open-pty/map/#C2-cincuentatemplo)
+[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [West gallery](https://rolilink.github.io/open-pty/map/#street-centro-cincuentatemplo) · [Photo register](evidence/streets/callecincuentafrontenac.json)
 
-These three sites follow Calle 50 east from Obarrio. Frontenac has five mapped levels around a recessed plan, and Casa de Materiales has four. The third footprint has three levels and a church tag. The model uses tall bays around a shaded entry. The building’s roof, glazing and colonnade are estimates.
+At Frontenac, the five-storey office changes depth across several blue glass faces. Look up from the entrance to see how the roof edge follows the steps. At Casa de Materiales the red fins form an L on the four-storey street front, stop before the corner and resume in a separate bank on the long wall. A thin canopy shades the showroom and the deeper drive.
 
-[Area photographs](evidence/streets/callecincuentafrontenac.json) give context for the contrast between offices and smaller commercial fronts. The unnamed church footprint lies near [Parroquia Nuestra Señora de Guadalupe](https://www.openstreetmap.org/way/600785884). The register keeps these records separate until a matching image establishes the exact building.
+The third building is an unnamed three-level church footprint in OpenStreetMap. The west side shows a shaded upper gallery, angled supports, long horizontal railings and a lower roof with exposed brackets. Trees and a fence obscure the main approach. The name remains unconfirmed. The nearby [Parroquia Nuestra Señora de Guadalupe](https://www.openstreetmap.org/way/600785884) has a separate record.
+
+All three have detailed street models. The roof step within the church footprint, recess depths, heights in meters, opaque walls, entrance behind the trees and hidden faces are estimates. Run `node --test scripts/calle50_obarrio.test.js` to inspect the exported geometry.
 
 ## Eastern Calle 50
 
