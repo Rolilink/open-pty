@@ -157,3 +157,13 @@ The eleven quick models in the [Santa Ana group](evidence/streets/santaanacentra
 At Vendela the eight-storey section rises above a seven-storey roof with an open courtyard. Kodak has a lower two-storey section facing the street, a red gable and a small light well. The five-storey building next to Textura has glazing above the shared wall. Look across the row to compare depth, grouping and the rhythm of the doors. These features are schematic until photographs identify each building. The four current [area photos](SOURCES.md#santa-ana-commercial-rows) support only a neighborhood comparison.
 
 To refine one building, collect multiple identified viewpoints, update its [profile](scripts/street_rows.py) and record the evidence and detail change in the same PR. Run `node --test scripts/street_rows.test.js` to check roof sections, lot boundaries and all 22 approach and detail views.
+
+## Las Gemelas 1 and Costa Sur
+
+[Las Gemelas 1 from above](https://rolilink.github.io/open-pty/map/#H4-gemelas) · [Street entrance](https://rolilink.github.io/open-pty/map/#street-centro-gemelas-detail) · [Costa Sur from above](https://rolilink.github.io/open-pty/map/#H4-costasur) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-costasur) · [Record and photos](https://rolilink.github.io/open-pty/contributors/#district/w1050667713)
+
+[Las Gemelas 1](https://www.openstreetmap.org/way/1050667713/history/4) has 13 mapped levels in total. A broad two-storey podium supports eleven more levels and a core that projects on the landward side. The long, low building in front is a different OSM feature. Look through the gap at its eastern end to see the entrance. [Costa Sur](https://www.openstreetmap.org/way/385158350/history/4) has a five-level body with a four-level eastern wing. The position of the break comes from the part boundary. The steps are visible from the street and overhead.
+
+Both are quick models. [Three district views](SOURCES.md#santa-ana-east) guide the scale. Balcony stacks, doors and finishes are illustrative. The paving inside the openings rises with the terrain. The [Blender generator](scripts/street_rows.py) and `node --test scripts/street_rows.test.js` cover this pair and the adjoining shops.
+
+Every building in the 49-parent Balboa survey with at least three mapped levels now has Blender geometry. The 29 footprints without confirmed levels remain a separate research queue. The total counts OSM parents, including both quick and detailed models.

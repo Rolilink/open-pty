@@ -51,5 +51,14 @@
       "w384093930"
     ],
     "evidence": "evidence/streets/santaanacentral.json"
+  },
+  "santaanaeste": {
+    "issue": 33,
+    "region": "Balboa",
+    "sites": [
+      "w1050667713",
+      "w385158350"
+    ],
+    "evidence": "evidence/streets/santaanaeste.json"
   }
 }

@@ -9,8 +9,9 @@ import {signedClearance} from './block_checks.mjs'
 const read=file=>JSON.parse(readFileSync(file))
 const blocks=read('models/street_blocks.json')
 const {sites}=read('models/streets.json')
-const models=read('public/streets/-2_0.json')
-const {buildings}=read('public/city/-2_0.json')
+const tiles=['-2_0','-1_0']
+const models=Object.assign({},...tiles.map(k=>read('public/streets/'+k+'.json')))
+const buildings=tiles.flatMap(k=>read('public/city/'+k+'.json').buildings)
 const polygon=new Map(buildings.map(([id,,,rings])=>[id,rings.map(r=>r.concat([r[0]]))]))
 const src=readFileSync('src/main.js','utf8')
 function highest(id){
@@ -89,4 +90,42 @@ test('the 5-storey neighbor of Textura has no glass behind the adjoining wall',(
   assert.equal(glass.length,2)
   const low=glass.map(([, ...v])=>Math.min(...v.map(i=>m.vertices[i][2])))
   assert.equal(Math.max(...low),960)
+})
+
+test('Las Gemelas 1 and Costa Sur respect their lots and the public cameras',()=>{
+  checkRow(blocks.santaanaeste,['gemelas','costasur'],[13,5])
+})
+test('the thirteen-storey wing steps back onto the two-storey Gemelas podium',()=>{
+  const id='w1050667713',y=highest(id)
+  assert.deepEqual(models[id].groups.map(a=>a[4]),[13,2])
+  assert.ok(Math.abs(y(-2085,1271)-41.6)<.02)
+  assert.ok(Math.abs(y(-2090,1262)-41.6)<.02,'rear core')
+  assert.ok(Math.abs(y(-2085,1276)-6.4)<.02,'front terrace')
+  assert.ok(Math.abs(y(-2057,1261)-6.4)<.02,'east end')
+  const rails=models[id].faces.filter(f=>f[0]===7&&f.slice(1).every(i=>models[id].vertices[i][2]>640))
+  assert.ok(rails.length>=11*6*4,'balcony rail and recessed door frames')
+})
+
+test('Costa Sur drops one level across the full depth of the shorter wing',()=>{
+  const y=highest('w385158350')
+  for(const [x,z,top]of [[-2013,1148,16],[-1984,1162,12.8],[-1973,1160,12.8]])
+    assert.ok(Math.abs(y(x,z)-top)<.02,[x,z,y(x,z)])
+})
+
+test('entrance paving follows the street grade at both ends of each frontage',()=>{
+  // Samples from centro_grade.mjs --streets at the exposed curb. A small
+  // offset keeps the in-lot pavement above the cut terrain throughout.
+  for(const [id,anchors] of [
+    ['w1050667713',[[-2113,1291.19,8.23],[-2083.35,1277.23,7.58],[-2063.59,1267.93,7.07]]],
+    ['w385158350',[[-2020.04,1151.93,5.69],[-2003.45,1158.73,5.49],[-1978.57,1168.94,5.26]]]
+  ]){
+    const m=models[id]
+    const paving=m.faces.filter(f=>f[0]===10).flatMap(([, ...indices])=>
+      indices.map(i=>m.vertices[i])).map(([u,v,w])=>[m.center[0]+u/100,m.center[1]+v/100,m.ground+w/100])
+    for(const [x,z,grade]of anchors){
+      const d=([a,b])=>Math.hypot(a-x,b-z)
+      const pt=paving.reduce((a,b)=>d(a)<d(b)?a:b)
+      assert.ok(d(pt)<.94&&pt[2]-grade>=.09&&pt[2]-grade<.20,id+' curb at '+x)
+    }
+  }
 })

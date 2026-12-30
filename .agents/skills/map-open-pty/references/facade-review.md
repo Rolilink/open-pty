@@ -298,3 +298,9 @@ Locate the radius against the turning vertices in the footprint. Compare the doo
 - Compare the whole block from the road before adding ornament. Keep jambs aligned vertically. Vary bay groups, opaque ends and sill depths between adjoining buildings. Bring shade over recessed entrances without occupying the public path. Check the ground line for hovering or buried doors.
 - Use `context` in the photo register for area-only comparisons. Label the model quick, describe the uncertainty and show **Area photos** in its record. Never claim those views establish an exact tenant, façade or color. Require identifiable views before promotion.
 - Include the true street, detail and overhead renders and the licensed originals in group review. Check the path from the street camera to the façade against closed neighboring rings, then inspect actual pixels for obstructions. Recheck the group after changes.
+
+### Sloping frontages and foreground buildings
+
+Compare the top level with the parent before adding any podium levels. A 13-storey volume over a two-storey part can have 13 levels in total. Trace the roof step at both ends. Check that no thin strip of the upper roof remains behind the lower wing.
+
+At a long storefront, sample the same adjusted terrain the viewer uses. Check the curb and each entrance from the low end, middle and high end. Keep the walk inside the mapped frontage. If a mapped stall hides the base, preserve it. Include a second view through an actual gap so the reviewer can inspect the threshold. Compare that view with the exported mesh and retest the camera after moving it.

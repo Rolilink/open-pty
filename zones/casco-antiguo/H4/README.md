@@ -18,6 +18,8 @@ Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
 [Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)
 
+[Las Gemelas 1](https://rolilink.github.io/open-pty/map/#H4-gemelas) · [Balconies from the street](https://rolilink.github.io/open-pty/map/#street-centro-gemelas) · [Costa Sur](https://rolilink.github.io/open-pty/map/#H4-costasur) · [Two stepped roofs](../../../STREETS.md#las-gemelas-1-and-costa-sur)
+
 ## One task to try
 
 Check a junction where the compact historic blocks meet the wider avenues.

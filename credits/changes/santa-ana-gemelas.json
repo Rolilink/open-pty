@@ -1,0 +1,32 @@
+{
+  "key": "santa-ana-gemelas",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 33,
+  "detail": "quick",
+  "summary": "Two quick models based on mapped parts, levels and outlines. Las Gemelas 1 rises from a two-level base. Costa Sur drops from five to four levels. The area references guide scale only. Entrances, railings, curb and finishes are illustrative.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1050667713": {
+      "before": null,
+      "after": "f7d1a5e26e38ea323b469b03508af18cc31f1c59cae9a9f968edbe3dab43f1ef"
+    },
+    "district/w385158350": {
+      "before": null,
+      "after": "d044b8ee1a2f820fe8111fca5b4707a43e200ee56411dab83212fe47690f1541"
+    }
+  }
+}
