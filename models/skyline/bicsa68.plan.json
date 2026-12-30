@@ -181,7 +181,7 @@
     "shadow": "304656",
     "wall": "b6bfc3",
     "trim": "946637",
-    "estimates": "Only 68 levels and the base perimeter are tagged. The stepped silhouette and concentrated bronze glazing are informed by three independently cleared skyline views. Wing limits, level breaks, depth, height, rear and lobby are estimates.",
+    "estimates": "The footprint and 68 levels come from OSM. Three skyline images guide the stepped crown and shoulder. The street sequence shows a gold central bay, pale flanking glass, angled supports and dark returns. Individual dimensions, floor breaks, non-visible rear faces, entrance position and upper colors remain estimates.",
     "upperInsetM": 1.47,
     "frontXZ": [
       -273,
@@ -194,7 +194,7 @@
     "facadeProfile": {
       "type": "offset-wings",
       "projectionM": 1.41,
-      "basis": "Illustrative front jamb depth within the OSM outline."
+      "basis": "The bronze waterfront bay sits between pale vertical frames. Nine westbound photographs inform changes in glazing, side fins, the banking hall and the boundary with the adjoining hotel. Projection of the upper frame and inset of the lower curtain wall are estimates."
     },
     "masses": [
       {
@@ -241,6 +241,8 @@
         "levels": 68,
         "glass": "Humo"
       }
-    ]
+    ],
+    "bankInsetM": 1.68,
+    "sideInsetM": 1.67
   }
 }

@@ -340,3 +340,11 @@ From a bay panorama, the floor bands of a tower can appear to belong to a lower 
 ### Buildings at a shoreline or tile seam
 
 Keep one owner for a building that extends into a second tile. Test the farthest vertices in world coordinates after loading the neighboring tile. Verify that no roof is cut at the boundary and no duplicate slab appears. Check the land edge and the street view. A photo of another apartment on the same island can support an estimate but cannot verify a specific floor count. Look down each roof edge in the aerial view. Cap the short returns and the longer façade as one continuous rim. Keep trim below that rim so it cannot overlap the roof. Check the deck and rim on both sides of a tile seam.
+
+## Shared street walls and changes of use
+
+Check where the street changes character. Trace the panels, changes of use, party walls, piers and roofs as separate shapes. Compare a view along the street with a wider bay view that shows the relative heights of adjoining wings. A straight-on view can conceal a missing return or a support ending below its beam. Model an angled support as a solid tied into its pier and beam. Follow each brace to the member it carries and inspect the same corner from the other side.
+
+The first BICSA pass made the gold and blue panels easy to spot but lost the dark edge beside the gold and the change to horizontal parking courses. Keep a dedicated oblique camera showing both façades. If palms or cars hide an entrance, mark the threshold, finishes and planting as estimates. Inset planters and check the outermost leaf against the lot at each detail level.
+
+Compare the [BICSA references](../../../../models/skyline/bicsa68.sources.json) with the [bank and hotel](../../../../models/skyline/bicsa68.md). Check the actual mesh from the same approach at near, middle and far distances. Measure depths in the triangles when color alone could hide a flat wall.
