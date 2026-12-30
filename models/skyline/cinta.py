@@ -311,9 +311,10 @@ def coast(e):
     """
     if not e.area.get("shore"):
         return
-    line=Spine(e.way(834011716))
+    key=e.area.get("shoreRef",834011716)
+    line=Spine(e.way(key))
     lo,hi=sorted(e.area["shore"])
-    base=Part(7,"Rompe Olas w834011716 · shore to water")
+    base=Part(7,f"Rompe Olas w{key} · shore to water")
     blocks=Part(7,"Mid Breakwater · staggered upper stones")
     toe=Part(7,"Near Breakwater · sloped rubble and tide mark")
     rng=random.Random(int(lo*31))
@@ -457,8 +458,10 @@ def trees(e):
         h=e.ground(p)
         rng=random.Random(ref or f"{x}/{z}")
         angle=rng.random()*tau
-        palm=rng.uniform(0,1)<.42
+        east=getattr(e,"extension",False)
+        palm=rng.uniform(0,1)<(.64 if east else .42)
         tall=rng.uniform(5.9,9.45) if palm else rng.uniform(4.6,7.05)
+        if east:tall+=1.67 if palm else .96
         q=shift(p,direction(angle),rng.uniform(.08,.88))
         taper(canopy,"Bark" if not palm else "Bough",(*p,h-.14),
               (*q,h+tall),.19 if palm else .25,.108 if palm else .165,5)
@@ -470,6 +473,7 @@ def trees(e):
                 u=direction(angle+tau*i*.381966)
                 side=left(u)
                 length=rng.uniform(2.45,3.48) if outer else rng.uniform(1.3,2.65)
+                if east:length*=1.22
                 drop=rng.uniform(.65,1.84) if outer else rng.uniform(-1.02,.26)
                 mat=rng.choice(("Frond","Leaf","Moss") if outer else ("Olive","Frond","Lime"))
                 def v(t,s):

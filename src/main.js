@@ -163,6 +163,18 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
+  ['C1-cintacanchas','Bella Vista · Parque junto a las canchas',-780,-423,322,34,52,4.4],
+  ['street-cinta-canchas','Bella Vista · Canchas de baloncesto',-807.9,-446.5,17,174.3,-3.6],
+  ['street-cinta-canchas-detail','Bella Vista · Senderos',-764.7,-379.2,37.95,-53.18,0.15],
+  ['C1-cintamiramar','Miramar · Frente al mar',-491,-496,370,23,46,3.1],
+  ['street-cinta-miramar','Miramar · Paseo',-335.1,-526.9,37.9,-86.48,0.08],
+  ['street-cinta-miramar-detail','Miramar · Palmas y ciclovía',-506.9,-499.3,38,103.99,0.18],
+  ['C1-cintamarbella','Marbella · Parque y pasarela',-106,-551,391,-23,47,3.8],
+  ['street-cinta-marbella','Marbella · Ciclovía',-150.7,-512.5,38,83.32,0.2],
+  ['street-cinta-marbella-detail','Marbella · Sobre la pasarela',-244.42,-546,40,175.87,2.4,10.73],
+  ['C1-cintaplaza','Plaza de la Democracia · Vista de la costa',234,-457,211,-36,67,3.5],
+  ['street-cinta-plaza','Plaza de la Democracia · Fuentes',248.2,-436.54,13,-98,-1.45],
+  ['street-cinta-plaza-detail','Plaza de la Democracia · Anfiteatro',269.5,-445.2,18,-55,-5.75],
   ['C1-clubdeyates','Club de Yates y Pesca · Desde la bahía',-764,-146,613,28,49,0.6],
   ['street-cinta-yates','Club de Yates y Pesca · Pantalanes',-818,-161,35,31,0.65,0.95],
   ['street-cinta-yates-detail','Club de Yates y Pesca · Lanchas',-901,-44,36,85,0.4,1.055],
@@ -809,7 +821,7 @@ function inspect(id,immediate=true) {
     // Harbor eye heights use the floating dock or water datum. The
     // processed land grid continues beneath the clipped sea surface.
     const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
-    const eye=afloat ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    const eye=(afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }

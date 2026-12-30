@@ -1,0 +1,40 @@
+{
+  "key": "balboa-parque-este",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Extended the walking and cycling paths to Bella Vista, Miramar, Marbella and the plaza. Mapped terrain, courts, crossings and benches. Planting, parked cars, jets and bridge heights are illustrative.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cintacanchas": {
+      "before": null,
+      "after": "4bf481d89bb3b67bfef93539230cea2c8fd30acf4b95ae85c5c2682854182f25"
+    },
+    "scene/cintamarbella": {
+      "before": null,
+      "after": "b16bbc243c987c0886e4a91a346e90b18c7e9388ca5b93ee846cc70a98273c84"
+    },
+    "scene/cintamiramar": {
+      "before": null,
+      "after": "4754372cef790af0a5cc2622ad5a4cab5bc76039e4956fc4cb81e2d8589c7cce"
+    },
+    "scene/cintaplaza": {
+      "before": null,
+      "after": "fa34f88963904766c765cd6ee3f5aeff61da95f3087e3a5c35ac3cc2b22ebf6b"
+    }
+  }
+}

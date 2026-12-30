@@ -12,6 +12,10 @@ def build(env):
     # Stations in metres from the land end. Keep the lower walks through
     # the loops free of columns, including both passes under the south span.
     ids, start, crest, fall, end, supports = {
+        "cintacanchas": ((300746763,300746755,300746760),2.7,123,.024,None,
+                         (15,28,47,62,73,94,108,135,148,161,175,188,202,216,231)),
+        "cintamarbella": ((300746744,300746727,300746745),5.5,142,.031,277.2,
+                          (16,29,43,56,70,84,98,110,126,151,164,177,191,207,222,237,251,263)),
         "cintanorte": ((300746725, 300746742, 300746733), 1.8, 106, .063, None,
                        (14, 31, 45, 58, 71, 92, 103, 125, 145, 157, 169, 181, 194)),
         "cintabalboa": ((300746730, 300746741, 300746734), 1.8, 110, .046, 228,
@@ -57,6 +61,13 @@ def build(env):
     # On the short Paseo loop share the climb with the tagged span.
     depth = .94 if env.id == "cintasur" else .72
     road = max(env.ground(point(crest+d)) + d*fall for d in (0, 7, 14))
+    east=env.id in ("cintacanchas","cintamarbella")
+    if east:
+        # Include the secondary driveway where it is uphill from the
+        # arterial. All controls are stations along the OSM approaches.
+        begin,finish=(78,131) if env.id=="cintacanchas" else (113,149)
+        road=max(env.ground(point(s)) + max(0,s-crest)*fall
+                 for s in range(begin,finish+1))+.11
     high = road + .32 + 13*.015 + 5.23 + depth
     low = high - fall*(last-crest)
     h0, h1 = walk(point(start)), walk(point(end))
@@ -160,7 +171,7 @@ def build(env):
     deck.finish()
 
     girders = env.Part(2, "Twin tapered box girders")
-    rails = env.Part(2, "Mid White chords and kerbs")
+    rails = env.Part(2, "Mid Painted chords and kerbs")
     screen = env.Part(2, "Near Folded open pickets" if env.id == "cintasur"
                       else "Near Folded diagonal screens")
 
@@ -187,7 +198,7 @@ def build(env):
         else:
             profile(rails, sign*1.23, ((-.075, 1.14), (-.043, 1.18), (.043, 1.18),
                                   (.075, 1.14), (.075, 1.045), (-.075, 1.045)),
-                    ("Chalk",)*6)
+                    ("Burgundy" if east else "Chalk",)*6)
 
         # Space the infill on each actual rail edge and bury its ends
         # inside the raised kerb and grip.
@@ -200,7 +211,7 @@ def build(env):
                 x, y, z = mix(a, b, j/bays)
                 post = [move(move((x, y), t, f), n, g)
                         for f, g in ((-.05, -.05), (.05, -.05), (.05, .05), (-.05, .05))]
-                rails.prism("Chalk", post, z+.145, z+1.065)
+                rails.prism("Burgundy" if east else "Chalk", post, z+.145, z+1.065)
             if env.id == "cintasur":
                 for j in range(bays):
                     for k in range(1, 5):
@@ -267,3 +278,32 @@ def build(env):
                 piers.face(color, lower[i-1], lower[i], upper[i], upper[i-1])
         piers.prism("Beam", [v[:2] for v in rim(1.13, seat)], seat-.12, seat)
     piers.finish()
+
+    if east:
+        # Cream swan-neck lamps and maroon rails from the park photo.
+        # Spacing and dimensions are estimates.
+        from cinta import taper, disk
+        from cinta_boats import strap
+        from math import sin,cos,pi
+        lamps=env.Part(6,"Mid Cinta bridge lights")
+        caps=env.Part(6,"Near Luminaire heads")
+        d=start+14
+        while d<end-10:
+            p=point(d)
+            u=unit(point(d-.3),point(d+.3))
+            n=(-u[1],u[0])
+            z=height(d)
+            a=move(p,n,1.21)
+            taper(lamps,"Plaster",(*a,z+.09),(*a,z+3.72),.094,.061)
+            lastp=(*a,z+3.72)
+            for j in range(1,7):
+                theta=j*pi/12
+                q=move(a,n,-1.06*(1-cos(theta)))
+                nextp=(*q,z+3.72+sin(theta))
+                strap(lamps,"Chalk",lastp,nextp,.077)
+                lastp=nextp
+            caps.prism("Iron",disk(lastp,.29,10),z+4.55,z+4.742,"Plaster")
+            caps.prism("Petal",disk(lastp,.245,10),z+4.51,z+4.561)
+            d+=24
+        lamps.finish()
+        caps.finish()

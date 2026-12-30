@@ -108,6 +108,19 @@ const streets=new Set([28878221,380227012,...twoLane,...threeLane,28878111,28878
 // The two one-way roads below Parque Urracá are each tagged with
 // three lanes. Preserve the mapped axes and road lift on both approaches
 // and the two-lane link. Paint spacing and widths are illustrative.
+// The source register for each park section lists the OSM revisions.
+// Retain the concrete mainline and use a darker finish for service aisles.
+const cintaRoads=new Map([
+  [74465916,2],[82306586,2],[82306614,2],[146688135,1],[146815247,1],
+  [146815253,1],[146815255,3],[146990186,4],[557454116,3],[557461654,2],
+  [973188771,1],[1124504384,3],[1294569978,3],[1319742645,3],[1319742646,4],
+  [1327549852,3],[1377884487,3],[1497619022,1],[1575137197,3]
+])
+const cintaAisles=new Set([
+  146689182,254291778,146815248,146815249,254291782,695657283,695657284,
+  695657285,695657286,695657287,700954095,700954096,700954097,146689227,
+  146689229,1000607624,1000607625
+])
 const balboaLanes=new Map([
   [1227045733,3],[1329449551,3],[1262198713,3],[1327549851,3],
   [1124504382,3],[1318180629,3],[697805214,3],[146688137,2],
@@ -752,6 +765,17 @@ export function blockStreet(batch,id,points,width,y,ground) {
   }
   if(id===1587007436) {
     peru(batch,points,width,y,ground)
+    return true
+  }
+  if(cintaRoads.has(id)) {
+    const n=cintaRoads.get(id)
+    const concrete=id===146990186||id===1319742646
+    markedAvenue(batch,points,width,y,ground,n,null,concrete?.5:.68,[],concrete?0x878e8e:0x686e71)
+    return true
+  }
+  if(cintaAisles.has(id)) {
+    batch.tint(0x757c7e)
+    batch.street(points,width,y,ground,.22,true)
     return true
   }
   if(balboaLanes.has(id)) {

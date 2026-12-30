@@ -137,3 +137,7 @@ separate integration.
 
 Continue to the [yacht club](clubdeyates.md) or the [fishing pier and market](puertofiscal.md).
 Their separate Blender files share the same waterfront datum.
+
+## East of Calidonia
+
+Continue along both mapped paths through [Bella Vista and Marbella to Plaza de la Democracia](cinta_east.md). The original survey cut is the shared edge between Blender sections.

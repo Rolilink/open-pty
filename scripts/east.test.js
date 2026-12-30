@@ -21,6 +21,38 @@ const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2'||kind
 const sites=nativeSites()
 const park=read('models/skyline/cinta.plan.json')
 const strip=new Set(park.areas.map(m=>m.id))
+// Check every new park vertex against the parcel and local DEM.
+// Only shoreline stonework and supports for the three waterfront paths
+// may extend to the bottom of the tide skirt.
+const eastPlan=read('models/skyline/cinta_east.plan.json')
+const parkLimits={
+  cintacanchas:[-929.5,-608,-559.5,-254,17.3],
+  cintamiramar:[-655,-282,-635,-272,17.1],
+  cintamarbella:[-317,146,-628,-477,15.7],
+  cintaplaza:[79.8,300.2,-572,-335.8,17.1]
+}
+function eastParkVertex(id,{x,y,z}){
+  const [lo,hi,n,s,max]=parkLimits[id]
+  const offset=y-ground(x,z)
+  if(x<lo||x>hi||z<n||z>s||y< -1.581||y>max||offset>13.55)return false
+  if(offset>=-.65)return true
+  if(id==='cintacanchas' && x>=-760.4 && x<=-707.5 && z>=-533.2 && z<=-501 &&
+    offset>=-1.45)return true // recessed tennis and pool rims
+  if(id==='cintaplaza' && x>=218 && x<=280 && z>=-485 && z<=-393 &&
+    offset>=-1.56)return true // stepped water basins
+  const closeTo=(k,r)=>{
+    const pts=eastPlan.features['w'+k].points
+    for(let i=1;i<pts.length;i++){
+      const [u,v]=pts[i-1],a=pts[i][0]-u,b=pts[i][1]-v
+      if(Math.abs(x-u)>Math.abs(a)+r || Math.abs(z-v)>Math.abs(b)+r)continue
+      const d=Math.min(1,Math.max(0,((x-u)*a+(z-v)*b)/(a*a+b*b)))
+      if(Math.hypot(x-u-a*d,z-v-b*d)<r)return true
+    }
+    return false
+  }
+  return eastPlan.regions[id].shores.some(([k])=>closeTo(k,3.22))||
+    (id==='cintaplaza'&&[300885914,697805210,1377884486].some(k=>closeTo(k,.47)))
+}
 // The two harbors have their own static water datum. Keep their depth
 // exceptions local to the dock, the stone arms and the working quay.
 function harborVertex(id,{x,y,z}) {
@@ -109,6 +141,10 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
       assert.ok(obj.geometry.index && obj.geometry.attributes.color)
       for(let j=0;j<p.count;j++) {
         const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(obj.matrixWorld)
+        if(Object.hasOwn(parkLimits,m.id)) {
+          assert.ok(m.terrainFollowing && eastParkVertex(m.id,v),m.id+' '+v.toArray())
+          continue
+        }
         if(m.id==='clubdeyates'||m.id==='puertofiscal') {
           assert.ok(m.terrainFollowing && harborVertex(m.id,v),m.id+' '+v.toArray())
           continue

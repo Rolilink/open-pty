@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {sample,triangles,surfaces} from './cinta_probes.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import * as T from 'three'
@@ -34,54 +35,6 @@ for(const a of areas) {
   near.set(a.id,model)
 }
 
-function sample(line,probe,step=1) {
-  for(let i=1;i<line.length;i++) {
-    const [x,z]=line[i-1],[u,v]=line[i]
-    const n=Math.ceil(Math.hypot(u-x,v-z)/step)
-    for(let j=0;j<n;j++) probe(x+(u-x)*j/n,z+(v-z)*j/n)
-  }
-  probe(...line.at(-1))
-}
-
-function triangles(objects,add) {
-  for(const mesh of objects)mesh.traverse(o=>{
-    if(!o.isMesh) return
-    const {index,attributes:{position}}=o.geometry
-    const p=i=>new T.Vector3().fromBufferAttribute(position,index?index.getX(i):i).applyMatrix4(o.matrixWorld)
-    for(let i=0;i<(index?.count??position.count);i+=3)add(p(i),p(i+1),p(i+2))
-  })
-}
-
-// Bucket the actual exported triangles for thousands of independent
-// vertical probes on the paths, near furniture and underneath the spans.
-function surfaces(objects) {
-  const buckets=new Map()
-  const key=(i,j)=>i+j*10000
-  const bin=x=>Math.floor(x/8)
-  const add=(a,b,c)=>{
-    const ux=b.x-a.x,uz=b.z-a.z,vx=c.x-a.x,vz=c.z-a.z
-    const det=ux*vz-uz*vx
-    if(Math.abs(det)<1e-8) return
-    const surface={a,b,c,ux,uz,vx,vz,det}
-    for(let i=bin(Math.min(a.x,b.x,c.x));i<=bin(Math.max(a.x,b.x,c.x));i++)
-      for(let j=bin(Math.min(a.z,b.z,c.z));j<=bin(Math.max(a.z,b.z,c.z));j++){
-        const k=key(i,j)
-        if(!buckets.has(k))buckets.set(k,[])
-        buckets.get(k).push(surface)
-      }
-  }
-  triangles(objects,add)
-  return (x,z,side=1)=>{
-    const hits=[]
-    for(const {a,b,c,ux,uz,vx,vz,det} of buckets.get(key(bin(x),bin(z)))??[]) {
-      if(det*side>0)continue
-      const dx=x-a.x,dz=z-a.z
-      const u=(dx*vz-dz*vx)/det,v=(ux*dz-uz*dx)/det
-      if(u>=-.0002&&v>=-.0002&&u+v<=1.0002) hits.push(a.y+u*(b.y-a.y)+v*(c.y-a.y))
-    }
-    return hits
-  }
-}
 const allLevels=new Map([['near',near]])
 for(const level of ['mid','far']){
   const models=new Map()
@@ -144,19 +97,14 @@ test('five independent park exports share no footprint, suppressed path or assig
   }
 })
 
-test('only the Calidonia part of both through paths is replaced, with continuous seams at all levels',()=>{
+test('both through paths have a single owner and retain the Calidonia sections at all levels',()=>{
   for(const [n,cut] of routes){
-    const line=paired(route(n),cut)
     const [x,z]=promenadeCuts[n]
     assert.ok(Math.hypot(x-cut[0],z-cut[1])<.00001)
-    const tile=surfaces([roadModel([n])])
-    const remaining=route(n).filter(([,z])=>z<cut[1])
-    assert.ok(!blocked.has(n))
-    assert.ok(tile(...remaining[Math.floor(remaining.length/2)]).length)
-    assert.ok(tile(...cut).some(y=>Math.abs(y-ground(...cut)-.35)<.02))
-    sample(line,(x,z)=>{
-      if(Math.hypot(x-cut[0],z-cut[1])>1.5) assert.equal(tile(x,z).length,0)
-    },3)
+    assert.ok(blocked.has(n))
+    assert.equal(sites.filter(m=>m.suppressedRoads.includes(n)).length,1)
+    assert.equal(roadModel([n]).geometry.attributes.position.count,0)
+    assert.ok(full(...cut).some(y=>Math.abs(y-ground(...cut)-.35)<.028))
   }
   for(const [level,models] of allLevels){
     const hits=level==='near'?full:surfaces(models.values())

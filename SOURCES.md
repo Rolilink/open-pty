@@ -1303,3 +1303,20 @@ The interior and exterior evidence for the market roof differs from its
 flat roof tag. See [the modeled interpretation](models/skyline/puertofiscal.md).
 Boat placement and tide are illustrative. Original modeling by Rolilink
 uses [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Eastern Cinta Costera park
+
+The [park plan](models/skyline/cinta_east.plan.json) selects 168 OSM nodes
+and ways from the pinned 26 December Panama snapshot. Map data ©
+[OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Provide public
+derivative databases under those terms. The [park guide](models/skyline/cinta_east.md)
+links four registers with the exact feature versions and the creators, hashes,
+revision URLs, terms and observations for each open photo. Mapillary frames
+by edward via Commons use CC BY-SA 4.0. Photos informed the design and are
+linked in the contributor gallery. No image is embedded in a mesh.
+
+See [the Calidonia grade](#checkpoint-25) for the modified Copernicus
+surface. Vehicle positions, planting infill, seating, jet shapes and bridge
+profiles are illustrative. Original additions by Rolilink use
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

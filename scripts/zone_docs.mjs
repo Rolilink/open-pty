@@ -45,6 +45,12 @@ for(const z of zones){
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      ...(id==='C1'?[
+        '## Along the park','',
+        '[Fish market]('+view('street-cinta-puerto-detail')+') · [Fishing wharf]('+view('street-cinta-puerto')+') · [Yacht club]('+view('street-cinta-yates-detail')+')','',
+        '[Courts]('+view('street-cinta-canchas')+') · [Miramar]('+view('street-cinta-miramar')+') · [Marbella footbridge]('+view('street-cinta-marbella-detail')+') · [Plaza de la Democracia]('+view('C1-cintaplaza')+')','',
+        '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
+      ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
       '**Also in scope** — '+focus+'.','',
