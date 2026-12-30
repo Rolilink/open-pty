@@ -3583,5 +3583,71 @@
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281741977539766819%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M29S171.jpg&oldid=1316635723",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281888726481860203%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M29S632.jpg&oldid=1263954333"
     ]
+  },
+  {
+    "id": "bayfront",
+    "name": "Bayfront Tower",
+    "native": "models/skyline/bayfront.blend",
+    "export": "models/skyline/bayfront.glb",
+    "generator": "models/skyline/bayfront.py",
+    "exportOnlyInSource": [],
+    "lat": 8.976229600094033,
+    "lon": -79.5213185773914,
+    "x": -145,
+    "z": -689,
+    "groundM": 5.55,
+    "heightM": 91.44,
+    "heightBasis": "Model estimate",
+    "modelNote": "Camera progression and the aerial roof order. The more distant blue grid has a light, warm-toned break crossed by thin supports. The two openings are modeled as permeable courts. Appearance, depth and parcel associations are inferred. The 27 modeled tiers and 91.44 m height are visual estimates. OSM supplies neither value.",
+    "replaces": [
+      "w105559827"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 2.55,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/105559827/history/8",
+      "https://commons.wikimedia.org/w/index.php?title=File%3APanama_Low.jpg&oldid=844702088",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281120412170284785%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M34S367.jpg&oldid=1316634412",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281318396689993348%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M35S834.jpg&oldid=1316636806",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281186117039992668%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M41S444.jpg&oldid=1316636306",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281329002565304301%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M46S371.jpg&oldid=1316634914",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281291048075799592%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M51S337.jpg&oldid=1308910333",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28801516959105746%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M53S404.jpg&oldid=1296709033",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281817694695520648%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M58S367.jpg&oldid=1316636718"
+    ]
+  },
+  {
+    "id": "grandbay",
+    "name": "Grandbay Tower",
+    "native": "models/skyline/grandbay.blend",
+    "export": "models/skyline/grandbay.glb",
+    "generator": "models/skyline/grandbay.py",
+    "exportOnlyInSource": [],
+    "lat": 8.975976437826061,
+    "lon": -79.519799939982,
+    "x": 22,
+    "z": -661,
+    "groundM": 0.27,
+    "heightM": 121.88,
+    "heightBasis": "Model estimate",
+    "modelNote": "The eastern approach shows an earlier, taller stack with staggered pale balcony ends, a recessed opening and a small roof pavilion. The two openings are modeled as permeable courts. Appearance, depth and parcel associations are inferred. The 35 modeled tiers and 121.88 m height are visual estimates. OSM supplies neither value.",
+    "replaces": [
+      "w146656965"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 3.6,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/146656965/history/7",
+      "https://commons.wikimedia.org/w/index.php?title=File%3APanama_Low.jpg&oldid=844702088",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281741977539766819%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M29S171.jpg&oldid=1316635723",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281888726481860203%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M29S632.jpg&oldid=1263954333",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281964180201067735%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M31S449.jpg&oldid=1316635756",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28795327496542735%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M33S416.jpg&oldid=1316631492",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281120412170284785%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M34S367.jpg&oldid=1316634412"
+    ]
   }
 ]

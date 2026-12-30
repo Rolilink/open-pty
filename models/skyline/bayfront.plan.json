@@ -1,0 +1,170 @@
+{
+  "id": "bayfront",
+  "title": "Bayfront Tower",
+  "package": "C1",
+  "base": [
+    -145,
+    -689
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w105559827",
+  "features": {
+    "w105559827": {
+      "p": [
+        [
+          -128.35348,
+          -732.53254
+        ],
+        [
+          -154.92151,
+          -734.5123
+        ],
+        [
+          -161.6185,
+          -645.87666
+        ],
+        [
+          -135.02848,
+          -643.8969
+        ],
+        [
+          -128.35348,
+          -732.53254
+        ]
+      ],
+      "version": 8,
+      "timestamp_utc": "2023-09-28T04:47:00+00:00",
+      "history_url": "https://www.openstreetmap.org/way/105559827/history/8",
+      "tags": {
+        "addr:city": "Ciudad de Panamá",
+        "addr:street": "Calle Mar Bella",
+        "building": "apartments",
+        "name": "Bayfront Tower",
+        "source": "KG Ground Survey 2015"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      5.7047,
+      7.9211
+    ],
+    "extremaXZHeightM": [
+      [
+        -135.02848,
+        -643.8969,
+        5.7047
+      ],
+      [
+        -154.92151,
+        -734.5123,
+        7.9211
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -128.35348,
+        -732.53254,
+        7.51747
+      ],
+      [
+        -154.92151,
+        -734.5123,
+        7.9211
+      ],
+      [
+        -161.6185,
+        -645.87666,
+        5.72682
+      ],
+      [
+        -135.02848,
+        -643.8969,
+        5.7047
+      ]
+    ]
+  },
+  "design": {
+    "levels": 27,
+    "groundM": 5.55,
+    "foundationDepthM": 2.55,
+    "firstSlabM": 5.65,
+    "pitchM": 3.14,
+    "roofScreenM": 4.15,
+    "glazing": "6392a6",
+    "shadow": "2a4752",
+    "wall": "f5f3e8",
+    "trim": "cf9f45",
+    "frontRiseM": 0.65,
+    "podiumLevels": 5,
+    "facadeProfile": {
+      "type": "side court with pale grid and ochre lining",
+      "glazingInsetM": 0,
+      "projectionM": 1.58,
+      "firstTier": 16,
+      "openTiers": 3,
+      "depth": 51.4,
+      "setback": 6.8,
+      "margin": 2.13,
+      "bays": 10,
+      "firstOpen": 3,
+      "lastOpen": 7,
+      "basis": "Camera progression and the aerial roof order. The more distant blue grid has a light, warm-toned break crossed by thin supports."
+    },
+    "estimated": true,
+    "heightM": 91.44,
+    "style": "ribbon",
+    "estimates": "Camera progression and the aerial roof order. The more distant blue grid has a light, warm-toned break crossed by thin supports. The two openings are modeled as permeable courts. Appearance, depth and parcel associations are inferred. The 27 modeled tiers and 91.44 m height are visual estimates. OSM supplies neither value.",
+    "levelBasis": "Visual estimate",
+    "upperInsetM": 1.95,
+    "frontXZ": [
+      -148.3,
+      -644.89
+    ],
+    "widthM": 8.85,
+    "depthM": 3.6
+  }
+}

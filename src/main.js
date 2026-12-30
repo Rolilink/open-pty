@@ -163,6 +163,12 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
+  ['C1-bayfront','Bayfront Tower',-145,-679,159,57,16,51],
+  ['street-centro-bayfront','Bayfront Tower · Calle',-149,-670,111,45,-21],
+  ['street-centro-bayfront-detail','Bayfront Tower · Fachada',-148,-645,25,29,-7],
+  ['C1-grandbay','Grandbay Tower',20,-658,213,51,16,64],
+  ['street-centro-grandbay','Grandbay Tower · Calle',22,-652,117,61,-24.9],
+  ['street-centro-grandbay-detail','Grandbay Tower · Fachada',20,-633,32,-28,-7],
   ['C1-balboaportal','Avenida Balboa · Galería oeste',-190,-681,117,28,39,9],
   ['street-centro-balboaportal','Avenida Balboa · Galería oeste · Calle',-188,-662,34,29,-7.7],
   ['street-centro-balboaportal-detail','Avenida Balboa · Galería oeste · Fachada',-182,-662,15,-32,-6],

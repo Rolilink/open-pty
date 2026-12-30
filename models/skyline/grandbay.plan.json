@@ -1,0 +1,188 @@
+{
+  "id": "grandbay",
+  "title": "Grandbay Tower",
+  "package": "C1",
+  "base": [
+    22,
+    -661
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146656965",
+  "features": {
+    "w146656965": {
+      "p": [
+        [
+          8.11556,
+          -701.87395
+        ],
+        [
+          2.82615,
+          -634.8608
+        ],
+        [
+          36.48705,
+          -631.43217
+        ],
+        [
+          37.05888,
+          -638.28943
+        ],
+        [
+          40.78676,
+          -682.97224
+        ],
+        [
+          42.34829,
+          -699.2527
+        ],
+        [
+          8.11556,
+          -701.87395
+        ]
+      ],
+      "version": 7,
+      "timestamp_utc": "2026-03-28T20:09:02+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146656965/history/7",
+      "tags": {
+        "addr:city": "Ciudad de Panamá",
+        "addr:street": "Alquelino De La Guardia",
+        "building": "apartments",
+        "name": "Grandbay Tower",
+        "source": "KG Ground Survey 2015"
+      }
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Perimeter sampled every 0.23 m or closer with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No local flattening.",
+    "rangeM": [
+      0.44045,
+      3.63874
+    ],
+    "extremaXZHeightM": [
+      [
+        42.34829,
+        -699.2527,
+        0.44045
+      ],
+      [
+        2.82615,
+        -634.8608,
+        3.63874
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        8.11556,
+        -701.87395,
+        2.34553
+      ],
+      [
+        2.82615,
+        -634.8608,
+        3.63874
+      ],
+      [
+        36.48705,
+        -631.43217,
+        1.47221
+      ],
+      [
+        37.05888,
+        -638.28943,
+        1.11913
+      ],
+      [
+        40.78676,
+        -682.97224,
+        0.66335
+      ],
+      [
+        42.34829,
+        -699.2527,
+        0.44045
+      ]
+    ]
+  },
+  "design": {
+    "levels": 35,
+    "groundM": 0.27,
+    "foundationDepthM": 3.6,
+    "firstSlabM": 7.1,
+    "pitchM": 3.22,
+    "roofScreenM": 5.3,
+    "glazing": "52768d",
+    "shadow": "2d424e",
+    "wall": "e5e4df",
+    "trim": "798e96",
+    "frontRiseM": 2.75,
+    "podiumLevels": 6,
+    "facadeProfile": {
+      "type": "deep framed sky court and stepped edge balconies",
+      "glazingInsetM": 0,
+      "projectionM": 1.82,
+      "firstTier": 21,
+      "openTiers": 3,
+      "depth": 41.2,
+      "setback": 7.9,
+      "margin": 3.17,
+      "bays": 11,
+      "firstOpen": 4,
+      "lastOpen": 7,
+      "basis": "The eastern approach shows an earlier, taller stack with staggered pale balcony ends, a recessed opening and a small roof pavilion."
+    },
+    "estimated": true,
+    "heightM": 121.88,
+    "style": "ribbon",
+    "estimates": "The eastern approach shows an earlier, taller stack with staggered pale balcony ends, a recessed opening and a small roof pavilion. The two openings are modeled as permeable courts. Appearance, depth and parcel associations are inferred. The 35 modeled tiers and 121.88 m height are visual estimates. OSM supplies neither value.",
+    "levelBasis": "Visual estimate",
+    "upperInsetM": 1.95,
+    "frontXZ": [
+      19.66,
+      -633.14
+    ],
+    "widthM": 8.85,
+    "depthM": 3.6
+  }
+}
