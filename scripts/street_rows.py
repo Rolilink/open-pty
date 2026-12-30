@@ -13,6 +13,7 @@ from shapely import MultiPoint, maximum_inscribed_circle, voronoi_polygons, dela
 from shapely.ops import split
 from centro_blender import Builder, make_poly, surfaces, pieces
 import santa_ana_fronts as santa
+import central_fronts as central
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
@@ -416,6 +417,11 @@ class Row:
                                  or self.m.row['district']!='santaanacentral')
         if graded:
             wanted=2.46 if self.m.ref=='w1050667713' else 2.08
+        if self.m.ref in central.FINISHES:
+            wanted={central.KODAK:1.37,central.PANTERA:2.42,
+                    central.TEXTURA:2.22}.get(self.m.ref,1.92)
+            if self.m.ref==central.TEXTURA and self.v<0:
+                pad=2.33
         # A small return where a lower part joins the wall can clip the
         # opening at one end. Try wider jambs before leaving it unglazed.
         # The cap spans 94 mm past the jamb, and its facing projects
@@ -429,17 +435,35 @@ class Row:
             return False
         left,right=pad,self.length-pad
         bays=max(2,round((right-left)/bay))
-        self.quad(0,pad,self.base,top,0,FACE)
-        self.quad(right,self.length,self.base,top,0,FACE)
+        open_ends=self.m.ref==central.TEXTURA and self.u<-.8
+        if open_ends:
+            # The projecting gallery returns before the masonry, leaving
+            # the balustrade visible side-on at both ends of the block.
+            for x,y in ((0,left),(right,self.length)):
+                self.quad(x,y,self.base,top,1.28,FACE)
+            Builder.wall(self.m,*self.pt(0,0),*self.pt(0,1.28),self.base,top,FACE)
+            Builder.wall(self.m,*self.pt(self.length,1.28),*self.pt(self.length,0),self.base,top,FACE)
+        else:
+            self.quad(0,pad,self.base,top,0,FACE)
+            self.quad(right,self.length,self.base,top,0,FACE)
         first=0 if not self.base else round(self.base/(self.h/levels))
         num=max(1,levels-first)
         dy=(top-self.base)/num
-        self.reveal(left,right,self.base,top,depth,PANE if residential else SMOKE)
+        if open_ends:
+            self.quad(left,right,self.base,top,depth,PANE)
+            Builder.wall(self.m,*self.pt(left,1.28),*self.pt(left,depth),self.base,top,FACE)
+            Builder.wall(self.m,*self.pt(right,depth),*self.pt(right,1.28),self.base,top,FACE)
+            self.slab(left,right,0,depth,top,DARK,True)
+        else:
+            self.reveal(left,right,self.base,top,depth,PANE if residential else SMOKE)
         if graded:
             self.apron(left,right,depth)
         elif not self.base:
             self.slab(left,right,0,depth,.029,STEP)
             self.quad(left,right,0,.029,.015,STONE)
+        if self.m.ref in central.FINISHES:
+            central.decorate(self,left,right,depth,dy,top,num)
+            return True
         if self.m.ref in (santa.GEMELAS,santa.COSTA):
             santa.decorate(self,left,right,depth,dy,top,first,num)
             return True
@@ -720,6 +744,7 @@ def street_row(m):
                ('cornice','stack','canopy','pier') else 0x638288,0xbbafa0,
                0xe6dece,low]
     santa.finishes(m)
+    central.finishes(m)
     groups,method=surfaces(m.ref,m.row)
     if m.ref in JOINED:
         join_annexes(groups,m.row['outline'])

@@ -22,9 +22,17 @@ test('every released model and base tile has a current contributor record',()=>{
     assert(['quick','detailed'].includes(item.detail))
     for(const id of item.photos||[])assert(data.photos[id]?.creator)
     if(item.district==='santaanacentral'){
-      assert.equal(item.detail,'quick')
+      const id=item.id.slice('district/'.length)
+      const quick=['r18298959','w1049492516'].includes(id)
+      assert.equal(item.detail,quick?'quick':'detailed',id)
       assert.ok(item.photos.length)
-      assert.match(item.photoContext,/surrounding district/)
+      assert.match(item.photoContext,/district context/)
+      const photos=item.photos.map(k=>data.photos[k]).filter(p=>p.captureId)
+      const expected=read('evidence/streets/santaanacentral.json').photos
+        .filter(p=>p.captureId&&p.appliesTo.includes(id)).map(p=>p.captureId)
+      assert.deepEqual(photos.map(p=>p.captureId).sort(),expected.sort(),id)
+      if(quick)assert.equal(photos.length,0,id)
+      else assert(photos.length>=2,id)
     }
     if(item.id==='district/w385160877')assert.equal(item.photoContext,undefined)
     if(item.camera){
