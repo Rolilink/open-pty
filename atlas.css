@@ -134,7 +134,7 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
   .logo img { width:34px; height:34px }
   header nav { font-size:.83rem; gap:16px }
   .git { background:none; color:var(--ink); padding:0 }
-  .contribute { display:none }
+  .contribute, header .git { display:none }
   #tasks article { grid-template-columns:76px 1fr; align-items:start; gap:8px 13px }
   #tasks .issue { grid-column:2; justify-self:start }
   #tasks article>a:first-child { grid-row:span 2 }
@@ -144,6 +144,8 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
 }
 @media(max-width:420px){
   header nav { gap:9px }
+  header nav .watch { font-size:0 }
+  header nav .watch::after { content:"Film"; font-size:.83rem }
   .git span { display:none }
   .actions a { padding:10px 11px; gap:5px; font-size:.83rem }
   .routes a { font-size:.8rem }

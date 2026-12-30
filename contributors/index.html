@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07364b">
+  <meta name="description" content="See who modeled each part of Panama City, which tools and agents they used, and the open photographs behind the work.">
+  <title>Contributor map · Open PTY</title>
+  <link rel="icon" href="../mark.svg">
+  <link rel="stylesheet" href="./credits.css">
+  <script type="module" src="./credits.js"></script>
+</head>
+<body>
+<a href="#filters" class="skip">Skip to the map filters</a>
+<header>
+  <a class="brand" href="../"><img src="../mark.svg" alt="" width="40" height="40">Open PTY</a>
+  <h1>Contributor map</h1>
+  <nav aria-label="Project">
+    <a href="../map/#sky-balboa">Explore in 3D</a>
+    <a href="https://github.com/Rolilink/open-pty/tree/main/credits">How to contribute</a>
+  </nav>
+</header>
+<main>
+  <form id="filters" role="search" aria-label="Find contributions">
+    <label class="query">Find a place
+      <input id="query" type="search" placeholder="Building, park or OSM ID" autocomplete="off">
+    </label>
+    <button id="toggle" type="button" aria-expanded="false" aria-controls="options">Filters</button>
+    <div id="options">
+      <label>Contributor<select id="by"><option value="">Everyone</option></select></label>
+      <label>Agent or model<select id="agent"><option value="">All tools</option></select></label>
+      <label>Detail<select id="tier">
+        <option value="">All models</option>
+        <option value="detailed">Detailed</option>
+        <option value="quick">Quick</option>
+        <option value="tile">Survey tiles</option>
+      </select></label>
+      <label>Open weights<select id="weights">
+        <option value="">Any status</option>
+        <option value="yes">Used</option>
+        <option value="no">None reported</option>
+        <option value="unknown">Unconfirmed</option>
+        <option value="human">No agent</option>
+      </select></label>
+      <button type="reset">Reset</button>
+    </div>
+  </form>
+  <section class="workspace" aria-label="Contributions by location">
+    <div class="left">
+      <div id="surface">
+        <canvas id="map" tabindex="0" aria-label="Panama City contributions. Drag to pan, use plus or minus to zoom, or choose a result below." aria-describedby="keyboard"></canvas>
+        <div class="locations">
+          <button id="city" type="button">Centro</button>
+          <button id="all" type="button">Full map</button>
+          <button id="fit" type="button">Fit results</button>
+        </div>
+        <div class="zoom">
+          <button id="in" type="button" aria-label="Zoom in">+</button>
+          <button id="out" type="button" aria-label="Zoom out">−</button>
+        </div>
+        <div class="key"><span><i></i>Detailed</span><span><i></i>Quick</span></div>
+        <div class="credits">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL</div>
+        <div id="tip" hidden></div>
+        <p id="status" role="status">Drawing the coast…</p>
+      </div>
+      <div class="browse">
+        <output id="count" for="query by agent tier weights"></output>
+        <select id="results" aria-label="Choose a result"></select>
+        <button type="button" id="prev" aria-label="Previous result">‹</button>
+        <button type="button" id="next" aria-label="Next result">›</button>
+      </div>
+    </div>
+    <aside id="card" tabindex="-1" aria-label="Selected contribution"></aside>
+  </section>
+  <details id="legend">
+    <summary>How to read the map</summary>
+    <p>Each marker represents a model in the public release. Detailed models have site-specific geometry. Quick models use shared building rules. Detail describes the work, not survey accuracy. Select <b>Survey tiles</b> for the separate 2 km base grid. Those cells show data coverage, not completed neighborhoods.</p>
+    <p>Filters apply to the latest edit. A contributor is the public author of a change. Earlier work credited to Open PTY may have no named individual. The maintainer suggested Astra for older edits without a recorded agent. These entries say “assumed” and do not confirm whether open weights were used. A positive declaration for any role counts as use.</p>
+    <p>Reference images come from registered files on Wikimedia Commons. Open the photo for its credits and source history. Photos can show the surroundings rather than the selected building. The source register explains their use.</p>
+    <p id="keyboard">Click a marker to inspect it. Zoom into groups for individual buildings. Use the arrow keys on the map to pan. Use the result list to reach any site without dragging.</p>
+    <p><a href="./register.json">Download the records</a> · <a href="https://github.com/Rolilink/open-pty/tree/main/credits">Version history and terms</a> · <a href="../#credits">Project credits</a></p>
+  </details>
+</main>
+<noscript>Enable JavaScript to use the map or <a href="./register.json">read the public records</a>.</noscript>
+</body>
+</html>
