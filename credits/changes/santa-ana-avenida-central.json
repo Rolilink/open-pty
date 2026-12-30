@@ -1,0 +1,62 @@
+{
+  "key": "santa-ana-avenida-central",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 33,
+  "detail": "detailed",
+  "summary": "Rebuilt nine street fronts from 37 distinct photos. Added Textura’s curved rails, new Pantera finish, Kodak visors, apartment galleries, plaza entrances and the market screen. Heights and hidden shop divisions are estimated.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Photo checks of rails, diagonal cut-in, galleries, shutters and arcade"
+    }
+  ],
+  "changes": {
+    "district/w1049492533": {
+      "before": "4077da05cbf91be3cb8622d924643351677eb3c850cea765335677f9a4e3b62b",
+      "after": "546b337232f7295a8a7a8224e6450fe8452176afc536ff44463bb06c8b8ab768"
+    },
+    "district/w386030128": {
+      "before": "1ed490fceafaa82918131cfdcfc13e7bc6e1039032aa152b373b66726c8ee582",
+      "after": "0bd13887100ccf0d028d5b630e426de53543c63e3f8e9f1d9e8f700fe13f1613"
+    },
+    "district/w385158354": {
+      "before": "233f187527a07d77bb0c86e0663f9310bd47c35aec22de54a9a26bc7118050e6",
+      "after": "670dcd4e8857920fb3861e32938dfdb20a127d2dd6cd628ff12e647b1eb762b0"
+    },
+    "district/w385158357": {
+      "before": "170ee8c5d2c3cdd050e745c46b9d58b52885d4adbe322e1a680a8b0f2e2bdc0e",
+      "after": "16cf4c8749f0b10717257c2efee8cbb815e493b45a3e7a11c03e60d7fe4a705f"
+    },
+    "district/r18226470": {
+      "before": "617e4b483460e8e4c45f04c82321039f4b55079cc36f6b9ab69bea6fbcee779e",
+      "after": "f9a61d14af58b500c837382fb9346ae903e8d59251d96b37644a4e31c6cd4b21"
+    },
+    "district/w385158361": {
+      "before": "3d7fcb59bb71d22b825b37857d3a4ff906466cc11c7599658e578f09b6388537",
+      "after": "66f4dde22debc5922d2efaf028cb3011b825ea072ebcd9fcfc83b0f8d0181a4d"
+    },
+    "district/w385158364": {
+      "before": "3d940ba2ad6adf383c08b4adfa4bc8b58bb68090e657ced2a5fab9db56bfb307",
+      "after": "d44e54fcfd782c47499e19ac00cf552c0a36027d6bce530803aef1a47d8950b9"
+    },
+    "district/w385158367": {
+      "before": "8fc7e1afe45f5958604d123d7a4e2183acb81de64a980fce6343ea8d4127d289",
+      "after": "5fdfa88663cf059a513d7ad3b58644bef3d95eb6afcbf5e48fabc8d727dc25b4"
+    },
+    "district/w384093930": {
+      "before": "ae1d54064b96dff65a2c322e09e8f822bb5171af36fd053d25e77dcbe756c15b",
+      "after": "12835f156673afd566faa0b06f34de483c59bac62e8f5672dc8a249b97ba4e42"
+    }
+  }
+}

@@ -378,3 +378,9 @@ For a [garage under glass](../../../../models/skyline/paitillanorte.md), trace t
 Look at the [Santa Ana pair](../../../../STREETS.md#las-gemelas-1-and-costa-sur). Match the long slabs of Las Gemelas 1 to their end wall before deciding whether the roof in front belongs to the same parent. A view under the market shelter can confirm podium screens. Use clearer oblique views to judge upper openings. If a wet lens hides a return, record the uncertainty. Keep adjacent canopies and towers in their own footprints.
 
 Use the elevated approach for Costa Sur's projecting fins. Check them again across the end windows from the sidewalk. Look down at the roof for coplanar trim. Stop fins just below a closed cap unless imagery supports a parapet. For a shared street block, scope each capture with `appliesTo`. A view can support more than one building only if its observation identifies both.
+
+## Changing shopfronts and street markets
+
+Use the [Avenida Central group](../../../../STREETS.md#commercial-rows-in-santa-ana) as a worked example. Compare the capture dates before choosing a finish. A newer painted wall may still have the same deep balcony or arch visible in an older photograph. Check a view looking back at the corner for rail returns, supporting brackets and the actual end of the slab. Move the camera across the sidewalk so a straight rail cannot pass for a curved one.
+
+Trace the permanent wall behind street stalls. An umbrella or cart can hide a shutter. Give the sloping surround a return and check which way its lower edge runs. Keep unseen doors approximate. When multiple capture IDs resolve to identical reviewed image bytes, count that view once. Leave a building quick when the only evidence belongs to the district or its neighbor. Use the credit form’s `only` list to keep shared evidence updates separate from detailed geometry changes.

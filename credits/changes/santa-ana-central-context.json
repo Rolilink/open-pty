@@ -1,0 +1,27 @@
+{
+  "key": "santa-ana-central-context",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 33,
+  "detail": "quick",
+  "summary": "Clarified the scope of the shared district photo register. Vendela and the five-storey neighbor have no directly verified street view. Their existing geometry and quick status are unchanged.",
+  "agents": [
+    {
+      "role": "research",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Shared photo register and limits of the two quick sites"
+    }
+  ],
+  "changes": {
+    "district/r18298959": {
+      "before": "231b5d7797607d845f79c20ca6eed38a4e916ee70946a8733824bc3d672aeaf6",
+      "after": "c12e52b758449967168dbfed22930dcdcba92f7d47daccfd270cb9dd3b02b954"
+    },
+    "district/w1049492516": {
+      "before": "ce9feb9a3010ed8bf4e7ad6795d75e68eebe45fb48de2a027deaf23f4861ad18",
+      "after": "0d1c4956d1583b6d7862fa04d5165231125e74483e7fc767387bdaa1d8697e40"
+    }
+  }
+}

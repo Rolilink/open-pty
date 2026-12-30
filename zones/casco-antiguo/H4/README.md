@@ -16,6 +16,8 @@ Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
 [Kodak from above](https://rolilink.github.io/open-pty/map/#H4-kodak) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-kodak) · [Vendela courtyard](https://rolilink.github.io/open-pty/map/#H4-vendela) · [Plaza La Central](https://rolilink.github.io/open-pty/map/#street-centro-plazacentral-detail)
 
+[Textura corner](https://rolilink.github.io/open-pty/map/#street-centro-textura-detail) · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w385158354) · [Pantera](https://rolilink.github.io/open-pty/map/#street-centro-pantera) · [Apartments](https://rolilink.github.io/open-pty/map/#street-centro-centralapart) · [Chichi](https://rolilink.github.io/open-pty/map/#street-centro-chichi) · [Plaza Lulu](https://rolilink.github.io/open-pty/map/#street-centro-plazalulu) · [Building notes](../../../STREETS.md#commercial-rows-in-santa-ana)
+
 [Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)
 
 [Las Gemelas 1](https://rolilink.github.io/open-pty/map/#H4-gemelas) · [Balconies from the street](https://rolilink.github.io/open-pty/map/#street-centro-gemelas) · [Costa Sur](https://rolilink.github.io/open-pty/map/#H4-costasur) · [Two stepped roofs](../../../STREETS.md#las-gemelas-1-and-costa-sur) · [Las Gemelas references](https://rolilink.github.io/open-pty/contributors/#district/w1050667713) · [Costa Sur references](https://rolilink.github.io/open-pty/contributors/#district/w385158350)
