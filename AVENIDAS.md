@@ -661,7 +661,7 @@ model. The tool samples rectangular faces on the shaft. Check the visible
 gap between the outside edge and glazing before drawing conclusions.
 These readings describe the meshes. Architectural dimensions, hidden
 elevations and the alignment of the adjoining Vista Marina façade remain
-estimates. The source registers and mapped envelopes are unchanged.
+estimates. The mapped envelopes are unchanged. See each building record for later photographic checks.
 
 | Building | Previous near | Revised near | Revised middle | Detail to check |
 | --- | ---: | ---: | ---: | --- |
@@ -674,7 +674,7 @@ estimates. The source registers and mapped envelopes are unchanged.
 | [Le Méridien Panama](models/skyline/meridien.md) | 0.44 | 1.48 | 1.48 | The portico sets the lobby 2.16 m behind the footprint |
 | [Edificio Vista Marina](models/skyline/vistamarina.md) | 0.44 | 1.48 | 1.48 | The recessed end bays, colonnade and balustrade follow the adjoining frontage as a provisional design |
 | [BICSA](models/skyline/bicsa68.md) | 0.25 | 1.38 | 1.39 | The shaft uses a projecting spine and framed courses every six levels |
-| [Princesa y Condesa del Mar](models/skyline/princesa.md) | 0.44 | 1.48 | 1.49 | The ends of the decks shift sides in groups of three floors |
+| [Princesa y Condesa del Mar](models/skyline/princesa.md) | 1.48 | 1.51 | 1.52 | Continuous courses return around the two wings above a curved common frontage |
 | [PH Villa del Mar](models/skyline/villamar.md) | 0.44 | 1.32 | 1.33 | The stacked balconies step out every fifth storey |
 | [Contraloría General de la República](models/skyline/contraloria.md) | 0.44 | 0.93 | 0.93 | Projecting vertical fins cross ledges on alternate storeys |
 | [Torre Davivienda](models/skyline/davivienda.md) | 0.25 | 1.20 | 1.20 | A deeper perimeter frame encloses the glazed bays |

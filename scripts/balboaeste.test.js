@@ -70,7 +70,7 @@ for(const [id,[key,floors]] of Object.entries(expected)){
 test('Street imagery stays pinned to licensed files and does not supply tower heights',()=>{
   for(const [id,m] of Object.entries(sites)){
     const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0' && (id!=='bicsa68'||r.title.includes('Mapillary')))
-    assert.equal(photos.length,({meridien:3,vistamarina:2,contraloria:3,davivienda:1})[id]??0)
+    assert.equal(photos.length,({meridien:3,vistamarina:2,contraloria:3,davivienda:1,princesa:7})[id]??0)
     for(const r of photos){
       assert.equal(r.creator,'edward')
       assert.match(r.url,/commons\.wikimedia\.org.*[&?]oldid=\d+/)
@@ -123,5 +123,33 @@ test('BICSA keeps a low seaward slab, tall west shoulder and highest rear crown 
     assert.ok(front>160 && front<196 && shoulder-front>25 && crown-shoulder>16)
     assert.ok(crown>heightM-1)
     assert.ok(roof(-35,22)<55,'west podium should be well below the shoulder')
+  }
+})
+
+test('The paired wings have a central recess above the shared podium',()=>{
+  const {groundM,plan,levels}=sites.princesa
+  const [a,b]=plan.features[plan.baseFeature].p.slice(1,3)
+  const along=new Vector3(b[0]-a[0],0,b[1]-a[1]).normalize()
+  const inwards=new Vector3(along.z,0,-along.x)
+  const from=(s,d,h)=>new Vector3(a[0],groundM+h,a[1])
+    .addScaledVector(along,s).addScaledVector(inwards,d)
+  for(const mesh of levels){
+    const depth=(s,h)=>{
+      const ray=new Raycaster(from(s,-3,h),inwards,0,45)
+      const [hit]=ray.intersectObject(mesh,true)
+      assert.ok(hit,'missing frontage at '+[s,h])
+      return hit.distance-3
+    }
+    // A shallow arc in plan crosses the street-facing slab of each wing.
+    assert.ok(depth(2,10.9)-depth(25,10.9)>.94)
+    assert.ok(depth(52,10.9)-depth(36,10.9)>.92)
+    for(const s of [12,43]){
+      assert.ok(depth(s,55.15)<3.1)
+      assert.ok(depth(31,55.15)-depth(s,55.15)>10)
+    }
+    // At the sign there is a beam and a setback, no repeated arch.
+    assert.ok(depth(14,1.7)>5.6)
+    assert.ok(depth(14,3.73)<1.71)
+    assert.ok(depth(14,3.73)-depth(14,4.7)>.8)
   }
 })

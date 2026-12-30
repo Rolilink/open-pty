@@ -2752,7 +2752,7 @@
     "groundM": 4.98,
     "heightM": 109.3,
     "heightBasis": "Model estimate",
-    "modelNote": "33 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "modelNote": "33 mapped levels. The signed entrance, bowed podium bands, dark glazing and rounded returns are visible in open photographs. Height, projection, room layout, window spacing, rear and roof details are estimates.",
     "replaces": [
       "w146804082"
     ],
@@ -2761,7 +2761,16 @@
     "suppressedRoads": [],
     "evidenceDate": "2026-12-26",
     "sources": [
-      "https://www.openstreetmap.org/way/146804082/history/4"
+      "https://www.openstreetmap.org/way/146804082/history/4",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28798070252759746%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M24S414.jpg&oldid=1316632489",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281315067283344766%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M26S400.jpg&oldid=1316636214",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281562736864704384%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M30S424.jpg&oldid=1263954096",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28601371409573604%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M31S397.jpg&oldid=1263954855",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28661971596918310%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M33S397.jpg&oldid=1316636115",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28752752994181353%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M34S404.jpg&oldid=1316632481",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28804043212046694%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M35S419.jpg&oldid=1316631335",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {

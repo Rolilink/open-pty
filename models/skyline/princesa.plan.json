@@ -237,13 +237,12 @@
     "pitchM": 3.15,
     "roofScreenM": 3.75,
     "heightM": 109.3,
-    "style": "terrace",
-    "glazing": "8daab1",
-    "shadow": "414d64",
-    "wall": "faf3df",
-    "trim": "c1ab93",
-    "estimates": "33 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
-    "upperInsetM": 1.94,
+    "style": "paired-bands",
+    "glazing": "263746",
+    "shadow": "171f2b",
+    "wall": "f4f6f5",
+    "trim": "a9b6c4",
+    "estimates": "33 mapped levels. The signed entrance, bowed podium bands, dark glazing and rounded returns are visible in open photographs. Height, projection, room layout, window spacing, rear and roof details are estimates.",
     "frontXZ": [
       -451,
       -667
@@ -253,12 +252,10 @@
     "depthM": 3.55,
     "podiumLevels": 5,
     "facadeProfile": {
-      "type": "split-deck",
+      "type": "paired-bands",
       "projectionM": 1.49,
-      "bayM": 4.9,
-      "course": 3,
       "glazingInsetM": 0,
-      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+      "basis": "Each floor has a horizontal edge, with a double-height dark band at the base of the wings. Projection and curvature are design estimates."
     }
   }
 }
