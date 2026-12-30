@@ -82,6 +82,29 @@ test('historical assumptions are distinct from per-version statements',()=>{
   assert.notEqual(edits['49946dd53d9b'].by,'Example')
   assert.throws(()=>corrections(state,edits,ledger.base,[{...correction,feature:'scene/not-a-site'}]))
 })
+test('one Commons frame can inform two buildings with different source digest formats',()=>{
+  const shared='1a0c4f39ba42c853d6bc05e830ff8d1698520dd3'
+  const legacy=read(row('scene/mundial').register).find(r=>r.sha256?.startsWith('28417706fe80'))
+  const current=read(row('scene/vista42').register).find(r=>r.sha1===shared)
+  const thumbnails=read('credits/pictures.json')
+  assert.equal(thumbnails[legacy.sha256].sha1,shared)
+  for(const pair of [[legacy,current],[current,legacy]]){
+    const photos=new Map()
+    for(const item of pair)assert.deepEqual(images([item],thumbnails,photos),[shared])
+    assert.equal(photos.size,1)
+    assert.equal(photos.get(shared).creator,current.creator)
+    assert.equal(photos.get(shared).sha256,legacy.sha256)
+    assert.deepEqual(images(pair,thumbnails,photos),[shared])
+    assert.throws(()=>images([{...current,creator:'Different author'}],thumbnails,photos),/Conflicting/)
+  }
+  const links=images([legacy,current],{},new Map())
+  assert.deepEqual(links,[legacy.sha256,shared])
+  assert(row('scene/mundial').photos.includes(shared))
+  assert(row('scene/vista42').photos.includes(shared))
+  const verified=Object.values(data.photos).map(p=>p.sha1).filter(Boolean)
+  assert.equal(new Set(verified).size,verified.length)
+})
+
 test('no arbitrary thumbnail hosts, credentials or missing creators',()=>{
   assert(Object.keys(data.photos).length>=100)
   for(const p of Object.values(data.photos)){

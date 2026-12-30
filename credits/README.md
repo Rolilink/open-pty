@@ -52,6 +52,10 @@ Run `python3 scripts/credit_pictures.py` when adding new approved Commons photos
 
 Run `npm run pages` with the approved media directory, then `npm run check:credits`. The [site guide](../site/README.md) covers release steps. The production build resolves PR links from merged history. A draft or archive without Git metadata links directly to its change file.
 
+### Shared photographs
+
+Cite the source in every model it informed. The register counts a verified Commons file once when older SHA-256 and newer SHA-1 records refer to the same image. Both models keep their own source notes. The shared entry retains both digests. Check the exact file version, creator and license if the build reports conflicting credits. A similar title or nearby camera position alone cannot establish a match.
+
 ## Reading old records
 
 [The initial import](baseline.json) records the public author of the contributing commit, using the merge's contributing parent when available. It follows individual Blender file changes, checks generated meshes separately within shared tiles and keeps the first and most recent survey revisions. The name Open PTY identifies a project commit without an individual name. Creation and later changes remain distinct.

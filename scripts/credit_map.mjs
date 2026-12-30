@@ -33,9 +33,9 @@ export function images(rows,thumbs,photos){
     assert(verified===true&&url.startsWith('https://commons.wikimedia.org/')&&
       licenseUrl.startsWith('https://creativecommons.org/')&&
       /^(CC-BY(-SA)?-[234]\.[05]|CC0-1\.0)$/.test(license),'Uncleared reference')
-    const id=sha1||sha256
-    assert(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(id),'Register a version digest for '+title)
-    const preview=thumbs[id]
+    const digest=sha1||sha256
+    assert(/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(digest),'Register a version digest for '+title)
+    const preview=thumbs[digest]
     if(preview){
       const u=new URL(preview.thumbnail)
       assert(['https://upload.wikimedia.org','https://thumb.wikimedia.org'].includes(u.origin)
@@ -44,8 +44,21 @@ export function images(rows,thumbs,photos){
         &&Number.isInteger(preview.height)&&preview.height>0&&/^[a-f0-9]{40}$/.test(preview.sha1)
         &&(!sha1||preview.sha1===sha1),'Check thumbnail for '+title)
     }
-    if(!photos.has(id)){
+    // credit_pictures.py verifies both digest types against the Commons file.
+    // Preserve older keys unless the same version also has a SHA-1 record.
+    const id=preview&&Object.hasOwn(thumbs,preview.sha1)?preview.sha1:digest
+    const previous=photos.get(id)
+    if(!previous){
       photos.set(id,{id,url,title,creator,date,license,licenseUrl,attribution,...preview})
+    }else if(id!==digest||previous.sha256){
+      assert(previous.creator===creator&&previous.title===title&&previous.license===license&&
+        previous.licenseUrl===licenseUrl&&previous.date===date,
+        'Conflicting photo credits for '+title)
+    }
+    if(id!==digest){
+      const photo=photos.get(id)
+      assert(digest.length===64&&(!photo.sha256||photo.sha256===digest),'Conflicting file versions')
+      photo.sha256=digest
     }
     assigned.push(id)
   }
