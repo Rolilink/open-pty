@@ -1374,3 +1374,9 @@ The two parents and their parts come from © [OpenStreetMap contributors](https:
 - Christian Córdova via Wikimedia Commons, CC BY 2.0.
 
 Mapped roof form, color, levels and building parts use the project OpenStreetMap extract. No image has been applied to the mesh.
+
+## Central Calle 50
+
+[Three photographs on the route](evidence/streets/callecincuentacentro.json) show the local mix of shaded storefronts and glass offices. They inform the estimated detailing of this group. Every photo links to a source revision and the specific sites where it was used. The records share existing thumbnails by file digest.
+
+James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons, CC0 1.0. Christian Córdova via Wikimedia Commons, CC BY 2.0. Floor counts and the stepped plan are from the OpenStreetMap extract.

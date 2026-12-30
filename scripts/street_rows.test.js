@@ -153,6 +153,10 @@ test('the foundation at Federico Boyd preserves the four adjoining elevations',(
     assert.ok(Math.abs(y(x,z)-h)<.03,[x,z,y(x,z)])
 })
 
+test('the seven shops from Galería 50 to Banco Pichincha have separate street and roof views',()=>{
+  checkRow(blocks.callecincuentacentro,["galeriacincuenta","grupotova","cincuentaesquina","cincuentainterior","cincuentaanexo","madison","pichincha"],[3,3,3,3,3,5,3],'C2')
+})
+
 test('the Justo Arosemena street camera faces openings despite a small corner return',()=>{
   const m=models.w383638704
   const pane=m.faces.filter(([mat])=>mat===5||mat===6)
@@ -160,4 +164,28 @@ test('the Justo Arosemena street camera faces openings despite a small corner re
     .map(([u,v])=>[m.center[0]+u/100,m.center[1]+v/100])
   // The short end wall is at x > -1170. Look along the long street elevation.
   assert.ok(pane.some(([x,z])=>x < -1180 && z > -914))
+})
+
+test('Madison keeps both low wings and its five-storey core',()=>{
+  const model=models.w383679710
+  assert.deepEqual(model.groups.map(v=>v[4]).sort(),[1,1,5])
+  const y=highest('w383679710')
+  for(const [x,z,h]of [[-342,-1109,3.2],[-327,-1119,3.2],[-344,-1123,16]])
+    assert.ok(Math.abs(y(x,z)-h)<.035,[x,z,y(x,z)])
+})
+test('the gallery roof and commercial annex step down on the correct side',()=>{
+  const g=highest('w383673793'),a=highest('w383673792')
+  for(const [fn,x,z,h] of [[g,-382,-1089,6.4],[g,-374,-1104,9.6],[a,-362,-1177,3.2],[a,-376,-1174,9.6]])
+    assert.ok(Math.abs(fn(x,z)-h)<.035,[x,z,fn(x,z)])
+})
+
+test('no full-height sliver wraps around the outer end of a low annex',()=>{
+  for(const [key,x,z,max]of [['w383679710',-342.79,-1104.22,320],
+    ['w383679710',-322.45,-1116.79,320],['w383673792',-359.43,-1183.26,320],
+    ['w383673793',-389.06,-1078.93,640]]){
+    const m=models[key]
+    const end=m.vertices.filter(([u,v])=>Math.hypot(m.center[0]+u/100-x,m.center[1]+v/100-z)<.06)
+    assert.ok(end.length>0,key)
+    assert.equal(Math.max(...end.map(p=>p[2])),max,key)
+  }
 })

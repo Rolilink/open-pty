@@ -316,3 +316,9 @@ Where the route crosses another road, place the comparison eye relative to the m
 Check roof tags on the parent and each part. Compare the eave, color and peak at the ends of each wing. Look straight down to catch caps that bridge a court. For a hip roof, use the mapped outline and fit the ridge inside it. Preserve the roof step where a narrow wing meets the main volume. Test for sloping faces and the recorded total height. If the ridge has no measured height, identify it as an estimate.
 
 From eye height, pick out the entrance before accepting the model. Where a return clips the frame, increase the jamb width and retest that elevation for glazing. A different wall can contain openings even when the one facing the camera is blank. Keep a continuous sunshade aligned between its supports. Frame both sides of an entrance court in the street view before moving in for a detail.
+
+### Commercial buildings with an annex
+
+When a lower roof lies inside the parent ring, check each height with a vertical ray in the shipped 3D viewer geometry. Probe both wings and the core separately. In a top view, a roof covering a recessed area can resemble correct geometry even if its height is wrong. Check the exposed elevations from the street as well.
+
+Inspect the corners at maximum zoom. If a thin face rises above the end of the annex, check for a coordinate that doubles back along the parent edge after rounding. Project only the nearby junctions onto the same boundary and subtract the low wing from the upper footprint. Test the maximum vertex height at the exposed corner as well as the center. Show both returns from a second direction, and leave any shared wall unglazed.
