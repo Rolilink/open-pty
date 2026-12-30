@@ -1364,3 +1364,13 @@ The two parents and their parts come from © [OpenStreetMap contributors](https:
 [Way 918964589, version 3](https://www.openstreetmap.org/way/918964589/history/3) supplies the outline and name. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [plan](models/skyline/bahiabalboa.plan.json) records the extract digest, Copernicus inputs, terrain range, design estimates and camera-facing profile. The site has no verified height or level count.
 
 [Twelve street captures](models/skyline/bahiabalboa.sources.json) by edward via Mapillary and Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), support a visual estimate. Each record links its exact file revision and records the original key, creator, license, checksums and visual observations. The tower contains no photo textures or advertising artwork. [Comparison method](models/skyline/bahiabalboa.md).
+
+## Western Calle 50
+
+[The four registered photographs](evidence/streets/callecincuentaoeste.json) show nearby buildings, the street and the skyline. They inform the scale of the estimated window openings and shading. None identifies an individual façade in this group. Each photograph has its original page revision, file digests, attribution and applicable sites in the record.
+
+- Ayaita and James Castle via Wikimedia Commons, CC BY-SA 3.0.
+- AnyGang via Wikimedia Commons, CC0 1.0.
+- Christian Córdova via Wikimedia Commons, CC BY 2.0.
+
+Mapped roof form, color, levels and building parts use the project OpenStreetMap extract. No image has been applied to the mesh.

@@ -1,4 +1,4 @@
-"""Reversible shop rows along western Balboa.
+"""Reversible rows along Balboa and Calle 50.
 
 Footprints, inner rings, mapped parts and roof tags are from OSM.
 All facade profiles are illustrative. See the context note in
@@ -9,12 +9,21 @@ Map data © OpenStreetMap contributors, ODbL 1.0.
 from math import hypot
 from shapely import Polygon,Point,LineString,constrained_delaunay_triangles
 from shapely.geometry.polygon import orient
+from shapely import MultiPoint, maximum_inscribed_circle, voronoi_polygons, delaunay_triangles
 from shapely.ops import split
 from centro_blender import Builder, make_poly, surfaces, pieces
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w383638699':('shopband',4.52,0xe3dacb,[(-1262,-894),(-1228,-884)]),
+    'w383638704':('gallery',3.78,0xefe3cc,[(-1167,-913),(-1169,-922)]),
+    'w1315717693':('pier',3.36,0xdae0df,[(-1183,-881),(-1158,-886),(-1166,-875),(-1161,-852)]),
+    'w383639826':('porch',3.43,0xe3d5bb,[(-1039,-939),(-1078,-931)]),
+    'w383639824':('cornice',3.16,0xe5c4a9,[(-870,-941),(-840,-933),(-843,-918)]),
+    'w383809412':('canopy',3.64,0xefeadb,[(-837,-983),(-840,-1000),(-878,-1016)]),
+    'w383809408':('ribbon',3.89,0xccd6d9,[(-759,-959),(-751,-962),(-753,-974)]),
+    'w384887909':('stack',3.17,0xd8d2bc,[(-700,-960),(-687,-963),(-715,-980),(-692,-987)]),
     'w1050667713':('slab',3.38,0xe6dec8,[(-2058,1259),(-2116,1277),
                   (-2084,1261),(-2096,1262),(-2052,1262),(-2118,1294),(-2059,1248)]),
     'w385158350':('terrace',3.23,0xf0d9c4,[(-1992,1163),(-1971,1172),
@@ -121,6 +130,11 @@ class Row:
         q=lo+1.03 if not entrance else lo+.48
         if not entrance:
             self.sill(left+.037,right-.037,q-.17,q,depth-width,depth+.028,FACE)
+        if style=='shopband' and not entrance:
+            # One supported horizontal shade from jamb to jamb. A
+            # separate transom used to cut back through the infill.
+            self.sill(left,right,drop-.325,drop-.151,.065,depth+.013,ACCENT)
+            self.sill(left,right,q-.095,q+.077,.079,depth+.014,EDGE)
         y=left
         for k,w in enumerate(widths):
             x,space=y,scale*w
@@ -146,6 +160,20 @@ class Row:
                 self.sill(x,x+pier,foot,drop-.03,inside,depth+.016,FACE)
             end=y if k==bays-1 else y+pier
             self.sill(y-pier,end,foot,drop-.03,inside,depth+.016,FACE)
+            if (opening and k==bays//2 and depth>.72 and space>2.2
+                    and (style=='shopband' or self.m.ref in
+                         ('w383639826','w383639824','w384887909') or
+                         self.m.row['district'].startswith(('callecincuentacentro',
+                             'callecincuentafrontenac','callecincuentaeste',
+                             'paitillapunta','oceanveintisiete')))):
+                # A deep framed lobby and a projecting hood distinguish
+                # the door from tinted shop windows on the same frontage.
+                for t in (x+pier+.05,y-pier-.05):
+                    self.sill(t-.119,t+.119,lo+.062,drop-.415,.154,depth-.04,ACCENT)
+                self.sill(x-.04,y+.04,drop-.665,drop-.445,.008,depth*.924,EDGE)
+                self.sill(x-.014,y+.014,drop-.827,drop-.672,.017,depth*.814,METAL)
+                for t in (center-.127,center+.127):
+                    self.sill(t-.035,t+.035,lo+.795,lo+1.385,depth-.244,depth-.038,EDGE)
             if opening:
                 # The awning and the returned door surround sit entirely
                 # inside the lot. Recess selected entry bays further than
@@ -246,14 +274,24 @@ class Row:
     def draw(self,lot,style,bay,levels,top):
         residential=style in ('porch','stack','gallery','slab')
         pad=min(.94,self.length*.094)
-        left,right=pad,self.length-pad
-        bays=max(2,round((right-left)/bay))
-        depth=self.fit(lot,pad,1.83 if style=='slab' else (1.47 if residential else 1.1))
-        graded=not self.base and self.m.ref in ('w1050667713','w385158350')
+        wanted=1.83 if style=='slab' else (1.47 if residential else 1.1)
+        graded=not self.base and (self.m.ref in ('w1050667713','w385158350')
+                                 or self.m.row['district']!='santaanacentral')
         if graded:
-            depth=self.fit(lot,pad,2.46 if self.m.ref=='w1050667713' else 2.08)
+            wanted=2.46 if self.m.ref=='w1050667713' else 2.08
+        # A small return where a lower part joins the wall can clip the
+        # opening at one end. Try wider jambs before leaving it unglazed.
+        # The cap spans 94 mm past the jamb, and its facing projects
+        # slightly behind the glass. Test the trim in the acute corner too.
+        trim=.127 if self.m.row['district'].startswith('calle') else 0.
+        depth=self.fit(lot,pad-trim,wanted+trim)-trim
+        while depth<.27 and 2*(pad+.35)+5.4<=self.length and pad<3.8:
+            pad+=.35
+            depth=self.fit(lot,pad-trim,wanted+trim)-trim
         if depth<.27:
             return False
+        left,right=pad,self.length-pad
+        bays=max(2,round((right-left)/bay))
         self.quad(0,pad,self.base,top,0,FACE)
         self.quad(right,self.length,self.base,top,0,FACE)
         first=0 if not self.base else round(self.base/(self.h/levels))
@@ -278,6 +316,50 @@ class Row:
             if style in ('canopy','warehouse'):
                 self.sill(left+.081,right-.081,dy-.69,dy-.416,.036,.093,METAL)
         return True
+
+
+class Hip:
+    """Follow a hipped OSM outline and keep both returns of a bent building.
+
+    The edge-to-ridge rise is an estimate. Internal samples of the medial
+    lines of the polygon join all corners back to a common eave. Where a
+    wing is narrow its roof stays lower than the main ridge.
+    """
+    def __init__(self,m,h):
+        self.m=m
+        self.top=h
+        self.eave=h-min(1.44,h*.127)
+
+    def cap(self,p):
+        circle=maximum_inscribed_circle(p,tolerance=.01)
+        mid=tuple(circle.coords[0])
+        radius=circle.length
+        ring=p.segmentize(1.4)
+        points=list(ring.exterior.coords)[:-1]
+        for hole in ring.interiors:
+            points.extend(list(hole.coords)[:-1])
+        # Retain only interior roof samples. Never bridge across a courtyard
+        # or the cut-out between wings when triangulating the slopes.
+        ridges=voronoi_polygons(MultiPoint(points),only_edges=True)
+        sample=[mid]
+        for edge in ridges.geoms:
+            for v in edge.coords:
+                if (p.contains(Point(v)) and p.boundary.distance(Point(v))>.45
+                    and all(hypot(v[0]-x,v[1]-z)>.42 for x,z in sample)):
+                    sample.append(v)
+        def height(v):
+            d=Point(v).distance(p.boundary)
+            return self.eave+(self.top-self.eave)*min(d/radius,1)
+        for tri in delaunay_triangles(MultiPoint(points+sample)).geoms:
+            if tri.area<.001:
+                continue
+            for part in pieces(p.intersection(tri)):
+                if part.area<.002:
+                    continue
+                for t in pieces(constrained_delaunay_triangles(part)):
+                    pts=list(orient(t,sign=-1).exterior.coords)[:-1]
+                    if t.area>.001:
+                        self.m.face(ROOF,[(*v,height(v)) for v in pts])
 
 
 class Gable:
@@ -407,7 +489,10 @@ def wing_profile(ref,key,a,b,length,style,bay):
 def street_row(m):
     style,bay,finish,fronts=PROFILES[m.ref]
     tags=m.row['tags']
-    color=int(tags.get('roof:colour','#c2bcb1')[1:],16)
+    roof=tags.get('roof:colour','#c2bcb1')
+    if m.ref=='w383638704':
+        roof=m.row['parts']['w1360499188']['tags']['roof:colour']
+    color=int(roof[1:],16)
     low=int(m.row['parts'].get('w1435681916',{}).get('tags',{}).get(
         'roof:colour','#a39c92')[1:],16)
     # Palettes are schematic except where an OSM tag supplies the value.
@@ -426,10 +511,15 @@ def street_row(m):
         levels=int(level_tags['building:levels'])
         polygons=[make_poly(c) for c in caps]
         gable=Gable(m,h) if level_tags.get('roof:shape')=='gabled' else None
-        top=gable.eave if gable else h
+        hip=Hip(m,h) if level_tags.get('roof:shape')=='hipped' else None
+        top=hip.eave if hip else gable.eave if gable else h
         for p in polygons:
             if gable:
                 gable.cap(p)
+            elif hip:
+                hip.cap(p)
+            elif key=='w1360499187':
+                m.roof(p,h,LOW)
             elif key=='w1435681916':
                 m.roof(p,h,LOW)
             else:

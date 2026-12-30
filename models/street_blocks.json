@@ -60,5 +60,20 @@
       "w385158350"
     ],
     "evidence": "evidence/streets/santaanaeste.json"
+  },
+  "callecincuentaoeste": {
+    "issue": 19,
+    "region": "Calle 50",
+    "sites": [
+      "w383638699",
+      "w383638704",
+      "w1315717693",
+      "w383639826",
+      "w383639824",
+      "w383809412",
+      "w383809408",
+      "w384887909"
+    ],
+    "evidence": "evidence/streets/callecincuentaoeste.json"
   }
 }
