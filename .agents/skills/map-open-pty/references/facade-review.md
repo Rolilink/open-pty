@@ -248,3 +248,15 @@ old hospital still selects its own footprint.
   interior ridge and the side silhouette. Preserve the mapped level count,
   document the discrepancy and show the entrance from an unobstructed
   pedestrian angle. Keep the full height of the ground floor in frame.
+
+### Promenades and park crossings
+
+- Trace both pedestrian and cycling axes through each boundary. Sample the
+  exported top faces at every distance. Check clear headroom at the end of
+  each rail and include uphill service lanes when sizing bridge approaches.
+- Compare one frame from a path, one from its landing and one from above.
+  A narrow strip of curb or a rail can sever a walk even when the aerial
+  view looks continuous. Keep walkways open through mapped water features.
+- Check the road surface and actual tagged lane counts in the aerial view.
+  Reserve both parking aisles and sight lines before adding estimated cars,
+  lamp posts, layered planting and groups of palms. Document the estimates.

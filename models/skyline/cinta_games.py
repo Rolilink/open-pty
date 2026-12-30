@@ -380,7 +380,10 @@ def build(env):
         for part in (pads, playset, trim):
             part.finish()
 
-    if env.id == "cintanorte":
+    if env.id == "cintacanchas":
+        for number in (300885905,300885906,300885907):
+            basketball(number, True)
+    elif env.id == "cintanorte":
         for number in (495813249, 495813250, 495813251):
             basketball(number, True)
         play(4707611490, node=True)

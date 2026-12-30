@@ -9,7 +9,9 @@ from cinta import PLAN, Part, positive
 
 
 def way(e,n):
-    return [e.local(p) for p in PLAN["features"]["w"+str(n)]["p"]]
+    key="w"+str(n)
+    points=e.features[key]["points"] if getattr(e,"extension",False) else PLAN["features"][key]["p"]
+    return [e.local(p) for p in points]
 
 
 def build(e):
@@ -17,6 +19,13 @@ def build(e):
     curb=Part(1,"Mid Flagstones · raised edges at lawns")
     rim=Part(1,"Near Sandstone · border inlay")
     roads=[LineString(way(e,n)).buffer(1,quad_segs=3) for n in e.area["paths"]]
+    # Flared joints keep the bridge landings and their cross-walks
+    # connected. Do not put a curb through a promenade junction.
+    for pos in e.area.get("landings",[]):
+        from shapely import Point
+        roads.append(Point(e.local(pos)).buffer(1.67,quad_segs=5))
+    if e.id=="cintaplaza":
+        roads.append(LineString([e.local(p) for p in e.area["tail"]]).buffer(1.065,quad_segs=3))
     # Mapped pedestrian apron at the north approach of the central gardens.
     if e.id=="cintabalboa":
         roads.append(Polygon(way(e,695668859)))

@@ -8,6 +8,14 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [![Avenida Balboa in Open PTY](https://rolilink.github.io/open-pty/media/C1.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 
+## Along the park
+
+[Fish market](https://rolilink.github.io/open-pty/map/#street-cinta-puerto-detail) · [Fishing wharf](https://rolilink.github.io/open-pty/map/#street-cinta-puerto) · [Yacht club](https://rolilink.github.io/open-pty/map/#street-cinta-yates-detail)
+
+[Courts](https://rolilink.github.io/open-pty/map/#street-cinta-canchas) · [Miramar](https://rolilink.github.io/open-pty/map/#street-cinta-miramar) · [Marbella footbridge](https://rolilink.github.io/open-pty/map/#street-cinta-marbella-detail) · [Plaza de la Democracia](https://rolilink.github.io/open-pty/map/#C1-cintaplaza)
+
+[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)
+
 ## One task to try
 
 Check one tower entrance and the gap to the next podium from two street views.

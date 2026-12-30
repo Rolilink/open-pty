@@ -158,8 +158,13 @@ with the original photographs.
 **Cinta Costera park** opens at `/#C1-cinta-calidonia`. Walk the promenade
 with `/#street-cinta-paseo`, see the monument at `/#street-cinta-balboa`,
 or visit `/#C1-cinta-fuente` and `/#street-cinta-mirador`.
-[The five park sections](models/skyline/cinta.md) have separate Blender
-scenes and GLBs, shared terrain and estimated planting and finishes.
+[Five sections in Calidonia](models/skyline/cinta.md) continue into
+[four sections in Bella Vista, Miramar, Marbella and Plaza de la Democracia](models/skyline/cinta_east.md).
+All nine share the walking and cycling axes. Inspect the courts at
+`/#street-cinta-canchas`, cross the road at `/#street-cinta-marbella-detail`
+and visit the amphitheater at `/#street-cinta-plaza-detail`.
+The terrain follows the modified Copernicus grade. Most planting and all
+unmeasured bridge, furniture and fountain dimensions are estimates.
 
 **Calidonia** opens with `/#C1-calidonia`. Inspect the [Archivo Nacional](models/skyline/archivo.md)
 from above with `/#C1-archivo` and at the gate with `/#street-archivo`.

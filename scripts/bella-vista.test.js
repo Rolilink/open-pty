@@ -91,7 +91,11 @@ test('mapped ramp ends join grade, and the walkway is continuous between them',(
     assert.equal(row?.[1],2)
     assert.ok(plan['w'+id])
   }
-  assert.ok(!blocked.has(1229740827)&&!blocked.has(572265988))
+  // The inland toe still meets a base path. The other path is now part
+  // of the courts. Require its replacement and its landing at every LOD.
+  assert.ok(!blocked.has(1229740827))
+  assert.deepEqual(sites.filter(s=>s.suppressedRoads.includes(572265988)).map(s=>s.id),
+    ['cintacanchas'])
 })
 
 test('both three-lane carriageways have clear passage under the Urracá deck',()=>{
