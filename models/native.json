@@ -2665,7 +2665,7 @@
     "groundM": 5.63,
     "heightM": 159.0,
     "heightBasis": "OSM height tag",
-    "modelNote": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "modelNote": "48 levels and 159 m are mapped. Open photographs show an arcade, peach walls, two bands of framed glazing and a red pyramidal roof. Roof pitch, arch spacing, internal levels, portal depth and the hidden side are estimates.",
     "replaces": [
       "w146803177"
     ],
@@ -2677,7 +2677,12 @@
       "https://www.openstreetmap.org/way/146803177/history/7",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281101149245499465%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M44S409.jpg&oldid=1316636348",
-      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203"
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281287255272897530%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M46S401.jpg&oldid=1316635508",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281043309268013009%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M47S415.jpg&oldid=1316636204",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%283195382933948920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M49S412.jpg&oldid=1316634569",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {
@@ -2694,7 +2699,7 @@
     "groundM": 5.62,
     "heightM": 159.0,
     "heightBasis": "OSM height tag",
-    "modelNote": "48 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. Peach tones and arches are based on open imagery. The twin alignment is an interpretation.",
+    "modelNote": "48 levels and 159 m are mapped. Open photographs show an arcade, peach walls, two bands of framed glazing and a red pyramidal roof. Roof pitch, arch spacing, internal levels, portal depth and the hidden side are estimates.",
     "replaces": [
       "w146803176"
     ],
@@ -2705,7 +2710,14 @@
     "sources": [
       "https://www.openstreetmap.org/way/146803176/history/6",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281101149245499465%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M44S409.jpg&oldid=1316636348",
-      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203"
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281043309268013009%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M47S415.jpg&oldid=1316636204",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%283195382933948920%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M49S412.jpg&oldid=1316634569",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281453345229254555%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M51S435.jpg&oldid=1263953956",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281291828815649743%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M52S408.jpg&oldid=1263953716",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281823783771878805%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M54S401.jpg&oldid=1316635412",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {
@@ -2787,7 +2799,7 @@
     "groundM": 5.33,
     "heightM": 99.48,
     "heightBasis": "Model estimate",
-    "modelNote": "29 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "modelNote": "29 mapped levels. Height estimated. The blue and charcoal base, short yellow bands, pale upper frame and central bays are based on open imagery. Entrance, projection, hidden surfaces and rooftop plant are approximate.",
     "replaces": [
       "w386998074"
     ],
@@ -2796,7 +2808,15 @@
     "suppressedRoads": [],
     "evidenceDate": "2026-12-26",
     "sources": [
-      "https://www.openstreetmap.org/way/386998074/history/3"
+      "https://www.openstreetmap.org/way/386998074/history/3",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28633861919406157%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M40S417.jpg&oldid=1263954880",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281115309910552242%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M41S441.jpg&oldid=1316636429",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281437677107532180%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M42S417.jpg&oldid=1316635917",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281101149245499465%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M44S409.jpg&oldid=1316636348",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281842567416364549%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M45S423.jpg&oldid=1316635203",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {
@@ -2842,7 +2862,7 @@
     "groundM": 5.07,
     "heightM": 86.01,
     "heightBasis": "Model estimate",
-    "modelNote": "24 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. The blue podium and light band are tentative interpretations of the adjacent frontage.",
+    "modelNote": "24 mapped levels. Height estimated. The slanted edge, light slotted screen, pale canopy and mirrored blue wall follow observed features. Hidden sides, entrance, roof detail and the depth of the upper folds are estimates.",
     "replaces": [
       "w1212917411"
     ],
@@ -2852,7 +2872,15 @@
     "evidenceDate": "2026-12-26",
     "sources": [
       "https://www.openstreetmap.org/way/1212917411/history/2",
-      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321"
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28804043212046694%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M35S419.jpg&oldid=1316631335",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281395870738145865%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M37S378.jpg&oldid=1263953877",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281449361099601728%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M39S439.jpg&oldid=1316635810",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28633861919406157%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M40S417.jpg&oldid=1263954880",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281115309910552242%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M41S441.jpg&oldid=1316636429",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281437677107532180%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M42S417.jpg&oldid=1316635917",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295318968120290%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M43S432.jpg&oldid=1291701321",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {

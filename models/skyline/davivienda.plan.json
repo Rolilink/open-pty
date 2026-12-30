@@ -147,11 +147,11 @@
     "roofScreenM": 3.25,
     "heightM": 86.01,
     "style": "office",
-    "glazing": "5585a3",
-    "shadow": "323c58",
-    "wall": "eee9df",
-    "trim": "ac3c32",
-    "estimates": "24 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative. The blue podium and light band are tentative interpretations of the adjacent frontage.",
+    "glazing": "47647e",
+    "shadow": "213449",
+    "wall": "d9dcdd",
+    "trim": "f1efec",
+    "estimates": "24 mapped levels. Height estimated. The slanted edge, light slotted screen, pale canopy and mirrored blue wall follow observed features. Hidden sides, entrance, roof detail and the depth of the upper folds are estimates.",
     "upperInsetM": 1.25,
     "frontXZ": [
       -494,
@@ -160,14 +160,12 @@
     "frontRiseM": 0.682,
     "widthM": 7.55,
     "depthM": 3.55,
-    "podiumLevels": 5,
+    "podiumLevels": 7,
     "facadeProfile": {
-      "type": "portal",
+      "type": "diagonal-screen",
       "projectionM": 1.23,
-      "bayM": 3.61,
-      "course": 4,
       "glazingInsetM": 0,
-      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+      "basis": "The slotted screen and oblique edge are visible from the avenue. Setback, height of the transition and mullion spacing are estimated."
     }
   }
 }

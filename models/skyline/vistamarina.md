@@ -2,7 +2,20 @@
 
 [Generator](vistamarina.py) · [Plan](vistamarina.plan.json) · [Evidence](vistamarina.sources.json) · [Block audit](balboaeste-audit.json)
 
-Look back toward the matching 48-level neighbour. The second 159 m height is separately tagged. The continuation of the peach arcade to this footprint is a tentative reading of the shared street front.
+This is the **western** tower of the peach pair. The
+[westbound approach](https://commons.wikimedia.org/w/index.php?oldid=1316634569)
+shows circular openings in the wall above the tall round-headed windows.
+[Farther west](https://commons.wikimedia.org/w/index.php?oldid=1263953716)
+a low masonry wall, raised piers and open pickets sit in front of the
+shaded colonnade. The street frontage differs from the hotel next door.
+
+Both [2016](https://commons.wikimedia.org/w/index.php?oldid=1322651543)
+and [2025](https://commons.wikimedia.org/w/index.php?oldid=1315817583)
+skyline views place the red pyramid over the narrower upper gallery.
+The 159 m tagged height includes the peak. The proportions, lobby,
+terraces and hidden faces are estimates. Check the taller arched link
+in the assembled district. The [site layer](../../src/balboa_frontage.js)
+leaves the two mapped footprints intact.
 
 The [mapped outline](https://www.openstreetmap.org/way/146803176/history/6) covers 822.31 m².
 The mapped level counts are 48. Each section includes its lower
@@ -13,17 +26,11 @@ The scene rises 159.00 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
-## Inspect the relief
+## Inspect the geometry
 
-The recessed end bays, colonnade and balustrade follow the adjoining
-frontage as a provisional design. The separate OSM outline and height are
-fixed. Matching arches, finish, balconies and entrance alignment on this
-particular building still need a clear second angle.
-
-Run `node scripts/facade_review.mjs vistamarina --bearing 59`.
-The [profile generator](hotel_relief.py) builds the projecting geometry.
-The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
-records the near and middle distance measurements.
+Run `node scripts/facade_review.mjs vistamarina --bearing 35` to inspect the
+same mesh in color and with a single matte material. Compare the in-scene
+entrance with the street views before changing its alignment.
 
 ## Visit these views
 
@@ -33,11 +40,9 @@ records the near and middle distance measurements.
 | `/#street-vistamarina` | 37.43° | -17.00° | 180 |
 | `/#street-vistamarina-detail` | 16.43° | -6.50° | 181 |
 
-For a follow-up, identify a specific façade or doorway from a verified
-open photograph showing both the building and a fixed street corner.
-Reference [C1](https://github.com/Rolilink/open-pty/issues/18) and cite
-the creator, licence, pinned file version and camera direction.
-
-Map geometry © OpenStreetMap contributors, ODbL 1.0. See the linked
-records for exact versions and attribution. The original details are
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Map geometry © OpenStreetMap contributors, ODbL 1.0. Mapillary photographs
+by edward via Wikimedia Commons under CC BY-SA 4.0. Skyline views by
+Dronepicr, CC BY 3.0, and RB Photo, CC BY 2.0. See the [source register](vistamarina.sources.json)
+for specific files and revisions. No reference imagery is included.
+The original details are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Track work under [C1](https://github.com/Rolilink/open-pty/issues/18).

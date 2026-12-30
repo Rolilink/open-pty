@@ -671,13 +671,13 @@ estimates. The mapped envelopes are unchanged. See each building record for late
 | [PH 43 Green View](models/skyline/green43.md) | 0.44 | 1.21 | 1.22 | Stacked decks use a deeper slab every third storey |
 | [PH Belle View](models/skyline/belle43.md) | 0.44 | 1.22 | 1.22 | Narrower decks sit between upright screens with visible returns |
 | [P.H. Bella Vista](models/skyline/vista42.md) | 0.44 | 1.17 | 1.18 | The gallery has a separate edge, railing, return and inner window plane |
-| [Le Méridien Panama](models/skyline/meridien.md) | 0.44 | 1.48 | 1.48 | The portico sets the lobby 2.16 m behind the footprint |
-| [Edificio Vista Marina](models/skyline/vistamarina.md) | 0.44 | 1.48 | 1.48 | The recessed end bays, colonnade and balustrade follow the adjoining frontage as a provisional design |
+| [Le Méridien Panama](models/skyline/meridien.md) | 0.44 | 1.48 | 1.48 | The 4.06 m hotel entrance recess opens onto the east cross street under a dark canopy |
+| [Edificio Vista Marina](models/skyline/vistamarina.md) | 0.44 | 1.48 | 1.48 | The west arcade has circular openings, low walls and iron pickets under the second red pyramid |
 | [BICSA](models/skyline/bicsa68.md) | 0.25 | 1.38 | 1.39 | The shaft uses a projecting spine and framed courses every six levels |
 | [Princesa y Condesa del Mar](models/skyline/princesa.md) | 1.48 | 1.51 | 1.52 | Continuous courses return around the two wings above a curved common frontage |
-| [PH Villa del Mar](models/skyline/villamar.md) | 0.44 | 1.32 | 1.33 | The stacked balconies step out every fifth storey |
+| [PH Villa del Mar](models/skyline/villamar.md) | 1.32 | 1.33 | 1.34 | The framed central bay projects ahead of the darker side galleries |
 | [Contraloría General de la República](models/skyline/contraloria.md) | 0.44 | 0.93 | 0.93 | Projecting vertical fins cross ledges on alternate storeys |
-| [Torre Davivienda](models/skyline/davivienda.md) | 0.25 | 1.20 | 1.20 | A deeper perimeter frame encloses the glazed bays |
+| [Torre Davivienda](models/skyline/davivienda.md) | 1.20 | 1.23 | 1.23 | A sloping screen with individual lips gives way to a diagonal break in the glass |
 | [PH Los Delfines · Mar](models/skyline/delfinesmar.md) | 0.44 | 1.41 | 1.41 | The seaward tower has tiered balcony bands with returns at the opposite end from the northern model |
 | [Edificio Gusromares](models/skyline/gusromares.md) | 0.44 | 0.88 | 0.89 | The short facets around the curved perimeter carry gallery edges, supports and guards |
 | [PH Waters on the Bay](models/skyline/waters.md) | 0.44 | 1.59 | 1.59 | Recessed glazing sits behind the rail and edge of each balcony |

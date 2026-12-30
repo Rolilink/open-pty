@@ -70,7 +70,7 @@ for(const [id,[key,floors]] of Object.entries(expected)){
 test('Street imagery stays pinned to licensed files and does not supply tower heights',()=>{
   for(const [id,m] of Object.entries(sites)){
     const photos=m.records.filter(r=>r.license==='CC-BY-SA-4.0' && (id!=='bicsa68'||r.title.includes('Mapillary')))
-    assert.equal(photos.length,({meridien:3,vistamarina:2,contraloria:3,davivienda:1,princesa:7})[id]??0)
+    assert.equal(photos.length,({meridien:6,vistamarina:7,contraloria:3,davivienda:7,villamar:6,princesa:7})[id]??0)
     for(const r of photos){
       assert.equal(r.creator,'edward')
       assert.match(r.url,/commons\.wikimedia\.org.*[&?]oldid=\d+/)
@@ -151,5 +151,59 @@ test('The paired wings have a central recess above the shared podium',()=>{
     assert.ok(depth(14,1.7)>5.6)
     assert.ok(depth(14,3.73)<1.71)
     assert.ok(depth(14,3.73)-depth(14,4.7)>.8)
+  }
+})
+
+test('Both 159 m roofs rise to one centered pyramid in all three representations',()=>{
+  for(const name of ['meridien','vistamarina']){
+    const {groundM,heightM,levels}=sites[name]
+    for(const mesh of levels){
+      const top=groundM+heightM,peak=new Vector3()
+      let seen=false
+      mesh.traverse(child=>{
+        if(!child.isMesh)return
+        const p=child.geometry.attributes.position
+        for(let i=0;i<p.count;i++){
+          const v=new Vector3().fromBufferAttribute(p,i).applyMatrix4(child.matrixWorld)
+          if(Math.abs(v.y-top)>.015)continue
+          if(seen)assert.ok(peak.distanceTo(v)<.02,'unbroken flat roof')
+          else {peak.copy(v);seen=true}
+        }
+      })
+      assert.ok(seen)
+      for(const [x,z] of [[3,0],[-3,0],[0,3],[0,-3]]){
+        const roof=(s)=>{
+          const [hit]=sample(peak.x+s*x,top+1,peak.z+s*z).intersectObject(mesh,true)
+          return hit.point.y
+        }
+        const fall=top-roof(1)
+        assert.ok(fall>2 && fall<3.3 && Math.abs(2*fall-(top-roof(2)))<.15,name+' sloping hip')
+      }
+    }
+  }
+})
+
+test('Davivienda has a widening screen below the diagonal and Villa del Mar has a projected central bay',()=>{
+  for(const id of ['villamar','davivienda']){
+    const {plan,groundM,levels}=sites[id]
+    let [a,b]=plan.features[plan.baseFeature].p.slice(1,3)
+    if(a[0]>b[0])[a,b]=[b,a]
+    const tangent=new Vector3(b[0]-a[0],0,b[1]-a[1])
+    const inward=new Vector3(tangent.z,0,-tangent.x).normalize()
+    for(const mesh of levels.slice(1)){
+      const depth=(fraction,h)=>{
+        const at=new Vector3(a[0],groundM+h,a[1]).addScaledVector(tangent,fraction).addScaledVector(inward,-2)
+        const [hit]=new Raycaster(at,inward).intersectObject(mesh,true)
+        assert.ok(hit,'missing '+id+' section')
+        return hit.distance-2
+      }
+      if(id==='davivienda'){
+        assert.ok(depth(.554,22.7)-depth(.554,9.06)>.14)
+        // Sample between floors. At 28.6 m the ray hits the belt.
+        assert.ok(depth(.52,29.94)-depth(.52,73.1)>.32)
+      }else{
+        for(const side of [.21,.79])assert.ok(depth(side,46.4)-depth(.5,46.4)>.77)
+      }
+    }
   }
 })

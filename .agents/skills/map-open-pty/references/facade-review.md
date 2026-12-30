@@ -26,8 +26,8 @@ the [cleared street observations](../../../../models/skyline/meridien.sources.js
 support a covered colonnade, brackets, tall arched windows, a balustrade
 and a recessed service bay in the visible end wall. The tagged 48 levels
 and 159 m height constrain the envelope. The depth of the recess and
-repetition above the photos are estimates. The adjoining building has a
-separate outline and identification uncertainty.
+repetition above the photos are estimates. The adjacent Vista Marina tower
+has a separate outline and a different raised frontage.
 
 ## Diagnose before editing
 
@@ -171,3 +171,18 @@ site geometry. Check an upward ray under every projecting section and a
 horizontal ray through the central recess above it. A flat top with no
 underside leaves holes at eye level. Preserve the mapped notch and label
 any estimated connecting section separately.
+
+### Separate neighboring entrances
+
+Follow a street sequence through the corner, then compare its sequence
+order with OSM and an independent skyline view. At Le Méridien the
+canopy turns onto the side street. The dark garage and yellow markings
+across that street are at Villa del Mar. Check the adjoining bank sign and the road before assigning the
+nearby arches to a property. Keep gates, vehicular recesses and through streets distinct.
+
+Check both sides of a paired building. Vista Marina has circular openings,
+capped masonry and a fence where the hotel has horizontal glazing. Record
+the capture date before borrowing a silhouette from it.
+The 2016 scene shows the bank under construction. A later view shows the
+finished facade. Measure the depth between mullions and floor edges so a
+projecting belt cannot stand in for a missing fold.

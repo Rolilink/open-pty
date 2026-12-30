@@ -52,6 +52,43 @@ export function sharedFront(site,ring){
   }
 }
 
+// The two OSM lots stay separate. The bay view and westbound sequence
+// show one taller, narrow round-headed bay linking their lower arcades.
+// Render its estimated depth only when both individual scenes are present.
+export function arcadeLink(site,west,east){
+  const [x,z]=west[6], [u,v]=east[1]
+  const w=Math.hypot(u-x,v-z)
+  const dx=(u-x)/w,dz=(v-z)/w
+  const at=(s,d,h)=>[x+dx*s+dz*d,5.625+h,z+dz*s-dx*d]
+  const shell=(a,b,f,t,lo,hi,color)=>{
+    const points=[[a,f],[b,f],[b,t],[a,t]].map(([s,d])=>at(s,d,lo))
+    site.tint(color)
+    site.polygon([points.map(([x,,z])=>[x,z])],5.625+hi,5.625+lo)
+    site.quad(...points.reverse())
+  }
+  shell(-.78,w+.78,2.28,4.46,0,4.77,0x314951)
+  shell(-.78,w+.78,.54,4.46,4.74,20.31,0xefbb99)
+  shell(-.82,w+.8,.16,4.54,4.62,5.13,0xefece6)
+  shell(-.82,w+.8,.18,4.54,19.96,20.64,0xefece6)
+  for(const s of [.56,w-.56]){
+    shell(s-.4,s+.4,1.04,1.86,0,4.7,0xb78675)
+    shell(s-.55,s+.55,.84,1.92,4.19,4.7,0xf2dfc4)
+  }
+  const c=w*.5,r=w*.275,head=16.75
+  shell(c-r,c+r,.43,.6,5.13,head,0x396373)
+  for(const s of [c-r,c+r])shell(s-.106,s+.106,.23,.58,5.12,head,0xf6f3e9)
+  const arc=(j,R,d)=>at(c+R*Math.cos(Math.PI*j/20),d,head+R*Math.sin(Math.PI*j/20))
+  for(let j=0;j<20;j++){
+    site.tint(0x396373)
+    site.triangle(at(c,.43,head),arc(j,r,.43),arc(j+1,r,.43))
+    site.tint(0xf6f3e9)
+    site.quad(arc(j,r-.1,.23),arc(j,r+.1,.23),arc(j+1,r+.1,.23),arc(j+1,r-.1,.23))
+    site.quad(arc(j,r-.1,.23),arc(j+1,r-.1,.23),arc(j+1,r-.1,.43),arc(j,r-.1,.43))
+  }
+  shell(c-.04,c+.04,.33,.48,5.16,head+r,0xb3c1be)
+  for(const h of [7.91,11.11,14.19,head])shell(c-r,c+r,.32,.46,h,h+.09,0xb3c1be)
+}
+
 export function waterfront(blocks,site,rings,elevation,low,high){
   const base=(low+high)/2
   const height=39.6
