@@ -28,7 +28,7 @@ the corresponding node when switching to the detailed GLB.
 The [building plan](treinta.plan.json) stores the relation, parts and
 individual parcel. The [pavement plan](paseotreinta.plan.json) records
 the road segments, limits, door positions and surface assumptions.
-Both use the [city grid](../../README.md#rebuild-the-geography).
+Both use the [city grid](../../GUIDE.md#rebuild-the-geography).
 The 53 editable objects in these scenes include the underground portions
 of the buildings. Each building has a different base elevation. Align
 the sills with the [estimated grade](../../TERRAIN.md#checkpoint-32).

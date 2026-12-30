@@ -1,11 +1,29 @@
-# Open PTY contributor rules
+# Open PTY agent instructions
 
 For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
 zone issue in each mapping PR. Keep partial work open for other contributors.
 
+## Scope and budget
+
+Use the contributor's own checkout, credentials and stated budget. Ask for a
+specific zone issue and feature only if neither is clear from the request.
+Choose one deliverable and outline the files and checks it needs. Start with
+the smallest reproducible check. Stop at the requested time or usage limit.
+Never request a transfer of tokens, account access or shared login details.
+Do not post, publish, merge or launch more workers without authorization.
+
+Read [the zone's current views](zones/), then follow the
+[mapping skill](.agents/skills/map-open-pty/SKILL.md). The
+[worker guide](.agents/skills/map-open-pty/references/workers.md) separates
+model selection and bounded execution from the human contributor guide.
+The Mac mini instructions below apply to the maintainer's shared production
+workflow. Contributors can use their own machines and forks.
+
+## Evidence and handoff
+
 Use scripts for repeatable work. For Codex delegation, start with the
-[bounded worker](CONTRIBUTING.md#optional-codex-workers) in preview mode.
+[bounded worker](.agents/skills/map-open-pty/references/workers.md#optional-codex-workers) in preview mode.
 Batch evidence from the same block and keep geometry edits separate.
 Keep only the coordinator persistent. Reserve specialist review for
 landmarks, difficult geometry and final acceptance.

@@ -59,7 +59,7 @@ permitted travel, toll conditions or safe routes.
 
 Geography © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 ODbL 1.0 via the [Geofabrik Panama extract](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf)
-dated 2026-12-26. [Terrain attribution](README.md) applies. The 1,015
+dated 2026-12-26. [Terrain attribution](GUIDE.md) applies. The 1,015
 generated crowns are within nine OSM wood or forest outlines near La
 Amistad. Tests check roads, rail, buildings, water and exclusion polygons.
 
@@ -102,7 +102,7 @@ past the incoming distance. Failed requests retain a selectable lower level.
 
 ## Reproduce
 
-Follow [the base build](README.md#rebuild-the-geography) and [Blender setup](EAST.md#rebuild-and-verify).
+Follow [the base build](GUIDE.md#rebuild-the-geography) and [Blender setup](EAST.md#rebuild-and-verify).
 From the project root run
 
 ```sh

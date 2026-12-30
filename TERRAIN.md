@@ -7,7 +7,7 @@ are relative to each site's base unless a source specifies otherwise.
 
 ## Read the map
 
-From the repository root with the [pipeline dependencies](README.md),
+From the repository root with the [pipeline dependencies](GUIDE.md),
 export a GIS raster offline. This only needs the published grid and the
 Python environment. It does not download imagery or change viewer assets.
 
@@ -50,7 +50,7 @@ The peak rounded estimate is 986 m.
 
 ## Viewer checks
 
-Run `npm test` and follow the [inspection instructions](README.md#terrain-and-canal-crossings).
+Run `npm test` and follow the [inspection instructions](GUIDE.md#terrain-and-canal-crossings).
 Use the same model pads, bridge ends, water anchors and ordered corridors
 as [main.js](src/main.js) with [makeTerrain](src/relief.js) and
 [cutTerrain](src/centenario.js). Fine 5 m cells interpolate edited ground.

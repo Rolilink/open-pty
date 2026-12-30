@@ -11,6 +11,22 @@ Start at the repository root. Read [AGENTS.md](../../../AGENTS.md),
 Respect pause markers, worktree ownership, open-licence requirements and the
 existing review process. Only publish or post a claim with authorization.
 
+## Choose a handoff
+
+Use the [zone folders](../../../zones/) for the current images, film,
+camera and issue. Confirm the source revision before opening any images.
+For a small budget, take one evidence check, one camera comparison or
+one test. A modeling task requires a separate source review. Follow
+[worker guidance](references/workers.md) for budgets, optional model
+selection, dry runs and compact briefs. Return the issue number, exact
+feature IDs, evidence, changes, checks and gaps. Remove local proof images
+after the PR attachment is verified. Published galleries belong in the
+[Pages output](../../../site/README.md), outside the source branch.
+
+When expanding Avenida Balboa, Calle 50, Paitilla and Ocean Reef,
+include three or more mapped levels. Keep sites with no usable count in
+a separate review queue. A guessed height is not a verified floor count.
+
 ## 1. Pick a small, verifiable change
 
 - Match the issue's package code to the [plan](../../../NEIGHBORHOODS.md).
@@ -102,7 +118,7 @@ and changes in depth in the brief. For generated district coverage, follow
 
 1. Work from a clean branch or worktree. Follow the nearest approved site's
    generator and [rebuild example](../../../models/skyline/maranon.md).
-   Use metres and the [project grid](../../../README.md#rebuild-the-geography).
+   Use metres and the [project grid](../../../GUIDE.md#rebuild-the-geography).
    Preserve footprints, holes and shared tile boundaries.
 2. Sample existing terrain. Record estimated ground, water levels, roadway
    grades, bridge deck elevations and building heights independently. Treat
@@ -139,7 +155,7 @@ npm run build
 
 ### Split the work once
 
-[Choose tools by task](../../../CONTRIBUTING.md#choose-tools-by-task).
+[Choose tools by task](references/workers.md#choose-tools-by-task).
 Use scripts for repeatable checks. Use a midrange reviewer for evidence
 and reserve high effort for landmarks, render direction and independent
 visual review. A person can fill any role. No model provider, local
@@ -155,7 +171,7 @@ specific missing fact, then exit. Only the coordinator keeps context,
 reviews the combined result and requests a bounded correction if needed.
 
 Use arithmetic or a script for a known transformation. For a localized
-edit to a cleared generator, start with a [single function](../../../CONTRIBUTING.md#keep-modeling-briefs-small).
+edit to a cleared generator, start with a [single function](references/workers.md#keep-modeling-briefs-small).
 Run `python3 scripts/map_harness.py focus --block basilica --only central34 --part roof`
 with the actual block, ID and function. Include the requested change and
 only the relevant verified constraints. Keep full files, raw logs and
@@ -163,7 +179,7 @@ references with the coordinator. Supply a missing dependency on request.
 Allow one correction limited to the failed fields. Escalate unresolved
 geometry or evidence questions to the appropriate reviewer.
 
-For [Codex workers](../../../CONTRIBUTING.md#optional-codex-workers),
+For [Codex workers](references/workers.md#optional-codex-workers),
 preview `python3 scripts/map_worker.py` with the job and scope. Add
 `--run` for a single turn. Use low effort for evidence, a routine
 generator change or visual triage. Use medium effort only to fix a
@@ -206,7 +222,7 @@ Inspect the local files in `.cache/inspection/`.
   directions. Check near, middle and far silhouettes, dimensions, ground
   contact, clipping, missing geometry, duplicate decks and transfer size.
   Add a regression test tied to the feature. For engine changes run the
-  [Godot parity checks](../../../README.md#threejs-and-godot).
+  [Godot parity checks](../../../GUIDE.md#threejs-and-godot).
 - Capture the actual changed area on desktop and phone-size views. Distinguish
   emulation from a physical device. Include an overview, two street viewpoints
   and landmark detail. Record locations, bearings and blind spots. Attach

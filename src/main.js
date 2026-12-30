@@ -46,13 +46,13 @@ sun.shadow.normalBias = 1
 sun.shadow.bias = -.00018
 scene.add(sun,sun.target,new T.HemisphereLight(0xf1faff,0xb5c7d2,1.75))
 async function load(file) {
-  const res = await fetch('/city/'+file)
+  const res = await fetch('./city/'+file)
   if (!res.ok) throw Error(file)
   return res.json()
 }
 async function resource(file){
-  if(file==='relief/heights.bin')return binary('/'+file,terrainBytes)
-  const res=await fetch('/'+file)
+  if(file==='relief/heights.bin')return binary('./'+file,terrainBytes)
+  const res=await fetch('./'+file)
   if(!res.ok)throw Error('Missing geography '+file)
   return res.json()
 }
@@ -645,7 +645,7 @@ function updateTiles() {
     pending.set(t,true)
     const key=t.x+'_'+t.z
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
-    const wood=folder ? fetch('/'+folder+'/'+t.file).then(r=>r.json()) : null
+    const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
     Promise.all([load(t.file),wood,centroTile(key,resource)]).then(([data,trees,centro])=>{
       if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return
@@ -1112,7 +1112,7 @@ function details(title,body,links=[]) {
     a.rel = 'noopener'
     const source=new URL(url,location.href)
     const osm=source.hostname==='www.openstreetmap.org' && source.pathname.match(/^\/(way|node|relation)\/(\d+)/)
-    const label=osm ? 'OSM '+osm[1][0]+osm[2] : source.pathname==='/scenes/credits.json' ? 'Scene credits' : source.hostname.replace('www.','')
+    const label=osm ? 'OSM '+osm[1][0]+osm[2] : source.pathname.endsWith('/scenes/credits.json') ? 'Scene credits' : source.hostname.replace('www.','')
     a.textContent = (i?' · ':'')+label+' ↗'
     el.append(a)
   })
@@ -1133,7 +1133,7 @@ $('#info').onclick = ()=>details('Map guide',[
   north.cover.credit,
   grid.credit,
   grid.disclaimer
-],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html',grid.license,north.cover.doi,north.cover.license,'/scenes/credits.json'])
+],['https://www.openstreetmap.org/copyright','https://download.geofabrik.de/central-america/panama.html',grid.license,north.cover.doi,north.cover.license,'./scenes/credits.json'])
 canvas.addEventListener('click',e=>{
   if(!start || Math.hypot(e.clientX-start[0],e.clientY-start[1])>(e.pointerType==="touch"?10:5)) return
   const ray = new T.Raycaster()

@@ -72,7 +72,7 @@ landings broaden at the staggered deck ends.
 
 ## Relief and cover
 
-The [50 m Copernicus grid](README.md#rebuild-the-geography) is coarse in
+The [50 m Copernicus grid](GUIDE.md#rebuild-the-geography) is coarse in
 the hills. Within 480 m of four sample points the viewer subdivides the
 pavement on 80 pieces of 79 intersecting ways. The generator fits 64 shared terrain
 vertices to reduce excessive apparent grades, limiting each correction
@@ -115,7 +115,7 @@ or coverage tiles are distributed.
 
 ## Rebuild and verify
 
-After the [base setup](README.md#rebuild-the-geography) and
+After the [base setup](GUIDE.md#rebuild-the-geography) and
 [Blender setup](EAST.md#rebuild-and-verify), run from the repository root.
 
 ```sh

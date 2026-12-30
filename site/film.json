@@ -1,0 +1,74 @@
+[
+  {
+    "camera": "sky-balboa",
+    "kicker": "Open PTY",
+    "head": "Panama City in 3D",
+    "body": "Start at the Pacific waterfront.",
+    "arc": 14,
+    "zoom": 0.22
+  },
+  {
+    "camera": "street-yoo",
+    "kicker": "Avenida Balboa",
+    "head": "Look up from the sidewalk",
+    "body": "See the balcony edges, podiums and entrances.",
+    "arc": 6,
+    "zoom": 0.06
+  },
+  {
+    "camera": "H2-francisco",
+    "kicker": "Casco Antiguo",
+    "head": "Walk the old city",
+    "body": "Look for the bell tower above Plaza Bolívar.",
+    "arc": 14,
+    "zoom": 0.12
+  },
+  {
+    "camera": "C1-princesa",
+    "kicker": "Princesa y Condesa del Mar",
+    "head": "Two towers, one base",
+    "body": "Follow the curve of the shared podium.",
+    "arc": 16,
+    "zoom": 0.12
+  },
+  {
+    "camera": "street-meridien",
+    "kicker": "Le Méridien",
+    "head": "Details at street level",
+    "body": "See where the arches meet the sidewalk.",
+    "arc": 5,
+    "zoom": 0.042
+  },
+  {
+    "camera": "sky-costa",
+    "kicker": "Costa del Este",
+    "head": "Explore another skyline",
+    "body": "Move closer to load the next level of detail.",
+    "arc": 16,
+    "zoom": 0.23
+  },
+  {
+    "camera": "sky-point-top",
+    "kicker": "Punta Paitilla",
+    "head": "See how a tower ends",
+    "body": "Orbit the crown of The Point.",
+    "arc": 17,
+    "zoom": 0.11
+  },
+  {
+    "camera": "street-princesa-detail",
+    "kicker": "Princesa y Condesa del Mar",
+    "head": "Pick one small task",
+    "body": "Check an entrance, a balcony or a roofline.",
+    "arc": 4.6,
+    "zoom": 0.024
+  },
+  {
+    "camera": "sky-paitilla",
+    "kicker": "Open PTY  /  Panamá",
+    "head": "Help map your neighborhood",
+    "body": "Find an issue and share your work on GitHub.",
+    "arc": 12,
+    "zoom": 0.16
+  }
+]

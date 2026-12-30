@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: CC0-1.0
+// Generate public zone links from the same inspection IDs used by the viewer.
+import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+const read=path=>readFileSync(path,'utf8')
+const zones=JSON.parse(read('zones/areas.json'))
+const film=JSON.parse(read('site/film.json'))
+const points=JSON.parse(read('inspections.json'))
+const gh='https://github.com/Rolilink/open-pty'
+const base='https://rolilink.github.io/open-pty/'
+const view=code=>base+'map/#'+code
+const media=file=>base+'media/'+file
+const tour=zone=>base+'#tour-'+zone.slug
+const pages=new Map()
+const plan=new Map(read('NEIGHBORHOODS.md').split('\n').filter(row=>/^\| [A-Z]\d \|/.test(row))
+  .map(row=>{const [,id,area,focus,url]=row.split('|').map(s=>s.trim());return [id,{area,focus,url}]}))
+const credits='Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0.'
+const clock=s=>'0:'+String(s).padStart(2,'0')
+const shot=(p)=>'!['+p.title+' in Open PTY]('+media(p.id+'.jpg')+')'
+const zoom=p=>p.preview?'['+shot(p)+']('+view(p.camera)+')':''
+const issue=p=>'[#'+p.issue+']('+gh+'/issues/'+p.issue+')'
+const clip=z=>z.details.length?'[Play '+z.details.length*3+' s]('+tour(z)+')':'Detail work open'
+const ids=new Set()
+function page(name,lines){
+  const body=lines.join('\n').trim()+'\n'
+  assert(!pages.has(name)&&!body.includes('undefined'))
+  pages.set(name,body)
+}
+for(const z of zones){
+  assert(/^[a-z-]+$/.test(z.slug)&&z.places.length===4)
+  const root='zones/'+z.slug+'/'
+  const cover=z.places.find(p=>p.id===z.cover)
+  const scenes=z.places.filter(p=>p.preview)
+  const table=[]
+  for(const p of z.places){
+    const {id,camera,title,task}=p
+    assert(/^[A-Z][1-4]$/.test(id)&&!ids.has(id)&&/^[a-zA-Z0-9-]+$/.test(camera))
+    ids.add(id)
+    const {area,focus,url}=plan.get(id)
+    assert.equal(url,issue(p))
+    const q=points[id]
+    const prev=z.places[(z.places.indexOf(p)+1)%4]
+    table.push('| ['+id+' · '+title+']('+id+'/) | '+task+' | '+issue(p)+' |')
+    page(root+id+'/README.md',[
+      '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
+      '# '+id+' · '+title,'',area+'.','',
+      '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      '## One task to try','',task,'',
+      'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
+      '**Also in scope** — '+focus+'.','',
+      '## Inspect the sample','',
+      'The survey starts at ['+q.name+']('+view(id)+') ('+q.at.join(', ')+'). Its '+q.radius+' m sample can cover only part of this issue. The camera above may show another location in the same area.','',
+      '| Street view | OSM road | Camera bearing |','| --- | --- | --- |',
+      ...q.streets.map((s,i)=>'| [View '+(i+1)+']('+view(id+'-'+(i+1))+') | [Way '+s.way+'](https://www.openstreetmap.org/way/'+s.way+') | '+s.bearing+'° |'),'',
+      'Sample tiles from [inspections.json](../../../inspections.json) — '+q.tiles.map(t=>'`'+t+'`').join(', ')+'.','',
+      'In your PR, use `Refs #'+p.issue+'`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.','',
+      credits+' [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).','',
+      '[Next in this zone](../'+prev.id+'/)'])
+  }
+  page(root+'README.md',[
+    '[All zones](../) · [Project](../../) · [How to contribute](../../CONTRIBUTING.md)','',
+    '# '+z.name,'',z.intro,'',
+    ...(cover?['[Explore in 3D]('+view(cover.camera)+') · '+clip(z)+' · [Download the MP4]('+media(z.slug+'.mp4')+')','',
+      '['+shot(cover)+']('+tour(z)+')','',
+      '## Featured views','',...z.details.map((d,i)=>'- '+clock(i*3)+' · ['+d.title+']('+view(d.camera)+') · [Work on '+d.id+']('+d.id+'/)'),'',
+      ...scenes.filter(p=>p!==cover).flatMap(p=>[zoom(p),''])]:
+      ['The survey map is available while detailed views are in progress. Open a folder for its starting location and street checks.','']),
+    '## Pick a neighborhood','',
+    'Each folder has a task, a sample location, two street views and the issue where contributors coordinate.','',
+    '| Folder | A place to start | Issue |','| --- | --- | --- |',...table,'',
+    credits+' [Attribution and reuse](../../GUIDE.md#coverage-and-attribution).'])
+}
+assert.equal(ids.size,24)
+assert.deepEqual([...ids].sort(),Object.keys(points).sort())
+page('zones/README.md',[
+  '# Pick a neighborhood','',
+  'Detailed previews cover selected landmarks. All six zones are open to contributors. Choose a zone, open one folder and check its issue before starting. The links below lead to the current 3D model, short tours and work in progress.','',
+  '[Watch the project film]('+base+'#film) · [Full coverage plan](../NEIGHBORHOODS.md) · [Contribute](../CONTRIBUTING.md)','',
+  '| Zone | Neighborhood issues | Tour |','| --- | --- | --- |',
+  ...zones.map(z=>'| ['+z.name+']('+z.slug+'/) | '+z.places.map(p=>'['+p.id+']('+z.slug+'/'+p.id+'/) '+issue(p)).join(' · ')+' | '+clip(z)+' |'),'',
+  'Three or more mapped floors qualify for the current Balboa, Calle 50, Paitilla and Ocean Reef survey. Unknown counts stay in the review queue. Other zones have their own issue scopes.','',
+  '[Film transcript](FILM.md) · [How the public gallery is built](../site/)'])
+page('zones/FILM.md',[
+  '# Panama City in 3D','',
+  '[Watch the film]('+base+'#film) · [Download 1080p]('+media('open-pty.mp4')+') · [View the map]('+base+'map/)','',
+  'This film pairs real camera movements in Open PTY with an original instrumental of nylon-string guitar, soft keys, bass and brushed percussion created for this release with OpenAI Sound. It has no speech. Select a timestamp to open its starting view.','',
+  '| Time | View | On-screen text |','| --- | --- | --- |',
+  ...film.map((p,i)=>'| ['+clock(i*4)+']('+view(p.camera)+') | '+p.kicker+' | **'+p.head+'**. '+p.body+' |'),'',
+  'The footage shows detailed buildings only. The map itself also includes areas in progress.','',
+  'Final link — [rolilink.github.io/open-pty/](https://rolilink.github.io/open-pty/).','',
+  credits+' [Full credits and adjustments](../GUIDE.md#coverage-and-attribution).'])
+for(const [path,content] of pages){
+  if(process.argv.includes('--write')){
+    mkdirSync(path.slice(0,path.lastIndexOf('/')),{recursive:true})
+    writeFileSync(path,content)
+  }else assert.equal(read(path),content,'Stale gallery page '+path)
+}
+console.log('Checked',pages.size,'pages and',ids.size,'issue links')

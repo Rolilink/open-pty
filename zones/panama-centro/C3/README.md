@@ -1,0 +1,34 @@
+[Panamá Centro](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)
+
+# C3 · Betania and Corredor Norte
+
+Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuevo, Hato Pintado.
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#C3-rivera) · Issue [#20](https://github.com/Rolilink/open-pty/issues/20)
+
+
+
+## One task to try
+
+Follow one ramp past the shopping district and check its height over the road.
+
+Read the discussion on [#20](https://github.com/Rolilink/open-pty/issues/20) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+
+**Also in scope** — Vía España, Transístmica and Corredor Norte access.
+
+## Inspect the sample
+
+The survey starts at [Betania](https://rolilink.github.io/open-pty/map/#C3) (9.01235, -79.52756). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+
+| Street view | OSM road | Camera bearing |
+| --- | --- | --- |
+| [View 1](https://rolilink.github.io/open-pty/map/#C3-1) | [Way 701409316](https://www.openstreetmap.org/way/701409316) | 64.9° |
+| [View 2](https://rolilink.github.io/open-pty/map/#C3-2) | [Way 179859675](https://www.openstreetmap.org/way/179859675) | 109.1° |
+
+Sample tiles from [inspections.json](../../../inspections.json) — `-1_-2`, `-1_-3`, `0_-3`.
+
+In your PR, use `Refs #20`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+
+Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
+
+[Next in this zone](../C4/)

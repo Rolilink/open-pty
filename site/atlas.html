@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07364b">
+  <meta name="description" content="Explore Panama City in a community-built 3D map. See six zones, watch short tours and contribute a neighborhood with verified open data.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Open PTY · Panama City in 3D">
+  <meta property="og:description" content="Fly over the bay, enter a neighborhood, then help map a building or a street.">
+  <meta property="og:image" content="https://rolilink.github.io/open-pty/media/film-cover.jpg">
+  <title>Open PTY · Panama City in 3D</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./atlas.css">
+  <script src="./atlas.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#neighborhoods">Skip to neighborhood tasks</a>
+<header>
+  <a class="logo" href="./" aria-label="Open PTY home"><img width="42" height="42" src="./mark.svg" alt=""> Open PTY</a>
+  <span class="tag">Panama City in 3D</span>
+  <nav aria-label="Project">
+    <a class="watch" href="#film"><span aria-hidden="true">▶</span> Watch the film</a>
+    <a href="#neighborhoods" class="contribute">Contribute</a>
+    <a class="git" href="https://github.com/Rolilink/open-pty">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <div class="atlas">
+    <section class="scene" aria-label="Selected zone">
+      <img id="image" alt="Avenida Balboa in Open PTY" src="./media/C1.jpg" width="1280" height="720" fetchpriority="high">
+      <div class="coord"><span aria-hidden="true"></span><span id="location">Panamá Centro</span></div>
+      <div class="intro">
+        <h1 id="title" aria-live="polite">Avenida Balboa</h1>
+        <div class="actions">
+          <a class="open" id="enter" href="./map/#sky-balboa">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7.5 12 2l10 5.5v10L12 23 2 17.5Zm0 0 10 5.4 10-5.4M12 23V12.9"/></svg>
+            Explore in 3D
+          </a>
+          <a class="clip" id="tour" href="#tour-panama-centro"><span aria-hidden="true">▶</span> 12s tour</a>
+        </div>
+      </div>
+    </section>
+    <nav class="zones" aria-label="Select a featured view">
+      <h2>Featured views</h2>
+      <div class="routes">%ZONES%</div>
+    </nav>
+  </div>
+  <div class="note"><span>Open a 3D view, drag to move and zoom for detail. Nearby blocks load as you go.</span><a href="#credits">Sources &amp; credits</a></div>
+  <section id="neighborhoods" aria-labelledby="start">
+    <div class="lead">
+      <h2 id="start">Help map this area</h2>
+      <p id="intro"></p>
+      <a class="guide" href="https://github.com/Rolilink/open-pty/blob/main/CONTRIBUTING.md">How to contribute <span aria-hidden="true">↗</span></a>
+    </div>
+    <div>
+      <h3>Choose a neighborhood</h3>
+      <label class="zone-label" for="area">All six mapping zones</label>
+      <select id="area" aria-label="All six mapping zones">%OPTIONS%</select>
+      <div id="tasks"></div>
+      <a id="folder" href="https://github.com/Rolilink/open-pty/tree/main/zones/panama-centro">Open the zone folder ↗</a>
+    </div>
+  </section>
+  <noscript>
+    <p>The zone browser needs JavaScript. You can still use the <a href="https://github.com/Rolilink/open-pty/tree/main/zones">neighborhood index</a> and <a href="./media/open-pty.mp4">watch the film</a>.</p>
+  </noscript>
+</main>
+<footer id="credits">
+  <p><b>Open PTY</b> is a work in progress. Heights, terrain and finishes include estimates. <a href="https://github.com/Rolilink/open-pty/blob/main/GUIDE.md#coverage-and-attribution">Data, licences and limitations</a></p>
+  <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0. The map uses modified Copernicus data. <a href="https://github.com/Rolilink/open-pty/blob/main/TERRAIN.md#credits">Terrain credits and processing</a>. ESA WorldCover 2021, Zanaga et al., CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.</p>
+  <p>%TERRAIN%</p>
+  <p><a href="./map/scenes/credits.json">Scene credits</a> · <a href="./map/THREE-LICENSE.txt">Three.js licence</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/SOURCES.md">Source register</a></p>
+</footer>
+<dialog aria-labelledby="film-title">
+  <div class="playerbar"><h2 id="film-title">Open PTY</h2><button type="button" id="close" aria-label="Close video">×</button></div>
+  <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+  <div class="meta"><a id="download" download>Download MP4</a><a id="transcript">Transcript</a></div>
+</dialog>
+</body>
+</html>

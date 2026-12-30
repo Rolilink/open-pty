@@ -80,7 +80,7 @@ not share replacement IDs. Heights use the city sea datum.
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) via
 [Geofabrik Panama](https://download.geofabrik.de/central-america/panama.html).
-See [README](README.md) for Copernicus attribution and source hashes,
+See [viewer guide](GUIDE.md) for Copernicus attribution and source hashes,
 and each stadium's notes for Commons and dimensional references.
 
 The [backend lookup](MAPILLARY.md) sampled unique image IDs and sequences.
@@ -99,7 +99,7 @@ No reference image or coverage tile is distributed.
 
 ## Reproduce
 
-After the [regional rebuild](README.md#rebuild-the-geography), run
+After the [regional rebuild](GUIDE.md#rebuild-the-geography), run
 `.cache/venv/bin/python scripts/corredores.py`, then
 `.cache/venv/bin/python scripts/test_corredores.py` and `npm test`.
 The PBF and woodland cache must match the manifest. Start the production

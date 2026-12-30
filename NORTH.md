@@ -67,7 +67,7 @@ geometry stream in 55 pieces of at most 500 m each. Each piece keeps
 the source way ID. These outer sections follow terrain without detailed
 lane profiles. Other approaches, side roads and structures remain schematic.
 
-The 50 m [Copernicus terrain](README.md#rebuild-the-geography) is locally
+The 50 m [Copernicus terrain](GUIDE.md#rebuild-the-geography) is locally
 conditioned at the mapped water boundaries. Interior samples indicate about
 26 m ASL on the Chagres and 72.5 m ASL at the lake. Near the channel
 banks the terrain blends through the coarse grid. Neither level is tidal
@@ -118,7 +118,7 @@ were checked in the viewer. Only links and observations are retained.
 
 ## Rebuild
 
-After the [base setup](README.md#rebuild-the-geography) and
+After the [base setup](GUIDE.md#rebuild-the-geography) and
 [Blender setup](EAST.md#rebuild-and-verify), run from the repository root.
 
 ```sh
