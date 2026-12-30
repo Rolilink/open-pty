@@ -16,8 +16,8 @@ Blender uses metres, X east, Y north and Z up. The GLB has X east, Y up
 and Z south. Both already contain the 11.077245° rotation of the bay
 frontage. The model height is **247 m** above the base, from the OSM
 height tag. The recommended bay view targets (−385, 125, −716) with
-a distance of 365 m, bearing −10° and pitch 5°. For the street entrance
-target (−377, 15, −674) at 38 m, bearing 23° and pitch 2°.
+a distance of 365 m, bearing −10° and pitch 5°. Use `/#street-yoo` to see the planted
+edge. The view at `/#street-yoo-detail` looks up from the approach.
 
 ## Extent and interpretation
 
@@ -27,15 +27,34 @@ residential mass with bay and city faces joined through a recessed core.
 The two sides step back at different levels. The full outline is retained
 at the base. The closest mapped building is w1220432250, 3.90 m away.
 The gaps to PH Waters on the Bay (w844316664) and Princesa y Condesa del
-Mar (w146804082) are 6.84 m and 11.94 m. All remain separate.
+Mar (w146804082) are 6.84 m and 11.94 m. The footprints remain separate. The district scene models recessed
+closures at podium height and preserves the frontage drive.
 
 The **78 levels** are tagged. Their distribution is estimated as a lobby,
 seven screened podium levels, 68 repeated residential levels and two upper
 levels on the bay side. The terrace at 28.47 m, transfer to the main
 shaft at 30 m, three-metre typical pitch, shorter rear stack, glazing,
 blade walls, balcony depth and rail heights, mechanical screens, canopy,
-doors and entrance steps are original visual estimates. No architectural
+doors and paving are visual estimates. No architectural
 plans or measured floor schedule were available.
+
+## Approaching from BICSA
+
+Fourteen pinned Mapillary frames by edward (27 August 2025, CC BY-SA 4.0,
+via Wikimedia Commons) follow the westbound approach. The sequence starts
+with the striped face beside Hilton, then passes a deep gray surround and
+a row of trees before the curved bands of Princesa y Condesa. Look above
+the trees in Commons pages 189387061, 189387063 and 189387070 for the
+patchwork underside, warm posts and horizontal louvers. The two bay views
+by Dronepicr (CC BY 3.0) and RB Photo (CC BY 2.0) help separate the broad
+edge from the neighboring podium. See the [register](yoo.sources.json)
+for the pinned files, credits and changes.
+
+The planter, screen, lintel and colored panels are separate Blender parts.
+The planting positions and dimensions are estimates. The door arrangement
+is hidden by foliage. Both frontage drives follow OSM, including one-way
+paving-stone way 793806352 v3. See [Waters](../skyline/waters.md) for the
+neighboring strip and sources. No photograph or logo is embedded.
 
 ## Source record and reuse
 
@@ -83,7 +102,7 @@ mode. From the repository root the first command regenerates both assets.
 .venv-blender/bin/python -B scripts/check_blender.py yoo
 ```
 
-The scene has 48 editable meshes in five collections and 18 named
+The scene has 59 editable meshes in five collections and 25 named
 finishes. The generator disables backups, reopens the file, checks
 manifold edges and synced Principled and diffuse colours, then batches
 a separate viewer copy. The uncompressed GLB contains four vertex-coloured
@@ -94,13 +113,13 @@ deviation with the proposed placement record.
 
 | Level | Selection | Triangles | Height |
 | --- | --- | ---: | ---: |
-| Far | Omit `Near ` and `Mid ` | 708 | 247 m |
-| Mid | Omit `Near ` | 4,612 | 247 m |
-| Near | All parts | 13,940 | 247 m |
+| Far | Omit `Near ` and `Mid ` | 744 | 247 m |
+| Mid | Omit `Near ` | 4,588 | 247 m |
+| Near | All parts | 14,020 | 247 m |
 
-Projected triangle unions at 2 mm precision gave 99.99% intersection over
-union with the tile footprint. Far retains 99.57% of the near projection
-above 125 m. Tests check containment, neighbour and service-road clearances,
-the eight entrance steps, terrace rows, crown and credit metadata. Offline
-inspection used the GLB in isolation and with neighbouring tile footprints
-at their mapped or estimated heights. No stills are retained.
+Run `node --test scripts/balboa_frontage.test.js` to check the recess,
+the lower faces of the lintel and colored canopy, and the balcony section
+in the middle and closest meshes. Parallel rays at two bays measure about
+2.6 m from slab edge to glass in the model. The rectangular underside
+sampler misses the chamfered six-sided balcony, so its 0.29 m reading
+describes another feature. Neither dimension is a survey.

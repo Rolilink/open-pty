@@ -35,8 +35,10 @@ const cards={
   'C1-gusromares':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
   'street-gusromares':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
   'street-gusromares-detail':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
+  'street-yoo':[.32,/YOO Panamá.*247 m.*OSM height tag.*w387006638/],
+  'street-yoo-detail':[.5,/YOO Panamá.*247 m.*OSM height tag.*w387006638/],
   'C1-waters':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
-  'street-waters':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
+  'street-waters':[.32,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
   'street-waters-detail':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
   'C1-delfinesnorte':[.5,/PH Los Delfines · Norte.*189 m.*Model estimate.*w1220677923/],
   'street-delfinesnorte':[.5,/PH Los Delfines · Norte.*189 m.*Model estimate.*w1220677923/],
@@ -324,7 +326,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.replace(/-detail$/,'').match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca)$/)
+      const civic=id.replace(/-detail$/,'').match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

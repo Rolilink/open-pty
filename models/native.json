@@ -156,7 +156,27 @@
     "lat": 8.97647278633964, "lon": -79.52350474464468, "x": -385.406254, "z": -715.896642,
     "groundM": 5.1, "heightM": 247, "heightBasis": "OSM height tag", "pad": [108,145],
     "replaces": ["w387006638"], "suppressedRoads": [], "evidenceDate": "2026-12-26",
-    "sources": ["https://www.openstreetmap.org/way/387006638","https://commons.wikimedia.org/wiki/File:Yoo_%26_Art_Tower_en_el_2013.jpg","https://es.wikipedia.org/w/index.php?title=Arts_Tower&oldid=176573654"]
+    "sources": [
+      "https://www.openstreetmap.org/way/387006638",
+      "https://commons.wikimedia.org/wiki/File:Yoo_%26_Art_Tower_en_el_2013.jpg",
+      "https://es.wikipedia.org/w/index.php?title=Arts_Tower&oldid=176573654",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281680656109301657%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M13S370.jpg&oldid=1316635712",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295864028643959%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M16S438.jpg&oldid=1316634386",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281833929957540315%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M18S426.jpg&oldid=1316636815",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281272066087795411%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M17S391.jpg&oldid=1316635277",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%282236780926825308%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M19S406.jpg&oldid=1311021874",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281035479111996546%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M21S405.jpg&oldid=1316635833",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281470043707531173%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M20S426.jpg&oldid=1316634902",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281170039671608193%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M22S421.jpg&oldid=1316636282",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28798070252759746%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M24S414.jpg&oldid=1316632489",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281125834172778313%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M23S396.jpg&oldid=1305043833",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28778970884621098%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M25S423.jpg&oldid=1267009081",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281315067283344766%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M26S400.jpg&oldid=1316636214",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281800926150501181%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M27S422.jpg&oldid=1316636699",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28789023677625159%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M29S446.jpg&oldid=1316630341",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
+    ]
   },
   {
     "id": "vitri", "name": "P.H. Vitri",
@@ -2949,7 +2969,7 @@
     "groundM": 4.98,
     "heightM": 232.0,
     "heightBasis": "OSM height tag",
-    "modelNote": "69 tagged levels. OSM height tag. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "modelNote": "69 levels and 232 m are mapped. Light and darker striped screen beside the hotel, narrow upright frame and stacked turquoise balconies inferred from the frontage sequence and two skyline views. Bay widths, entrance, top, side returns and internal levels are estimates.",
     "replaces": [
       "w844316664"
     ],
@@ -2958,7 +2978,18 @@
     "suppressedRoads": [],
     "evidenceDate": "2026-12-26",
     "sources": [
-      "https://www.openstreetmap.org/way/844316664/history/4"
+      "https://www.openstreetmap.org/way/844316664/history/4",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28758951403503336%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M08S361.jpg&oldid=1316631885",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281486519092770606%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M09S454.jpg&oldid=1304930792",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281078323431075363%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M10S413.jpg&oldid=1316637002",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281534270474621765%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M12S418.jpg&oldid=1316636358",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28792568949919136%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M14S344.jpg&oldid=1316632987",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295447882312192%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M15S428.jpg&oldid=1316634957",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281680656109301657%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M13S370.jpg&oldid=1316635712",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281295864028643959%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M16S438.jpg&oldid=1316634386",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281272066087795411%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H23M17S391.jpg&oldid=1316635277",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City_financial_district.jpg&oldid=1322651543",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_City%2C_Panama_202501125029.jpg&oldid=1315817583"
     ]
   },
   {

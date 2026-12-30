@@ -1,6 +1,6 @@
 """Build in Blender from the root with .venv-blender/bin/python -B models/casco/yoo.py."""
 from collections import Counter
-from math import radians
+from math import cos, radians, sin
 from pathlib import Path
 
 import bpy
@@ -15,12 +15,14 @@ HEIGHT = 247.0
 # sRGB finishes. Share surface properties across colour variations on export.
 FINISHES = {
     "Concrete": (.87, 0, {"Limestone":"c9c6bd", "Soffit":"858e92", "Base":"777976",
-                         "Paving":"b6b1a8", "Shadow":"353e46"}),
+                         "Paving":"b6b1a8", "Shadow":"252d34", "Stone":"898787"}),
     "Glass": (.23, .18, {"Gulf":"426678", "Sky":"6393a4", "City":"476473",
                          "Marine":"294652", "Balustrade":"6996a1", "Lobby":"264550"}),
-    "Metal": (.42, .43, {"Graphite":"3b4c59", "Aluminium":"a7b2b6", "Champagne":"a99373",
+    "Metal": (.42, .43, {"Graphite":"23333e", "Aluminium":"a7b2b6", "Champagne":"a99373",
                          "Louvre":"53636a"}),
-    "Paint": (.67, 0, {"Porcelain":"e6e6df", "Ivory":"d3d6d4", "Slate":"546a7e"}),
+    "Paint": (.67, 0, {"Porcelain":"e6e6df", "Ivory":"d3d6d4", "Slate":"546a7e",
+                       "Lagoon":"407f91", "Amber":"c6a048", "Clay":"b75539",
+                       "Foliage":"36563d", "Leaf":"57734a", "Cedar":"935c37"}),
 }
 materials = {}
 
@@ -149,77 +151,89 @@ def podium():
     base = Part(group,"Avenida Balboa footprint","Base")
     base.floor(PLAN,0,.32)
     base.finish()
-    boxes(group,"Podium plinth","Limestone",(-20.82,20.89,-45.69,43.28,.32,7.8))
-    boxes(group,"Recessed parking floors","Shadow",(-20.28,20.34,-45.28,43.18,7.8,27.52))
-    boxes(group,"Setback terrace","Paving",(-20.81,20.84,-45.75,43.86,27.52,28.47))
+    # Hold back the whole lower volume so the dark entry is a recess.
+    boxes(group,"Shaded ground and parking","Shadow",(-20.72,20.75,-45.67,38.14,.32,17.24))
+    boxes(group,"Entrance in gray stone","Stone",
+          (-20.82,-16.64,38.1,45.95,.32,13.31),(16.59,20.82,38.1,45.95,.32,13.31),
+          (-20.82,20.82,38.1,45.95,13.31,17.22))
+    boxes(group,"Mid Edge joints","Louvre",*[(-20.77,20.77,45.94,45.98,z,z+.026)
+          for z in (14.3,15.28,16.26)])
+    # This transfer gallery is above the stone lintel. It is distinct from
+    # the two-storey glass screens between the tall white columns.
+    boxes(group,"Transfer gallery","Graphite",(-20.21,20.21,-45.25,36.22,17.22,27.52))
+    boxes(group,"Mid Dark glazed bays","Marine",(-16.22,16.22,36.18,39.36,21.01,27.52))
+    boxes(group,"Setback terrace","Paving",(-20.81,20.84,-45.75,39.42,27.52,28.47))
     boxes(group,"Residential transfer floor","Soffit",(-17.8,17.8,-32,37.42,28.47,START))
     bands = Part(group,"Mid Parking spandrels","Limestone")
     louvers = Part(group,"Near Parking louvres","Louvre")
     for i in range(7):
         z = 7.8+i*2.8
-        bands.box(-20.64,20.72,-45.5,43.56,z,z+.56)
-        for k in range(3):
-            h = z+.94+.57*k
-            louvers.box(-20.44,20.44,43.17,43.42,h,h+.14)
+        bands.box(-20.84,20.86,-45.78,35.83,z,z+.46)
+        for k in range(2):
+            h = z+1.14+.69*k
             for side in (-1,1):
-                x = 20.31*side
-                louvers.box(x-.115,x+.115,-45.25,43.32,h,h+.14)
+                x = (20.76 if i<4 else 20.24)*side
+                louvers.box(x-.075,x+.075,-45.39,35.86,h,h+.148)
     bands.finish()
     louvers.finish()
-    mullions = Part(group,"Mid Parking fins","Ivory")
-    facade = Part(group,"Near Folded frontage screens","Aluminium")
-    for x in range(-20,21,4):
-        mullions.box(x-.14,x+.14,43.16,43.65,7.7,27.59)
-    for i in range(40):
-        x = i-20
-        facade.floor([(x,43.49),(x+.79,44.03),(x+.77,44.12),(x-.02,43.55)],8.1,27.56)
-    for side in (-1,1):
-        x = side*20.54
-        for i in range(15):
-            s = -44.4+6.16*i
-            mullions.box(x-.18,x+.18,s-.19,s+.19,7.56,27.52)
-    facade.finish()
-    mullions.finish()
-    boxes(group,"Mid Terrace parapets","Ivory",
-          (-20.79,20.82,43.6,43.85,28.47,29.46),(-20.79,20.82,-45.73,-45.48,28.47,29.46),
-          (-20.79,-20.55,-45.47,43.59,28.47,29.46),(20.58,20.82,-45.47,43.59,28.47,29.46))
+    white = Part(group,"Mid Tall piers above the planted edge","Porcelain")
+    for x in (-16.24,-4.55,4.55,16.24):
+        white.box(x-.43,x+.43,35.92,40.16,17.22,30.33)
+    white.box(-16.63,16.63,36.2,40.05,27.52,28.47)
+    white.finish()
+    metal = Part(group,"Near Transfer mullions","Aluminium")
+    for i in range(17):
+        x = (i-8)*1.9
+        metal.box(x-.055,x+.055,39.34,39.57,21.02,27.51)
+    metal.box(-16.28,16.28,39.33,39.6,24.23,24.32)
+    metal.finish()
     boxes(group,"Mid Rear lift enclosure","Soffit",(-5.8,5.8,-41.8,-31.64,28.47,31.22))
 
 
 def lobby():
     group = collection("02 | Bay entrance and street edge")
-    boxes(group,"Entrance curtain wall","Lobby",(-19.7,19.7,43.26,43.42,.32,7.77))
-    boxes(group,"Cantilevered entrance canopy","Graphite",(-10.7,10.7,43.39,46.08,5.36,5.70))
-    boxes(group,"Mid Soffit reveals","Champagne",(-10.64,10.64,43.38,46.01,5.25,5.37))
-    boxes(group,"Mid Entrance transom","Champagne",(-19.8,19.8,43.39,43.61,5.72,5.92))
-    piers = Part(group,"Mid Street arcade piers","Limestone")
-    frame = Part(group,"Near Lobby framing","Aluminium")
-    steps = Part(group,"Mid Approach paving","Paving")
-    for x in (-19.6,-14.7,-9.8,9.8,14.7,19.6):
-        piers.box(x-.33,x+.33,43.32,44.37,.32,7.8)
-    for i in range(-12,13):
-        x = i*1.62
-        frame.box(x-.038,x+.038,43.39,43.50,.32,7.79)
-    for i in range(8):
-        steps.box(-7.9,7.9,43.42+i*.31,43.42+(i+1)*.31,.32,.32+.18*(8-i))
-    for sign in (-1,1):
-        lo,hi = sorted((.18*sign,3.07*sign))
-        boxes(group,"Near Entry leaf "+str(sign),"City",(lo,hi,43.40,43.59,1.76,5.14))
-        frame.box(lo,hi,43.58,43.67,4.92,5.10)
-        frame.box(sign*.49-.037,sign*.49+.037,43.57,43.75,3.06,4.18)
-        for i in range(4):
-            s = 44.86
-            x = sign*(8.82+i*2.06)
-            frame.box(x-.074,x+.074,s-.074,s+.074,.32,1.14)
-    for part in (piers,frame,steps):
+    # The street sequence shows the warm piers and a layered screen. The
+    # actual door layout is hidden. Keep the drive outside the mapped plan.
+    boxes(group,"Entrance curtain wall","Lobby",(-16.58,16.59,38.09,38.33,.32,6.48))
+    boxes(group,"Mid Timber supports","Cedar",
+          *((x-.44,x+.44,40.82,41.77,.32,13.34) for x in (-12.9,-4.37,4.37,12.9)))
+    boxes(group,"Mid Louvered gallery","Graphite",(-16.65,16.63,38.04,39.96,6.46,13.33))
+    boxes(group,"Near Horizontal fins","Louvre",
+          *((-16.67,16.64,39.88,40.26,6.63+i*.38,6.73+i*.38) for i in range(18)))
+    boxes(group,"Mid Shadow line","Soffit",(-16.72,16.69,38.17,42.08,6.35,6.67))
+    boxes(group,"Near Door leaves","City",(-3.47,3.47,38.31,38.62,.33,4.96))
+    boxes(group,"Near Door mullions","Aluminium",
+          *((x-.05,x+.05,38.3,38.74,.32,6.36) for x in [i*1.71 for i in range(-9,10)]))
+    boxes(group,"Mid Drive paving","Paving",(-16.61,16.57,38.1,46.12,.319,.39))
+    boxes(group,"Mid Colored canopy frame","Graphite",(-16.47,4.78,36.2,45.87,20.74,21.15))
+    # Small panels are built in relief. Each is visible from below.
+    names = ('Lagoon','Amber','Clay','Slate')
+    for m,name in enumerate(names):
+        part = Part(group,"Mid Soffit "+name,name)
+        for i in range(11):
+            for j in range(5):
+                if (i+j*3+(i//4))%4 == m:
+                    x, s = -16.41+i*1.92,36.39+j*1.89
+                    part.box(x,x+1.82,s,s+1.79,20.59,20.76)
         part.finish()
-    openings = Part(group,"Mid Street return windows","Marine")
-    for sign in (-1,1):
-        x = -20.83 if sign<0 else 20.90
-        for i in range(9):
-            s = 38.3-i*7.95
-            openings.box(x-.043,x+.043,s-5.71,s,2.2,6.89)
-    openings.finish()
+    boxes(group,"Mid Raised garden bed","Base",(3.48,20.56,42.6,45.83,17.22,17.97))
+    boxes(group,"Green fringe","Foliage",(3.69,20.43,42.69,45.87,17.77,20.43))
+    for parity, name in enumerate(("Leaf","Foliage")):
+        part = Part(group,"Near Broken garden edge "+name,name)
+        # Offset tapered clumps break up the green ledge seen from below.
+        for i in range(parity,47,2):
+            x = 3.92+i*.35
+            y = 45.57-.14*cos(i*1.7)
+            low = 17.22-.8*sin(.77*i)-.46*cos(i*2.22)
+            top = 20.24+.56*cos(.51*i)+.43*sin(i*2.22)
+            def ring(h, width, inset):
+                return [local((x+width*cos(j*1.257+i),y+inset+.37*sin(j*1.257+i),h))
+                        for j in range(5)]
+            part.solid(ring(low,.24,.055),ring(top,.68,-.13))
+        part.finish()
+    boxes(group,"Mid Portal inner ledge","Shadow",(-16.56,16.56,38.22,45.81,13.16,13.32))
+    boxes(group,"Near Warm reveals","Champagne",
+          *((x-.055,x+.055,41.76,41.82,.47,13.31) for x in (-12.9,-4.37,4.37,12.9)))
 
 
 def shaft():

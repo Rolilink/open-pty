@@ -477,7 +477,9 @@ const avenueViews=[
   ['C3-pablo-toll','Juan Pablo II · Toll gates',-2316,-2451,88,-159,19,34],
   ['S3-azucar','Pan de Azúcar · Line 1',1276,-7850,183,118,22,59],
   ['S3-steps','Pan de Azúcar · Crossing',1256.7,-7854,21,2,1,50.9],
-  ['S3-below','Pan de Azúcar · Northbound',1282,-7861,54,-2,1,51]
+  ['S3-below','Pan de Azúcar · Northbound',1282,-7861,54,-2,1,51],
+  ['street-yoo','YOO Panamá · Desde la calle',-376.98,-672.65,35.16,27,-15],
+  ['street-yoo-detail','YOO Panamá · Pórtico',-379.14,-676.84,13.76,2,-17.25]
 ]
 const pacoraViews=[
   ['E4-pacora','Panamericana · Río Pacora',26678.3,-14565.6,176,17,29,12],
@@ -776,7 +778,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set([...avenueViews,...skylineViews].filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04

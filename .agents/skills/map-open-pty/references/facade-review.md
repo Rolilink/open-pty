@@ -186,3 +186,25 @@ the capture date before borrowing a silhouette from it.
 The 2016 scene shows the bank under construction. A later view shows the
 finished facade. Measure the depth between mullions and floor edges so a
 projecting belt cannot stand in for a missing fold.
+
+### Test the space between buildings
+
+Capture a street sequence and a bay view with both neighbors visible.
+Check the order of the podiums, service drives, trees, covered entrances
+and stacked balconies. A mapped gap may be a private recess. An access
+drive can run across a continuous podium. In this stretch the resident
+account, image sequence and OSM ways support short inset screens and
+two separate drives. Document the uncertainty before adding any infill.
+Give estimated planting its own local coordinates. Check the road width
+at every trunk and shrub and leave the through lanes clear.
+
+If a wraparound balcony is chamfered, a rectangular underside sampler
+can miss its projection. At YOO the sample found a 0.29 m feature.
+Parallel rays through the slab edge and the glass above its railing
+instead give about 2.6 m of modeled depth. Test at least two bays in
+the near and middle meshes, then look up at the soffit from below.
+
+Include the threshold, posts and planted strip in a close entrance view.
+Keep a second street angle across the lane that shows neighboring façades.
+Check that a desktop click and a phone tap hit the intended exposed wall
+after the trees are present. A tree can hide a valid test target.
