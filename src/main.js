@@ -162,8 +162,8 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
-  ['sky-centro-infante','Hospital del Niño · Desde arriba',-1235,-48,192,46,50,31],
-  ['street-centro-infante','Hospital del Niño · Desde la calle',-1235,-48,96,38,-11],
+  ['sky-centro-infante','Hospital del Niño · Obra desde arriba',-1243,-60,213,23,26,30],
+  ['street-centro-infante','Hospital del Niño · Obra desde la calle',-1226,-44,136,52,-13.5],
   ['sky-centro-outlets','Megapolis Outlets · Desde arriba',251,-705,355,28,51,17],
   ['street-centro-outlets','Megapolis Outlets · Desde la calle',251,-705,136,6,-5.5],
   ['sky-centro-financial','Tower Financial Center · Desde arriba',-427,-1169,322,-49,44,101],
@@ -479,7 +479,8 @@ const avenueViews=[
   ['S3-steps','Pan de Azúcar · Crossing',1256.7,-7854,21,2,1,50.9],
   ['S3-below','Pan de Azúcar · Northbound',1282,-7861,54,-2,1,51],
   ['street-yoo','YOO Panamá · Desde la calle',-376.98,-672.65,35.16,27,-15],
-  ['street-yoo-detail','YOO Panamá · Pórtico',-379.14,-676.84,13.76,2,-17.25]
+  ['street-yoo-detail','YOO Panamá · Pórtico',-379.14,-676.84,13.76,2,-17.25],
+  ['street-centro-infante-detail','Hospital del Niño · Vallado de obra',-1186.25,-27.38,26.9,72,-10.9]
 ]
 const pacoraViews=[
   ['E4-pacora','Panamericana · Río Pacora',26678.3,-14565.6,176,17,29,12],

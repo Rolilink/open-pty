@@ -158,6 +158,27 @@ class Harness(unittest.TestCase):
             self.assertEqual(run.call_count, 1)
             self.assertNotIn("MAPILLARY_ACCESS_TOKEN", run.call_args.kwargs["env"])
 
+    def test_failed_suite_reports_only_local_test_locations(self):
+        scripts = self.root / "scripts"
+        scripts.mkdir()
+        (scripts / "infante.test.js").touch()
+        output = io.StringIO()
+        failure = (b"test at scripts/infante.test.js:48:3\n"
+                   b"  message must stay private\n"
+                   b"  at TestContext (file:///private/scripts/infante.test.js:49:12)\n"
+                   b"  at /tmp/scripts/unknown.test.js:3:5\n")
+        with patch("map_harness.subprocess.run") as run, patch("map_harness.sys.stdout", output):
+            run.return_value.returncode = 1
+            run.return_value.stdout = failure
+            with self.assertRaises(SystemExit):
+                h.run_checks(None)
+        lines = output.getvalue().splitlines()
+        self.assertIn("scripts/infante.test.js:48", lines)
+        self.assertEqual(len(lines), 2)
+        self.assertNotIn("private", output.getvalue())
+        self.assertNotIn("unknown", output.getvalue())
+        self.assertEqual(run.call_count, 1)
+
     def test_only_exact_block_tests_and_one_full_suite_on_release(self):
         scripts = self.root / "scripts"
         scripts.mkdir()

@@ -264,6 +264,17 @@ def run_checks(block):
         suffix = f" ({int(tests[-1])} tests)" if tests else ""
         print(f"{status} {time.monotonic() - start:.2f}s {' '.join(cmd)}{suffix}", flush=True)
         if result.returncode:
+            # Limit diagnostics to the first location in each failing local
+            # test file. Never echo subprocess output, paths or payloads.
+            seen = set()
+            for file, line in re.findall(rb"scripts/([a-zA-Z0-9_-]+[.]test[.]js):([1-9][0-9]{0,5})\b", result.stdout):
+                name = file.decode("ascii")
+                if name in seen or not (ROOT / "scripts" / name).is_file():
+                    continue
+                print("scripts/" + name + ":" + line.decode("ascii"), flush=True)
+                seen.add(name)
+                if len(seen) == 5:
+                    break
             raise SystemExit("Stopped. Run the failed command directly for details.")
     guard()
 

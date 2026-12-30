@@ -3048,5 +3048,43 @@
       "https://www.openstreetmap.org/way/1355388726/history/1",
       "https://www.openstreetmap.org/way/1355388727/history/1"
     ]
+  },
+  {
+    "id": "infante",
+    "name": "Hospital del Niño · Obra de Avenida Balboa",
+    "native": "models/skyline/infante.blend",
+    "export": "models/skyline/infante.glb",
+    "generator": "models/skyline/infante.py",
+    "exportOnlyInSource": [],
+    "lat": 8.970569615102939,
+    "lon": -79.5313033910173,
+    "x": -1243,
+    "z": -63,
+    "groundM": 4.87,
+    "heightM": 53.1,
+    "heightBasis": "Model estimate",
+    "modelNote": "Marked as construction in OpenStreetMap. The 16- and 6-level sections are mapped. Narrow pale bays, a shadowed work level, upper vents and a temporary hoist follow open imagery. Upper enclosure, pitches, hoist position, height and construction stage are estimates.",
+    "replaces": [
+      "w1307997344"
+    ],
+    "coveredParts": [
+      "w1574243705",
+      "w1574243706"
+    ],
+    "foundationDepthM": 2.81,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-30",
+    "sources": [
+      "https://www.openstreetmap.org/way/1307997344/history/2",
+      "https://www.openstreetmap.org/way/1574243705/history/1",
+      "https://www.openstreetmap.org/way/1574243706/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281436051420842390%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M42S449.jpg&oldid=1316634399",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281096645612654654%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M41S436.jpg&oldid=1316635733",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281259346512186595%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M43S398.jpg&oldid=1302876549",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%284134126370157941%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M44S372.jpg&oldid=1316634173",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281503758963972676%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M46S440.jpg&oldid=1316636559",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281470863293866436%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M48S361.jpg&oldid=1316636294",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281150336163812273%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H27M50S353.jpg&oldid=1294337299"
+    ]
   }
 ]
