@@ -1,0 +1,52 @@
+{
+  "key": "calle-cincuenta-centro",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Seven quick models in the central part of Calle 50. The mapped outlines, attached parts and floor counts set the massing. Three street and district photos guide estimated façade relief and storefronts.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w383647797": {
+      "before": null,
+      "after": "f8b9e5f876fe162a09341d71f096c51b61374ff805fc525dcb364cb21d323ed4"
+    },
+    "district/w383673784": {
+      "before": null,
+      "after": "92c0df3d2c11f1305feec31b57125e499bd04e92e9abb2b2cb0448fbe5016ebb"
+    },
+    "district/w383673788": {
+      "before": null,
+      "after": "82a60f3f224e74309b15bc9bf46e0b9b04691f55b159405cd543b5e62aa3237f"
+    },
+    "district/w383673789": {
+      "before": null,
+      "after": "0ffd49ce607113e85c07a156ababa87c40ff09294cd08954c55c57b9b52ce230"
+    },
+    "district/w383673792": {
+      "before": null,
+      "after": "8235fc22f7eec0f0c912b49f08059e4b5bb553807c728f4d137fb57bd5ba3cad"
+    },
+    "district/w383673793": {
+      "before": null,
+      "after": "1a905591d8ae4bbf7bc89d3d38320a3f79d00ef59b222f1534520ac10ab233e0"
+    },
+    "district/w383679710": {
+      "before": null,
+      "after": "ea068d38435439310c8f09ffa7791e0f86ab0207abd8fd753ad42abf2ae3d07d"
+    }
+  }
+}

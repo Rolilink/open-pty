@@ -75,5 +75,19 @@
       "w384887909"
     ],
     "evidence": "evidence/streets/callecincuentaoeste.json"
+  },
+  "callecincuentacentro": {
+    "issue": 19,
+    "region": "Calle 50",
+    "sites": [
+      "w383673784",
+      "w383647797",
+      "w383673788",
+      "w383673793",
+      "w383673792",
+      "w383679710",
+      "w383673789"
+    ],
+    "evidence": "evidence/streets/callecincuentacentro.json"
   }
 }

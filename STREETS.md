@@ -181,3 +181,13 @@ The same [site](models/skyline/bahiabalboa.md) appears in the Balboa and Paitill
 The eight sites between Arti Muebles and Edificio Pacifico use the outlines and three or four levels recorded by OpenStreetMap. At Fundación Gabriel Lewis Galindo, look down from above to see the four adjoining roof heights. At P.H. Koroni 23 and the neighboring wings the roofs slope on every side. Where a wing narrows, its ridge is lower. Three roof colors follow the mapped tags.
 
 These are quick models. [Four neighborhood photographs](evidence/streets/callecincuentaoeste.json) guide the depth of the shopfronts and balcony shadows. The entrances, glazing, ridges, heights in meters and exterior finishes without tags are estimates. A matching street photo could confirm the number of bays, eaves and setbacks.
+
+## Central Calle 50
+
+[Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Madison 50](https://rolilink.github.io/open-pty/map/#C2-madison) · [Banco Pichincha Panamá](https://rolilink.github.io/open-pty/map/#street-centro-pichincha)
+
+Follow the seven commercial sites from Galería 50 past Grupo Tova to Banco Pichincha. The upper volume of Madison 50 has five floors. Its two low wings stop at the first level. Nearby, the three-storey gallery opens to a two-storey inset and the corner block steps down to a single-storey annex.
+
+These are quick models. The [Calle 50 photographs](evidence/streets/callecincuentacentro.json) show the commercial setting. They do not establish the names of the three unnamed properties. The labels for those sites describe their shapes. OpenStreetMap supplies outlines, parts and floor counts. The distances between windows, storefront materials and entrances are estimates.
+
+The upper and lower roofs share the same perimeter junctions. This prevents a thin wall from rising above the tips of Madison’s two wings. The new camera looks back at them from the opposite side of the building. At Galería 50 and the bank, adjoining taller buildings cover the shared end walls.

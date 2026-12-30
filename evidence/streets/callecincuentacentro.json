@@ -1,0 +1,90 @@
+{
+  "block": "callecincuentacentro",
+  "sites": [
+    "w383673784",
+    "w383647797",
+    "w383673788",
+    "w383673793",
+    "w383673792",
+    "w383679710",
+    "w383673789"
+  ],
+  "context": "These photographs show street and architectural context around Calle 50. The sites, parts, roof tags and levels come from OSM. Doors, glazing, curb heights and balcony details are illustrative.",
+  "photos": [
+    {
+      "title": "File:The Corkscrew Tower, Panama City - panoramio.jpg",
+      "creator": "James Castle",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AThe_Corkscrew_Tower%2C_Panama_City_-_panoramio.jpg&oldid=1219226447",
+      "date": "2016-12-28",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "f2774738aa42ff2bbdacb05e7a662630b999ff1e",
+      "sha256": "737433f99c5cb179519c0bf684399d88a6d86f8d2ca2c121a24eb58afab6749b",
+      "fileVersion": "2016-12-28T23:20:26Z",
+      "authority": "The Commons file includes a completed Panoramio review for this creator under the listed license.",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "File:The Corkscrew Tower, Panama City - panoramio.jpg by James Castle via Wikimedia Commons, CC-BY-SA-3.0. https://commons.wikimedia.org/w/index.php?title=File%3AThe_Corkscrew_Tower%2C_Panama_City_-_panoramio.jpg&oldid=1219226447",
+      "modifications": "Corridor context only. The stepped low base and tall skyline show the contrast in scale at street level on Calle 50. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Retain credits, license and changes. Adaptations of the photograph require compatible share-alike terms.",
+      "verified": true,
+      "appliesTo": [
+        "w383673784",
+        "w383647797",
+        "w383673788",
+        "w383673793",
+        "w383673792",
+        "w383679710",
+        "w383673789"
+      ]
+    },
+    {
+      "title": "File:Protestas en Panama 2023 Celebracion.jpg",
+      "creator": "AnyGang",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AProtestas_en_Panama_2023_Celebracion.jpg&oldid=1003113446",
+      "date": "2023-11-29",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "ef660c796369d20b23b673860046e981d829c393",
+      "sha256": "eb9a2fb4d1f8d1b1d3d2c45ad0c45f79dca1da8dceb31ce085b88790c1b6631f",
+      "fileVersion": "2023-11-29T02:27:02Z",
+      "authority": "The photographer identifies this as their own work and grants the listed terms on Commons.",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "File:Protestas en Panama 2023 Celebracion.jpg by AnyGang via Wikimedia Commons, CC0-1.0. https://commons.wikimedia.org/w/index.php?title=File%3AProtestas_en_Panama_2023_Celebracion.jpg&oldid=1003113446",
+      "modifications": "Street context only. The image shows the contrast between neighboring low shop rows and taller offices. Signs and crowds are omitted. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "Public domain dedication.",
+      "verified": true,
+      "appliesTo": [
+        "w383673784",
+        "w383647797",
+        "w383673788",
+        "w383673793",
+        "w383673792",
+        "w383679710",
+        "w383673789"
+      ]
+    },
+    {
+      "title": "File:Hotel Riu Plaza Panamá.jpg",
+      "creator": "Christian Córdova",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AHotel_Riu_Plaza_Panam%C3%A1.jpg&oldid=1303002076",
+      "date": "2025-07-11",
+      "dateBasis": "Registered Commons file upload, not the survey date.",
+      "sha1": "d15b29b843925dd5db51212196ad2a19108340f2",
+      "sha256": "f8f069c7510ffa09e996b9c27e9117bb7023b93fb9f23b3e95e1f1010a06e933",
+      "fileVersion": "2025-07-11T21:50:05Z",
+      "authority": "Commons records a passed license review of this Flickr import.",
+      "license": "CC-BY-2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "attribution": "File:Hotel Riu Plaza Panamá.jpg by Christian Córdova via Wikimedia Commons, CC-BY-2.0. https://commons.wikimedia.org/w/index.php?title=File%3AHotel_Riu_Plaza_Panam%C3%A1.jpg&oldid=1303002076",
+      "modifications": "Nearby office context. Reflective glazing, vertical fins and a recessed drop-off inform the estimated depth of commercial bays. No entrance is copied. Visual observations only. The mesh contains no photo, texture or lettering.",
+      "shareAlike": "No share-alike term. Retain the credit, terms link and changes.",
+      "verified": true,
+      "appliesTo": [
+        "w383647797",
+        "w383673793",
+        "w383679710",
+        "w383673789"
+      ]
+    }
+  ]
+}

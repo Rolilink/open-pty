@@ -16,6 +16,13 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w383673784':('canopy',3.85,0xe1ccaa,[(-562,-999)]),
+    'w383647797':('pier',4.22,0xe9e4d8,[(-434,-982),(-449,-971),(-466,-1031),(-482,-1048),(-442,-997),(-451,-1004)]),
+    'w383673788':('shopband',3.73,0xc4cecc,[(-380,-1163),(-399,-1152)]),
+    'w383673793':('cornice',3.38,0xe8d5bc,[(-399,-1095),(-358,-1120),(-348,-1104),(-393,-1086),(-369,-1091)]),
+    'w383673792':('ribbon',3.24,0xe5dbca,[(-364,-1172),(-388,-1182)]),
+    'w383679710':('gallery',3.14,0xc9dce3,[(-355,-1123),(-345,-1131),(-335,-1136),(-348,-1112),(-340,-1115),(-336,-1108),(-327,-1125),(-333,-1119),(-329,-1113)]),
+    'w383673789':('bank',4.35,0xe1dac9,[(-295,-1212),(-343,-1192)]),
     'w383638699':('shopband',4.52,0xe3dacb,[(-1262,-894),(-1228,-884)]),
     'w383638704':('gallery',3.78,0xefe3cc,[(-1167,-913),(-1169,-922)]),
     'w1315717693':('pier',3.36,0xdae0df,[(-1183,-881),(-1158,-886),(-1166,-875),(-1161,-852)]),
@@ -117,7 +124,8 @@ class Row:
         pattern={'cornice':(.86,1.28,.86),'gallery':(1.08,.92),
                  'pier':(1.16,.84),'warehouse':(1.24,.92,.92,.92),
                  'porch':(.84,1.09,1.14,1.09,.84),'canopy':(.91,.91,1.18),
-                 'transom':(1.22,.89,.89),'stack':(.87,1.13)}.get(style,(1.,))
+                 'transom':(1.22,.89,.89),'stack':(.87,1.13),
+                 'bank':(.78,1.44,.78)}.get(style,(1.,))
         widths=[pattern[i%len(pattern)] for i in range(bays)]
         scale=(right-left)/sum(widths)
         shade=style in ('transom','cornice') or n==0
@@ -149,8 +157,16 @@ class Row:
                     self.sill(x+.301,y-.301,lo-.207,lo+.047,depth*.48,depth+.03,STONE)
                     self.sill(x+.279,y-.279,lo+.054,lo+.112,depth*.473,depth-.008,EDGE)
             pier=.135 if residential else .172
-            if style in ('pier','warehouse'):
+            if style in ('pier','warehouse','bank'):
                 pier=.265
+            if style=='bank':
+                # Pair slim vertical fins on the deeper commercial bays.
+                if n==0:
+                    for t in ([x+.046,y-.18] if not k else [y-.18]):
+                        self.sill(t,t+.134,self.base,self.h-.026,.056,depth*.44,EDGE)
+                if not entrance:
+                    self.sill(x+.28,y-.28,q-.135,q+.094,.24,depth-.026,METAL)
+                    self.sill(center-.074,center+.074,q,hi-.24,.34,depth-.085,EDGE)
             if not entrance and style in ('cornice','transom','gable'):
                 pier=space*(.144 if style=='gable' else .103)
             inside=depth*.23 if entrance else depth*(.27 if style in ('pier','warehouse','stack') else .48)
@@ -163,9 +179,8 @@ class Row:
             if (opening and k==bays//2 and depth>.72 and space>2.2
                     and (style=='shopband' or self.m.ref in
                          ('w383639826','w383639824','w384887909') or
-                         self.m.row['district'].startswith(('callecincuentacentro',
-                             'callecincuentafrontenac','callecincuentaeste',
-                             'paitillapunta','oceanveintisiete')))):
+                         self.m.row['district'] not in
+                         ('santaanacentral','santaanaeste','callecincuentaoeste'))):
                 # A deep framed lobby and a projecting hood distinguish
                 # the door from tinted shop windows on the same frontage.
                 for t in (x+pier+.05,y-pier-.05):
@@ -470,6 +485,69 @@ def costa_sur(groups):
     high_walls[:]=[[*g,*c,0,hh],[*c,*d,0,hh],[*d,*f,0,hh],[*f,*g,lh,hh]]
 
 
+# Rounded OSM boundaries can contain millimetre-wide pieces of the high
+# roof wrapping around the low wings. In a street view these show up as
+# isolated full-height walls. Keep the parent fixed and join the lower
+# roofs to the *same* nodes on the perimeter before rebuilding the core.
+JOINED = {'w383679710','w383673792','w383673793'}
+
+
+def join_annexes(groups,outline):
+    perimeter=Polygon(outline[0])
+    assert perimeter.is_valid and len(outline)==1
+    low,main=groups[:-1],groups[-1]
+    edge=list(perimeter.exterior.coords)
+    sides=[LineString((u,v)) for u,v in zip(edge,edge[1:])]
+    joints=[{} for _ in sides]
+    portions=[]
+    for key,h,_,_,caps,_ in low:
+        assert h < main[1] and len(caps)==len(caps[0])==1
+        # Remove a tiny reversal on a straight run without eroding a corner.
+        p=Polygon(caps[0][0])
+        nodes=[]
+        for v in list(p.exterior.coords)[:-1]:
+            near={j for j,s in enumerate(sides) if s.distance(Point(v))<.025}
+            nodes.append((v,near))
+        points=[]
+        for i,(v,near) in enumerate(nodes):
+            if near & nodes[i-1][1] & nodes[(i+1)%len(nodes)][1]:
+                continue
+            if near:
+                j=min(near)
+                t=sides[j].project(Point(v))
+                if t<.025:
+                    v=edge[j]
+                elif t>sides[j].length-.025:
+                    v=edge[j+1]
+                else:
+                    v=sides[j].interpolate(t).coords[0]
+                    joints[j][t]=v
+            points.append(v)
+        poly=Polygon(points)
+        assert poly.is_valid and abs(poly.area-p.area)<.5
+        portions.append((poly,h))
+    outer=[]
+    for v,extra in zip(edge,joints):
+        outer.append(v)
+        outer.extend(extra[k] for k in sorted(extra))
+    core=Polygon(outer)
+    for poly,_ in portions:
+        core=core.difference(poly)
+    assert core.geom_type=='Polygon' and not core.interiors
+    assert abs(core.area+sum(p.area for p,_ in portions)-perimeter.area)<.001
+    portions.append((core,main[1]))
+    for (_,_,_,_,caps,walls),(poly,h) in zip(groups,portions):
+        pts=list(orient(poly,sign=1).exterior.coords)
+        caps[:]=[[pts[:-1]]]
+        walls.clear()
+        for a,b in zip(pts,pts[1:]):
+            mid=LineString((a,b)).interpolate(.5,normalized=True)
+            base=max((s for q,s in portions if q is not poly and
+                      q.boundary.distance(mid)<.001),default=0)
+            if h>base:
+                walls.append([*a,*b,base,h])
+
+
 def wing_profile(ref,key,a,b,length,style,bay):
     if ref=='w1050667713':
         if key=='w1328051320':
@@ -501,6 +579,8 @@ def street_row(m):
                ('cornice','stack','canopy','pier') else 0x638288,0xbbafa0,
                0xe6dece,low]
     groups,method=surfaces(m.ref,m.row)
+    if m.ref in JOINED:
+        join_annexes(groups,m.row['outline'])
     if m.ref=='w385158350':
         costa_sur(groups)
     if m.ref=='r18226470':
@@ -518,6 +598,8 @@ def street_row(m):
                 gable.cap(p)
             elif hip:
                 hip.cap(p)
+            elif m.ref in JOINED and h<groups[-1][1]:
+                m.roof(p,h,LOW)
             elif key=='w1360499187':
                 m.roof(p,h,LOW)
             elif key=='w1435681916':
@@ -529,7 +611,13 @@ def street_row(m):
                 gable.close((a,b),(c,d))
             # This edge list is already split at adjacent parts. Skip
             # tiny fragments and leave party walls uninterrupted.
-            if (round(a),round(b)) in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
+            start=round(a),round(b)
+            if (m.ref,start) in (('w383673789',(-314,-1242)),
+                                 ('w383673784',(-532,-1006))):
+                # These returns share a wall with a taller neighbor.
+                Builder.wall(m,a,b,c,d,lo,top,PLASTER)
+                continue
+            if start in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
                 # Textura abuts the first three floors of its taller neighbor.
                 # The ribbon of glazing starts above that roof.
                 if m.ref=='w1049492516' and (round(a),round(b))==(-2251,1353):
