@@ -3732,5 +3732,39 @@
       "https://www.mapillary.com/app/?pKey=936192364898671",
       "https://www.mapillary.com/app/?pKey=702813541835475"
     ]
+  },
+  {
+    "id": "goldentower",
+    "name": "Hotel Las Américas Golden Tower Panamá",
+    "native": "models/skyline/goldentower.blend",
+    "export": "models/skyline/goldentower.glb",
+    "generator": "models/skyline/goldentower.py",
+    "exportOnlyInSource": [],
+    "lat": 8.977811864268858,
+    "lon": -79.516953631544,
+    "x": 335,
+    "z": -864,
+    "groundM": 6.88,
+    "heightM": 99.5,
+    "heightBasis": "Model estimate",
+    "modelNote": "The hotel use and outline come from OSM. The entrance sign identifies Golden Tower. The 27 tiers and 99.5 m to the fin are estimates, as are the rear elevation, roof, lobby, screen depth and glazed slots. No billboard artwork.",
+    "replaces": [
+      "w385314605"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 0.32,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/385314605/history/4",
+      "https://www.mapillary.com/app/?pKey=433963759520259",
+      "https://www.mapillary.com/app/?pKey=1947286212400094",
+      "https://www.mapillary.com/app/?pKey=989544602699153",
+      "https://www.mapillary.com/app/?pKey=988026046162688",
+      "https://www.mapillary.com/app/?pKey=772419421362602",
+      "https://www.mapillary.com/app/?pKey=1419136018771025",
+      "https://www.mapillary.com/app/?pKey=1641188403346259",
+      "https://www.mapillary.com/app/?pKey=800129138501016"
+    ]
   }
 ]

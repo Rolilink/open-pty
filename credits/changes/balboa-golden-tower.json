@@ -1,0 +1,30 @@
+{
+  "key": "balboa-golden-tower",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Curved hotel envelope with a sloped bronze seam, deep window slots, free-standing piers and a glazed canopy. Eight Mapillary views. The height, 27 modeled tiers, far walls and roof profile are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Independent photo comparison of the bronze façade, base and roofline"
+    }
+  ],
+  "changes": {
+    "scene/goldentower": {
+      "before": null,
+      "after": "b17eb3917b273b91a289c3a99073f39b212bd9ae7f3b716c42c22acfb493ab04"
+    }
+  }
+}

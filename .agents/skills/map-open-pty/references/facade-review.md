@@ -360,3 +360,9 @@ Compare the thickness of bright slab edges, dark panels and metal bands from acr
 Check the [Decapolis example](../../../../models/skyline/decapolis.md). A panorama directly over a hotel can come from inside a garage. Compare the same approach from two outdoor camera positions. Look for the wall behind the glass, the gap between a service spine and a shorter corner bay, the roof edge and the width of the bridge braces. Model a curved louvered frontage only when several views support the return. Mark uncertain ownership and planting separately.
 
 Check whether a mapped building is a crossing. Preserve the OSM parent ID and replace the solid ground extrusion. Probe the underside at several points, verify the open drive and trace the landing into the next detailed mesh at all three distances. Select the street camera from actual pavement and check for a viaduct overhead.
+
+## Curved walls with a diagonal edge
+
+On [Golden Tower](../../../../models/skyline/goldentower.md), the dark panel wraps farther around the rounded nose at the top than at the base. Compare a low approach with a wide view. Trace the line at multiple heights and end each slit against its own jamb. A straight color stripe on the glass loses the shadow. Give the skin a real underside above the lobby columns. Check the canopy from below.
+
+Build a continuous strip where courses meet to avoid coincident caps. Probe a bright band and the slot below it at several positions around the corner on all three meshes. For a street view near a viaduct, check both the crown and the entrance in the production frame.
