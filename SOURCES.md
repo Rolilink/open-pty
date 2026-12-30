@@ -1232,3 +1232,16 @@ and share derivative databases or qualifying changes under ODbL.
 Original model details, code and tests contributed by Rolilink use
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 Terrain and imagery retain their existing terms.
+
+## Centro · checkpoint 49
+
+The [coverage report](CENTRO.md) and [version ledger](models/centro.json)
+cover 18 on-demand tiles generated in Blender from the pinned 26 December
+2026 Panama extract. Map data © OpenStreetMap contributors under
+[ODbL 1.0](https://www.openstreetmap.org/copyright). The inventory records
+the exact extract digest, boundary IDs, feature versions, part ownership
+and assumptions. Retain attribution and share public database adaptations
+or qualifying changes under ODbL. No external photographs, textures or
+held model files were used in this layer. The adjusted [Copernicus grid](TERRAIN.md)
+supplies the foundation samples. Original code and design details by
+Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

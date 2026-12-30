@@ -14,7 +14,7 @@ function walls(geometry) {
   const uv=new Float32Array(position.count*2)
   for(let i=0;i<position.count;i++) {
     const course=baseY.itemSize===2?baseY.getY(i):0
-    uv[2*i]=Math.abs(normal.getY(i))<.5 ? .75 : .25
+    uv[2*i]=course>=0 && Math.abs(normal.getY(i))<.5 ? .75 : .25
     uv[2*i+1]=course>0 ? course-1 : (position.getY(i)-baseY.getX(i))/3.2
   }
   geometry.setAttribute('uv',new T.BufferAttribute(uv,2))
