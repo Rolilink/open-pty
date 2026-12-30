@@ -15,10 +15,13 @@ Run `npm run zones` and review the generated Markdown diff. The generator checks
 Use Node 24, Chrome, FFmpeg and ffprobe. Run commands from the repository root after `npm ci`. These commands stay local.
 
 ```sh
+node scripts/balboa_cover.mjs
 node scripts/gallery.mjs posters
 node scripts/gallery.mjs tours
 node scripts/gallery.mjs draft
 ```
+
+The cover script renders a clean 2550 × 1010 view from the bay. Keep the attribution with the image in the README. The film has its own player and poster on Pages.
 
 For one zone, append its slug to `posters` and `tours`, for example `node scripts/gallery.mjs tours panama-centro`. Check each view visually. Reject blocked sightlines, unloaded details, duplicate buildings or an incorrect address. Verify the start and end frames as well as the middle. The cameras operate on the 3D scene directly.
 

@@ -50,7 +50,7 @@ put('map/index.html',read('dist/index.html').replace('</body>',
 
 const source=process.env.PTY_MEDIA_DIR||'.cache/share/media'
 assert(!lstatSync(source).isSymbolicLink())
-const files=['open-pty.mp4','film-cover.jpg']
+const files=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg']
 const views=zones.flatMap(z=>z.places.filter(p=>p.preview))
 for(const z of zones){
   if(!z.details.length)continue
@@ -72,7 +72,7 @@ for(const file of files){
     assert.equal(+streams[0].nb_frames,seconds*24)
     assert.equal(streams.length,launch?2:1)
     if(launch)assert(streams[1].codec_name==='aac'&&Math.abs(+streams[1].duration-seconds)<.05)
-  }else if(file!=='film-cover.jpg'){
+  }else if(/^[A-Z][1-4]\.jpg$/.test(file)){
     execFileSync('ffmpeg',['-nostdin','-loglevel','error','-i',input,'-vf','scale=304:-2','-q:v','4','-frames:v','1',tmp+'/mini/'+file])
   }
 }

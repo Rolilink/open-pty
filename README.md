@@ -4,9 +4,9 @@ Explore Panama City in 3D, from the waterfront towers to the streets of Casco An
 
 [**Explore in 3D**](https://rolilink.github.io/open-pty/map/#sky-balboa) · [**Watch the 36-second film**](https://rolilink.github.io/open-pty/#film) · [**Choose a neighborhood**](zones/)
 
-[![Play the Open PTY launch film. The high-rises of Avenida Balboa seen from the bay.](https://rolilink.github.io/open-pty/media/film-cover.jpg)](https://rolilink.github.io/open-pty/#film)
+[![Avenida Balboa skyline and the curve of the Cinta Costera seen from the bay in Open PTY](https://rolilink.github.io/open-pty/media/balboa-skyline.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 
-[Watch or download the HD video](https://rolilink.github.io/open-pty/media/open-pty.mp4) · [Music and transcript](zones/FILM.md)
+*Avenida Balboa from Panamá Bay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain and credits](TERRAIN.md#credits).*
 
 ## Explore the six zones
 
@@ -31,9 +31,11 @@ Start with the [contributor guide](CONTRIBUTING.md). A first evidence check need
 
 ## Run locally
 
-Use Node.js 24 and a browser with WebGL 2. The map data ships with the project.
+Use Node.js 24 and a browser with WebGL 2. A single-branch clone skips the published site and video history.
 
 ```sh
+git clone --single-branch --branch main https://github.com/Rolilink/open-pty.git
+cd open-pty
 npm ci
 npm run dev -- --port 5178 --strictPort
 ```

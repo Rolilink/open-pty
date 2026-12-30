@@ -47,7 +47,7 @@ test('All local links from the contributor pages resolve inside the checkout',()
 })
 
 test('The front page uses only published film and image paths',()=>{
-  const media=['open-pty.mp4','film-cover.jpg']
+  const media=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg']
   for(const z of zones){
     if(z.details.length)media.push(z.slug+'.mp4')
     for(const p of z.places.filter(p=>p.preview))media.push(p.id+'.jpg')
@@ -58,5 +58,8 @@ test('The front page uses only published film and image paths',()=>{
     assert(!/\.ts\.net|\/Users\/|\.cache\/|\.token\b/.test(doc),file)
     for(const [,name]of doc.matchAll(/github\.io\/open-pty\/media\/([^)]+)/g))assert(media.includes(name),file+' '+name)
   }
-  assert(read('README.md').includes('/open-pty/#film'))
+  const home=read('README.md')
+  assert(home.includes('/open-pty/#film'))
+  assert(home.includes('/media/balboa-skyline.jpg'))
+  assert(!home.includes('film-cover.jpg'))
 })
