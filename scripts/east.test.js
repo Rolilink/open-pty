@@ -21,6 +21,21 @@ const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2'||kind
 const sites=nativeSites()
 const park=read('models/skyline/cinta.plan.json')
 const strip=new Set(park.areas.map(m=>m.id))
+// The two harbors have their own static water datum. Keep their depth
+// exceptions local to the dock, the stone arms and the working quay.
+function harborVertex(id,{x,y,z}) {
+  if(id==='clubdeyates')
+    return x>=-929.56 && x<=-508.84 && z>=-309.16 && z<=4.56 &&
+      y>=-1.891 && y<=6.82 && y>=ground(x,z)-2.46
+  if(id!=='puertofiscal') return false
+  if(x<-1850) {
+    const h=y-ground(x,z)
+    return x>=-1964.76 && x<=-1906.59 && z>=1160.48 && z<=1244.52 &&
+      h>=-.60 && h<=14.13
+  }
+  return x>=-1817.12 && x<=-1407.77 && z>=1164.43 && z<=1402.10 &&
+    y>=-1.936 && y<=9.63 && y>=ground(x,z)-2.72
+}
 // Outside the clipped land mesh the raw DEM still returns a land height.
 // Allow only the protective apron on w834011716 to run down to the sea.
 // Its lower edge must stop within 18 cm below the water plane at -1.4 m.
@@ -94,6 +109,10 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
       assert.ok(obj.geometry.index && obj.geometry.attributes.color)
       for(let j=0;j<p.count;j++) {
         const v=new T.Vector3().fromBufferAttribute(p,j).applyMatrix4(obj.matrixWorld)
+        if(m.id==='clubdeyates'||m.id==='puertofiscal') {
+          assert.ok(m.terrainFollowing && harborVertex(m.id,v),m.id+' '+v.toArray())
+          continue
+        }
         if(m.terrainFollowing) {
           // This asset has a local origin below a sloped park. Footings may
           // enter soil. Individual contact and headroom checks use the GLB.

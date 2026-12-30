@@ -62,7 +62,10 @@ test('Marañón has one owner per building across the two adjacent blocks',()=>{
     assert.deepEqual(m.suppressedRoads,[])
   }
   assert.equal(seen.size,12)
-  assert.ok(drawn.has('w146827049'),'retain the neighbouring fish market')
+  const market='w146827049'
+  assert.deepEqual(all.filter(s=>s.replaces.includes(market)).map(s=>s.id),['puertofiscal'],
+    'retain the neighbouring fish market as a single Blender building')
+  assert.ok(!seen.has(market) && !drawn.has(market),'no second market under the arcade')
   const bay=plan.bayview
   for(const ref of [bay.parent,'w1310777929','w1310777930','w1310777931'])
     assert.equal(bay.footprints[ref].t['building:levels'],'24')

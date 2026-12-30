@@ -234,3 +234,17 @@ old hospital still selects its own footprint.
 - Check the street camera against adjacent roofs and elevated lanes. Show
   the actual turn in an oblique overview if a neighboring property blocks
   a pedestrian view. Keep signs and displays on their own parcels.
+
+### Working harbors and waterfront markets
+
+- Show a boat broadside and bow-on at water level. Check the freeboard,
+  cabin glass, rail thickness and spacing against more than one photo.
+  Vary the hull sections, roof steps and fittings within measured clearances.
+- Check an open pier from underneath. Look for gaps between its piles,
+  diagonal braces, a gap under the canopy and a credible flight to the water.
+  Bound the static tide separately from the land surface. Label invented
+  traffic and moorings as illustrative, including in the contributor map.
+- For a market with conflicting roof evidence, compare the end wall, an
+  interior ridge and the side silhouette. Preserve the mapped level count,
+  document the discrepancy and show the entrance from an unobstructed
+  pedestrian angle. Keep the full height of the ground floor in frame.
