@@ -1,4 +1,5 @@
 import {channel} from './north.js'
+import {centroTile} from './centro.js'
 import {stairsByTile} from './hills.js'
 import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
@@ -161,6 +162,20 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
+  ['sky-centro-infante','Hospital del Niño · Desde arriba',-1235,-48,192,46,50,31],
+  ['street-centro-infante','Hospital del Niño · Desde la calle',-1235,-48,96,38,-11],
+  ['sky-centro-outlets','Megapolis Outlets · Desde arriba',251,-705,355,28,51,17],
+  ['street-centro-outlets','Megapolis Outlets · Desde la calle',251,-705,136,6,-5.5],
+  ['sky-centro-financial','Tower Financial Center · Desde arriba',-427,-1169,322,-49,44,101],
+  ['street-centro-financial','Tower Financial Center · Desde la calle',-427,-1169,68,24,-19],
+  ['sky-centro-skypoint','P.H. Sky Point Towers · Desde arriba',169,-6274,265,-25,46,120],
+  ['street-centro-skypoint','P.H. Sky Point Towers · Desde la calle',169,-6274,86,65,-16],
+  ['sky-centro-regent','P.H. The Regent · Desde arriba',4676,-4439,324,26,40,84],
+  ['street-centro-regent','P.H. The Regent · Desde la calle',4676,-4439,108,18,-17],
+  ['sky-centro-marriott','JW Marriott Panama · Desde arriba',1431,-609,545,63,32,141],
+  ['sky-centro-fenacota','Fenacota · Desde arriba',-1506,-2128,112,100,55,32],
+  ['sky-centro-roque','P.H. San Roque · Desde arriba',1052,-4044,227,26,49,85],
+  ['sky-centro-milenio','P.H. Millennials Torre 100 · Desde arriba',3657,-6194,256,39,50,83],
   ['sky-balboa','Avenida Balboa · YOO',-385,-716,448,-10,9,131],
   ['street-balboa','Balboa · frontage',-385,-716,110,38,-8],
   ['sky-calle50','Calle 50 · Obarrio',364,-1556,370,110,21,92],
@@ -627,7 +642,8 @@ function updateTiles() {
     const key=t.x+'_'+t.z
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
     const wood=folder ? fetch('/'+folder+'/'+t.file).then(r=>r.json()) : null
-    Promise.all([load(t.file),wood]).then(([data,trees])=>{
+    Promise.all([load(t.file),wood,centroTile(key,resource)]).then(([data,trees,centro])=>{
+      if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return
       data.lakeOutlet=key==='-5_-2'
       data.channel=streams[key]
@@ -761,8 +777,8 @@ canvas.addEventListener('pointermove',event=>{
 })
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca)$/.test(id.replace(/-detail$/,''))
-const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
-const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
+const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
+const pavementViews=new Set([...avenueViews,...skylineViews].filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
@@ -833,6 +849,7 @@ function inspect(id,immediate=true) {
     deckY=139
     move(x,z,514,rad(b),rad(9),immediate)
   }
+  else if(id.startsWith('street-centro-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(balboaStreet(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(id.startsWith('street-cinta-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:59)
@@ -1149,7 +1166,15 @@ canvas.addEventListener('click',e=>{
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
   const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
   if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
+  if(b.centro){
+    lines.push('Generated Blender mesh · estimated finishes')
+    if(b.parent==='w1340639853')lines.push('Outline reports 18 levels. Highest mapped section reports 15.')
+    if(b.parent==='r18586318')lines.push('Outline reports 11 levels. Highest mapped section reports 9.')
+    if(b.ref==='w1317288342')lines.push('Tower count inferred from the ten-level parent.')
+    if(b.parent==='w1307997344')lines.push('Marked as construction in OpenStreetMap.')
+    if(['w1431075076','w1353225819'].includes(b.ref))lines.push('Partial overlap · parent assignment estimated')
+  }
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
-  const name=tour.find(([id])=>refs.includes(id))?.[1]
+  const name=b.name||tour.find(([id])=>refs.includes(id))?.[1]
   details((name?name+' · ':'')+b.h+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)))
 })

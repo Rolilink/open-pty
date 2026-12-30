@@ -29,6 +29,11 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**[Panamá Centro · six floors and up](CENTRO.md)** covers 964 sites with
+mapped counts and eight additional tall buildings with height tags.
+The map streams 912 generated Blender meshes alongside 60 individual scenes.
+Try `/#sky-centro-financial` and `/#street-centro-outlets`.
+
 **Eastern Avenida Balboa** adds [twelve waterfront buildings](AVENIDAS.md#eastern-avenida-balboa--checkpoint-48).
 Try `/#street-meridien` for arched windows, `/#C1-waters` for the 69
 levels of Waters on the Bay and `/#C1-bicsa68` for the office skyline.

@@ -22,6 +22,10 @@ function publicFiles() {
     for(const file of globSync('*.json',{cwd:'public/'+dir}))if(/^-?\d+_-?\d+\.json$/.test(file))add(dir+'/'+file)
   for(const t of json('public/city/manifest.json').tiles)
     if(!raw.has('city/'+t.file))throw Error('Missing map tile '+t.file)
+  for(const key of Object.keys(json('models/centro.json').tiles)){
+    if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown Centro tile '+key)
+    add('centro/'+key+'.json')
+  }
   raw.set('THREE-LICENSE.txt','node_modules/three/LICENSE')
   return raw
 }

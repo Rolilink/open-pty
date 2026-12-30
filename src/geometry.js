@@ -1,4 +1,5 @@
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
+import {addCentro} from './centro.js'
 import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
@@ -15,6 +16,7 @@ class Batch {
   records = []
   bases = []
   courses = []
+  plain = []
   tint(hex) { this.rgb = new T.Color(hex).toArray() }
   triangle(a,b,c) {
     this.position.push(...a,...b,...c)
@@ -69,7 +71,7 @@ class Batch {
     geometry.setAttribute('color',new T.Float32BufferAttribute(this.color,3))
     // Only tiles with measured storeys need the second component. WebGL
     // supplies zero for the missing y of a scalar vertex attribute.
-    if (this.courses.length) {
+    if (this.courses.length || this.plain.length) {
       const data=new Float32Array(this.bases.length*2)
       this.bases.forEach((y,i)=>{data[2*i]=y})
       for(const [start,base,top,first,last] of this.courses) {
@@ -78,6 +80,8 @@ class Batch {
           data[2*i+1]=1+first+t*(last-first)
         }
       }
+      for(const [start,count] of this.plain)
+        for(let i=start;i<start+count;i++)data[2*i+1]=-1
       geometry.setAttribute('baseY',new T.BufferAttribute(data,2))
     } else if (this.bases.length) geometry.setAttribute('baseY',new T.Float32BufferAttribute(this.bases,1))
     geometry.computeVertexNormals()
@@ -103,7 +107,7 @@ facade.onBeforeCompile = shader => {
     '#include <begin_vertex>\nlocal=position;local.y-=baseY.x;course=baseY.y;wall=1.-abs(normal.y);')
   shader.fragmentShader = varyings+shader.fragmentShader.replace('#include <color_fragment>',`
     #include <color_fragment>
-    if(wall>0.5) {
+    if(wall>0.5 && course>=0.) {
       float floorY = course>0. ? course-1. : local.y/3.2;
       float high = course>0. ? smoothstep(0.,.75,floorY) : smoothstep(4.,18.,local.y);
       float bands = smoothstep(.14,.2,fract(floorY))*(1.-smoothstep(.83,.9,fract(floorY)));
@@ -309,6 +313,10 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
   }
   for (const [ref,h,source,rings] of data.buildings) {
     if (replaced.has(ref)) continue
+    if(data.centro?.[ref]) {
+      addCentro(blocks,ref,data.centro[ref])
+      continue
+    }
     if(platformIds.has(ref)) {
       const height=platform(blocks,rings,elevation,h,source,clear,data.offTrack)
       while(blocks.bases.length<blocks.position.length/3) blocks.bases.push(0)
