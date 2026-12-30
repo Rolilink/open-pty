@@ -11,6 +11,13 @@ revision, licence, credit, modifications and any share-alike obligations.
 Identify your own additions, rights holder, open licence, version and terms link.
 Separate measured or tagged values from estimates and remaining gaps. -->
 
+## Contributor map
+
+<!-- For mapped changes, link the feature and credits/changes entry. Include
+the public contributor, level of detail, each agent's model, role, scope and
+open-weight status. Check the credited reference photo links. Include the
+output of npm run credits. For other PRs say which assets were unchanged. -->
+
 ## Checks
 
 <!-- List commands, results, skipped checks, devices and emulation.

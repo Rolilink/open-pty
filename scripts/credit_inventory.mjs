@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: CC0-1.0
+// Inventory the actual shipped files, never local worker logs or user settings.
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {existsSync,readFileSync} from 'node:fs'
+
+export const read=file=>JSON.parse(readFileSync(file))
+export const hash=parts=>{
+  const dig=createHash('sha256')
+  for(const item of parts){
+    const value=Buffer.isBuffer(item)?item:Buffer.from(JSON.stringify(item))
+    dig.update(String(value.length)+':').update(value)
+  }
+  return dig.digest('hex')
+}
+
+export function inventory(){
+  const items=new Map(),held=read('models/held.json')
+  function add(key,item,parts){
+    assert(!items.has(key),key)
+    items.set(key,{...item,digest:hash(parts)})
+  }
+  const tiles=read('public/city/manifest.json')
+  assert.equal(tiles.size,2000)
+  for(const {x,z,file,counts} of tiles.tiles){
+    const key=x+'_'+z,source='public/city/'+file
+    assert.equal(file,key+'.json')
+    add('tile/'+key,{kind:'tile',name:'Survey tile '+key,source,x:(x+.5)*2000,z:(z+.5)*2000,
+      counts,detail:'quick'},[readFileSync(source),counts])
+  }
+  for(const layer of ['centro','streets']){
+    if(!existsSync('models/'+layer+'.json'))continue
+    const ledger=read('models/'+layer+'.json')
+    for(const tile of Object.keys(ledger.tiles)){
+      const source='public/'+layer+'/'+tile+'.json'
+      for(const [id,mesh] of Object.entries(read(source))){
+        const meta=ledger.sites[id], [x,z]=mesh.center
+        assert.equal(meta.tile,tile)
+        assert(!meta.model)
+        const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:null
+        const evidence=register?read(register):null
+        add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
+          district:meta.district,detail:'quick',register,levels:meta.levels},
+          [ledger.pin,meta,mesh,evidence])
+      }
+    }
+  }
+  for(const m of read('models/native.json')){
+    if(m.native in held || m.generator in held) continue
+    const root=m.native.slice(0,-6)
+    const register=root+'.sources.json'
+    const inputs=[m.native,m.export,m.generator,register]
+    if(existsSync(root+'.plan.json'))inputs.push(root+'.plan.json')
+    const ref=m.featureRef||m.replaces.join(' · ')
+    add('scene/'+m.id,{kind:'scene',name:m.name,x:m.x,z:m.z,ref,source:m.native,
+      detail:'detailed',register,note:m.modelNote,landscape:!!m.terrainFollowing},
+      [m,...inputs.map(s=>readFileSync(s))])
+  }
+  for(const [id,m] of items){
+    assert(/^(scene|tile|district)\/[a-zA-Z0-9_-]+$/.test(id),id)
+    assert(Number.isFinite(m.x)&&Number.isFinite(m.z)&&m.name,id)
+  }
+  return items
+}

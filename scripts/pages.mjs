@@ -7,6 +7,7 @@ import {mkdirSync,copyFileSync,existsSync,lstatSync,readFileSync,writeFileSync,
         readdirSync,renameSync,rmSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import './zone_docs.mjs'
+import {publishRecords} from './credit_map.mjs'
 
 const guard=()=>assert(!existsSync('.cache/PAUSE')&&!existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'),'Paused')
 guard()
@@ -33,7 +34,7 @@ function copy(file,target){
 removeGenerated(tmp)
 mkdirSync(tmp)
 put('.nojekyll','Open PTY static build\n')
-for(const name of ['media','mini','map'])mkdirSync(tmp+'/'+name)
+for(const name of ['media','mini','map','contributors'])mkdirSync(tmp+'/'+name)
 for(const path of readdirSync('dist',{recursive:true}).sort()){
   const info=lstatSync('dist/'+path)
   assert(!info.isSymbolicLink()&&!path.split('/').some(k=>k.startsWith('.')))
@@ -45,7 +46,12 @@ for(const path of readdirSync('dist',{recursive:true}).sort()){
 }
 for(const file of ['mark.svg','atlas.js','atlas.css'])copy('site/'+file,file)
 copy('site/map.js','map/entry.js')
-put('map/index.html',read('dist/index.html').replace('</body>',
+copy('site/contributors.html','contributors/index.html')
+for(const f of ['credits.css','credits.js','cartography.js'])copy('site/'+f,'contributors/'+f)
+const contributions=publishRecords(tmp+'/contributors')
+put('map/index.html',read('dist/index.html')
+  .replace('</head>','<meta name="open-pty-contributors" content="../contributors/"></head>')
+  .replace('</body>',
   '<div id="load-hint" role="status" style="position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);padding:12px 19px;background:#fff;color:#07364b;border-radius:8px;max-width:74vw;font:16px system-ui;z-index:7">Loading nearby blocks…</div><script src="./entry.js"></script></body>'))
 
 const source=process.env.PTY_MEDIA_DIR||'.cache/share/media'
@@ -83,7 +89,7 @@ assert(notices.includes('WorldDEM-30')&&notices.includes('European Union'))
 const data=JSON.stringify(zones).replaceAll('<','\\u003c')
 put('index.html',read('site/atlas.html').replace('%ZONES%',rows).replace('%OPTIONS%',select)
   .replace('%TERRAIN%',esc(notices)).replace('</body>','<script type="application/json" id="atlas-data">'+data+'</script></body>'))
-put('release.json',JSON.stringify({scenes:revision.sites.length,areas:zones.length,previews:views.map(v=>v.id),media:hashes},null,2)+'\n')
+put('release.json',JSON.stringify({contributions,scenes:revision.sites.length,areas:zones.length,previews:views.map(v=>v.id),media:hashes},null,2)+'\n')
 guard()
 removeGenerated(root)
 renameSync(tmp,root)

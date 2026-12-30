@@ -2,7 +2,7 @@
 
 Explore Panama City in 3D, from the waterfront towers to the streets of Casco Antiguo. Help build it one neighborhood at a time.
 
-[**Explore in 3D**](https://rolilink.github.io/open-pty/map/#sky-balboa) · [**Watch the 36-second film**](https://rolilink.github.io/open-pty/#film) · [**Choose a neighborhood**](zones/)
+[**Explore in 3D**](https://rolilink.github.io/open-pty/map/#sky-balboa) · [**Watch the 36-second film**](https://rolilink.github.io/open-pty/#film) · [**Contributor map**](https://rolilink.github.io/open-pty/contributors/) · [**Choose a neighborhood**](zones/)
 
 [![Avenida Balboa skyline and the curve of the Cinta Costera seen from the bay in Open PTY](https://rolilink.github.io/open-pty/media/balboa-skyline.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 

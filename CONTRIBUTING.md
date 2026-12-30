@@ -116,6 +116,12 @@ code and models undecided. Do not offer a grant over existing material.
 Flag dependencies for maintainer review and hold anything with unresolved
 rights. You can always contribute an independent source check.
 
+## Credit every map edit
+
+Use the [contributor map](https://rolilink.github.io/open-pty/contributors/) to find existing work. Follow [the recording guide](credits/README.md) when you change a released model, generated building or survey tile. Record your public name, the issue, the quick or detailed pass, each agent's task and actual model, and its open-weight status. Use an empty list for human work. Include the verified picture records and check the gallery links.
+
+Run `npm run credits -- status`, add the corresponding change file in the same PR and run `npm run credits`. The record is checked by the test suite and the Pages build. Documentation-only changes do not need an artificial entry.
+
 ## Send a small PR
 
 - Put the package code and location in the title. In the body write

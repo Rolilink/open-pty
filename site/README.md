@@ -27,6 +27,10 @@ For one zone, append its slug to `posters` and `tours`, for example `node script
 
 The 36-second launch film uses an original instrumental made for Open PTY with OpenAI Sound. It has no dialogue. Short tours have on-screen labels and no soundtrack. For an authorized film rebuild, supply the original private WAV using `PTY_SCORE` and run `node scripts/gallery.mjs launch`. Keep the score, source photographs, drafts, test media and credentials out of Git. A map-only release can reuse the approved media directory from the previous Pages release. Use `PTY_MEDIA_DIR` to select it, or place the published files in `.cache/share/media/`.
 
+## Contributor map
+
+The [map](https://rolilink.github.io/open-pty/contributors/) is built separately under `contributors/`. It loads its own geographic index on demand and requests the selected photo from Wikimedia Commons. The gallery and 3D viewer do not download the index on startup. Run `npm run credits` before release and `npm run check:credits` after building. For a published release run `npm run check:credits -- --public` too. The [versioned register](../credits/README.md) explains source verification and historical corrections.
+
 ## Test and publish
 
 ```sh

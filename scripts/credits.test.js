@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: CC0-1.0
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {readFileSync} from 'node:fs'
+import {read} from './credit_inventory.mjs'
+import {record,replay,verify,changed,checkEntry} from './credits.mjs'
+import {images,records,corrections} from './credit_map.mjs'
+import {creditCamera} from '../src/credit_camera.js'
+const ledger=verify()
+const data=records(ledger)
+const row=id=>data.places.find(p=>p.id===id)
+
+test('every released model and base tile has a current contributor record',()=>{
+  assert.equal(data.places.length,ledger.items.size)
+  const held=read('models/held.json')
+  const live=read('models/native.json').filter(m=>!(m.native in held||m.generator in held))
+  assert.deepEqual(data.places.filter(s=>s.kind==='scene').map(s=>s.id).sort(),live.map(s=>'scene/'+s.id).sort())
+  assert.equal(data.places.filter(s=>s.kind==='tile').length,read('public/city/manifest.json').tiles.length)
+  for(const item of data.places){
+    assert(item.edits.length)
+    for(const id of item.edits)assert(data.edits[id]?.by,id)
+    assert(['quick','detailed'].includes(item.detail))
+    for(const id of item.photos||[])assert(data.photos[id]?.creator)
+    if(item.camera){
+      const cam=creditCamera(item.camera,live,(x,y)=>[(x+79.52)*109967,(8.97-y)*110601],()=>2)
+      assert(cam,item.id)
+      assert(Math.hypot(cam[2]-item.x,cam[3]-item.z)<1,item.id)
+      assert(cam.slice(2).every(Number.isFinite))
+    }
+  }
+  assert.equal(creditCamera('block-99999_99999',live),null)
+  assert.equal(creditCamera('credit-an-unreleased-site',live),null)
+})
+
+test('unregistered changes are caught even for two buildings sharing a tile',()=>{
+  for(const key of ['scene/yoo','district/r17586597','tile/-1_-1']){
+    const items=new Map(ledger.items)
+    items.set(key,{...items.get(key),digest:'a'.repeat(64)})
+    assert.throws(()=>verify(items,ledger),/Missing contribution record/)
+  }
+})
+
+const fixture={key:'test-change',day:'2026-12-30',issue:18,summary:'Test case',by:'Test mapper',detail:'detailed',
+  agents:[{agent:'Test client',model:'Example',openWeights:'yes',role:'modeling',scope:'Steps'}]}
+const id='scene/example',delta={[id]:{before:null,after:'a'.repeat(64)}}
+test('entries require the model, role and weight status, and support a human-only edit',()=>{
+  const e=record(fixture,delta)
+  assert.equal(e.agents[0].openWeights,'yes')
+  assert.throws(()=>checkEntry({...e,agents:[{...e.agents[0],openWeights:'presumed'}]}))
+  assert.throws(()=>checkEntry({...e,agents:[{...e.agents[0],model:''}]}))
+  assert.throws(()=>record({...fixture,only:['scene/not-this']},delta))
+  assert.throws(()=>record(fixture,{}))
+  assert.throws(()=>checkEntry({...e,by:'name@example.com'}))
+  assert.throws(()=>checkEntry({...e,detail:'probably'}))
+  checkEntry({...e,agents:[]})
+})
+test('replaying parallel groups keeps ancestry and refuses forks or missing edits',()=>{
+  const base={items:{},commits:{}}
+  const a=record(fixture,delta)
+  const b=record({...fixture,key:'follow-up'},{[id]:{before:'a'.repeat(64),after:'b'.repeat(64)}})
+  const state=replay({base,events:[b,a]})
+  assert.deepEqual(state.get(id).edits,['follow-up','test-change'])
+  assert.equal(changed(new Map(),state)[id].after,null)
+  assert.throws(()=>replay({base,events:[b]}),/missing parent/)
+  assert.throws(()=>replay({base,events:[a,a]}),/competing edits/)
+})
+test('historical assumptions are distinct from per-version statements',()=>{
+  const old=data.edits['49946dd53d9b']
+  assert(old.agents[0].assumed)
+  assert.equal(old.agents[0].openWeights,'unknown')
+  assert.equal(data.edits['4d77ce1ba6c8'].agents.find(a=>a.role==='review').model,'GPT-6.3 Astra')
+  const edits=structuredClone(data.edits),state=new Map(ledger.state)
+  const correction={feature:'scene/princesa',commit:old.commit,pr:18,by:'Example',agents:[]}
+  corrections(state,edits,ledger.base,[correction])
+  assert.equal(edits[state.get(correction.feature).edits.at(-1)].by,'Example')
+  assert.notEqual(edits['49946dd53d9b'].by,'Example')
+  assert.throws(()=>corrections(state,edits,ledger.base,[{...correction,feature:'scene/not-a-site'}]))
+})
+test('no arbitrary thumbnail hosts, credentials or missing creators',()=>{
+  assert(Object.keys(data.photos).length>=100)
+  for(const p of Object.values(data.photos)){
+    assert(p.creator&&p.title&&p.license&&p.url.startsWith('https://commons.wikimedia.org/'))
+    if(p.thumbnail)assert(!new URL(p.thumbnail).search)
+  }
+  const photo=read(row('scene/princesa').register).find(s=>s.url.includes('commons.wikimedia.org'))
+  const key=photo.sha1||photo.sha256
+  assert.throws(()=>images([photo],{[key]:{thumbnail:'https://example.com/tracking.jpg'}},new Map()))
+  assert.throws(()=>images([{...photo,verified:false}],{},new Map()))
+  const script=readFileSync('site/credits.js','utf8')
+  assert(!script.includes('innerHTML'))
+  assert(!JSON.stringify(data).match(/MLY\||\/Users\/|\.ts\.net\//))
+})

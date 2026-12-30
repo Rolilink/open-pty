@@ -1,0 +1,65 @@
+# Contributor records
+
+[Explore the map](https://rolilink.github.io/open-pty/contributors/) · [Browse changes](changes/) · [Choose a neighborhood](../zones/)
+
+A map entry answers four questions. Who made this version? Which agents helped? Was it a quick pass or a detailed model? Which open photos informed the work?
+
+Each marker links to the underlying records and, for models, the 3D viewer. The map lists released work. Assets on evidence hold stay out of the register. A 2 km survey tile represents the base data. It does not count as a completed neighborhood.
+
+## Include the record in the same PR
+
+1. Finish the geometry and source registers first. Run `npm run credits -- status` from the repository root. It lists changed feature IDs. Use `scene/<id>` for a Blender scene, `district/<OSM id>` for a generated building and `tile/<x>_<z>` for a survey cell.
+2. Save a short description in `.cache/entry.json`. Use your public contributor name, the actual date and the appropriate zone issue. The worked example below is fictional. Use `agents: []` if you used no agents. Keep personal emails, keys, account IDs, chat logs, local paths and private prompts out of the record.
+
+```json
+{
+  "key": "balboa-west-arcade",
+  "day": "2026-12-30",
+  "by": "example-mapper",
+  "issue": 18,
+  "summary": "Modeled the shaded passage and repaired the curb at the west entrance.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Example tool",
+      "model": "Example model",
+      "openWeights": "yes",
+      "scope": "Arcade roof and supports"
+    }
+  ],
+  "only": ["scene/princesa"]
+}
+```
+
+3. Use `quick` for a generated pass or a rough model. Use `detailed` when you have modeled and checked site-specific geometry. Include every participating agent, including research and review. Roles are `modeling`, `research`, `rendering`, `coordination` and `review`. Record the tool, actual model, and `openWeights` as `yes`, `no` or `unknown` for each role. Local hosting, cost and open-source software alone do not establish the availability of model weights. Use the optional `scope` for a part such as the trees, roof or windows. Do not guess a version.
+4. Use a separate entry for each group with different credits, participants, scope or detail. The optional `only` list limits the entry to named, changed features. Omit it to include **all** remaining changes. Give entries unique keys. Run the following commands.
+
+```sh
+npm run credits -- record .cache/entry.json
+npm run credits
+node scripts/check_sources.mjs
+npm test
+```
+
+5. Commit the generated `credits/changes/<key>.json` with the model, its source record and any new picture metadata. Include the map link `https://rolilink.github.io/open-pty/contributors/#scene/princesa` with the correct feature ID in the PR. Check the person, agents, weight status and picture credits in the preview. If the same asset changed upstream, rebase, inspect the new geometry and regenerate only your unmerged entry. Leave previous contributions in place.
+
+## Reference photos
+
+Use the [automatic discovery and licensing workflow](../.agents/skills/map-open-pty/SKILL.md). Register approved visual references in the scene's sibling `.sources.json` file. For a street block use the `photos` array of its registered evidence file. Record the exact Commons file page and revision, digest, title, author, date, license, terms, credit and intended use. Mark whether an image documents the site, a neighboring structure or the general setting. Never substitute an unrelated nearby image.
+
+Run `python3 scripts/credit_pictures.py` when adding new approved Commons photos. It reads only the existing eligible source records. It verifies the version against a SHA-1 or SHA-256 digest, checks the license, and saves thumbnail URLs in [pictures.json](pictures.json). Review the links and their terms before publication. The browser requests the credited preview from Wikimedia Commons when selected. A missing or ineligible preview stays a link. Keep raw photos, downloaded thumbnails, tokens, screenshots and caches out of both Git branches.
+
+Run `npm run pages` with the approved media directory, then `npm run check:credits`. The [site guide](../site/README.md) covers release steps. The production build resolves PR links from merged history. A draft or archive without Git metadata links directly to its change file.
+
+## Reading old records
+
+[The initial import](baseline.json) records the public author of the contributing commit, using the merge's contributing parent when available. It follows individual Blender file changes, checks generated meshes separately within shared tiles and keeps the first and most recent survey revisions. The name Open PTY identifies a project commit without an individual name. Creation and later changes remain distinct.
+
+The nine recent sites from PRs 60 through 64 have recorded modeling and independent visual review roles. For earlier versions without a model identity the maintainer suggested Astra. The label **assumed** identifies this historical default. It carries no model version or confirmed weight status. To correct a historical attribution, document the evidence in a PR and update [the correction file](corrections.json). Each item names the `feature`, the original 40-character `commit`, the supporting `pr` number, the corrected public `by` name and the `agents` array. The change applies only to that feature at that revision. New work must declare its actual tools.
+
+The initial detail classification is based on the type of asset. A detailed scene can still contain estimated dimensions. Base tiles and generated district buildings start as quick. Later entries declare the level explicitly. Survey coverage, model attribution, photo licenses and accuracy are separate.
+
+## Rights and reuse
+
+Map geometry and coordinates © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Open PTY's original code and contributor declarations follow the [project terms](../GUIDE.md#coverage-and-attribution). Reference photos retain their individual terms and credits. The gallery uses unmodified Commons-hosted previews, with the author, source and license beside each image. Model weights and their licensing are separate from the licenses for the geometry, photographs, map data and code.
