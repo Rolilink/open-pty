@@ -58,7 +58,9 @@ for(const z of zones){
       ...(id==='H4'?[
         '## Avenida Central and Balboa','',
         '[Banco Nacional from above]('+view('H4-bancocentral')+') · [Street view]('+view('street-centro-bancocentral')+') · [Doors and canopy]('+view('street-centro-bancocentral-detail')+')','',
-        '[Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)',''
+        '[Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)','',
+        '[Kodak from above]('+view('H4-kodak')+') · [Street view]('+view('street-centro-kodak')+') · [Vendela courtyard]('+view('H4-vendela')+') · [Plaza La Central]('+view('street-centro-plazacentral-detail')+')','',
+        '[Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)',''
       ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',

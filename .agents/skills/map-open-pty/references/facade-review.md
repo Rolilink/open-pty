@@ -290,3 +290,11 @@ Check an oblique approach and the next view past the corner. Compare how much of
 ### Rounded corners at a junction
 
 Locate the radius against the turning vertices in the footprint. Compare the door widths, solids between them and canopy shadow in two different views. Count window rows independently from the mapped level count. A clerestory or upper screen may conceal a level. Carry the eave around the return and check the base against both road edges. Date older views and say which present-day details are unresolved. See [the bank on Avenida Central](../../../../STREETS.md#banco-nacional-on-avenida-central).
+
+### Attached commercial rows
+
+- Check both ends of each shared wall against the next parent. A 6 m storefront can be the exposed end of a 35 m lot. Start glazing above the adjoining roof on a shared side. Keep inner courts open and respect lower roof inserts.
+- If a tiny gap between two OSM parts makes the generator reject a whole façade, inspect the projected seam. Constrain any repair to that site, document the tolerance and test the roof on both sides. A clear camera can still face a blank mesh.
+- Compare the whole block from the road before adding ornament. Keep jambs aligned vertically. Vary bay groups, opaque ends and sill depths between adjoining buildings. Bring shade over recessed entrances without occupying the public path. Check the ground line for hovering or buried doors.
+- Use `context` in the photo register for area-only comparisons. Label the model quick, describe the uncertainty and show **Area photos** in its record. Never claim those views establish an exact tenant, façade or color. Require identifiable views before promotion.
+- Include the true street, detail and overhead renders and the licensed originals in group review. Check the path from the street camera to the façade against closed neighboring rings, then inspect actual pixels for obstructions. Recheck the group after changes.

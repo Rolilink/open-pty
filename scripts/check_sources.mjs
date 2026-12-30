@@ -94,6 +94,10 @@ for(const [key,block] of Object.entries(blocks)){
   assert.equal(log.block,key)
   assert.deepEqual(log.sites,block.sites)
   assert(Array.isArray(log.photos))
+  if('context' in log){
+    assert.equal(typeof log.context,'string')
+    assert(log.context.trim()&&log.context.length<=260&&log.photos.length,'Describe the area references')
+  }
   const versions=new Set()
   for(const photo of log.photos){
     validate(photo)

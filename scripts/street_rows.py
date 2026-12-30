@@ -1,0 +1,342 @@
+"""Reversible shop rows along western Balboa.
+
+Footprints, inner rings, mapped parts and roof tags are from OSM.
+All facade profiles are illustrative. See the context note in
+evidence/streets/santaanacentral.json and the review targets in STREETS.md.
+Map data © OpenStreetMap contributors, ODbL 1.0.
+"""
+# SPDX-License-Identifier: CC0-1.0
+from math import hypot
+from shapely import Polygon,Point,LineString,constrained_delaunay_triangles
+from shapely.geometry.polygon import orient
+from shapely.ops import split
+from centro_blender import Builder, make_poly, surfaces, pieces
+
+# Edge starts (rounded metres) select the exposed frontage, never a
+# shared party wall. Entries have a profile, bay width and finish estimate.
+PROFILES = {
+    'w1049492533':('cornice',3.41,0xdfc99e, [(-2299,1355)]),
+    'w386030128':('gallery',3.06,0xbfcfc9, [(-2290,1372)]),
+    'r18298959':('warehouse',4.36,0xddd7c9, [(-2278,1354),(-2277,1293)]),
+    'w1049492516':('ribbon',2.97,0xe8d8ba, [(-2277,1365),(-2251,1353)]),
+    'w385158354':('transom',3.56,0xcad6d3, [(-2247,1363),(-2271,1373)]),
+    'w385158357':('canopy',3.25,0xf0dcb4, [(-2224,1353)]),
+    'r18226470':('gable',3.44,0xf3e6d5, [(-2261,1386),(-2205,1373)]),
+    'w385158361':('porch',3.14,0xddd8ce, [(-2206,1345)]),
+    'w385158364':('stack',2.79,0xe9d1ba, [(-2191,1338)]),
+    'w385158367':('gallery',3.64,0xd6dddb, [(-2160,1321)]),
+    'w384093930':('pier',4.35,0xe3d6af, [(-2141,1315),(-2150,1296)]),
+}
+
+AUTO,ROOF,FACE,EDGE,DARK,PANE,SMOKE,METAL,STONE,ACCENT,STEP,PLASTER,LOW=range(13)
+
+
+class Row:
+    """Projected opening profile along one exterior wall of a part."""
+    def __init__(self,m,line):
+        self.m=m
+        self.a,self.b,c,d,self.base,self.h=line
+        self.length=hypot(c-self.a,d-self.b)
+        self.u,self.v=(c-self.a)/self.length,(d-self.b)/self.length
+
+    def pt(self,t,y):
+        return self.a+self.u*t-self.v*y,self.b+self.v*t+self.u*y
+
+    def quad(self,i,j,lo,hi,depth,mat):
+        Builder.wall(self.m,*self.pt(i,depth),*self.pt(j,depth),lo,hi,mat)
+
+    def sill(self,i,j,lo,hi,near,far,mat,complete=True):
+        assert i<j and lo<hi and near<far
+        a,b,c,d=[self.pt(*p) for p in [(i,near),(j,near),(j,far),(i,far)]]
+        Builder.wall(self.m,*a,*b,lo,hi,mat)
+        self.m.face(mat,[(*d,hi),(*c,hi),(*b,hi),(*a,hi)])
+        self.m.face(DARK,[(*a,lo),(*b,lo),(*c,lo),(*d,lo)])
+        if complete:
+            Builder.wall(self.m,*d,*a,lo,hi,mat)
+            Builder.wall(self.m,*b,*c,lo,hi,mat)
+
+    def slab(self,i,j,near,far,y,mat,down=False):
+        pts=[(*self.pt(t,d),y) for t,d in [(i,far),(j,far),(j,near),(i,near)]]
+        self.m.face(mat,pts[::-1] if down else pts)
+
+    def reveal(self,i,j,y,head,depth,mat):
+        self.quad(i,j,y,head,depth,mat)
+        Builder.wall(self.m,*self.pt(i,0),*self.pt(i,depth),y,head,FACE)
+        Builder.wall(self.m,*self.pt(j,depth),*self.pt(j,0),y,head,FACE)
+        self.slab(i,j,0,depth,head,DARK,True)
+
+    def fit(self,outline,pad,depth):
+        # A kiosk or a narrow side wing may be shallower than a regular bay.
+        # Fit the entire recess inside its own OSM roof polygon.
+        while depth>.23:
+            shape=Polygon([self.pt(x,k) for x,k in (
+                (pad,0),(self.length-pad,0),(self.length-pad,depth),(pad,depth))])
+            if outline.covers(shape):
+                return depth
+            depth*=.67
+        return 0
+
+    def level(self,style,n,lo,hi,depth,left,right,bays,entrance):
+        # Keep groups aligned vertically while varying the bay rhythm
+        # from one building to the next. Widths are relative estimates.
+        pattern={'cornice':(.86,1.28,.86),'gallery':(1.08,.92),
+                 'pier':(1.16,.84),'warehouse':(1.24,.92,.92,.92),
+                 'porch':(.84,1.09,1.14,1.09,.84),'canopy':(.91,.91,1.18),
+                 'transom':(1.22,.89,.89),'stack':(.87,1.13)}.get(style,(1.,))
+        widths=[pattern[i%len(pattern)] for i in range(bays)]
+        scale=(right-left)/sum(widths)
+        shade=style in ('transom','cornice') or n==0
+        residential=style in ('porch','gallery','stack')
+        drop=hi-.2
+        # Continuous structural bands bridge individual openings but leave
+        # the inset behind clear of default shader glazing.
+        width=min(.38 if style in ('cornice','porch','stack') else .212,depth*.4)
+        self.sill(left,right,drop,hi,.031,depth+.014,EDGE)
+        q=lo+1.03 if not entrance else lo+.48
+        if not entrance:
+            self.sill(left+.037,right-.037,q-.17,q,depth-width,depth+.028,FACE)
+        y=left
+        for k,w in enumerate(widths):
+            x,space=y,scale*w
+            y=x+space
+            center=(x+y)/2
+            opening=entrance and (k==bays//2 or k%3==1)
+            pier=.135 if residential else .172
+            if style in ('pier','warehouse'):
+                pier=.265
+            if not entrance and style in ('cornice','transom','gable'):
+                pier=space*(.144 if style=='gable' else .103)
+            inside=depth*.23 if entrance else depth*(.27 if style in ('pier','warehouse','stack') else .48)
+            # One structural pier per jamb shared by adjacent spans.
+            if not k:
+                self.sill(x,x+pier,lo+.03,drop-.03,inside,depth+.016,FACE)
+            end=y if k==bays-1 else y+pier
+            self.sill(y-pier,end,lo+.03,drop-.03,inside,depth+.016,FACE)
+            if opening:
+                # The awning and the returned door surround sit entirely
+                # inside the lot. Recess selected entry bays further than
+                # the neighboring display windows.
+                self.sill(x+.007,y-.007,drop-.573,drop-.448,.012,depth*.91,ACCENT)
+                for t in (x+pier+.045,y-pier-.045):
+                    self.sill(t-.044,t+.044,lo+.044,drop-.584,
+                              depth*.74,depth+.019,STONE)
+                for k2 in (-1,0,1):
+                    t=center+k2*min(.74,.26*space)
+                    self.sill(t-.044,t+.044,lo+.09,drop-.22,
+                              depth-.136,depth+.016,METAL)
+                self.sill(x+pier,y-pier,drop-.31,drop-.184,
+                          depth-.17,depth+.083,ACCENT)
+            else:
+                self.sill(x+pier,y-pier,lo+.036,q-.04,depth-.105,depth+.02,
+                          STONE if entrance else FACE)
+                self.sill(center-.04,center+.04,q+.018,drop-.032,
+                          depth-.13,depth+.028,METAL)
+            if shade and style in ('canopy','transom','cornice','gable','gallery'):
+                self.sill(x+.031,y-.031,drop-.42,drop-.29,
+                          .053,depth*.842,ACCENT)
+            if not entrance and style=='porch' and k in (0,bays-1):
+                self.sill(x+.032,y-.032,lo+.042,drop-.042,.066,depth-.02,FACE)
+                for k2 in (-1,0,1):
+                    t=center+k2*.331
+                    self.quad(t-.071,t+.071,q,drop-.31,.051,DARK)
+            elif residential and not entrance and (style!='stack' or (k+n)%2):
+                # Balcony strips with closed returns. The rail stands off the glass.
+                self.sill(x+.05,y-.05,lo+.014,lo+.186,.013,depth,EDGE)
+                if style=='gallery':
+                    for i in range(7):
+                        t=x+.18+i*(space-.36)/6
+                        self.sill(t-.038,t+.038,lo+.175,lo+.994,.083,.181,METAL)
+                    self.sill(x+.121,y-.121,lo+.22,lo+.369,.038,.216,ACCENT)
+                else:
+                    self.sill(x+.127,y-.127,lo+.19,lo+.84,.114,.211,
+                              ACCENT if style=='stack' else FACE)
+                self.sill(x+.107,y-.107,lo+.98,lo+1.059,.073,.216,METAL)
+                for fraction in (() if style=='gallery' else (.09,.50,.91)):
+                    t=x+space*fraction
+                    self.sill(t-.044,t+.044,lo+.84,lo+.984,.115,.196,METAL)
+            elif style=='warehouse' and not entrance:
+                # Narrow ventilation strips for service facades.
+                for j in range(3):
+                    y0=drop-.86+j*.222
+                    self.sill(x+.37,y-.37,y0,y0+.073,inside-.02,depth-.017,EDGE)
+                if not k%4:
+                    self.sill(x+.041,y-.041,q-.09,drop-.023,.055,inside-.054,FACE)
+            elif style=='cornice' and not entrance:
+                self.sill(x+.101,y-.101,q-.152,q+.028,.046,depth*.77,EDGE)
+                self.sill(x+.19,y-.19,drop-.475,drop-.362,.041,depth*.73,EDGE)
+            elif style=='transom' and not entrance and (k%3==0):
+                self.sill(x+.022,y-.022,q-.024,drop-.049,.125,depth-.051,FACE)
+                self.sill(x+.088,y-.088,drop-.514,drop-.384,.037,.153,ACCENT)
+            elif style=='transom':
+                self.sill(x+.035,y-.035,drop-.714,drop-.604,.115,depth-.032,METAL)
+            elif style=='canopy' and not entrance:
+                self.sill(x+.039,y-.039,lo+.049,q-.071,.054,depth-.119,ACCENT)
+            elif style in ('pier','ribbon') and not entrance:
+                self.sill(x+.1,y-.1,drop-.14,drop-.04,.066,depth-.035,EDGE)
+
+    def draw(self,lot,style,bay,levels,top):
+        residential=style in ('porch','stack','gallery')
+        pad=min(.94,self.length*.094)
+        left,right=pad,self.length-pad
+        bays=max(2,round((right-left)/bay))
+        depth=self.fit(lot,pad,1.47 if residential else 1.1)
+        if depth<.27:
+            return False
+        self.quad(0,pad,self.base,top,0,FACE)
+        self.quad(right,self.length,self.base,top,0,FACE)
+        first=0 if not self.base else round(self.base/(self.h/levels))
+        num=max(1,levels-first)
+        dy=(top-self.base)/num
+        self.reveal(left,right,self.base,top,depth,PANE if residential else SMOKE)
+        if not self.base:
+            self.slab(left,right,0,depth,.029,STEP)
+            self.quad(left,right,0,.029,.015,STONE)
+        for j in range(num):
+            lo=self.base+j*dy
+            hi=self.base+(j+1)*dy
+            self.level(style,first+j,lo,hi,depth,left,right,bays,j==0 and not self.base)
+        if not self.base:
+            self.sill(left-.094,right+.094,dy-.39,dy-.215,.007,depth+.014,
+                      ACCENT if style!='transom' else EDGE)
+            if style in ('canopy','warehouse'):
+                self.sill(left+.081,right-.081,dy-.69,dy-.416,.036,.093,METAL)
+        return True
+
+
+class Gable:
+    """Two pitched red planes over Kodak's ring and the lower flat insert.
+
+    The gable shape and colors are tagged. Run, ridge and slope are estimates.
+    Use the same clipping for the roof, ends and inner opening.
+    """
+    def __init__(self,m,top):
+        self.m=m
+        self.top=top
+        self.eave=top-1.44
+        ring=m.row["outline"][0]
+        (a,b),(c,d)=max(zip(ring,ring[1:]+ring[:1]),
+                        key=lambda pair:hypot(pair[1][0]-pair[0][0],pair[1][1]-pair[0][1]))
+        length=hypot(c-a,d-b)
+        self.u,self.v=(c-a)/length,(d-b)/length
+        values=[z*self.u-x*self.v for x,z in ring]
+        self.mid=(max(values)+min(values))*.5
+        self.width=max((max(values)-min(values))*.5,.1)
+        r=self.mid-(b*self.u-a*self.v)
+        x,z=a-self.v*r,b+self.u*r
+        self.ridge=LineString([(x-120*self.u,z-120*self.v),(x+120*self.u,z+120*self.v)])
+
+    def d(self,p):
+        return p[1]*self.u-p[0]*self.v-self.mid
+
+    def height(self,p):
+        return self.top-1.44*min(1,abs(self.d(p))/self.width)
+
+    def cap(self,p):
+        for half in split(p,self.ridge).geoms:
+            for tri in pieces(constrained_delaunay_triangles(half)):
+                points=list(orient(tri,sign=-1).exterior.coords)[:-1]
+                self.m.face(ROOF,[(*k,self.height(k)) for k in points])
+
+    def close(self,a,b):
+        points=[a]
+        f,g=self.d(a),self.d(b)
+        if f*g<0:
+            t=f/(f-g)
+            points.append((a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])))
+        points.append(b)
+        for p,q in zip(points,points[1:]):
+            ends=[(*p,self.eave),(*p,self.height(p)),(*q,self.height(q)),(*q,self.eave)]
+            clipped=[]
+            for x,z,y in ends:
+                if not clipped or hypot(x-clipped[-1][0],z-clipped[-1][1])>.01 or abs(y-clipped[-1][2])>.01:
+                    clipped.append((x,z,y))
+            if len(clipped)>2:
+                self.m.face(PLASTER,clipped)
+
+
+def kodak_front(groups):
+    """Resolve a centimetre seam between the gable and its two-storey insert.
+
+    At city precision the two outlines almost meet. If the strip is left in
+    place it hides the lower roof from the street and rejects every recess.
+    Extend the lower volume to the common line. Use the same projected points
+    in both roofs and the two exposed returns.
+    """
+    ((parent,h,_,_,caps,walls),(part,low,_,_,inset,below))=groups
+    assert parent=='r18226470' and part=='w1435681916' and not below
+    front=next(v for v in walls if (round(v[0]),round(v[1]))==(-2261,1386))
+    a,b,c,d=front[:4]
+    line=LineString([(a,b),(c,d)])
+    ring=inset[0][0]
+    close=[v for v in ring if line.distance(Point(v))<.055]
+    assert len(close)==3
+    at=lambda v:line.project(Point(v))
+    l,r=sorted([tuple(line.interpolate(at(v)).coords[0]) for v in close],key=lambda v:at(v))[::2]
+    inner=sorted([v for v in ring if v not in close],key=at)
+    assert len(inner)==2
+    p,q=inner
+    inset[0][0]=[l,p,q,r]
+    below.append([*l,*r,0,low])
+    walls[:]=[v for v in walls if v[4]!=low and v!=front]
+    walls.extend([[a,b,*l,0,h],[*r,c,d,0,h],[*l,*p,low,h],
+                  [*p,*q,low,h],[*q,*r,low,h]])
+    outer,well,hole=caps[0]
+    assert [a,b] in outer and min(line.distance(Point(v)) for v in hole)<.055
+    i=outer.index([a,b])
+    assert outer[(i-1)%len(outer)]==[c,d]
+    caps[0]=[outer[:i]+[r,q,p,l]+outer[i:],well]
+    return [(round(r[0]),round(r[1])),(round(l[0]),round(l[1]))]
+
+
+def street_row(m):
+    style,bay,finish,fronts=PROFILES[m.ref]
+    tags=m.row['tags']
+    color=int(tags.get('roof:colour','#c2bcb1')[1:],16)
+    low=int(m.row['parts'].get('w1435681916',{}).get('tags',{}).get(
+        'roof:colour','#a39c92')[1:],16)
+    # Palettes are schematic except where an OSM tag supplies the value.
+    m.palette=[finish,color,finish,0xf8f2e6,0x434741,0x64838b,
+               0x364b51,0x54666a,0x766d62,0x925e46 if style in
+               ('cornice','stack','canopy','pier') else 0x638288,0xbbafa0,
+               0xe6dece,low]
+    groups,method=surfaces(m.ref,m.row)
+    if m.ref=='r18226470':
+        fronts=fronts+kodak_front(groups)
+    count=0
+    for key,h,basis,minimum,caps,walls in groups:
+        level_tags=tags if key==m.ref else m.row['parts'][key]['tags']
+        levels=int(level_tags['building:levels'])
+        polygons=[make_poly(c) for c in caps]
+        gable=Gable(m,h) if level_tags.get('roof:shape')=='gabled' else None
+        top=gable.eave if gable else h
+        for p in polygons:
+            if gable:
+                gable.cap(p)
+            elif key=='w1435681916':
+                m.roof(p,h,LOW)
+            else:
+                m.roof(p,h,ROOF)
+        for a,b,c,d,lo,hi in walls:
+            if gable:
+                gable.close((a,b),(c,d))
+            # This edge list is already split at adjacent parts. Skip
+            # tiny fragments and leave party walls uninterrupted.
+            if (round(a),round(b)) in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
+                # Textura abuts the first three floors of its taller neighbor.
+                # The ribbon of glazing starts above that roof.
+                if m.ref=='w1049492516' and (round(a),round(b))==(-2251,1353):
+                    Builder.wall(m,a,b,c,d,lo,9.6,PLASTER)
+                    lo=9.6
+                edge=Row(m,(a,b,c,d,lo,hi))
+                for p in polygons:
+                    if edge.draw(p.buffer(.017),style,bay,levels,top):
+                        count+=1
+                        break
+                else:
+                    Builder.wall(m,a,b,c,d,lo,top,PLASTER)
+            else:
+                Builder.wall(m,a,b,c,d,lo,top,AUTO if hi-lo>4 else PLASTER)
+        m.groups.append([key,h,basis,minimum,levels,len(m.faces)])
+    if not count:
+        raise ValueError((m.ref,'No exposed frontage'))
+    return method,max(s[1] for s in groups)

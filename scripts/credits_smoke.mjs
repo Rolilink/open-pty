@@ -86,6 +86,12 @@ try{
         await result('district/r17586597')
         await checkSize()
       }
+      await page.goto(base+'contributors/#district/w385158354')
+      await result('district/w385158354')
+      await loaded()
+      const area=await page.locator('#card').innerText()
+      assert.ok(area.includes('Area photos')&&area.includes('illustrative'))
+      await checkSize()
       assert.deepEqual(issues,[])
       console.log(name,'filters, history, photos, map links OK')
     }catch(error){

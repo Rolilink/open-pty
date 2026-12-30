@@ -67,7 +67,7 @@ function photoGallery(card,photos,m){
   const row=node('div','photohead'),controls=node('div'),counter=node('span')
   const fig=node('figure')
   counter.setAttribute('aria-live','polite')
-  row.append(node('h3','','Reference photos'),controls)
+  row.append(node('h3','',m.photoContext?'Area photos':'Reference photos'),controls)
   controls.append(counter)
   function show(i){
     index=(i+ids.length)%ids.length
@@ -95,7 +95,9 @@ function photoGallery(card,photos,m){
     fig.append(caption)
   }
   if(ids.length>1)controls.append(button('‹','Previous photo',()=>show(index-1)),button('›','Next photo',()=>show(index+1)))
-  card.append(row,fig)
+  card.append(row)
+  if(m.photoContext)card.append(node('p','caption',m.photoContext))
+  card.append(fig)
   show(0)
 }
 function inspect(m,{photos,edits}){

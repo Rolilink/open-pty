@@ -21,6 +21,12 @@ test('every released model and base tile has a current contributor record',()=>{
     for(const id of item.edits)assert(data.edits[id]?.by,id)
     assert(['quick','detailed'].includes(item.detail))
     for(const id of item.photos||[])assert(data.photos[id]?.creator)
+    if(item.district==='santaanacentral'){
+      assert.equal(item.detail,'quick')
+      assert.ok(item.photos.length)
+      assert.match(item.photoContext,/surrounding district/)
+    }
+    if(item.id==='district/w385160877')assert.equal(item.photoContext,undefined)
     if(item.camera){
       const cam=creditCamera(item.camera,live,(x,y)=>[(x+79.52)*109967,(8.97-y)*110601],()=>2)
       assert(cam,item.id)
