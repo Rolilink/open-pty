@@ -408,3 +408,9 @@ When trees block an entrance, follow the side street and compare the railings, c
 Use a [low view and a distant profile](../../../../models/skyline/ffbella.md#photographs) together. Follow a corner upward to check the direction of rotation. Count the narrow sections visible above the straight base. Match bearings before inferring a turn per floor. Record that turn and the split between shaft and podium as estimates unless tagged or measured.
 
 When the underside of a corner forms a triangle above the previous floor, model the projection and its underside on each plate. Check that the steps survive the far export. Inspect a separate entrance view for where ledges stop, where glazing continues and how far back the doors sit. Keep sign locations distinct from any protected lettering. Preserve old tour links when changing the scene owner and check the new cameras in both engines.
+
+## An open drive around a glass corner
+
+[MultiBank 50](../../../../STREETS.md#edificio-multibank-50) has two walls that look different at the same height. A red beam frames an open front and turns into a broad side wall with a slot. Trace the whole turn on at least two views. Check below the canopy for daylight, columns and parking bays before filling the ground floor with glass.
+
+Terminate perpendicular backing planes at their intersection. A hidden wall can otherwise cross the neighboring recess, filling a slot or leaving a tall dark line through the glass. Measure the side slot, the wall beside it and the opening below with separate ray probes. Check the facing street and the side drive from their own cameras.

@@ -17,6 +17,7 @@ import central_fronts as central
 import calle50_west as west
 import calle50_central as mid
 import calle50_obarrio as east
+import calle50_multibank as bank
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
@@ -432,6 +433,9 @@ class Row:
             wanted=west.depth(self)
         if self.m.ref in mid.WALLS:
             wanted=mid.depth(self)
+        if self.m.ref==bank.SITE:
+            wanted=4.6
+            pad=.41
         if self.m.ref in east.WALLS:
             wanted=east.depth(self)
             if self.m.ref==east.FRONT:
@@ -459,6 +463,8 @@ class Row:
                 self.quad(x,y,self.base,top,1.28,FACE)
             Builder.wall(self.m,*self.pt(0,0),*self.pt(0,1.28),self.base,top,FACE)
             Builder.wall(self.m,*self.pt(self.length,1.28),*self.pt(self.length,0),self.base,top,FACE)
+        elif self.m.ref==bank.SITE:
+            bank.corners(self,left,right,top)
         elif self.m.ref==east.FRONT:
             east.glass_ends(self,left,right,top)
         elif self.m.ref==east.CHURCH:
@@ -481,6 +487,8 @@ class Row:
             Builder.wall(self.m,*self.pt(left,1.28),*self.pt(left,depth),self.base,top,FACE)
             Builder.wall(self.m,*self.pt(right,depth),*self.pt(right,1.28),self.base,top,FACE)
             self.slab(left,right,0,depth,top,DARK,True)
+        elif self.m.ref==bank.SITE:
+            bank.reveal(self,left,right,depth,top)
         else:
             self.reveal(left,right,self.base,top,depth,PANE if residential else SMOKE)
         if graded:
@@ -496,6 +504,9 @@ class Row:
             return True
         if self.m.ref in mid.WALLS:
             mid.decorate(self,left,right,depth,dy,top,num)
+            return True
+        if self.m.ref==bank.SITE:
+            bank.decorate(self,left,right,depth,top)
             return True
         if self.m.ref in east.WALLS:
             east.decorate(self,left,right,depth,dy,top,num)
@@ -784,6 +795,7 @@ def street_row(m):
     west.finishes(m)
     mid.finishes(m)
     east.finishes(m)
+    bank.finishes(m)
     groups,method=surfaces(m.ref,m.row)
     if m.ref in JOINED:
         join_annexes(groups,m.row['outline'])
@@ -890,7 +902,7 @@ def street_row(m):
                 if m.ref==east.FRONT:
                     east.glass_return(m,(a,b),(c,d),top)
                     continue
-                blank=hi-lo<=4 or m.ref in west.WALLS or m.ref in mid.WALLS or m.ref in east.WALLS
+                blank=hi-lo<=4 or m.ref in west.WALLS or m.ref in mid.WALLS or m.ref in east.WALLS or m.ref==bank.SITE
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER if blank else AUTO)
         m.groups.append([key,h,basis,minimum,levels,len(m.faces)])
     if not count:

@@ -1,0 +1,39 @@
+{
+  "key": "calle-cincuenta-multibank-contexto",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Shared evidence register update only. The six new photographs belong to MultiBank. These five preliminary neighbors have unchanged geometry, cameras and photograph assignments.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Verified the existing five meshes and their photograph assignments after the block register changed"
+    }
+  ],
+  "changes": {
+    "district/w1328660444": {
+      "before": "3a328dfc0a0c0d514aa9ef7f48a4362232770f0dca4839c1871697ce7937aac4",
+      "after": "514a95dc0dabfcdd8b3524a20e8f282c610aa3b68afb68554c2300a285ac242c"
+    },
+    "district/w1328660445": {
+      "before": "bc39967dadb7afeba1056c5cbdaf7310639dff8e1b3dc995c1ca840dbf3e57c9",
+      "after": "a87f11e89ebbfd8357af606e2573938be7c97f007a7dab1116a1daaf0f0f5a85"
+    },
+    "district/w1328660456": {
+      "before": "4b68becb488fac1c3eb6d97a01e80dc8e5cb20a78dcb5264d7d3f898f26be66f",
+      "after": "3e5c804506509795b35b83cdc9e71491580b907d18078037b677b9b993501d10"
+    },
+    "district/w385888308": {
+      "before": "e75d0ecadc4a228dcb86fe68e2688988ba72a66f091b00e1bbbfa1971208939e",
+      "after": "483ecc02a9ea24f95508fdbe3edad04c915c50297eccca16fe7c6c402db640f8"
+    },
+    "district/w1317288363": {
+      "before": "521f720d71cc3704bffc191c3a2226cb29bdb1ec9a00417f4626fc1e29ba543f",
+      "after": "68c4bc4c632e3268f8a9486b54796389e418c98eae2eb47fe72767d8624d238b"
+    }
+  }
+}

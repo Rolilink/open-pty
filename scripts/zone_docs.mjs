@@ -85,6 +85,7 @@ for(const z of zones){
       ]:[]),
       ...(id==='C2'?[
         '## Eastern Calle 50','',
+        '[MultiBank 50 on Calle 50]('+view('street-centro-multibank')+') · [Covered side drive]('+view('street-centro-multibank-detail')+') · [Model notes](../../../STREETS.md#edificio-multibank-50) · [Six reference photos](https://rolilink.github.io/open-pty/contributors/#district/w1319998977)','',
         '[Edificio MultiBank 50]('+view('C2-multibank')+') · [Condominio Leda]('+view('street-centro-leda')+') · [P.H. Oldy]('+view('C2-oldy')+') · [Models and estimates](../../../STREETS.md#eastern-calle-50)',''
       ]:[]),
       ...(id==='C2'?[
