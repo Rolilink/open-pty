@@ -4,6 +4,12 @@ For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
 zone issue in each mapping PR. Keep partial work open for other contributors.
 
+Use scripts for repeatable work. For Codex delegation, start with the
+[bounded worker](CONTRIBUTING.md#optional-codex-workers) in preview mode.
+Batch evidence from the same block and keep geometry edits separate.
+Keep only the coordinator persistent. Reserve specialist review for
+landmarks, difficult geometry and final acceptance.
+
 Use the [automatic discovery command](MAPILLARY.md#automatic-discovery)
 for new mapping references. Search only OpenStreetMap, Wikimedia Commons
 and Mapillary. Do not delegate searches to workers, browse for alternatives

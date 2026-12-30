@@ -134,6 +134,82 @@ dependencies, run `python3 scripts/map_harness.py quick perejil`.
 See the [mapping skill](.agents/skills/map-open-pty/SKILL.md#split-the-work-once)
 for the final checks.
 
+### Keep modeling briefs small
+
+For a routine edit, list the available functions and select one.
+
+```sh
+python3 scripts/map_harness.py focus --block basilica --only central34
+python3 scripts/map_harness.py focus --block basilica --only central34 --part roof
+```
+
+The second command prints the function, its source location, footprint
+IDs, height basis and a block check. It reads the registered generator
+without running it. It rejects held scenes and briefs over 6 KiB. Give
+the worker that output, the change and its verified constraints. If a
+helper matters, send just that helper. Keep cross-cutting changes with
+a reviewer who can inspect the full scene.
+
+#### Optional Codex workers
+
+Use scripts for arithmetic, discovery, rendering and checks. For small
+judgment calls, `scripts/map_worker.py` previews the route and prompt
+size offline. Add `--run` only when a separate worker is useful. This
+path uses a ChatGPT sign-in with the Codex CLI. Other setups can use
+`focus` directly.
+
+| Job | Model and effort | Scope |
+| --- | --- | --- |
+| `evidence` | Luna 6, low | Up to five comma-separated site IDs in one block |
+| `model` | Sol 6.2, low | A proposed diff to one named generator function |
+| `fix` | Sol 6.2, medium | One correction for a specific failed check |
+| `visual` | Terra 6.1, low | One to three project renders under `.cache/`, up to 2 MB each |
+| `trial` | Sol 6.2, low | The fixed roof exercise below |
+
+```sh
+python3 scripts/map_worker.py evidence --block basilica --only central34,granja,saloon \
+  --task 'Which claims in these records need stronger evidence?'
+python3 scripts/map_worker.py model --block basilica --only central34 --part roof \
+  --task 'Keep the dimensions and isolate the condenser spacing as a named constant.'
+```
+
+Send only cleared notes and your own renders. A run requests one
+ephemeral read-only turn in a temporary folder. It skips user config,
+disables shell access, web search, plugins and subagents, and requests
+no automatic fallback. It returns a candidate and Codex usage in JSON.
+Review the answer before applying a patch. Run the normal checks before
+accepting the result. The coordinator handles landmark decisions and final review.
+
+Identical requests can reuse an answer for six hours from a bounded
+local cache. A hit shows `calls: 0`. Changing the prompt, model, effort
+or image bytes invalidates the match. Recheck evidence even on a hit.
+If a job fails, inspect the cause before making another request. A
+changed task starts a new job. Limit corrections to one per edit.
+
+#### Try a new modeling worker
+
+Run `python3 scripts/roof_trial.py` and send just its output to a fresh
+worker with no tools or repository access. Use the same instructions
+for each trial. Save the numeric reply locally in `.cache/roof-reply.json`.
+
+```sh
+python3 scripts/roof_trial.py --check < .cache/roof-reply.json
+.venv-blender/bin/python -B scripts/roof_trial.py --rebuild < .cache/roof-reply.json
+```
+
+Record the first score, input and output tokens, time and any retry. If
+needed, ask once for only the failed values and insert them in the
+original array. Stop if the second score is below 9/9. The rebuild uses
+the project's Blender environment and a temporary copy of Edificio
+Central. It checks the native scene and compares the GLB byte for byte
+with the registered file. Investigate Blender version differences if
+an export changes. Delete the local reply after the trial.
+
+This exercise tests dimension recovery on one roof. Before assigning a
+new worker routine 3D work, also review a representative modeling edit
+from the street and above. Keep the source, terrain, engine and final
+review checks for each contribution.
+
 ### Your own work
 
 In the PR and the relevant site notes or source file, identify the author,
