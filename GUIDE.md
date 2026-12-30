@@ -23,6 +23,10 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**[Three floors and up](STREETS.md)** tracks the Balboa and Calle 50 frontages,
+the Paitilla study area and both Ocean Reef islands. Open `/#C1-baymall`
+to inspect the lower shops beside the larger towers.
+
 **[Panamá Centro · six floors and up](CENTRO.md)** covers 964 sites with
 mapped counts and eight additional tall buildings with height tags.
 The map streams 910 generated Blender meshes alongside 62 individual scenes.
@@ -425,6 +429,7 @@ model and cannot establish building dimensions or navigable water.
 
 Map database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
 available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+The [street inventory](STREETS.md) and `public/streets/` tiles are also part of the ODbL database.
 The editable derived database includes `public/city/`, `public/corridors.json`,
 `public/centenario.json`, `public/woodland/`, `public/crossings.json`, `public/decks.json`, `corredores.json`,
 `public/pacora.json`, `public/pacora/`, `public/avenidas.json`, `public/avenidas/`,

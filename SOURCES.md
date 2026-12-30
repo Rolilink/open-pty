@@ -1320,3 +1320,17 @@ See [the Calidonia grade](#checkpoint-25) for the modified Copernicus
 surface. Vehicle positions, planting infill, seating, jet shapes and bridge
 profiles are illustrative. Original additions by Rolilink use
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Balboa street buildings
+
+[Street inventory and method](STREETS.md) · [Marbella block](evidence/streets/marbella.json)
+
+The derived outlines and tags use the [same pinned OSM extract](CENTRO.md) as
+the district layer. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright),
+ODbL 1.0. The [street ledger](models/streets.json) identifies every way or
+relation version and the [terrain guide](TERRAIN.md) gives the elevation terms.
+Mapillary views by edward and a panorama by Omar David Sandoval Sida,
+all via Wikimedia Commons under CC BY-SA 4.0, inform the Marbella frontage. The block file records the original key, Commons revision,
+exact file hash, creator, license, observed feature and changes for each image.
+The photographs remain with the source. Only independently authored geometry
+is shown in the 3D tiles.

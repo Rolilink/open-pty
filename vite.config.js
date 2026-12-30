@@ -26,6 +26,10 @@ function publicFiles() {
     if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown Centro tile '+key)
     add('centro/'+key+'.json')
   }
+  for(const key of json('src/street-tiles.json')){
+    if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown street tile '+key)
+    add('streets/'+key+'.json')
+  }
   raw.set('THREE-LICENSE.txt','node_modules/three/LICENSE')
   return raw
 }

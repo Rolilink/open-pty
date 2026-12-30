@@ -1,0 +1,127 @@
+# Street buildings from three floors up
+
+[Walk to Bay Mall](https://rolilink.github.io/open-pty/map/#street-centro-baymall) · [See the block from above](https://rolilink.github.io/open-pty/map/#C1-baymall) · [Open the contributor map and photos](https://rolilink.github.io/open-pty/contributors/#district/w385314617)
+
+A storefront can sit under a much taller skyline. The shop entrance, the edge of the
+upper floor and the wall behind it should still be readable from the sidewalk.
+Our street models preserve the steps and courtyards in the mapped outlines.
+
+## How to read the survey
+
+The [street ledger](models/streets.json) pins an OpenStreetMap extract and records
+a status for each footprint in the study. The project defines each study area
+for this survey. Each corridor includes sites up to 30 m from its road and addressed
+buildings up to 150 m away. Calle 50 also goes by Avenida Nicanor de Obarrio.
+The study edge for Punta Paitilla and both Ocean Reef island ways are saved under
+`criteria`. A footprint can belong to more than one area. Count its OSM ID once
+in a city total.
+
+The largest recorded number of levels on the building or its associated parts
+sets eligibility. A floor count of three qualifies. An absent count stays
+`unknown`, including on islands. A footprint with an unusual outline or a tall
+height tag can still need a level survey. An estimated model can replace the base shell while its
+status stays `unknown`. Statistics about known floors exclude
+unknowns. Treat the estimates as a queue for further inspection.
+
+| Status | What the visitor sees |
+| --- | --- |
+| individual | A separately authored scene with a native Blender file |
+| centro | An existing [Centro](CENTRO.md) district mesh |
+| street | A block mesh generated in Blender and checked against its street evidence |
+| pending | A qualifying base footprint awaiting more work |
+| below | Fewer than three recorded floors |
+| unknown | Floor count unresolved |
+
+## Marbella retail row
+
+[Issue #18](https://github.com/Rolilink/open-pty/issues/18) · [Reference photographs and credits](evidence/streets/marbella.json)
+
+From west to east, these are separate low-rise buildings. The tall glazed grid
+and gold verticals behind them belong to other sites.
+
+| Building | Levels | Height | Shape to check |
+| --- | ---: | ---: | --- |
+| [Unnamed commercial building](https://www.openstreetmap.org/relation/16653463/history/1) | 3 | 9.6 m estimated | Three offsets across the face and a wide recessed middle |
+| [Innova Soft Latama](https://www.openstreetmap.org/way/385314619/history/6) | 3 | 9.6 m estimated | White horizontal ribbons around a narrow shopfront |
+| [Commercial terrace](https://www.openstreetmap.org/way/386406802/history/5) | Unknown | 11.7 m estimated | Three visible tiers, a low dark fascia and tensioned awning, all estimated |
+| [PH Bay Mall](https://www.openstreetmap.org/way/385314617/history/7) | 3 | 13 m mapped | Inferred arcade and a diagonal return at the east end |
+| [Sky Business Center](https://www.openstreetmap.org/way/385314616/history/6) | 4 | 12.8 m estimated | Deep irregular courtyard, segmented frontage and a louvred upper screen |
+
+Multiple street images show the contrast between white ribbons, projecting ledges
+and shaded commercial recesses. Trees and vehicles obscure the lower bays.
+The screen, arcade and western portals are interpretations. The dark visor in the
+close western view sits farther west than Bay Mall and serves as context only. No shop lettering,
+tenant identity, window spacing, depth, access rights or untagged dimensions
+are established by these views. Choose the original capture from the contribution
+map to compare the portion actually visible. No photos are embedded in meshes.
+
+## Build or contribute a block
+
+Start with the [mapping skill](.agents/skills/map-open-pty/SKILL.md) and the
+[registration guide](credits/README.md). Add one block to
+[`models/street_blocks.json`](models/street_blocks.json). Keep a separate
+file at `evidence/streets/<block>.json` with exactly those site IDs and the
+photos checked for that block. Use `appliesTo` on each photograph to name
+only relevant sites. A context shot of an adjacent high-rise cannot establish
+a shop entrance. Describe uncertainty and keep the public register honest.
+
+Use the pinned extract, terrain and Python environments from [CENTRO.md](CENTRO.md).
+The first two steps prepare measured footprints and pad elevations. The Blender
+step writes the compact geometry, reopens each temporary scene and checks every
+stored face and material. Run it without `--write` to preview in `.cache/`.
+Keep the local scenes out of the PR. Contributors can open the reopened files
+from `.cache/streets-scenes` in Blender.
+
+```sh
+python scripts/street_inventory.py --pbf .cache/panama-latest.osm.pbf
+node scripts/centro_grade.mjs --streets
+python scripts/street_blender.py --save --write
+node scripts/check_sources.mjs
+python scripts/credit_pictures.py
+npm run credits -- status
+node --test scripts/streets.test.js
+```
+
+Record the listed changes with the actual contributor, tools and review agents.
+Run the full checks and include aerial and pedestrian views before merging.
+Keep any height tag separate from estimates of 3.2 m per mapped level.
+
+The viewer loads a street file only with its matching 2 km terrain tile.
+Three.js and the Godot context export use that same assembly. An individual
+scene or existing district mesh must never leave a second shell underneath.
+The ledger, block selection, footprints and derived meshes are part of the
+[ODbL database](GUIDE.md). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+See [terrain credits](TERRAIN.md) and the individual photo records for the
+other terms.
+
+## Parcel and road checks
+
+The unnamed western podium surrounds the footprint of an existing 26-storey
+apartment tower. The commercial roof has an opening for it. Sky Business Center
+sits beside three through lanes and a service drive. Their mapped lines run
+about four metres apart. The road widths and exact curb are estimates. Locally
+the driveway shares pavement with the avenue. The rendering trims the edge at
+the shops and keeps the building clear. A short service spur ends at the wall.
+[Five adjoining OSM revisions](evidence/streets/marbella.json) are recorded
+under `connections`.
+
+The source images include Omar David Sandoval Sida’s 2023 panorama and
+sequential Mapillary views by edward. They are available on Wikimedia Commons
+under CC BY-SA 4.0. The panorama establishes roof order. Roadside frames
+show the white ribbon windows and a dark louvred return. Distortion and
+trees limit exact dimensions. Each entrance, tread and fitting is illustrative.
+
+### Why the shaded terrace has no official floor count
+
+The westbound sequence places the dark terrace between the white strips and
+the tall buildings to the east. The stepped retail footprint on w386406802
+and the setback visible in the overhead panorama support this interpretation.
+The exact correspondence, awning profile, railings and tier heights remain
+estimates. The [terrace view](https://rolilink.github.io/open-pty/map/#street-centro-balboavelo)
+has a separate [record and photos](https://rolilink.github.io/open-pty/contributors/#district/w386406802).
+No tenant name is inferred.
+
+For a similar block, put a justified, photo-supported visual estimate in
+`observed` in the block list with the tier count, modeled height and reasoning.
+The generator leaves `building:levels` empty, and the viewer calls the height
+a visual estimate. A measured or tagged count requires another survey.

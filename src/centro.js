@@ -2,6 +2,8 @@
 // Shared by the streaming viewer and Godot's context exporter. Keep this
 // small. The audit ledger and Blender meshes stay outside the startup JS.
 import {Color} from 'three'
+import streetKeys from './street-tiles.json' with {type:'json'}
+const streets=new Set(streetKeys)
 
 const tiles = new Set([
   '-1_-1','-1_-2','-1_-3','-1_-4','-1_0','-2_-1','-2_-2','-2_-3','-2_0',
@@ -10,6 +12,19 @@ const tiles = new Set([
 
 export function centroTile(key,read){
   return tiles.has(key) ? read('centro/'+key+'.json') : null
+}
+
+// Read only the extra blocks present in this tile. The same function serves
+// the interactive viewer and the geometry captured for the Godot exporter.
+export function districtTile(key,read){
+  const old=centroTile(key,read)
+  if(!streets.has(key))return old
+  return Promise.all([old,read('streets/'+key+'.json')]).then(([base,extra])=>{
+    for(const id of Object.keys(extra)){
+      if(base && Object.hasOwn(base,id))throw Error('Two district meshes for '+id)
+    }
+    return {...base,...extra}
+  })
 }
 
 // Baked geometry is in centimetres, relative to a building centre and its

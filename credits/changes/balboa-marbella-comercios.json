@@ -1,0 +1,44 @@
+{
+  "key": "balboa-marbella-comercios",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Four commercial facades and a separate shaded terrace. The terrace attribution, tiers, shop fittings and curb widths are estimates. Cut the commercial roof around the existing tower and fitted the road edge to the doors.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/r16653463": {
+      "before": null,
+      "after": "fac3fbd0c35d0324f7faad0ff87ff56a5f337e0cb8112bab02ca003e657ee02a"
+    },
+    "district/w385314616": {
+      "before": null,
+      "after": "46c0e213ac207a17879ee84c740856cb52cf3742e1c1dc69069d0826b0c5095b"
+    },
+    "district/w385314617": {
+      "before": null,
+      "after": "ac5cd6412965ea306d3e0ffbf3994e98da244bd8929bad00932d3befa07456b4"
+    },
+    "district/w385314619": {
+      "before": null,
+      "after": "1877f1ad1eead025af6e3031a330c9e08d5678368ac57d99c410d94c27b34331"
+    },
+    "district/w386406802": {
+      "before": null,
+      "after": "18669e5030080af9461e4fca068c403ce55c94918678e8c05ff675f5143d7744"
+    }
+  }
+}

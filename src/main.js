@@ -1,5 +1,5 @@
 import {channel} from './north.js'
-import {centroTile} from './centro.js'
+import {districtTile} from './centro.js'
 import {stairsByTile} from './hills.js'
 import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
@@ -163,6 +163,21 @@ const crossingViews = [
   ['C3-deck','Corredor Norte · Crossing',-1402,-7640,151,-27,13]
 ]
 const skylineViews=[
+  ['C1-balboaportal','Avenida Balboa · Galería oeste',-190,-681,117,28,39,9],
+  ['street-centro-balboaportal','Avenida Balboa · Galería oeste · Calle',-188,-662,34,29,-7.7],
+  ['street-centro-balboaportal-detail','Avenida Balboa · Galería oeste · Fachada',-182,-662,15,-32,-6],
+  ['C1-innova','Innova Soft Latama',-119,-680,116,16,39,9],
+  ['street-centro-innova','Innova Soft Latama · Calle',-120,-644,25,-24,-6],
+  ['street-centro-innova-detail','Innova Soft Latama · Fachada',-115,-642,12.6,-28,-4],
+  ['C1-baymall','PH Bay Mall',68,-651,123,24,39,10],
+  ['street-centro-baymall','PH Bay Mall · Calle',64,-633,38,31,-8],
+  ['street-centro-baymall-detail','PH Bay Mall · Fachada',57,-630,15,33,-6],
+  ['C1-skybiz','Sky Business Center',158,-640,166,26,39,10],
+  ['street-centro-skybiz','Sky Business Center · Calle',150,-610,26,19,-7],
+  ['street-centro-skybiz-detail','Sky Business Center · Fachada',150,-610,14.4,-33,-5],
+  ['C1-balboavelo','Marbella · Terraza comercial',-77,-675,113,22,43,11],
+  ['street-centro-balboavelo','Marbella · Terraza comercial · Calle',-68,-651,35,-21,-7],
+  ['street-centro-balboavelo-detail','Marbella · Terraza comercial · Fachada',-62,-649,15,20,-13],
   ['C1-cintacanchas','Bella Vista · Parque junto a las canchas',-780,-423,322,34,52,4.4],
   ['street-cinta-canchas','Bella Vista · Canchas de baloncesto',-807.9,-446.5,17,174.3,-3.6],
   ['street-cinta-canchas-detail','Bella Vista · Senderos',-764.7,-379.2,37.95,-53.18,0.15],
@@ -667,7 +682,7 @@ function updateTiles() {
     const key=t.x+'_'+t.z
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
     const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
-    Promise.all([load(t.file),wood,centroTile(key,resource)]).then(([data,trees,centro])=>{
+    Promise.all([load(t.file),wood,districtTile(key,resource)]).then(([data,trees,centro])=>{
       if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return
       data.lakeOutlet=key==='-5_-2'
@@ -1202,7 +1217,7 @@ canvas.addEventListener('click',e=>{
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner
   if(!b) { $('article').hidden = true; return }
-  const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type'}
+  const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type','visual estimate':'Visual estimate from open photos · floor count unknown'}
   const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
   const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
   if(b.hotelPoint) lines.splice(1,1,'Hilton Panama · n8243944690 · estimated frontage and height')

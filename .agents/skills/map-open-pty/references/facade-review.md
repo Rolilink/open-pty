@@ -260,3 +260,19 @@ old hospital still selects its own footprint.
 - Check the road surface and actual tagged lane counts in the aerial view.
   Reserve both parking aisles and sight lines before adding estimated cars,
   lamp posts, layered planting and groups of palms. Document the estimates.
+
+### Storefronts under a skyline
+
+Confirm the order of the parcels from the direction of travel, camera positions,
+cross streets, footprint returns and a second angle. A canopy ahead of the camera
+cannot justify placing it on a shop the camera has passed. Label pictures of
+other buildings as context and record the exact sites under `appliesTo`.
+
+Check the street view for opaque panels, buried doors, repeated frames and
+cameras under highways. Give a recessed shop jambs, a lintel, a real threshold
+fitted to the slope and a closed underside to each projecting slab. Vary window
+spacing only where the references or geometry warrant it. Keep a dark louvre
+separate from transparent glazing. If the lane strip crosses a door, test the
+mapped road axis and the actual wall before adjusting an inferred width. Check
+for other buildings above the roof as well as at street level. Keep one owner
+for every overlapping volume. See the [Marbella example](../../../../STREETS.md).
