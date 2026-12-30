@@ -11,6 +11,47 @@ export const frontageStops=[
   [-414.6,-398.2,-681]  // Princesa and Condesa to YOO
 ]
 
+// The entrance sequence shows horizontal courses continuing between the
+// wings. Model the connecting section separately in the site layer. Neither
+// the mapped notch nor the individual Blender footprint changes. The depth
+// behind the fascia is unknown. See models/skyline/princesa.md.
+export function sharedFront(site,ring){
+  const [x,z]=ring[1], [u,v]=ring[2]
+  const length=Math.hypot(u-x,v-z)
+  const dx=(u-x)/length,dz=(v-z)/length
+  const point=(s,d)=>[x+s*dx+d*dz,z+s*dz-d*dx]
+  const base=4.98
+  const panel=(a,b,front,back,lo,hi,color)=>{
+    site.tint(color)
+    const ring=[point(a,front),point(b,front),point(b,back),point(a,back)]
+    site.polygon([ring],base+hi,base+lo)
+    // Batch.polygon caps only the top. The soffit faces pedestrians below.
+    if(lo>0){
+      const bottom=ring.map(([x,z])=>[x,base+lo,z])
+      site.tint(0xe2dfd6)
+      site.quad(bottom[0],bottom[3],bottom[2],bottom[1])
+    }
+  }
+  const a=27.48,b=35.21
+  panel(a-.4,b+.4,2.4,7.5,0,17.34,0x263746)
+  panel(a,b,1.58,2.48,3.33,4.49,0xa9b6c4)
+  panel(a-.32,b+.32,1.88,2.48,.2,.86,0xf4f6f5)
+  for(let j=0;j<5;j++){
+    const h=4.75+j*3.15
+    // Short chords follow the same shallow bow as the two Blender wings.
+    for(let k=0;k<3;k++){
+      const s=a+k*(b-a)/3,t=s+(b-a)/3
+      const d=.13+1.94*(((s+t)/2-27.15)/27.15)**2
+      panel(s,t,d+.012,2.5,h-(j===0 ? .277 : .736),h+.408,0xa9b6c4)
+      panel(s,t,d+.06,2.5,h+.408,h+.517,0xf4f6f5)
+    }
+    if(j<4){
+      panel(a,b,2.26,2.55,h+.475,h+.969,0xf4f6f5)
+      panel(31.09,31.52,2.23,2.51,h+.95,h+2.43,0xf4f6f5)
+    }
+  }
+}
+
 export function waterfront(blocks,site,rings,elevation,low,high){
   const base=(low+high)/2
   const height=39.6

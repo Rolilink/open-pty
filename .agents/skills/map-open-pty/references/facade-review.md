@@ -146,8 +146,28 @@ bronze crown separately. From east to west check BICSA, Hilton, Waters,
 YOO and Princesa/Condesa together. A small separation between outlines
 does not prove a usable passage. Inspect the pedestrian sightline and
 mapped roads before adding any closure. Treat local reports as observations,
-not measurements. Check the common arcade under both residential wings.
+not measurements. Check the common podium under both residential wings.
 
 For each adjacent pair on Avenida Balboa, check pinned OSM streets, paths and
 open lots against cleared Mapillary street views. Preserve true breaks. Never
 fill the whole corridor automatically. Keep uncertain connections flagged.
+
+### Checking a curved base
+
+On Princesa y Condesa, the readable sign sits on a straight lintel. The
+courses above it bow in plan. The tall arched windows visible farther west
+belong to a different frontage. A single word such as “arched” cannot
+distinguish these forms.
+
+Before authoring, compare several checked Mapillary frames from approach,
+broadside and departure where possible. Use a sign and two fixed neighbors
+to follow the same building across the sequence. Check Commons skyline
+views from a different vantage for the roof and the ends of the slabs.
+Consecutive frames from one pass count as one viewpoint sequence. Record
+missing angles rather than inferring them from a camera heading.
+
+Test a shared base in the assembled district. A Blender view can omit the
+site geometry. Check an upward ray under every projecting section and a
+horizontal ray through the central recess above it. A flat top with no
+underside leaves holes at eye level. Preserve the mapped notch and label
+any estimated connecting section separately.

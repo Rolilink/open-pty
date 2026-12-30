@@ -1,28 +1,44 @@
 # Princesa y Condesa del Mar
 
-[Generator](princesa.py) · [Plan](princesa.plan.json) · [Evidence](princesa.sources.json) · [Block audit](balboaeste-audit.json)
+[Blender generator](princesa.py) · [Plan](princesa.plan.json) ·
+[Photo and map credits](princesa.sources.json) · [Block audit](balboaeste-audit.json)
 
-The mapped lot narrows between two wings. An estimated setback separates the upper volumes and leaves a connecting base. The balconies alternate in groups of three levels.
+One [mapped building](https://www.openstreetmap.org/way/146804082/history/4)
+covers 1,850.74 m² and has 33 tagged levels. It has two unequal residential
+wings and a shared base. Count this as one site in the district inventory.
 
-The [mapped outline](https://www.openstreetmap.org/way/146804082/history/4) covers 1,850.74 m².
-The mapped level counts are 33. Each section includes its lower
-storeys. The heights of adjoining sections are independent.
+## What the photographs show
 
-The scene rises 109.30 m from its embedded base at
-4.98 m EGM2008. Height basis is **Model estimate**. Ground elevation is estimated.
-The model uses estimated floor pitches, finishes and access details.
-The footprint has no tagged entrance node in the pinned extract.
+Seven [Mapillary frames by edward](https://commons.wikimedia.org/w/index.php?oldid=1316636115)
+on 27 August 2025 show the approach west along Avenida Balboa. Follow the
+frontage from YOO to the name above the dark entrance. The beam carrying
+the name is straight. The pale bands above it curve across the frontage.
+The white ends of the balconies return around the dark glass. The frame
+sequence is a single pass. The mapped camera heading alone does not
+establish the direction of view.
 
-## Inspect the relief
+The [2016 view by Dronepicr](https://commons.wikimedia.org/w/index.php?oldid=1322651543)
+and the [2025 view by RB Photo](https://commons.wikimedia.org/w/index.php?oldid=1315817583)
+place these wings just west of YOO. Look for the dark central slot and
+the white inner uprights above the lower glazing. The red roof peaks and
+tall arched windows farther west are a different pair of buildings.
 
-The ends of the decks shift sides in groups of three floors. Look under the
-slab at a return and check the gap to the sliding doors. The cadence and
-back elevation remain estimates.
+## Geometry and limits
 
-Run `node scripts/facade_review.mjs princesa --bearing 59`.
-The [profile generator](balboa_relief.py) builds the projecting geometry.
-The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
-records the near and middle distance measurements.
+The estimated height is **109.30 m** above an embedded 4.98 m EGM2008
+base. The floor pitch, entrance position, degree of curvature, window
+divisions, roof steps, side walls and rear are estimates. There is no
+tagged entrance node. No photograph is used as a texture.
+
+The Blender scene and its three render distances keep both incisions in
+the mapped outline. In the district, the [site layer](../../src/balboa_frontage.js)
+continues the podium bands across the street-side notch. Its depth is
+an estimate. It does not alter OSM, the tower footprint or routing.
+Check the underside from street level in the assembled Three.js or Godot
+scene. Use the isolated mesh to inspect the rounded balcony returns.
+
+Run `node scripts/facade_review.mjs princesa --bearing 59` to compare
+the same oblique view with and without color.
 
 ## Visit these views
 
@@ -32,17 +48,10 @@ records the near and middle distance measurements.
 | `/#street-princesa` | 38.63° | -17.00° | 186 |
 | `/#street-princesa-detail` | 17.63° | -6.50° | 187 |
 
-For a follow-up, identify a specific façade or doorway from a verified
-open photograph showing both the building and a fixed street corner.
-Reference [C1](https://github.com/Rolilink/open-pty/issues/18) and cite
-the creator, licence, pinned file version and camera direction.
-
-Map geometry © OpenStreetMap contributors, ODbL 1.0. See the linked
-records for exact versions and attribution. The original details are
+[C1 tracking issue](https://github.com/Rolilink/open-pty/issues/18).
+Map geometry © OpenStreetMap contributors, ODbL 1.0. Street photographs
+by edward via Mapillary and Wikimedia Commons under CC BY-SA 4.0. Skyline
+photographs by Dronepicr under CC BY 3.0 and RB Photo under CC BY 2.0.
+The [source register](princesa.sources.json) gives the exact revisions,
+file digests and terms. The original design details are
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-
-## Shared frontage
-
-The two wings retain a common base. A resident described the arches.
-The pier spacing, arch count and reveal depths are estimated. Inspect
-the curved soffits from street level and check the frontage toward YOO.

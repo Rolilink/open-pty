@@ -1,6 +1,6 @@
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import {addCentro} from './centro.js'
-import {waterfront,hotel} from './balboa_frontage.js'
+import {waterfront,hotel,sharedFront} from './balboa_frontage.js'
 import parts from '../models/parts.json' with {type:'json'}
 import {stairMesh} from './hills.js'
 import {streetLevel,blockStreet,shopfronts} from './west.js'
@@ -313,7 +313,10 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     site.street(points,width*.45,.72,elevation)
   }
   for (const [ref,h,source,rings] of data.buildings) {
-    if (replaced.has(ref)) continue
+    if (replaced.has(ref)) {
+      if(ref==='w146804082')sharedFront(site,rings[0])
+      continue
+    }
     if(data.centro?.[ref]) {
       addCentro(blocks,ref,data.centro[ref])
       continue
