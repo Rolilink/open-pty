@@ -16,6 +16,10 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 [Galería 50](https://rolilink.github.io/open-pty/map/#C2-galeriacincuenta) · [Madison 50 from above](https://rolilink.github.io/open-pty/map/#C2-madison) · [Banco Pichincha at street level](https://rolilink.github.io/open-pty/map/#street-centro-pichincha) · [Models and estimates](../../../STREETS.md#central-calle-50)
 
+## East of Obarrio
+
+[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales at street level](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [Church on Calle 50](https://rolilink.github.io/open-pty/map/#C2-cincuentatemplo) · [Models and estimates](../../../STREETS.md#east-of-obarrio)
+
 ## One task to try
 
 Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.

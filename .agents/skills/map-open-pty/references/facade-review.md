@@ -322,3 +322,9 @@ From eye height, pick out the entrance before accepting the model. Where a retur
 When a lower roof lies inside the parent ring, check each height with a vertical ray in the shipped 3D viewer geometry. Probe both wings and the core separately. In a top view, a roof covering a recessed area can resemble correct geometry even if its height is wrong. Check the exposed elevations from the street as well.
 
 Inspect the corners at maximum zoom. If a thin face rises above the end of the annex, check for a coordinate that doubles back along the parent edge after rounding. Project only the nearby junctions onto the same boundary and subtract the low wing from the upper footprint. Test the maximum vertex height at the exposed corner as well as the center. Show both returns from a second direction, and leave any shared wall unglazed.
+
+### Buildings on named grounds
+
+Check both the building outline and the surrounding grounds in the permitted OSM extract. A site name can locate a group of buildings without confirming which entrance belongs to which structure. Record the specific building as the owner. Do not infer symbols, inscriptions, towers or a roof profile from a nearby place name. Keep an unconfirmed elevation in the quick category and identify the photo needed to improve it.
+
+Use one street view for the whole elevation and one oblique view for the returns. Follow each shade to its ends. Stop it at a jamb and omit it where the bay is solid. A large hall needs a recognizable threshold and a single clear public entrance, even if the upper floors use repeating fins.

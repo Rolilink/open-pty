@@ -16,6 +16,9 @@ from centro_blender import Builder, make_poly, surfaces, pieces
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
 PROFILES = {
+    'w227992362':('pier',3.17,0xe3ddd3,[(45,-1367),(55,-1372),(45,-1345),(73,-1350),(60,-1342),(67,-1360),(70,-1378),(37,-1358),(64,-1374),(78,-1365),(52,-1350)]),
+    'w1433563271':('warehouse',4.83,0xd4cfbf,[(524,-1650),(556,-1596),(579,-1609)]),
+    'w1286594653':('sanctuary',3.24,0xf1e5d6,[(1126,-2407),(1130,-2386),(1161,-2381)]),
     'w383673784':('canopy',3.85,0xe1ccaa,[(-562,-999)]),
     'w383647797':('pier',4.22,0xe9e4d8,[(-434,-982),(-449,-971),(-466,-1031),(-482,-1048),(-442,-997),(-451,-1004)]),
     'w383673788':('shopband',3.73,0xc4cecc,[(-380,-1163),(-399,-1152)]),
@@ -118,6 +121,44 @@ class Row:
             pa,pb=self.pt(a,.006),self.pt(b,.006)
             self.m.face(STONE,[(*pa,0),(*pa,ha),(*pb,hb),(*pb,0)])
 
+    def sanctuary(self,left,right,depth,top,graded):
+        """A tall colonnade and one shaded portal. No unverified symbols."""
+        bays=max(5,round((right-left)/3.1)//2*2+1)
+        span=(right-left)/bays
+        # Keep the reveals vertical across both upper storeys. A full
+        # shop window at each level would hide the hall behind the porch.
+        self.sill(left,right,top-.34,top,.023,depth+.018,EDGE)
+        self.sill(left,right,top-.51,top-.345,.11,depth-.02,STONE)
+        for j in range(bays):
+            x,y=left+span*j,left+span*(j+1)
+            floor=(max(self.datum(x),self.datum(y))+.04 if graded else self.base)
+            if j==0:
+                self.sill(x,x+.24,self.base,top-.341,.104,depth+.012,FACE)
+            self.sill(y-.24,y if j==bays-1 else y+.24,self.base,top-.341,.104,depth+.012,FACE)
+            mid=(x+y)/2
+            if j==bays//2 and (round(self.a),round(self.b))==(1126,-2407):
+                # Project the surround towards the street. The inner
+                # jambs and shaded glass stay behind the outer fins.
+                self.sill(x+.03,y-.03,floor-.149,floor+.052,.036,depth+.019,STEP)
+                self.sill(x+.083,y-.083,floor+.055,floor+.14,.336,depth+.012,EDGE)
+                for u in (x+.14,y-.14):
+                    self.sill(u-.092,u+.092,floor+.14,3.036,.042,depth-.37,STONE)
+                    self.sill(u-.07,u+.07,floor+.14,3.04,.014,.071,EDGE)
+                self.sill(x-.366,y+.366,3.04,3.297,.018,depth+.021,EDGE)
+                self.sill(x-.364,y+.364,2.909,3.029,.011,.19,ACCENT)
+                self.sill(x+.188,y-.188,2.85,3.038,.105,depth+.01,STONE)
+                for u in (x+.385,mid,y-.385):
+                    self.sill(u-.057,u+.057,floor+.057,2.91,depth-.214,depth+.017,METAL)
+                base=3.28
+            else:
+                self.sill(x+.212,y-.212,self.base,3.95,.37,depth+.012,FACE)
+                self.sill(x+.214,y-.214,self.base,.52,.194,.41,STONE)
+                self.sill(x+.172,y-.172,3.94,4.108,.11,depth-.015,EDGE)
+                base=4.1
+            for place in (.33,.67):
+                u=x+place*span
+                self.sill(u-.057,u+.057,base,top-.51,depth*.62,depth+.011,STONE)
+
     def level(self,style,n,lo,hi,depth,left,right,bays,entrance,graded=False):
         # Keep groups aligned vertically while varying the bay rhythm
         # from one building to the next. Widths are relative estimates.
@@ -143,12 +184,17 @@ class Row:
             # separate transom used to cut back through the infill.
             self.sill(left,right,drop-.325,drop-.151,.065,depth+.013,ACCENT)
             self.sill(left,right,q-.095,q+.077,.079,depth+.014,EDGE)
+        entry_edge={'w227992362':(45,-1367),'w1433563271':(524,-1650)}
         y=left
         for k,w in enumerate(widths):
             x,space=y,scale*w
             y=x+space
             center=(x+y)/2
             opening=entrance and (k==bays//2 or k%3==1)
+            # Keep one clearly marked public entry at the stepped
+            # office and at the head of the commercial hall.
+            if self.m.ref in entry_edge:
+                opening=entrance and k==bays//2 and (round(self.a),round(self.b))==entry_edge[self.m.ref]
             if graded:
                 lo=max(self.datum(x),self.datum(y))+.037
                 q=lo+.48
@@ -233,9 +279,12 @@ class Row:
                     self.sill(t-.044,t+.044,lo+.84,lo+.984,.115,.196,METAL)
             elif style=='warehouse' and not entrance:
                 # Narrow ventilation strips for service facades.
-                for j in range(3):
-                    y0=drop-.86+j*.222
-                    self.sill(x+.37,y-.37,y0,y0+.073,inside-.02,depth-.017,EDGE)
+                supply=self.m.ref=='w1433563271'
+                if k%4 or not supply:
+                    margin=pier+.072 if supply else .37
+                    for j in range(3):
+                        y0=drop-.86+j*.222
+                        self.sill(x+margin,y-margin,y0,y0+.073,inside-.02,depth-.017,EDGE)
                 if not k%4:
                     self.sill(x+.041,y-.041,q-.09,drop-.023,.055,inside-.054,FACE)
             elif style=='cornice' and not entrance:
@@ -318,6 +367,9 @@ class Row:
         elif not self.base:
             self.slab(left,right,0,depth,.029,STEP)
             self.quad(left,right,0,.029,.015,STONE)
+        if style=='sanctuary':
+            self.sanctuary(left,right,depth,top,graded)
+            return True
         for j in range(num):
             lo=self.base+j*dy
             hi=self.base+(j+1)*dy
@@ -612,9 +664,10 @@ def street_row(m):
             # This edge list is already split at adjacent parts. Skip
             # tiny fragments and leave party walls uninterrupted.
             start=round(a),round(b)
-            if (m.ref,start) in (('w383673789',(-314,-1242)),
+            if (m.ref,start) in (('w1286594653',(1158,-2400)),
+                                 ('w383673789',(-314,-1242)),
                                  ('w383673784',(-532,-1006))):
-                # These returns share a wall with a taller neighbor.
+                # These returns share all or part of a wall with a neighbor.
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER)
                 continue
             if start in fronts and hypot(c-a,d-b)>6 and hi-lo>5:
@@ -632,7 +685,8 @@ def street_row(m):
                 else:
                     Builder.wall(m,a,b,c,d,lo,top,PLASTER)
             else:
-                Builder.wall(m,a,b,c,d,lo,top,AUTO if hi-lo>4 else PLASTER)
+                blank=m.ref=='w227992362' or hi-lo<=4
+                Builder.wall(m,a,b,c,d,lo,top,PLASTER if blank else AUTO)
         m.groups.append([key,h,basis,minimum,levels,len(m.faces)])
     if not count:
         raise ValueError((m.ref,'No exposed frontage'))

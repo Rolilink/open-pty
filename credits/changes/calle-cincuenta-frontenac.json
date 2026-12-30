@@ -1,0 +1,36 @@
+{
+  "key": "calle-cincuenta-frontenac",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Three quick models along Calle 50, with recessed offices, shaded warehouse bays and a three-storey church. Mapped footprints and levels guide massing. Four licensed area photos inform the context.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1286594653": {
+      "before": null,
+      "after": "2c9b1d483974b06cf4dcd07e967e5e5561ef620f727dc1d85cb6ff35271c6489"
+    },
+    "district/w1433563271": {
+      "before": null,
+      "after": "4440c609bbf89d60e2212f9aaa23149923f7b60841734c56e56d216284d517f2"
+    },
+    "district/w227992362": {
+      "before": null,
+      "after": "5cb2b8415cef329e06237045aa572547a6eace34b1c9a7a9c90845a01fa21fc0"
+    }
+  }
+}
