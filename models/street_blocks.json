@@ -25,5 +25,13 @@
       "w913235074"
     ],
     "evidence": "evidence/streets/abeja.json"
+  },
+  "bancocentral": {
+    "issue": 33,
+    "region": "Balboa",
+    "sites": [
+      "w385160877"
+    ],
+    "evidence": "evidence/streets/bancocentral.json"
   }
 }

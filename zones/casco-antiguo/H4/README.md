@@ -8,6 +8,12 @@ Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
 
 
+## Avenida Central and Balboa
+
+[Banco Nacional from above](https://rolilink.github.io/open-pty/map/#H4-bancocentral) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral) · [Doors and canopy](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral-detail)
+
+[Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)
+
 ## One task to try
 
 Check a junction where the compact historic blocks meet the wider avenues.

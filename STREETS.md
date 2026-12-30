@@ -137,3 +137,13 @@ a visual estimate. A measured or tagged count requires another survey.
 On the hospital site, the sequence starts with the curve in the eastern glass wall. The white end pier turns towards Avenida Balboa. Circular columns with blue collars run along the street before a multicolored arch frames the west entrance. These are parts of one [five-level footprint](https://www.openstreetmap.org/way/913235074/history/2). The construction site farther west has its own record.
 
 [Nine street views](evidence/streets/abeja.json) support the shape and order of the three frontages. Height is estimated at 16 m. The radius, door and stair positions, hidden side walls, roof profile, colors and planting are approximate. A bus stop obscures the base of the arch. [The building generator](scripts/street_abeja.py) produces the street mesh in tile `-1_0`. Run `node --test scripts/abeja.test.js` to compare the exported recesses and road clearance.
+
+## Banco Nacional on Avenida Central
+
+[From above](https://rolilink.github.io/open-pty/map/#H4-bancocentral) · [From the intersection](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral) · [Entrance detail](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral-detail) · [Contributor and photos](https://rolilink.github.io/open-pty/contributors/#district/w385160877)
+
+This corner belongs to the [Santa Ana task](https://github.com/Rolilink/open-pty/issues/33). It is also within the [Balboa study](https://github.com/Rolilink/open-pty/issues/18). The same OSM parent, `w385160877`, counts once.
+
+The [Blender generator](scripts/street_bank.py) fits a curve to six points on the corner. The canopy projects beyond the entrances. Upstairs, two tall window rows sit above the mezzanine. A curved parapet screens the front of the top level. The red roof color and five levels come from OSM. The shape follows [two historical views](evidence/streets/bancocentral.json), taken in 2009 and 2015. The 16 m height, radius, finishes, rear volume and entrances are estimates. The narrow ends step in from the outline to clear both walking routes. Current signage, furnishings and later alterations are unverified.
+
+Use `node --test scripts/banco_central.test.js` to check the exported curve, façade depth, ownership and ground clearance.

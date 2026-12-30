@@ -1,0 +1,28 @@
+{
+  "key": "santa-ana-banco-central",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 33,
+  "detail": "detailed",
+  "summary": "Rounded bank corner, three entrance bays, canopy, mezzanine, paired rows of windows and raised parapet. Five levels and roof color come from OSM. The finish, height and rear volume are estimates from historical views.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w385160877": {
+      "before": null,
+      "after": "dab12c0e78bb95a5fc0e4faee8e596dfa5b1e6d4feaa99e04446c2b06caf8631"
+    }
+  }
+}

@@ -14,6 +14,8 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [Courts](https://rolilink.github.io/open-pty/map/#street-cinta-canchas) · [Miramar](https://rolilink.github.io/open-pty/map/#street-cinta-miramar) · [Marbella footbridge](https://rolilink.github.io/open-pty/map/#street-cinta-marbella-detail) · [Plaza de la Democracia](https://rolilink.github.io/open-pty/map/#C1-cintaplaza)
 
+[Western end at Avenida Central](../../casco-antiguo/H4/) · [Curved bank frontage](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral)
+
 [Edificio La Abeja](https://rolilink.github.io/open-pty/map/#C1-abeja) · [Hospital colonnade](https://rolilink.github.io/open-pty/map/#street-centro-abeja-detail) · [Photos and field notes](../../../STREETS.md#edificio-la-abeja)
 
 [Bayfront court](https://rolilink.github.io/open-pty/map/#C1-bayfront) · [Grandbay approach](https://rolilink.github.io/open-pty/map/#street-centro-grandbay) · [Tower plans and reference photos](../../../models/skyline/bayfront.md)
