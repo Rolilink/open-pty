@@ -8,6 +8,10 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 [![Calle 50 and Paitilla in Open PTY](https://rolilink.github.io/open-pty/media/C2.jpg)](https://rolilink.github.io/open-pty/map/#sky-point)
 
+## Western Calle 50
+
+[Arti Muebles from above](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [P.H. Koroni 23 at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Fundación Gabriel Lewis Galindo](https://rolilink.github.io/open-pty/map/#C2-galindo) · [Models and estimates](../../../STREETS.md#western-calle-50)
+
 ## One task to try
 
 Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.

@@ -64,6 +64,10 @@ for(const z of zones){
         '[Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)','',
         '[Las Gemelas 1]('+view('H4-gemelas')+') · [Balconies from the street]('+view('street-centro-gemelas')+') · [Costa Sur]('+view('H4-costasur')+') · [Two stepped roofs](../../../STREETS.md#las-gemelas-1-and-costa-sur)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Western Calle 50','',
+        '[Arti Muebles from above]('+view('C2-artimuebles')+') · [P.H. Koroni 23 at street level]('+view('street-centro-koroni')+') · [Fundación Gabriel Lewis Galindo]('+view('C2-galindo')+') · [Models and estimates](../../../STREETS.md#western-calle-50)',''
+      ]:[]),
       '## One task to try','',task,'',
       'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
       '**Also in scope** — '+focus+'.','',

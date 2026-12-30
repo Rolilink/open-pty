@@ -1,0 +1,56 @@
+{
+  "key": "calle-cincuenta-oeste",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "quick",
+  "summary": "Eight quick Calle 50 models from Arti Muebles to Edificio Pacifico. Mapped levels, parts and hip roof tags govern the shapes. Four licensed street and district photos guide illustrative entrances and windows.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1315717693": {
+      "before": null,
+      "after": "d7aaf8067d290443d777fd31c190c75802436b54c6185e025a08b111fb513279"
+    },
+    "district/w383638699": {
+      "before": null,
+      "after": "7fd917ac848a920ceeba3811df10bc91915bf107bf29c37adc7c6079a59e30c0"
+    },
+    "district/w383638704": {
+      "before": null,
+      "after": "c9d3354b120f3b479bafd8a8a3d23557d299c4df35a13bb4d10936054a379ec8"
+    },
+    "district/w383639824": {
+      "before": null,
+      "after": "e5dc5d201844918c93d79d99189bb28496164712cec11163388e6fdcf7364e07"
+    },
+    "district/w383639826": {
+      "before": null,
+      "after": "974a69e0bbbc591c2048d4496f7f23f3f595f2dc61ae56328767481b84e31704"
+    },
+    "district/w383809408": {
+      "before": null,
+      "after": "d290ec1623c32c26537edfedc5bc3ec16d1fc636e7019991f49b00d4c812a1ae"
+    },
+    "district/w383809412": {
+      "before": null,
+      "after": "e33d315ff1551efdeb94347f123c632f81c5b4447734346bd8309fc0eb4dee29"
+    },
+    "district/w384887909": {
+      "before": null,
+      "after": "810673ed10a7f08b23e65c5d1f934fb49e515c90758a42ee671ff24b5cede838"
+    }
+  }
+}

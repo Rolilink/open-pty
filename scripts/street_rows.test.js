@@ -9,7 +9,7 @@ import {signedClearance} from './block_checks.mjs'
 const read=file=>JSON.parse(readFileSync(file))
 const blocks=read('models/street_blocks.json')
 const {sites}=read('models/streets.json')
-const tiles=['-2_0','-1_0']
+const tiles=read('src/street-tiles.json')
 const models=Object.assign({},...tiles.map(k=>read('public/streets/'+k+'.json')))
 const buildings=tiles.flatMap(k=>read('public/city/'+k+'.json').buildings)
 const polygon=new Map(buildings.map(([id,,,rings])=>[id,rings.map(r=>r.concat([r[0]]))]))
@@ -23,7 +23,7 @@ const names=["esquinacentral","centralgaleria","vendela","balboacinco","textura"
 const rows=blocks.santaanacentral
 const rad=a=>a*Math.PI/180
 
-function checkRow(block,ids,levels){
+function checkRow(block,ids,levels,area='H4'){
   assert.equal(block.sites.length,ids.length)
   const log=read(block.evidence)
   assert.ok(log.context.includes('illustrative'))
@@ -39,7 +39,7 @@ function checkRow(block,ids,levels){
       for(const ring of holes)assert.ok(signedClearance(x,z,ring)<=.025,id+' court')
     }
     const key=ids[index]
-    assert.ok(src.includes("['H4-"+key+"',"))
+    assert.ok(src.includes("['"+area+"-"+key+"',"))
     for(const suffix of ['','-detail']){
       const camera='street-centro-'+key+suffix
       const row=src.split('\n').find(line=>line.includes("['"+camera+"',"))
@@ -128,4 +128,36 @@ test('entrance paving follows the street grade at both ends of each frontage',()
       assert.ok(d(pt)<.94&&pt[2]-grade>=.09&&pt[2]-grade<.20,id+' curb at '+x)
     }
   }
+})
+
+test('the western Calle 50 group has eight independent owners and clear street views',()=>{
+  checkRow(blocks.callecincuentaoeste,["artimuebles","justocalle","cincuentapatio","koroni","cincuentaalas","galindo","pedrechi","pacificocalle"],[3,4,4,3,3,4,3,4],'C2')
+})
+
+test('the mapped hip roofs keep their original colors and sloping surfaces',()=>{
+  for(const [ref,color,peak] of [['w383638704',0xbd4835,1280],['w383639826',0x683017,960],['w383639824',0x853724,960]]){
+    const m=models[ref]
+    assert.equal(m.palette[1],color)
+    const facets=m.faces.filter(f=>f[0]===1).map(([, ...v])=>v.map(i=>m.vertices[i][2]))
+    assert.ok(facets.filter(t=>new Set(t).size>1).length>10)
+    const ys=facets.flat()
+    assert.equal(Math.max(...ys),peak)
+    assert.ok(Math.min(...ys)<peak-100)
+  }
+})
+test('the foundation at Federico Boyd preserves the four adjoining elevations',()=>{
+  const model=models.w383809412
+  assert.deepEqual(model.groups.map(q=>q[4]).sort(),[1,2,3,4])
+  const y=highest('w383809412')
+  for(const [x,z,h]of [[-865,-986,3.2],[-860,-1011,6.4],[-843,-990,9.6],[-846,-1003,12.8]])
+    assert.ok(Math.abs(y(x,z)-h)<.03,[x,z,y(x,z)])
+})
+
+test('the Justo Arosemena street camera faces openings despite a small corner return',()=>{
+  const m=models.w383638704
+  const pane=m.faces.filter(([mat])=>mat===5||mat===6)
+    .flatMap(([, ...ids])=>ids.map(i=>m.vertices[i]))
+    .map(([u,v])=>[m.center[0]+u/100,m.center[1]+v/100])
+  // The short end wall is at x > -1170. Look along the long street elevation.
+  assert.ok(pane.some(([x,z])=>x < -1180 && z > -914))
 })
