@@ -775,6 +775,15 @@ let deckY
 let dirty = true, flight, active = 0, lastUpdate = -Infinity, inspectionName
 const rad = T.MathUtils.degToRad
 
+// Read the true desktop camera after the same terrain and control limits
+// used by the public hash links. Only the local Godot exporter calls this.
+export function inspectionPose(id) {
+  const row=[...inspectionViews,...fieldViews].find(r=>r[0]===id)
+  if(!row) throw Error('Unknown inspection camera '+id)
+  inspect(id,true)
+  return [row[1],camera.position.toArray(),target.toArray(),camera.fov]
+}
+
 // Dev-time engine export reads just a loaded map tile, never the
 // foreground models. The production entry point drops this unused export.
 export function activeBlock(x,z) {

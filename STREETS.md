@@ -227,3 +227,9 @@ The five floors of [P.H. Ocean 27](https://www.openstreetmap.org/way/1488880363)
 [Two photographs](evidence/streets/oceanveintisiete.json) show the island setting and the city beyond. The image of the island roundabout includes a nearby residential building but does not conclusively identify Ocean 27. The sculpture in that image is outside this model.
 
 The two confirmed sites above two floors on Isla Este now have models. Nineteen other footprints lack counts there. Isla Oeste has 13 footprints without counts and no confirmed sites above two floors in this extract. Each island still needs a survey of actual building heights.
+
+## Inspect a street model
+
+Open [Madison 50’s record](https://rolilink.github.io/open-pty/contributors/#district/w383679710). The three links show its roof, the approach and a detail from the street. The photos below the contributor credit explain the scope of the references.
+
+In the [Godot 4 project](examples/godot), press **End** to jump to the street buildings, then use the arrow keys. Each group of three stops uses the same desktop camera positions as the web viewer. The [camera index](models/street_views.json) identifies the OSM building.

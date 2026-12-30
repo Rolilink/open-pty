@@ -20,7 +20,10 @@ const notice=[
   cover.credit,cover.creator,cover.doi,cover.terms,cover.changes
 ].join(' ')
 // Context blocks contain terrain even when they have no detailed buildings.
-const keys=['-1_-1','-1_0','-2_-1','-2_0']
+const {streetViews}=await import('./street_views.mjs')
+const visits=[...streetViews().values()]
+const keys=[...new Set(['-1_-1','-1_0','-2_-1','-2_0',...visits.map(v=>v.tile)])]
+const extra=[]
 const map=JSON.parse(readFileSync('public/city/manifest.json'))
 assert.equal(map.size,2000)
 assert(keys.every(key=>map.tiles.some(t=>t.x+'_'+t.z===key)))
@@ -43,6 +46,16 @@ try {
   assert.deepEqual(live,JSON.parse(files.get('catalog.json')))
   for(const key of keys) {
     checkPause()
+    // The original four context blocks are visible at startup. Move to
+    // the relevant street before asking the streaming viewer for a new one.
+    const visit=visits.find(v=>v.tile===key)
+    if(visit&& !['-1_-1','-1_0','-2_-1','-2_0'].includes(key)){
+      await page.goto(server.resolvedUrls.local[0]+'#'+visit.cameras[0])
+      await page.waitForFunction(async ([x,z])=>{
+        const {activeBlock}=await import('/src/main.js')
+        try{return !!activeBlock(x,z).meshes}catch{return false}
+      },key.split('_').map(Number),{timeout:90000})
+    }
     const src=await page.evaluate(async({key,notice})=>{
       const {contextFile}=await import('/scripts/godot_context.js')
       return contextFile(...key.split('_').map(Number),notice)
@@ -58,6 +71,21 @@ try {
     files.set(path,bytes)
     console.log(key,meta.nodes.map(n=>n.name).join(' '),bytes.length,'bytes')
   }
+  const cameras=visits.flatMap(v=>v.cameras)
+  const poses=await page.evaluate(async ids=>{
+    const {inspectionPose}=await import('/src/main.js')
+    return ids.map(inspectionPose)
+  },cameras)
+  assert.equal(poses.length,cameras.length)
+  for(const [i,[name,eye,at,fov]]of poses.entries()){
+    const owner=visits[Math.floor(i/3)]
+    assert(keys.includes(owner.tile))
+    assert.equal(eye.length,3)
+    assert.equal(at.length,3)
+    assert([...eye,...at,fov].every(Number.isFinite)&&fov>0&&fov<130)
+    assert(Math.hypot(eye[0]-at[0],eye[1]-at[1],eye[2]-at[2])>5)
+    extra.push({camera:cameras[i],tile:owner.tile,name,eye,at,fov})
+  }
   assert.deepEqual(errors,[])
 } finally {
   await browser?.close()
@@ -68,6 +96,7 @@ checkPause()
 mkdirSync('.cache',{recursive:true})
 const project=new Map([...files].map(([file,blob])=>['scenes/'+file,blob]))
 project.set('scenes/context.json',JSON.stringify(contexts))
+project.set('scenes/street_views.json',JSON.stringify(extra))
 // Avoid pre-import when opening the project in the editor.
 project.set('scenes/.gdignore','')
 for(const file of ['project.godot','Main.tscn','map.gd','README.md'])

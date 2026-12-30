@@ -96,3 +96,25 @@ test('no arbitrary thumbnail hosts, credentials or missing creators',()=>{
   assert(!script.includes('innerHTML'))
   assert(!JSON.stringify(data).match(/MLY\||\/Users\/|\.ts\.net\//))
 })
+
+test('street records link the three matching cameras and keep their ledger identity',async()=>{
+  const {streetViews}=await import('./street_views.mjs')
+  const sites=streetViews()
+  const ids=read('models/street_views.json')
+  for(const [ref,site] of sites){
+    const m=row('district/'+ref)
+    assert.equal(m.name,site.name)
+    assert.deepEqual(m.views,site.cameras)
+    assert.equal(m.views.length,3)
+    assert.equal(m.views[2],m.views[1]+'-detail')
+    assert.ok(m.photos?.length>0,ref)
+  }
+  const [first,second]=Object.keys(ids)
+  const missing=structuredClone(ids)
+  delete missing[first]
+  assert.throws(()=>streetViews(missing),/Link each street building/)
+  ids[first].above=ids[second].above
+  assert.throws(()=>streetViews(ids),/assigned twice/)
+  ids[first].above='https://invalid.example'
+  assert.throws(()=>streetViews(ids),/invalid view/)
+})

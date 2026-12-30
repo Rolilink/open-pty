@@ -45,8 +45,25 @@ const owner=catalog.tiles.find(t=>t.key===basilica.tile)
 assert(basilica.bounds[0]< -2000 && basilica.bounds[3]> -2000)
 assert(owner.bounds[0]< -2000 && owner.bounds[2]> -2000)
 const contexts=JSON.parse(read(sample,'context.json'))
-assert.deepEqual(contexts.map(c=>c.key).sort(),['-1_-1','-1_0','-2_-1','-2_0'])
-const extra=['.gdignore','context.json']
+const {streetViews}=await import('./street_views.mjs')
+const visits=[...streetViews().values()]
+const ids=visits.flatMap(entry=>entry.cameras)
+const keys=new Set(['-1_-1','-1_0','-2_-1','-2_0',...visits.map(v=>v.tile)])
+assert.deepEqual(contexts.map(c=>c.key).sort(),[...keys].sort())
+const cameras=JSON.parse(read(sample,'street_views.json'))
+assert.deepEqual(cameras.map(v=>v.camera),ids)
+for(const [i,v] of cameras.entries()){
+  const visit=visits[Math.floor(i/3)]
+  assert.equal(v.tile,visit.tile,v.camera)
+  assert.equal(v.eye.length,3)
+  assert.equal(v.at.length,3)
+  assert([...v.eye,...v.at,v.fov].every(Number.isFinite)&&v.fov>0&&v.fov<130,v.camera)
+  const [x,z]=v.tile.split('_').map(Number)
+  // Allow targets at tile seams. A lobby on the neighboring edge of a
+  // large building can be a short distance outside its owner's tile.
+  assert(Math.abs(v.at[0]-2000*x-1000)<1150&&Math.abs(v.at[2]-2000*z-1000)<1150,v.camera)
+}
+const extra=['.gdignore','context.json','street_views.json']
 for(const {key,path,bytes,sha256} of contexts) {
   assert.equal(path,'context/'+key+'.glb')
   extra.push(path)

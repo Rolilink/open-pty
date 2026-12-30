@@ -113,7 +113,10 @@ function inspect(m,{photos,edits}){
   const tier=node('div','profile '+m.detail)
   tier.append(node('i'),(m.detail==='quick'?'Quick':'Detailed')+' · '+category)
   const actions=node('div','actions')
-  if(m.camera)actions.append(anchor('../map/#'+m.camera,'View in 3D'))
+  if(m.views){
+    const labels=['From above','Street level','Façade detail']
+    m.views.forEach((id,index)=>actions.append(anchor('../map/#'+id,labels[index])))
+  }else if(m.camera)actions.append(anchor('../map/#'+m.camera,'View in 3D'))
   actions.append(proof(edit),anchor(file(m.register||m.asset),m.register?'Sources':'Map data'))
   const point=(8.97-m.z/110601).toFixed(5)+'° N, '+(79.52-m.x/109967).toFixed(5)+'° W'
   const coordinates=node('p','meta',point)

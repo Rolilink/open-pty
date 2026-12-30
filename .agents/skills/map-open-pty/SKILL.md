@@ -197,6 +197,8 @@ engine checks and independent reviews still apply. Recheck a changed tree.
 
 ### Credit the work before opening the PR
 
+For each new street model, add the OSM key, name and overhead camera ID to [the street camera index](../../../models/street_views.json). Test the three links from its contributor record. Run `npm run godot` and verify the exported project with the same view positions. The [record guide](../../../credits/README.md#link-the-three-street-views) explains the naming convention.
+
 - Follow the [recording guide](../../../credits/README.md). Run `npm run credits -- status`. Every changed scene, generated district mesh and survey tile needs a contribution record in the same PR.
 - Distinguish a quick generated pass from detailed site work. Group only features with the same public contributor, issue, detail and agents. Preserve the author of prior work. List every agent's tool, model, role, scope and open-weight status. Do not infer a model from the name of its client or silently omit an assistant used for research or review.
 - Link the actual photos used through the registered open references. Record digests, creator, credit, terms and changes. Run `python3 scripts/credit_pictures.py` for new approved Commons references and check the original links and gallery. Do not add raw evidence files.
