@@ -1334,3 +1334,7 @@ all via Wikimedia Commons under CC BY-SA 4.0, inform the Marbella frontage. The 
 exact file hash, creator, license, observed feature and changes for each image.
 The photographs remain with the source. Only independently authored geometry
 is shown in the 3D tiles.
+
+## Marbella tower courts
+
+[Bayfront and Grandbay](models/skyline/bayfront.md) use two OSM outlines and names from the pinned extract. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The tower heights and levels are estimates. Twelve views by edward from Mapillary and one panorama by Omar David Sandoval Sida via Wikimedia Commons are licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The [Bayfront](models/skyline/bayfront.sources.json) and [Grandbay](models/skyline/grandbay.sources.json) records identify the exact revisions and observations. See [terrain sources](TERRAIN.md) for the ground surface. The geometry uses no photographic textures.

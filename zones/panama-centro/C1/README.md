@@ -14,6 +14,8 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [Courts](https://rolilink.github.io/open-pty/map/#street-cinta-canchas) · [Miramar](https://rolilink.github.io/open-pty/map/#street-cinta-miramar) · [Marbella footbridge](https://rolilink.github.io/open-pty/map/#street-cinta-marbella-detail) · [Plaza de la Democracia](https://rolilink.github.io/open-pty/map/#C1-cintaplaza)
 
+[Bayfront court](https://rolilink.github.io/open-pty/map/#C1-bayfront) · [Grandbay approach](https://rolilink.github.io/open-pty/map/#street-centro-grandbay) · [Tower plans and reference photos](../../../models/skyline/bayfront.md)
+
 [Marbella shops from above](https://rolilink.github.io/open-pty/map/#C1-baymall) · [Arcade at street level](https://rolilink.github.io/open-pty/map/#street-centro-baymall) · [Street survey](../../../STREETS.md)
 
 [Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)

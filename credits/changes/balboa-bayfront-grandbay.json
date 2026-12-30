@@ -1,0 +1,32 @@
+{
+  "key": "balboa-bayfront-grandbay",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 18,
+  "detail": "detailed",
+  "summary": "Bayfront and Grandbay have separate through-courts, slab returns and rooflines. Both towers use estimated tiers, heights and entrances. The OSM level counts stay unknown.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/bayfront": {
+      "before": null,
+      "after": "4f66fc563ec40b48e1b5089f2c571fcbe57f281e5472e4b662126e3f01bdd03a"
+    },
+    "scene/grandbay": {
+      "before": null,
+      "after": "528f0fea6f609efdb5dff076cdf0b922d1f8451a9696b2dcb64b25ca49d2098c"
+    }
+  }
+}

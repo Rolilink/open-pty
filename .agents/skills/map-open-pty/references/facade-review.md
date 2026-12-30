@@ -276,3 +276,9 @@ separate from transparent glazing. If the lane strip crosses a door, test the
 mapped road axis and the actual wall before adjusting an inferred width. Check
 for other buildings above the roof as well as at street level. Keep one owner
 for every overlapping volume. See the [Marbella example](../../../../STREETS.md).
+
+### Adjacent towers with similar balcony grids
+
+Use the direction of travel, the order in which openings become visible and at least two stable neighboring roofs to assign each silhouette to its parcel. Verify the order with an oblique or overhead view. Document ambiguity. If the podium is obscured, call the entrance provisional.
+
+Check the court width in structural bays, jamb color, exposed bracing, underside, staggered returns and crown steps separately. Where there is evidence for an opening, test rays through the space and through both side walls at each detail level. Keep the opening clear of hidden floor plates. Compare both buildings side by side with the sequence at street and roof height. See [Bayfront and Grandbay](../../../../models/skyline/bayfront.md).

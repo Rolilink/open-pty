@@ -125,3 +125,7 @@ For a similar block, put a justified, photo-supported visual estimate in
 `observed` in the block list with the tier count, modeled height and reasoning.
 The generator leaves `building:levels` empty, and the viewer calls the height
 a visual estimate. A measured or tagged count requires another survey.
+
+### Modeling a tower with no floor tags
+
+[Bayfront and Grandbay](models/skyline/bayfront.md) have detailed individual scenes. Their source outlines still have no recorded floor count. Each scene stores the assumed tiers, height, translated footprint and reasons in its own plan. Look up both by OSM identifier in the survey and by scene in the [contribution map](https://rolilink.github.io/open-pty/contributors/#scene/bayfront). Keep these separate from the confirmed three-storey tally until a source establishes the count.
