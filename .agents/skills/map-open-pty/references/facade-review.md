@@ -1,0 +1,116 @@
+# Reviewing façade relief in Open PTY
+
+Use this check for a detailed high-rise, landmark or a reported flat façade.
+Keep the review local to the changed buildings. A district mesh can be useful
+context while a specific elevation still needs photographic verification.
+
+## Prepare one brief
+
+Use the approved block evidence. Match a permanent corner, street direction
+and neighboring outline before assigning any photograph. A shared podium
+does not establish that both towers have identical balconies.
+
+Write three short lines for the worker.
+
+1. **Locked facts.** Record the OSM owner, version, measured or tagged
+   height, level count, footprint, mapped parts and the terrain datum.
+2. **Visible form.** Identify the street-facing side. Describe the outline
+   and where glazing sits behind a slab, pier, canopy, arch or return.
+   Record which view supports each observation. Note obscured elevations.
+3. **Task and proof.** Name a generator function, the specific geometric
+   change and the two camera positions that should reveal it. Separate
+   estimates from tagged dimensions. Preserve source credits.
+
+For example, at [Le Méridien](../../../../models/skyline/meridien.md)
+the [cleared street observations](../../../../models/skyline/meridien.sources.json)
+support a covered colonnade, brackets, tall arched windows, a balustrade
+and a recessed service bay in the visible end wall. The tagged 48 levels
+and 159 m height constrain the envelope. The depth of the recess and
+repetition above the photos are estimates. The adjoining building has a
+separate outline and identification uncertainty.
+
+## Diagnose before editing
+
+| What you see | What to change in Blender | What to inspect |
+| --- | --- | --- |
+| A long striped wall with no change at the corner | Set back the glazing plane. Give piers, sills and slab edges a front, underside and end returns. | Orbit past a corner. The end faces should become visible and reveal the space behind them. |
+| Balconies look painted on | Model the projecting slab, its underside, a return and a railing attached at the slab. Keep the door behind the rail. | From below, see the soffit. From the side, see daylight or shadow between rail and door. |
+| A portico looks like a dark rectangle | Cut back the lobby. Continue the overhang onto supports and leave a clear path to the door. | At pedestrian height, the columns should occlude different parts of the lobby as the camera moves. |
+| A patterned end wall hides a recess | Cut the slot in the shell first. Add the back wall, side returns, window reveals and horizontal lips that the observations support. | Check an untextured view for a real recess. Check that a solid wall does not fill it. |
+| Every tower looks alike | Compare podium height, shaft count, setbacks, bay rhythm, parapet and roof profile with that building's evidence. Change the relevant section. | In an aerial view, identify the building by shape with signs and colors hidden. |
+| The only evidence is an OSM outline | Build the terrain-fitted context mass and any recorded parts. Label illustrative details and list the missing elevations. | Keep it in the generated category until the relevant views have been checked. |
+
+A smooth wall may be accurate. Preserve it when the evidence supports it.
+Do not add arbitrary ridges, logos or a neighbor's balconies to pass review.
+Use the least geometry that preserves the observed shadow breaks at each
+viewing distance. Keep supports, corners, large balconies and major setbacks
+in the middle distance. Reserve handles and mullions for the near mesh.
+
+## Run a small review
+
+From the repository root with the project dependencies and Chrome installed,
+capture a released building before the edit. Rebuild the approved Blender
+export between the two captures. The label keeps each sheet separate.
+
+```sh
+node scripts/facade_review.mjs meridien --bearing 59 --label before
+# Edit the generator, rebuild the model and refresh the distance meshes.
+node scripts/facade_review.mjs meridien --bearing 59 --label after
+node scripts/facade_review.mjs meridien --bearing 54 --height 11 --label entrance
+```
+
+For a second opinion, compare those sheets yourself or preview the optional
+worker request below. Use only credited project renders. Add `--run` once to
+request a review if the preview is correct and the worker is available.
+Use the block and ID from the building’s audit. For a new site without a
+baseline, use the revised and street views and say the baseline is missing.
+
+```sh
+python3 scripts/map_worker.py visual --block balboaeste --only meridien \
+  --image .cache/facades/meridien.before.jpg \
+  --image .cache/facades/meridien.after.jpg \
+  --image .cache/facades/meridien.entrance.jpg \
+  --task 'Compare the same corner. Check the paired windows, end slot and supports. Name a visible gap, one uncertainty and the next view needed. The recess depth is estimated.'
+```
+
+A useful response names the object and the correction. For example,
+“Frame 2, east wall. The unpainted surface still spans the space between
+the two window rows. Cut back the shell first. Check the center ray hits
+farther inside than both sides.” Reject a suggestion that just adds
+stripes. If the reviewed mesh already has that recess, record the visible
+result and move on. For these Balboa scenes,
+`node --test scripts/facade_depth.test.js` checks the modeled sections and
+shoots those three rays at Le Méridien.
+
+## Proof and acceptance
+
+- Run `node scripts/facade_review.mjs meridien --bearing 59` with the actual
+  ID and a bearing that exposes the front and the adjoining wall. Inspect
+  the full mesh and the untextured close-up. The sheet is a diagnostic,
+  separate from the neighborhood views. Use `--height 12` for a detail 12 m
+  above the base. Check the lower storeys and shaft separately.
+- Read the measurement beside the image. The command samples horizontal,
+  downward-facing right triangles 20–90% up the exported shaft. It keeps
+  the largest short leg at each distinct centimetre of elevation for spans
+  ≥1.4 m and depths of 0.12–2.5 m, then reports the count, median and maximum.
+  These are model dimensions. They cannot verify a real balcony depth.
+  A wide buried slab can produce a large value. A curved or flush façade
+  can have no sample. Check the actual gap in the unpainted view. Never add
+  geometry just to increase a number.
+- Compare the same camera before and after the change. Check an oblique
+  overview, a pavement-height view, and a close angle that shows both a
+  projecting edge and what lies behind it. Check the full mesh actually
+  loaded on desktop and phone. A successful click alone cannot prove depth.
+- Keep one source of ownership. Check that fins stay in the approved
+  perimeter, rails sit on slabs, entrances meet ground, and no opening
+  is blocked. Confirm tagged heights and roof steps at each detail level.
+- For a batch, check **every changed building**. A good neighboring tower
+  cannot clear a flat one. Mark each as verified, estimated context or
+  blocked, and say which elevation remains uncertain. A change in paint,
+  an increased triangle count or a passing export alone cannot clear a
+  reported relief defect.
+- Report one bounded correction per failed view. Give the frame, object,
+  observed defect and acceptance condition. If the evidence runs out,
+  preserve the uncertainty and ask the coordinator to review the gap.
+  Keep photos and temporary captures outside Git and attach only credited
+  project renders to a public PR.

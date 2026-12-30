@@ -13,6 +13,17 @@ The scene rises 109.30 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+The ends of the decks shift sides in groups of three floors. Look under the
+slab at a return and check the gap to the sliding doors. The cadence and
+back elevation remain estimates.
+
+Run `node scripts/facade_review.mjs princesa --bearing 59`.
+The [profile generator](balboa_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

@@ -13,6 +13,17 @@ The scene rises 31.68 m from its embedded base at
 The model uses estimated floor pitches, finishes and access details.
 The footprint has no tagged entrance node in the pinned extract.
 
+## Inspect the relief
+
+The short facets around the curved perimeter carry gallery edges, supports
+and guards. Check the profile from below where the outline turns. The bay
+divisions and hidden faces remain estimates.
+
+Run `node scripts/facade_review.mjs gusromares --bearing 59`.
+The [profile generator](balboa_relief.py) builds the projecting geometry.
+The [comparison table](../../AVENIDAS.md#façade-relief--checkpoint-50)
+records the near and middle distance measurements.
+
 ## Visit these views
 
 | Web view | Bearing from target | Pitch | Godot stop |

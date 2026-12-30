@@ -1245,3 +1245,22 @@ or qualifying changes under ODbL. No external photographs, textures or
 held model files were used in this layer. The adjusted [Copernicus grid](TERRAIN.md)
 supplies the foundation samples. Original code and design details by
 Rolilink use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+## Checkpoint 50
+
+The [façade revisions](AVENIDAS.md#façade-relief--checkpoint-50) use the
+same registered outlines, terrain and observations as checkpoints [47](#checkpoint-47)
+and [48](#checkpoint-48). No imagery is embedded. The particular street
+views by [edward](https://www.mapillary.com/app/user/edward) on Mapillary
+via Wikimedia Commons, 27 August 2025, retain their
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) credits.
+See each model’s source file for the applicable views, original links
+and versions. The upper floors, hidden faces, interior offsets and exact
+dimensions are interpretations. No additional height or entrance tags
+were inferred from a photograph.
+
+Map data © OpenStreetMap contributors under [ODbL 1.0](https://www.openstreetmap.org/copyright).
+Preserve attribution and share public database adaptations under ODbL.
+The original geometry details, code, guide and tests contributed by Rolilink
+use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Terrain and all third-party material retain their terms.

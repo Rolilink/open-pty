@@ -1,6 +1,6 @@
 ---
 name: map-open-pty
-description: Map or review a Panamá neighborhood, street, landmark, terrain feature or evidence report in Rolilink/open-pty. Use when taking a zone issue, checking open data or imagery, building a Blender scene, or preparing a linked mapping PR with source records and visual checks.
+description: Map or review a Panamá neighborhood, street, landmark, terrain feature or evidence report in Rolilink/open-pty. Use when taking a zone issue, checking open data or imagery, building a Blender scene, correcting flat façades and balcony relief, or preparing a linked mapping PR with source records and visual checks.
 ---
 
 # Map a piece of Open PTY
@@ -95,6 +95,11 @@ A successful check validates structure only.
 
 ## 4. Build the smallest affected area
 
+For a tower or landmark, read the [façade review](references/facade-review.md)
+before choosing the geometry. Keep the observed silhouette, podium steps
+and changes in depth in the brief. For generated district coverage, follow
+[the site ledger](../../../CENTRO.md) and clearly label the scope of review.
+
 1. Work from a clean branch or worktree. Follow the nearest approved site's
    generator and [rebuild example](../../../models/skyline/maranon.md).
    Use metres and the [project grid](../../../README.md#rebuild-the-geography).
@@ -175,6 +180,12 @@ those three separate commands. Source audits, Blender, visual checks,
 engine checks and independent reviews still apply. Recheck a changed tree.
 
 ## 5. Check the result and link it back
+
+For a reported flat façade, compare the same oblique camera before and
+after. Use the [untextured detail check](references/facade-review.md#proof-and-acceptance)
+to see the slab underside, return faces or recess behind glazing. A change
+in color or triangle count alone cannot close a relief complaint.
+Verify each affected building and name any elevation the evidence misses.
 
 For a new feature, add an overview and two distinct `street-` rows in
 [the viewer](../../../src/main.js) using unique IDs and labels. Follow

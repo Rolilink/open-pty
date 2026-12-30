@@ -21,6 +21,9 @@ performance, navigation, and Godot if affected. -->
 
 <!-- Attach credited overview, two street views and landmark detail or a
 short tour here. Add locations and bearings. Check signed-out access.
+For tower edits, show the front and a return together. Identify which relief
+is visible, which dimensions are estimates and which elevations are unknown.
+For a reported flat façade, include the same-camera comparison and untextured detail.
 Keep reference images, credentials, test captures and videos out of Git.
 For evidence or docs only, explain why the scene did not change. -->
 

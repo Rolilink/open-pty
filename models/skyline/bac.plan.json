@@ -796,6 +796,14 @@
     "frontRiseM": 0.718,
     "widthM": 10.0,
     "depthM": 6.25,
-    "podiumLevels": 3
+    "podiumLevels": 3,
+    "facadeProfile": {
+      "type": "twin-frame",
+      "projectionM": 0.98,
+      "bayM": 3.15,
+      "course": 4,
+      "glazingInsetM": 0.56,
+      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+    }
   }
 }

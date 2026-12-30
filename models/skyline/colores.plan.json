@@ -408,6 +408,14 @@
     "frontRiseM": 1.986,
     "widthM": 7.55,
     "depthM": 3.55,
-    "podiumLevels": 5
+    "podiumLevels": 5,
+    "facadeProfile": {
+      "type": "color-loggia",
+      "projectionM": 1.33,
+      "bayM": 3.8,
+      "course": 4,
+      "glazingInsetM": 0.91,
+      "basis": "Illustrative bay spacing, maximum projection and course grouping. Limit overhangs to the OSM outline. Finishes and unseen faces are estimates."
+    }
   }
 }

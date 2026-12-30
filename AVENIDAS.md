@@ -647,3 +647,39 @@ lists the corresponding Godot camera numbers.
 | [PH Waters on the Bay](models/skyline/waters.md) | 69 | 232.00 (OSM height tag) | `/#C1-waters` | `/#street-waters` | `/#street-waters-detail` | 203–205 |
 | [PH Los Delfines · Norte](models/skyline/delfinesnorte.md) | 58 | 188.70 (Model estimate) | `/#C1-delfinesnorte` | `/#street-delfinesnorte` | `/#street-delfinesnorte-detail` | 206–208 |
 | [P.H. Parque Urracá](models/skyline/parqueurraca.md) | 8, 2 | 30.32 (Model estimate) | `/#C1-parqueurraca` | `/#street-parqueurraca` | `/#street-parqueurraca-detail` | 209–211 |
+
+## Façade relief · checkpoint 50
+
+Compare each updated building to its own previous export at commit
+`482c3970` using the same 59° camera. The [review guide](.agents/skills/map-open-pty/references/facade-review.md)
+explains how to inspect an oblique detail in neutral light with the original
+materials and again with a single matte material. Check the street and
+overhead cameras listed above as well.
+
+The table gives the **largest sampled underside width** in metres in each
+model. The tool samples rectangular faces on the shaft. Check the visible
+gap between the outside edge and glazing before drawing conclusions.
+These readings describe the meshes. Architectural dimensions, hidden
+elevations and the alignment of the adjoining Vista Marina façade remain
+estimates. The source registers and mapped envelopes are unchanged.
+
+| Building | Previous near | Revised near | Revised middle | Detail to check |
+| --- | ---: | ---: | ---: | --- |
+| [Torre BAC](models/skyline/bac.md) | 0.25 | 0.95 | 0.95 | The two glazed sections have projecting vertical frames and crosspieces at four-storey intervals |
+| [P.H. Roca Mar](models/skyline/rocamar.md) | 0.44 | 1.28 | 1.29 | Stacked loggias switch sides in groups of three floors |
+| [PH Colores de Bella Vista](models/skyline/colores.md) | 0.44 | 1.32 | 1.33 | Alternating groups of four loggias expose vertical returns |
+| [PH 43 Green View](models/skyline/green43.md) | 0.44 | 1.21 | 1.22 | Stacked decks use a deeper slab every third storey |
+| [PH Belle View](models/skyline/belle43.md) | 0.44 | 1.22 | 1.22 | Narrower decks sit between upright screens with visible returns |
+| [P.H. Bella Vista](models/skyline/vista42.md) | 0.44 | 1.17 | 1.18 | The gallery has a separate edge, railing, return and inner window plane |
+| [Le Méridien Panama](models/skyline/meridien.md) | 0.44 | 1.48 | 1.48 | The portico sets the lobby 2.16 m behind the footprint |
+| [Edificio Vista Marina](models/skyline/vistamarina.md) | 0.44 | 1.48 | 1.48 | The recessed end bays, colonnade and balustrade follow the adjoining frontage as a provisional design |
+| [BICSA](models/skyline/bicsa68.md) | 0.25 | 1.38 | 1.39 | The shaft uses a projecting spine and framed courses every six levels |
+| [Princesa y Condesa del Mar](models/skyline/princesa.md) | 0.44 | 1.48 | 1.49 | The ends of the decks shift sides in groups of three floors |
+| [PH Villa del Mar](models/skyline/villamar.md) | 0.44 | 1.32 | 1.33 | The stacked balconies step out every fifth storey |
+| [Contraloría General de la República](models/skyline/contraloria.md) | 0.44 | 0.93 | 0.93 | Projecting vertical fins cross ledges on alternate storeys |
+| [Torre Davivienda](models/skyline/davivienda.md) | 0.25 | 1.20 | 1.20 | A deeper perimeter frame encloses the glazed bays |
+| [PH Los Delfines · Mar](models/skyline/delfinesmar.md) | 0.44 | 1.41 | 1.41 | The seaward tower has tiered balcony bands with returns at the opposite end from the northern model |
+| [Edificio Gusromares](models/skyline/gusromares.md) | 0.44 | 0.88 | 0.89 | The short facets around the curved perimeter carry gallery edges, supports and guards |
+| [PH Waters on the Bay](models/skyline/waters.md) | 0.44 | 1.59 | 1.59 | Recessed glazing sits behind the rail and edge of each balcony |
+| [PH Los Delfines · Norte](models/skyline/delfinesnorte.md) | 0.44 | 1.38 | 1.39 | The northern model reverses the balcony returns relative to the seaward model |
+| [P.H. Parque Urracá](models/skyline/parqueurraca.md) | 0.44 | 1.13 | 1.14 | Gallery slabs project from the longer wall with separate guards and side returns |
