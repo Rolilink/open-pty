@@ -22,6 +22,10 @@ def report(pbf, ids):
     index = json.loads((ROOT / 'models/parts.json').read_text())['sites']
     ids = sorted(ids)
     parts = {w: sorted({r[0] for r in index.get(w, [])}) for w in ids}
+    # Not all of the high-rise parts reached the original citywide shell set.
+    # The source and outline check below also applies to these two OSM parts.
+    if 'w146826465' in parts:
+        parts['w146826465'] = ['w1355388726', 'w1355388727']
     needed = set(ids) | {p for rows in parts.values() for p in rows}
     features = {}
     for way in osmium.FileProcessor(pbf).with_locations().with_filter(osmium.filter.EntityFilter(osmium.osm.WAY)):

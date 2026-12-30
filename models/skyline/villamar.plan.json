@@ -1,0 +1,165 @@
+{
+  "id": "villamar",
+  "title": "PH Villa del Mar",
+  "package": "C1",
+  "base": [
+    -535,
+    -677
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w386998074",
+  "features": {
+    "w386998074": {
+      "version": 3,
+      "timestamp_utc": "2023-11-05T04:11:31+00:00",
+      "history_url": "https://www.openstreetmap.org/way/386998074/history/3",
+      "tags": {
+        "name": "PH Villa del Mar",
+        "building": "yes",
+        "building:levels": "29"
+      },
+      "p": [
+        [
+          -525.04844,
+          -699.54026
+        ],
+        [
+          -515.71224,
+          -660.89628
+        ],
+        [
+          -545.15041,
+          -653.79569
+        ],
+        [
+          -554.55258,
+          -692.61664
+        ],
+        [
+          -525.04844,
+          -699.54026
+        ]
+      ],
+      "nodes": [
+        1600395729,
+        3903375261,
+        3903375262,
+        1600395699,
+        1600395729
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      5.44347,
+      6.23678
+    ],
+    "extremaXZHeightM": [
+      [
+        -520.26364,
+        -679.73522,
+        5.44347
+      ],
+      [
+        -550.19951,
+        -693.63816,
+        6.23678
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -525.04844,
+        -699.54026,
+        5.74672
+      ],
+      [
+        -515.71224,
+        -660.89628,
+        5.54493
+      ],
+      [
+        -545.15041,
+        -653.79569,
+        5.74888
+      ],
+      [
+        -554.55258,
+        -692.61664,
+        6.23527
+      ],
+      [
+        -525.04844,
+        -699.54026,
+        5.74672
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 29,
+    "groundM": 5.33,
+    "foundationDepthM": 1.03,
+    "firstSlabM": 5.73,
+    "pitchM": 3.2,
+    "roofScreenM": 4.15,
+    "heightM": 99.48,
+    "style": "ribbon",
+    "glazing": "6996a6",
+    "shadow": "284a5b",
+    "wall": "e6edee",
+    "trim": "7997ae",
+    "estimates": "29 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "upperInsetM": 1.7,
+    "frontXZ": [
+      -531,
+      -658
+    ],
+    "frontRiseM": 0.66,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 5
+  }
+}

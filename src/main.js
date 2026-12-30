@@ -359,6 +359,42 @@ const avenueViews=[
   ['C1-vista42','P.H. Bella Vista · Calle 42 · Vista aérea',-1049.752,-317.585,93,81,41,24.64],
   ['street-vista42','P.H. Bella Vista · Calle 42 · Desde la calle',-1042.463,-313.731,32.8155,87.7959,-12.8],
   ['street-vista42-detail','P.H. Bella Vista · Calle 42 · Acceso',-1042.463,-313.731,13.0841,66.7959,-6.5],
+  ['C1-meridien','Le Méridien Panama · Vista aérea',-588.159,-652.984,278,24,28,93.08],
+  ['street-meridien','Le Méridien Panama · Desde la calle',-584.868,-640.495,33.4621,38.3333,-17],
+  ['street-meridien-detail','Le Méridien Panama · Acceso',-584.868,-640.495,13.0841,17.3333,-6.5],
+  ['C1-vistamarina','Edificio Vista Marina · Vista aérea',-629.336,-644.416,278,-30,28,93.07],
+  ['street-vistamarina','Edificio Vista Marina · Desde la calle',-626.212,-631.991,33.4621,37.4329,-17],
+  ['street-vistamarina-detail','Edificio Vista Marina · Acceso',-626.212,-631.991,13.0841,16.4329,-6.5],
+  ['C1-bicsa68','BICSA · Vista aérea',-269.762,-678.102,354,29,28,140.32],
+  ['street-bicsa68','BICSA · Desde la calle',-272.671,-649.237,33.4621,21.7915,-17],
+  ['street-bicsa68-detail','BICSA · Acceso',-272.671,-649.237,13.0841,0.7915,-6.5],
+  ['C1-princesa','Princesa y Condesa del Mar · Vista aérea',-452.31,-687.86,191,-12,28,65.09],
+  ['street-princesa','Princesa y Condesa del Mar · Desde la calle',-450.826,-667.448,33.4621,38.6261,-17],
+  ['street-princesa-detail','Princesa y Condesa del Mar · Acceso',-450.826,-667.448,13.0841,17.6261,-6.5],
+  ['C1-villamar','PH Villa del Mar · Vista aérea',-535.126,-676.75,174,-24,38,60.04],
+  ['street-villamar','PH Villa del Mar · Desde la calle',-530.554,-657.851,33.4621,39.5609,-17],
+  ['street-villamar-detail','PH Villa del Mar · Acceso',-530.554,-657.851,13.0841,18.5609,-6.5],
+  ['C1-contraloria','Contraloría General de la República · Vista aérea',-672.53,-635.75,107,44,38,39.47],
+  ['street-contraloria','Contraloría General de la República · Desde la calle',-681.233,-624.562,33.4621,38.5404,-17],
+  ['street-contraloria-detail','Contraloría General de la República · Acceso',-681.233,-624.562,13.0841,17.5404,-6.5],
+  ['C1-davivienda','Torre Davivienda · Vista aérea',-496.534,-679.201,151,22,38,52.38],
+  ['street-davivienda','Torre Davivienda · Desde la calle',-493.853,-667.061,33.4621,38.2822,-17],
+  ['street-davivienda-detail','Torre Davivienda · Acceso',-493.853,-667.061,13.0841,17.2822,-6.5],
+  ['C1-delfinesmar','PH Los Delfines · Mar · Vista aérea',-14.955,-650.781,329,22,28,106.74],
+  ['street-delfinesmar','PH Los Delfines · Mar · Desde la calle',-21.824,-642.125,33.4621,-12.0834,-17],
+  ['street-delfinesmar-detail','PH Los Delfines · Mar · Acceso',-21.824,-642.125,13.0841,-33.0834,-6.5],
+  ['C1-gusromares','Edificio Gusromares · Vista aérea',-707.787,-641.703,66,124,49,23.53],
+  ['street-gusromares','Edificio Gusromares · Desde la calle',-714.961,-630.666,32.8155,-9.4131,-12.8],
+  ['street-gusromares-detail','Edificio Gusromares · Acceso',-714.961,-630.666,13.0841,-30.4131,-6.5],
+  ['C1-waters','PH Waters on the Bay · Vista aérea',-338.459,-700.895,354,18,28,132.58],
+  ['street-waters','PH Waters on the Bay · Desde la calle',-332.484,-675.731,33.4621,39.1794,-17],
+  ['street-waters-detail','PH Waters on the Bay · Acceso',-332.484,-675.731,13.0841,18.1794,-6.5],
+  ['C1-delfinesnorte','PH Los Delfines · Norte · Vista aérea',-15.562,-689.802,330,100,28,106.44],
+  ['street-delfinesnorte','PH Los Delfines · Norte · Desde la calle',-6.074,-682.95,33.4621,79.8023,-17],
+  ['street-delfinesnorte-detail','PH Los Delfines · Norte · Acceso',-6.074,-682.95,13.0841,58.8023,-6.5],
+  ['C1-parqueurraca','P.H. Parque Urracá · Vista aérea',-793.632,-652.255,98,-81,54,23.07],
+  ['street-parqueurraca','P.H. Parque Urracá · Desde la calle',-792.56,-641.314,32.8155,-2.7707,-12.8],
+  ['street-parqueurraca-detail','P.H. Parque Urracá · Acceso',-792.56,-641.314,13.0841,-23.7707,-6.5],
   ['C1-parqueobalboa','Estacionamiento · Avenida Balboa',-1636,676,179.412,-48.0484,48.163,2.33],
   ['street-parqueobalboa','Estacionamiento · Pasillo',-1636,676,31.4436,-30.6507,3.5081],
   ['C1-crucebalboa','Cruce de Calidonia · Dos calzadas',-1759.77,831,96.0334,48.6972,39.3719,5.081],
@@ -724,7 +760,7 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(avenueViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -811,6 +847,10 @@ function inspect(id,immediate=true) {
     // The usual portrait pullback moves inside La Ensenada. Keep
     // Anayansi's aerial position and fit the roof by widening the lens.
     if(id==='C1-anayansi') return move(x,z,d,rad(b),rad(pitch),immediate,57)
+    // Pulling these tall waterfront towers back by 43% would switch
+    // phones to a coarser mesh. Fit the roof with a wider lens.
+    if(/^C1-(waters|bicsa68|delfinesmar|delfinesnorte|meridien|vistamarina)$/.test(id))
+      return move(x,z,d,rad(b),rad(pitch),immediate,54)
     if(id==='C1-archivo') return move(x,z,200,rad(32),rad(38),immediate)
     if(id==='C1-loteria') {
       deckY=67

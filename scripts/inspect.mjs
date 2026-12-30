@@ -8,6 +8,42 @@ await mkdir(directory,{recursive:true})
 const list=JSON.parse(await readFile('inspections.json','utf8'))
 const landmarkCount=registry.length
 const cards={
+  'C1-meridien':[.5,/Le Méridien Panama.*159 m.*OSM height tag.*w146803177/],
+  'street-meridien':[.5,/Le Méridien Panama.*159 m.*OSM height tag.*w146803177/],
+  'street-meridien-detail':[.5,/Le Méridien Panama.*159 m.*OSM height tag.*w146803177/],
+  'C1-vistamarina':[.5,/Edificio Vista Marina.*159 m.*OSM height tag.*w146803176/],
+  'street-vistamarina':[.5,/Edificio Vista Marina.*159 m.*OSM height tag.*w146803176/],
+  'street-vistamarina-detail':[.5,/Edificio Vista Marina.*159 m.*OSM height tag.*w146803176/],
+  'C1-bicsa68':[.5,/BICSA.*246 m.*Model estimate.*w387006639/],
+  'street-bicsa68':[.5,/BICSA.*246 m.*Model estimate.*w387006639/],
+  'street-bicsa68-detail':[.5,/BICSA.*246 m.*Model estimate.*w387006639/],
+  'C1-princesa':[.5,/Princesa y Condesa del Mar.*109 m.*Model estimate.*w146804082/],
+  'street-princesa':[.5,/Princesa y Condesa del Mar.*109 m.*Model estimate.*w146804082/],
+  'street-princesa-detail':[.5,/Princesa y Condesa del Mar.*109 m.*Model estimate.*w146804082/],
+  'C1-villamar':[.5,/PH Villa del Mar.*99 m.*Model estimate.*w386998074/],
+  'street-villamar':[.5,/PH Villa del Mar.*99 m.*Model estimate.*w386998074/],
+  'street-villamar-detail':[.5,/PH Villa del Mar.*99 m.*Model estimate.*w386998074/],
+  'C1-contraloria':[.5,/Contraloría General de la República.*61.25 m.*OSM height tag.*w146803165/],
+  'street-contraloria':[.5,/Contraloría General de la República.*61.25 m.*OSM height tag.*w146803165/],
+  'street-contraloria-detail':[.5,/Contraloría General de la República.*61.25 m.*OSM height tag.*w146803165/],
+  'C1-davivienda':[.5,/Torre Davivienda.*86 m.*Model estimate.*w1212917411/],
+  'street-davivienda':[.5,/Torre Davivienda.*86 m.*Model estimate.*w1212917411/],
+  'street-davivienda-detail':[.5,/Torre Davivienda.*86 m.*Model estimate.*w1212917411/],
+  'C1-delfinesmar':[.5,/PH Los Delfines · Mar.*188 m.*Model estimate.*w146656954/],
+  'street-delfinesmar':[.5,/PH Los Delfines · Mar.*188 m.*Model estimate.*w146656954/],
+  'street-delfinesmar-detail':[.5,/PH Los Delfines · Mar.*188 m.*Model estimate.*w146656954/],
+  'C1-gusromares':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
+  'street-gusromares':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
+  'street-gusromares-detail':[.5,/Edificio Gusromares.*31.68 m.*OSM height tag.*w146803181/],
+  'C1-waters':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
+  'street-waters':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
+  'street-waters-detail':[.5,/PH Waters on the Bay.*232 m.*OSM height tag.*w844316664/],
+  'C1-delfinesnorte':[.5,/PH Los Delfines · Norte.*189 m.*Model estimate.*w1220677923/],
+  'street-delfinesnorte':[.5,/PH Los Delfines · Norte.*189 m.*Model estimate.*w1220677923/],
+  'street-delfinesnorte-detail':[.5,/PH Los Delfines · Norte.*189 m.*Model estimate.*w1220677923/],
+  'C1-parqueurraca':[.5,/P\.H\. Parque Urracá.*30 m.*Model estimate.*w146826465/],
+  'street-parqueurraca':[.5,/P\.H\. Parque Urracá.*30 m.*Model estimate.*w146826465/],
+  'street-parqueurraca-detail':[.5,/P\.H\. Parque Urracá.*30 m.*Model estimate.*w146826465/],
   'C1-bac':[.5,/Torre BAC.*115 m.*Model estimate.*w146655141/],
   'street-bac':[.5,/Torre BAC.*115 m.*Model estimate.*w146655141/],
   'street-bac-detail':[.5,/Torre BAC.*115 m.*Model estimate.*w146655141/],
@@ -267,9 +303,9 @@ try {
         const values=await page.locator('#areas option').evaluateAll(opts=>opts.map(o=>o.value).filter(Boolean))
         assert.ok(values.includes('C1-cinta') && values.includes('C1-cinta-calidonia'))
         assert.deepEqual(values.filter((v,i)=>values.indexOf(v)!==i),[],'duplicate area destinations')
-        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga','h2o','daniela','paseotreinta','balboa32','casas32','paseo32','parqueobalboa','crucebalboa','espana','gobernacion','artes','porras','glorieta','marina','nuovo','aquazul','vista','southbeach','balboabay','alexa','bonanza','habana','tarraco','americana','hatillo','gorgas','latino','cristorey','escuela','referencia','esquina','mundial','supreme','anayansi','bellavista','carmana','connie','clinicabv','integral','nacional','maternidad','nino','escuelapanama','innfiniti','dunas','cancun','mexico','ecuadoroeste','basilica','central34','granja','saloon','bac','rocamar','colores','green43','belle43','vista42'])
+        for(const site of ['yacht','skyres','torremar','balboapoint','ensenada','acera','destiny','boulevard','element','atalaya','ecuador','balboasur','officecenter','sands','balboaoeste','bayview','plazapacifico','zonapaga','h2o','daniela','paseotreinta','balboa32','casas32','paseo32','parqueobalboa','crucebalboa','espana','gobernacion','artes','porras','glorieta','marina','nuovo','aquazul','vista','southbeach','balboabay','alexa','bonanza','habana','tarraco','americana','hatillo','gorgas','latino','cristorey','escuela','referencia','esquina','mundial','supreme','anayansi','bellavista','carmana','connie','clinicabv','integral','nacional','maternidad','nino','escuelapanama','innfiniti','dunas','cancun','mexico','ecuadoroeste','basilica','central34','granja','saloon','bac','rocamar','colores','green43','belle43','vista42','meridien','vistamarina','bicsa68','princesa','villamar','contraloria','davivienda','delfinesmar','gusromares','waters','delfinesnorte','parqueurraca'])
           for(const prefix of ['C1-','street-'])assert.ok(values.includes(prefix+site),prefix+site)
-        for(const site of ['cristorey','escuela','referencia','esquina','mundial','supreme','anayansi','bellavista','carmana','connie','clinicabv','integral','nacional','maternidad','nino','escuelapanama','innfiniti','dunas','cancun','mexico','ecuadoroeste','basilica','central34','granja','saloon','bac','rocamar','colores','green43','belle43','vista42'])
+        for(const site of ['cristorey','escuela','referencia','esquina','mundial','supreme','anayansi','bellavista','carmana','connie','clinicabv','integral','nacional','maternidad','nino','escuelapanama','innfiniti','dunas','cancun','mexico','ecuadoroeste','basilica','central34','granja','saloon','bac','rocamar','colores','green43','belle43','vista42','meridien','vistamarina','bicsa68','princesa','villamar','contraloria','davivienda','delfinesmar','gusromares','waters','delfinesnorte','parqueurraca'])
           assert.ok(values.includes('street-'+site+'-detail'),site+' second street view')
         checkedMenu=true
       }
@@ -288,7 +324,7 @@ try {
         assert.equal(await page.locator('#zoom-road').textContent(),id.includes('-wide')?'Road':'Overview')
       }
       if (id in list) assert.ok(status.startsWith(list[id].name))
-      const civic=id.replace(/-detail$/,'').match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42)$/)
+      const civic=id.replace(/-detail$/,'').match(/^(?:street|C1)-(archivo|loteria|yacht|balboapoint|skyres|torremar|ensenada|acera|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca)$/)
       const park={
         'C1-cintanorte':'cintanorte','street-cinta-cancha':'cintanorte',
         'C1-cinta-monumento':'cintabalboa','street-cinta-balboa':'cintabalboa',

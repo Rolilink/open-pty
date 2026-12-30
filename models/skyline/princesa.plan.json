@@ -1,0 +1,256 @@
+{
+  "id": "princesa",
+  "title": "Princesa y Condesa del Mar",
+  "package": "C1",
+  "base": [
+    -442,
+    -688
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w146804082",
+  "features": {
+    "w146804082": {
+      "version": 4,
+      "timestamp_utc": "2023-11-05T04:11:31+00:00",
+      "history_url": "https://www.openstreetmap.org/way/146804082/history/4",
+      "tags": {
+        "name": "Princesa y Condesa del Mar",
+        "building": "apartments",
+        "building:levels": "33",
+        "addr:street": "Avenida Balboa"
+      },
+      "p": [
+        [
+          -472.28627,
+          -699.50708
+        ],
+        [
+          -464.21469,
+          -663.91568
+        ],
+        [
+          -437.2068,
+          -669.96556
+        ],
+        [
+          -440.5388,
+          -684.66443
+        ],
+        [
+          -433.36895,
+          -686.25708
+        ],
+        [
+          -429.99296,
+          -671.35913
+        ],
+        [
+          -411.17761,
+          -675.57303
+        ],
+        [
+          -419.43613,
+          -712.02712
+        ],
+        [
+          -440.8797,
+          -707.22703
+        ],
+        [
+          -437.70165,
+          -693.16965
+        ],
+        [
+          -440.48382,
+          -692.55028
+        ],
+        [
+          -443.5189,
+          -705.94406
+        ],
+        [
+          -452.5472,
+          -703.92006
+        ],
+        [
+          -472.28627,
+          -699.50708
+        ]
+      ],
+      "nodes": [
+        1600395771,
+        1600395779,
+        1600395765,
+        1600395755,
+        1600395738,
+        1600395760,
+        1600395711,
+        1600395697,
+        1600395713,
+        1600395714,
+        1600395702,
+        1600395673,
+        3869775628,
+        1600395771
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Estimated elevation from the adjusted Copernicus surface in public/relief. Sample every 0.25 m or closer along the projected outline with cutTerrain(makeTerrain(grid, bytes, nativePads()), []). No new terrain pad.",
+    "rangeM": [
+      5.1,
+      5.25843
+    ],
+    "extremaXZHeightM": [
+      [
+        -449.85914,
+        -667.13138,
+        5.1
+      ],
+      [
+        -468.25048,
+        -681.71138,
+        5.25843
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -472.28627,
+        -699.50708,
+        5.14808
+      ],
+      [
+        -464.21469,
+        -663.91568,
+        5.22339
+      ],
+      [
+        -437.2068,
+        -669.96556,
+        5.1
+      ],
+      [
+        -440.5388,
+        -684.66443,
+        5.1
+      ],
+      [
+        -433.36895,
+        -686.25708,
+        5.1
+      ],
+      [
+        -429.99296,
+        -671.35913,
+        5.1
+      ],
+      [
+        -411.17761,
+        -675.57303,
+        5.1
+      ],
+      [
+        -419.43613,
+        -712.02712,
+        5.1
+      ],
+      [
+        -440.8797,
+        -707.22703,
+        5.1
+      ],
+      [
+        -437.70165,
+        -693.16965,
+        5.1
+      ],
+      [
+        -440.48382,
+        -692.55028,
+        5.1
+      ],
+      [
+        -443.5189,
+        -705.94406,
+        5.1
+      ],
+      [
+        -452.5472,
+        -703.92006,
+        5.10512
+      ],
+      [
+        -472.28627,
+        -699.50708,
+        5.14808
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 33,
+    "groundM": 4.98,
+    "foundationDepthM": 0.4,
+    "firstSlabM": 4.75,
+    "pitchM": 3.15,
+    "roofScreenM": 3.75,
+    "heightM": 109.3,
+    "style": "terrace",
+    "glazing": "8daab1",
+    "shadow": "414d64",
+    "wall": "faf3df",
+    "trim": "c1ab93",
+    "estimates": "33 tagged levels. Height estimated from mapped levels. Footprint from OSM. Entrances, setbacks, finishes and roof equipment are illustrative.",
+    "upperInsetM": 1.94,
+    "frontXZ": [
+      -451,
+      -667
+    ],
+    "frontRiseM": 0.469,
+    "widthM": 7.55,
+    "depthM": 3.55,
+    "podiumLevels": 5
+  }
+}

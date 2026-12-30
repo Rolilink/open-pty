@@ -5,7 +5,7 @@ In the Open PTY checkout, install the Node dependencies and Chrome, then run
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
-Use the left and right arrow keys to visit 175 cameras. Drag with the left
+Use the left and right arrow keys to visit 211 cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
 toggles between the overview meshes and full nearby GLBs. Home resets the
 view. These are inspection cameras and can move through walls.
@@ -50,6 +50,8 @@ Stops 134–145 visit [Avenida Ecuador west of Avenida México](https://github.c
 Stops 146–157 visit [Basílica Don Bosco and Avenida Central](https://github.com/Rolilink/open-pty/blob/main/models/skyline/basilica.md). Compare the white arches from street level with the eight mapped parts from above. Continue to Edificio Central, La Granja and Saloon. The 30 m height applies only to the bell tower. The other heights and the side street entrances are estimates.
 
 Stops 158–175 visit [Avenida Balboa and Calles 42–43](https://github.com/Rolilink/open-pty/blob/main/AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47). Each group of three covers the skyline, the street and an estimated entrance.
+
+Stops 176–211 follow [eastern Avenida Balboa](https://github.com/Rolilink/open-pty/blob/main/AVENIDAS.md#eastern-avenida-balboa--checkpoint-48). The two buildings called Los Delfines are separate mapped footprints.
 
 The demonstration starts at Marañón and includes a 4 km square made of
 four 2 km blocks of terrain, roads and building outlines. Their

@@ -29,6 +29,10 @@ explains which older models remain on hold.
 | Puente de las Américas | `/#w147612377` |
 | Puente Centenario | `/#w147612785` |
 
+**Eastern Avenida Balboa** adds [twelve waterfront buildings](AVENIDAS.md#eastern-avenida-balboa--checkpoint-48).
+Try `/#street-meridien` for arched windows, `/#C1-waters` for the 69
+levels of Waters on the Bay and `/#C1-bicsa68` for the office skyline.
+
 **Avenida Balboa and Calles 42–43** have six new [Blender buildings](AVENIDAS.md#avenida-balboa-and-calles-4243--checkpoint-47).
 Open `/#C1-bac` to compare the two glass shafts, then `/#street-bac-detail`
 for the bank canopy. `/#C1-colores` looks down on the Calle 43 setbacks.
