@@ -208,3 +208,16 @@ Include the threshold, posts and planted strip in a close entrance view.
 Keep a second street angle across the lane that shows neighboring façades.
 Check that a desktop click and a phone tap hit the intended exposed wall
 after the trees are present. A tree can hide a valid test target.
+
+### Check construction dates and frame both roofs
+
+Compare the imagery dates with the part revisions. Document an unfinished
+site as construction if the registered data still says so. A pale work
+board, an exterior hoist and a fence can distinguish a construction site
+from the completed building next door. Keep the board blank and record
+where the evidence ends. Leave upper finishes marked as estimates.
+
+At the new Hospital del Niño, the first street view lost the 16-storey
+roof. Back the camera away until both the high and low rooflines fit,
+then use a separate close view for the open work level. Verify that the
+old hospital still selects its own footprint.

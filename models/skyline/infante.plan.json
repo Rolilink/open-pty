@@ -1,0 +1,268 @@
+{
+  "id": "infante",
+  "title": "Hospital del Niño · Obra de Avenida Balboa",
+  "package": "C1",
+  "base": [
+    -1243,
+    -63
+  ],
+  "verified": "2026-12-30",
+  "baseFeature": "w1307997344",
+  "features": {
+    "w1307997344": {
+      "version": 2,
+      "timestamp_utc": "2026-11-01T18:24:29+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1307997344/history/2",
+      "tags": {
+        "building": "construction",
+        "building:levels": "16",
+        "construction": "hospital",
+        "name": "Hospital del Niño"
+      },
+      "p": [
+        [
+          -1171.19254,
+          -53.02212
+        ],
+        [
+          -1199.25612,
+          -5.16507
+        ],
+        [
+          -1278.2784,
+          -50.88752
+        ],
+        [
+          -1314.97439,
+          -72.13397
+        ],
+        [
+          -1286.92181,
+          -119.97996
+        ],
+        [
+          -1171.19254,
+          -53.02212
+        ]
+      ],
+      "nodes": [
+        12112957152,
+        12112957151,
+        14339026953,
+        12112957150,
+        14339026952,
+        12112957152
+      ]
+    },
+    "w1574243705": {
+      "version": 1,
+      "timestamp_utc": "2026-11-01T18:24:29+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1574243705/history/1",
+      "tags": {
+        "building:levels": "16",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1278.2784,
+          -50.88752
+        ],
+        [
+          -1199.25612,
+          -5.16507
+        ],
+        [
+          -1185.05938,
+          -29.36457
+        ],
+        [
+          -1264.08166,
+          -75.08702
+        ],
+        [
+          -1278.2784,
+          -50.88752
+        ]
+      ],
+      "nodes": [
+        14339026953,
+        12112957151,
+        14339026954,
+        14339026955,
+        14339026953
+      ]
+    },
+    "w1574243706": {
+      "version": 1,
+      "timestamp_utc": "2026-11-01T18:24:29+00:00",
+      "history_url": "https://www.openstreetmap.org/way/1574243706/history/1",
+      "tags": {
+        "building:levels": "6",
+        "building:part": "yes"
+      },
+      "p": [
+        [
+          -1278.2784,
+          -50.88752
+        ],
+        [
+          -1314.97439,
+          -72.13397
+        ],
+        [
+          -1286.92181,
+          -119.97996
+        ],
+        [
+          -1171.19254,
+          -53.02212
+        ],
+        [
+          -1185.05938,
+          -29.36457
+        ],
+        [
+          -1264.08166,
+          -75.08702
+        ],
+        [
+          -1278.2784,
+          -50.88752
+        ]
+      ],
+      "nodes": [
+        14339026953,
+        12112957150,
+        14339026952,
+        12112957152,
+        14339026954,
+        14339026955,
+        14339026953
+      ]
+    }
+  },
+  "credit": "© OpenStreetMap contributors ODbL-1.0",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "extract": {
+    "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+    "date": "2026-12-26",
+    "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+    "changes": "Projected outline and selected tags. Share adapted databases or qualifying changes under ODbL 1.0."
+  },
+  "projection": {
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "originLonLat": [
+      -79.52,
+      8.97
+    ],
+    "metresPerDegree": [
+      109967,
+      110601
+    ],
+    "axes": "X east, Z south. Blender local X east, Y north, Z up. Metres."
+  },
+  "originalDetails": "Original architectural design details only CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "terrain": {
+    "input": "Copernicus DEM GLO-30 DSM",
+    "sourceSpacingArcSeconds": 1,
+    "horizontal": "WGS 84 (EPSG:4326)",
+    "vertical": "EGM2008 height (EPSG:3855), metres",
+    "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf",
+    "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+    "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    "sources": [
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+        "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+      },
+      {
+        "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N08_00_W080_00_DEM/Copernicus_DSM_COG_10_N08_00_W080_00_DEM.tif",
+        "sha256": "a6de73ee056d78eb1697358f34a17cbd89edcd66318743b2d60e63266a33fd6c"
+      }
+    ],
+    "gridSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+    "stepM": 50,
+    "processing": "Survey the existing adjusted Copernicus surface at <=0.24 m intervals along the OSM parent. Reproduce the viewer terrain and road cuts as in scripts/centro_grade.mjs. No new terrain pad.",
+    "rangeM": [
+      5.00735,
+      7.5336
+    ],
+    "extremaXZHeightM": [
+      [
+        -1175.91012,
+        -44.97718,
+        5.00735
+      ],
+      [
+        -1314.97439,
+        -72.13397,
+        7.5336
+      ]
+    ],
+    "samplesXZHeightM": [
+      [
+        -1171.19254,
+        -53.02212,
+        5.3191
+      ],
+      [
+        -1199.25612,
+        -5.16507,
+        5.19405
+      ],
+      [
+        -1278.2784,
+        -50.88752,
+        6.58046
+      ],
+      [
+        -1314.97439,
+        -72.13397,
+        7.5336
+      ],
+      [
+        -1286.92181,
+        -119.97996,
+        7.04751
+      ],
+      [
+        -1171.19254,
+        -53.02212,
+        5.3191
+      ]
+    ]
+  },
+  "design": {
+    "estimated": true,
+    "levels": 16,
+    "groundM": 4.87,
+    "foundationDepthM": 2.81,
+    "firstSlabM": 6.38,
+    "pitchM": 3.02,
+    "roofScreenM": 1.42,
+    "heightM": 53.1,
+    "style": "construction",
+    "glazing": "415361",
+    "shadow": "273542",
+    "wall": "ece9df",
+    "trim": "bbc4c9",
+    "estimates": "Marked as construction in OpenStreetMap. The 16- and 6-level sections are mapped. Narrow pale bays, a shadowed work level, upper vents and a temporary hoist follow open imagery. Upper enclosure, pitches, hoist position, height and construction stage are estimates.",
+    "frontXZ": [
+      -1185,
+      -29
+    ],
+    "frontRiseM": 0.49,
+    "widthM": 8,
+    "depthM": 2.82,
+    "podiumLevels": 6,
+    "facadeProfile": {
+      "type": "precast-and-open-frame",
+      "bayM": 3.17,
+      "projectionM": 0.56,
+      "glazingInsetM": 0,
+      "basis": "Estimated depth from the light precast face to the darker recessed window on the street side. The upper frame and back are approximate."
+    }
+  }
+}
