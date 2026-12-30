@@ -372,3 +372,9 @@ Build a continuous strip where courses meet to avoid coincident caps. Probe a br
 At [Plaza Paitilla](../../../../models/skyline/plazapaitilla.md), two projecting wall ends on one block can look like separate towers. Follow the slabs around the corner, locate the other stack and compare the rooflines. Leave the dark returns visible between the wall ends. Confirm that a raised approach, railings and the dark plinth remain continuous across a change in the footprint. Check at least one view along the ramp and one across it.
 
 For a [garage under glass](../../../../models/skyline/paitillanorte.md), trace the incline beside the gate. Match the number of ventilation courses and separate the sheltered columns from the glazing behind. Probe each recess in the exported scene, including the far version. Use a second street angle if a viaduct, ramp or terrain face hides the entrance. Preserve unknown floor counts even when the visual estimate is convincing.
+
+## Buildings behind a second roof
+
+Look at the [Santa Ana pair](../../../../STREETS.md#las-gemelas-1-and-costa-sur). Match the long slabs of Las Gemelas 1 to their end wall before deciding whether the roof in front belongs to the same parent. A view under the market shelter can confirm podium screens. Use clearer oblique views to judge upper openings. If a wet lens hides a return, record the uncertainty. Keep adjacent canopies and towers in their own footprints.
+
+Use the elevated approach for Costa Sur's projecting fins. Check them again across the end windows from the sidewalk. Look down at the roof for coplanar trim. Stop fins just below a closed cap unless imagery supports a parapet. For a shared street block, scope each capture with `appliesTo`. A view can support more than one building only if its observation identifies both.

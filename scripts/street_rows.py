@@ -1,8 +1,8 @@
 """Reversible rows along Balboa and Calle 50.
 
 Footprints, inner rings, mapped parts and roof tags are from OSM.
-All facade profiles are illustrative. See the context note in
-evidence/streets/santaanacentral.json and the review targets in STREETS.md.
+Elevations are illustrative. See each block's photographic register in
+evidence/streets/ and the review targets in STREETS.md.
 Map data © OpenStreetMap contributors, ODbL 1.0.
 """
 # SPDX-License-Identifier: CC0-1.0
@@ -12,6 +12,7 @@ from shapely.geometry.polygon import orient
 from shapely import MultiPoint, maximum_inscribed_circle, voronoi_polygons, delaunay_triangles
 from shapely.ops import split
 from centro_blender import Builder, make_poly, surfaces, pieces
+import santa_ana_fronts as santa
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
@@ -45,7 +46,7 @@ PROFILES = {
     'w383809408':('ribbon',3.89,0xccd6d9,[(-759,-959),(-751,-962),(-753,-974)]),
     'w384887909':('stack',3.17,0xd8d2bc,[(-700,-960),(-687,-963),(-715,-980),(-692,-987)]),
     'w1050667713':('slab',3.38,0xe6dec8,[(-2058,1259),(-2116,1277),
-                  (-2084,1261),(-2096,1262),(-2052,1262),(-2118,1294),(-2059,1248)]),
+                  (-2113,1285),(-2062,1251),(-2084,1261),(-2096,1262),(-2052,1262),(-2118,1294),(-2059,1248)]),
     'w385158350':('terrace',3.23,0xf0d9c4,[(-1992,1163),(-1971,1172),
                   (-1966,1161),(-2024,1137),(-1987,1152),(-2028,1149)]),
     'w1049492533':('cornice',3.41,0xdfc99e, [(-2299,1355)]),
@@ -407,44 +408,10 @@ class Row:
                 self.sill(x+.1,y-.1,drop-.14,drop-.04,.066,depth-.035,EDGE)
 
 
-    def gallery_level(self,n,lo,hi,depth,left,right):
-        """Pair deep balconies around vertical screens on the long elevation."""
-        groups=6
-        width=(right-left)/groups
-        for i in range(groups):
-            u,v=left+width*i,left+width*(i+1)
-            x,y=u+.047,v-.047
-            a=x+.22 if i%2==0 else x+width*.357
-            b=y-width*.357 if i%2==0 else y-.22
-            jamb=a-.09 if i%2 else b+.09
-            center=(a+b)/2
-            self.sill(x,y,lo+.012,lo+.275,.019,depth,EDGE)
-            self.sill(a+.031,b-.031,hi-.334,hi-.178,.052,depth-.011,FACE)
-            self.sill(x,y,hi-.173,hi-.012,.133,depth-.043,EDGE)
-            # Paired doors are recessed behind their own rail and divider.
-            for t in (a+.09,center,b-.09):
-                self.sill(t-.046,t+.046,lo+.208,hi-.169,depth-.112,depth+.031,METAL)
-            self.sill(jamb-.089,jamb+.089,lo+.214,hi-.172,.123,depth,FACE)
-            self.sill(a,b,lo+.205,lo+.518,.056,.239,ACCENT)
-            self.sill(a,b,lo+1.119,lo+1.2,.041,.205,METAL)
-            for j in range(5):
-                t=a+.058+(b-a-.116)*j/4
-                self.sill(t-.031,t+.031,lo+.515,lo+1.12,.08,.173,METAL)
-            # A side panel contrasts with each wide pair of balcony doors.
-            j,k=(x,a-.19) if i%2 else (b+.19,y)
-            self.sill(j,k,lo+.209,lo+1.075,.195,depth,FACE)
-            self.sill(j,k,hi-.75,hi-.165,.214,depth-.056,FACE)
-            t=k-.165 if i%2 else j+.165
-            self.sill(t-.09,t+.09,lo+1.07,hi-.733,.205,depth-.033,ACCENT)
-            if not i%2:
-                self.sill(x-.038,x+.133,lo+.02,hi-.015,.009,depth-.038,EDGE)
-            else:
-                self.sill(y-.133,y+.038,lo+.02,hi-.015,.009,depth-.038,EDGE)
-
     def draw(self,lot,style,bay,levels,top):
         residential=style in ('porch','stack','gallery','slab','island')
         pad=min(.94,self.length*.094)
-        wanted=1.83 if style=='slab' else (1.47 if residential else 1.1)
+        wanted=2.18 if style=='slab' else (1.47 if residential else 1.1)
         graded=not self.base and (self.m.ref in ('w1050667713','w385158350')
                                  or self.m.row['district']!='santaanacentral')
         if graded:
@@ -473,6 +440,9 @@ class Row:
         elif not self.base:
             self.slab(left,right,0,depth,.029,STEP)
             self.quad(left,right,0,.029,.015,STONE)
+        if self.m.ref in (santa.GEMELAS,santa.COSTA):
+            santa.decorate(self,left,right,depth,dy,top,first,num)
+            return True
         if style=='sanctuary':
             self.sanctuary(left,right,depth,top,graded)
             return True
@@ -481,9 +451,6 @@ class Row:
             hi=self.base+(j+1)*dy
             if style=='island':
                 self.island_level(first+j,lo,hi,depth,left,right,bays,graded and j==0)
-                continue
-            if style=='slab':
-                self.gallery_level(first+j,lo,hi,depth,left,right)
                 continue
             self.level(style,first+j,lo,hi,depth,left,right,bays,j==0 and not self.base,graded and j==0)
         if not self.base:
@@ -752,6 +719,7 @@ def street_row(m):
                0x364b51,0x54666a,0x766d62,0x925e46 if style in
                ('cornice','stack','canopy','pier') else 0x638288,0xbbafa0,
                0xe6dece,low]
+    santa.finishes(m)
     groups,method=surfaces(m.ref,m.row)
     if m.ref in JOINED:
         join_annexes(groups,m.row['outline'])

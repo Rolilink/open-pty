@@ -104,7 +104,9 @@ for(const [key,block] of Object.entries(blocks)){
   const versions=new Set()
   for(const photo of log.photos){
     validate(photo)
-    assert.equal(new URL(photo.url).hostname,'commons.wikimedia.org')
+    const host=new URL(photo.url).hostname
+    assert(host==='commons.wikimedia.org'||host==='www.mapillary.com','Block photo source')
+    if(host==='www.mapillary.com')assert(photo.captureId,'Missing direct capture ID')
     assert(/^[a-f0-9]{64}$/.test(photo.sha256)&&!versions.has(photo.sha256))
     versions.add(photo.sha256)
     assert(Array.isArray(photo.appliesTo)&&photo.appliesTo.length)

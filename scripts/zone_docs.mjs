@@ -66,7 +66,7 @@ for(const z of zones){
         '[Historical photos and model notes](../../../STREETS.md#banco-nacional-on-avenida-central) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w385160877)','',
         '[Kodak from above]('+view('H4-kodak')+') · [Street view]('+view('street-centro-kodak')+') · [Vendela courtyard]('+view('H4-vendela')+') · [Plaza La Central]('+view('street-centro-plazacentral-detail')+')','',
         '[Quick models and limitations](../../../STREETS.md#commercial-rows-in-santa-ana) · [Area photos](https://rolilink.github.io/open-pty/contributors/#district/r18226470)','',
-        '[Las Gemelas 1]('+view('H4-gemelas')+') · [Balconies from the street]('+view('street-centro-gemelas')+') · [Costa Sur]('+view('H4-costasur')+') · [Two stepped roofs](../../../STREETS.md#las-gemelas-1-and-costa-sur)',''
+        '[Las Gemelas 1]('+view('H4-gemelas')+') · [Balconies from the street]('+view('street-centro-gemelas')+') · [Costa Sur]('+view('H4-costasur')+') · [Two stepped roofs](../../../STREETS.md#las-gemelas-1-and-costa-sur) · [Las Gemelas references](https://rolilink.github.io/open-pty/contributors/#district/w1050667713) · [Costa Sur references](https://rolilink.github.io/open-pty/contributors/#district/w385158350)',''
       ]:[]),
       ...(id==='C2'?[
         '## Western Calle 50','',
