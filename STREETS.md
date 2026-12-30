@@ -191,3 +191,11 @@ Follow the seven commercial sites from Galería 50 past Grupo Tova to Banco Pich
 These are quick models. The [Calle 50 photographs](evidence/streets/callecincuentacentro.json) show the commercial setting. They do not establish the names of the three unnamed properties. The labels for those sites describe their shapes. OpenStreetMap supplies outlines, parts and floor counts. The distances between windows, storefront materials and entrances are estimates.
 
 The upper and lower roofs share the same perimeter junctions. This prevents a thin wall from rising above the tips of Madison’s two wings. The new camera looks back at them from the opposite side of the building. At Galería 50 and the bank, adjoining taller buildings cover the shared end walls.
+
+## East of Obarrio
+
+[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [Church on Calle 50](https://rolilink.github.io/open-pty/map/#C2-cincuentatemplo)
+
+These three sites follow Calle 50 east from Obarrio. Frontenac has five mapped levels around a recessed plan, and Casa de Materiales has four. The third footprint has three levels and a church tag. The model uses tall bays around a shaded entry. The building’s roof, glazing and colonnade are estimates.
+
+[Area photographs](evidence/streets/callecincuentafrontenac.json) give context for the contrast between offices and smaller commercial fronts. The unnamed church footprint lies near [Parroquia Nuestra Señora de Guadalupe](https://www.openstreetmap.org/way/600785884). The register keeps these records separate until a matching image establishes the exact building.

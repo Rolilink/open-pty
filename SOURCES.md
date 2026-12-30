@@ -1380,3 +1380,13 @@ Mapped roof form, color, levels and building parts use the project OpenStreetMap
 [Three photographs on the route](evidence/streets/callecincuentacentro.json) show the local mix of shaded storefronts and glass offices. They inform the estimated detailing of this group. Every photo links to a source revision and the specific sites where it was used. The records share existing thumbnails by file digest.
 
 James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons, CC0 1.0. Christian Córdova via Wikimedia Commons, CC BY 2.0. Floor counts and the stepped plan are from the OpenStreetMap extract.
+
+## East of Obarrio
+
+[The source register](evidence/streets/callecincuentafrontenac.json) links four local photographs and the sites where they apply. The images show district scale, a nearby podium, the street and the surrounding office towers. They do not identify individual doors or certify the architectural treatment of the church.
+
+- Lucas Martínez Farra… and James Castle via Wikimedia Commons, CC BY-SA 3.0.
+- LittleT889 via Wikimedia Commons, CC BY-SA 4.0.
+- AnyGang via Wikimedia Commons, CC0 1.0.
+
+OpenStreetMap records the church on [way 1286594653](https://www.openstreetmap.org/way/1286594653) and the name of the nearby grounds separately.

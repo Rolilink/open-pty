@@ -189,3 +189,16 @@ test('no full-height sliver wraps around the outer end of a low annex',()=>{
     assert.equal(Math.max(...end.map(p=>p[2])),max,key)
   }
 })
+
+test('the office, warehouse and church are separate models on both sides of a tile boundary',()=>{
+  checkRow(blocks.callecincuentafrontenac,["frontenac","materiales","cincuentatemplo"],[5,4,3],'C2')
+})
+
+test('only the Calle 50 side of the church carries a recessed door',()=>{
+  const c=models.w1286594653
+  // Only the door uses metal uprights. The eastern side abuts
+  // a lower building and must not contain a second entrance.
+  const points=c.faces.filter(([mat])=>mat===7).flatMap(([, ...v])=>v.map(i=>c.vertices[i]))
+  assert.ok(points.length)
+  assert.ok(points.every(([,z])=>c.center[1]+z/100 < -2405))
+})

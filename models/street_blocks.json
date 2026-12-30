@@ -89,5 +89,15 @@
       "w383673789"
     ],
     "evidence": "evidence/streets/callecincuentacentro.json"
+  },
+  "callecincuentafrontenac": {
+    "issue": 19,
+    "region": "Calle 50",
+    "sites": [
+      "w227992362",
+      "w1433563271",
+      "w1286594653"
+    ],
+    "evidence": "evidence/streets/callecincuentafrontenac.json"
   }
 }
