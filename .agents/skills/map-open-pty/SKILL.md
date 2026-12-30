@@ -149,6 +149,22 @@ registries. Workers return changed paths, checks and estimates or a
 specific missing fact, then exit. Only the coordinator keeps context,
 reviews the combined result and requests a bounded correction if needed.
 
+Use arithmetic or a script for a known transformation. For a localized
+edit to a cleared generator, start with a [single function](../../../CONTRIBUTING.md#keep-modeling-briefs-small).
+Run `python3 scripts/map_harness.py focus --block basilica --only central34 --part roof`
+with the actual block, ID and function. Include the requested change and
+only the relevant verified constraints. Keep full files, raw logs and
+references with the coordinator. Supply a missing dependency on request.
+Allow one correction limited to the failed fields. Escalate unresolved
+geometry or evidence questions to the appropriate reviewer.
+
+For [Codex workers](../../../CONTRIBUTING.md#optional-codex-workers),
+preview `python3 scripts/map_worker.py` with the job and scope. Add
+`--run` for a single turn. Use low effort for evidence, a routine
+generator change or visual triage. Use medium effort only to fix a
+specific failure. Reuse matching answers and check them independently.
+Never auto-apply a candidate or delegate approval.
+
 Run `python3 scripts/map_harness.py quick basilica` while iterating on
 that block. Substitute a test prefix for your block. This runs the source
 gate and matching `<block>.test.js` and `<block>_*.test.js` files. A
