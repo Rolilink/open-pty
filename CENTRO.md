@@ -10,13 +10,13 @@ the source of the height and the outline or part that you hit.
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Calidonia | 125 | 0 | 39 | 86 | 62 |
 | Bella Vista | 379 | 1 | 20 | 360 | 713 |
-| San Francisco | 105 | 7 | 2 | 110 | 1,601 |
+| San Francisco | 105 | 7 | 3 | 109 | 1,601 |
 | Curundú | 10 | 0 | 0 | 10 | 60 |
 | Bethania | 147 | 0 | 0 | 147 | 251 |
 | Pueblo Nuevo | 82 | 0 | 0 | 82 | 53 |
 | Río Abajo | 37 | 0 | 0 | 37 | 105 |
 | Parque Lefevre | 79 | 0 | 0 | 79 | 894 |
-| **Total** | **964** | **8** | **61** | **911** | **3,739** |
+| **Total** | **964** | **8** | **62** | **910** | **3,739** |
 
 The first two columns describe eligibility. The next two describe the
 same 972 sites by representation. A site may have multiple tower shafts.
@@ -34,13 +34,13 @@ audit of one map snapshot and cannot certify every real building.
   an uncounted outline only when it has a mapped height of at least 20 m.
   The two overlapping Paseo del Mar relations share an existing podium owner.
 - Within 30 m of the mapped Avenida Balboa road centre lines, all 30
-  qualifying sites have geometry. Twenty-nine use individual scenes.
+  qualifying sites have geometry. All 30 use individual scenes.
   [Hospital del Niño](models/skyline/infante.md) retains its construction status and separate 6- and
-  16-level sections. Megapolis Outlets keeps a raised section starting
+  16-level sections. [Megapolis Outlets](models/skyline/outlets.md) keeps a raised section starting
   at 3 m. The 27 other waterfront outlines without usable counts are
   listed in `waterfrontReview`, including Bayfront Tower and Grandbay Tower.
 - The [Blender builder](scripts/centro_blender.py) uses 126 previously
-  checked stepped profiles, splits another 268 outlines into mapped
+  checked stepped profiles, splits another 267 outlines into mapped
   sections and models 517 from their outlines. Storey bands use actual
   level counts where available. A floor pitch of 3.2 m supplies heights
   when no height is tagged. Untagged remainder areas can use the existing
