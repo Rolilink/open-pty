@@ -24,6 +24,8 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [Decapolis Hotel Panama City](https://rolilink.github.io/open-pty/map/#C1-decapolis) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-decapolis) · [Detail](https://rolilink.github.io/open-pty/map/#street-centro-decapolis-detail) · [Model and estimates](../../../models/skyline/decapolis.md)
 
+[Hotel Las Américas Golden Tower Panamá](https://rolilink.github.io/open-pty/map/#C1-goldentower) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-goldentower) · [Detail](https://rolilink.github.io/open-pty/map/#street-centro-goldentower-detail) · [Model and estimates](../../../models/skyline/goldentower.md)
+
 [PH Bahía Balboa](https://rolilink.github.io/open-pty/map/#C1-bahiabalboa) · [From the viaduct](https://rolilink.github.io/open-pty/map/#C1-bahia-elevado) · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)
 
 [Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)

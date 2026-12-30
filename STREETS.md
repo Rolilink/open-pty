@@ -243,3 +243,7 @@ In the [Godot 4 project](examples/godot), press **End** to jump to the street bu
 ## Decapolis and the mall crossing
 
 [Walk under the bridge](https://rolilink.github.io/open-pty/map/#street-centro-decapolis-detail) or [look toward the glass corner](https://rolilink.github.io/open-pty/map/#street-centro-decapolis). The hotel and crossing share one scene. [The street record](https://rolilink.github.io/open-pty/contributors/survey.html#w366748213) still has unknown floors. [Model notes](models/skyline/decapolis.md) explain the estimated street frontage.
+
+## Via Italia and Avenida Balboa
+
+[Golden Tower](https://rolilink.github.io/open-pty/map/#C1-goldentower) curves toward the junction. The upper surface changes depth across a diagonal seam. Compare [the entrance](https://rolilink.github.io/open-pty/map/#street-centro-goldentower-detail) with the [street views and author record](https://rolilink.github.io/open-pty/contributors/#scene/goldentower). This hotel and Decapolis have separate footprints. Both remain outside confirmed floor totals.
