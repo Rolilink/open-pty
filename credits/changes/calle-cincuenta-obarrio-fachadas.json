@@ -1,0 +1,38 @@
+{
+  "key": "calle-cincuenta-obarrio-fachadas",
+  "day": "2026-12-30",
+  "by": "Rolilink",
+  "issue": 19,
+  "detail": "detailed",
+  "summary": "Rebuilt Frontenac, Casa de Materiales and the galleries of an unnamed church footprint from 18 captures. The church name is unconfirmed. The screened entrance, dimensions, lower roof and hidden walls are estimates.",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6 family",
+      "openWeights": "no",
+      "scope": "Blender, site evidence, cameras and geometry checks"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Checked glass returns, separate fin banks, canopy depth and side gallery supports"
+    }
+  ],
+  "changes": {
+    "district/w227992362": {
+      "before": "5cb2b8415cef329e06237045aa572547a6eace34b1c9a7a9c90845a01fa21fc0",
+      "after": "3dfef4527c0f3240912b78f0afd7ea82d28e3c85e0aba6d9b898744883509a3d"
+    },
+    "district/w1433563271": {
+      "before": "4440c609bbf89d60e2212f9aaa23149923f7b60841734c56e56d216284d517f2",
+      "after": "306bfc8d05bf703268085a4750356697dd66101a02cf250d307458ac0aac5f3c"
+    },
+    "district/w1286594653": {
+      "before": "2c9b1d483974b06cf4dcd07e967e5e5561ef620f727dc1d85cb6ff35271c6489",
+      "after": "8127048b476f209b241017c6220a7184785113ced3767198b0a85a168adf726f"
+    }
+  }
+}

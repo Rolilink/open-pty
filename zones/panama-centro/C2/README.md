@@ -18,7 +18,7 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 ## East of Obarrio
 
-[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales at street level](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [Church on Calle 50](https://rolilink.github.io/open-pty/map/#C2-cincuentatemplo) · [Models and estimates](../../../STREETS.md#east-of-obarrio)
+[Edificio Frontenac](https://rolilink.github.io/open-pty/map/#C2-frontenac) · [Casa de Materiales at street level](https://rolilink.github.io/open-pty/map/#street-centro-materiales) · [Church on Calle 50](https://rolilink.github.io/open-pty/map/#C2-cincuentatemplo) · [West gallery](https://rolilink.github.io/open-pty/map/#street-centro-cincuentatemplo) · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w1286594653) · [Models and estimates](../../../STREETS.md#east-of-obarrio)
 
 ## Eastern Calle 50
 

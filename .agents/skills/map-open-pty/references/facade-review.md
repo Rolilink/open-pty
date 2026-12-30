@@ -396,3 +396,9 @@ A mapped level count can describe a local peak. If a stair or a round corner ris
 At [central Calle 50](../../../../STREETS.md#central-calle-50), compare the main approach with a view down each cross street. Use the turn of a roof edge, the change in window depth and the shared wall to locate each feature. Look above an awning for a small vent before extending it into a full gable. Compare both ends of a long ridge.
 
 Give a projecting screen a shaded underside, side returns and real gaps between fins. Use an oblique street view and check the exported mesh through a gap and against a slat. For a diagonal panel or round canopy, test at multiple heights. A flat rectangle should fail those checks.
+
+## What a side street can confirm
+
+The [buildings east of Obarrio](../../../../STREETS.md#east-of-obarrio) show how to use a side view. A shop screen can end at a plain corner and start again on the next wall. Check both directions before wrapping it. Follow each short turn of a glazed office to keep a narrow return from becoming a solid pier.
+
+When trees block an entrance, follow the side street and compare the railings, canopy supports and roof steps against the footprint. Model the parts you can identify and describe the limits on the source record. A nearby place name alone is insufficient to name an unnamed building.

@@ -16,6 +16,7 @@ import santa_ana_fronts as santa
 import central_fronts as central
 import calle50_west as west
 import calle50_central as mid
+import calle50_obarrio as east
 
 # Edge starts (rounded metres) select the exposed frontage, never a
 # shared party wall. Entries have a profile, bay width and finish estimate.
@@ -431,6 +432,12 @@ class Row:
             wanted=west.depth(self)
         if self.m.ref in mid.WALLS:
             wanted=mid.depth(self)
+        if self.m.ref in east.WALLS:
+            wanted=east.depth(self)
+            if self.m.ref==east.FRONT:
+                pad=.344
+            elif self.m.ref==east.CHURCH:
+                pad=.367
         # A small return where a lower part joins the wall can clip the
         # opening at one end. Try wider jambs before leaving it unglazed.
         # The cap spans 94 mm past the jamb, and its facing projects
@@ -452,6 +459,10 @@ class Row:
                 self.quad(x,y,self.base,top,1.28,FACE)
             Builder.wall(self.m,*self.pt(0,0),*self.pt(0,1.28),self.base,top,FACE)
             Builder.wall(self.m,*self.pt(self.length,1.28),*self.pt(self.length,0),self.base,top,FACE)
+        elif self.m.ref==east.FRONT:
+            east.glass_ends(self,left,right,top)
+        elif self.m.ref==east.CHURCH:
+            east.gallery_ends(self,left,right,top)
         elif self.m.ref==mid.MADISON:
             mid.madison_jambs(self,left,right,top)
         elif self.m.ref==west.JUSTO and not self.base:
@@ -485,6 +496,9 @@ class Row:
             return True
         if self.m.ref in mid.WALLS:
             mid.decorate(self,left,right,depth,dy,top,num)
+            return True
+        if self.m.ref in east.WALLS:
+            east.decorate(self,left,right,depth,dy,top,num)
             return True
         if self.m.ref in (santa.GEMELAS,santa.COSTA):
             santa.decorate(self,left,right,depth,dy,top,first,num)
@@ -769,6 +783,7 @@ def street_row(m):
     central.finishes(m)
     west.finishes(m)
     mid.finishes(m)
+    east.finishes(m)
     groups,method=surfaces(m.ref,m.row)
     if m.ref in JOINED:
         join_annexes(groups,m.row['outline'])
@@ -795,6 +810,8 @@ def street_row(m):
         for p in polygons:
             if style=='island':
                 island_roof(m,p,h)
+            elif m.ref==east.CHURCH:
+                walls=east.split_roof(m,p,h)
             elif m.ref==west.PEDRECHI:
                 walls=west.ped_sections(m,p,h)
             elif m.ref==west.ARTI:
@@ -814,7 +831,7 @@ def street_row(m):
             else:
                 m.roof(p,h,ROOF)
         for a,b,c,d,lo,hi in walls:
-            if m.ref==west.PEDRECHI:
+            if m.ref in (west.PEDRECHI,east.CHURCH):
                 top=hi
             if gable:
                 gable.close((a,b),(c,d))
@@ -839,7 +856,8 @@ def street_row(m):
             corner=m.ref==west.JUSTO and key=='w1360499187' and hypot(c-a,d-b)>2.4
             tova_end=m.ref==mid.TOVA and start in ((-497,-1039),(-487,-1044),(-475,-1036))
             above_annex=m.ref==mid.ANNEX and start==(-364,-1183) and lo>3
-            if ((start in fronts or m.ref==west.PEDRECHI or tova_end or above_annex) and
+            low_gallery=m.ref==east.CHURCH and start==(1133,-2376)
+            if ((start in fronts or m.ref==west.PEDRECHI or tova_end or above_annex or low_gallery) and
                     (hypot(c-a,d-b)>6 or chamfer or corner) and hi-lo>5):
                 # The two sides of the north apartment and the return of
                 # MultiBank share walls with mapped lower buildings.
@@ -869,7 +887,10 @@ def street_row(m):
                 else:
                     Builder.wall(m,a,b,c,d,lo,top,PLASTER)
             else:
-                blank=m.ref=='w227992362' or hi-lo<=4 or m.ref in west.WALLS or m.ref in mid.WALLS
+                if m.ref==east.FRONT:
+                    east.glass_return(m,(a,b),(c,d),top)
+                    continue
+                blank=hi-lo<=4 or m.ref in west.WALLS or m.ref in mid.WALLS or m.ref in east.WALLS
                 Builder.wall(m,a,b,c,d,lo,top,PLASTER if blank else AUTO)
         m.groups.append([key,h,basis,minimum,levels,len(m.faces)])
     if not count:

@@ -1388,7 +1388,7 @@ James Castle via Wikimedia Commons, CC BY-SA 3.0. AnyGang via Wikimedia Commons,
 
 ## East of Obarrio
 
-[The source register](evidence/streets/callecincuentafrontenac.json) links four local photographs and the sites where they apply. The images show district scale, a nearby podium, the street and the surrounding office towers. They do not identify individual doors or certify the architectural treatment of the church.
+[The source register](evidence/streets/callecincuentafrontenac.json) links four Wikimedia Commons area photographs and 18 direct views by kaart_1, kaart_2, kaart_4 and kaart5 via Mapillary (CC BY-SA 4.0). Six distinct captures per building show the stepped glass, the separate groups of red fins and the white west galleries. A side street reveals the shaded terrace and lower roof. The tree-screened entrance remains an estimate and the church name is unknown. The images are linked by source, license, creator, observations and reviewed file digest.
 
 - Lucas Martínez Farra… and James Castle via Wikimedia Commons, CC BY-SA 3.0.
 - LittleT889 via Wikimedia Commons, CC BY-SA 4.0.
