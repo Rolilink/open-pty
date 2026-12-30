@@ -167,3 +167,9 @@ To refine one building, collect multiple identified viewpoints, update its [prof
 Both are quick models. [Three district views](SOURCES.md#santa-ana-east) guide the scale. Balcony stacks, doors and finishes are illustrative. The paving inside the openings rises with the terrain. The [Blender generator](scripts/street_rows.py) and `node --test scripts/street_rows.test.js` cover this pair and the adjoining shops.
 
 Every building in the 49-parent Balboa survey with at least three mapped levels now has Blender geometry. The 29 footprints without confirmed levels remain a separate research queue. The total counts OSM parents, including both quick and detailed models.
+
+## PH Bahía Balboa
+
+[Compare the end wall from the viaduct](https://rolilink.github.io/open-pty/map/#C1-bahia-elevado) · [Street entrance](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Photos and contributor](https://rolilink.github.io/open-pty/contributors/#scene/bahiabalboa)
+
+The same [site](models/skyline/bahiabalboa.md) appears in the Balboa and Paitilla study areas. A sequence of 12 Mapillary photos supports a model of a pale service wall with two recessed side galleries and a stepped crown. The low podium carries vertical slats and a deck fence. Estimated height and levels stay separate from the 49 confirmed Balboa sites. The [three-distance test](scripts/bahia_balboa.test.js) also checks that the comparison view is on the elevated roadway.

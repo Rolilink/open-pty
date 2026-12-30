@@ -3649,5 +3649,43 @@
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28795327496542735%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M33S416.jpg&oldid=1316631492",
       "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281120412170284785%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M34S367.jpg&oldid=1316634412"
     ]
+  },
+  {
+    "id": "bahiabalboa",
+    "name": "PH Bahía Balboa",
+    "native": "models/skyline/bahiabalboa.blend",
+    "export": "models/skyline/bahiabalboa.glb",
+    "generator": "models/skyline/bahiabalboa.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97491858120632,
+    "lon": -79.51753562432366,
+    "x": 271,
+    "z": -544,
+    "groundM": 4.98,
+    "heightM": 98.8,
+    "heightBasis": "Model estimate",
+    "modelNote": "The footprint and name come from OSM. The 28 modeled tiers and height of 98.8 m are visual estimates. About 26 repeated intervals flank a central service wall above a low base. The upper footprint, unseen walls, entrance and roof equipment are approximate. The temporary advertisement is omitted.",
+    "replaces": [
+      "w918964589"
+    ],
+    "coveredParts": [],
+    "foundationDepthM": 2.63,
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/918964589/history/3",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281304480954474680%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M14S296.jpg&oldid=1263953782",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28733323732862448%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M15S772.jpg&oldid=1316631099",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%2824512251181746859%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M16S379.jpg&oldid=1316630606",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28740348425486306%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M17S391.jpg&oldid=1273344515",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281701042827278238%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M18S373.jpg&oldid=1316636682",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281456518905592944%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M19S353.jpg&oldid=1316636140",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281426502588462039%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M20S403.jpg&oldid=1316636164",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281586890569385389%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M21S984.jpg&oldid=1316635584",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%283764938530307726%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M22S490.jpg&oldid=1316633767",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281305463610972507%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M24S347.jpg&oldid=1316635337",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%281465768034463433%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M24S831.jpg&oldid=1263953978",
+      "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28802235235488325%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H22M26S379.jpg&oldid=1316633757"
+    ]
   }
 ]

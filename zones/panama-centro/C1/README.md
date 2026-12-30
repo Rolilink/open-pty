@@ -22,6 +22,8 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [Marbella shops from above](https://rolilink.github.io/open-pty/map/#C1-baymall) · [Arcade at street level](https://rolilink.github.io/open-pty/map/#street-centro-baymall) · [Street survey](../../../STREETS.md)
 
+[PH Bahía Balboa](https://rolilink.github.io/open-pty/map/#C1-bahiabalboa) · [From the viaduct](https://rolilink.github.io/open-pty/map/#C1-bahia-elevado) · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)
+
 [Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)
 
 ## One task to try

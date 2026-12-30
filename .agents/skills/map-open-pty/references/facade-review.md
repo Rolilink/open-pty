@@ -304,3 +304,9 @@ Locate the radius against the turning vertices in the footprint. Compare the doo
 Compare the top level with the parent before adding any podium levels. A 13-storey volume over a two-storey part can have 13 levels in total. Trace the roof step at both ends. Check that no thin strip of the upper roof remains behind the lower wing.
 
 At a long storefront, sample the same adjusted terrain the viewer uses. Check the curb and each entrance from the low end, middle and high end. Keep the walk inside the mapped frontage. If a mapped stall hides the base, preserve it. Include a second view through an actual gap so the reviewer can inspect the threshold. Compare that view with the exported mesh and retest the camera after moving it.
+
+### Towers beside elevated roads
+
+Trace a continuous stack of exposed slab edges in more than one frame. Separate the podium, repeating intervals and rooftop enclosures before counting. Use a route-aligned view to compare the outer silhouette, then check the wall-to-opening ratio and the last window at the crown in a closer frame. Large uninterrupted walls can be real. Omit temporary advertisements and do not fill a blank plant enclosure with guessed windows.
+
+Where the route crosses another road, place the comparison eye relative to the mapped deck. Check both the exported pose and the viewer’s actual tilt limits. Keep a second, genuine ground-level entrance view and test the profile in near, medium and distant exports.
