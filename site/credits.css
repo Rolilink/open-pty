@@ -122,3 +122,33 @@ summary{cursor:pointer;font-weight:650;color:var(--bay)}
   #results{font-size:.95rem}
   #card dl{gap:7px 11px}
 }
+
+/* The survey and contributor register share map controls and keyboard behavior. */
+.survey #options{grid-template-columns:repeat(3,minmax(0,1fr)) auto;flex:3}
+.survey .key span:nth-child(2) i{background:#ac511d}
+.survey .key span:last-child i{background:#606f83;transform:rotate(45deg);width:9px;height:9px}
+.survey .key{gap:13px}
+.survey .profile.unknown{color:#974310}
+.survey .profile.below{color:#48576b}
+.survey .profile i{background:currentColor}
+.survey #card h2{margin-bottom:7px}
+.survey #card dl{margin:18px 0}
+.survey .nextstep{margin-top:20px;border-top:1px solid var(--edge);padding-top:15px;font-size:.92rem}
+.survey .nextstep p{margin:8px 0 10px}
+.survey .summary{display:grid;grid-template-columns:1fr 1fr;gap:13px;background:#eef6f5;padding:14px 18px;border-radius:10px;margin-bottom:23px}
+.summary strong{display:block;font-size:1.48rem;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.17}
+.summary button{font-weight:700;color:#974310;border:0;padding:0;min-height:0;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.summary p{font-size:.84rem;font-weight:600;color:#42616e;line-height:1.35}
+.summary .scope{grid-column:1/-1;margin-bottom:-5px}
+.surveylinks{display:none}
+@media(max-width:890px){
+  .survey #options{flex:0 0 100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .surveylinks{display:flex;gap:14px;justify-content:space-between;padding:0 0 10px;font-size:.84rem}
+  header nav{display:none}
+  .survey .summary{padding:11px 14px;margin-bottom:14px}
+}
+@media(max-width:510px){
+  .survey .locations button{padding:0 7px}
+  .survey .key{gap:8px}
+  .survey .key span{gap:4px}
+}
