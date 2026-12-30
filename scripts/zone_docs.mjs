@@ -71,7 +71,7 @@ for(const z of zones){
       ]:[]),
       ...(id==='C2'?[
         '## Western Calle 50','',
-        '[Arti Muebles from above]('+view('C2-artimuebles')+') · [P.H. Koroni 23 at street level]('+view('street-centro-koroni')+') · [Fundación Gabriel Lewis Galindo]('+view('C2-galindo')+') · [Models and estimates](../../../STREETS.md#western-calle-50)',''
+        '[Arti Muebles from above]('+view('C2-artimuebles')+') · [P.H. Koroni 23 at street level]('+view('street-centro-koroni')+') · [Fundación Gabriel Lewis Galindo]('+view('C2-galindo')+') · [Pedrechi corner]('+view('street-centro-pedrechi')+') · [Pacifico stair]('+view('street-centro-pacificocalle-detail')+') · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w383809412) · [Models and estimates](../../../STREETS.md#western-calle-50)',''
       ]:[]),
       ...(id==='C2'?[
         '## Central Calle 50','',

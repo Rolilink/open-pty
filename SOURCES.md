@@ -1372,7 +1372,7 @@ The two parents and their parts come from © [OpenStreetMap contributors](https:
 
 ## Western Calle 50
 
-[The four registered photographs](evidence/streets/callecincuentaoeste.json) show nearby buildings, the street and the skyline. They inform the scale of the estimated window openings and shading. None identifies an individual façade in this group. Each photograph has its original page revision, file digests, attribution and applicable sites in the record.
+[The photo register](evidence/streets/callecincuentaoeste.json) links 35 distinct Mapillary captures by kaart_1 and kaart_4 (CC BY-SA 4.0) to seven buildings. The observations cover the shop crest, balcony pattern, screened entrance, arches and roof steps. Four Wikimedia Commons photos supply area context. The two-wing property w383639824 remains obscured. Each record identifies the creator, license, source, reviewed image digest and applicable sites. No source pixels are bundled.
 
 - Ayaita and James Castle via Wikimedia Commons, CC BY-SA 3.0.
 - AnyGang via Wikimedia Commons, CC0 1.0.

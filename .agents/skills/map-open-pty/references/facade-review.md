@@ -384,3 +384,9 @@ Use the elevated approach for Costa Sur's projecting fins. Check them again acro
 Use the [Avenida Central group](../../../../STREETS.md#commercial-rows-in-santa-ana) as a worked example. Compare the capture dates before choosing a finish. A newer painted wall may still have the same deep balcony or arch visible in an older photograph. Check a view looking back at the corner for rail returns, supporting brackets and the actual end of the slab. Move the camera across the sidewalk so a straight rail cannot pass for a curved one.
 
 Trace the permanent wall behind street stalls. An umbrella or cart can hide a shutter. Give the sloping surround a return and check which way its lower edge runs. Keep unseen doors approximate. When multiple capture IDs resolve to identical reviewed image bytes, count that view once. Leave a building quick when the only evidence belongs to the district or its neighbor. Use the credit form’s `only` list to keep shared evidence updates separate from detailed geometry changes.
+
+## Corners, stairs and opposite frontages
+
+Compare the [west end of Calle 50](../../../../STREETS.md#western-calle-50) from both directions. Match a corner, driveway or roof step to the outline before placing a screen or canopy. A panorama may show two buildings on opposite sides of a junction. Verify which wall the feature belongs to. Follow it in a second view and check the order of openings from the sidewalk.
+
+A mapped level count can describe a local peak. If a stair or a round corner rises over a lower roof, model the change in height and identify the estimate. Inspect the silhouette from above and the landing or arch from the road. Check that a nearby tower does not hide the target in the public camera.
