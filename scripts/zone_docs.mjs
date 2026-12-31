@@ -45,6 +45,12 @@ for(const z of zones){
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      ...(id==='C1'?[
+        '## Calidonia','',
+        'Start with [Jama from above]('+view('C1-jama-cal')+') and [the three entrance arches]('+view('street-centro-jama-cal')+'). Walk past [the museum stair tower]('+view('street-centro-museo-naturales')+') and [the Methodist entrance]('+view('street-centro-resurreccion-cal-detail')+').','',
+        'Compare [Plaza Presidente]('+view('street-centro-plaza-presidente')+'), [El Costo]('+view('street-centro-el-costo-cal-detail')+') and [Novey]('+view('street-centro-novey-cal-detail')+'). Look through the shelters at [5 de Mayo]('+view('street-centro-cinco-metro-detail')+') and [Lotería]('+view('street-centro-loteria-este')+').','',
+        '[Coverage and model files](../../../BLOCKS.md#calidonia) · [Street photos and notes](../../../evidence/blocks/calidonia.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w179079736)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',

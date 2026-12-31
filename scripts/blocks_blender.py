@@ -48,7 +48,7 @@ def ridge(poly, shape, run_height, *, eastern=False):
 class Block(Builder):
     def __init__(self, ref, row):
         super().__init__(ref, row)
-        self.eastern = row["district"] in {"Parque Lefevre","Juan Díaz"}
+        self.precise_ridge = row["district"] in {"Parque Lefevre","Juan Díaz"} or row.get("neighborhood")=="calidonia"
         self.seed = seed = int(ref[1:])
         self.kind = row["tags"]["building"]
         self.business = self.kind in {"bank", "office", "commercial", "retail", "hotel", "government"}
@@ -65,7 +65,7 @@ class Block(Builder):
         self.palette.append(self.palette[0])  # Solid body, free of the context shader.
 
     def pitch(self, poly, shape, eave, peak):
-        for section, rise in ridge(poly, shape, peak-eave, eastern=self.eastern):
+        for section, rise in ridge(poly, shape, peak-eave, eastern=self.precise_ridge):
             for piece in pieces(poly.intersection(section)):
                 for tri in pieces(constrained_delaunay_triangles(piece)):
                     pts = list(orient(tri, sign=-1).exterior.coords)[:-1]
@@ -90,7 +90,7 @@ class Block(Builder):
         if standalone and len(polys) == 1 and h >= 5:
             poly = polys[0]
             if shape in ("gabled", "hipped", "pyramidal") and poly.area > 28:
-                rect = roof_rectangle(poly) if self.eastern else poly.minimum_rotated_rectangle
+                rect = roof_rectangle(poly) if self.precise_ridge else poly.minimum_rotated_rectangle
                 narrow = rect.area / max(hypot(a[0]-b[0], a[1]-b[1])
                                         for a, b in spans(rect.exterior.coords))
                 if narrow >= 1:
@@ -272,9 +272,9 @@ class Block(Builder):
 
     def build(self):
         sections, method = surfaces(self.ref, self.row)
-        if (self.observed.get("region")=="costa-este"
+        if (self.observed.get("region") in {"costa-este","calidonia"}
                 and self.observed["profile"] in {"tower","landmark","mall"}):
-            from east_studies import build
+            from block_studies import build
             return build(self,sections,method)
         sx, sz = self.row["street"]
         for key, h, basis, base, caps, walls in sections:

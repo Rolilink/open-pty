@@ -14,6 +14,7 @@ from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
 from city import OUT, rings
 
 AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
+         "calidonia": ("Calidonia",),
          "costa-este": ("Juan Díaz", "Parque Lefevre")}
 # A reproducible study window, not an administrative neighborhood boundary.
 # Includes the eastern waterfront, highway junctions and industrial approaches.
@@ -91,6 +92,10 @@ def scan(source, area):
             if ref in parts:
                 buildings[ref] = parts.pop(ref)
     release = owned()
+    # The original Centro release remains reproducible. Its owned outlines
+    # are never generated a second time by a neighborhood completion pass.
+    if area == "calidonia":
+        release.update(read("models/blocks/centro.json")["sites"])
     ids = list(parts)
     shapes = STRtree([p for _, p in parts.values()])
     names = list(districts)
@@ -161,6 +166,8 @@ def scan(source, area):
                           shapes=[rings(g) for g in get_parts(set_precision(shape, .01))
                                   if g.geom_type == "Polygon" and g.area > .01])
                           for p, (t, shape, share) in sorted(parts_here.items())})
+        if area == "calidonia":
+            row["neighborhood"] = area
         if ref in notes:
             row["observed"] = dict(register=register, **notes[ref])
         street = roads.geometries[roads.nearest(point)]

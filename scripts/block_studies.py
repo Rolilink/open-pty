@@ -1,10 +1,10 @@
-"""Bake evidence-linked eastern sites on the same per-part basis as the city."""
+"""Bake evidence-linked landmark studies on the same per-part basis as the city."""
 # SPDX-License-Identifier: CC0-1.0
 from shapely import MultiLineString, set_precision
 from shapely.ops import orient
 
 from centro_blender import OLD, make_poly, number, pieces
-from east_towers import build_tower
+
 
 
 def interior_edges(b):
@@ -35,6 +35,10 @@ def build(b, sections, method):
     # Shadow, leaf tones, aluminium, sandstone, light glass, dark spandrel.
     b.palette.extend([0x182d35,0x4e7453,0x90ab6e,0xb2b8bc,0xb59575,0x9cbfbe,0x345462])
     profile = b.observed["profile"]
+    region=b.observed["region"]
+    if region=="calidonia":
+        from calidonia_studies import build_site, study_sections
+        sections=study_sections(b,sections)
     for key,h,basis,base,caps,walls in sections:
         tags = b.row["tags"] if key==b.ref else b.row["parts"][key]["tags"]
         levels = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
@@ -42,7 +46,10 @@ def build(b, sections, method):
         for ring in caps:
             for cell in pieces(make_poly(ring)):
                 p = orient(set_precision(cell,0),sign=1)
-                if profile=="tower":
+                if region=="calidonia":
+                    build_site(b,p,h,base,key)
+                elif profile=="tower":
+                    from east_towers import build_tower
                     build_tower(b,p,h,key)
                 elif profile=="mall":
                     from east_shops import build_mall
@@ -56,6 +63,10 @@ def build(b, sections, method):
         b.groups.append([key,h,basis,base,levels,len(b.faces)])
     if len(b.groups)>1:
         interior_edges(b)
+    # A Blender polygon with more than four sides loses triangles in the
+    # lightweight viewer. Catch caps and medallions before file export.
+    if any(len(f) not in (3,4) for f in b.faces):
+        raise ValueError((b.ref,"triangulate study faces before export"))
     # Enforce all exterior edges, including the chord of a projecting canopy.
     xy = [(b.x+x,b.z-y) for x,y,_ in b.vertices]
     spans = {tuple(sorted((xy[i],xy[j]))) for face in b.faces

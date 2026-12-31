@@ -164,3 +164,45 @@ node scripts/centro_grade.mjs --blocks costa-este
 .venv-blender/bin/python -B models/studies/costa-este.py
 node --test scripts/costa_este.test.js scripts/blocks.test.js
 ```
+
+## Calidonia
+
+[Walk the streets](zones/panama-centro/C1/) · [Blender library](models/studies/calidonia.blend) · [Portable GLB](models/studies/calidonia.glb) · [Evidence](evidence/blocks/calidonia.json) · [Inventory](models/blocks/calidonia.json)
+
+The pinned Calidonia boundary contains 992 distinct building footprints in the
+project. This pass adds 494 alongside 498 earlier assets. Of the additions, 454
+have one or two mapped levels, ten have low height tags and 30 use context
+heights. The four streaming tiles include 26 buildings with mapped steps.
+Coverage counts footprints once, even when a building has multiple parts.
+It describes the December extract. Missing or recent construction can still
+require a site survey.
+
+The Blender library groups 16 individual studies, including the mosque,
+museum, station entrances, places of worship, shops and public buildings.
+Select an object by its OSM ID. For example, the Jama study preserves the
+two 15 m minarets, the two-storey plate and the separate mapped dome outline.
+The dome's 9.14 m peak is an estimate. At the museum the projecting cornice
+fits within the two-level envelope. The four Metro entrances leave a clear
+path beneath the canopy. Underground structures are outside the study.
+
+The remaining 478 use the footprint, part and height rules with two local
+sets of finishes. The larger service streets around La Exposición have
+light overhangs, louvers and screened workshops. Older shopping streets
+mix narrower shutters, shaded entrances and warmer plaster. The split at
+local south coordinate 240 m controls visual variation only. Six Avenida
+México kiosks retain provisional type heights. Tree cover and parked
+vehicles obscure the stalls in the reviewed captures.
+
+To rebuild from the pinned inputs, use the project environments on the
+machine with the Panama extract and Blender Python installed.
+
+```sh
+.cache/venv/bin/python -B scripts/blocks_inventory.py calidonia --pbf .cache/panama-latest.osm.pbf
+node scripts/centro_grade.mjs --blocks calidonia
+.venv-blender/bin/python -B scripts/blocks_blender.py calidonia --write --save
+.venv-blender/bin/python -B models/studies/calidonia.py
+node --test scripts/calidonia.test.js scripts/calidonia_lots.test.js
+```
+
+Use the [source notes](SOURCES.md#calidonia-street-studies) before changing
+a facade. Keep the Centro release in place as the first layer.

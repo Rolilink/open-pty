@@ -8,6 +8,14 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [![Avenida Balboa in Open PTY](https://rolilink.github.io/open-pty/media/C1.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 
+## Calidonia
+
+Start with [Jama from above](https://rolilink.github.io/open-pty/map/#C1-jama-cal) and [the three entrance arches](https://rolilink.github.io/open-pty/map/#street-centro-jama-cal). Walk past [the museum stair tower](https://rolilink.github.io/open-pty/map/#street-centro-museo-naturales) and [the Methodist entrance](https://rolilink.github.io/open-pty/map/#street-centro-resurreccion-cal-detail).
+
+Compare [Plaza Presidente](https://rolilink.github.io/open-pty/map/#street-centro-plaza-presidente), [El Costo](https://rolilink.github.io/open-pty/map/#street-centro-el-costo-cal-detail) and [Novey](https://rolilink.github.io/open-pty/map/#street-centro-novey-cal-detail). Look through the shelters at [5 de Mayo](https://rolilink.github.io/open-pty/map/#street-centro-cinco-metro-detail) and [Lotería](https://rolilink.github.io/open-pty/map/#street-centro-loteria-este).
+
+[Coverage and model files](../../../BLOCKS.md#calidonia) · [Street photos and notes](../../../evidence/blocks/calidonia.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w179079736)
+
 ## Calidonia blocks
 
 [Aerial view](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Medallón gallery](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Green corner](https://rolilink.github.io/open-pty/map/#street-centro-calidonia-color) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
