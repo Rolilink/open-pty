@@ -62,7 +62,8 @@ if(process.argv[2]==='--lattice'){
     if(b.model || input.nested[id]) continue
     let low=Infinity,high=-Infinity
     if(group==='streets')edges[id]=[]
-    for(const ring of b.outline) ring.forEach(([x,z],i)=>{
+    const rings=[...b.outline,...(b.otherOutlines??[]).flat()]
+    for(const ring of rings) ring.forEach(([x,z],i)=>{
       const [u,v]=ring[(i+1)%ring.length], steps=Math.max(1,Math.ceil(Math.hypot(x-u,z-v)))
       for(let j=0;j<steps;j++){
         const y=grade(x+j*(u-x)/steps,z+j*(v-z)/steps)

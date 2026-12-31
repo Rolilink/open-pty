@@ -56,7 +56,7 @@ def owned():
     return covered
 
 
-def anchors_and_roads(keys, window=None):
+def anchors_and_roads(keys, window=None, islands=None):
     anchors, roads = {}, []
     for path in sorted(OUT.glob("*_*.json")):
         check_pause()
@@ -64,6 +64,16 @@ def anchors_and_roads(keys, window=None):
         for ref, h, basis, paths in tile["buildings"]:
             if ref in keys:
                 if window is not None and not window.covers(Polygon(paths[0], paths[1:]).representative_point()):
+                    continue
+                if ref in anchors and islands is not None and ref == "r17664860":
+                    # Paris has two detached outer rings in one relation.
+                    # Preserve both as disjoint meshes under a single site.
+                    first = anchors[ref]
+                    require(first[:3] == (path.stem,h,basis) and ref not in islands,
+                            f"Check tile, levels and island count for {ref}")
+                    require(Polygon(first[3][0],first[3][1:]).disjoint(Polygon(paths[0],paths[1:])),
+                            f"Check intersecting outer rings for {ref}")
+                    islands[ref] = [paths]
                     continue
                 require(ref not in anchors, f"Non-unique anchor {ref}")
                 anchors[ref] = (path.stem, h, basis, paths)
@@ -88,6 +98,7 @@ def select(area, point, district):
 
 def scan(source, area):
     boundaries = {**DISTRICTS, 11378663: "Juan Díaz"} if area == "costa-este" else DISTRICTS
+    islands = {}
     belt = area in north.AREAS
     if belt:
         boundaries = north.BOUNDARIES
@@ -118,7 +129,7 @@ def scan(source, area):
                 if (ref in north.OFFICES or any(districts[name].intersects(geom)
                                                for name in north.AREAS[area])):
                     keys.add(ref)
-        anchors, roads = anchors_and_roads(keys, north.MASK)
+        anchors, roads = anchors_and_roads(keys, north.MASK, islands)
         targets = {ref: (name, pt) for ref, name, batch, pt in north.select(anchors, districts)
                    if batch == area}
         for ref in targets.keys() & parts.keys():
@@ -199,6 +210,10 @@ def scan(source, area):
                           shapes=[rings(g) for g in get_parts(set_precision(shape, .01))
                                   if g.geom_type == "Polygon" and g.area > .01])
                           for p, (t, shape, share) in sorted(parts_here.items())})
+        if ref in islands:
+            require(not row["parts"] and geom.geom_type=="MultiPolygon" and len(geom.geoms)==2,
+                    f"Split or recalculate the parts for {ref}")
+            row["otherOutlines"] = islands[ref]
         if belt or area in {"calidonia", "bella-vista"}:
             row["neighborhood"] = area
         if ref in notes:

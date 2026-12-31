@@ -16,6 +16,7 @@ const totals = {
   'betania-norte': [2191, 27],
   'condado-sur': [76, 2],
   'pueblo-nuevo': [2313, 61],
+  'victoriano-lorenzo': [1691, 3],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -141,4 +142,31 @@ test('Pueblo Nuevo screens stay on their own frontage',()=>{
     assert(Math.abs(span(0)-width)<.12 && Math.abs(span(1)-depth)<.12,id+' outside mapped extent')
     assert(block.faces.some(([m])=>m===4),id+' needs recessed soffits')
   }
+})
+
+test('San Miguelito has an open transfer deck and two through tracks',()=>{
+  const area='blocks/victoriano-lorenzo', id='r19661996'
+  const {tile}=read('models/'+area+'.json').sites[id]
+  const {faces,vertices,center:[cx,cz]}=read('public/'+area+'/'+tile+'.json')[id]
+  const local=vertices.map(([a,b,h])=>{
+    const x=cx+a/100-1564.9, z=cz+b/100+6707.7
+    return [(x+.012*z)/1.000144,(z-.012*x)/1.000144,h/100]
+  })
+  const tops=local.map(v=>v[2])
+  assert.equal(Math.max(...tops),18.3)
+  assert(local.filter(([,,h])=>h>=17.9).length>=10,'curved canopy')
+  let piers=0
+  for(const [, ...ids] of faces){
+    const face=ids.map(i=>local[i])
+    const low=Math.min(...face.map(p=>p[2])),high=Math.max(...face.map(p=>p[2]))
+    const left=Math.min(...face.map(p=>p[1])),right=Math.max(...face.map(p=>p[1]))
+    if(low<5.8 && high>1){
+      piers++
+      assert(left>5.4,'keep w1328255078 clear under the deck')
+    }
+    if(low>=14.85||high<=10.8)continue
+    for (const axis of [5,22.6])
+      assert(right<axis-1.75 || left>axis+1.75,'a wall seals a Line 2 track')
+  }
+  assert(piers>=48,'underside support visibility')
 })

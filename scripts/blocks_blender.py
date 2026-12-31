@@ -329,7 +329,21 @@ class Block(Builder):
             tags = self.row["tags"] if key == self.ref else self.row["parts"][key]["tags"]
             floors = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
             polys = [p for path in caps for p in pieces(make_poly(path))]
+            if self.row.get("otherOutlines"):
+                if key != self.ref or method != "outline" or self.row["parts"] or base:
+                    raise ValueError((key, "Check detached outlines"))
+                for path in self.row["otherOutlines"]:
+                    polys.extend(pieces(make_poly(path)))
+                if len(polys)!=2 or self.observed.get("front")!="twowings" or h>8:
+                    raise ValueError((key, "Check both detached shops"))
             style = self.observed.get("profile")
+            if self.observed.get("front") in ("twowings","station"):
+                from north_transit import shops, station
+                build_front = shops if self.observed["front"] == "twowings" else station
+                for poly in polys:
+                    build_front(self,poly,h)
+                self.groups.append([key,h,basis,base,floors,len(self.faces)])
+                continue
             if self.observed.get("front"):
                 if key != self.ref or method != "outline" or len(polys) != 1 or base:
                     raise ValueError((self.ref, "Separate the mapped parts before cutting the frontage"))

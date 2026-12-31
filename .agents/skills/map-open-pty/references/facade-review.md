@@ -630,3 +630,9 @@ distinct photos, then rerun the contributor map tests.
 - Use both approaches to distinguish a perforated wall from its solid ends. Look for daylight between parking slabs and rails. Set the shaded wall back from the outer edge before adding uprights.
 - Compare adjacent panels from a grazing angle. A flat checkerboard needs small joints and little depth change. Reserve deep shadow for the opening below it. Match porch eaves against the height of the upper windows.
 - Keep the origin of the wall fixed when dividing a facade into bays. Check the final mesh extents against the mapped plan, including caps, not only the first row of vertices. A stray face can obscure the sky in a street view.
+
+### Check a station as a route
+
+- Overlay the local road and rail lines before placing piers. Check free space from both track centerlines to the inner wall. A station with an open ground floor can still close a rail line with an end wall.
+- Render along the track and across the street. Check for daylight between the station screen and roof. Use the road below as a second reference for the height and thickness of the platform.
+- For a detached pair of stores, match each entrance to its own outer ring. Verify one feature ID and one contribution, even when the same relation occurs twice in a source tile. A long shadow below a bright screen is often a parking level, not a second glazed storefront.

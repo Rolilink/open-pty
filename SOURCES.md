@@ -1640,3 +1640,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/pueblo-nuevo.json) · [Study sources](models/studies/pueblo-nuevo.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [29 Mapillary views](evidence/blocks/pueblo-nuevo.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The Transístmica has broad sheltered retail fronts and metal screens. The 12 de Octubre blocks have darker glazing, concrete overhangs and pale slab edges. Houses along the side streets have masonry garden walls, pitched tile or sheet roofs and deep open carports. Paint and setbacks vary by street. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Victoriano Lorenzo and Mateo Iturralde
+
+[Building register](models/blocks/victoriano-lorenzo.json) · [Study sources](models/studies/victoriano-lorenzo.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[30 Mapillary views](evidence/blocks/victoriano-lorenzo.json) by kaart5, kaart_1, kaart_2, kaart_4 (2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Views from the San Miguelito station roads and uphill residential lanes inform the palette. On the lower roads the transit decks hide parts of the long shop galleries. The deck geometry, hidden entrances and heights without an OSM measure remain estimates. The register links each image with its observations. No photos or sign artwork are bundled.

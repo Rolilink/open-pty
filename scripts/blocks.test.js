@@ -80,11 +80,25 @@ for(const [area,keys] of Object.entries(batches)){
     })
     assert(paths.includes(layer)&&new Set(paths).size===paths.length)
     const buildings=read('public/city/'+key+'.json').buildings.filter(([ref])=>mesh[ref])
-    assert.equal(buildings.length,tiles[key].buildings)
+    const unique=new Set(buildings.map(b=>b[0]))
+    const paris=unique.has('r17664860')
+    assert.equal(buildings.length,tiles[key].buildings+(paris?1:0))
+    assert.equal(unique.size,tiles[key].buildings)
+    if(paris){
+      const parts=buildings.filter(([id])=>id==='r17664860')
+      assert.equal(parts.length,2)
+      const {vertices,center:[x,z]}=mesh.r17664860
+      for(const b of parts){
+        for(const [a,c] of b[3][0])
+          assert(vertices.some(([i,j])=>Math.hypot(x+i/100-a,z+j/100-c)<.025),
+            'missing detached Paris roof corner')
+      }
+    }
     const [site,batch]=tileMeshes({roads:[],land:[],green:[],water:[],buildings,centro:Object.fromEntries(
       Object.entries(combined).filter(([,m])=>!m.reference))},existing)
     const attrs=batch.geometry.attributes
-    assert.equal(batch.userData.records.length,buildings.length)
+    assert.equal(batch.userData.records.length,unique.size)
+    assert.equal(new Set(batch.userData.records.map(b=>b.ref)).size,unique.size)
     for(const attr of [attrs.position,attrs.normal,attrs.color,attrs.baseY]){
       assert.equal(attr.count,tiles[key].triangles*3)
       assert(attr.array.every(Number.isFinite))

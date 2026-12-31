@@ -8,6 +8,14 @@ Amelia Denis de Icaza, Victoriano Lorenzo, Mateo Iturralde.
 
 
 
+## Victoriano Lorenzo and Mateo Iturralde
+
+1,691 new building records in the marked area. 3 previously mapped sites retain their existing geometry. 12 studies have editable Blender and GLB files.
+
+[Victoriano Lorenzo](https://rolilink.github.io/open-pty/map/#S1-victoriano) · [Mateo Iturralde](https://rolilink.github.io/open-pty/map/#S1-iturralde) · [Metro approach](https://rolilink.github.io/open-pty/map/#street-centro-smestacion-detail) · [Station gallery](https://rolilink.github.io/open-pty/map/#street-centro-smtechada) · [El Fuerte](https://rolilink.github.io/open-pty/map/#street-centro-elfuerte) · [El Machetazo](https://rolilink.github.io/open-pty/map/#street-centro-machetazo) · [Las Colinas](https://rolilink.github.io/open-pty/map/#street-centro-lascolinas) · [Paris](https://rolilink.github.io/open-pty/map/#street-centro-paris) · [Multi-18](https://rolilink.github.io/open-pty/map/#street-centro-multi18) · [Super Materiales](https://rolilink.github.io/open-pty/map/#street-centro-smmateriales)
+
+[Blender](../../../models/studies/victoriano-lorenzo.blend) · [GLB](../../../models/studies/victoriano-lorenzo.glb) · [30 Mapillary views](../../../evidence/blocks/victoriano-lorenzo.json) · [Credits](../../../credits/changes/victoriano-lorenzo.json)
+
 ## One task to try
 
 Check the relationship between station levels at one transfer point.
