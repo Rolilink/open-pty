@@ -1,0 +1,42 @@
+{
+  "key": "calles-rio-lefevre",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 21,
+  "summary": "Add 971 street and path records to Río Abajo and Parque Lefevre. 36 crossings and 32 stops have source references.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Model the Río Abajo street layer, canopy and retaining wall. Adapt pavement subdivision in all four street groups."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Self-review against ten street photos. Checked the sloping apron, covered ramps and lane markings. Rechecked shared tile costs."
+    }
+  ],
+  "changes": {
+    "district/streets-miguelito": {
+      "before": "cc73b043a10e8aebf3fbb51658d156a0593605d149113956ee46557c2cf0da82",
+      "after": "166b926c1c8b6213a72486c2d87a984c2fe23b259dfbdf5019c1032e738c6eef"
+    },
+    "district/streets-occidente": {
+      "before": "a4394ce308a64c7bce5457816daad1d129d76b0e65a38833c1713173a69537c5",
+      "after": "671dcb3f64a37e72065f2a39b21649a3f965d176343d05e93e9d5545d3e05aff"
+    },
+    "district/streets-pueblo": {
+      "before": "c43d5c26ae48fcb6232be8631081e3f5d19ad9a2a1d1ca5b4b3c80bae491d94e",
+      "after": "cd5ee9a92e50be15c4909c39769944a29256666f428d74be79ae9630d3dd4584"
+    },
+    "district/streets-rio": {
+      "before": null,
+      "after": "48a71b32040eb4a083d9a9fdfafef4bd1a009df20677389f5d0be458b85a0019"
+    }
+  }
+}

@@ -38,6 +38,14 @@ Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa
 
 [Blender](../../../models/studies/parque-lefevre.blend) · [GLB](../../../models/studies/parque-lefevre.glb) · [36 Mapillary views](../../../evidence/blocks/parque-lefevre.json) · [Credits](../../../credits/changes/parque-lefevre.json)
 
+## Río Abajo and Parque Lefevre · Streets
+
+971 OpenStreetMap ways covering 105.9 km of streets and paths inside the selected area. The layer includes 36 crossing locations and 32 transit stops.
+
+[Vía España](https://rolilink.github.io/open-pty/map/#C4-viasrio) · [Súper 99](https://rolilink.github.io/open-pty/map/#street-centro-viasrio) · [Pedestrian crossing](https://rolilink.github.io/open-pty/map/#street-centro-balboavia) · [Terrano Plaza](https://rolilink.github.io/open-pty/map/#street-centro-viasrio-detail) · [Street frontage](https://rolilink.github.io/open-pty/map/#street-centro-terrafrente) · [Plaza Gaudiano](https://rolilink.github.io/open-pty/map/#street-centro-gaudianovia) · [Cincuentenario](https://rolilink.github.io/open-pty/map/#street-centro-paradario) · [Cincuentenario](https://rolilink.github.io/open-pty/map/#street-centro-cincuentenarioelevado)
+
+[Río Abajo and Parque Lefevre](../../../models/curbs/rio.json) · [10 photo references](../../../evidence/curbs/rio.json) · [Credits](../../../credits/changes/calles-rio-lefevre.json)
+
 ## One task to try
 
 Check the tower silhouette against the shoreline and the arches next to it.

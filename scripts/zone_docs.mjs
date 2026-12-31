@@ -156,6 +156,12 @@ for(const z of zones){
         '[San Miguelito]('+view('S1-viasmiguelito')+') · [Domingo Díaz]('+view('street-centro-viasmiguelito')+') · [Footbridge]('+view('street-centro-puentemiguelito')+') · [Bus shelter]('+view('street-centro-paradamiguelito')+') · [El Fuerte]('+view('street-centro-eluertevia')+') · [Multi-18]('+view('street-centro-corredormulti')+') · [Victoriano Lorenzo]('+view('street-centro-barriomiguelito')+') · [Domingo Díaz]('+view('S1-vistapuentes')+')','',
         '[San Miguelito interchange](../../../models/curbs/miguelito.json) · [6 photo references](../../../evidence/curbs/miguelito.json) · [Credits](../../../credits/changes/calles-miguelito.json)',''
       ]:[]),
+      ...(id==='C4'?[
+        '## Río Abajo and Parque Lefevre · Streets','',
+        '971 OpenStreetMap ways covering 105.9 km of streets and paths inside the selected area. The layer includes 36 crossing locations and 32 transit stops.','',
+        '[Vía España]('+view('C4-viasrio')+') · [Súper 99]('+view('street-centro-viasrio')+') · [Pedestrian crossing]('+view('street-centro-balboavia')+') · [Terrano Plaza]('+view('street-centro-viasrio-detail')+') · [Street frontage]('+view('street-centro-terrafrente')+') · [Plaza Gaudiano]('+view('street-centro-gaudianovia')+') · [Cincuentenario]('+view('street-centro-paradario')+') · [Cincuentenario]('+view('street-centro-cincuentenarioelevado')+')','',
+        '[Río Abajo and Parque Lefevre](../../../models/curbs/rio.json) · [10 photo references](../../../evidence/curbs/rio.json) · [Credits](../../../credits/changes/calles-rio-lefevre.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

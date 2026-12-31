@@ -147,3 +147,21 @@ test('Multi-18 follows both approach roads and meets the tagged span at grade',a
   }
   assert(Math.abs(Math.max(...paths[1].map(p=>p[2]))-5.93)<.001)
 })
+
+test('the blue pedestrian canopy folds back on sloping approaches at both ends',async()=>{
+  const scene=await streetTile('1_-3',fetchLocal)
+  const parts=new Map([...scene.spans.values()].map(p=>[p[0],p]))
+  const [a,b,c]=[1229484536,1229484534,1229484533].map(i=>parts.get(i)[2][0])
+  assert.deepEqual(a.at(-1).map(x=>x.toFixed(2)),b[0].map(x=>x.toFixed(2)))
+  assert.deepEqual(b.at(-1).map(x=>x.toFixed(2)),c[0].map(x=>x.toFixed(2)))
+  assert(b.every(p=>Math.abs(p[2]-5.93)<.01))
+  for(const [id,p] of [[1229484536,a],[1229484533,c]]){
+    assert.equal(parts.get(id)[3].length,1)
+    const h=p[Math.floor(p.length/2)][2]
+    assert(h>2.5&&h<3.9)
+    for(let i=1;i<p.length;i++){
+      const [x,z,u]=p[i-1],[X,Z,v]=p[i]
+      assert(Math.abs(u-v)<.15*Math.hypot(X-x,Z-z))
+    }
+  }
+})

@@ -1676,3 +1676,9 @@ Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](htt
 [San Miguelito interchange](models/curbs/miguelito.json) · [6 photo references](evidence/curbs/miguelito.json) · [Credits](credits/changes/calles-miguelito.json)
 
 Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus terrain data credited above. 6 linked Mapillary views by kaart_1, kaart_2, kaart_4, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each evidence file records the capture date, camera, version digest and observations. No photographs, logos or signage are shipped. Heights of decks, road widths and sidewalk cross sections are estimates. The 993 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
+
+## Río Abajo and Parque Lefevre · Streets
+
+[Río Abajo and Parque Lefevre](models/curbs/rio.json) · [10 photo references](evidence/curbs/rio.json) · [Credits](credits/changes/calles-rio-lefevre.json)
+
+Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus terrain data credited above. 10 linked Mapillary views by kaart5, kaart_1, kaart_4, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each evidence file records the capture date, camera, version digest and observations. No photographs, logos or signage are shipped. Heights of decks, road widths and sidewalk cross sections are estimates. The 5,168 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.

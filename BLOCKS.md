@@ -393,3 +393,9 @@ Run `node --test scripts/north_streets.test.js`, inspect views at street level a
 399 OpenStreetMap ways covering 41.0 km of streets and paths inside the selected area. The layer includes 22 crossing locations and 9 transit stops. Around Domingo Díaz, the road deck, station and walkways are independent. Two adjoining road segments carry the estimated slope of the Multi-18 crossing. At the bus stop, the pedestrian deck crosses the through lanes above the shelter approach. Heights of decks, road widths and sidewalk cross sections are estimates. The 993 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
 
 [Street cameras](zones/san-miguelito/S1/README.md) · [San Miguelito interchange](models/curbs/miguelito.json) · [6 photo references](evidence/curbs/miguelito.json) · [Credits](credits/changes/calles-miguelito.json)
+
+## Río Abajo and Parque Lefevre · Streets
+
+971 OpenStreetMap ways covering 105.9 km of streets and paths inside the selected area. The layer includes 36 crossing locations and 32 transit stops. Río Abajo adds a retaining wall, driveway break and railing at Terrano Plaza. The pedestrian crossing near Súper 99 follows both switchbacks under a blue canopy. Two estimated landing supports supplement the compiled source layer. The shared street mesh measures the slope across and along the roadway separately. All four street registers now point to the updated renderer. Heights of decks, road widths and sidewalk cross sections are estimates. The 5,168 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
+
+[Street cameras](zones/panama-centro/C4/README.md) · [Río Abajo and Parque Lefevre](models/curbs/rio.json) · [10 photo references](evidence/curbs/rio.json) · [Credits](credits/changes/calles-rio-lefevre.json)
