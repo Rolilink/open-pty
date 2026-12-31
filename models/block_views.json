@@ -575,5 +575,17 @@
     "name": "Atlapa · control de acceso",
     "above": "C2-atlapa-control",
     "owner": "blocks/francisco"
+  },
+  "w894389297": {
+    "area": "paseotorres",
+    "owner": "centro",
+    "name": "P.H. Matisse",
+    "above": "E1-matisse"
+  },
+  "w894389296": {
+    "area": "paseotorres",
+    "owner": "centro",
+    "name": "Regalia",
+    "above": "E1-regalia"
   }
 }

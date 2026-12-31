@@ -7,7 +7,7 @@ from shapely import MultiLineString
 from centro_blender import ROOT, check, make_poly
 
 # Only project generators are executable. Never import a path from photo data.
-STUDIES = ("cocomar","cincuentenario","omarskate","atlapahall")
+STUDIES = ("cocomar","cincuentenario","omarskate","atlapahall","paseotorres")
 
 
 def refinements(group, buildings):

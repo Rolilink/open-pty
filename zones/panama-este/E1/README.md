@@ -8,6 +8,12 @@ Costa del Este, Santa María, Juan Díaz, Costa Sur.
 
 [![Costa del Este in Open PTY](https://rolilink.github.io/open-pty/media/E1.jpg)](https://rolilink.github.io/open-pty/map/#sky-costa)
 
+## Paseo del Mar towers
+
+At [Matisse](https://rolilink.github.io/open-pty/map/#E1-matisse), compare the [terraces](https://rolilink.github.io/open-pty/map/#E1-matisse-terrazas) with the [wave screen](https://rolilink.github.io/open-pty/map/#street-centro-matisse-sombra). At [Regalia](https://rolilink.github.io/open-pty/map/#E1-regalia), look down at the [two roof heights](https://rolilink.github.io/open-pty/map/#E1-regalia-remate) and up from the [entrance](https://rolilink.github.io/open-pty/map/#street-centro-regalia-lado).
+
+[Blender](../../../models/studies/paseotorres.blend) · [GLB](../../../models/studies/paseotorres.glb) · [14 Mapillary views](../../../evidence/studies/paseotorres.json) · [Contributors](../../../credits/changes/paseo-tower-relief.json)
+
 ## Paseo del Mar
 
 See [both spans](https://rolilink.github.io/open-pty/map/#E1-paseomar) and [the river mouth](https://rolilink.github.io/open-pty/map/#E1-paseomar-rio). Follow the [inland sidewalk](https://rolilink.github.io/open-pty/map/#E1-paseomar-ronda) or [the seaside walk](https://rolilink.github.io/open-pty/map/#E1-paseomar-mar). Compare the [concrete balusters](https://rolilink.github.io/open-pty/map/#E1-paseomar-balaustres), the [western crosswalk](https://rolilink.github.io/open-pty/map/#street-centro-paseomar-detail) and the [gardens](https://rolilink.github.io/open-pty/map/#street-centro-paseomar-bordes).

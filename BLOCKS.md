@@ -285,3 +285,7 @@ To rebuild after the San Francisco inventory and grade step, run `python scripts
 ## Paseo del Mar
 
 The [crossing guide](models/skyline/paseomar.md) covers two road decks, both sidewalks, four road approaches and nine connecting paths by Río Matías Hernández. [E1](zones/panama-este/E1/README.md#paseo-del-mar) includes a view at each side of the bridge and the western garden strip. These are improvements to streets and paths. They leave the building totals unchanged.
+
+## Paseo del Mar towers
+
+[Two tower studies](models/studies/paseotorres.py) replace the earlier geometry in the same two district records. Matisse has a deep vehicle court, wave screen and separate balcony returns. Regalia has a recessed lobby, a five-level step at the crown and curved balconies between blue glazed bays. Compare the [street and aerial views in E1](zones/panama-este/E1/README.md#paseo-del-mar-towers) with the [14 photos](evidence/studies/paseotorres.json). Open the [Blender file](models/studies/paseotorres.blend) or the [portable GLB](models/studies/paseotorres.glb) to inspect the parts. Building totals stay unchanged.

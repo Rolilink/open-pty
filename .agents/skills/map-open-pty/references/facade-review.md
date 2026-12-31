@@ -583,3 +583,9 @@ distinct photos, then rerun the contributor map tests.
 - Trace the road and sidewalk axes separately through both landings. Check for an intermediate path arriving from the shore. Leave a real opening through the balustrade at that junction. Run surface probes at the center and on both sides of every travel line, including every branch and the outer lanes. Check near, medium and far meshes.
 - Match a forward view and a perpendicular view when setting railing heights. Verify the concrete plinth, repeated openings, grouped piers and the outer cap from the sidewalk. The central barriers must remain visible from the lane center. Preserve the gap between separate decks.
 - Check planting against several views and retain the mapped trees. Keep prominent palm silhouettes in the distant mesh. Use hedges where the photos show continuous low beds. Compare the park approach and the skyline on both sides. Reject frames displaced along the road when using them to locate details.
+
+### Check relief on the finished tile
+
+- Verify both full heights and the podium from the actual street, including the adjacent massing. Walk laterally when a closer tower hides the building. Confirm the camera still sees the top and base in the aerial view.
+- A count of balcony faces can pass when the core extrusion covers every balcony. Section the center at a typical floor, set the solid wall behind the glass and look for visible slab returns and shadow depth in an oblique view. Repeat at the level where an adjoining wing stops.
+- Match the photo position and vertical field of view before changing the geometry. Use two corners to check shadow gaps between projecting entry blades, the return of a screen and the open depth behind driveway piers.
