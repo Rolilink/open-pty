@@ -1586,3 +1586,9 @@ The [reference register](models/skyline/atlapa.sources.json) links 30 Mapillary 
 ## Atlapa buildings
 
 [Source records for the Blender study](models/studies/atlapahall.sources.json) cover four buildings and one hall part from the 26 December 2026 Geofabrik extract, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [14 Mapillary panoramas](evidence/studies/atlapahall.json) by kaart_2, kaart5 and kaart_3 dated 5–8 January 2024 are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The register pairs photo IDs, authors, dates, observations and sites. Selected panoramas were also examined as rectilinear projections. The project stores links and credits. All dimensions inferred from photos and local grades are estimates.
+
+## Paseo del Mar
+
+The [plan](models/skyline/paseomar.plan.json) references 40 OpenStreetMap features, including the two spans and all three pedestrian bridge segments. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, from the Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus elevation model credited above.
+
+The [photo register](models/skyline/paseomar.sources.json) includes 25 Mapillary views by kaart_1, kaart_2 and kaart_4, 7–8 January 2024, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each record has its own URL, creator, capture date and observation. Vehicle positions in these sequences can be offset. The road and footway lines come from OSM. Only six tree positions have point references. Other planting, fixtures, spans in elevation and support details are estimates.

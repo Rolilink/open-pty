@@ -37,10 +37,10 @@ export function sceneViews(){
   for(const {id,name,x,z,native,generator} of read('models/native.json')){
     if(native in held||generator in held)continue
     const street='street-centro-'+id
-    const above=['C1','C2','C3','C4'].map(zone=>zone+'-'+id)
+    const above=['C1','C2','C3','C4','E1'].map(zone=>zone+'-'+id)
       .filter(k=>source.includes("['"+k+"',"))
     if(!above.length)continue
-    assert.equal(above.length,1,'Ambiguous Centro view for '+id)
+    assert.equal(above.length,1,'Ambiguous native view for '+id)
     const cameras=[above[0],street,street+'-detail']
     // Earlier sites can have a different prefix or an entirely manual tour.
     if(!cameras.every(k=>source.includes("['"+k+"',")))continue

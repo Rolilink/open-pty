@@ -1145,6 +1145,26 @@ const fieldViews = [
   ['street-centro-atlapa-costado','Atlapa · fachada sur',2211,-2132,39.11,-21.25,-9],
   ['street-centro-atlapa-paso','Peaje · celosías',2242,-1862,12.2,-43.22,-21],
   ['street-centro-atlapa-cabinas','Peaje · salida',2242,-1862,26.75,119.48,-9],
+  ['E1-paseomar','Paseo del Mar · Río Matías Hernández',5586,-4397,210,53,33,4.325],
+  ['street-centro-paseomar','Paseo del Mar · entrada oeste',5525,-4382.9,38.89,-87.64,-3],
+  ['street-centro-paseomar-detail','Paseo del Mar · cruce peatonal',5464.9,-4374,27.5,-176.24,3],
+  ['E1-paseomar-ronda','Río Matías Hernández · malecones',5542,-4401.03,37.03,91.9195,1.2457,6.91],
+  ['E1-paseomar-mar','Paseo del Mar · la bahía',5624,-4376.14,39.152,-94.997,0.7171,6.92],
+  ['E1-paseomar-avenida','Paseo del Mar · al poniente',5583,-4397.47,42.088,93.6918,-0.3376,7.36],
+  ['E1-paseomar-torres','Paseo del Mar · al oriente',5584,-4384.5,42.033,-87.832,-0.7088,7.47],
+  ['E1-paseomar-balaustres','Paseo del Mar · balaustrada',5594,-4374.36,8.97,-127.6,10.42,5.91],
+  ['E1-paseomar-abajo','Río Matías Hernández · bajo el puente',5599,-4392,39.564,-16.1443,-0.7661,3.229],
+  ['E1-paseomar-rio','Río Matías Hernández · desembocadura',5591,-4391,105,12,9,4.01],
+  ['street-centro-paseomar-jardin','Paseo del Mar · palmas',5431,-4377,31.34,-73.3,-2],
+  ['street-centro-paseomar-bulevar','Paseo del Mar · las torres',5288,-4340,36.96,110.92,-10],
+  ['street-centro-paseomar-anden','Paseo del Río · acceso',5656,-4435,40.44,-171.61,-1],
+  ['street-centro-paseomar-luces','Paseo del Mar · las farolas',5775,-4404,40.25,92.15,-6],
+  ['E1-paseomar-giro','Paseo del Mar · llegada al parque',5662,-4403,105,-29,35,3.38],
+  ['E1-paseomar-rotonda','Paseo del Mar · jardines',5411,-4370,148,62,28,8.27],
+  ['E1-paseomar-costa','Paseo del Mar · borde del manglar',5589,-4396,131,-169,18,4.4],
+  ['E1-paseomar-poniente','Paseo del Mar · arboleda',5500,-4388,102,58,30,6.33],
+  ['street-centro-paseomar-bordes','Paseo del Mar · canteros',5424,-4375,42.51,-63.43,-2],
+  ['street-centro-paseomar-este','Paseo del Mar · luminarias',5804,-4394,33.75,-83.09,-10],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1388,7 +1408,7 @@ const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,lab
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista','C4-atlapa-puente','C4-atlapa-israel','C4-atlapa-bahia','C4-atlapa-entrada','C2-atlapa-control'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista','C4-atlapa-puente','C4-atlapa-israel','C4-atlapa-bahia','C4-atlapa-entrada','C2-atlapa-control','E1-paseomar-ronda','E1-paseomar-mar','E1-paseomar-avenida','E1-paseomar-torres','E1-paseomar-balaustres','E1-paseomar-abajo'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row

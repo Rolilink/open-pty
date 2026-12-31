@@ -1,0 +1,30 @@
+{
+  "key": "paseo-del-mar-bridge",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 14,
+  "summary": "Connect the two Paseo del Mar decks and both sidewalks to the park and waterfront paths. Add slotted concrete rails, gardens, palms, crosswalks and twin-arm lights. Grades and structural details are estimated.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Built a native Blender crossing with support bents and four approaches. Tested paths and sidewalk openings at all three distances."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Reviewed eight photo pairs. Flagged divider height, rail groups, planting density and the east ramp crossing. Checked initial walk views."
+    }
+  ],
+  "changes": {
+    "scene/paseomar": {
+      "before": null,
+      "after": "9e7d86096839c38cb58a63e18c0681d05e202d878826e09da132c0bba75ee0ea"
+    }
+  }
+}
