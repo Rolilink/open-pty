@@ -1576,3 +1576,9 @@ Mapillary photographs by kaart5, kaart_1, kaart_2 and kaart_4 from 6 January 202
 The [park guide](models/skyline/omar.md) links the versioned evidence for the four scenes and pavilion. Plan © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The 26 December 2026 Geofabrik Panama snapshot supplies the path network, facilities, perimeter and exclusion geometry. The ten local playing levels derive from the processed Copernicus grid credited above.
 
 Thirty Mapillary images by kaartcam, kaart_2 and kaart5 from 2015 and 2024 and [Parque-recreativo-omar.jpg](https://commons.wikimedia.org/wiki/File:Parque-recreativo-omar.jpg) by DereckBarroso from 2017 are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The per-scene records retain attribution, license, capture date, digest, permanent link and observations. Photos informed estimated structures, equipment, planting and finishes. All meshes and surface colors were created independently.
+
+## Atlapa interchange
+
+The [interchange plan](models/skyline/atlapa.plan.json) uses the 26 December 2026 Geofabrik Panama extract. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. It keeps the road bends, the seven grass polygons and neighboring outlines used to check alignment. Grade uses the processed Copernicus terrain credited above.
+
+The [reference register](models/skyline/atlapa.sources.json) links 30 Mapillary views from 2024 and 2026 by kaart_1, kaart_2, kaart5 and Factoz, all [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They inform the original deck details, screen openings, supports and surface colors. The panels are blank. Each record identifies its author, date, link, license and digest.

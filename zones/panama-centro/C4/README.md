@@ -8,6 +8,12 @@ Río Abajo, Parque Lefevre, Chanis, Panamá Viejo, Coco del Mar, Boca la Caja.
 
 [![Panamá Viejo in Open PTY](https://rolilink.github.io/open-pty/media/C4.jpg)](https://rolilink.github.io/open-pty/map/#C4-torre)
 
+## Enlace de Atlapa
+
+Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa), [the Corredor Sur lanes below](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-detail) and [the bearings over Avenida Cincuentenario](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-columnas). Compare [the upper deck facing the bay](https://rolilink.github.io/open-pty/map/#C4-atlapa-puente) with [the return to Vía Israel](https://rolilink.github.io/open-pty/map/#C4-atlapa-israel).
+
+[Geometry and grade assumptions](../../../models/skyline/atlapa.md) · [30 photo references](../../../models/skyline/atlapa.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/atlapa)
+
 ## One task to try
 
 Check the tower silhouette against the shoreline and the arches next to it.

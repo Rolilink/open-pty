@@ -1114,6 +1114,21 @@ const fieldViews = [
   ['street-centro-omar-canasta','Parque Omar · baloncesto',848,-3206,23.29,25.46,-3],
   ['street-centro-omar-apron','Pista cubierta · explanada',1335,-3043,25.1,73.74,-5],
   ['street-centro-omar-tobogan','Juegos · tobogán',1083,-3234,17.05,3.37,-3],
+  ['C4-atlapa','Atlapa · enlace de Corredor Sur',2324,-2044,456,34,50,5.846],
+  ['street-centro-atlapa','Atlapa · cruce sobre Cincuentenario',2311,-2021,41.24,-45,-6],
+  ['street-centro-atlapa-detail','Corredor Sur · bajo el paso',2352,-2019,36.07,-35.91,-7],
+  ['C4-atlapa-puente','Atlapa · salida al mar',2368,-2012.41,40,-88.95,1.47,12.873],
+  ['C4-atlapa-israel','Atlapa · regreso a Vía Israel',2285,-2015.88,49,91,-1.95,15.34],
+  ['street-centro-atlapa-norte','Atlapa · ramal norte',2374,-2104,46.2,163.1,-4],
+  ['street-centro-atlapa-vista','Atlapa · vigas de hormigón',2331,-2020,48.98,135.83,-5],
+  ['C4-atlapa-este','Atlapa · lazo y curva costera',2464,-2098,197,118,32,5.378],
+  ['C4-atlapa-bahia','Atlapa · borde de la bahía',2494.5,-2059.1,32.54,-54.02,2.44,6.296],
+  ['C4-atlapa-oeste','Atlapa · paso superior',2324,-2014,130,11,24,8.061],
+  ['street-centro-atlapa-ramal','Atlapa · rampa y apoyos',2373,-2103,55.78,-27.95,-6],
+  ['street-centro-atlapa-columnas','Vía Cincuentenario · columnas',2308,-2021,22.3,-39.47,-9],
+  ['C4-atlapa-entrada','Cincuentenario · ramal superior',2360,-2097.5,32.8,121.1,1.82,13.884],
+  ['street-centro-atlapa-salida','Enlace hacia el centro',2278,-2001,37.85,136.08,-8],
+  ['street-centro-atlapa-arboles','Atlapa · mediana oeste',2230,-2009.42,36.63,-87.3,-4],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1357,7 +1372,7 @@ const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,lab
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista','C4-atlapa-puente','C4-atlapa-israel','C4-atlapa-bahia','C4-atlapa-entrada'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row

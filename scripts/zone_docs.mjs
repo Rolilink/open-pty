@@ -68,6 +68,11 @@ for(const z of zones){
         'See the [playground]('+view('street-centro-omarjuegos')+'), [diamond]('+view('street-centro-omardeportes')+'), [tennis courts]('+view('C2-omar-tenis')+'), [pools]('+view('C2-omar-piscinas')+') and [north grove]('+view('C2-omarbosque')+').','',
         '[Models and 31 photo references](../../../models/skyline/omar.md) · [Pavilion](../../../models/studies/omarskate.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/omar)',''
       ]:[]),
+      ...(id==='C4'?[
+        '## Enlace de Atlapa','',
+        'Trace [both turns from above]('+view('C4-atlapa')+'), [the Corredor Sur lanes below]('+view('street-centro-atlapa-detail')+') and [the bearings over Avenida Cincuentenario]('+view('street-centro-atlapa-columnas')+'). Compare [the upper deck facing the bay]('+view('C4-atlapa-puente')+') with [the return to Vía Israel]('+view('C4-atlapa-israel')+').','',
+        '[Geometry and grade assumptions](../../../models/skyline/atlapa.md) · [30 photo references](../../../models/skyline/atlapa.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/atlapa)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',

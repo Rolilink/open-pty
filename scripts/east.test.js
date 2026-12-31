@@ -16,6 +16,8 @@ const raw=makeTerrain(grid,buffer)
 const meta=read('public/city/manifest.json')
 const data=read('public/east.json'),{ways,curbs}=data
 const ground=cutTerrain(makeTerrain(grid,buffer,[...nativePads(),...stationPads(raw)]),ways)
+// Atlapa follows the local cuts below the existing Corredor Sur decks.
+const atlapaGround=cutTerrain(makeTerrain(grid,buffer,nativePads()),read('public/crossings.json').ways)
 const layers=read('public/corridors.json')
 prepareMetro(layers,ground)
 const tracks=Object.values(layers).flat().filter(([kind])=>kind==='metro2'||kind==='metro1')
@@ -148,6 +150,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         }
         if(m.id==='clubdeyates'||m.id==='puertofiscal') {
           assert.ok(m.terrainFollowing && harborVertex(m.id,v),m.id+' '+v.toArray())
+          continue
+        }
+        if(m.id==='atlapa'){
+          const dy=v.y-atlapaGround(v.x,v.z)
+          assert.ok(m.terrainFollowing&&v.x>=1990&&v.x<=2666&&v.z>=-2310&&v.z<=-1772)
+          assert.ok(dy>=-.47&&dy<=17.26,m.id+' '+v.toArray())
           continue
         }
         if(m.terrainFollowing) {
