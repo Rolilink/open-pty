@@ -36,17 +36,23 @@ def build(b, sections, method):
     b.palette.extend([0x182d35,0x4e7453,0x90ab6e,0xb2b8bc,0xb59575,0x9cbfbe,0x345462])
     profile = b.observed["profile"]
     region=b.observed["region"]
+    # Load only the current neighborhood's models when baking.
     if region=="calidonia":
         from calidonia_studies import build_site, study_sections
+    elif region=="bella-vista":
+        from bella_studies import build_site, study_sections
+    if region in {"calidonia","bella-vista"}:
         sections=study_sections(b,sections)
     for key,h,basis,base,caps,walls in sections:
         tags = b.row["tags"] if key==b.ref else b.row["parts"][key]["tags"]
         levels = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
+        if basis=="visual estimate" and base>0:
+            levels=None  # No OSM level count for a photo-based extension.
         start = len(b.faces)
         for ring in caps:
             for cell in pieces(make_poly(ring)):
                 p = orient(set_precision(cell,0),sign=1)
-                if region=="calidonia":
+                if region in {"calidonia","bella-vista"}:
                     build_site(b,p,h,base,key)
                 elif profile=="tower":
                     from east_towers import build_tower

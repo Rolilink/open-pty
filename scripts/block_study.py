@@ -72,6 +72,9 @@ def library(area, label, *, refinements=False):
             obj["evidence"] = register+"#"+key
             obj["dimensions"] = row["observed"]["reason"]
             obj["height_basis"] = row["basis"]
+            if "visualPeak" in row["observed"]:
+                obj["height_basis"] = "visual estimate above tagged levels"
+                obj["visual_peak_m"] = row["observed"]["visualPeak"]
             obj["type"] = row["observed"]["profile"]
             assert not obj.library and obj.type=="MESH" and obj.data.polygons
             scene.collection.objects.link(obj)

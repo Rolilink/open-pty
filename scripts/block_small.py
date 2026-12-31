@@ -135,10 +135,52 @@ def front(b, wall, poly, top, recipe, home, district=None):
                     b.trim([*r,*s],x1,x2,y,y+.037,depth*.33,6)
         if top>=sill+.76:
             b.trim([*r,*s],.04,run-.04,sill+.22,sill+.52,depth-.017,5)
+    if district in BELLA and run>=2.31:
+        # Recessed screens and louvres on mixed streets. The cut itself
+        # determines clearance, including on narrow, diagonal garden lots.
+        edge=[*r,*s]
+        if home:
+            if recipe%5 in {1,3} and width>1.03:
+                x1,x2=door*width+.121,(door+1)*width-.121
+                for j in range(3):
+                    y=1.082+j*.183
+                    b.trim(edge,x1,x2,y,y+.046,min(depth-.017,.163),2)
+            if recipe//7%3 and depth>.357:
+                b.trim(edge,.03,run-.03,sill-.45,sill-.355,depth-.023,1)
+        else:
+            n=min(4,max(2,round(run/4.32)))
+            for j in range(n):
+                a,c=run*j/n+.074,run*(j+1)/n-.074
+                y=sill-.843
+                b.trim(edge,a,c,y,y+.432,depth-.063,5 if (j+recipe)%3 else 2)
+                if (recipe+j)%4==1:
+                    for i in range(3):
+                        u=a+.081+i*(c-a-.204)/3
+                        b.trim(edge,u,u+.036,.126,y-.036,depth-.073,2)
+            if recipe%4==1 and depth>.276:
+                b.trim(edge,.01,run-.01,.035,.17,depth-.012,1)
     if not home or recipe % 3:
         # A shaded front, with a narrow near edge and solid side returns.
         b.trim([*r,*s],0,run,sill-.32,sill-.06,depth-.04,5,False)
     return True
+
+
+def school_roof(b,p,eave,peak):
+    # The conventional single ridge lands in the open court of this school.
+    # Follow the centres of the four wings instead. Triangulate the outer
+    # slope and the slope draining towards the court independently.
+    from shapely import constrained_delaunay_triangles
+    ridge=Polygon([(-1505,-577.62),(-1496.81,-615.96),
+                   (-1459.43,-607.58),(-1468.19,-569.34)])
+    assert len(p.interiors)==1 and p.covers(ridge.exterior)
+    inside=Polygon(ridge.exterior,p.interiors)
+    outside=Polygon(p.exterior,[ridge.exterior])
+    assert inside.is_valid and outside.is_valid and abs(inside.area+outside.area-p.area)<.001
+    points=set(ridge.exterior.coords)
+    for wing in (inside,outside):
+        for tri in pieces(constrained_delaunay_triangles(wing)):
+            abc=list(orient(tri,sign=-1).exterior.coords)[:-1]
+            b.face(1,[(x,z,peak if (x,z) in points else eave) for x,z in abc])
 
 
 def build_small(b, poly, h, tags, district):
@@ -184,8 +226,11 @@ def build_small(b, poly, h, tags, district):
             top = h-height
             # Keep exact intersection points until export. Early centimetre
             # snapping can turn a ridge endpoint into two opposing return walls.
-            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST,EXPO,CENTRAL) else poly
-            b.pitch(roof,shape,top,h)
+            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST,EXPO,CENTRAL,*BELLA) else poly
+            if b.ref=="r17620065":
+                school_roof(b,roof,top,h)
+            else:
+                b.pitch(roof,shape,top,h)
     if top == h:
         b.roof(poly,h)
         depth = min(.3,h*.13)
@@ -206,7 +251,7 @@ def build_small(b, poly, h, tags, district):
             cut = True
         else:
             # A low plinth ties the opaque return to the slope.
-            if district in (EXPO,CENTRAL) and top>1.21 and lot%4:
+            if district in (EXPO,CENTRAL,*BELLA) and top>1.21 and lot%4:
                 b.wall(*wall[0],*wall[1],0,.31,5 if lot%3 else 1)
                 b.wall(*wall[0],*wall[1],.31,top,7)
             else:
@@ -252,7 +297,34 @@ CENTRAL = dict(homes=(0xe0c593,0xe4d3b4,0xb19782,0xddcbb7,0xf3e7cb,0xcf9475),
                profiles=("flat","flat","gabled","hipped"))
 
 
+# Bella Vista. Use low homes along the garden streets, mixed retail along
+# the diagonal of Vía España and service sheds towards Transístmica.
+GARDEN = dict(homes=(0xe3c49a,0xe2d5c1,0xece7db,0xe2b883,0xd4d4bc,0xe4d5ba),
+              shops=(0xdadacb,0xe1e2dd,0xe4ceaf,0xeae6de,0xd1d6d5),
+              roofs=(0xb16543,0xb1a392,0xaa5a38,0xc37652,0x9b5340),
+              trim=(0xa45641,0x766453,0x708687,0x4b7972,0xa17758),
+              profiles=("hipped","gabled","flat","hipped","hipped"))
+ESPANA = dict(homes=(0xf1ebdf,0xe5dfd0,0xe7d4ad,0xced0c6,0xd5c3a1),
+              shops=(0xe6e0d4,0xd7dbdb,0xe7e2d8,0xbebfbb,0xd5c29e,0xe3ded3),
+              roofs=(0xb7b5ab,0xb4c0c2,0xa4a7a4,0xaf7652,0x95958e),
+              trim=(0xb56442,0x324a55,0x68858d,0x336a87,0xb3a887,0x576566),
+              profiles=("flat","hipped","flat","gabled"))
+SERVICE = dict(homes=(0xe1d6c6,0xc7c7b9,0xe3e1cc,0xe1dfcf,0xe9d7b3),
+               shops=(0xc3c7c8,0xd3d6d6,0xdcd2c1,0xe7e7db,0xd7cdc1),
+               roofs=(0x94a0a6,0xabb2b3,0xc1c0b8,0x898d90,0xb9a99f),
+               trim=(0x995149,0x566e84,0x74818a,0x406e89,0x767471),
+               profiles=("flat","gabled","flat","flat","hipped"))
+BELLA=(GARDEN,ESPANA,SERVICE)
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="bella-vista":
+        x,z=row["center"]
+        if z < -2610 and x < -301:
+            return SERVICE
+        if abs(x+.621*z+1634) < 175 or row["tags"]["building"] in ("office","retail"):
+            return ESPANA
+        return GARDEN
     if row.get("neighborhood")=="calidonia":
         return EXPO if row["center"][1]<240 else CENTRAL
     if row["district"] in {"Parque Lefevre","Juan Díaz"}:

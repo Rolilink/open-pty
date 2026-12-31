@@ -51,6 +51,12 @@ for(const z of zones){
         'Compare [Plaza Presidente]('+view('street-centro-plaza-presidente')+'), [El Costo]('+view('street-centro-el-costo-cal-detail')+') and [Novey]('+view('street-centro-novey-cal-detail')+'). Look through the shelters at [5 de Mayo]('+view('street-centro-cinco-metro-detail')+') and [Lotería]('+view('street-centro-loteria-este')+').','',
         '[Coverage and model files](../../../BLOCKS.md#calidonia) · [Street photos and notes](../../../evidence/blocks/calidonia.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w179079736)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Bella Vista shopping streets','',
+        'See [Plaza Concordia from above]('+view('C2-plaza-concordia')+'), [its entrance arches]('+view('street-centro-plaza-concordia-detail')+') and [the hotel shopping gallery]('+view('street-centro-el-panama-arcade-detail')+'). Compare [Calle 50]('+view('street-centro-mercantil-bv')+') and [Vía Brasil]('+view('street-centro-brasil-vidrio')+'). Both glass towers have estimated upper volumes.','',
+        'Walk past [Newberry Plaza]('+view('street-centro-newberry-detail')+'), [Iglesia del Carmen station]('+view('street-centro-carmen-tres')+'), [Vía Argentina station]('+view('street-centro-argentina-dos-detail')+') and [the university galleries]('+view('street-centro-economia')+').','',
+        '[Models, scope and open questions](../../../BLOCKS.md#bella-vista) · [Street photographs](../../../evidence/blocks/bella-vista.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w158536793)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',
@@ -158,7 +164,7 @@ page('zones/README.md',[
   '[Watch the project film]('+base+'#film) · [Full coverage plan](../NEIGHBORHOODS.md) · [Contribute](../CONTRIBUTING.md)','',
   '| Zone | Neighborhood issues | Tour |','| --- | --- | --- |',
   ...zones.map(z=>'| ['+z.name+']('+z.slug+'/) | '+z.places.map(p=>'['+p.id+']('+z.slug+'/'+p.id+'/) '+issue(p)).join(' · ')+' | '+clip(z)+' |'),'',
-  'Three or more mapped floors qualify for the current Balboa, Calle 50, Paitilla and Ocean Reef survey. Unknown counts stay in the review queue. Other zones have their own issue scopes.','',
+  'All building heights are in scope. The earlier Balboa, Calle 50, Paitilla and Ocean Reef studies kept a three-floor sample for comparison. Use the [district inventories](../BLOCKS.md) for current footprint coverage and mark unknown heights as estimates.','',
   '[Film transcript](FILM.md) · [How the public gallery is built](../site/)'])
 page('zones/FILM.md',[
   '# Panama City in 3D','',
