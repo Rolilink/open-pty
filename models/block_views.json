@@ -687,5 +687,30 @@
     "area": "betania-centro",
     "name": "Iglesia Bautista Redención",
     "above": "C3-redencion"
+  },
+  "w386206416": {
+    "area": "betania-norte",
+    "name": "San Antonio de Padua",
+    "above": "C3-padua"
+  },
+  "w1283831017": {
+    "area": "betania-norte",
+    "name": "Santa María La Antigua",
+    "above": "C3-santamariaiglesia"
+  },
+  "w386244003": {
+    "area": "betania-norte",
+    "name": "Distribuidora David",
+    "above": "C3-david"
+  },
+  "r17480908": {
+    "area": "betania-norte",
+    "name": "Universidad · Edificio E",
+    "above": "C3-edificioe"
+  },
+  "w386244005": {
+    "area": "betania-norte",
+    "name": "Colegio El Buen Pastor",
+    "above": "C3-buenpastor"
   }
 }

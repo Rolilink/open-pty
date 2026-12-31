@@ -612,3 +612,9 @@ distinct photos, then rerun the contributor map tests.
 - Count bays across the approach view. Check the upper edge from one side to distinguish a curved parapet from a vaulted roof. Keep parapet relief within the measured height and interrupt the roofline only where the photo supports it.
 - Keep broad wall returns visible beside an inset balcony stack. For grouped dark bays, check the number of light piers and the width of the dark area from across the street. Separate open guards from solid aprons.
 - Compare the width of the solid side walls with the central gallery. If the side openings look like more balcony bays, narrow the windows first. Check the shadow line below the roof before changing its height.
+
+### Check the church from below the hill
+
+- Test a vault from the street as well as from above. If a dark end disappears and only thin mullions remain, inspect the winding of the curved rim, end screen and underside independently. Verify the projected face area from the approach using single-sided materials.
+- Separate the height of a porch from its tower. Match the entrance shadow, canopy thickness and column spacing before refining the upper opening.
+- Estimate the ratio of opaque wall to opening on a school facade. A narrow row of high windows across a white wall should still read as a mostly white wall in the distant view. Verify both corners at pedestrian height.

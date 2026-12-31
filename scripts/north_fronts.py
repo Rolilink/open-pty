@@ -305,6 +305,37 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.trim(back,x0-.032,x0+.032,edge+.035,end-.01,depth*.92,4)
         course(top-.22, top, 1, 5)
         return True
+    if b.observed.get("clerestory"):
+        # Edificio E has long narrow windows set into predominantly
+        # solid white walls. The entry sits behind a projecting lintel.
+        b.wall(*back, 0, top, 3)
+        for i in range(rows):
+            base = i*top/rows
+            high = (i+1)*top/rows
+            bottom = base+.12 if not i else high-1.49
+            course(base,bottom,.91,7)
+            course(high-.69,high,.98,7)
+            for j in range(1,divisions):
+                k = step*j
+                b.trim(back,k-.064,k+.064,bottom,high-.69,depth*.46,2)
+            b.trim(back,0,step*1.7,bottom,high-.69,depth*.89,7)
+            b.trim(back,width-step*.94,width,bottom,high-.69,depth*.90,7)
+            if not i:
+                course(high-.86,high-.69,1,5)
+        return True
+    if b.observed.get("bell"):
+        # The one-storey church has a short open portico below a
+        # substantial parapet rather than glazing up to the roof.
+        high = top*.58
+        b.wall(*back,0,top,6)
+        course(high,high+.21,1,5)
+        course(high+.21,top,.97,7)
+        for j in range(1,divisions):
+            k=step*j
+            b.trim(back,k-.125,k+.125,0,high,depth*.97,7)
+        for j in range(3):
+            b.trim(back,.01,width-.01,j*.14,(j+1)*.14,depth*(.89-j*.16),2)
+        return True
     for i in range(rows):
         base, ceiling = top*i/rows, top*(i+1)/rows
         height = ceiling-base
@@ -328,6 +359,11 @@ def colonnade(b, wall, poly, top, levels, form):
             course(base, base+sill, .965, 5)
             course(base+sill, base+sill+.08, .99, 2)
         elif form == "porch":
+            if b.observed.get("doublePost"):
+                course(ceiling-.65,ceiling-.49,.99,7)
+                for j in range(1,divisions):
+                    k = j*step
+                    b.trim(back,k+.28,k+.42,0,ceiling-.65,depth*.975,7)
             course(ceiling-2*throat, ceiling-throat, 1, 5, cap=False)
             course(0, .23, .84, 7)
         for j in range(divisions):
@@ -354,6 +390,30 @@ def frontage(b, poly, height, levels, tags):
     if form == "canopy":
         shade(b,poly,height,0,rim=5)
         return
+    if form == "vault":
+        from north_nave import nave
+        nave(b,poly,height)
+        return
+    if b.observed.get("bell"):
+        # The small square bell tower rises on the projecting corner of
+        # Santa María. Keep the top of the opening below the flat cap.
+        shaft = Polygon([(-778.8,-5489.7),(-773,-5492.3),(-770.7,-5487.1),(-776.4,-5484.6)])
+        if b.ref!="w1283831017" or not poly.covers(shaft):
+            raise ValueError("Check the bell tower corner")
+        h=height
+        height=h*.59
+        b.perimeter(shaft,height,h-2.9,7)
+        b.perimeter(shaft,h-2.9,h-.38,6)
+        b.perimeter(shaft,h-.38,h,7)
+        b.roof(shaft,h,2)
+        for p,q in edges(shaft):
+            d=hypot(q[0]-p[0],q[1]-p[1])
+            for j in range(3):
+                a=j*(d-.08)/3
+                b.trim((*p,*q),a,a+.28,h-2.9,h-.38,.06,7)
+            for j in range(3):
+                y=h-2.48+j*.57
+                b.trim((*p,*q),.07,d-.07,y,y+.075,.11,4)
     shape = tags.get("roof:shape") or b.observed.get("roofForm")
     roof_height = height-(.86 if b.observed.get("crests") else 0)
     top = b.roof_profile([poly], shape, roof_height, True, tags)
@@ -385,7 +445,7 @@ def frontage(b, poly, height, levels, tags):
         if top > 3.0:
             b.wall(*pair[0],*pair[1],0,.37,7 if form=="split" else 5)
             b.wall(*pair[0],*pair[1],.37,top-.23,7)
-            b.wall(*pair[0],*pair[1],top-.23,top,5 if b.ref=="w1313401009" else 2)
+            b.wall(*pair[0],*pair[1],top-.23,top,2)
         else:
             b.wall(*pair[0],*pair[1],0,top,7)
     if len(found) != max(1,len(picked)):
