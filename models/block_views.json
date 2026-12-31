@@ -837,5 +837,40 @@
     "area": "rio-abajo-oeste",
     "name": "Discovery Center",
     "above": "C4-discoveryra"
+  },
+  "w476796714": {
+    "area": "rio-abajo-este",
+    "name": "Plaza San Cristóbal",
+    "above": "C4-sancristobal"
+  },
+  "w225861053": {
+    "area": "rio-abajo-este",
+    "name": "Plaza Gaudiano",
+    "above": "C4-gaudiano"
+  },
+  "w476796708": {
+    "area": "rio-abajo-este",
+    "name": "El Satélite",
+    "above": "C4-satelite"
+  },
+  "w1445096383": {
+    "area": "rio-abajo-este",
+    "name": "P.H. Los Yoses",
+    "above": "C4-losyoses"
+  },
+  "w1472422690": {
+    "area": "rio-abajo-este",
+    "name": "Poli Center",
+    "above": "C4-policenter"
+  },
+  "w1482053740": {
+    "area": "rio-abajo-este",
+    "name": "Banco Nacional · Río Abajo",
+    "above": "C4-banconalra"
+  },
+  "w1443265912": {
+    "area": "rio-abajo-este",
+    "name": "Santiago Apóstol",
+    "above": "C4-santiagoapostol"
   }
 }

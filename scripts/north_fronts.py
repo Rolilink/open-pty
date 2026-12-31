@@ -43,6 +43,21 @@ def colonnade(b, wall, poly, top, levels, form):
         if cap and hi < top-.001:
             b.face(color, [(*t,hi) for t in (r, s, c, a)])
 
+    if form == "parish":
+        b.wall(*back,0,top,7)
+        course(.01,.33,.98,5)
+        count=max(3,round(width/3.3))
+        for j in range(1,count):
+            at=width*j/count
+            b.trim(back,at-.107,at+.107,.33,top-.18,depth*.96,5)
+        for j in range(1,count*6):
+            at=width*j/(count*6)
+            if j%6:
+                b.trim(back,at-.023,at+.023,.33,top-.64,depth*.83,6)
+        course(top-.64,top-.5,.91,5)
+        course(top-.16,top,.98,7)
+        return True
+
     # The warm pier rhythm and the dark recessed ribbons are separate faces.
     divisions = b.observed.get("bays") or min(23, max(2, round(width/4.8)))
     if form=="canopydeck" and width<12:
@@ -300,7 +315,17 @@ def colonnade(b, wall, poly, top, levels, form):
                     f0,f1=point(k,depth),point(k+1,depth)
                     b.face(4,[m0,m1,f1,f0])
                     b.face(7,[m0,(*m0[:2],top),(*m1[:2],top),m1])
-            course(top*.404,top*.46,.97,5)
+            if b.ref == "w1482053740":
+                # Blue canopy and its dark soffit separate the recessed
+                # ground floor from a row of three visible upper arches.
+                course(top*.39,top*.49,1,5,soffit=6)
+                course(top*.49,top*.53,.84,7)
+                course(0,.24,.71,7)
+                for j in range(divisions*3):
+                    at=step*(j+.5)/3
+                    b.trim(back,at-.037,at+.037,top*.53,top*.722,depth*.32,2)
+            else:
+                course(top*.404,top*.46,.97,5)
             return True
         if form == "concourse":
             rows = max(1, int(levels or 2))
@@ -412,10 +437,17 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.trim(back, lo+.11, hi-.11, y, y+.031, depth*.206, 4)
             if j:
                 b.trim(back, lo-column, lo+column, 0, apron, depth*.88, 2)
-        course(apron-.06, apron+(.22 if form == "workshop" else .14), 1, 5)
+        lip = .22 if form=="workshop" else .14
+        if b.ref in ("w225861053","w476796708","w1474581366"):
+            # Blue service eaves, with the shutters sitting in deep shade.
+            course(apron-.18,apron+.04,1,6,soffit=6)
+            lip=.35
+            course(apron+.04,apron+lip,.99,5)
+        else:
+            course(apron-.06,apron+lip,1,5)
         b.wall(*back, apron, top, 7)
         if top-apron > 1.26:
-            edge = apron+.23
+            edge = apron+max(.23,lip+.01)
             end = top-.35
             course(edge, end, .82, 7)
             if form in ("service","store"):

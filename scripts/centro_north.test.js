@@ -18,6 +18,7 @@ const totals = {
   'pueblo-nuevo': [2313, 61],
   'victoriano-lorenzo': [1691, 3],
   'rio-abajo-oeste': [1510, 18],
+  'rio-abajo-este': [1841, 17],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {

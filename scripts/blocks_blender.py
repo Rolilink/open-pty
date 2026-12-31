@@ -143,7 +143,7 @@ class Block(Builder):
             depth *= .81
         if self.observed:
             depth = min(1.88,span*.21) if narrow else min(1.6,span*.14)
-        if self.ref=="w179141175" and self.observed.get("shopping"):
+        if self.ref in ("w179141175","w476796714") and self.observed.get("shopping"):
             depth = min(3.28,span*.235)
         # Inspect the entire recess against the top cell, including inner rings.
         while depth >= .21:
@@ -172,11 +172,36 @@ class Block(Builder):
         ground = min(soffit-.3, max(base, (hi/steps if steps else 3.1))) if lo == 0 else base
         if ground > base+.01:
             self.wall(*back, base, ground, 6)
+        if self.ref=="w1445096383" and top>9:
+            # Los Yoses. The pale residential wings project beyond the
+            # shaded plinth and repeat vertical window recesses in pairs.
+            self.wall(*back,ground,soffit,3)
+            rows=max(2,steps)
+            count=max(1,round(span/3.8))
+            for i in range(1,rows):
+                y=hi*i/rows
+                if y+.82 < soffit and y-.21>base:
+                    self.trim(back,0,span,y-.21,y+.82,depth*.95,7)
+            for i in range(count):
+                t=span*(i+.5)/count
+                self.trim(back,t-.36,t+.36,ground+.02,soffit,depth*.89,7)
+            return True
         if self.observed.get("stack"):
             from north_towers import relief
             relief(self, back, span, depth, base, ground, soffit, hi, steps)
             return True
         if self.observed.get("shopping"):
+            if self.ref=="w476796714" and not lo and soffit-ground>1.6:
+                self.wall(*back,ground,soffit,7)
+                n=max(1,round(span/5.2))
+                for j in range(n):
+                    a,c=j*span/n+.016,(j+1)*span/n-.016
+                    level=ground+.29+(j//2%2)*.38
+                    self.trim(back,a,c,level,level+.28,depth*.99,7)
+                    self.trim(back,a,c,level+.28,level+.47,depth*.91,2)
+                    if j:
+                        self.trim(back,a-.10,a+.10,base,level,depth*.9,7)
+                return True
             if self.ref=="w1351214795" and soffit-ground>1.6:
                 self.wall(*back,ground,soffit,3)
                 self.trim(back,0,span,ground,ground+.58,depth*.86,7,False)
@@ -393,7 +418,13 @@ class Block(Builder):
                 shade(self,polys[0],h,0,rim=5)
                 self.groups.append([key,h,basis,base,floors,len(self.faces)])
                 continue
-            top = self.roof_profile(polys, tags.get("roof:shape"), h, method == "outline", tags)
+            if key == "w1443265911":
+                # The semicircular sanctuary rises out of the lower nave.
+                self.palette[1] = 0xdcc9a5
+                self.pitch(polys[0], "gabled", h-.96, h)
+                top = h-.96
+            else:
+                top = self.roof_profile(polys, tags.get("roof:shape"), h, method == "outline", tags)
             if key == self.ref and method == "outline":
                 low = number(tags.get("min_height")) or round(3.2*number(tags.get("building:min_level")), 2)
                 if low:
@@ -429,6 +460,22 @@ class Block(Builder):
                 limit = 0
             for wall in sorted(walls, key=score, reverse=True):
                 x, z, a, b, lo, hi = wall
+                if (key == "w1443265913" and hi==top and not lo
+                        and 23<hypot(a-x,b-z)<26 and (z+b)*.5>-5953):
+                    # The parish fence occupies the outside plane. Recess
+                    # the solid entrance behind the freestanding red piers.
+                    from north_fronts import colonnade
+                    if not colonnade(self,((x,z),(a,b)),shell,top,1,"parish"):
+                        raise ValueError((key, "Review the parish entry"))
+                    continue
+                # The raised rear wing of Banco Nacional is its own part.
+                # Cut the three arches only in the 16 m street-facing edge.
+                if key == "w1482053740" and hypot(x-2250.58,z+4926.54)<.03 and lo==0:
+                    from north_fronts import colonnade
+                    if (abs(hypot(a-x,b-z)-16.22)>.1 or hi!=top or
+                            not colonnade(self, ((x,z),(a,b)), shell, top, floors, "arches")):
+                        raise ValueError((key, "Review the bank entrance"))
+                    continue
                 if len(occupied) < limit and self.bay(wall, shell, top, floors, occupied):
                     continue
                 self.wall(x, z, a, b, lo, min(hi, top), 7 if self.kind in ("ruins", "bridge") or self.observed.get("stack") else 0)

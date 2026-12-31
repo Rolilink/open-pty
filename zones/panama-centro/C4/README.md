@@ -22,6 +22,14 @@ Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa
 
 [Blender](../../../models/studies/rio-abajo-oeste.blend) · [GLB](../../../models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](../../../evidence/blocks/rio-abajo-oeste.json) · [Credits](../../../credits/changes/rio-abajo-oeste.json)
 
+## Eastern Río Abajo
+
+1,841 new building records in the marked area. 17 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files.
+
+[Area](https://rolilink.github.io/open-pty/map/#C4-rioeste) · [Banco Nacional](https://rolilink.github.io/open-pty/map/#street-centro-banconalra) · [Parish gate](https://rolilink.github.io/open-pty/map/#street-centro-santiagoapostol) · [Los Yoses](https://rolilink.github.io/open-pty/map/#C4-losyoses) · [San Cristóbal](https://rolilink.github.io/open-pty/map/#street-centro-sancristobal) · [Gaudiano](https://rolilink.github.io/open-pty/map/#street-centro-gaudiano-detail) · [Poli Center](https://rolilink.github.io/open-pty/map/#street-centro-policenter) · [Panaglass](https://rolilink.github.io/open-pty/map/#street-centro-panaglass) · [Repuestos Mundiales](https://rolilink.github.io/open-pty/map/#street-centro-repuestosra)
+
+[Blender](../../../models/studies/rio-abajo-este.blend) · [GLB](../../../models/studies/rio-abajo-este.glb) · [34 Mapillary views](../../../evidence/blocks/rio-abajo-este.json) · [Credits](../../../credits/changes/rio-abajo-este.json)
+
 ## One task to try
 
 Check the tower silhouette against the shoreline and the arches next to it.
