@@ -72,6 +72,24 @@ export function inventory(){
   add('district/'+ref,{kind:'district',name,source,x,z,ref,register,note,district:'Balboa',
     detail:'quick',frontage:true,frames,original},
     [outline,plan,extra,cited,...[source,file+'.py',file+'.glb','src/balboa_frontage.js'].map(f=>readFileSync(f))])
+  // A street register covers the actual loaded road rows across all
+  // intersecting tiles, without rewriting the owner of the base survey.
+  const districts=read('src/curb-tiles.json')
+  for(const code of new Set(Object.values(districts).flat())){
+    assert(/^[a-z]+$/.test(code))
+    const source='models/curbs/'+code+'.json'
+    const meta=read(source),register='evidence/curbs/'+code+'.json'
+    const files=Object.keys(districts).filter(key=>districts[key].includes(code)).sort()
+    assert.deepEqual(files,meta.tiles)
+    assert.equal(meta.ref,'streets-'+code)
+    const survey=read(register)
+    assert(survey.photos.length>=3)
+    assert(survey.photos.every(p=>p.verified&&p.appliesTo.includes(meta.ref)))
+    const inputs=files.map(key=>readFileSync('public/curbs/'+code+'/'+key+'.json'))
+    const recipe=['scripts/north_streets.py','src/north_streets.js'].map(f=>readFileSync(f))
+    add('district/'+meta.ref,{...meta,kind:'district',detail:'quick',register,source},
+      [meta,survey,...recipe,...inputs])
+  }
   for(const m of read('models/native.json')){
     if(m.native in held || m.generator in held) continue
     const root=m.native.slice(0,-6)

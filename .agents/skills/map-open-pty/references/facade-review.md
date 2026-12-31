@@ -654,3 +654,9 @@ distinct photos, then rerun the contributor map tests.
 - A podium may be the only part with a recorded level count. Inspect the upper shaft in at least two views. Preserve the low part and its tags, and label a separate shaft height as estimated if no measurement exists. Test both heights after baking.
 - Check the depth and color order of a service entrance under its canopy in an oblique view. Use a second shot to distinguish a dark door from the shadow of the eave.
 - At a small bell tower, check whether sky shows through the openings before adding glazing. Build the inner returns and verify the silhouette from opposite sides.
+
+### Check a street from the eye height of a pedestrian
+
+- Align the camera with the photographed approach. At a divided road, verify traffic direction before inferring a missing center line. Do not put a yellow separator on a one-way carriageway to match an adjacent street.
+- Check both ends of a crossing on sloped ground. A ramp should meet the running surface without a ledge. Inspect the pavement and painted lines at oblique angles and turn ninety degrees to check spacing under bridges.
+- Verify the seat projects beyond the shelter back. Use several crowns and scale them to the clear width along the verge. Preserve space through a driveway and across a junction. Keep surveyed fixtures separate from estimated planting.

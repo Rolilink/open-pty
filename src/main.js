@@ -11,6 +11,7 @@ import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
+import {streetTile} from './north_streets.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
 import {nativeSites,controller} from './native.js'
 import {creditCamera} from './credit_camera.js'
@@ -1435,6 +1436,22 @@ const fieldViews = [
   ['street-centro-portallefevre','Portales de viviendas',1484,-4215,25.94,139.21,-5],
   ['C4-lefevrenorte','Parque Lefevre · norte',3117,-5027,1107,60,51,38],
   ['C4-viaespanalefevre','Vía España · Parque Lefevre',1814,-4527,552,72,41,37],
+  ['C3-viasbetania','Betania · vías',-1476,-2860,312,45,41,34],
+  ['street-centro-viasbetania','Tumba Muerto · paso elevado',-1486,-2854,41.34,-60.95,-5],
+  ['street-centro-viasbetania-detail','Tumba Muerto · parada',-84,-6207,10.44,-106.7,-1],
+  ['C3-viaspueblo','Pueblo Nuevo · vías',448,-5090,398,105,44,38],
+  ['street-centro-viaspueblo','12 de Octubre · paso peatonal',311,-5098,23.29,-64.54,-3],
+  ['street-centro-viaspueblo-detail','12 de Octubre · Medcom',1088,-4549,22.49,69.15,-2],
+  ['street-centro-viadutoalfaro','Ricardo J. Alfaro · travesía',-1485,-2853,34.1,-91.68,-4],
+  ['street-centro-lucesbetania','Betania · semáforos',-659,-4653,33.26,173.09,-2],
+  ['street-centro-acerasescala','Betania · sombra junto a la calle',-1647,-4741,41.25,5.57,-3],
+  ['street-centro-crucejuanpablo','Juan Pablo II · cruce',-1210,-2296,27.03,-87.88,-2],
+  ['street-centro-pueblocalle','Pueblo Nuevo · vereda',849,-4310,26.42,37.3,-2],
+  ['street-centro-agoracalle','Plaza Ágora · acceso',348,-4436,31.32,-26.57,-2],
+  ['street-centro-cincobetania','Super 99 · calzada',-536,-4537,45.03,53.13,-2],
+  ['street-centro-alfaroparque','Caminos de Betania',-1235,-5853,49.31,29.17,-3],
+  ['street-centro-arbolesbetania','Betania · arbolado',-138,-6426,35.05,-143.13,-3],
+  ['street-centro-viapueblo','Pueblo Nuevo · estación',1311,-6323,44.97,32.28,-2],
   ['E1-matisse','P.H. Matisse',5189,-4367,440,7,10,125],
   ['street-centro-matisse','Matisse · alzado sur',5188,-4364,100.53,28.27,-40],
   ['street-centro-matisse-detail','Matisse · entrada',5190,-4346,50.16,-32.27,-11],
@@ -1550,7 +1567,8 @@ function updateTiles() {
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
     const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
     const hotel=key==='-1_-1'?resource('frontages/hilton.json'):null
-    Promise.all([load(t.file),wood,districtTile(key,resource),hotel]).then(([data,trees,centro,facade])=>{
+    Promise.all([load(t.file),wood,districtTile(key,resource),hotel,streetTile(key,resource)]).then(([data,trees,centro,facade,streets])=>{
+      if(streets)data.streetDetails=streets
       if(facade)data.hotelFrontage=facade
       if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return

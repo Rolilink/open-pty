@@ -144,6 +144,12 @@ for(const z of zones){
         '[Area]('+view('C4-lefevrenorte')+') · [Plaza España I]('+view('street-centro-espanauno-detail')+') · [Victoriano Lorenzo]('+view('street-centro-victorianoph')+') · [Iglesia Universal]('+view('street-centro-universal')+') · [Auto Centro]('+view('street-centro-autocentro')+') · [La Asunción]('+view('street-centro-asuncion-detail')+') · [Súper 99]('+view('street-centro-balboamercado')+') · [De Sedas]('+view('street-centro-desedas')+')','',
         '[Blender](../../../models/studies/parque-lefevre.blend) · [GLB](../../../models/studies/parque-lefevre.glb) · [36 Mapillary views](../../../evidence/blocks/parque-lefevre.json) · [Credits](../../../credits/changes/parque-lefevre.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Betania and Pueblo Nuevo · Streets','',
+        '2,812 OpenStreetMap ways covering 303.5 km of streets and paths inside the selected area. The layer includes 267 crossing locations and 45 transit stops.','',
+        '[Betania]('+view('C3-viasbetania')+') · [Ricardo J. Alfaro]('+view('street-centro-viadutoalfaro')+') · [Tumba Muerto]('+view('street-centro-viasbetania-detail')+') · [Crossing]('+view('street-centro-crucejuanpablo')+') · [Pueblo Nuevo]('+view('C3-viaspueblo')+') · [Plaza Ágora]('+view('street-centro-agoracalle')+') · [Residential lane]('+view('street-centro-pueblocalle')+') · [Betania norte]('+view('street-centro-arbolesbetania')+')','',
+        '[Betania and the western approach](../../../models/curbs/occidente.json) · [9 photo references](../../../evidence/curbs/occidente.json) · [Pueblo Nuevo](../../../models/curbs/pueblo.json) · [5 photo references](../../../evidence/curbs/pueblo.json) · [Credits](../../../credits/changes/calles-betania-pueblo.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

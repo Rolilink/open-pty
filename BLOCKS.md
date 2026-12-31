@@ -373,3 +373,17 @@ The automatic search found partial views of the industrial yards. Hidden service
 [Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/parque-lefevre.blend) · [GLB](models/studies/parque-lefevre.glb) · [36 Mapillary views](evidence/blocks/parque-lefevre.json) · [Credits](credits/changes/parque-lefevre.json)
 
 The tower estimate is 38.4 m, based on approximately twelve levels seen in two views. The separate podium keeps the recorded two levels. The selected boundary cuts through the approach to Panamá Viejo.
+
+## Betania and Pueblo Nuevo · Streets
+
+2,812 OpenStreetMap ways covering 303.5 km of streets and paths inside the selected area. The layer includes 267 crossing locations and 45 transit stops. The elevated lanes at Ricardo J. Alfaro keep open space between supports. The revised grade at crossings, deeper shelter seats and broader crowns follow the photo review. The yellow separator is on the two-way approach near Súper 99. The neighboring one-way carriageway retains white dashes. Heights of decks, road widths and sidewalk cross sections are estimates. The 10,057 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
+
+[Street cameras](zones/panama-centro/C3/README.md) · [Betania and the western approach](models/curbs/occidente.json) · [9 photo references](evidence/curbs/occidente.json) · [Pueblo Nuevo](models/curbs/pueblo.json) · [5 photo references](evidence/curbs/pueblo.json) · [Credits](credits/changes/calles-betania-pueblo.json)
+
+### How to update street details
+
+Use the pinned extract with the project Python environment. Run `python scripts/north_streets.py --pbf .cache/panama-latest.osm.pbf` to check the published layers. For an intentional update, append `--write` followed by one or more group IDs from `src/curb-tiles.json`. This recalculates fixture clearance against the neighboring blocks and checks unchanged groups.
+
+Each key under `ways` is the original row index in the city tile. A road may consist of several rows. The last value identifies its OSM way. A mapped object in `items` ends in the source node ID and version. Two zeroes identify visual estimates. Keep placement off intersections, building footprints, water, existing paths and known driveways. Do not infer a painted crossing from a crossing node alone.
+
+Run `node --test scripts/north_streets.test.js`, inspect views at street level and from above, and update the evidence register, the zone page and credits. Changing the shared geometry code changes the digest of each affected group.

@@ -134,7 +134,10 @@ export function records(ledger=verify()){
     }
     if(references.length)row.photos=references
     if(m.kind==='district'&&source.context)row.photoContext=source.context
-    if(kind==='scene'){
+    if(m.roadViews){
+      row.streetScene=true
+      row.views=m.roadViews
+    }else if(kind==='scene'){
       const scene=row.id.slice('scene/'.length)
       row.camera='credit-'+scene
       if(nativeViews.has(scene))row.views=nativeViews.get(scene).cameras
