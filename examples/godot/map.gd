@@ -247,6 +247,20 @@ func load_glb(record: Dictionary) -> Node3D:
     var doc := GLTFDocument.new()
     var state := GLTFState.new()
     var data := FileAccess.get_file_as_bytes(path)
+    # Only terrain and street blocks use gzip. Keep ordinary catalog GLBs
+    # directly importable and validate the decoded block before parsing.
+    if path.ends_with(".glb.gz"):
+        var expected := int(record.get("glbBytes", 0))
+        if expected < 20 or expected > 512 * 1024 * 1024:
+            fail("Invalid block size " + path)
+            return null
+        data = data.decompress(expected, FileAccess.COMPRESSION_GZIP)
+        var digest := HashingContext.new()
+        digest.start(HashingContext.HASH_SHA256)
+        digest.update(data)
+        if data.size() != expected or digest.finish().hex_encode() != record.get("glbSha256", ""):
+            fail("Damaged block " + path)
+            return null
     if doc.append_from_buffer(data,ROOT,state) != OK:
         fail("Could not read " + path)
         return null

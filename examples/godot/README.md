@@ -1,9 +1,16 @@
-# Open PTY · Panamá Centro in Godot 4
+# Open PTY · Panama City in Godot 4
 
 In the Open PTY checkout, install the Node dependencies and Chrome, then run
 `npm run godot` from the repository root. Open the printed project path
 with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
+
+The eastern stops include Paseo del Mar, Town Center, the shopping streets
+and San Gerardo. The terrain and surrounding street blocks are compressed
+individually as `scenes/context/*.glb.gz`. Godot checks each packed file and
+the decoded GLB against `scenes/context.json`. Decompress a copy with gzip
+to inspect an individual block elsewhere. Other scene GLBs are unchanged.
+Keep the published filenames in the sample itself.
 
 Use the left and right arrow keys to visit the cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space

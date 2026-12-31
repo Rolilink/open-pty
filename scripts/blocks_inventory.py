@@ -13,10 +13,14 @@ from calidonia_block import PIN, PBF, ROOT, check_pause, require
 from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
 from city import OUT, rings
 
-AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",)}
+AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
+         "costa-este": ("Juan Díaz", "Parque Lefevre")}
+# A reproducible study window, not an administrative neighborhood boundary.
+# Includes the eastern waterfront, highway junctions and industrial approaches.
+COSTA_BOX = (3720, -5960, 7560, -3200)
 # Two ways share identical exterior geometry. Use the ID retained by city.py.
 ALIASES = {"w596680787": "w226292339", "w853871018": "w386082248"}
-# Skip ambiguous canopies, sheds, low houses and industrial shells without levels.
+# Legacy western queue only. Later study areas include every valid outline.
 CONTEXT = {"yes", "apartments", "commercial", "hotel", "office", "residential",
            "college", "university", "dormitory", "retail", "public", "civic",
            "government", "hospital", "school", "mixed_use", "bank", "detached"}
@@ -62,12 +66,21 @@ def anchors_and_roads(keys):
     return anchors, STRtree(roads)
 
 
+def costa_este(point):
+    x0, z0, x1, z1 = COSTA_BOX
+    return x0 <= point.x < x1 and z0 <= point.y < z1
+
+
 def select(area, point, district):
-    return district in AREAS[area]
+    if district not in AREAS[area]:
+        return False
+    if area == "costa-este":
+        return costa_este(point)
+    return True
 
 
 def scan(source, area):
-    boundaries = DISTRICTS
+    boundaries = {**DISTRICTS, 11378663: "Juan Díaz"} if area == "costa-este" else DISTRICTS
     districts, axis, buildings, parts = read_pbf(source, boundaries)
     # Some OSM buildings are also labeled as parts, without a containing
     # building. If the city layer owns their footprint, give it a full asset.
@@ -156,7 +169,8 @@ def scan(source, area):
         chosen[ref] = row
     require(set(notes) <= set(chosen), f"Outdated observations {set(notes) - set(chosen)}")
     return dict(pin=PIN, area=area, boundaries={k:v for k,v in boundaries.items() if v in AREAS[area]},
-                aliases=aliases, nested={}, counts=dict(sorted(counts.items())), buildings=chosen)
+                aliases=aliases, nested={}, counts=dict(sorted(counts.items())), buildings=chosen,
+                **({"window": COSTA_BOX} if area == "costa-este" else {}))
 
 
 if __name__ == "__main__":

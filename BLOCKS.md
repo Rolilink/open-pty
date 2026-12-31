@@ -117,3 +117,50 @@ district releases, bake both with `--write --save`, then run
 `python models/studies/cocomar.py` in the Blender Python environment.
 The generator reopens both tiles, verifies per-face materials and vertices,
 and exports a self-contained model. See [the review guide](.agents/skills/map-open-pty/references/facade-review.md).
+
+## Costa del Este
+
+[Waterfront](https://rolilink.github.io/open-pty/map/#E1-pearl-este) · [Town Center](https://rolilink.github.io/open-pty/map/#E1-town-center) · [Atrio](https://rolilink.github.io/open-pty/map/#street-centro-atrio) · [San Lucas](https://rolilink.github.io/open-pty/map/#street-centro-san-lucas-detail) · [Residential blocks](https://rolilink.github.io/open-pty/map/#E1-jardines-este)
+
+The eastern study covers Costa del Este and its approaches. It takes the
+representative point of each eligible footprint in Parque Lefevre or Juan Díaz
+inside the project's local window of 3,720 to 7,560 m east and 3,200 to 5,960 m
+north. The exact half-open limits are in [the inventory](scripts/blocks_inventory.py).
+This is a working boundary. Neither corregimiento is complete outside it.
+
+| In the window | Prior models | 1–2 levels | 3+ levels | Low tagged height | Type estimate | Photo estimate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Juan Díaz | 18 | 1,036 | 19 | 1 | 27 | 0 |
+| Parque Lefevre | 52 | 295 | 41 | 1 | 387 | 1 |
+
+There are 1,808 new owners and 70 earlier ones. These are footprint counts.
+A complex can include several wings. The [35 Blender studies](models/studies/costa-este.blend)
+and [portable GLB](models/studies/costa-este.glb) reuse geometry from the three
+tiles. Load either library separately to inspect it. Each mesh carries its OSM
+identifier. The [register](evidence/blocks/costa-este.json) connects 40 study
+and context locations to 65 Mapillary photos from 2015–2024.
+
+| Compare | What to check |
+| --- | --- |
+| [Pearl](https://rolilink.github.io/open-pty/map/#street-centro-pearl-este-detail) and [Zeus](https://rolilink.github.io/open-pty/map/#street-centro-torre-zeus-detail) | Bowed slab edges, narrow blue wing, shaded arrival and vents in the three-level base. Pearl retains 242.2 m. |
+| [50 levels](https://rolilink.github.io/open-pty/map/#street-centro-paseo-frames-detail) and [40 levels](https://rolilink.github.io/open-pty/map/#street-centro-paseo-gallery-detail) | Staggered lintels give way to a regular stack of galleries. No unverified names are assigned. |
+| [Greenbay](https://rolilink.github.io/open-pty/map/#E1-greenbay) | One building owner contains two visible shafts. The second position and both heights of about 73 m are estimates. |
+| [Town Center](https://rolilink.github.io/open-pty/map/#street-centro-town-center) and [its cinema side](https://rolilink.github.io/open-pty/map/#street-centro-town-center-detail) | Fourteen mapped parts and a small residual share an owner. A raised wing leaves 3.2 m clear. Compare staggered masonry with silver vertical fins. |
+| [Pacífica Salud](https://rolilink.github.io/open-pty/map/#street-centro-pacifica-este-detail) and [Plaza 507](https://rolilink.github.io/open-pty/map/#street-centro-plaza507-detail) | The hospital glazing turns a corner. The plaza has a bowed blue shopfront. |
+
+The shopping centers, towers and civic sites have distinct geometry. Obscured
+sides, canopy depths, opening counts, the San Lucas roof and belfry split and
+planting are interpretations. The older photographs predate some current
+buildings. The Panama Design Center study follows its four stepped OSM parts.
+The gated homes and service yards use observed neighborhood combinations
+of roofs, colors and setbacks. Check current imagery before refining one house.
+
+Reproduce with the pinned extract and the repository environments.
+
+```sh
+.cache/venv/bin/python -B scripts/blocks_inventory.py costa-este --pbf .cache/panama-latest.osm.pbf
+node scripts/centro_grade.mjs --blocks costa-este
+.venv-blender/bin/python -B scripts/blocks_blender.py costa-este --write --save
+.venv-blender/bin/python -B models/studies/costa-este.py
+node --test scripts/costa_este.test.js scripts/blocks.test.js
+```

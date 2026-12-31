@@ -64,12 +64,18 @@ for(const [i,v] of cameras.entries()){
   assert(Math.abs(v.at[0]-2000*x-1000)<1150&&Math.abs(v.at[2]-2000*z-1000)<1150,v.camera)
 }
 const extra=['.gdignore','context.json','street_views.json']
-for(const {key,path,bytes,sha256} of contexts) {
-  assert.equal(path,'context/'+key+'.glb')
+for(const {key,path,bytes,sha256,glbBytes,glbSha256} of contexts) {
+  assert.equal(path,'context/'+key+'.glb.gz')
   extra.push(path)
-  const blob=read(sample,path)
-  assert.equal(blob.length,bytes)
-  assert.equal(createHash('sha256').update(blob).digest('hex'),sha256)
+  const packed=read(sample,path)
+  assert.equal(packed.length,bytes)
+  assert.equal(createHash('sha256').update(packed).digest('hex'),sha256)
+  assert(Number.isSafeInteger(glbBytes)&&glbBytes>=20&&glbBytes<=512*1024**2)
+  const blob=gunzipSync(packed,{maxOutputLength:glbBytes})
+  assert.equal(blob.length,glbBytes)
+  assert.equal(createHash('sha256').update(blob).digest('hex'),glbSha256)
+  assert.equal(blob.toString('ascii',0,4),'glTF')
+  assert.equal(blob.readUInt32LE(8),glbBytes)
   const meta=JSON.parse(blob.toString('utf8',20,20+blob.readUInt32LE(12)))
   for(const credit of ['OpenStreetMap contributors','ODbL','Copernicus WorldDEM-30','ESA WorldCover'])
     assert(meta.asset.copyright.includes(credit),credit)

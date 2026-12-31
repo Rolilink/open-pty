@@ -135,5 +135,125 @@
     "owner": "frontages",
     "name": "Dovle Selva · site",
     "above": "C2-dovle-selva"
+  },
+  "w548994115": {
+    "area": "costa-este",
+    "name": "Pearl",
+    "above": "E1-pearl-este"
+  },
+  "w1310746026": {
+    "area": "costa-este",
+    "name": "Paseo del Mar · ala azul",
+    "above": "E1-paseo-blue"
+  },
+  "w1310746023": {
+    "area": "costa-este",
+    "name": "Torre Zeus",
+    "above": "E1-torre-zeus"
+  },
+  "w1309963776": {
+    "area": "costa-este",
+    "name": "Paseo del Mar · 50 pisos",
+    "above": "E1-paseo-frames"
+  },
+  "w1309963766": {
+    "area": "costa-este",
+    "name": "Paseo del Mar · 40 pisos",
+    "above": "E1-paseo-gallery"
+  },
+  "w386061551": {
+    "area": "costa-este",
+    "name": "PH Greenbay",
+    "above": "E1-greenbay"
+  },
+  "w1014177376": {
+    "area": "costa-este",
+    "name": "Town Center",
+    "above": "E1-town-center"
+  },
+  "w1274439767": {
+    "area": "costa-este",
+    "name": "Hospital Pacífica Salud",
+    "above": "E1-pacifica-este"
+  },
+  "w1286840093": {
+    "area": "costa-este",
+    "name": "Atrio Mall",
+    "above": "E1-atrio"
+  },
+  "w386096982": {
+    "area": "costa-este",
+    "name": "Plaza Real",
+    "above": "E1-real-este"
+  },
+  "w386087314": {
+    "area": "costa-este",
+    "name": "Plaza 507",
+    "above": "E1-plaza507"
+  },
+  "w386087316": {
+    "area": "costa-este",
+    "name": "Royal Plaza",
+    "above": "E1-royal-este"
+  },
+  "w386087319": {
+    "area": "costa-este",
+    "name": "Plaza Costa del Este",
+    "above": "E1-plaza-costa"
+  },
+  "w1290805226": {
+    "area": "costa-este",
+    "name": "iStrip Mall Plaza",
+    "above": "E1-istrip"
+  },
+  "w1274439772": {
+    "area": "costa-este",
+    "name": "Plaza 770",
+    "above": "E1-plaza770"
+  },
+  "w386063821": {
+    "area": "costa-este",
+    "name": "Ocean Mall",
+    "above": "E1-oceanmall"
+  },
+  "w510258506": {
+    "area": "costa-este",
+    "name": "Rada Plaza",
+    "above": "E1-rada"
+  },
+  "w386067569": {
+    "area": "costa-este",
+    "name": "Plaza Cristal",
+    "above": "E1-cristal"
+  },
+  "r17987265": {
+    "area": "costa-este",
+    "name": "San Lucas Evangelista",
+    "above": "E1-san-lucas"
+  },
+  "w1274439777": {
+    "area": "costa-este",
+    "name": "Iglesia Evangélica China",
+    "above": "E1-evangelica"
+  },
+  "w1290805224": {
+    "area": "costa-este",
+    "name": "Supermercado Rey",
+    "above": "E1-rey-este"
+  },
+  "w386044745": {
+    "area": "costa-este",
+    "name": "Centro de distribución",
+    "above": "E1-fedex-este"
+  },
+  "w1537529193": {
+    "area": "costa-este",
+    "name": "Costa del Este · viviendas",
+    "above": "E1-jardines-este"
+  },
+  "w386033929": {
+    "area": "costa-este",
+    "name": "Parroquia San Gerardo Mayela",
+    "above": "E1-san-gerardo"
   }
 }
