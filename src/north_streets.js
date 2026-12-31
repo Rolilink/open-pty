@@ -18,9 +18,56 @@ export function mergeStreets(layers){
       ways.set(+index,row)
       widths.set(row[7],row[3])
     }
-    for(const span of data.decks)spans.set(span[4],span)
+    for(const span of data.decks)spans.set(span[4],rioGrade(span))
   }
   return {ways,widths,spans,layers}
+}
+
+
+// On the covered pedestrian crossing, each approach folds back at a
+// landing. Spread the rise over both legs. The middle span stays level
+// relative to the terrain. Retain all original source points and tags.
+const rioGrades=new Map([
+  [1229484533,'switch'],[1229484536,'switch'],
+  [88392919,47],[557045697,50],[675062778,50],
+  [621509453,31],[749970386,31],[382323004,22],
+  [1260655025,14],[1262336719,10],[1262336726,9],[382323005,10]
+])
+function rioGrade([id,above,paths,piers,index]){
+  const plan=rioGrades.get(id)
+  if(!plan)return [id,above,paths,piers,index]
+  const supports=[]
+  const graded=paths.map(path=>{
+    const arc=[0]
+    for(let i=1;i<path.length;i++){
+      const [x,z]=path[i-1]
+      arc.push(arc[i-1]+Math.hypot(path[i][0]-x,path[i][1]-z))
+    }
+    const L=arc.at(-1),start=path[0][2],end=path.at(-1)[2]
+    const top=Math.max(...path.map(p=>p[2]))
+    const len=plan==='switch'?L:Math.min(plan,L*(start===top||end===top?.83:.46))
+    const result=path.map(([x,z],i)=>{
+      const d=arc[i]
+      if(plan==='switch'){
+        const landing=id===1229484533?[18.08,22.87]:[24.57,27.71]
+        const run=d-Math.min(landing[1]-landing[0],Math.max(0,d-landing[0]))
+        return [x,z,start+(end-start)*run/(L-landing[1]+landing[0])]
+      }
+      return [x,z,Math.min(top,start+(top-start)*d/len,end+(top-end)*(L-d)/len)]
+    })
+    if(plan==='switch'){
+      const target=id===1229484533?21.56:25.32
+      const k=arc.findIndex(v=>v>=target),[x,z,h]=result[k]
+      supports.push([x,z,Math.atan2(z-result[k-1][1],x-result[k-1][0])*180/Math.PI,h])
+    }
+    return result
+  })
+  for(const [x,z,azimuth] of piers){
+    const distance=p=>Math.hypot(p[0]-x,p[1]-z)
+    const nearest=graded.flat().reduce((p,q)=>distance(p)<distance(q)?p:q)
+    if(nearest[2]>1)supports.push([x,z,azimuth,nearest[2]])
+  }
+  return [id,above,graded,supports,index]
 }
 
 const paths=new Set(['footway','cycleway','steps','path','pedestrian'])
@@ -66,7 +113,13 @@ function gradeStrip(batch,path,w,y,ground,overlap,tolerance){
       if(err<=tolerance){
         batch.quad(q,r,s,t)
       }else{
-        const M=Math.ceil(w/3),N=Math.ceil((b-a)*L/3)
+        // Probe the center and edges first. On uneven patches, tessellate
+        // across and along the carriageway independently. Keep 3 m cells
+        // where the center line or an edge actually needs the precision.
+        const errAcross=Math.max(error(point(a,0),q,t),error(point(b,0),r,s))
+        const errAlong=Math.max(error(point(mid,w*.5),q,r),error(point(mid,-w*.5),s,t))
+        const spacing=d=>d>.055?3:d>.027?4:5
+        const M=Math.ceil(w/spacing(errAcross)),N=Math.ceil((b-a)*L/spacing(errAlong))
         for(let u=0;u<M;u++){
           const l=w*(.5-u/M),right=l-w/M
           for(let v=0;v<N;v++){

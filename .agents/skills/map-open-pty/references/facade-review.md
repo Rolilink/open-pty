@@ -666,3 +666,9 @@ distinct photos, then rerun the contributor map tests.
 - Follow the centerline onto both approach roads. An OpenStreetMap bridge tag often ends before the rise is complete. Measure changes in the rise relative to the neighboring ground. Match both mouths before judging the midspan.
 - In a separate oblique view, check the underside, piers, walking routes, and the height of connecting landings. Keep a bus shelter, a train station, a road deck and a pedestrian deck separate. Flag estimated gradients and never claim a surveyed clearance.
 - For the San Miguelito interchange, apply the local approach profiles in `src/miguelito.js` to the street layer. The raw source tags remain unchanged. Recheck the profile regression and inspect the shared nodes when changing the extract.
+
+### Walk a covered bridge in both directions
+
+- Inspect more than one approach in dated street imagery. Identify whether the access is a single stair or two ramps that double back through an intermediate landing. Follow the entire mapped path and distribute the rise over its legs. Check that both halves meet and that the canopy turns with them.
+- Walk around the end of a retaining wall. Check the direction of the ground slope, the height of the parking apron, and the driveway cut. A rail must end before the access.
+- Draw all layers sharing the tile against the same uneven test ground. If the total exceeds the budget, measure the pavement in both axes. Preserve the fixture positions and the existing triangle cap. Refresh every affected credit record after changing the shared renderer.

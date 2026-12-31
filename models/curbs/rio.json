@@ -1,0 +1,45 @@
+{
+  "ref": "streets-rio",
+  "name": "Río Abajo and Parque Lefevre · Street network",
+  "x": 3598,
+  "z": -5947,
+  "zone": "C4",
+  "district": "Río Abajo",
+  "note": "971 OSM ways. 115.5 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates.",
+  "tiles": [
+    "0_-2",
+    "0_-3",
+    "0_-4",
+    "1_-3",
+    "1_-4",
+    "2_-3"
+  ],
+  "roadViews": [
+    "C4-viasrio",
+    "street-centro-viasrio",
+    "street-centro-viasrio-detail"
+  ],
+  "stats": {
+    "bus_shelter": 10,
+    "bus_stop": 22,
+    "crossing": 36,
+    "elevated": 28,
+    "grass": 264,
+    "lamp": 1284,
+    "length": 105859,
+    "marked": 4,
+    "overpass": 10,
+    "paint": 9545,
+    "palm": 605,
+    "segments": 977,
+    "shade": 1801,
+    "shrub": 606,
+    "supports": 6,
+    "traffic_signals": 1,
+    "tree": 76,
+    "verge": 608,
+    "walk": 115539,
+    "waste_basket": 1,
+    "ways": 971
+  }
+}
