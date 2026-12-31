@@ -46,6 +46,14 @@ for(const z of zones){
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
       ...(id==='C1'?[
+        '## Calidonia blocks','',
+        '[Aerial view]('+view('C1-alturas')+') · [Medallón gallery]('+view('street-centro-medallon')+') · [Green corner]('+view('street-centro-calidonia-color')+') · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)',''
+      ]:[]),
+      ...(id==='C2'?[
+        '## Bella Vista blocks','',
+        '[From above]('+view('C2-trama')+') · [El Cangrejo balconies]('+view('street-centro-mariadelcarmen')+') · [Commercial corner]('+view('street-centro-comercios')+') · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)',''
+      ]:[]),
+      ...(id==='C1'?[
         '## Along the park','',
         '[Fish market]('+view('street-cinta-puerto-detail')+') · [Fishing wharf]('+view('street-cinta-puerto')+') · [Yacht club]('+view('street-cinta-yates-detail')+')','',
         '[Courts]('+view('street-cinta-canchas')+') · [Miramar]('+view('street-cinta-miramar')+') · [Marbella footbridge]('+view('street-cinta-marbella-detail')+') · [Plaza de la Democracia]('+view('C1-cintaplaza')+')','',

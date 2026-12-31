@@ -3,7 +3,13 @@
 // small. The audit ledger and Blender meshes stay outside the startup JS.
 import {Color} from 'three'
 import streetKeys from './street-tiles.json' with {type:'json'}
+import blockKeys from './block-tiles.json' with {type:'json'}
 const streets=new Set(streetKeys)
+const blocks=new Map()
+for(const [batch,keys] of Object.entries(blockKeys))for(const key of keys){
+  if(!blocks.has(key))blocks.set(key,[])
+  blocks.get(key).push('blocks/'+batch+'/'+key+'.json')
+}
 
 const tiles = new Set([
   '-1_-1','-1_-2','-1_-3','-1_-4','-1_0','-2_-1','-2_-2','-2_-3','-2_0',
@@ -18,12 +24,18 @@ export function centroTile(key,read){
 // the interactive viewer and the geometry captured for the Godot exporter.
 export function districtTile(key,read){
   const old=centroTile(key,read)
-  if(!streets.has(key))return old
-  return Promise.all([old,read('streets/'+key+'.json')]).then(([base,extra])=>{
-    for(const id of Object.keys(extra)){
-      if(base && Object.hasOwn(base,id))throw Error('Two district meshes for '+id)
+  const layers=blocks.get(key)??[]
+  if(!layers.length&&!streets.has(key))return old
+  const tasks=[old]
+  if(streets.has(key))tasks.push(read('streets/'+key+'.json'))
+  for(const name of layers)tasks.push(read(name))
+  return Promise.all(tasks).then(sets=>{
+    const result={}
+    for(const extra of sets)for(const [id,mesh] of Object.entries(extra??{})){
+      if(Object.hasOwn(result,id))throw Error('Two district meshes for '+id)
+      result[id]=mesh
     }
-    return {...base,...extra}
+    return result
   })
 }
 

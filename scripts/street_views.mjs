@@ -50,8 +50,25 @@ export function sceneViews(){
   return result
 }
 
+// Only add stops with matched photos. Keep all older poses in their original order.
+export function blockViews(){
+  const source=readFileSync('src/main.js','utf8')
+  const out=new Map(),books=new Map()
+  for(const [ref,{area,name,above}] of Object.entries(read('models/block_views.json'))){
+    assert(/^[a-z][a-z-]+$/.test(area)&&/^[A-Z][1-4]-[a-z0-9-]+$/.test(above))
+    if(!books.has(area))books.set(area,read('models/blocks/'+area+'.json'))
+    const site=books.get(area).sites[ref]
+    assert(site?.observed?.register&&name.trim()===name&&name.length>1,ref)
+    const street='street-centro-'+above.slice(3)
+    const cameras=[above,street,street+'-detail']
+    for(const id of cameras)assert.equal(source.split("['"+id+"',").length,2,'Expected one camera for '+id)
+    out.set(ref,{name,cameras,tile:site.tile})
+  }
+  return out
+}
+
 export function engineViews(){
-  const rows=[...streetViews().values(),...sceneViews().values()]
+  const rows=[...streetViews().values(),...sceneViews().values(),...blockViews().values()]
   const cameras=rows.flatMap(v=>v.cameras)
   assert.equal(new Set(cameras).size,cameras.length,'Duplicate exported camera')
   return rows

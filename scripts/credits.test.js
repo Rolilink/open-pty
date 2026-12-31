@@ -55,12 +55,20 @@ test('unregistered changes are caught even for two buildings sharing a tile',()=
 })
 
 test('authored native stops follow the existing street tour in both engines',async()=>{
-  const {streetViews,sceneViews,engineViews}=await import('./street_views.mjs')
+  const {streetViews,sceneViews,blockViews,engineViews}=await import('./street_views.mjs')
   const native=sceneViews(),list=engineViews()
   assert.deepEqual([...native.keys()].slice(0,4),['bayfront','grandbay','bahiabalboa','decapolis'])
   const first=[...streetViews().values()]
   assert.deepEqual(list.slice(0,first.length),first)
-  assert.deepEqual(list.slice(first.length),[...native.values()])
+  const blocks=blockViews()
+  assert.deepEqual(list.slice(first.length),[...native.values(),...blocks.values()])
+  for(const [ref,stop] of blocks){
+    const item=row('district/'+ref)
+    assert.deepEqual(item.views,stop.cameras)
+    assert.equal(stop.cameras[2],stop.cameras[1]+'-detail')
+    assert.equal(item.name,stop.name)
+    assert(item.photos?.length>0)
+  }
   for(const [id,stop] of native){
     assert.deepEqual(row('scene/'+id).views,stop.cameras)
     assert.equal(stop.cameras[2],stop.cameras[1]+'-detail')

@@ -55,6 +55,8 @@ def title(r):
 
 
 def eligible():
+    for file in sorted(Path("evidence/blocks").glob("*.json")):
+        yield from (p for p in read(file)["photos"] if not p.get("captureId"))
     for block in read('models/street_blocks.json').values():
         yield from read(block['evidence'])['photos']
     held=read('models/held.json')

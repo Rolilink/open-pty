@@ -23,7 +23,7 @@ KEYS = ("name", "building", "building:part", "building:levels", "building:min_le
         "roof:colour", "roof:levels", "roof:height", "addr:street", "building:use")
 
 
-def read_pbf(source):
+def read_pbf(source, boundaries=DISTRICTS):
     check_pause()
     with source.open("rb") as file:
         require(file_digest(file, "sha256").hexdigest() == PIN, "Expected the pinned OSM extract")
@@ -39,7 +39,7 @@ def read_pbf(source):
             continue
         if not obj.is_area():
             continue
-        region = not obj.from_way() and obj.orig_id() in DISTRICTS
+        region = not obj.from_way() and obj.orig_id() in boundaries
         is_part = obj.tags.get("building:part") not in (None, "no")
         if not (region or is_part or obj.tags.get("building") not in (None, "no")):
             continue
@@ -52,7 +52,7 @@ def read_pbf(source):
         ring = lambda nodes: [project(n.location) for n in nodes]
         shapes = [Polygon(ring(o), [ring(i) for i in obj.inner_rings(o)]) for o in outer]
         if region:
-            label = DISTRICTS[obj.orig_id()]
+            label = boundaries[obj.orig_id()]
             require(obj.tags.get("name") == label, f"Review {label} boundary")
             districts[label] = union_all(shapes)
             continue
@@ -63,7 +63,7 @@ def read_pbf(source):
         record = (dict(version=obj.version, **tags), union_all(shapes))
         (parts if is_part else buildings)[ref] = record
     check_pause()
-    require(len(districts) == len(DISTRICTS) and axis, "Missing district or Balboa geometry")
+    require(len(districts) == len(boundaries) and axis, "Missing district or Balboa geometry")
     return districts, union_all(axis), buildings, parts
 
 

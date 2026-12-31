@@ -8,6 +8,10 @@ Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
 [![Avenida Balboa in Open PTY](https://rolilink.github.io/open-pty/media/C1.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 
+## Calidonia blocks
+
+[Aerial view](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Medallón gallery](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Green corner](https://rolilink.github.io/open-pty/map/#street-centro-calidonia-color) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
+
 ## Along the park
 
 [Fish market](https://rolilink.github.io/open-pty/map/#street-cinta-puerto-detail) · [Fishing wharf](https://rolilink.github.io/open-pty/map/#street-cinta-puerto) · [Yacht club](https://rolilink.github.io/open-pty/map/#street-cinta-yates-detail)

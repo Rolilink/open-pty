@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: CC0-1.0
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createHash} from 'node:crypto'
+import {readFileSync,readdirSync} from 'node:fs'
+import {tileMeshes,coveredOutlines} from '../src/geometry.js'
+import {districtTile} from '../src/centro.js'
+import {checkCapture} from './mapillary_capture.mjs'
+import {read} from './credit_inventory.mjs'
+
+const batches=read('src/block-tiles.json')
+const city=read('public/city/manifest.json')
+const existing=new Set([...coveredOutlines,...read('models/native.json').flatMap(m=>[...m.replaces,...m.coveredParts??[]]),
+  read('models/frontages/hilton.json').ref,...['centro','streets'].flatMap(k=>Object.keys(read('models/'+k+'.json').sites))])
+
+test('every quick block layer belongs to one mapped area and one streaming tile',()=>{
+  assert.deepEqual(Object.keys(batches),readdirSync('models/blocks').filter(k=>k.endsWith('.json')).map(k=>k.slice(0,-5)).sort())
+  const seen=new Set(existing)
+  for(const [area,keys] of Object.entries(batches)){
+    const book=read('models/blocks/'+area+'.json')
+    assert.equal(book.pin,city.sha256)
+    assert.equal(book.license,'ODbL-1.0')
+    assert.equal(book.area,area)
+    assert.deepEqual(keys,Object.keys(book.tiles).sort())
+    assert.deepEqual(keys.map(k=>k+'.json'),readdirSync('public/blocks/'+area).sort())
+    assert.equal(Object.values(book.tiles).reduce((n,t)=>n+t.buildings,0),Object.keys(book.sites).length)
+    const evidence=read('evidence/blocks/'+area+'.json')
+    const counts={}
+    for(const [id,s] of Object.entries(book.sites)){
+      assert(!seen.has(id),id)
+      seen.add(id)
+      assert(!s.model&&s.version>0&&keys.includes(s.tile),id)
+      assert(['tagged','height','context','observed'].includes(s.category))
+      assert.equal(s.category==='tagged',s.levels>=3,id)
+      if(s.category==='height')assert(s.peak>=9&&s.basis==='height')
+      if(s.category==='context')assert(s.levels===null&&s.basis==='type')
+      if(s.category==='observed')assert.equal(s.basis,'visual estimate')
+      const row=counts[s.district]??={}
+      row[s.category]=(row[s.category]??0)+1
+      assert.equal(!!s.observed,!!evidence.sites[id])
+      if(s.observed){
+        assert.equal(s.observed.register,'evidence/blocks/'+area+'.json')
+        assert(evidence.photos.some(p=>p.appliesTo.includes(id)),id)
+        assert(s.observed.reason.length>25)
+      }
+    }
+    for(const [district,actual] of Object.entries(counts))
+      for(const field of ['tagged','context','height','observed'])
+        assert.equal(actual[field],book.counts[district][field],district+' '+field)
+    for(const ref of Object.keys(evidence.sites))assert(book.sites[ref]?.observed,ref)
+    for(const p of evidence.photos){
+      assert(p.verified&&p.appliesTo.length&&p.appliesTo.every(ref=>evidence.sites[ref]))
+      if(p.captureId)checkCapture(p)
+      else{
+        assert(p.url.startsWith('https://commons.wikimedia.org/')&&p.url.includes('&oldid='))
+        assert.match(p.sha1,/^[a-f0-9]{40}$/)
+        assert.equal(read('credits/pictures.json')[p.sha1]?.sha1,p.sha1)
+      }
+    }
+  }
+})
+
+for(const [area,keys] of Object.entries(batches)){
+  const {tiles,sites}=read('models/blocks/'+area+'.json')
+  for(const key of keys)test(area+' · Blender geometry, terrain, elevation and picking in '+key,async()=>{
+    const layer='blocks/'+area+'/'+key+'.json'
+    const buf=readFileSync('public/'+layer)
+    assert.equal(createHash('sha256').update(buf).digest('hex'),tiles[key].sha256)
+    const mesh=JSON.parse(buf)
+    const paths=[]
+    const combined=await districtTile(key,file=>{
+      paths.push(file)
+      return read('public/'+file)
+    })
+    assert(paths.includes(layer)&&new Set(paths).size===paths.length)
+    const buildings=read('public/city/'+key+'.json').buildings.filter(([ref])=>mesh[ref])
+    assert.equal(buildings.length,tiles[key].buildings)
+    const [site,batch]=tileMeshes({roads:[],land:[],green:[],water:[],buildings,centro:combined},existing)
+    const attrs=batch.geometry.attributes
+    assert.equal(batch.userData.records.length,buildings.length)
+    for(const attr of [attrs.position,attrs.normal,attrs.color,attrs.baseY]){
+      assert.equal(attr.count,tiles[key].triangles*3)
+      assert(attr.array.every(Number.isFinite))
+    }
+    let end=0
+    for(const rec of batch.userData.records){
+      const id=rec.ref,s=sites[id],b=mesh[id]
+      assert.deepEqual(combined[id],b)
+      assert.equal(b.levels,s.levels,id)
+      assert.equal(s.tile,key)
+      assert(rec.centro&&rec.end>end&&rec.children.at(-1).end===rec.end)
+      assert(rec.children.every(c=>c.parent===id&&(c.ref===id||s.parts[c.ref])),id)
+      assert(b.vertices.every(p=>p.length===3&&p.every(Number.isSafeInteger)))
+      assert.equal(Math.max(...b.vertices.map(p=>p[2])),Math.round(s.peak*100),id)
+      assert(b.faces.every(([slot,...f])=>b.palette[slot]!=null&&[3,4].includes(f.length)&&
+        new Set(f).size===f.length&&f.every(i=>b.vertices[i])),id)
+      assert.equal(rec.children.length,b.groups.length,id)
+      if(s.observed)assert(b.faces.some(([slot])=>slot===4),id+' has no depth')
+      if(id==='w913228418'){
+        assert.equal(Math.min(...b.vertices.map(p=>p[2])),640)
+        assert.equal(rec.children[0].minimum,6.4)
+      }
+      for(let i=end*3;i<rec.end*3;i++)assert(Math.abs(attrs.baseY.getX(i)-b.ground)<.001)
+      end=rec.end
+    }
+    assert.equal(end,tiles[key].triangles)
+    site.geometry.dispose()
+    batch.geometry.dispose()
+  })
+}
+
+test('a block layer cannot mask a second copy on a shared tile',async()=>{
+  const key=Object.keys(read('models/centro.json').tiles).find(k=>batches.centro.includes(k))
+  assert(key)
+  await assert.rejects(districtTile(key,()=>({w1:{}})),/Two district meshes for w1/)
+})
