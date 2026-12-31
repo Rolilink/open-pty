@@ -281,3 +281,7 @@ The [junction guide](models/skyline/atlapa.md) covers 14 directed ways at the bo
 The gallery has two mapped levels and the tall hall four. The visible bays in two rectilinear views suggest about 12.8 m and 30 m respectively. The toll roof reaches an estimated 9.6 m above its model origin. Each parking roof keeps its 4 m height tag. The appearance, number of booths, lanes, islands and structural dimensions are illustrative. Do not use this model for navigation or clearances.
 
 To rebuild after the San Francisco inventory and grade step, run `python scripts/blocks_blender.py francisco --write --save` followed by `python models/studies/atlapahall.py` in the Blender environment. Run `node --test scripts/atlapahall.test.js` to check the saved polygons, 15 passages, evidence and tagged levels.
+
+## Paseo del Mar
+
+The [crossing guide](models/skyline/paseomar.md) covers two road decks, both sidewalks, four road approaches and nine connecting paths by Río Matías Hernández. [E1](zones/panama-este/E1/README.md#paseo-del-mar) includes a view at each side of the bridge and the western garden strip. These are improvements to streets and paths. They leave the building totals unchanged.

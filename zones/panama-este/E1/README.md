@@ -8,6 +8,12 @@ Costa del Este, Santa María, Juan Díaz, Costa Sur.
 
 [![Costa del Este in Open PTY](https://rolilink.github.io/open-pty/media/E1.jpg)](https://rolilink.github.io/open-pty/map/#sky-costa)
 
+## Paseo del Mar
+
+See [both spans](https://rolilink.github.io/open-pty/map/#E1-paseomar) and [the river mouth](https://rolilink.github.io/open-pty/map/#E1-paseomar-rio). Follow the [inland sidewalk](https://rolilink.github.io/open-pty/map/#E1-paseomar-ronda) or [the seaside walk](https://rolilink.github.io/open-pty/map/#E1-paseomar-mar). Compare the [concrete balusters](https://rolilink.github.io/open-pty/map/#E1-paseomar-balaustres), the [western crosswalk](https://rolilink.github.io/open-pty/map/#street-centro-paseomar-detail) and the [gardens](https://rolilink.github.io/open-pty/map/#street-centro-paseomar-bordes).
+
+[Scene and reconstruction](../../../models/skyline/paseomar.md) · [25 Mapillary views](../../../models/skyline/paseomar.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/paseomar)
+
 ## Costa del Este
 
 Start on Paseo del Mar with [Pearl](https://rolilink.github.io/open-pty/map/#E1-pearl-este), [the Zeus entrance](https://rolilink.github.io/open-pty/map/#street-centro-torre-zeus-detail) and [the stepped balcony frames](https://rolilink.github.io/open-pty/map/#street-centro-paseo-frames-detail).

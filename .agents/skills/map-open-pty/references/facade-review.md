@@ -577,3 +577,9 @@ distinct photos, then rerun the contributor map tests.
 - Match two camera positions and straighten panoramic views before judging a span. A curved edge in a panorama may be straight in both perspective views. Compare the exposed upper wall to repeated known-width bays. Preserve the tagged storeys and document any visual height estimate separately.
 - Check the actual web material in daylight. Material slot zero adds synthetic glazing to walls in district batches. Use a separate opaque slot on painted concrete, blank upper walls, fins and soffits. Verify a street and aerial view with the shader enabled.
 - Probe the exported polygons at the middle and both sides of each vehicle passage. Sample terrain separately for each island, and keep the gaps between separate roofs visible. In a second pass inspect the underside of the truss, continuous contact with the ground and the open approaches.
+
+### Review a paired bridge and its sidewalks
+
+- Trace the road and sidewalk axes separately through both landings. Check for an intermediate path arriving from the shore. Leave a real opening through the balustrade at that junction. Run surface probes at the center and on both sides of every travel line, including every branch and the outer lanes. Check near, medium and far meshes.
+- Match a forward view and a perpendicular view when setting railing heights. Verify the concrete plinth, repeated openings, grouped piers and the outer cap from the sidewalk. The central barriers must remain visible from the lane center. Preserve the gap between separate decks.
+- Check planting against several views and retain the mapped trees. Keep prominent palm silhouettes in the distant mesh. Use hedges where the photos show continuous low beds. Compare the park approach and the skyline on both sides. Reject frames displaced along the road when using them to locate details.

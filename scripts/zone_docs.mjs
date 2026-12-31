@@ -79,6 +79,11 @@ for(const z of zones){
         '[Editable study](../../../models/studies/atlapahall.blend) · [Portable GLB](../../../models/studies/atlapahall.glb) · [14 photo references](../../../evidence/studies/atlapahall.json) · [Hall credit](https://rolilink.github.io/open-pty/contributors/#district/w72925454) · [Interchange](../C4/README.md#enlace-de-atlapa)',''
       ]:[]),
       ...(id==='E1'?[
+        '## Paseo del Mar','',
+        'See [both spans]('+view('E1-paseomar')+') and [the river mouth]('+view('E1-paseomar-rio')+'). Follow the [inland sidewalk]('+view('E1-paseomar-ronda')+') or [the seaside walk]('+view('E1-paseomar-mar')+'). Compare the [concrete balusters]('+view('E1-paseomar-balaustres')+'), the [western crosswalk]('+view('street-centro-paseomar-detail')+') and the [gardens]('+view('street-centro-paseomar-bordes')+').','',
+        '[Scene and reconstruction](../../../models/skyline/paseomar.md) · [25 Mapillary views](../../../models/skyline/paseomar.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/paseomar)',''
+      ]:[]),
+      ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',
         'Compare [Town Center from above]('+view('E1-town-center')+') with [the recessed bays]('+view('street-centro-town-center')+') and [the cinema wing]('+view('street-centro-town-center-detail')+'). Follow the street to [Pacífica Salud]('+view('street-centro-pacifica-este-detail')+'), [Atrio Mall]('+view('street-centro-atrio')+') and [Plaza 507]('+view('street-centro-plaza507-detail')+').','',

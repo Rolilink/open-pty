@@ -152,6 +152,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           assert.ok(m.terrainFollowing && harborVertex(m.id,v),m.id+' '+v.toArray())
           continue
         }
+        if(m.id==='paseomar'){
+          const dy=v.y-atlapaGround(v.x,v.z)
+          assert.ok(m.terrainFollowing&&v.x>=4867&&v.x<=6025&&v.z>=-4522&&v.z<=-4198)
+          assert.ok(dy>=-.87&&dy<=15.13,m.id+' '+v.toArray())
+          continue
+        }
         if(m.id==='atlapa'){
           const dy=v.y-atlapaGround(v.x,v.z)
           assert.ok(m.terrainFollowing&&v.x>=1990&&v.x<=2666&&v.z>=-2310&&v.z<=-1772)
