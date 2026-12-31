@@ -1592,3 +1592,9 @@ The [reference register](models/skyline/atlapa.sources.json) links 30 Mapillary 
 The [plan](models/skyline/paseomar.plan.json) references 40 OpenStreetMap features, including the two spans and all three pedestrian bridge segments. Geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, from the Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus elevation model credited above.
 
 The [photo register](models/skyline/paseomar.sources.json) includes 25 Mapillary views by kaart_1, kaart_2 and kaart_4, 7–8 January 2024, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each record has its own URL, creator, capture date and observation. Vehicle positions in these sequences can be offset. The road and footway lines come from OSM. Only six tree positions have point references. Other planting, fixtures, spans in elevation and support details are estimates.
+
+## Paseo del Mar towers
+
+The [tower register](models/studies/paseotorres.sources.json) links both building outlines and their six parts to OpenStreetMap contributors, ODbL 1.0, Geofabrik Panama extract of 26 December 2026. Matisse retains 240 m and 55 levels. Regalia retains 215 m and 50 levels. Its 45-level wing uses the same estimated floor interval as the taller volume.
+
+The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Mapillary views with creator, date, hash, license and observations for each image. The imagery is CC BY-SA 4.0. The models use the views as references. No camera textures or sign graphics are embedded. Balcony depths, podium openings, hidden surfaces, roof equipment and planting are inferred.

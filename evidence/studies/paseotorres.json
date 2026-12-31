@@ -1,0 +1,440 @@
+{
+  "context": "Matisse and Regalia on Paseo del Mar. January 2024 street views and the pinned December 2026 OSM extract. Rear openings, balcony pitch, exact fins, finishes and plantings are estimates.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w894389297": {
+      "profile": "tower",
+      "owner": "centro",
+      "version": 2,
+      "view": [
+        5189.84,
+        -4310.65
+      ],
+      "color": "#ece9dd",
+      "accent": "#87909a",
+      "glass": "#314658",
+      "reason": "Keep 240 m and 55 levels. A broad dark screen wraps the seven-level podium, with pale wavy bands over an open drive. Recessed glazing separates the balcony edges. Slab cadence and obscured details are estimated."
+    },
+    "w894389296": {
+      "profile": "tower",
+      "owner": "centro",
+      "version": 4,
+      "view": [
+        5002.78,
+        -4228.1
+      ],
+      "color": "#f3f0e8",
+      "accent": "#c8b298",
+      "glass": "#28658c",
+      "reason": "Keep 215 m and 50 levels on the upper volume. The 45-level return uses the same estimated pitch. Curved central terraces, blue flanks and the shaded entry follow the seaward views. Side and crown details are estimated."
+    }
+  },
+  "photos": [
+    {
+      "captureId": "1186516962313931",
+      "url": "https://www.mapillary.com/app/?pKey=1186516962313931",
+      "title": "Mapillary 1186516962313931",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704664525000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e3bfe1f3554babaaf26bf9ca8fe066079f9e1e9f77674d49733d429ebfbe8b5d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1186516962313931 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        5189.84,
+        -4310.65,
+        255.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "The central balcony stack projects in front of a dark shaft. Both glazed flanks are narrow relative to its width. Recessed ground plane with sparse piers.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1141556343748043",
+      "url": "https://www.mapillary.com/app/?pKey=1141556343748043",
+      "title": "Mapillary 1141556343748043",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704646526000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "123afaed6d037459e7c9ed4bb8dd02b61182b804f77e3690a31a33fd86d79469",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1141556343748043 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5164.16,
+        -4303.98,
+        255.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "Square white piers straddle an open drive. A dense layer of vertical fins covers a deep charcoal podium with pale wave-like bands.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1361030621229555",
+      "url": "https://www.mapillary.com/app/?pKey=1361030621229555",
+      "title": "Mapillary 1361030621229555",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704618229000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "9bf9341f47af9c3846da3ad37ded22c68c3c61e9637dc006ecbdcdc3e2e94813",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1361030621229555 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5226.32,
+        -4324.37,
+        252.2
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "Fins turn the east corner under a narrow white return. A slim blue-black corner strip borders a largely plain side wall.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1038309163941006",
+      "url": "https://www.mapillary.com/app/?pKey=1038309163941006",
+      "title": "Mapillary 1038309163941006",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704617771000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "25f7173a1bb69bbe7b23108b96a9154428066441b16b20bf9f52f2e7aab947a3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1038309163941006 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        5224.65,
+        -4295.99,
+        71.7
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "From the opposite carriageway, the central horizontal terraces and stepped dark crown stand above the much broader screened podium.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "332693366264115",
+      "url": "https://www.mapillary.com/app/?pKey=332693366264115",
+      "title": "Mapillary 332693366264115",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704618235000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e8f48d05cb87109df301796fb869dc94fb3e7b7d0c824e863266fba4cbcb37fc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 332693366264115 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5155.07,
+        -4303.11,
+        253.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "The front has several sinuous stripes crossing the dark screen. The long side has an open parking edge above an independent low gate wall.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1127411341828063",
+      "url": "https://www.mapillary.com/app/?pKey=1127411341828063",
+      "title": "Mapillary 1127411341828063",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704664519000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ad92012e701779766b9e0a059b025aa04c2f8cdd5e993f1d4782a721287bf210",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1127411341828063 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        5261.39,
+        -4331.42,
+        253.2
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "A tall white side slab carries a short stack of small dark openings. The corner edge has dark vertical glazing and projecting horizontal returns.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1114345409789413",
+      "url": "https://www.mapillary.com/app/?pKey=1114345409789413",
+      "title": "Mapillary 1114345409789413",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704618237000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "817f2ac8638437564d8a80750ced142041df3e9b6ca5f774694f273e340f6089",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1114345409789413 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5132.4,
+        -4296.63,
+        255.8
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "The western parking levels read as recessed horizontal bands with chunky light supports. The shaft stays narrow in the side view.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1006829317530785",
+      "url": "https://www.mapillary.com/app/?pKey=1006829317530785",
+      "title": "Mapillary 1006829317530785",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704617759000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c732101c40a5458dc4bcc59ffd75ddf5aee4a814e76adb4f4a5212cdb3f2c1e3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1006829317530785 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5100.76,
+        -4255.53,
+        72.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389297"
+      ],
+      "observations": "The side view confirms the vertical window strip and a lower return beside it. The slender mass rises from the deeper podium.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1059623848603602",
+      "url": "https://www.mapillary.com/app/?pKey=1059623848603602",
+      "title": "Mapillary 1059623848603602",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704617751000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7d3947bba10eedf427956605cbd14291a8ef1650b9caaee80b8c716315929cc6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1059623848603602 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        5002.78,
+        -4228.1,
+        75.8
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "A short cream panel projects over the entry. Narrow blue cheek walls flank a long terrace stack that steps at the crown.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1383670909188330",
+      "url": "https://www.mapillary.com/app/?pKey=1383670909188330",
+      "title": "Mapillary 1383670909188330",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704664541000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5ab26294347f0cded675ed3d48c750f145a795e466d22b4fd53d006f0aa57bf6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1383670909188330 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        4980.2,
+        -4257.38,
+        253.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "From the western corner the outer glass ribbon bends, the horizontal balcony edges project and a pale screen spans the vehicle entry.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1900965277046802",
+      "url": "https://www.mapillary.com/app/?pKey=1900965277046802",
+      "title": "Mapillary 1900965277046802",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704617755000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5e80661b1132ae636ff28ed218218c858376e76e9f40a8fcad0b23ae9db82f46",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1900965277046802 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        5050.09,
+        -4240.4,
+        73.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "From across the avenue the seaward balcony stack has a shallow bow. A taller return at the right projects above the central ribbon.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1451098592112229",
+      "url": "https://www.mapillary.com/app/?pKey=1451098592112229",
+      "title": "Mapillary 1451098592112229",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704635758000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "3ad8d176511a531bc94f07af0db319d47cbcfc455a3800ce4fcc37a3128faa22",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1451098592112229 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        5075.37,
+        -4247.79,
+        72.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "A narrow vivid blue strip turns toward the pale east wall. The entrance block sits below a much taller central balcony stack.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1350068052363798",
+      "url": "https://www.mapillary.com/app/?pKey=1350068052363798",
+      "title": "Mapillary 1350068052363798",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704664537000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4b76e048bbfe08e8c6502567ddf6f3157b9d71bd5f5eab99b4d82267ec9d3645",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1350068052363798 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        5033.81,
+        -4271.9,
+        255.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "Strong vertical side recess, white wall blade and a dark glass slot. The warm entry panel and horizontal blades overhang the open drop-off.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1180173689659157",
+      "url": "https://www.mapillary.com/app/?pKey=1180173689659157",
+      "title": "Mapillary 1180173689659157",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704618253000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "bd95440fe6c80b4b79c97bda634f1e22382bba7700ab49748d8e7c70e27f8e54",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1180173689659157 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        4958.65,
+        -4251.54,
+        249.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w894389296"
+      ],
+      "observations": "The west face has a narrow glazed return with projecting light bars, a largely opaque wall above and tall ribbing beside the entrance.",
+      "modifications": "Reviewed as rectilinear projections of the panorama. No photo or text is embedded in the mesh.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    }
+  ]
+}

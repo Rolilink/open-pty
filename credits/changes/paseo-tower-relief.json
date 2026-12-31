@@ -1,0 +1,34 @@
+{
+  "key": "paseo-tower-relief",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 14,
+  "summary": "Replace Matisse and Regalia in place on Paseo del Mar. Keep six OSM parts and add curved balconies, a screened court, split roofline and layered entrance based on 14 Mapillary images.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Model both tower studies, fit them to the district tile, export Blender and GLB, and check street and aerial cameras."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compare matched Mapillary and render pairs for balcony depth, podium returns, drive enclosure and entry shadows."
+    }
+  ],
+  "changes": {
+    "district/w894389296": {
+      "before": "17ea975bec02f09fac3d671727d5fb3afb63eeb29079a1545cf576bc15671ca2",
+      "after": "05f87c16781885173056f6a2f11a839e496b7d6f8d724fb558f70040ee3757d8"
+    },
+    "district/w894389297": {
+      "before": "9dc522c51f9eb1d273293659f8d2a704f31f75c4784fcd668a52ade0076ea347",
+      "after": "80c482a081156803fc3f4948f4c17f71d17d79acc47e4c429c43fe06d98b06bb"
+    }
+  }
+}

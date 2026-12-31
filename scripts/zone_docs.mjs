@@ -79,6 +79,11 @@ for(const z of zones){
         '[Editable study](../../../models/studies/atlapahall.blend) · [Portable GLB](../../../models/studies/atlapahall.glb) · [14 photo references](../../../evidence/studies/atlapahall.json) · [Hall credit](https://rolilink.github.io/open-pty/contributors/#district/w72925454) · [Interchange](../C4/README.md#enlace-de-atlapa)',''
       ]:[]),
       ...(id==='E1'?[
+        '## Paseo del Mar towers','',
+        'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',
+        '[Blender](../../../models/studies/paseotorres.blend) · [GLB](../../../models/studies/paseotorres.glb) · [14 Mapillary views](../../../evidence/studies/paseotorres.json) · [Contributors](../../../credits/changes/paseo-tower-relief.json)',''
+      ]:[]),
+      ...(id==='E1'?[
         '## Paseo del Mar','',
         'See [both spans]('+view('E1-paseomar')+') and [the river mouth]('+view('E1-paseomar-rio')+'). Follow the [inland sidewalk]('+view('E1-paseomar-ronda')+') or [the seaside walk]('+view('E1-paseomar-mar')+'). Compare the [concrete balusters]('+view('E1-paseomar-balaustres')+'), the [western crosswalk]('+view('street-centro-paseomar-detail')+') and the [gardens]('+view('street-centro-paseomar-bordes')+').','',
         '[Scene and reconstruction](../../../models/skyline/paseomar.md) · [25 Mapillary views](../../../models/skyline/paseomar.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/paseomar)',''
