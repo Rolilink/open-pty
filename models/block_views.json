@@ -712,5 +712,35 @@
     "area": "betania-norte",
     "name": "Colegio El Buen Pastor",
     "above": "C3-buenpastor"
+  },
+  "w603496753": {
+    "area": "condado-sur",
+    "name": "Condado · Torres 100 y 200",
+    "above": "C3-torrescien"
+  },
+  "w603496757": {
+    "area": "condado-sur",
+    "name": "Condado Business Center",
+    "above": "C3-cbc"
+  },
+  "w1328704614": {
+    "area": "condado-sur",
+    "name": "Terrazas del Rey",
+    "above": "C3-terrazasrey"
+  },
+  "w1272896946": {
+    "area": "condado-sur",
+    "name": "Rokas · Torre 2",
+    "above": "C3-rokasdos"
+  },
+  "w1312326442": {
+    "area": "condado-sur",
+    "name": "Green Park · Torre 300",
+    "above": "C3-greenpark"
+  },
+  "r17958869": {
+    "area": "condado-sur",
+    "name": "Mi Condado",
+    "above": "C3-micondado"
   }
 }

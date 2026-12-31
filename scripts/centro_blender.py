@@ -87,7 +87,14 @@ def surfaces(ref, row):
         if not outer.covers(point):
             continue
         active = [k for k, v in layers.items() if k != ref and v[3].covers(point)]
-        if not active and len(layers) > 1 and cell.area < .2:
+        # In the Condado blocks the podium edge and parent can differ by
+        # centimetres over a full frontage. Never raise such a sliver to
+        # the parent's 34 floors. Restrict the wider tolerance to reviewed
+        # parts and keep any footprint with a usable interior unchanged.
+        seam = (not active and row.get("observed",{}).get("stack")
+                and row["observed"].get("region")=="condado-sur"
+                and cell.area<4 and cell.buffer(-.064).is_empty)
+        if not active and len(layers) > 1 and (cell.area < .2 or seam):
             # Rounding a shared edge can create narrow residual cells. Use
             # the longest common boundary rather than a needle of parent roof.
             neighbors = [(x[3].boundary.intersection(cell.boundary).length, k)

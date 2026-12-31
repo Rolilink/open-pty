@@ -354,7 +354,16 @@ NORTE = dict(homes=(0xeee1bf,0xf1e4d3,0xede0b2,0xcecbd0,0xdbcabc,0xe8ece3),
              profiles=("hipped","hipped","gabled","gabled","flat","hipped"))
 
 
+CONDADO = dict(homes=(0xecdfce,0xe6ccb0,0xdcb89a,0xe6ddcb,0xe3ddc2,0xe4d4bf),
+               shops=(0xe4e2d9,0xcaccc5,0xeaece6,0xd7d3c8,0xc0bdb5,0xd1cac0),
+               roofs=(0xc6926f,0xab6653,0xb7816b,0xb1b5ae,0x8e7062,0x9b7765),
+               trim=(0xae604d,0x737e7e,0x7c9499,0xa98a61,0x9d6a5a,0x647388),
+               profiles=("hipped","gabled","flat","gabled","hipped","flat"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="condado-sur":
+        return CONDADO
     if row.get("neighborhood")=="betania-norte":
         return NORTE
     if row.get("neighborhood")=="betania-centro":

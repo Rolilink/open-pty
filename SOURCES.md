@@ -1628,3 +1628,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/betania-norte.json) · [Study sources](models/studies/betania-norte.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [15 Mapillary views](evidence/blocks/betania-norte.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The western residential streets combine low garden walls, deep garages, cream render and warm roof edges. The main road has large glazed showrooms and shaded loading aprons. Church studies use the visible forms in older images. Roof spans and changes since capture remain uncertain. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Condado del Rey and the university edge
+
+[Building register](models/blocks/condado-sur.json) · [Study sources](models/studies/condado-sur.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[33 Mapillary views](evidence/blocks/condado-sur.json) by kaart5, kaart_1, kaart_2 (2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). At the highway edge, warm red apartment bays give way to pale residential towers above darker parking podiums. The paired towers have golden vertical accents. White slab bands cross the blue office frontage. Tower references are from January 2024, with some upper levels still under construction. The register links each image with its observations. No photos or sign artwork are bundled.

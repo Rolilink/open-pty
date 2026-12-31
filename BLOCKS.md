@@ -325,3 +325,11 @@ The earlier El Dorado study is on hold. The Node authoring list included its ter
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/betania-norte.blend) · [GLB](models/studies/betania-norte.glb) · [15 Mapillary views](evidence/blocks/betania-norte.json) · [Credits](credits/changes/betania-norte.json)
 
 The church references date to November 2015. Both church heights are estimates. The other selected captures date to January 2024.
+
+## Condado del Rey and the university edge
+
+76 new building records in the marked area. 2 previously mapped sites retain their existing geometry. 20 studies have editable Blender and GLB files. Two 34-storey towers share a five-level deck. A chamfered glass office wing and warm balcony stacks at Rokas distinguish adjacent streets. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/condado-sur.blend) · [GLB](models/studies/condado-sur.glb) · [33 Mapillary views](evidence/blocks/condado-sur.json) · [Credits](credits/changes/condado-sur.json)
+
+The 2024 views show construction at the east end. Tower 500's final finish and the curved guards at Green Park are estimates. The 15 blocks listed in `INFERRED` in `scripts/north_towers.py` have family studies only. Their individual facades remain open for review.

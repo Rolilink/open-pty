@@ -48,6 +48,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/betania-norte.blend) · [GLB](../../../models/studies/betania-norte.glb) · [15 Mapillary views](../../../evidence/blocks/betania-norte.json) · [Credits](../../../credits/changes/betania-norte.json)
 
+## Condado del Rey and the university edge
+
+76 new building records in the marked area. 2 previously mapped sites retain their existing geometry. 20 studies have editable Blender and GLB files.
+
+[Area](https://rolilink.github.io/open-pty/map/#C3-condadosur) · [Torres 100 and 200](https://rolilink.github.io/open-pty/map/#street-centro-torrescien) · [Condado Business Center](https://rolilink.github.io/open-pty/map/#street-centro-cbc) · [Terrazas](https://rolilink.github.io/open-pty/map/#street-centro-terrazasrey) · [Rokas](https://rolilink.github.io/open-pty/map/#street-centro-rokasdos) · [Green Park](https://rolilink.github.io/open-pty/map/#street-centro-greenpark) · [Mi Condado](https://rolilink.github.io/open-pty/map/#street-centro-micondado) · [Florencia](https://rolilink.github.io/open-pty/map/#street-centro-florencia)
+
+[Blender](../../../models/studies/condado-sur.blend) · [GLB](../../../models/studies/condado-sur.glb) · [33 Mapillary views](../../../evidence/blocks/condado-sur.json) · [Credits](../../../credits/changes/condado-sur.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.
