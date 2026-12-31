@@ -318,6 +318,9 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     if(data.buildings.some(([ref])=>ref===id))throw Error('New outline replaces frontage '+id)
     addCentro(blocks,id,mesh)
   }
+  // Several outer rings of one OSM relation can be drawn independently
+  // by the base map. A replacement already contains all those surfaces.
+  const renderedSites=new Set()
   for (const [ref,h,source,rings] of data.buildings) {
     if (replaced.has(ref)) {
       if(ref==='w146804082')sharedFront(site,rings[0])
@@ -328,6 +331,8 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       continue
     }
     if(data.centro?.[ref]) {
+      if(renderedSites.has(ref))continue
+      renderedSites.add(ref)
       addCentro(blocks,ref,data.centro[ref])
       continue
     }

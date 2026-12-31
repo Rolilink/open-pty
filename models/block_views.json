@@ -777,5 +777,40 @@
     "area": "pueblo-nuevo",
     "name": "Plaza Hato Pintado",
     "above": "C3-hatopintado"
+  },
+  "r19661996": {
+    "area": "victoriano-lorenzo",
+    "name": "Estación San Miguelito",
+    "above": "S1-smestacion"
+  },
+  "w382316918": {
+    "area": "victoriano-lorenzo",
+    "name": "El Fuerte",
+    "above": "S1-elfuerte"
+  },
+  "w314352866": {
+    "area": "victoriano-lorenzo",
+    "name": "El Machetazo",
+    "above": "S1-machetazo"
+  },
+  "w593230839": {
+    "area": "victoriano-lorenzo",
+    "name": "Las Colinas",
+    "above": "S1-lascolinas"
+  },
+  "r17664860": {
+    "area": "victoriano-lorenzo",
+    "name": "Paris",
+    "above": "S1-paris"
+  },
+  "r17608185": {
+    "area": "victoriano-lorenzo",
+    "name": "Multi-18",
+    "above": "S1-multi18"
+  },
+  "w498980248": {
+    "area": "victoriano-lorenzo",
+    "name": "Cincuentenario",
+    "above": "S1-centimall"
   }
 }

@@ -45,6 +45,8 @@ def colonnade(b, wall, poly, top, levels, form):
 
     # The warm pier rhythm and the dark recessed ribbons are separate faces.
     divisions = b.observed.get("bays") or min(23, max(2, round(width/4.8)))
+    if form=="canopydeck" and width<12:
+        divisions = max(1,round(width/5))
     step = width/divisions
     column = min(step*.14, b.observed.get("pier", .17))
     crests = b.observed.get("crests",0)
@@ -69,6 +71,36 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.face(7,[e0,b0,a0,f0])
                 if n==crests-1 and j==11:
                     b.face(7,[f1,a1,b1,e1])
+    if form == "hardware":
+        # The turquoise cap is shallow. A much deeper gray sign board
+        # separates the openings from the cornice.
+        b.palette.append(0x909996)
+        panel=len(b.palette)-1
+        b.wall(*back,0,top,3)
+        course(top*.83,top,1,5)
+        course(top*.43,top*.83,.91,panel)
+        course(top*.405,top*.43,.96,2)
+        course(0,.1,.54,2)
+        for j in range(1,divisions):
+            at = step*j
+            b.trim(back,at-.122,at+.122,.1,top*.405,depth*.82,5)
+        return True
+    if form == "canopydeck":
+        # El Fuerte. The large ribbed screen covers the upper parking
+        # floors and wraps around the corner over an open driving aisle.
+        band=top*.32
+        b.wall(*back,0,band,4)
+        b.wall(*back,band,top,7)
+        course(band-.22,band,.97,2)
+        course(band,top,.98,7)
+        course(0,.13,.86,2)
+        for j in range(1,divisions):
+            at=step*j
+            b.trim(back,at-.19,at+.19,.1,band-.21,depth*.67,7)
+        for j in range(1,12):
+            y=band+j*(top-band)/12
+            b.trim(back,0,width,y,y+.027,depth*.986,2,False)
+        return True
     if form in ("agora", "checks"):
         # The blocks share a deep lower walk but the perforated red-and-white
         # mall screen and the staggered dark panel pattern differ in scale.
@@ -310,9 +342,13 @@ def colonnade(b, wall, poly, top, levels, form):
                 pts=[(*xy(t,0),.035),(*xy(t,-2.08),.035),
                      (*xy(t,-6.58),-4.95),(*xy(t,0),-4.95)]
                 b.face(4,pts if t==margin else pts[::-1])
-        lip = max(1.7, top*({"showroom":.60, "window":.9, "split":.57}[form]))
+        lip = max(1.7, top*({"showroom":(.39 if b.ref=="w314352866" else .60), "window":.9, "split":.57}[form]))
         panes(0,lip,5 if form == "window" else 7,.81)
         b.wall(*back,lip,top,7)
+        if b.ref=="w498980248":
+            # Bring the silver end jamb down to the pavement.
+            b.trim(back,0,1.65,0,lip-.01,depth*.995,7)
+            b.trim(back,1.65,1.92,0,lip-.01,depth*.92,5)
         if form == "split":
             b.palette.append(int(b.observed["splitColor"][1:],16))
             mid = width*round(divisions*.5)/divisions

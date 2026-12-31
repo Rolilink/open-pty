@@ -341,3 +341,11 @@ The 2024 views show construction at the east end. Tower 500's final finish and t
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/pueblo-nuevo.blend) · [GLB](models/studies/pueblo-nuevo.glb) · [29 Mapillary views](evidence/blocks/pueblo-nuevo.json) · [Credits](credits/changes/pueblo-nuevo.json)
 
 The gallery lengths, interior parking levels and colors behind the screens are approximate. Adjacent elevated transit is a separate structure.
+
+## Victoriano Lorenzo and Mateo Iturralde
+
+1,691 new building records in the marked area. 3 previously mapped sites retain their existing geometry. 12 studies have editable Blender and GLB files. The raised Line 2 station, El Fuerte parking arcade, both Paris wings and Multi-18 galleries give shape to the main junction. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the S1 camera list](zones/san-miguelito/S1/README.md) · [Blender](models/studies/victoriano-lorenzo.blend) · [GLB](models/studies/victoriano-lorenzo.glb) · [30 Mapillary views](evidence/blocks/victoriano-lorenzo.json) · [Credits](credits/changes/victoriano-lorenzo.json)
+
+The selection includes 39 buildings in Mateo Iturralde. The 18.3 m station envelope, supports, retail openings and gallery colors are illustrative estimates. Road clearance is a visual test, not an engineering measurement.
