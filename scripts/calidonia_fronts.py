@@ -206,27 +206,34 @@ def service(b,p,h):
     shelf(b,inset(p,.13),h-.31,h,7)
 
 
-def metro(b,p,h,bearing):
+def metro(b,p,h,bearing,*,floor=None):
     # A light entrance cage above an open pedestrian route. No inferred subway.
     b.palette[13]=0x138994
     b.palette[14]=0x1b494e
     b.palette[11]=0x819b9e
     raised=b.ref=="w600887239"
-    plinth=raised or b.ref=="w385869416"
+    plinth=raised or b.ref=="w385869416" or floor is not None
     peak=h
     if raised:
         h-=.342
     eave=2.371 if raised else h-min(.74,h*.23)
     frame=inset(p,.58)
     street_piers(b,frame,.18,eave,4.65,.183,.182,2)
-    shelf(b,p,0,.19,7 if plinth else 11)
+    if floor is not None:
+        floor(b,p,bearing)
+    else:
+        shelf(b,p,0,.19,7 if plinth else 11)
     for f in fronts(b,frame,2.41):
         if f.length<8.45:
             f.strip(.017,.981,eave-.164,h-.103,.49,13)
             continue
         if plinth:
-            f.strip(.001,.999,.173,.585,.471,7)
-            f.strip(.002,.997,.566,.601,.49,2)
+            if floor is not None:
+                f.strip(.001,.999,0,.738,.483,7)
+                f.strip(.002,.997,.704,.759,.524,2)
+            else:
+                f.strip(.001,.999,.173,.585,.471,7)
+                f.strip(.002,.997,.566,.601,.49,2)
             f.strip(.001,.999,eave-.197,h-.093,.524,14)
             for j in range(2):
                 f.strip(.003,.997,eave-.19+j*.049,eave-.171+j*.049,.553,11)

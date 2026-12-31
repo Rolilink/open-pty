@@ -15,6 +15,7 @@ from city import OUT, rings
 
 AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
          "calidonia": ("Calidonia",),
+         "bella-vista": ("Bella Vista",),
          "costa-este": ("Juan Díaz", "Parque Lefevre")}
 # A reproducible study window, not an administrative neighborhood boundary.
 # Includes the eastern waterfront, highway junctions and industrial approaches.
@@ -94,7 +95,7 @@ def scan(source, area):
     release = owned()
     # The original Centro release remains reproducible. Its owned outlines
     # are never generated a second time by a neighborhood completion pass.
-    if area == "calidonia":
+    if area in {"calidonia", "bella-vista"}:
         release.update(read("models/blocks/centro.json")["sites"])
     ids = list(parts)
     shapes = STRtree([p for _, p in parts.values()])
@@ -166,7 +167,7 @@ def scan(source, area):
                           shapes=[rings(g) for g in get_parts(set_precision(shape, .01))
                                   if g.geom_type == "Polygon" and g.area > .01])
                           for p, (t, shape, share) in sorted(parts_here.items())})
-        if area == "calidonia":
+        if area in {"calidonia", "bella-vista"}:
             row["neighborhood"] = area
         if ref in notes:
             row["observed"] = dict(register=register, **notes[ref])

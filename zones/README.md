@@ -13,6 +13,6 @@ Detailed previews cover selected landmarks. All six zones are open to contributo
 | [San Miguelito](san-miguelito/) | [S1](san-miguelito/S1/) [#22](https://github.com/Rolilink/open-pty/issues/22) · [S2](san-miguelito/S2/) [#23](https://github.com/Rolilink/open-pty/issues/23) · [S3](san-miguelito/S3/) [#24](https://github.com/Rolilink/open-pty/issues/24) · [S4](san-miguelito/S4/) [#25](https://github.com/Rolilink/open-pty/issues/25) | Detail work open |
 | [Panamá Norte](panama-norte/) | [N1](panama-norte/N1/) [#10](https://github.com/Rolilink/open-pty/issues/10) · [N2](panama-norte/N2/) [#11](https://github.com/Rolilink/open-pty/issues/11) · [N3](panama-norte/N3/) [#12](https://github.com/Rolilink/open-pty/issues/12) · [N4](panama-norte/N4/) [#13](https://github.com/Rolilink/open-pty/issues/13) | Detail work open |
 
-Three or more mapped floors qualify for the current Balboa, Calle 50, Paitilla and Ocean Reef survey. Unknown counts stay in the review queue. Other zones have their own issue scopes.
+All building heights are in scope. The earlier Balboa, Calle 50, Paitilla and Ocean Reef studies kept a three-floor sample for comparison. Use the [district inventories](../BLOCKS.md) for current footprint coverage and mark unknown heights as estimates.
 
 [Film transcript](FILM.md) · [How the public gallery is built](../site/)

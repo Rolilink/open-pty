@@ -520,3 +520,34 @@ two frontages into one. Check at pedestrian height and from above.
 For a circular rail or medallion, triangulate each end cap explicitly.
 The street mesh reader handles only triangles and quads. Check both the
 Blender face count and the streamed triangle count in the local viewer.
+
+### Check the pavement before changing the facade
+
+- In Bella Vista the curb can be over two metres below the fitted centre
+  of a single shopping block. Inspect a corner from both directions and
+  compare the **ground at the door** to the model datum. A continuous light
+  strip under the glass can be a foundation error. Carry the rear glass
+  down to grade, separate pier bases and check that the shaded walk stays
+  open. Check platform returns and the midpoint of each station opening.
+- On a courtyard roof, put the ridge on the occupied wings. A single
+  straight ridge through an inner void can lower the highest point. Test
+  the exported peak, the clear hole and the roof colour.
+- When the mapped lot has two levels but the photos show a much taller
+  glass volume, check the adjacent lots and use multiple camera bearings.
+  Keep the tagged base. If the upper mass can be placed, record a separate
+  visual estimate with its own peak, no inferred floor count and the same
+  owner. Keep uncertain associations visible in the register and in the PR.
+- Compare a front and a diagonal image for crown projection, glass folds,
+  deep side recesses, canopy returns and small pointed parapet caps. Send
+  the matching street renders with the evidence to review. After revisions
+  repeat the original angles. A map-valid camera can still be hidden behind
+  a taller neighbor.
+
+### Check for repeated captures before review
+
+Compare the image digests as well as the platform IDs before counting
+independent views. Two different image IDs can resolve to the same bytes.
+Retain just one verified record if the camera and creator agree. When
+creator credits conflict, exclude both from the release pending source
+confirmation. Check that every individual study still has at least two
+distinct photos, then rerun the contributor map tests.

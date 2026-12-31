@@ -48,7 +48,7 @@ def ridge(poly, shape, run_height, *, eastern=False):
 class Block(Builder):
     def __init__(self, ref, row):
         super().__init__(ref, row)
-        self.precise_ridge = row["district"] in {"Parque Lefevre","Juan Díaz"} or row.get("neighborhood")=="calidonia"
+        self.precise_ridge = row["district"] in {"Parque Lefevre","Juan Díaz"} or row.get("neighborhood") in {"calidonia","bella-vista"}
         self.seed = seed = int(ref[1:])
         self.kind = row["tags"]["building"]
         self.business = self.kind in {"bank", "office", "commercial", "retail", "hotel", "government"}
@@ -272,7 +272,7 @@ class Block(Builder):
 
     def build(self):
         sections, method = surfaces(self.ref, self.row)
-        if (self.observed.get("region") in {"costa-este","calidonia"}
+        if (self.observed.get("region") in {"costa-este","calidonia","bella-vista"}
                 and self.observed["profile"] in {"tower","landmark","mall"}):
             from block_studies import build
             return build(self,sections,method)

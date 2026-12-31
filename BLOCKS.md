@@ -206,3 +206,58 @@ node --test scripts/calidonia.test.js scripts/calidonia_lots.test.js
 
 Use the [source notes](SOURCES.md#calidonia-street-studies) before changing
 a facade. Keep the Centro release in place as the first layer.
+
+## Bella Vista
+
+[Walk the streets](zones/panama-centro/C2/) · [Blender library](models/studies/bella-vista.blend) · [Portable GLB](models/studies/bella-vista.glb) · [Evidence](evidence/blocks/bella-vista.json) · [Inventory](models/blocks/bella-vista.json)
+
+The 900 additions join 1,439 earlier buildings in the pinned Bella Vista
+boundary. The four streamed tiles have 840 low buildings with level counts,
+11 low buildings with height tags, 47 height defaults and two photo-based
+height estimates. Forty-one lots have stepped sections. The resulting
+2,339 footprints are a count of the eligible snapshot. Buildings missing
+from that source, newer construction and hidden facade details need a
+separate survey.
+
+### Where to look
+
+- **Vía España.** Walk the scalloped facade of Plaza Concordia. Its two
+  mapped skylights have estimated 8.15 m peaks. Compare the white shopping
+  galleries near Hotel El Panamá and the seven entrances at Iglesia del
+  Carmen and Vía Argentina. Each entrance has a sloping surface fitted to
+  the estimated sidewalk at both ends.
+- **Calle 50 and Vía Brasil.** The two glass studies have individual
+  setbacks and changes of plane. The first keeps the two mapped Cubikos
+  levels under a separate estimated 100 m mass by the Mercantil frontage.
+  The second retains an outline tagged as construction. Photos show
+  a glazed corner and three parking bands. The main peak is about 66 m.
+  Both parcel matches and the upper plans need confirmation.
+- **El Cangrejo and Transístmica.** Look for the gold screen at Newberry,
+  the curved cream overhang at Sunrise, the showroom portal and the deep
+  court at Plaza Las Veraneras. Plaza Linamar keeps its two mapped heights
+  pending a clear street view. Buro Plaza, Cocos Plaza and the apparently
+  empty lot at `w382508483` need more recent evidence.
+- **Campus and garden streets.** The economics faculty has long shaded
+  galleries. The school at `r17620065` carries its ridge around the open
+  court. At Calle 43 the two levels of the chapel are independent of the
+  estimated 13.8 m steeple.
+
+The Blender and GLB libraries contain 42 editable studies from these tiles,
+with the original IDs. Load either the standalone meshes or the streamed
+buildings for those IDs. The remaining buildings use quicker geometry.
+For an improvement, cite the [zone issue](https://github.com/Rolilink/open-pty/issues/19),
+include the building ID and compare both directions of the same frontage.
+
+### Rebuild Bella Vista
+
+Use the pinned extract and the project environments. Run from the repository root.
+
+```sh
+.cache/venv/bin/python -B scripts/blocks_inventory.py bella-vista --pbf .cache/panama-latest.osm.pbf
+node scripts/centro_grade.mjs --blocks bella-vista
+.venv-blender/bin/python -B scripts/blocks_blender.py bella-vista --write --save
+.venv-blender/bin/python -B models/studies/bella-vista.py
+node --test scripts/bella_vista_lots.test.js
+```
+
+Compare the [source notes](SOURCES.md#bella-vista-street-studies) before changing heights or asset ownership.

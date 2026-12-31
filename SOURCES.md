@@ -1532,3 +1532,33 @@ The geometry contains no source-image textures. For Novey the newer June
 2015 sightline supports the warm trim but cannot establish current finishes.
 A screened shop or church entrance remains provisional where the relevant
 part of the building is outside the photograph.
+
+## Bella Vista street studies
+
+The [900 additions](models/blocks/bella-vista.json) use the pinned
+26 December 2026 Panama extract. © OpenStreetMap contributors, ODbL 1.0.
+[Geometry, image and elevation credits](models/studies/bella-vista.sources.json)
+cover the 42 individual studies. The [full photo register](evidence/blocks/bella-vista.json)
+links 143 Mapillary captures and one Wikimedia Commons image, with dates,
+authors, exact source revisions or digests and observations. Danelet’s
+[2018 Vía España view](https://commons.wikimedia.org/w/index.php?title=File%3AV%C3%ADa_Espa%C3%B1a%2C_ciudad_de_Panam%C3%A1._.jpg&oldid=1122197668)
+gives context for the station canopy. Each of these photographs is
+CC BY-SA 4.0. The models use factual observations. No image pixels,
+tenant graphics, street panoramas or textures from the photographs are
+included in the meshes.
+
+The folded glass studies use several bearings and comparisons of roof
+edges. Camera pose, image projection and the ownership of upper volumes
+can all introduce errors. The Calle 50 views suggest a range of roughly
+98–110 m for the glass above the tagged two-storey base. The Vía Brasil
+study uses a 66 m upper plane and a lower return around 37 m, checked from
+the southern approach. Treat these as visual estimates. The source still
+marks the latter footprint as construction. At Vía Argentina one entrance
+uses an estimated 3.6 m canopy. Modeled ends follow sampled project terrain,
+which is too coarse to verify actual curb heights or accessibility.
+
+The area samples inform combinations of roof shape, garden-wall colour,
+storefront spacing, hoods and screens. A sample only establishes what
+the linked photograph shows on its date. Screened sites, older images,
+and differences between the extract and the photographs remain in the
+register for follow-up.

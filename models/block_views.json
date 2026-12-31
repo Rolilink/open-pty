@@ -335,5 +335,215 @@
     "area": "calidonia",
     "name": "Metro Lotería Oeste",
     "above": "C1-loteria-oeste"
+  },
+  "w158536793": {
+    "area": "bella-vista",
+    "name": "Plaza Concordia",
+    "above": "C2-plaza-concordia"
+  },
+  "w734911312": {
+    "area": "bella-vista",
+    "name": "Calle 50 · frente Mercantil",
+    "above": "C2-mercantil-bv"
+  },
+  "w73332677": {
+    "area": "bella-vista",
+    "name": "Super Xtra",
+    "above": "C2-xtra-bv"
+  },
+  "w73332675": {
+    "area": "bella-vista",
+    "name": "Super 99",
+    "above": "C2-super99-bv"
+  },
+  "w382500355": {
+    "area": "bella-vista",
+    "name": "Hotel El Panamá · galería",
+    "above": "C2-el-panama-arcade"
+  },
+  "w382500357": {
+    "area": "bella-vista",
+    "name": "Vía España · arquería",
+    "above": "C2-espana-arcade"
+  },
+  "r19620513": {
+    "area": "bella-vista",
+    "name": "Rey · Calle 43",
+    "above": "C2-rey-43"
+  },
+  "w1237114190": {
+    "area": "bella-vista",
+    "name": "Park Plaza",
+    "above": "C2-park-plaza-bv"
+  },
+  "w382508472": {
+    "area": "bella-vista",
+    "name": "Vía Brasil · esquina de vidrio",
+    "above": "C2-brasil-vidrio"
+  },
+  "w73332673": {
+    "area": "bella-vista",
+    "name": "Distribuidora David",
+    "above": "C2-david-ford"
+  },
+  "w222564133": {
+    "area": "bella-vista",
+    "name": "Edificio Maheli",
+    "above": "C2-maheli"
+  },
+  "w382561031": {
+    "area": "bella-vista",
+    "name": "Plaza Carcepe",
+    "above": "C2-carcepe"
+  },
+  "w383842674": {
+    "area": "bella-vista",
+    "name": "Mini Mall El Cangrejo",
+    "above": "C2-mini-cangrejo"
+  },
+  "w382566600": {
+    "area": "bella-vista",
+    "name": "Vía España · franja comercial",
+    "above": "C2-espana-franja"
+  },
+  "w1348853121": {
+    "area": "bella-vista",
+    "name": "Plaza Downtown Cangrejo",
+    "above": "C2-downtown-cangrejo"
+  },
+  "w382561039": {
+    "area": "bella-vista",
+    "name": "Plaza Doral",
+    "above": "C2-doral"
+  },
+  "w382544252": {
+    "area": "bella-vista",
+    "name": "Sunrise Plaza",
+    "above": "C2-sunrise-plaza"
+  },
+  "w382345523": {
+    "area": "bella-vista",
+    "name": "Newberry Plaza",
+    "above": "C2-newberry"
+  },
+  "w1347122555": {
+    "area": "bella-vista",
+    "name": "Plaza Caldelas",
+    "above": "C2-caldelas"
+  },
+  "w383829618": {
+    "area": "bella-vista",
+    "name": "Plaza Valkirias",
+    "above": "C2-valkirias"
+  },
+  "w1282265764": {
+    "area": "bella-vista",
+    "name": "Cocos Plaza",
+    "above": "C2-cocos-bv"
+  },
+  "w222533122": {
+    "area": "bella-vista",
+    "name": "Buro Plaza",
+    "above": "C2-buro-bv"
+  },
+  "w255534867": {
+    "area": "bella-vista",
+    "name": "Transístmica · remates",
+    "above": "C2-transistmica-arcade"
+  },
+  "w382323013": {
+    "area": "bella-vista",
+    "name": "Office Depot",
+    "above": "C2-office-espana"
+  },
+  "w1347368768": {
+    "area": "bella-vista",
+    "name": "Auto Haus",
+    "above": "C2-auto-haus"
+  },
+  "w691278721": {
+    "area": "bella-vista",
+    "name": "Plaza Las Veraneras",
+    "above": "C2-veraneras"
+  },
+  "w383631565": {
+    "area": "bella-vista",
+    "name": "Iglesia del Carmen · acceso 1",
+    "above": "C2-carmen-uno"
+  },
+  "w383631564": {
+    "area": "bella-vista",
+    "name": "Iglesia del Carmen · acceso 2",
+    "above": "C2-carmen-dos"
+  },
+  "w382577617": {
+    "area": "bella-vista",
+    "name": "Iglesia del Carmen · acceso 3",
+    "above": "C2-carmen-tres"
+  },
+  "w383631566": {
+    "area": "bella-vista",
+    "name": "Iglesia del Carmen · acceso 4",
+    "above": "C2-carmen-cuatro"
+  },
+  "w382561035": {
+    "area": "bella-vista",
+    "name": "Vía Argentina · acceso 1",
+    "above": "C2-argentina-uno"
+  },
+  "w382561030": {
+    "area": "bella-vista",
+    "name": "Vía Argentina · acceso 2",
+    "above": "C2-argentina-dos"
+  },
+  "w382548129": {
+    "area": "bella-vista",
+    "name": "Vía Argentina · acceso 3",
+    "above": "C2-argentina-tres"
+  },
+  "w1237315211": {
+    "area": "bella-vista",
+    "name": "Capilla de Calle 43 Este",
+    "above": "C2-capilla-43"
+  },
+  "w1285277979": {
+    "area": "bella-vista",
+    "name": "Iglesia · paneles azules",
+    "above": "C2-iglesia-azul"
+  },
+  "w865823745": {
+    "area": "bella-vista",
+    "name": "Templo Daikoji",
+    "above": "C2-daikoji"
+  },
+  "w222509157": {
+    "area": "bella-vista",
+    "name": "Iglesia San Marcos",
+    "above": "C2-san-marcos"
+  },
+  "w226289509": {
+    "area": "bella-vista",
+    "name": "Facultad de Economía",
+    "above": "C2-economia"
+  },
+  "w581437590": {
+    "area": "bella-vista",
+    "name": "Teatro universitario al aire libre",
+    "above": "C2-teatro-campus"
+  },
+  "w1347437431": {
+    "area": "bella-vista",
+    "name": "Marcorama",
+    "above": "C2-marcorama"
+  },
+  "w382544255": {
+    "area": "bella-vista",
+    "name": "Vía España · locales bajos",
+    "above": "C2-espana-locales"
+  },
+  "w382553039": {
+    "area": "bella-vista",
+    "name": "Vía España · esquina comercial",
+    "above": "C2-espana-remate"
   }
 }

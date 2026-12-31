@@ -8,6 +8,14 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 [![Calle 50 and Paitilla in Open PTY](https://rolilink.github.io/open-pty/media/C2.jpg)](https://rolilink.github.io/open-pty/map/#sky-point)
 
+## Bella Vista shopping streets
+
+See [Plaza Concordia from above](https://rolilink.github.io/open-pty/map/#C2-plaza-concordia), [its entrance arches](https://rolilink.github.io/open-pty/map/#street-centro-plaza-concordia-detail) and [the hotel shopping gallery](https://rolilink.github.io/open-pty/map/#street-centro-el-panama-arcade-detail). Compare [Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-mercantil-bv) and [Vía Brasil](https://rolilink.github.io/open-pty/map/#street-centro-brasil-vidrio). Both glass towers have estimated upper volumes.
+
+Walk past [Newberry Plaza](https://rolilink.github.io/open-pty/map/#street-centro-newberry-detail), [Iglesia del Carmen station](https://rolilink.github.io/open-pty/map/#street-centro-carmen-tres), [Vía Argentina station](https://rolilink.github.io/open-pty/map/#street-centro-argentina-dos-detail) and [the university galleries](https://rolilink.github.io/open-pty/map/#street-centro-economia).
+
+[Models, scope and open questions](../../../BLOCKS.md#bella-vista) · [Street photographs](../../../evidence/blocks/bella-vista.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w158536793)
+
 ## Coco del Mar
 
 [Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-dovle-cincuentenario) · [Next](https://rolilink.github.io/open-pty/map/#C2-next) · [Victory Wellness](https://rolilink.github.io/open-pty/map/#street-centro-victory-wellness-detail) · [Vita](https://rolilink.github.io/open-pty/map/#street-centro-vita-detail) · [Dovle Selva](https://rolilink.github.io/open-pty/map/#C2-dovle-selva)
