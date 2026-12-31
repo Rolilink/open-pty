@@ -6,6 +6,8 @@ Use OpenStreetMap for mapped geometry. Use Mapillary for visual comparisons of t
 
 ## Setup
 
+[Guía en español para configurar Mapillary](docs/primer-aporte.md#6-guarda-la-clave-tú-mismo). On macOS or Linux, a contributor can run `python3 scripts/configurar_mapillary.py` from the project root in a private terminal. It asks for the client token with input hidden, refuses command arguments and preserves existing credentials. The local file uses mode 600 and is not encrypted.
+
 Only the optional reference tool needs these packages. The viewer and OSM build work independently.
 
 ```sh
