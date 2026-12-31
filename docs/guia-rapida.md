@@ -1,6 +1,6 @@
 # Tu barrio en 3D con un agente
 
-**[Ver el video en español · 2 min 13 s](https://github.com/Rolilink/open-pty/pulls?q=is%3Apr+head%3Aatlas%2Fguia-rapida)** · [Elegir una tarea en GitHub](https://github.com/Rolilink/open-pty/issues) · [Guía completa](primer-aporte.md)
+**[Ver el video en español · 2 min 13 s](https://github.com/user-attachments/assets/ba1eb15a-6f32-46e2-b7b1-063add13ae1f)** · [Elegir una tarea en GitHub](https://github.com/Rolilink/open-pty/issues) · [Guía completa](primer-aporte.md)
 
 Tú eliges el lugar y decides qué se publica. El agente prepara las herramientas, modela y te muestra un recorrido. Cambia lo que está entre corchetes antes de copiar los mensajes.
 
