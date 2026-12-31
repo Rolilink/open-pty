@@ -632,5 +632,35 @@
     "area": "betania-sur",
     "name": "Salón de La Locería",
     "above": "C3-salonbetania"
+  },
+  "w152179816": {
+    "area": "el-dorado",
+    "name": "Supercentro El Dorado",
+    "above": "C3-superdorado"
+  },
+  "w1280672116": {
+    "area": "el-dorado",
+    "name": "El Dorado · norte",
+    "above": "C3-doradonorte"
+  },
+  "w1280672120": {
+    "area": "el-dorado",
+    "name": "El Dorado · sur",
+    "above": "C3-doradosur"
+  },
+  "w1275856967": {
+    "area": "el-dorado",
+    "name": "Sun Tower Mall",
+    "above": "C3-suntower"
+  },
+  "w1280623965": {
+    "area": "el-dorado",
+    "name": "La Galería",
+    "above": "C3-galeria"
+  },
+  "w853860001": {
+    "area": "el-dorado",
+    "name": "Plaza Niko",
+    "above": "C3-nikodorado"
   }
 }

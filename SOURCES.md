@@ -1610,3 +1610,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/betania-sur.json) · [Study sources](models/studies/betania-sur.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [21 Mapillary views](evidence/blocks/betania-sur.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The road sequences show long showrooms, divided fascias, recessed storefronts and projecting gallery slabs. Two residential views show red roof edges and pale boundary walls. Slip roads hide some floors. Shop locations, occupancy and recent renovations remain uncertain. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## El Dorado and Los Ángeles
+
+[Building register](models/blocks/el-dorado.json) · [Study sources](models/studies/el-dorado.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[35 Mapillary views](evidence/blocks/el-dorado.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). These views show El Dorado from the approaches on both sides of the interchange. Blue glazing, dark piers and broad parking openings help separate the mall from adjacent shops. Trees conceal sections of the entrances. The residential views support sheltered carports, warm roof colors and light walls. The register links each image with its observations. No photos or sign artwork are bundled.

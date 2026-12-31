@@ -7,6 +7,8 @@ import {nativePads, stationPads} from '../src/metro.js'
 import {stadiumPads} from '../src/crossings.js'
 import {channel} from '../src/north.js'
 import {roadDecks} from '../src/decks.js'
+import catalogue from '#scene-list'
+import held from '../models/held.json' with {type:'json'}
 
 function guard(){
   if(existsSync('.cache/PAUSE') || existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'))
@@ -21,7 +23,11 @@ const sample=read('public/relief/heights.bin')
 const bytes=sample.buffer.slice(sample.byteOffset,sample.byteOffset+sample.byteLength)
 const raw=makeTerrain(grid,bytes)
 const {ties}=roadDecks(bridges)
-const platforms=[...nativePads(),...stationPads(raw),...stadiumPads(raw)]
+// Node sees the whole authoring catalogue, even studies on evidence
+// hold. Filter before adding pads, as the viewer does at release time.
+// Keep --lattice stdout a pure JSON stream for the Blender consumers.
+const active=catalogue.filter(m=>!(m.native in held||m.generator in held))
+const platforms=[...nativePads(active),...stationPads(raw),...stadiumPads(raw)]
 const streams=[channel(north.stream),...Object.values(pacora.streams).map(v=>channel(v))]
 for(const w of west.ways) w.width=avenidas.widths[w.id]??w.width
 const terrain=makeTerrain(grid,bytes,[...platforms,...ties,...north.waterLevels,...pacora.waterLevels,

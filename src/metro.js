@@ -14,8 +14,8 @@ const restoredStops=[
 // Keep Pedregal's existing piers and lower lift beneath its tagged 15 m roof.
 const levelStops=[...restoredStops,['metro2',9977,-9939,8.2]]
 
-export function nativePads() {
-  return [[14230,-10250,10.65,385,500],...sites.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]
+export function nativePads(active=sites) {
+  return [[14230,-10250,10.65,385,500],...active.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]
 }
 const distance=(x,z,[u,v])=>Math.hypot(x-u,z-v)
 const clamp=t=>Math.max(0,Math.min(1,t))

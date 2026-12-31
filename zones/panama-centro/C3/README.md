@@ -24,6 +24,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/betania-sur.blend) · [GLB](../../../models/studies/betania-sur.glb) · [21 Mapillary views](../../../evidence/blocks/betania-sur.json) · [Credits](../../../credits/changes/betania-sur.json)
 
+## El Dorado and Los Ángeles
+
+2,099 new building records in the marked area. The 43 prior sites keep their building shapes. Four have updated foundation depths. 14 studies have editable Blender and GLB files.
+
+[Mall district](https://rolilink.github.io/open-pty/map/#C3-doradoplan) · [Main entry](https://rolilink.github.io/open-pty/map/#street-centro-doradoesquina) · [North wing](https://rolilink.github.io/open-pty/map/#street-centro-doradonorte) · [South deck](https://rolilink.github.io/open-pty/map/#street-centro-doradosur-detail) · [Sun Tower Mall](https://rolilink.github.io/open-pty/map/#street-centro-suntower) · [La Galería](https://rolilink.github.io/open-pty/map/#street-centro-galeria) · [Plaza Niko](https://rolilink.github.io/open-pty/map/#street-centro-nikodorado) · [Los Ángeles](https://rolilink.github.io/open-pty/map/#C3-angelesnorte)
+
+[Blender](../../../models/studies/el-dorado.blend) · [GLB](../../../models/studies/el-dorado.glb) · [35 Mapillary views](../../../evidence/blocks/el-dorado.json) · [Credits](../../../credits/changes/el-dorado.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

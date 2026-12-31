@@ -2,6 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
 import {read} from './credit_inventory.mjs'
 import {blockViews} from './street_views.mjs'
 import {checkCapture} from './mapillary_capture.mjs'
@@ -10,6 +11,7 @@ const entries = blockViews()
 const totals = {
   'curundu-ancon': [685, 7],
   'betania-sur': [2575, 66],
+  'el-dorado': [2099, 43],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -62,3 +64,24 @@ for (const [area,[added,prior]] of Object.entries(totals)) {
     }
   })
 }
+
+test('Blender fits western El Dorado to the released terrain, without a held pad',()=>{
+  // --lattice is also consumed as pure JSON by the authoring tools.
+  const result=execFileSync(process.execPath,['scripts/centro_grade.mjs','--lattice',
+    '-1830','-4355','-1820','-4345'],{encoding:'utf8'})
+  const {heights}=JSON.parse(result)
+  assert(heights[1][1]>39&&heights[1][1]<40,'check the unpadded west frontage')
+  for(const [area,id,datum,low] of [
+    ['blocks/el-dorado','w853860001',40.435,38.6],
+    ['blocks/el-dorado','w728888782',39.437,36.19],
+    ['blocks/el-dorado','w1123199466',34.223,32.27],
+    ['centro','w1280672108',39.494,36.99],
+    ['centro','w1282243936',34.705,32.34],
+  ]){
+    const {tile}=read('models/'+area+'.json').sites[id]
+    const m=read('public/'+area+'/'+tile+'.json')[id]
+    assert.equal(m.ground,datum,id)
+    const toe=m.ground+Math.min(...m.vertices.map(v=>v[2]))/100
+    assert(Math.abs(toe-low)<.011,id+' foundation misses terrain')
+  }
+})

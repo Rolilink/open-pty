@@ -10,7 +10,11 @@ import {read} from './credit_inventory.mjs'
 
 const batches=read('src/block-tiles.json')
 const city=read('public/city/manifest.json')
-const existing=new Set([...coveredOutlines,...read('models/native.json').flatMap(m=>[...m.replaces,...m.coveredParts??[]]),
+// Only live swaps own an outline in the viewer. Evidence holds must stay
+// quarantined, including when a new district study covers the same land.
+const holds=read('models/held.json')
+const live=read('models/native.json').filter(m=>!(m.native in holds||m.generator in holds))
+const existing=new Set([...coveredOutlines,...live.flatMap(m=>[...m.replaces,...m.coveredParts??[]]),
   read('models/frontages/hilton.json').ref,...['centro','streets'].flatMap(k=>Object.keys(read('models/'+k+'.json').sites))])
 
 test('every quick block layer belongs to one mapped area and one streaming tile',()=>{
@@ -161,5 +165,19 @@ test('San Francisco includes small and uncounted footprints, with one owner per 
   }
   for(const k of ['w385055672','w342631478','w385055668','w146820919','w146820920']){
     assert(new Set(meshes[k].vertices.map(p=>p[2])).size>32,k+' lost the stack of projecting ledges')
+  }
+})
+
+test('El Dorado has three independent records and leaves earlier held media outside the release',()=>{
+  const old=read('models/native.json').find(m=>m.native==='models/casco/dorado.blend')
+  assert(old.native in holds&&old.generator in holds)
+  const sites=read('models/blocks/el-dorado.json').sites
+  const views=read('evidence/blocks/el-dorado.json').photos
+  assert.deepEqual(old.replaces.slice().sort(),['w1280672116','w1280672120','w152179816'])
+  for(const ref of old.replaces){
+    assert(!existing.has(ref))
+    assert.equal(sites[ref].observed.profile,'mall')
+    assert.equal(sites[ref].levels,ref==='w152179816'?2:3)
+    assert(views.filter(v=>v.appliesTo.includes(ref)).length>=3)
   }
 })
