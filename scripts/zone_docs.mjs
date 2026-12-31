@@ -138,6 +138,12 @@ for(const z of zones){
         '[Area]('+view('C4-rioeste')+') · [Banco Nacional]('+view('street-centro-banconalra')+') · [Parish gate]('+view('street-centro-santiagoapostol')+') · [Los Yoses]('+view('C4-losyoses')+') · [San Cristóbal]('+view('street-centro-sancristobal')+') · [Gaudiano]('+view('street-centro-gaudiano-detail')+') · [Poli Center]('+view('street-centro-policenter')+') · [Panaglass]('+view('street-centro-panaglass')+') · [Repuestos Mundiales]('+view('street-centro-repuestosra')+')','',
         '[Blender](../../../models/studies/rio-abajo-este.blend) · [GLB](../../../models/studies/rio-abajo-este.glb) · [34 Mapillary views](../../../evidence/blocks/rio-abajo-este.json) · [Credits](../../../credits/changes/rio-abajo-este.json)',''
       ]:[]),
+      ...(id==='C4'?[
+        '## Parque Lefevre and the Panamá Viejo approach','',
+        '671 new building records in the marked area. 193 previously mapped sites retain their existing geometry. 11 studies have editable Blender and GLB files.','',
+        '[Area]('+view('C4-lefevrenorte')+') · [Plaza España I]('+view('street-centro-espanauno-detail')+') · [Victoriano Lorenzo]('+view('street-centro-victorianoph')+') · [Iglesia Universal]('+view('street-centro-universal')+') · [Auto Centro]('+view('street-centro-autocentro')+') · [La Asunción]('+view('street-centro-asuncion-detail')+') · [Súper 99]('+view('street-centro-balboamercado')+') · [De Sedas]('+view('street-centro-desedas')+')','',
+        '[Blender](../../../models/studies/parque-lefevre.blend) · [GLB](../../../models/studies/parque-lefevre.glb) · [36 Mapillary views](../../../evidence/blocks/parque-lefevre.json) · [Credits](../../../credits/changes/parque-lefevre.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

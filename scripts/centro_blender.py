@@ -68,6 +68,10 @@ def surfaces(ref, row):
         h = number(tags.get("height"))
         top = h or round(3.2 * floors, 2)
         source = "height" if h else "levels"
+        if key == "w1433928614" and row["basis"] == "visual estimate":
+            if ref!="w1433928615" or h or floors:
+                raise ValueError("Check the measured Plaza España part")
+            top, source = row["height"], "visual estimate"
         if not h and row["basis"] == "height" and row["levels"] == floors:
             top, source = row["height"], "height"
         base = number(tags.get("min_height")) or round(3.2 * number(tags.get("building:min_level")), 2)

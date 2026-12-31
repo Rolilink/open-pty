@@ -173,6 +173,15 @@ def scan(source, area):
             if share >= .98 or (REVIEW.get(p) == ref and share > .85):
                 parts_here[p] = tag, shape, share
         n = max([levels(tags)] + [levels(tag) for tag, _, _ in parts_here.values()])
+        if ref == "w1433928615":
+            # Plaza España I. The only level tag belongs to the podium.
+            # The residential shaft and the parent carry no measured height.
+            require(not levels(tags) and n == 2
+                    and set(parts_here) == {"w1433928614", "w1433928616"}
+                    and not levels(parts_here["w1433928614"][0])
+                    and levels(parts_here["w1433928616"][0]) == 2,
+                    "Review the Plaza España shaft and base")
+            n = 0
         require(n == int(n), f"Check fractional level {ref}")
         require(ref in anchors, f"Missing city anchor {ref}")
         tile, h, basis, outline = anchors[ref]

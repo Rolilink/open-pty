@@ -19,6 +19,7 @@ const totals = {
   'victoriano-lorenzo': [1691, 3],
   'rio-abajo-oeste': [1510, 18],
   'rio-abajo-este': [1841, 17],
+  'parque-lefevre': [671, 193],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -171,4 +172,16 @@ test('San Miguelito has an open transfer deck and two through tracks',()=>{
       assert(right<axis-1.75 || left>axis+1.75,'a wall seals a Line 2 track')
   }
   assert(piers>=48,'underside support visibility')
+})
+
+test('Plaza España keeps the tagged podium below the untagged shaft',()=>{
+  const area='blocks/parque-lefevre', id='w1433928615'
+  const {sites}=read('models/'+area+'.json')
+  const {tile,levels,peak,basis}=sites[id]
+  assert.equal(levels,null)
+  assert.equal(peak,38.4)
+  assert.equal(basis,'visual estimate')
+  const {groups}=read('public/'+area+'/'+tile+'.json')[id]
+  assert(groups.some(([ref,h,how,,n])=>ref==='w1433928616'&&h===6.4&&how==='levels'&&n===2))
+  assert(groups.some(([ref,h,how,,n])=>ref==='w1433928614'&&h===38.4&&how==='visual estimate'&&n===null))
 })

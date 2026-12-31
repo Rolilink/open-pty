@@ -132,7 +132,7 @@ class Block(Builder):
         x, z, a, b, lo, hi = edge
         length = hypot(a-x, b-z)
         narrow = self.observed.get("stack") in ("rokas","terra","gold","green")
-        if length < (3.0 if narrow else 4.6) or top-lo < 3.5 or hi < top-.01:
+        if length < (3.0 if narrow else 4.6) or top-lo < (2.76 if self.ref=='w1433928611' else 3.5) or hi < top-.01:
             return False
         u, v = (a-x)/length, (b-z)/length
         margin = min(length*.16, .64 if floors else .88)
@@ -143,7 +143,9 @@ class Block(Builder):
             depth *= .81
         if self.observed:
             depth = min(1.88,span*.21) if narrow else min(1.6,span*.14)
-        if self.ref in ("w179141175","w476796714") and self.observed.get("shopping"):
+        if self.ref == "w1433928611":
+            depth = min(2.24,span*.235)
+        if self.ref in ("w179141175","w476796714","w1479366224") and self.observed.get("shopping"):
             depth = min(3.28,span*.235)
         # Inspect the entire recess against the top cell, including inner rings.
         while depth >= .21:
@@ -172,6 +174,10 @@ class Block(Builder):
         ground = min(soffit-.3, max(base, (hi/steps if steps else 3.1))) if lo == 0 else base
         if ground > base+.01:
             self.wall(*back, base, ground, 6)
+        if self.observed.get("stack") in ("espana", "victoriano"):
+            from north_lefevre import housing
+            housing(self,back,span,depth,base,soffit,ground,lo,hi)
+            return True
         if self.ref=="w1445096383" and top>9:
             # Los Yoses. The pale residential wings project beyond the
             # shaded plinth and repeat vertical window recesses in pairs.
