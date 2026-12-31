@@ -143,6 +143,8 @@ class Block(Builder):
             depth *= .81
         if self.observed:
             depth = min(1.88,span*.21) if narrow else min(1.6,span*.14)
+        if self.ref=="w179141175" and self.observed.get("shopping"):
+            depth = min(3.28,span*.235)
         # Inspect the entire recess against the top cell, including inner rings.
         while depth >= .21:
             left = (start[0]-v*depth, start[1]+u*depth)
@@ -173,6 +175,26 @@ class Block(Builder):
         if self.observed.get("stack"):
             from north_towers import relief
             relief(self, back, span, depth, base, ground, soffit, hi, steps)
+            return True
+        if self.observed.get("shopping"):
+            self.wall(*back,ground,soffit,7)
+            # Keep the covered circulation behind the long rail. The
+            # widths vary with the visible piece of each roof cell.
+            count=max(1,round(span/4.9))
+            lintel=min(soffit-.2,ground+.5)
+            if self.ref=="w179141175" and not lo:
+                lintel=min(soffit-.18,max(4.12,ground+.76))
+                self.trim(back,0,span,base,base+.14,depth*.99,7,False)
+                self.trim(back,0,span,lintel-.43,lintel-.19,depth*.98,5,False)
+            self.trim(back,0,span,lintel-.18,lintel,depth*.99,2,False)
+            for i in range(1,count):
+                x=i*span/count
+                self.trim(back,x-.11,x+.11,base,lintel-.18,depth*.91,2)
+            for h in (.44,.92):
+                if base+h+.08<lintel-.2:
+                    self.trim(back,0,span,base+h,base+h+.065,depth*.96,7,False)
+            if soffit>lintel+.9:
+                self.trim(back,0,span,soffit-.32,soffit,depth*.93,5,False)
             return True
         if self.observed.get("school"):
             # Broad cream aprons between the classroom windows. The
@@ -315,7 +337,7 @@ class Block(Builder):
                 frontage(self, polys[0], h, floors, tags)
                 self.groups.append([key, h, basis, base, floors, len(self.faces)])
                 continue
-            if style in ("tower", "mall") and not self.observed.get("stack"):
+            if style in ("tower", "mall") and not (self.observed.get("stack") or self.observed.get("shopping")):
                 if key != self.ref or method != "outline" or len(polys) != 1 or base:
                     raise ValueError((self.ref, "review part ownership"))
                 if style == "tower":
