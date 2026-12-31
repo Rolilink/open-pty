@@ -78,6 +78,12 @@ for(const z of zones){
         'See the [convention centre]('+view('C2-atlapa-salon')+'), [ochre gallery]('+view('street-centro-atlapa-costado')+') and [high hall]('+view('street-centro-atlapa-salon-detail')+'). Compare [both parking canopies]('+view('street-centro-atlapa-control')+') and [the toll roof]('+view('C2-atlapa-peaje')+') from above and [between the islands]('+view('street-centro-atlapa-peaje-detail')+').','',
         '[Editable study](../../../models/studies/atlapahall.blend) · [Portable GLB](../../../models/studies/atlapahall.glb) · [14 photo references](../../../evidence/studies/atlapahall.json) · [Hall credit](https://rolilink.github.io/open-pty/contributors/#district/w72925454) · [Interchange](../C4/README.md#enlace-de-atlapa)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Curundú and western Ancón','',
+        '685 new building records in the marked area. 7 previously mapped sites retain their existing geometry. 9 studies have editable Blender and GLB files.','',
+        '[Curundú from above]('+view('C3-curundu')+') · [La Locería]('+view('street-centro-loceria-detail')+') · [Mercado de Calzados]('+view('street-centro-calzados')+') · [School gallery]('+view('street-centro-aulas-ancon')+') · [Loading bays]('+view('street-centro-curundu-sur')+') · [Fuel canopy]('+view('street-centro-curundu-surtidor')+')','',
+        '[Blender](../../../models/studies/curundu-ancon.blend) · [GLB](../../../models/studies/curundu-ancon.glb) · [21 Mapillary views](../../../evidence/blocks/curundu-ancon.json) · [Credits](../../../credits/changes/curundu-ancon.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

@@ -1598,3 +1598,9 @@ The [photo register](models/skyline/paseomar.sources.json) includes 25 Mapillary
 The [tower register](models/studies/paseotorres.sources.json) links both building outlines and their six parts to OpenStreetMap contributors, ODbL 1.0, Geofabrik Panama extract of 26 December 2026. Matisse retains 240 m and 55 levels. Regalia retains 215 m and 50 levels. Its 45-level wing uses the same estimated floor interval as the taller volume.
 
 The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Mapillary views with creator, date, hash, license and observations for each image. The imagery is CC BY-SA 4.0. The models use the views as references. No camera textures or sign graphics are embedded. Balcony depths, podium openings, hidden surfaces, roof equipment and planting are inferred.
+
+## Curundú and western Ancón
+
+[Building register](models/blocks/curundu-ancon.json) · [Study sources](models/studies/curundu-ancon.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[21 Mapillary views](evidence/blocks/curundu-ancon.json) by kaart5, kaart_1, kaart_2, kaart_4, stephanieev, youthmappersup (2018-01, 2021-06, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Mapillary views on the approaches to La Locería, Curundú and the Ancón school frontage show painted masonry, metalwork, shutters, corrugated sheds, open service canopies and sheltered galleries. These patterns guide estimates. The references do not establish present occupancy or hidden walls. The register links each image with its observations. No photos or sign artwork are bundled.
