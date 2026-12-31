@@ -1582,3 +1582,7 @@ Thirty Mapillary images by kaartcam, kaart_2 and kaart5 from 2015 and 2024 and [
 The [interchange plan](models/skyline/atlapa.plan.json) uses the 26 December 2026 Geofabrik Panama extract. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. It keeps the road bends, the seven grass polygons and neighboring outlines used to check alignment. Grade uses the processed Copernicus terrain credited above.
 
 The [reference register](models/skyline/atlapa.sources.json) links 30 Mapillary views from 2024 and 2026 by kaart_1, kaart_2, kaart5 and Factoz, all [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They inform the original deck details, screen openings, supports and surface colors. The panels are blank. Each record identifies its author, date, link, license and digest.
+
+## Atlapa buildings
+
+[Source records for the Blender study](models/studies/atlapahall.sources.json) cover four buildings and one hall part from the 26 December 2026 Geofabrik extract, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [14 Mapillary panoramas](evidence/studies/atlapahall.json) by kaart_2, kaart5 and kaart_3 dated 5–8 January 2024 are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The register pairs photo IDs, authors, dates, observations and sites. Selected panoramas were also examined as rectilinear projections. The project stores links and credits. All dimensions inferred from photos and local grades are estimates.

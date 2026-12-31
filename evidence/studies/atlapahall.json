@@ -1,0 +1,474 @@
+{
+  "context": "Atlapa and the coastal toll plaza. January 2024 Mapillary reference views and the pinned December 2026 OSM inventory. Keep the long toll vault separate from the two low parking roofs.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w72925454": {
+      "owner": "blocks/francisco",
+      "profile": "landmark",
+      "version": 10,
+      "color": "#f2eee6",
+      "accent": "#ca7850",
+      "glass": "#324452",
+      "view": [
+        2247.55,
+        -2087.53
+      ],
+      "reason": "Two tagged gallery levels and four at the white hall. Rectilinear south views show a tall blank upper mass above the ochre gallery and square arcade openings. The estimated 12.8 m and 30 m rooflines use visible bay and facade ratios. Heights are approximate. Window spacing, fittings and finishes are illustrative.",
+      "visualPeak": 30
+    },
+    "w254084122": {
+      "owner": "blocks/francisco",
+      "profile": "landmark",
+      "version": 5,
+      "estimate": 9.6,
+      "color": "#f2eee6",
+      "accent": "#215b90",
+      "glass": "#324452",
+      "view": [
+        2227.79,
+        -1864.36
+      ],
+      "reason": "High curved truss roof with open lanes, dark columns, blue booths and striped islands. The estimated 9.6 m profile and lane divisions follow the photos and grade difference. Empty signs preserve the geometry without displaying live instructions or advertising."
+    },
+    "w1585020223": {
+      "owner": "blocks/francisco",
+      "profile": "landmark",
+      "version": 1,
+      "color": "#f2eee6",
+      "accent": "#215b90",
+      "glass": "#324452",
+      "view": [
+        2247.55,
+        -2087.53
+      ],
+      "reason": "Long light metal roof with a thin return above blue booths. Open between posts. Preserve the mapped 4 m height and angled footprint. Booth placement and bay count are estimates."
+    },
+    "w1585020224": {
+      "owner": "blocks/francisco",
+      "profile": "landmark",
+      "version": 1,
+      "color": "#f2eee6",
+      "accent": "#215b90",
+      "glass": "#324452",
+      "view": [
+        2222.98,
+        -2071.36
+      ],
+      "reason": "Separate short canopy by the long parking roof. The blue kiosk is offset under a white fascia. The 4 m roof height is tagged. The booth, posts, spacing and finishes are estimates."
+    }
+  },
+  "photos": [
+    {
+      "captureId": "370375898947609",
+      "url": "https://www.mapillary.com/app/?pKey=370375898947609",
+      "title": "Mapillary 370375898947609",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704537287000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "94123e4eeab1b85996a703405ee0d288acae0a693a851e9ad76260fbb585bf27",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 370375898947609 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2252.61,
+        -2284.21,
+        58.1
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454"
+      ],
+      "observations": "The tall white volume is set back from the rear edge. Trees partly obscure a low rectangular service band.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1517294122155272",
+      "url": "https://www.mapillary.com/app/?pKey=1517294122155272",
+      "title": "Mapillary 1517294122155272",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704704315000,
+      "date": "2024-01-08",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "be0a98960a09730456f0ca3a9fbbcc8e890842064ee3fe7f5a3c0023de0c44e3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1517294122155272 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2385.2,
+        -2231.02,
+        171.5
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454"
+      ],
+      "observations": "A long low arcade and alternating dark openings wrap the east wall of the white hall.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1131937057849788",
+      "url": "https://www.mapillary.com/app/?pKey=1131937057849788",
+      "title": "Mapillary 1131937057849788",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704534586000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a7f217b70ec63100df9a7bc038f938edbf1d54aecf76c8c51cf1a78ec13a1593",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1131937057849788 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        2338.93,
+        -2152,
+        234.2
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454",
+        "w1585020223"
+      ],
+      "observations": "An open lower arcade is separated from the upper shaded windows by a broad white band. On the opposite side a low canopy extends along the parking lanes.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "728661435679882",
+      "url": "https://www.mapillary.com/app/?pKey=728661435679882",
+      "title": "Mapillary 728661435679882",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704722324000,
+      "date": "2024-01-08",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "006a3f45781d7fba62ecbd0b4bea7fe1a4e4ef432063008e95f25c9312b8e9be",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 728661435679882 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2372.07,
+        -2116.24,
+        209.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454"
+      ],
+      "observations": "From the lower road the large white volume sits over an open colonnade. Its returns on either side of the corner are sloped.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "340062335670612",
+      "url": "https://www.mapillary.com/app/?pKey=340062335670612",
+      "title": "Mapillary 340062335670612",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704534594000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4dfcbfd6111f1efe14317d6428c2bd14a3e5c84ca6dae018fcc3409cfcb35d66",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 340062335670612 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2247.55,
+        -2087.53,
+        236.1
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454",
+        "w1585020223"
+      ],
+      "observations": "Square columns frame a dark lower gallery. Ochre panels, a slanted white divider and tilted fins are visible on the upper band. A light canopy spans low blue parking booths across the road.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "409555511606180",
+      "url": "https://www.mapillary.com/app/?pKey=409555511606180",
+      "title": "Mapillary 409555511606180",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704534592000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "917a2f453ff05f2651cbcea671174f1711e9707478381ab1e543d1b551fef92e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 409555511606180 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2272.07,
+        -2104.13,
+        235.7
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454",
+        "w1585020223"
+      ],
+      "observations": "The tall hall sits over dark recesses and the adjoining ochre strip. The car park roof has a deep white edge and blue stations.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "306002255783290",
+      "url": "https://www.mapillary.com/app/?pKey=306002255783290",
+      "title": "Mapillary 306002255783290",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704534596000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "1b7a072c8bfb8f831a6fe2ed966fb3b692d86a7b9320cc81a590b71e696b7496",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 306002255783290 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2223.22,
+        -2071.31,
+        239.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454",
+        "w1585020223",
+        "w1585020224"
+      ],
+      "observations": "The long orange wall rises behind an open arcade. Across the road a gap separates the long gate canopy from the small roof and blue booth.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "2091707321167874",
+      "url": "https://www.mapillary.com/app/?pKey=2091707321167874",
+      "title": "Mapillary 2091707321167874",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704534598000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "133d350a7900d6a73dbd8a138b67cb67faaa644127f933386b4293c62ecb0144",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2091707321167874 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2197.02,
+        -2056.04,
+        244.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454",
+        "w1585020224"
+      ],
+      "observations": "A white surround encloses a warm orange panel over closely spaced dark openings. A short freestanding canopy is visible by the parking entry at the edge of the panorama.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "332078989662812",
+      "url": "https://www.mapillary.com/app/?pKey=332078989662812",
+      "title": "Mapillary 332078989662812",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704534600000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "18d1ee485d2c433b107910b4453d35c69d7523e947c8cf02db97729b5f4bd3ea",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 332078989662812 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        2170.45,
+        -2043.65,
+        247
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w72925454"
+      ],
+      "observations": "White walls and an orange recessed strip overlook a palm-lined lawn. The raised white volume is toward the east end.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "1472043483409192",
+      "url": "https://www.mapillary.com/app/?pKey=1472043483409192",
+      "title": "Mapillary 1472043483409192",
+      "creator": "kaart_3",
+      "profile": "https://www.mapillary.com/app/user/kaart_3",
+      "capturedAt": 1704473213000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e0c109797d29574f97d81d0134fb10b7551733fb4d1fcd5cb8b15ac9c6e5c36c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1472043483409192 by kaart_3, CC BY-SA 4.0",
+      "camera": [
+        2241.69,
+        -1938.05,
+        226.4
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w254084122"
+      ],
+      "observations": "A single broad toll roof stands beside the coast. The road surface and islands extend past the ends.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "360125946844717",
+      "url": "https://www.mapillary.com/app/?pKey=360125946844717",
+      "title": "Mapillary 360125946844717",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704635426000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "bcb36d6c86bce810c7ce5444bf16510930857aac9caf12d03c9d1ec00737687c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 360125946844717 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2249.77,
+        -1883.96,
+        46.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w254084122"
+      ],
+      "observations": "The underside is framed by diagonal trusses and a shallow arch. Yellow and dark diagonal bands run along concrete lane islands.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "347040114919463",
+      "url": "https://www.mapillary.com/app/?pKey=347040114919463",
+      "title": "Mapillary 347040114919463",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704635416000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "0abdbce6773c16a8f5aa1f8bfdd0cb115ee18b6179498c4b95816d09f5c68609",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 347040114919463 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2203.17,
+        -1841.58,
+        48
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w254084122"
+      ],
+      "observations": "The structure reads as a long, slender canopy across the carriageways with open gaps below.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "403230939047018",
+      "url": "https://www.mapillary.com/app/?pKey=403230939047018",
+      "title": "Mapillary 403230939047018",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704635422000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a2841c31e0b530e5858be3092edcd4e6110281ab9a5b2a85c9ca5f0dfa6deb4a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 403230939047018 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2227.79,
+        -1864.36,
+        49.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w254084122"
+      ],
+      "observations": "Blue booths, tapered striped islands, open through lanes, suspended boards and trusswork below the high roof are visible from the approach.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    },
+    {
+      "captureId": "896360025493797",
+      "url": "https://www.mapillary.com/app/?pKey=896360025493797",
+      "title": "Mapillary 896360025493797",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704491221000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "382041c6d8ac705c2d31c8edac3a110d03fc672965f8963357842bca17f3f9a7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 896360025493797 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2198.2,
+        -1897.49,
+        226.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "w254084122"
+      ],
+      "observations": "Under the canopy, the roof is ribbed, cross-braced and arched. The blue booths have dark wraparound glazing and black trim.",
+      "modifications": "Observed key details. No photograph, text or sign artwork is embedded.",
+      "shareAlike": "Retain the photographer credit. License adaptations of the photo under CC BY-SA 4.0."
+    }
+  ]
+}

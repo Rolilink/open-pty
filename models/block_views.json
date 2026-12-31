@@ -551,5 +551,29 @@
     "name": "Parque Omar · pista cubierta",
     "above": "C2-omar-pista",
     "owner": "blocks/francisco"
+  },
+  "w72925454": {
+    "area": "atlapahall",
+    "name": "Centro de Convenciones Atlapa",
+    "above": "C2-atlapa-salon",
+    "owner": "blocks/francisco"
+  },
+  "w254084122": {
+    "area": "atlapahall",
+    "name": "Peaje de Atlapa",
+    "above": "C2-atlapa-peaje",
+    "owner": "blocks/francisco"
+  },
+  "w1585020223": {
+    "area": "atlapahall",
+    "name": "Atlapa · estacionamiento",
+    "above": "C2-atlapa-estacionamiento",
+    "owner": "blocks/francisco"
+  },
+  "w1585020224": {
+    "area": "atlapahall",
+    "name": "Atlapa · control de acceso",
+    "above": "C2-atlapa-control",
+    "owner": "blocks/francisco"
   }
 }
