@@ -2,7 +2,9 @@
 
 Puedes ayudar aunque nunca hayas programado ni abierto Blender. Un agente es un asistente que, con tu permiso, puede trabajar en una carpeta de tu computadora. Tú eliges el lugar y revisas el resultado. El video usa una computadora Mac como ejemplo. También hay indicaciones para Linux y Windows con WSL.
 
-[Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
+**[Ver el video en español](https://github.com/user-attachments/assets/84f88de3-4ff3-446b-8ec7-52cc04676dbd)** · [Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
+
+El video dura 3 min 59 s. Ve a **1:11** para Blender, **1:34** para Mapillary, **2:06** para guardar la clave y **3:18** para enviar la propuesta.
 
 ## 1. Elige un lugar pequeño
 
