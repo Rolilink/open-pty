@@ -63,6 +63,9 @@ class Block(Builder):
                 self.palette[slot] = int(self.observed[k][1:], 16)
 
         self.palette.append(self.palette[0])  # Solid body, free of the context shader.
+        if row.get("neighborhood")=="condado-sur":
+            from north_towers import fallback
+            fallback(self)
 
     def pitch(self, poly, shape, eave, peak):
         for section, rise in ridge(poly, shape, peak-eave, eastern=self.precise_ridge):
@@ -87,6 +90,10 @@ class Block(Builder):
                             self.face(2, [*pts, (*b, eave)])
 
     def roof_profile(self, polys, shape, h, standalone, tags):
+        family=self.observed.get("stack")
+        if family in ("rokas", "gold", "condado") and h>=25:
+            from north_towers import crown
+            return crown(self,polys,h,family)
         if standalone and len(polys) == 1 and h >= 5:
             poly = polys[0]
             if shape in ("gabled", "hipped", "pyramidal") and poly.area > 28:
@@ -124,7 +131,8 @@ class Block(Builder):
         """Carve the facade inward, so balconies never bridge two neighboring footprints."""
         x, z, a, b, lo, hi = edge
         length = hypot(a-x, b-z)
-        if length < 4.6 or top-lo < 3.5 or hi < top-.01:
+        narrow = self.observed.get("stack") in ("rokas","terra","gold","green")
+        if length < (3.0 if narrow else 4.6) or top-lo < 3.5 or hi < top-.01:
             return False
         u, v = (a-x)/length, (b-z)/length
         margin = min(length*.16, .64 if floors else .88)
@@ -134,7 +142,7 @@ class Block(Builder):
         if self.business:
             depth *= .81
         if self.observed:
-            depth = min(1.6, span*.14)
+            depth = min(1.88,span*.21) if narrow else min(1.6,span*.14)
         # Inspect the entire recess against the top cell, including inner rings.
         while depth >= .21:
             left = (start[0]-v*depth, start[1]+u*depth)
@@ -162,6 +170,10 @@ class Block(Builder):
         ground = min(soffit-.3, max(base, (hi/steps if steps else 3.1))) if lo == 0 else base
         if ground > base+.01:
             self.wall(*back, base, ground, 6)
+        if self.observed.get("stack"):
+            from north_towers import relief
+            relief(self, back, span, depth, base, ground, soffit, hi, steps)
+            return True
         if self.observed.get("school"):
             # Broad cream aprons between the classroom windows. The
             # upper dark fascia returns at the corner under the eave.
@@ -303,7 +315,7 @@ class Block(Builder):
                 frontage(self, polys[0], h, floors, tags)
                 self.groups.append([key, h, basis, base, floors, len(self.faces)])
                 continue
-            if style in ("tower", "mall"):
+            if style in ("tower", "mall") and not self.observed.get("stack"):
                 if key != self.ref or method != "outline" or len(polys) != 1 or base:
                     raise ValueError((self.ref, "review part ownership"))
                 if style == "tower":
@@ -367,13 +379,15 @@ class Block(Builder):
                 return (1+aspect)*min(length, 34)**.65 / (7+distance)
 
             limit = 3 if self.observed or h > 20 else 2 if floors or h >= 10 else 1
-            if self.kind in ("bridge", "ruins", "construction", "church", "synagogue") and style != "hall":
+            if self.observed.get("stack"):
+                limit = 22 if self.observed["stack"] in ("rokas","gold","green","terra") else 8
+            elif self.kind in ("bridge", "ruins", "construction", "church", "synagogue") and style != "hall":
                 limit = 0
             for wall in sorted(walls, key=score, reverse=True):
                 x, z, a, b, lo, hi = wall
                 if len(occupied) < limit and self.bay(wall, shell, top, floors, occupied):
                     continue
-                self.wall(x, z, a, b, lo, min(hi, top), 7 if self.kind in ("ruins", "bridge") else 0)
+                self.wall(x, z, a, b, lo, min(hi, top), 7 if self.kind in ("ruins", "bridge") or self.observed.get("stack") else 0)
             self.groups.append([key, h, basis, base, floors, len(self.faces)])
         if not self.faces:
             raise ValueError(self.ref)

@@ -108,6 +108,12 @@ for(const z of zones){
         '[North Betania]('+view('C3-betanianorte')+') · [Universities]('+view('C3-universidad')+') · [Padua]('+view('street-centro-padua')+') · [Santa María]('+view('street-centro-santamariaiglesia')+') · [Distribuidora David]('+view('street-centro-david')+') · [Edificio E]('+view('street-centro-edificioe-detail')+') · [El Buen Pastor]('+view('street-centro-buenpastor')+')','',
         '[Blender](../../../models/studies/betania-norte.blend) · [GLB](../../../models/studies/betania-norte.glb) · [15 Mapillary views](../../../evidence/blocks/betania-norte.json) · [Credits](../../../credits/changes/betania-norte.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Condado del Rey and the university edge','',
+        '76 new building records in the marked area. 2 previously mapped sites retain their existing geometry. 20 studies have editable Blender and GLB files.','',
+        '[Area]('+view('C3-condadosur')+') · [Torres 100 and 200]('+view('street-centro-torrescien')+') · [Condado Business Center]('+view('street-centro-cbc')+') · [Terrazas]('+view('street-centro-terrazasrey')+') · [Rokas]('+view('street-centro-rokasdos')+') · [Green Park]('+view('street-centro-greenpark')+') · [Mi Condado]('+view('street-centro-micondado')+') · [Florencia]('+view('street-centro-florencia')+')','',
+        '[Blender](../../../models/studies/condado-sur.blend) · [GLB](../../../models/studies/condado-sur.glb) · [33 Mapillary views](../../../evidence/blocks/condado-sur.json) · [Credits](../../../credits/changes/condado-sur.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

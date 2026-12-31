@@ -14,6 +14,7 @@ const totals = {
   'el-dorado': [2099, 43],
   'betania-centro': [1851, 11],
   'betania-norte': [2191, 27],
+  'condado-sur': [76, 2],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -58,7 +59,7 @@ for (const [area,[added,prior]] of Object.entries(totals)) {
       assert(photos.some(p=>p.appliesTo.includes(ref)),ref)
       // Projecting trims must include undersides. A recolored vertical
       // facade alone does not qualify as an individual frontage.
-      if(meta.front) {
+      if(meta.front || meta.stack) {
         const undersides=mesh.faces.filter(([m,...verts])=>
           m===4 && verts.every(i=>mesh.vertices[i][2]===mesh.vertices[verts[0]][2]))
         assert(undersides.length>0,ref+' relief')
@@ -86,6 +87,27 @@ test('Blender fits western El Dorado to the released terrain, without a held pad
     const toe=m.ground+Math.min(...m.vertices.map(v=>v[2]))/100
     assert(Math.abs(toe-low)<.011,id+' foundation misses terrain')
   }
+})
+
+test('Condado keeps its paired shafts, vented deck and stacked relief',()=>{
+  const area='blocks/condado-sur'
+  const ledger=read('models/'+area+'.json')
+  const pair='w603496753'
+  const mesh=read('public/'+area+'/'+ledger.sites[pair].tile+'.json')[pair]
+  for (const ref of ['w603496753','w1309925008','w1309925010','w603496757']) {
+    const block=read('public/'+area+'/'+ledger.sites[ref].tile+'.json')[ref]
+    assert(!block.groups.some(g=>g[0]===ref),'thin seam extruded to parent height in '+ref)
+  }
+  assert.deepEqual(mesh.groups.map(g=>g[4]).sort((a,b)=>a-b),[5,34,34])
+  const tops=new Set()
+  for(const [slot,...ids] of mesh.faces) {
+    const h=mesh.vertices[ids[0]][2]
+    if(slot===4 && h>1600 && ids.every(i=>mesh.vertices[i][2]===h))tops.add(h)
+  }
+  assert(tops.size>=29,'the shafts need real slab returns above the podium')
+  assert(mesh.faces.some(([m])=>m===5),'ochre fins')
+  assert(mesh.faces.some(([m])=>m===6),'parking openings')
+  assert(mesh.faces.some(([m])=>m===3),'glazing')
 })
 
 test('San Antonio de Padua faces the eastern entrance in a single-sided viewer',()=>{
