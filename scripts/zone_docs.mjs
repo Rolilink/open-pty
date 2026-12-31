@@ -102,6 +102,12 @@ for(const z of zones){
         '[Central Betania]('+view('C3-betaniacentro')+') · [El Ingenio]('+view('C3-ingenio')+') · [Camino Real]('+view('street-centro-caminoreal')+') · [Carrollwood]('+view('street-centro-carrollwood')+') · [Winifel]('+view('street-centro-winifel')+') · [Vistaclub]('+view('street-centro-vistaclub')+') · [Redención]('+view('street-centro-redencion')+')','',
         '[Blender](../../../models/studies/betania-centro.blend) · [GLB](../../../models/studies/betania-centro.glb) · [24 Mapillary views](../../../evidence/blocks/betania-centro.json) · [Credits](../../../credits/changes/betania-centro.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Northern Betania','',
+        '2,191 new building records in the marked area. 27 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files.','',
+        '[North Betania]('+view('C3-betanianorte')+') · [Universities]('+view('C3-universidad')+') · [Padua]('+view('street-centro-padua')+') · [Santa María]('+view('street-centro-santamariaiglesia')+') · [Distribuidora David]('+view('street-centro-david')+') · [Edificio E]('+view('street-centro-edificioe-detail')+') · [El Buen Pastor]('+view('street-centro-buenpastor')+')','',
+        '[Blender](../../../models/studies/betania-norte.blend) · [GLB](../../../models/studies/betania-norte.glb) · [15 Mapillary views](../../../evidence/blocks/betania-norte.json) · [Credits](../../../credits/changes/betania-norte.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

@@ -1622,3 +1622,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/betania-centro.json) · [Study sources](models/studies/betania-centro.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [24 Mapillary views](evidence/blocks/betania-centro.json) by gondola, kaart5, kaart_1, kaart_2, kaartcam (2015-11, 2021-01, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Central Betania has pale mid-rise apartment blocks with inset galleries, low multi-bay businesses and narrow residential drives. The camera positions vary between local streets and arterials. Glazing, fencing, occupied units and rear elevations are approximate. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Northern Betania
+
+[Building register](models/blocks/betania-norte.json) · [Study sources](models/studies/betania-norte.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[15 Mapillary views](evidence/blocks/betania-norte.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The western residential streets combine low garden walls, deep garages, cream render and warm roof edges. The main road has large glazed showrooms and shaded loading aprons. Church studies use the visible forms in older images. Roof spans and changes since capture remain uncertain. The register links each image with its observations. No photos or sign artwork are bundled.

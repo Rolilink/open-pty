@@ -317,3 +317,11 @@ The earlier El Dorado study is on hold. The Node authoring list included its ter
 1,851 new building records in the marked area. 11 previously mapped sites retain their existing geometry. 12 studies have editable Blender and GLB files. Camino Real has a recessed balcony stack. The rounded parapets at Winifel and the dark bays at Vistaclub break up the residential blocks. Heights without measurements, wall returns, colors and bay spacing are estimates.
 
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/betania-centro.blend) · [GLB](models/studies/betania-centro.glb) · [24 Mapillary views](evidence/blocks/betania-centro.json) · [Credits](credits/changes/betania-centro.json)
+
+## Northern Betania
+
+2,191 new building records in the marked area. 27 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files. A double arch and a yellow canopy mark San Antonio de Padua. Santa María has a square bell tower above a shaded porch. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/betania-norte.blend) · [GLB](models/studies/betania-norte.glb) · [15 Mapillary views](evidence/blocks/betania-norte.json) · [Credits](credits/changes/betania-norte.json)
+
+The church references date to November 2015. Both church heights are estimates. The other selected captures date to January 2024.

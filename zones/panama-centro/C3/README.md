@@ -40,6 +40,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/betania-centro.blend) · [GLB](../../../models/studies/betania-centro.glb) · [24 Mapillary views](../../../evidence/blocks/betania-centro.json) · [Credits](../../../credits/changes/betania-centro.json)
 
+## Northern Betania
+
+2,191 new building records in the marked area. 27 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files.
+
+[North Betania](https://rolilink.github.io/open-pty/map/#C3-betanianorte) · [Universities](https://rolilink.github.io/open-pty/map/#C3-universidad) · [Padua](https://rolilink.github.io/open-pty/map/#street-centro-padua) · [Santa María](https://rolilink.github.io/open-pty/map/#street-centro-santamariaiglesia) · [Distribuidora David](https://rolilink.github.io/open-pty/map/#street-centro-david) · [Edificio E](https://rolilink.github.io/open-pty/map/#street-centro-edificioe-detail) · [El Buen Pastor](https://rolilink.github.io/open-pty/map/#street-centro-buenpastor)
+
+[Blender](../../../models/studies/betania-norte.blend) · [GLB](../../../models/studies/betania-norte.glb) · [15 Mapillary views](../../../evidence/blocks/betania-norte.json) · [Credits](../../../credits/changes/betania-norte.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

@@ -13,6 +13,7 @@ const totals = {
   'betania-sur': [2575, 66],
   'el-dorado': [2099, 43],
   'betania-centro': [1851, 11],
+  'betania-norte': [2191, 27],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -85,4 +86,22 @@ test('Blender fits western El Dorado to the released terrain, without a held pad
     const toe=m.ground+Math.min(...m.vertices.map(v=>v[2]))/100
     assert(Math.abs(toe-low)<.011,id+' foundation misses terrain')
   }
+})
+
+test('San Antonio de Padua faces the eastern entrance in a single-sided viewer',()=>{
+  const area='blocks/betania-norte',id='w386206416'
+  const {tile}=read('models/'+area+'.json').sites[id]
+  const {vertices,faces}=read('public/'+area+'/'+tile+'.json')[id]
+  // Three.js vertex order is east, up, south. Test the upper end screen
+  // without relying on double-sided materials to hide a reversed winding.
+  let areaX=0
+  for (const [slot,i,...others] of faces) {
+    if(slot!==6 || vertices[i][2]<334)continue
+    const a=vertices[i]
+    for(let j=1;j<others.length;j++) {
+      const b=vertices[others[j-1]],c=vertices[others[j]]
+      areaX+=((b[2]-a[2])*(c[1]-a[1])-(b[1]-a[1])*(c[2]-a[2]))/20000
+    }
+  }
+  assert(areaX>60,'vault end must be opaque from the street')
 })

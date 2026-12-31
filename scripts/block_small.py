@@ -347,7 +347,16 @@ INGENIO = dict(homes=(0xe2cfb0,0xebe1c9,0xe1ddd4,0xf2eddf,0xbecece,0xd1d0bf),
                profiles=("hipped","flat","hipped","gabled","gabled","hipped"))
 
 
+NORTE = dict(homes=(0xeee1bf,0xf1e4d3,0xede0b2,0xcecbd0,0xdbcabc,0xe8ece3),
+             shops=(0xdbded8,0xe9dfd0,0x969e9c,0xd6cbc5,0xaf8068,0xd2d5d1),
+             roofs=(0x7a5044,0xa66050,0x86564e,0x978f79,0xaeb2b0,0xb6a49a),
+             trim=(0x55606b,0xac7551,0xb89e67,0x794f43,0x4a6b65,0x917e6c),
+             profiles=("hipped","hipped","gabled","gabled","flat","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="betania-norte":
+        return NORTE
     if row.get("neighborhood")=="betania-centro":
         return INGENIO
     if row.get("neighborhood")=="el-dorado":

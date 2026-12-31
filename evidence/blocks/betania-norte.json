@@ -1,0 +1,567 @@
+{
+  "context": "The western residential streets combine low garden walls, deep garages, cream render and warm roof edges. The main road has large glazed showrooms and shaded loading aprons. Church studies use the visible forms in older images. Roof spans and changes since capture remain uncertain.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w386206416": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        84.22,
+        -5739.79
+      ],
+      "version": 4,
+      "reason": "The high white double arch frames a dark inset end and a lower yellow canopy. The 14 m type height and vault profile are estimates.",
+      "front": "vault",
+      "color": "#ede8d9",
+      "accent": "#d19b48",
+      "glass": "#495860"
+    },
+    "w1283831017": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        -751.88,
+        -5496.51
+      ],
+      "version": 1,
+      "reason": "A plain light church has a shaded front gallery, broad steps and a taller side feature. The tower height is a visual estimate.",
+      "bays": 4,
+      "depth": 1.5,
+      "estimate": 12.5,
+      "bell": true,
+      "front": "arcade",
+      "color": "#e8e4d9",
+      "accent": "#925940",
+      "glass": "#4e5964"
+    },
+    "w386244003": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        282.48,
+        -5232.33
+      ],
+      "version": 2,
+      "reason": "A long light fascia spans the vehicle display edge. Single-height glazing and piers keep the forecourt visually open.",
+      "bays": 8,
+      "depth": 3.86,
+      "pier": 0.14,
+      "frontAt": [
+        [
+          232.3,
+          -5261.7
+        ],
+        [
+          269.1,
+          -5283.8
+        ]
+      ],
+      "front": "showroom",
+      "color": "#e7e7df",
+      "accent": "#d4d0c6",
+      "glass": "#60757e"
+    },
+    "w386244005": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        203.48,
+        -5112.29
+      ],
+      "version": 3,
+      "reason": "The school has a light outer frame and a dark roof band. Retain the levels of each mapped school part.",
+      "school": true,
+      "color": "#dedcd0",
+      "accent": "#535b62",
+      "glass": "#495764"
+    },
+    "r17480908": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        -174.83,
+        -6460.92
+      ],
+      "version": 1,
+      "reason": "The white campus wing has dark window bands, a recessed entrance and a slim projecting lip. The three levels follow OSM.",
+      "bays": 11,
+      "depth": 0.93,
+      "clerestory": true,
+      "front": "band",
+      "color": "#f0eee8",
+      "accent": "#9aa0a1",
+      "glass": "#435565"
+    },
+    "w1492960449": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        168.45,
+        -6685.37
+      ],
+      "version": 2,
+      "reason": "The supermarket edge includes exposed canopy strips. Use the three mapped parts and retain their independent roof levels.",
+      "shelters": [
+        "w1492960450",
+        "w1492960451"
+      ],
+      "color": "#e4e4d6",
+      "accent": "#4b6d59",
+      "glass": "#40505a"
+    },
+    "w1292642830": {
+      "profile": "landmark",
+      "region": "betania-norte",
+      "view": [
+        -644.59,
+        -5087.87
+      ],
+      "version": 1,
+      "reason": "A two-storey residence with a shaded carport under a light projecting slab. Details are approximate at this scale.",
+      "bays": 3,
+      "depth": 2.21,
+      "doublePost": true,
+      "front": "porch",
+      "color": "#e4d5af",
+      "accent": "#b58f5d",
+      "glass": "#495b68"
+    },
+    "w1292659750": {
+      "profile": "small",
+      "region": "betania-norte",
+      "view": [
+        -617.48,
+        -5061.29
+      ],
+      "version": 1,
+      "reason": "Residential context only. A high wall, hedges and mature trees limit visibility of individual houses."
+    },
+    "w1312466308": {
+      "profile": "small",
+      "region": "betania-norte",
+      "view": [
+        956.27,
+        -5990.66
+      ],
+      "version": 1,
+      "reason": "A roadside material sample for the warehouse edge. Building occupancy and details of the entry are not inferred."
+    },
+    "w500766032": {
+      "profile": "small",
+      "region": "betania-norte",
+      "view": [
+        863.83,
+        -5939.54
+      ],
+      "version": 6,
+      "reason": "The elevated roadway and grassy planting strip screen the commercial frontage. Use as context only."
+    }
+  },
+  "photos": [
+    {
+      "captureId": "490921025388687",
+      "url": "https://www.mapillary.com/app/?pKey=490921025388687",
+      "title": "Mapillary 490921025388687",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447528796000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "83b585482b29936accf1abc902935230ee3f2bf0cfde5c5a1464f2741710e5ec",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 490921025388687 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        84.22,
+        -5739.79,
+        238.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386206416"
+      ],
+      "observations": "A narrow arch with a second inner rim rises above the hillside drive and the ochre entrance cover."
+    },
+    {
+      "captureId": "878447722733817",
+      "url": "https://www.mapillary.com/app/?pKey=878447722733817",
+      "title": "Mapillary 878447722733817",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447528166000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "97980c9a3ed5224cb43a7afa477c24145e22bff3c8b1207f8e6bbca689a73f7d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 878447722733817 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        103.92,
+        -5718.81,
+        253.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386206416"
+      ],
+      "observations": "The uphill view shows the vaulted roof, a dark recessed end and multiple low canopy supports."
+    },
+    {
+      "captureId": "956681305132698",
+      "url": "https://www.mapillary.com/app/?pKey=956681305132698",
+      "title": "Mapillary 956681305132698",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447527080000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "8ea3ea1b19eed5e51395cb57c15d6ff36a68becbd5f05b08bff7037b8d2db2bd",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 956681305132698 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -751.88,
+        -5496.51,
+        198.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1283831017"
+      ],
+      "observations": "The light tower has a high opening above a deep covered entrance with slim piers."
+    },
+    {
+      "captureId": "484225060609936",
+      "url": "https://www.mapillary.com/app/?pKey=484225060609936",
+      "title": "Mapillary 484225060609936",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704669169000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "26c3e6ad3723e0dc63ef553e54befd8662e6fccf3d12b3db978218ec7a30e49b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 484225060609936 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        282.48,
+        -5232.33,
+        184.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386244003"
+      ],
+      "observations": "A large white frame runs along the open frontage. The display area is heavily recessed below it."
+    },
+    {
+      "captureId": "3780471815528576",
+      "url": "https://www.mapillary.com/app/?pKey=3780471815528576",
+      "title": "Mapillary 3780471815528576",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555355000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b056fa0377e80c1c30e00b7fb437623fbc274359de6b6c33fc3cab1cd3645376",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3780471815528576 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        203.48,
+        -5112.29,
+        89.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386244005"
+      ],
+      "observations": "Classroom openings sit below a wide dark eave on the white corner building."
+    },
+    {
+      "captureId": "418940874273150",
+      "url": "https://www.mapillary.com/app/?pKey=418940874273150",
+      "title": "Mapillary 418940874273150",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636078000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d5122756d2196b7c5f9d3adfcafa9de2134cc602d3ce5c60f0f5e91fee503344",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 418940874273150 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -174.83,
+        -6460.92,
+        138.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r17480908"
+      ],
+      "observations": "A white upper wall frames thin horizontal windows over a covered campus passage."
+    },
+    {
+      "captureId": "1183772042660099",
+      "url": "https://www.mapillary.com/app/?pKey=1183772042660099",
+      "title": "Mapillary 1183772042660099",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636068000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "650b2c5acab959bf64052746be850d8b687fcaf4e1a3eb571b16a2c0aa6a8dbb",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1183772042660099 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -157.91,
+        -6448.82,
+        339.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r17480908"
+      ],
+      "observations": "A second view confirms the stepped light edges and a separate lower walkway."
+    },
+    {
+      "captureId": "1583672232208109",
+      "url": "https://www.mapillary.com/app/?pKey=1583672232208109",
+      "title": "Mapillary 1583672232208109",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636024000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6aee3400a12cd0721695cd66bb911f407ed2febaddbebf58d7d665ae0b68145e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1583672232208109 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        168.45,
+        -6685.37,
+        227.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1492960449"
+      ],
+      "observations": "A dark horizontal strip is visible behind the parking edge and fencing."
+    },
+    {
+      "captureId": "453110477130776",
+      "url": "https://www.mapillary.com/app/?pKey=453110477130776",
+      "title": "Mapillary 453110477130776",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636026000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ff47f8ea6a330e3fb9aebc77cc207f6d429adb7e019e880cbc74544c38ce4a83",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 453110477130776 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        143.66,
+        -6662.6,
+        220.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1492960449"
+      ],
+      "observations": "The angled view separates a long shelter from the taller volume behind the drive."
+    },
+    {
+      "captureId": "919627263184100",
+      "url": "https://www.mapillary.com/app/?pKey=919627263184100",
+      "title": "Mapillary 919627263184100",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704557387000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "87391f100c3a23dc700ac1f15fc837c8fad8f3aaf15a41e7b972e71c7d937d62",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 919627263184100 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        198.77,
+        -6697.44,
+        56.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1492960449"
+      ],
+      "observations": "The side approach shows pale walls and a narrow green fascia through the trees."
+    },
+    {
+      "captureId": "531494321567296",
+      "url": "https://www.mapillary.com/app/?pKey=531494321567296",
+      "title": "Mapillary 531494321567296",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447523145000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3abf420da1d5b05321141697829f1adde52cd04603288305722cbb9e1bd53ef1",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 531494321567296 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -644.59,
+        -5087.87,
+        325.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1292642830"
+      ],
+      "observations": "The corner shows a long shaded drive framed by pale posts under a cream upper wall."
+    },
+    {
+      "captureId": "186666909981023",
+      "url": "https://www.mapillary.com/app/?pKey=186666909981023",
+      "title": "Mapillary 186666909981023",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447523198000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "5932d686f634c3e1905e196d6d75fdc8fa715bf4956281d5c3fbaec7741df33c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 186666909981023 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -617.48,
+        -5061.29,
+        54.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1292659750"
+      ],
+      "observations": "A long dark boundary wall and hedges conceal most ground-level openings along the bend."
+    },
+    {
+      "captureId": "1334491807939353",
+      "url": "https://www.mapillary.com/app/?pKey=1334491807939353",
+      "title": "Mapillary 1334491807939353",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704651114000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "47834e3a8e5aafbffa46c4fde693359a2baf3d2fe20095e008db8a0bd1567978",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1334491807939353 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        956.27,
+        -5990.66,
+        235.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1312466308"
+      ],
+      "observations": "The long industrial wall has warm metal cladding and a tight line of supports facing the service drive."
+    },
+    {
+      "captureId": "1650872849003994",
+      "url": "https://www.mapillary.com/app/?pKey=1650872849003994",
+      "title": "Mapillary 1650872849003994",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704634826000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a9a50441bc6cdf8547aa16af314eb1f6b27d03ab01ccfd1bb18e1f245872bc40",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1650872849003994 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        863.83,
+        -5939.54,
+        244.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w500766032"
+      ],
+      "observations": "A landscaped slope rises beside a curving ramp with trees above it."
+    },
+    {
+      "captureId": "2148882055452227",
+      "url": "https://www.mapillary.com/app/?pKey=2148882055452227",
+      "title": "Mapillary 2148882055452227",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704652825000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6db3ac032f4ebf0c32e7e9c2fda0a09f1e5ad3a5636c97994c1721a10d0eafde",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2148882055452227 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        893.81,
+        -5953.87,
+        244.3
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w500766032"
+      ],
+      "observations": "The row of deck piers creates a repetitive shadow across the approach road."
+    }
+  ]
+}

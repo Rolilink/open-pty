@@ -162,6 +162,20 @@ class Block(Builder):
         ground = min(soffit-.3, max(base, (hi/steps if steps else 3.1))) if lo == 0 else base
         if ground > base+.01:
             self.wall(*back, base, ground, 6)
+        if self.observed.get("school"):
+            # Broad cream aprons between the classroom windows. The
+            # upper dark fascia returns at the corner under the eave.
+            self.wall(*back,ground,soffit,3)
+            for i in range(1,steps):
+                y=hi*i/steps
+                if y+.94 < soffit and y-.3 > base:
+                    self.trim(back,0,span,y-.30,y+.94,depth*.89,7,False)
+                    self.trim(back,0,span,y+.94,y+1.04,depth*.95,2,False)
+            self.trim(back,0,span,soffit-.53,soffit,depth*.98,5,False)
+            for i in range(1,max(2,round(span/2.6))):
+                x=i*span/max(2,round(span/2.6))
+                self.trim(back,x-.09,x+.09,base,soffit,depth*.35,7)
+            return True
         self.wall(*back, ground, soffit, 3 if (not steps or self.business) else 0)
         # Slabs, reveals, and fins have horizontal faces and solid end returns.
         slab = 5 if self.business or self.seed % 4 == 1 else 2
@@ -315,6 +329,13 @@ class Block(Builder):
                 for poly in polys:
                     build_small(self, poly, h, tags, local)
                 self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
+            if self.observed.get("shelters") and key in self.observed["shelters"]:
+                from block_small import shade
+                if base or len(polys)!=1 or floors!=1:
+                    raise ValueError((key, "Review the separate roof"))
+                shade(self,polys[0],h,0,rim=5)
+                self.groups.append([key,h,basis,base,floors,len(self.faces)])
                 continue
             top = self.roof_profile(polys, tags.get("roof:shape"), h, method == "outline", tags)
             if key == self.ref and method == "outline":
