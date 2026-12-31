@@ -25,9 +25,9 @@ def row(o,points):
     t = {k:v for k,v in o.tags if k in FIELDS or k.startswith('seamark:')}
     return dict(v=o.version, date=o.timestamp.date().isoformat(), tags=t, points=points)
 
-def inventory(pbf):
+def inventory(pbf, window=WINDOW, halo=(-3300,-2400,1900,3700)):
     found = {}
-    frame = box(*WINDOW)
+    frame = box(*window)
     sample = osmium.FileProcessor(pbf).with_locations().with_filter(
         osmium.filter.EntityFilter(osmium.osm.NODE|osmium.osm.WAY)).with_filter(
         osmium.filter.KeyFilter(*sorted(FIELDS)))
@@ -36,14 +36,14 @@ def inventory(pbf):
             check_pause()
         if o.is_node():
             x,z=project(o.location)
-            if WINDOW[0]<=x<=WINDOW[2] and WINDOW[1]<=z<=WINDOW[3]:
+            if window[0]<=x<=window[2] and window[1]<=z<=window[3]:
                 found['n'+str(o.id)]=row(o,[[round(x,2),round(z,2)]])
             continue
         points=[project(n.location) for n in o.nodes]
         if len(points)<2 or len(points)>2400:
             continue
         x,z=points[0]
-        if not (-3300<x<1900 and -2400<z<3700):
+        if not (halo[0]<x<halo[2] and halo[1]<z<halo[3]):
             continue
         line=LineString(points)
         if not frame.intersects(line):

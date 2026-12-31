@@ -1,0 +1,82 @@
+{
+  "key": "parque-omar",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 19,
+  "summary": "Parque Omar circuit, fields, play areas, shade and skate pavilion. The ten affected district features include the pavilion and nine foundation adjustments. Facility details, planting and local levels are estimates.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Four terrain-following Blender scenes, modeled pavilion, grade adjustments, cameras and evidence for Parque Omar."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared six photo pairs for the entry, boundary, play areas, canopy and diamond. Suggested corrections to paving, ribs, shade and shelter."
+    }
+  ],
+  "changes": {
+    "district/w204080445": {
+      "before": "f8525bb9b1ba7e2a9dade1370324129a2d38d602d896e7b64fe3e5419bf2f9c9",
+      "after": "896719f78a072c1784086be8f7abab9725fec3460328f37be4083490ea057723"
+    },
+    "district/w484149290": {
+      "before": "129c78df8d2f80e957b9447196f468574379e6725905a133ef4c46dbc70de7fd",
+      "after": "e52339e7f5b71b3eedd3b1c3644be0ba9427d10582128fad393d47bff61ef864"
+    },
+    "district/w495835272": {
+      "before": "820424128fb2304eec1177c6b6d2a38ae3fc4fd89c8c2b8dd259e6df74b2bfe0",
+      "after": "e6dadb21d7612430b235f42e430d08434be3d207246b7259df08c862c0b64832"
+    },
+    "district/w560133155": {
+      "before": "52df6ae6fb4bd8ed59b638fefae53f00fbab65f21d388e99a7d6456e91adb9f7",
+      "after": "da0ad09292d50d4f3a5d80cb4085c8db43b9715bd9c7f4da5d82f827cf006fbc"
+    },
+    "district/w562318498": {
+      "before": "17cabf5883518e177d1c52784b9520b6af30dcb97dd4d95f7a93686d42fe3b3d",
+      "after": "7627f91de21539b9dae935c81862f8ca394a733ed09b578fd3dcdc3426d3aecd"
+    },
+    "district/w562318525": {
+      "before": "f4992c3b486d338034c322b3dbddbd0c3759d7b29f590261a1b904b374dfc4f3",
+      "after": "c0e75ef00d34e43586b212534c2550fef7696c343f5f70f31860087478ec7840"
+    },
+    "district/w562318543": {
+      "before": "1eac04ae703814e06a5d8b456b80581084e0d2c014f8386fe754de7b5d8a8fff",
+      "after": "37cc3d1a5cbe5c54dd7ac51a50afc28ff27f1e0d23efab811a7dde751aed2733"
+    },
+    "district/w562318554": {
+      "before": "8b838a240e7940548fe5f03ad6ac4e167fd3067676379f5162f460b2ce192bb4",
+      "after": "fc9d2e511c47b9267a4f328cac297855c802ce6ca05abf652bc0ad5bb9034d1e"
+    },
+    "district/w562318555": {
+      "before": "a60730d404fa8c56929446a7aa62ad146d581ca15daecc65f0f21542f380d053",
+      "after": "c76979339e21c20e5c9f6b882f6bcfaf8bb803e161a7406568bed01d5848f775"
+    },
+    "district/w569029838": {
+      "before": "96628e63eb988cc26002e5459b5cf13b43ef33db834b61473082b3a802816b5d",
+      "after": "530ae3d7886748d9cde62b79158284877574d13f5b1a2bc628813879bc7b2d28"
+    },
+    "scene/omar": {
+      "before": null,
+      "after": "571e7676a924bcb1bae0eec9d19a76dec0e00ff609043b46b832a35ded4ec7c7"
+    },
+    "scene/omarbosque": {
+      "before": null,
+      "after": "93ee2f56fa58360731c9899a9e0445eb04d56599ef9ae82eea0299d29bb2826d"
+    },
+    "scene/omardeportes": {
+      "before": null,
+      "after": "8dae842ef6be9bc17967909cc36a0590d9b839771e3f085584eb167313e285b7"
+    },
+    "scene/omarjuegos": {
+      "before": null,
+      "after": "2a5594d021fb289c54cfbd284232c261931bc72c796794ad7b9d340f9d5f138f"
+    }
+  }
+}
