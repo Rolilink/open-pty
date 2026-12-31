@@ -71,6 +71,43 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.face(7,[e0,b0,a0,f0])
                 if n==crests-1 and j==11:
                     b.face(7,[f1,a1,b1,e1])
+    if form == "yardshed":
+        # A thin sloping awning and an open barred yard.
+        b.wall(*back,0,top,6)
+        course(0,.18,.92,7)
+        course(top-.18,top,1,5)
+        b.face(2,[(*p,top-.19),(*q,top-.19),(*s,top-.52),(*r,top-.52)])
+        for j in range(1,divisions):
+            at=step*j
+            b.trim(back,at-.08,at+.08,.18,top-.19,depth*.89,2)
+        for j in range(1,divisions*9):
+            at=step*j/9
+            b.trim(back,at-.025,at+.025,.18,top*.69,depth*.97,5)
+        course(top*.69,top*.69+.073,.974,5)
+        return True
+    if form == "fanny":
+        # Color changes happen at individual shop bays. The upper floor
+        # has narrow slits, not the glazed doors of the lower level.
+        b.palette.append(0xad4536)
+        red=len(b.palette)-1
+        h=top*.49
+        b.wall(*back,0,top,3)
+        course(h-.17,h+.07,.98,2)
+        course(top-.21,top,1,7)
+        for j in range(divisions):
+            u0,u1=j*step,(j+1)*step
+            panel = ((red,7,5,7) if length>14 and length<20 else
+                     (7,7,5,5) if length<14 else (7,5,7,6))[j]
+            b.trim(back,u0+.01,u1-.01,h+.07,top-.21,depth*.89,panel)
+            if panel!=red:
+                for m in (1,2):
+                    t=u0+step*m/3
+                    b.trim(back,t-.076,t+.076,h+.89,top-.35,depth*.917,3)
+            else:
+                b.trim(back,u0+.01,u1-.01,.02,h-.17,depth*.89,red)
+            if j:
+                b.trim(back,u0-.075,u0+.075,.03,h-.17,depth*.77,7)
+        return True
     if form == "hardware":
         # The turquoise cap is shallow. A much deeper gray sign board
         # separates the openings from the cornice.
@@ -342,7 +379,7 @@ def colonnade(b, wall, poly, top, levels, form):
                 pts=[(*xy(t,0),.035),(*xy(t,-2.08),.035),
                      (*xy(t,-6.58),-4.95),(*xy(t,0),-4.95)]
                 b.face(4,pts if t==margin else pts[::-1])
-        lip = max(1.7, top*({"showroom":(.39 if b.ref=="w314352866" else .60), "window":.9, "split":.57}[form]))
+        lip = max(1.7, top*({"showroom":(.39 if b.ref in ("w314352866","w1484285429") else .60), "window":.9, "split":.57}[form]))
         panes(0,lip,5 if form == "window" else 7,.81)
         b.wall(*back,lip,top,7)
         if b.ref=="w498980248":
@@ -447,6 +484,9 @@ def colonnade(b, wall, poly, top, levels, form):
             course(base, base+sill, .965, 5)
             course(base+sill, base+sill+.08, .99, 2)
         elif form == "porch":
+            if b.ref=="w1351614530":
+                course(ceiling-.78,ceiling-.49,.97,5)
+                b.trim(back,0,step*.61,.24,ceiling-.8,depth*.49,5)
             if b.ref == "w1341691931":
                 course(ceiling-.74,ceiling-.5,1,5)
                 course(ceiling-.81,ceiling-.74,.98,7)
@@ -481,6 +521,10 @@ def colonnade(b, wall, poly, top, levels, form):
 
 def frontage(b, poly, height, levels, tags):
     form = b.observed["front"]
+    if form == "terrano":
+        from north_terrano import terrano
+        terrano(b,poly,height,levels)
+        return
     if form == "canopy":
         shade(b,poly,height,0,rim=5)
         return

@@ -14,6 +14,14 @@ Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa
 
 [Geometry and grade assumptions](../../../models/skyline/atlapa.md) · [30 photo references](../../../models/skyline/atlapa.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/atlapa)
 
+## Western Río Abajo
+
+1,510 new building records in the marked area. 18 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files.
+
+[Area](https://rolilink.github.io/open-pty/map/#C4-riooeste) · [Terrano Plaza](https://rolilink.github.io/open-pty/map/#C4-terrano) · [Paired balconies](https://rolilink.github.io/open-pty/map/#street-centro-terrano) · [Parking level](https://rolilink.github.io/open-pty/map/#street-centro-terrano-detail) · [Plaza Fanny](https://rolilink.github.io/open-pty/map/#street-centro-fanny) · [Monte Oscuro](https://rolilink.github.io/open-pty/map/#street-centro-monteoscuro) · [Arcom](https://rolilink.github.io/open-pty/map/#street-centro-arcom-detail) · [Discovery Center](https://rolilink.github.io/open-pty/map/#street-centro-discoveryra) · [Porch](https://rolilink.github.io/open-pty/map/#street-centro-rapatio)
+
+[Blender](../../../models/studies/rio-abajo-oeste.blend) · [GLB](../../../models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](../../../evidence/blocks/rio-abajo-oeste.json) · [Credits](../../../credits/changes/rio-abajo-oeste.json)
+
 ## One task to try
 
 Check the tower silhouette against the shoreline and the arches next to it.

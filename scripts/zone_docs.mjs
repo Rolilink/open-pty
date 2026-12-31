@@ -126,6 +126,12 @@ for(const z of zones){
         '[Victoriano Lorenzo]('+view('S1-victoriano')+') · [Mateo Iturralde]('+view('S1-iturralde')+') · [Metro approach]('+view('street-centro-smestacion-detail')+') · [Station gallery]('+view('street-centro-smtechada')+') · [El Fuerte]('+view('street-centro-elfuerte')+') · [El Machetazo]('+view('street-centro-machetazo')+') · [Las Colinas]('+view('street-centro-lascolinas')+') · [Paris]('+view('street-centro-paris')+') · [Multi-18]('+view('street-centro-multi18')+') · [Super Materiales]('+view('street-centro-smmateriales')+')','',
         '[Blender](../../../models/studies/victoriano-lorenzo.blend) · [GLB](../../../models/studies/victoriano-lorenzo.glb) · [30 Mapillary views](../../../evidence/blocks/victoriano-lorenzo.json) · [Credits](../../../credits/changes/victoriano-lorenzo.json)',''
       ]:[]),
+      ...(id==='C4'?[
+        '## Western Río Abajo','',
+        '1,510 new building records in the marked area. 18 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files.','',
+        '[Area]('+view('C4-riooeste')+') · [Terrano Plaza]('+view('C4-terrano')+') · [Paired balconies]('+view('street-centro-terrano')+') · [Parking level]('+view('street-centro-terrano-detail')+') · [Plaza Fanny]('+view('street-centro-fanny')+') · [Monte Oscuro]('+view('street-centro-monteoscuro')+') · [Arcom]('+view('street-centro-arcom-detail')+') · [Discovery Center]('+view('street-centro-discoveryra')+') · [Porch]('+view('street-centro-rapatio')+')','',
+        '[Blender](../../../models/studies/rio-abajo-oeste.blend) · [GLB](../../../models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](../../../evidence/blocks/rio-abajo-oeste.json) · [Credits](../../../credits/changes/rio-abajo-oeste.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

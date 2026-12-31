@@ -349,3 +349,11 @@ The gallery lengths, interior parking levels and colors behind the screens are a
 [Open the S1 camera list](zones/san-miguelito/S1/README.md) · [Blender](models/studies/victoriano-lorenzo.blend) · [GLB](models/studies/victoriano-lorenzo.glb) · [30 Mapillary views](evidence/blocks/victoriano-lorenzo.json) · [Credits](credits/changes/victoriano-lorenzo.json)
 
 The selection includes 39 buildings in Mateo Iturralde. The 18.3 m station envelope, supports, retail openings and gallery colors are illustrative estimates. Road clearance is a visual test, not an engineering measurement.
+
+## Western Río Abajo
+
+1,510 new building records in the marked area. 18 previously mapped sites retain their existing geometry. 7 studies have editable Blender and GLB files. Paired curved balconies at Terrano Plaza look down toward a sloping road. The yellow and red bays turn the corner at Plaza Fanny. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/rio-abajo-oeste.blend) · [GLB](models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](evidence/blocks/rio-abajo-oeste.json) · [Credits](credits/changes/rio-abajo-oeste.json)
+
+The retaining wall by the road is outside the building outline and remains for the street pass. King's Point keeps a quick model based on its five mapped floors. Visible approaches did not establish its facade.

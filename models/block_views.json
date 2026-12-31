@@ -812,5 +812,30 @@
     "area": "victoriano-lorenzo",
     "name": "Cincuentenario",
     "above": "S1-centimall"
+  },
+  "w1351214795": {
+    "area": "rio-abajo-oeste",
+    "name": "Plaza Monte Oscuro",
+    "above": "C4-monteoscuro"
+  },
+  "r17719118": {
+    "area": "rio-abajo-oeste",
+    "name": "P.H. Terrano Plaza",
+    "above": "C4-terrano"
+  },
+  "w225861918": {
+    "area": "rio-abajo-oeste",
+    "name": "Arcom",
+    "above": "C4-arcom"
+  },
+  "w1483902606": {
+    "area": "rio-abajo-oeste",
+    "name": "Plaza Fanny",
+    "above": "C4-fanny"
+  },
+  "w1484285429": {
+    "area": "rio-abajo-oeste",
+    "name": "Discovery Center",
+    "above": "C4-discoveryra"
   }
 }

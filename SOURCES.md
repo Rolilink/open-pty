@@ -1646,3 +1646,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/victoriano-lorenzo.json) · [Study sources](models/studies/victoriano-lorenzo.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [30 Mapillary views](evidence/blocks/victoriano-lorenzo.json) by kaart5, kaart_1, kaart_2, kaart_4 (2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Views from the San Miguelito station roads and uphill residential lanes inform the palette. On the lower roads the transit decks hide parts of the long shop galleries. The deck geometry, hidden entrances and heights without an OSM measure remain estimates. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Western Río Abajo
+
+[Building register](models/blocks/rio-abajo-oeste.json) · [Study sources](models/studies/rio-abajo-oeste.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[25 Mapillary views](evidence/blocks/rio-abajo-oeste.json) by Dennismgm, kaart5, kaart_1, kaart_2, kaart_4 (2023-02, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The two balcony curves and height change at Terrano Plaza are visible from both angles. Short low residences, painted compound walls and corrugated roof edges inform the small-building variants. Obscured sites are marked as context only. The register links each image with its observations. No photos or sign artwork are bundled.

@@ -177,7 +177,15 @@ class Block(Builder):
             relief(self, back, span, depth, base, ground, soffit, hi, steps)
             return True
         if self.observed.get("shopping"):
-            self.wall(*back,ground,soffit,7)
+            if self.ref=="w1351214795" and soffit-ground>1.6:
+                self.wall(*back,ground,soffit,3)
+                self.trim(back,0,span,ground,ground+.58,depth*.86,7,False)
+                self.trim(back,0,span,soffit-.21,soffit,depth*.99,5,False)
+                for j in range(1,max(2,round(span/1.7))):
+                    t=span*j/max(2,round(span/1.7))
+                    self.trim(back,t-.05,t+.05,ground+.58,soffit-.22,depth*.31,2)
+            else:
+                self.wall(*back,ground,soffit,7)
             # Keep the covered circulation behind the long rail. The
             # widths vary with the visible piece of each roof cell.
             count=max(1,round(span/4.9))
