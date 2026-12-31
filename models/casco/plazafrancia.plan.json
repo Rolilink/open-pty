@@ -1,0 +1,222 @@
+{
+  "design": {
+    "status": "Positions from pinned OSM nodes. Every height, width and floor curve is an estimate. Plain markers stand in for the sculptures. No portrait, relief artwork, emblem or lettering.",
+    "method": "Camera positions solved from two Commons photos taken by the same author on the same day (pages 28643211 and 28643233), using the mapped nodes, the recorded focal lengths and the sea horizon. Heights read from those cameras. Page 51792778 served as a loose cross-check. Subsets of the photos put the top between 16.8 and 19.3 m above the plaza floor, so allow about 1.5 m either way.",
+    "datum": "Metres above the terrain sample, which is 0 here. The viewer draws paths 0.35 m above terrain, so the surrounding paving is taken at 0.35 m. Both photos show the round court lower than the strip with the pedestals, by 0.2 to 0.3 m. The court is kept just above the drawn path, which makes the outer kerb 0.25 m high, about 0.08 m more than the photos suggest."
+  },
+  "credit": "© OpenStreetMap contributors, ODbL 1.0. Geofabrik Panama 2026-12-26.",
+  "original": "Estimated heights, widths and floor curves only · CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/",
+  "origin": {
+    "node": "n5718119322",
+    "version": 5,
+    "lat": 8.9493863,
+    "lon": -79.5320252,
+    "x": -1322.3751684,
+    "z": 2279.8958337
+  },
+  "busts": {
+    "sosa": {
+      "node": "n5718141522",
+      "version": 3,
+      "en": [
+        5.817,
+        6.702
+      ],
+      "bearing": 41
+    },
+    "boyer": {
+      "node": "n5718097830",
+      "version": 3,
+      "en": [
+        3.596,
+        8.926
+      ],
+      "bearing": 22
+    },
+    "lesseps": {
+      "node": "n5718141521",
+      "version": 3,
+      "en": [
+        0.121,
+        10.076
+      ],
+      "bearing": 1,
+      "tall": true
+    },
+    "reclus": {
+      "node": "n5718097930",
+      "version": 3,
+      "en": [
+        -3.222,
+        8.693
+      ],
+      "bearing": -20
+    },
+    "wyse": {
+      "node": "n5718111327",
+      "version": 3,
+      "en": [
+        -5.894,
+        4.999
+      ],
+      "bearing": -50
+    }
+  },
+  "floor": {
+    "wall": {
+      "way": "w1594967586",
+      "version": 1,
+      "inset": 0.05,
+      "en": [
+        [
+          8.87,
+          5.47
+        ],
+        [
+          8.95,
+          2.63
+        ],
+        [
+          8.43,
+          0.73
+        ],
+        [
+          7.29,
+          -1.26
+        ],
+        [
+          5.96,
+          -2.62
+        ],
+        [
+          4.33,
+          -3.65
+        ],
+        [
+          2.4,
+          -4.31
+        ],
+        [
+          -0.17,
+          -4.46
+        ],
+        [
+          -2.97,
+          -3.67
+        ],
+        [
+          -4.89,
+          -2.39
+        ],
+        [
+          -6.24,
+          -0.87
+        ],
+        [
+          -7.33,
+          1.39
+        ],
+        [
+          -7.68,
+          3.21
+        ],
+        [
+          -7.63,
+          4.92
+        ]
+      ]
+    },
+    "outer": {
+      "centre": [
+        0.31,
+        3.64
+      ],
+      "radius": 7.05,
+      "kerb": 0.15
+    },
+    "inner": {
+      "centre": [
+        0.45,
+        1.9
+      ],
+      "radius": 5.7,
+      "kerb": 0.18
+    },
+    "platform": {
+      "radius": 3.1,
+      "rim": 0.03
+    },
+    "plinth": {
+      "half": 1.75,
+      "corner": 1.15
+    },
+    "verge": {
+      "width": 1.4,
+      "high": 0.33
+    }
+  },
+  "levels": {
+    "sunken": 0.4,
+    "band": 0.6,
+    "platform": 0.56,
+    "plinthEdge": 0.7,
+    "baseFoot": 0.86,
+    "blockTop": 1.23,
+    "mouldTop": 1.44,
+    "panelSill": 1.8,
+    "panelHead": 2.8,
+    "friezeFoot": 3.18,
+    "friezeTop": 3.58,
+    "corniceFoot": 3.7,
+    "corniceTop": 3.92,
+    "shaftFoot": 4.27,
+    "shoulder": 15.9,
+    "apex": 16.46,
+    "top": 17.38
+  },
+  "halfWidths": {
+    "block": 1.1,
+    "mould": 0.97,
+    "dado": 0.93,
+    "frieze": 0.88,
+    "cornice": 1.13,
+    "seat": 0.8,
+    "shaftFoot": 0.69,
+    "shoulder": 0.385
+  },
+  "shaftJoints": [
+    5.6,
+    6.8,
+    8.0,
+    9.1,
+    10.2,
+    11.25,
+    12.25,
+    13.2,
+    14.0
+  ],
+  "medallion": {
+    "face": "north",
+    "centre": 15.0,
+    "halfHeight": 0.82,
+    "halfWidth": 0.27
+  },
+  "pedestal": {
+    "foot": 0.74,
+    "step": 0.62,
+    "shaft": 0.48,
+    "cap": 0.65,
+    "height": 1.5
+  },
+  "tallPedestal": {
+    "foot": 0.78,
+    "shaftFoot": 0.7,
+    "shaftTop": 0.48,
+    "cap": 0.38,
+    "height": 2.25
+  },
+  "marker": {
+    "height": 0.8,
+    "width": 0.52
+  }
+}

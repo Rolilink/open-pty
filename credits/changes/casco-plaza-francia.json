@@ -1,0 +1,51 @@
+{
+  "key": "casco-plaza-francia",
+  "day": "2026-12-30",
+  "by": "cababa",
+  "issue": 32,
+  "summary": "Plaza de Francia now has its obelisk, raised floor and five pedestals at their mapped points. The total height comes from open photos, within about 1.5 m. Busts, finial and panels are plain markers.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Measurements from photos, cameras, brick strip, notes and checks"
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Blender scene and its generator"
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
+      "openWeights": "no",
+      "scope": "Availability of the zone, map records and photo licences"
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Separate comparison with the photos, geometry and sources"
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Fable 5.2",
+      "openWeights": "no",
+      "scope": "Advice on the plan and its limits"
+    }
+  ],
+  "changes": {
+    "scene/plazafrancia": {
+      "before": null,
+      "after": "ce2b30cdc671c7c003408defa3abe704168a8085dc0338d3f1e772ddf0627e53"
+    }
+  }
+}
