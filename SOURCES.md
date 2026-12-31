@@ -1616,3 +1616,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/el-dorado.json) · [Study sources](models/studies/el-dorado.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [35 Mapillary views](evidence/blocks/el-dorado.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). These views show El Dorado from the approaches on both sides of the interchange. Blue glazing, dark piers and broad parking openings help separate the mall from adjacent shops. Trees conceal sections of the entrances. The residential views support sheltered carports, warm roof colors and light walls. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Central Betania
+
+[Building register](models/blocks/betania-centro.json) · [Study sources](models/studies/betania-centro.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[24 Mapillary views](evidence/blocks/betania-centro.json) by gondola, kaart5, kaart_1, kaart_2, kaartcam (2015-11, 2021-01, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Central Betania has pale mid-rise apartment blocks with inset galleries, low multi-bay businesses and narrow residential drives. The camera positions vary between local streets and arterials. Glazing, fencing, occupied units and rear elevations are approximate. The register links each image with its observations. No photos or sign artwork are bundled.

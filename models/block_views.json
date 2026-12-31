@@ -662,5 +662,30 @@
     "area": "el-dorado",
     "name": "Plaza Niko",
     "above": "C3-nikodorado"
+  },
+  "w1287452854": {
+    "area": "betania-centro",
+    "name": "Plaza Camino Real",
+    "above": "C3-caminoreal"
+  },
+  "w1305582973": {
+    "area": "betania-centro",
+    "name": "Carrollwood Plaza",
+    "above": "C3-carrollwood"
+  },
+  "w1288576475": {
+    "area": "betania-centro",
+    "name": "Winifel Plaza",
+    "above": "C3-winifel"
+  },
+  "w1312662097": {
+    "area": "betania-centro",
+    "name": "Vistaclub",
+    "above": "C3-vistaclub"
+  },
+  "w1313401009": {
+    "area": "betania-centro",
+    "name": "Iglesia Bautista Redención",
+    "above": "C3-redencion"
   }
 }

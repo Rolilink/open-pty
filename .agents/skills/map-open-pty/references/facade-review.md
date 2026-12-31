@@ -606,3 +606,9 @@ distinct photos, then rerun the contributor map tests.
 - Start with current OSM outlines and new, individually licensed photos. Keep the held sources and geometry quarantined. Count only active releases as existing owners. Verify the actual renderer and the credit ledger use the same rule.
 - Trace every wing. Count levels independently on each volume and leave the wall between adjacent wings free of entrances. Check for a parking deck at street level before adding windows. Review the main entrance, an end view and a wider view across the wings.
 - Check a street camera below the steepest edge of a pad. Sample terrain with the released site list. Historical records available to an authoring tool may contain a platform that is absent from the viewer. Check the bottom of every building on the affected slope and test the JSON terrain output in isolation.
+
+### Read an apartment frontage from the roof down
+
+- Count bays across the approach view. Check the upper edge from one side to distinguish a curved parapet from a vaulted roof. Keep parapet relief within the measured height and interrupt the roofline only where the photo supports it.
+- Keep broad wall returns visible beside an inset balcony stack. For grouped dark bays, check the number of light piers and the width of the dark area from across the street. Separate open guards from solid aprons.
+- Compare the width of the solid side walls with the central gallery. If the side openings look like more balcony bays, narrow the windows first. Check the shadow line below the roof before changing its height.

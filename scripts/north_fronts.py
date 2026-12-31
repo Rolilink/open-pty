@@ -47,6 +47,48 @@ def colonnade(b, wall, poly, top, levels, form):
     divisions = b.observed.get("bays") or min(23, max(2, round(width/4.8)))
     step = width/divisions
     column = min(step*.14, b.observed.get("pier", .17))
+    crests = b.observed.get("crests",0)
+    if crests:
+        # Curved parapets sit above the balconies but stay within the
+        # source height. Return the band to the inside to show its depth.
+        rise = .86
+        for n in range(crests):
+            def vertex(f, inset, high):
+                t = f/12
+                h = top+(.07+(rise-.07)*max(0,1-(2*t-1)**2)**.5 if high else 0)
+                return (*xy(margin+(n+t)*width/crests,inset),h)
+            for j in range(12):
+                a0,a1 = vertex(j,0,True), vertex(j+1,0,True)
+                b0,b1 = vertex(j,.28,True), vertex(j+1,.28,True)
+                f0,f1 = vertex(j,0,False), vertex(j+1,0,False)
+                e0,e1 = vertex(j,.28,False), vertex(j+1,.28,False)
+                b.face(7,[f0,a0,a1,f1])
+                b.face(2,[a0,b0,b1,a1])
+                b.face(7,[b1,b0,e0,e1])
+                if n==0 and not j:
+                    b.face(7,[e0,b0,a0,f0])
+                if n==crests-1 and j==11:
+                    b.face(7,[f1,a1,b1,e1])
+    if form in ("piers","pierblock"):
+        # Deep vertical panels group stacked windows into alternating bays.
+        red = form=="pierblock"
+        b.wall(*back,0,top,3)
+        for j in range(divisions):
+            lo,hi = step*j,step*(j+1)
+            strong = True if red else j%2
+            color = 5 if strong else 7
+            reach = depth*(.94 if strong else .74)
+            pier = min(step*.11,.28) if red else min(step*.19,.52)
+            for a0 in (lo+.035,hi-pier+.035):
+                b.trim(back,a0,a0+pier-.07,0,top,reach,color)
+            rows = max(1,int(levels or 1))
+            for i in range(rows):
+                start = top*i/rows
+                end = top*(i+1)/rows
+                b.trim(back,lo+pier,hi-pier,end-.53,end,reach,color)
+                b.trim(back,lo+pier,hi-pier,start+.04,start+.54,reach*.92,color)
+                b.trim(back,lo+.5*step-.04,lo+.5*step+.04,start+.54,end-.53,depth*.27,6)
+        return True
     repeated = form in ("porch", "band", "loggia", "arcade")
     rows = max(1, int(levels or 1)) if repeated else 1
     if form in ("showroom", "window", "concourse", "split", "bow",
@@ -269,7 +311,12 @@ def colonnade(b, wall, poly, top, levels, form):
         throat = min(.24, height*.12)
         sill = 0 if i==0 else min(.89, height*.26)
         b.wall(*back, base, ceiling, 6 if i==0 else 3)
-        course(ceiling-throat, ceiling, 1, 2, cap=form != 'loggia')
+        eave = b.ref=="w1313401009" and i==rows-1
+        color = 5 if eave else 7 if b.observed.get("wings") else 2
+        course(ceiling-throat, ceiling, 1, color, cap=form != 'loggia')
+        if b.observed.get("wings") and i==rows-1:
+            course(ceiling-throat-.15,ceiling-throat,.85,6)
+            course(ceiling-throat-.21,ceiling-throat-.15,.96,7)
         if sill and form == "loggia":
             course(base, base+.11, 1, 2)
             for at in (.17, .50, 1):
@@ -287,7 +334,12 @@ def colonnade(b, wall, poly, top, levels, form):
             lo, hi = j*step, (j+1)*step
             if j:
                 b.trim(back, lo-column, lo+column, base, ceiling-throat, depth*.93, 7)
-            if form in ("loggia","porch") and i and j%3==0:
+            if b.observed.get("wings") and j in (0,divisions-1) and i:
+                strip = (hi-lo)*(.388 if b.ref=="w1305582973" else .315)
+                for p0,p1 in ((lo+column,lo+strip),(hi-strip,hi-column)):
+                    b.trim(back,p0,p1,base,ceiling-throat,depth*.994,7)
+                b.trim(back,lo+strip,hi-strip,base,base+sill,depth*.996,7)
+            elif form in ("loggia","porch") and i and j%3==0:
                 b.trim(back, lo+column, hi-column, base+sill, ceiling-throat, depth*.43, 7)
             elif form != "arcade":
                 middle = lo+step*.52
@@ -302,7 +354,9 @@ def frontage(b, poly, height, levels, tags):
     if form == "canopy":
         shade(b,poly,height,0,rim=5)
         return
-    top = b.roof_profile([poly], tags.get("roof:shape"), height, True, tags)
+    shape = tags.get("roof:shape") or b.observed.get("roofForm")
+    roof_height = height-(.86 if b.observed.get("crests") else 0)
+    top = b.roof_profile([poly], shape, roof_height, True, tags)
     x, z = b.row["street"]
 
     def rank(pair):
@@ -331,7 +385,7 @@ def frontage(b, poly, height, levels, tags):
         if top > 3.0:
             b.wall(*pair[0],*pair[1],0,.37,7 if form=="split" else 5)
             b.wall(*pair[0],*pair[1],.37,top-.23,7)
-            b.wall(*pair[0],*pair[1],top-.23,top,2)
+            b.wall(*pair[0],*pair[1],top-.23,top,5 if b.ref=="w1313401009" else 2)
         else:
             b.wall(*pair[0],*pair[1],0,top,7)
     if len(found) != max(1,len(picked)):

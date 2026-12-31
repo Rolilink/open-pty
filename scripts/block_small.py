@@ -340,7 +340,16 @@ DORADO = dict(homes=(0xedddc8,0xe1d9c7,0xe7e7de,0xd0c4a8,0xc9d4d5,0xe1cdba),
               profiles=("hipped","gabled","gabled","flat","hipped","hipped"))
 
 
+INGENIO = dict(homes=(0xe2cfb0,0xebe1c9,0xe1ddd4,0xf2eddf,0xbecece,0xd1d0bf),
+               shops=(0xd6d4cb,0xcacac1,0xc6b9aa,0xdcded5,0xc2beb0,0xe0d6b9),
+               roofs=(0x884c42,0xb67053,0xa96752,0xa5a29d,0x868282,0x937361),
+               trim=(0x455864,0xaa6a50,0xb3875c,0x8b8374,0x868c8b,0x5a6457),
+               profiles=("hipped","flat","hipped","gabled","gabled","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="betania-centro":
+        return INGENIO
     if row.get("neighborhood")=="el-dorado":
         return DORADO
     if row.get("neighborhood")=="betania-sur":
