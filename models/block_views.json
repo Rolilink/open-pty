@@ -545,5 +545,11 @@
     "area": "bella-vista",
     "name": "Vía España · esquina comercial",
     "above": "C2-espana-remate"
+  },
+  "w495835272": {
+    "area": "omarskate",
+    "name": "Parque Omar · pista cubierta",
+    "above": "C2-omar-pista",
+    "owner": "blocks/francisco"
   }
 }

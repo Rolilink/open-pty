@@ -265,3 +265,7 @@ Compare the [source notes](SOURCES.md#bella-vista-street-studies) before changin
 ## Crossing Vía España at Plaza Concordia
 
 The [covered bridge and stairs](models/skyline/concordia.md) connect the street to the upper entrance of the Bella Vista mall. Look for the turn toward the bus stop, the curved teal ribs and the narrower stair on the other side. See [the C2 walk](zones/panama-centro/C2/) and the [six reference photographs](models/skyline/concordia.sources.json). The model keeps the original two-storey mall and adds no building footprints.
+
+## Parque Omar
+
+The [park guide](models/skyline/omar.md) links four terrain-following scenes, an editable skate pavilion and the open references. The main loop covers 3.29 km. The views in [C2](zones/panama-centro/C2/README.md#parque-omar) include the Vía Porras approach, courts, playgrounds and paths. The southern pavilion belongs to the existing San Francisco mesh. The same tile has nine other foundation adjustments for the new grades.

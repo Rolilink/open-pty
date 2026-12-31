@@ -1091,6 +1091,29 @@ const fieldViews = [
   ['street-centro-concordia-south','Concordia · parada y aceras',-636,-1606,19.77,-23.96,-5],
   ['street-centro-concordia-return','Concordia · escalera lateral',-609,-1597,16.71,142.43,-11],
   ['C2-concordia-arch','Concordia · portal',-638.4,-1611,13.585,85.732,8.466,23.35],
+  ['C2-omar','Parque Omar · circuito completo',1396,-3433,1250,22,59,26],
+  ['street-centro-omar','Parque Omar · circuito',1541,-3080,31.04,-20.77,-2],
+  ['street-centro-omar-detail','Parque Omar · tramo oriental',1660,-3266,26.99,-31.33,-4],
+  ['C2-omardeportes','Parque Omar · diamante y canchas',1132,-3363,193,159,49,26],
+  ['street-centro-omardeportes','Béisbol · puerta y malla',1128,-3391,12.06,175.24,-3],
+  ['street-centro-omardeportes-detail','Fútbol · graderías',1222,-3039,25.18,6.84,-1],
+  ['C2-omarjuegos','Parque Omar · juegos y sombra',1087,-3229,91,13,35,27],
+  ['street-centro-omarjuegos','Parque Omar · parque infantil',1084,-3233,22.42,-26.57,-4],
+  ['street-centro-omarjuegos-detail','Parque Omar · entrada',1340,-3056,14.82,61.7,-5],
+  ['C2-omarbosque','Parque Omar · lomas y arboledas',1390,-3718,359,105,42,33],
+  ['street-centro-omarbosque','Copa de los árboles · recorrido',1361,-3876,33.17,-75.96,-6],
+  ['street-centro-omarbosque-detail','Parque Omar · arboleda norte',1353,-3737,28.12,-124.82,-5],
+  ['C2-omar-pista','Parque Omar · pista cubierta',1322,-3038,72,117,31,26.4],
+  ['street-centro-omar-pista','Pista cubierta · entrada',1325,-3038,30.39,88.09,-9],
+  ['street-centro-omar-pista-detail','Pista cubierta · arcos',1332,-3038,18.8,67.62,-12],
+  ['C2-omar-tenis','Parque Omar · tenis',1254,-3296,94,-101,40,26],
+  ['C2-omar-piscinas','Parque Omar · piscinas',1446,-3492,115,32,39,27],
+  ['street-centro-omar-porton','Parque Omar · Vía Porras',1369,-3013,30.13,60.02,-5],
+  ['street-centro-omar-fuente','Parque Omar · Fuente',1253,-3165,11.32,45,-2],
+  ['C2-omar-norte','Parque Omar · accesos y deportes',1278,-3119,359,179,39,28],
+  ['street-centro-omar-canasta','Parque Omar · baloncesto',848,-3206,23.29,25.46,-3],
+  ['street-centro-omar-apron','Pista cubierta · explanada',1335,-3043,25.1,73.74,-5],
+  ['street-centro-omar-tobogan','Juegos · tobogán',1083,-3234,17.05,3.37,-3],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1334,7 +1357,7 @@ const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,lab
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row

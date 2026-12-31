@@ -1,3 +1,4 @@
+import omar from '../models/skyline/omar.grades.json' with {type:'json'}
 import park from '../models/skyline/cinta.grades.json' with {type:'json'}
 import balboa from '../models/skyline/balboa.plan.json' with {type:'json'}
 import south from '../models/skyline/sur.plan.json' with {type:'json'}
@@ -59,9 +60,9 @@ function outside(x,z,ring) {
 // each taper as odds against the original height. A single taper gives
 // exactly smoothstep. When tapers overlap, the weight of a level apron
 // approaches one continuously as the distance to its edge tends to zero.
-function parkGrade(x,z,y) {
+function parkGrade(x,z,y,pads=park.pads) {
   let total=1,height=y
-  for(const {cell:[a,b,c,d],ring,margin,taper,grade} of park.pads) {
+  for(const {cell:[a,b,c,d],ring,margin,taper,grade} of pads) {
     if(x<a || x>c || z<b || z>d) continue
     const raw=smooth((outside(x,z,ring)-margin)/taper)
     if(!raw) return grade
@@ -75,7 +76,9 @@ function parkGrade(x,z,y) {
 // Whole 50 m cells. End the blend inside these bounds and preserve
 // the original heights at every fine-to-coarse transition.
 export function foundationCell(x,z) {
-  return (x>=-1800 && x< -850 && z>=-300 && z<1050 &&
+  return (x>=750 && x<1600 && z>=-3600 && z< -2950 &&
+          omar.pads.some(({cell:[a,b,c,d]})=>x>=a&&x<c&&z>=b&&z<d)) ||
+         (x>=-1800 && x< -850 && z>=-300 && z<1050 &&
           park.pads.some(({cell:[a,b,c,d]})=>x>=a&&x<c&&z>=b&&z<d)) ||
          (x>=-1150&&x< -1000&&z>=-350&&z< -150) ||
          (x>=-1250&&x< -1050&&z>=-250&&z< -100) ||
@@ -89,6 +92,10 @@ export function foundationCell(x,z) {
          (x>=-10450&&x< -9900&&z>=-5450&&z< -4900)
 }
 export function foundation(x,z,y) {
+  // Parque Omar. Only the surveyed sport surfaces receive level pads.
+  // Keep the surrounding running circuit and lawns on the source slopes.
+  if(x>=750 && x<=1600 && z>=-3600 && z<=-2950)
+    return parkGrade(x,z,y,omar.pads)
   if(x>=-1800 && x<=-850 && z>=-300 && z<=1050)
     y=parkGrade(x,z,y)
   if(x>=-1150&&x<=-1000&&z>=-350&&z<=-150) {

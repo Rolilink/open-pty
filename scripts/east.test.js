@@ -191,6 +191,17 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
             const y=v.y-ground(v.x,v.z)
             assert.ok(v.x>=-677.5 && v.x<=-574.5 && v.z>=-1666.3 && v.z<=-1531.3)
             assert.ok(y>=-.19 && y<=9.63,m.id+' '+v.toArray())
+          } else if(['omar','omardeportes','omarjuegos','omarbosque'].includes(m.id)){
+            // Park paths and canopy follow the hills around ten small level sports pads.
+            const [west,east,north,south,base,top]={
+              omar:[882,1983,-3918,-2973,-.31,6.16],
+              omardeportes:[840,1507,-3519,-3009,-.18,4.39],
+              omarjuegos:[1023,1518,-3768,-2957,-.41,4.41],
+              omarbosque:[829,1977,-3937,-2949,-.4,18.44]
+            }[m.id]
+            const y=v.y-ground(v.x,v.z)
+            assert.ok(v.x>=west&&v.x<=east&&v.z>=north&&v.z<=south,m.id+' '+v.toArray())
+            assert.ok(y>=base&&y<=top,m.id+' '+v.toArray())
           } else if(m.id==='ecuador') {
             assert.ok(v.x>=-1528 && v.x<=-1390 && v.z>=166 && v.z<=254)
             assert.ok(v.y>=ground(v.x,v.z)-.42 && v.y<=ground(v.x,v.z)+14.7)

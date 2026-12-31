@@ -62,6 +62,12 @@ for(const z of zones){
         'See [both stairs from above]('+view('C2-concordia')+'), [the four lanes]('+view('street-centro-concordia')+') and [the rounded turn at Plaza Concordia]('+view('street-centro-concordia-detail')+'). See [the open entrance grille]('+view('C2-concordia-arch')+'), step [under the vaulted roof]('+view('C2-concordia-deck')+') or [start on the opposite sidewalk]('+view('street-centro-concordia-return')+').','',
         '[Model and assumptions](../../../models/skyline/concordia.md) · [Six photos](../../../models/skyline/concordia.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/concordia)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Parque Omar','',
+        'Follow the [3.29 km circuit]('+view('C2-omar')+') or [walk beneath the trees]('+view('street-centro-omar-detail')+'). Compare [Vía Porras]('+view('street-centro-omar-porton')+'), [the arch of the skate pavilion]('+view('street-centro-omar-pista')+') and [the entrance court]('+view('street-centro-omarjuegos-detail')+').','',
+        'See the [playground]('+view('street-centro-omarjuegos')+'), [diamond]('+view('street-centro-omardeportes')+'), [tennis courts]('+view('C2-omar-tenis')+'), [pools]('+view('C2-omar-piscinas')+') and [north grove]('+view('C2-omarbosque')+').','',
+        '[Models and 31 photo references](../../../models/skyline/omar.md) · [Pavilion](../../../models/studies/omarskate.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/omar)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',

@@ -22,6 +22,14 @@ See [both stairs from above](https://rolilink.github.io/open-pty/map/#C2-concord
 
 [Model and assumptions](../../../models/skyline/concordia.md) · [Six photos](../../../models/skyline/concordia.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/concordia)
 
+## Parque Omar
+
+Follow the [3.29 km circuit](https://rolilink.github.io/open-pty/map/#C2-omar) or [walk beneath the trees](https://rolilink.github.io/open-pty/map/#street-centro-omar-detail). Compare [Vía Porras](https://rolilink.github.io/open-pty/map/#street-centro-omar-porton), [the arch of the skate pavilion](https://rolilink.github.io/open-pty/map/#street-centro-omar-pista) and [the entrance court](https://rolilink.github.io/open-pty/map/#street-centro-omarjuegos-detail).
+
+See the [playground](https://rolilink.github.io/open-pty/map/#street-centro-omarjuegos), [diamond](https://rolilink.github.io/open-pty/map/#street-centro-omardeportes), [tennis courts](https://rolilink.github.io/open-pty/map/#C2-omar-tenis), [pools](https://rolilink.github.io/open-pty/map/#C2-omar-piscinas) and [north grove](https://rolilink.github.io/open-pty/map/#C2-omarbosque).
+
+[Models and 31 photo references](../../../models/skyline/omar.md) · [Pavilion](../../../models/studies/omarskate.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/omar)
+
 ## Coco del Mar
 
 [Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-dovle-cincuentenario) · [Next](https://rolilink.github.io/open-pty/map/#C2-next) · [Victory Wellness](https://rolilink.github.io/open-pty/map/#street-centro-victory-wellness-detail) · [Vita](https://rolilink.github.io/open-pty/map/#street-centro-vita-detail) · [Dovle Selva](https://rolilink.github.io/open-pty/map/#C2-dovle-selva)

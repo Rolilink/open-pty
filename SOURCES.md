@@ -1570,3 +1570,9 @@ Geofabrik Panama extract from 26 December 2026 and ten individual OSM
 features with history links. © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
 Grade uses the processed Copernicus terrain credited above.
 Mapillary photographs by kaart5, kaart_1, kaart_2 and kaart_4 from 6 January 2024 are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Their individual links, camera positions and observations accompany the [model notes](models/skyline/concordia.md). The photos informed the shape, finishes and street details. All geometry was drawn separately.
+
+## Parque Omar
+
+The [park guide](models/skyline/omar.md) links the versioned evidence for the four scenes and pavilion. Plan © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The 26 December 2026 Geofabrik Panama snapshot supplies the path network, facilities, perimeter and exclusion geometry. The ten local playing levels derive from the processed Copernicus grid credited above.
+
+Thirty Mapillary images by kaartcam, kaart_2 and kaart5 from 2015 and 2024 and [Parque-recreativo-omar.jpg](https://commons.wikimedia.org/wiki/File:Parque-recreativo-omar.jpg) by DereckBarroso from 2017 are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The per-scene records retain attribution, license, capture date, digest, permanent link and observations. Photos informed estimated structures, equipment, planting and finishes. All meshes and surface colors were created independently.

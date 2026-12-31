@@ -558,3 +558,10 @@ distinct photos, then rerun the contributor map tests.
 - Preserve the rhythm of the visible supports. Use two curved metal edges with open gaps for a grille. A flat dark stripe hides the opening from a sidewalk camera. Check the arch from a second oblique view.
 - Clip each round landing to the first riser. Keep the supporting pier and fascia thin enough to see the underside. Read the shadow of a raised tree bed from the curb and match the visible soil before adding shrubs.
 - Probe the exported near, middle and distant triangles along the walk and across the roadway. Check both sides of polygons for protruding beams. A distance mesh can close a stair even when the full model is open. Label heights and clearances as model estimates.
+
+### Walk the park at eye level
+
+- Match the camera distance before changing proportions. Pair the wide park photo with a second image of the same entrance at eye level. Compare the thickness of the arch, where the roof projects beyond the supports, and where the paving reaches the doors.
+- Keep individually mapped trees separate from estimated planting. Compare coverage above a path and the gaps in the street fence. Group branches and crowns unevenly. Preserve open lawns and crossing points. A park-wide photo can guide equipment style without locating a specific playground.
+- Trace connecting paths through landings, gates and court fences. Probe both sides of the triangles at every viewing distance. A continuous floor can still have a railing across its center. Check that the slim tree or lamp defining the skyline survives the distant model.
+- Record dated evidence for active water, court type and signage. Keep sculptures, access restrictions and uncertain equipment explicit. [Parque Omar](../../../../models/skyline/omar.md) has examples and reproducible tests.

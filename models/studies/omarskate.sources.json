@@ -1,0 +1,247 @@
+[
+  {
+    "title": "Study w495835272 · w495835272 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/495835272/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "captureId": "511820499976769",
+    "url": "https://www.mapillary.com/app/?pKey=511820499976769",
+    "title": "Mapillary 511820499976769",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535189000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "d627e6040c32ba45297ba0ede95284e88b3a4aaae056c0b5d61a2c7eb225346f",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 511820499976769 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1350.7,
+      -3022.16,
+      257.4
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "A wide dark vault ends beside palms, light paving and a planted ledge inside the entrance.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "4107648742630402",
+    "url": "https://www.mapillary.com/app/?pKey=4107648742630402",
+    "title": "Mapillary 4107648742630402",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535187000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "0297f5d1130ed90ea871340799e3e6a9836652dc95d9c57a01f199f86f8bece8",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 4107648742630402 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1350.88,
+      -3013.8,
+      271
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "Through the entrance an open barrel roof rises to the right behind a low sign wall. An open red gate and a pale masonry pier stand by the sidewalk.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "292015999324191",
+    "url": "https://www.mapillary.com/app/?pKey=292015999324191",
+    "title": "Mapillary 292015999324191",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535191000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "4c96453d15eeda6a857828f016fdb0a702359d3f905e3cd6eea1ffc84c7b71cf",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 292015999324191 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1349.58,
+      -3026.94,
+      283.9
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "The end profile is strongly curved. The left corner has a lower cyan return. Short hedge beds sit alongside the opening.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1375220052878179",
+    "url": "https://www.mapillary.com/app/?pKey=1375220052878179",
+    "title": "Mapillary 1375220052878179",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535201000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "340813b550a8e162256c4b86f85b417f9a542e4322c02db968b4a24a8946d29f",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1375220052878179 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1349.92,
+      -3028.87,
+      270
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "The roof extends toward the far gate. A central open lane passes low white and red railings along the planting strip.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "488433755733839",
+    "url": "https://www.mapillary.com/app/?pKey=488433755733839",
+    "title": "Mapillary 488433755733839",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535208000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "8c131530a8dc843ceabdacc8950d86bee34ffe53bc4bbb87787a811a861f3708",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 488433755733839 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1350.4,
+      -3033.31,
+      275.6
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "Repeated ribs project below the curved sheet. The front and far ends have clear openings.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "250935070150026",
+    "url": "https://www.mapillary.com/app/?pKey=250935070150026",
+    "title": "Mapillary 250935070150026",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535209000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "96b3396d8df0b364ee8ecff58f5d3918ea726beb24999e406a4b460531f0918c",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 250935070150026 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1350.78,
+      -3037.16,
+      285.7
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "A small blue booth with a red hipped roof stands beside the drive. The open end and dark edge of the vault are distinct.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "305668334391937",
+    "url": "https://www.mapillary.com/app/?pKey=305668334391937",
+    "title": "Mapillary 305668334391937",
+    "creator": "kaartcam",
+    "profile": "https://www.mapillary.com/app/user/kaartcam",
+    "capturedAt": 1447535210000,
+    "date": "2015-11-14",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "30fc97d06edb8d4359c80bd3f4d20ef4db282f2be9de10294a13440a85263ccf",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 305668334391937 by kaartcam, CC BY-SA 4.0",
+    "camera": [
+      1351.87,
+      -3041.02,
+      298.1
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "From the far side of the entrance, the roof curves down toward the booth. The eave appears higher than the kiosk.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "277154461854719",
+    "url": "https://www.mapillary.com/app/?pKey=277154461854719",
+    "title": "Mapillary 277154461854719",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704578430000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "a61e97d1fdd1fe9a4b85f95c03591eaabf4e25c2d51b9024d703d68dceb536ab",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 277154461854719 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      1304.59,
+      -2998.78,
+      262.8
+    ],
+    "verified": true,
+    "reviewed": "2026-12-31",
+    "appliesTo": [
+      "w495835272"
+    ],
+    "observations": "The fence rises behind closely spaced trunks. This view verifies the line of the wall, not the pavilion details.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  }
+]
