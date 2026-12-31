@@ -57,6 +57,11 @@ for(const z of zones){
         'Walk past [Newberry Plaza]('+view('street-centro-newberry-detail')+'), [Iglesia del Carmen station]('+view('street-centro-carmen-tres')+'), [Vía Argentina station]('+view('street-centro-argentina-dos-detail')+') and [the university galleries]('+view('street-centro-economia')+').','',
         '[Models, scope and open questions](../../../BLOCKS.md#bella-vista) · [Street photographs](../../../evidence/blocks/bella-vista.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w158536793)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Crossing Vía España','',
+        'See [both stairs from above]('+view('C2-concordia')+'), [the four lanes]('+view('street-centro-concordia')+') and [the rounded turn at Plaza Concordia]('+view('street-centro-concordia-detail')+'). See [the open entrance grille]('+view('C2-concordia-arch')+'), step [under the vaulted roof]('+view('C2-concordia-deck')+') or [start on the opposite sidewalk]('+view('street-centro-concordia-return')+').','',
+        '[Model and assumptions](../../../models/skyline/concordia.md) · [Six photos](../../../models/skyline/concordia.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/concordia)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',

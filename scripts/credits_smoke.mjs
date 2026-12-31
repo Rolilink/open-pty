@@ -182,18 +182,35 @@ try{
         await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
         assert.match(page.url(),/#block-317_-1624$/)
         await capture('block')
-        // A generic building has tile credit and a survey outline only.
-        // The bank in the foreground occludes the east edge of this roof.
+        // Cubikos now has a district mesh. Picking the estimated upper
+        // section must retain the original two-floor survey link.
         await page.mouse.click(680,525)
         const basePanel=page.locator('#details')
         await page.waitForSelector('article:not([hidden]) #details')
-        assert.match(await basePanel.innerText(),/Base survey credits/)
-        assert.equal(await basePanel.locator('a[href$="#tile/0_-1"]').count(),1)
+        assert.match(await basePanel.innerText(),/Visual estimate from open photos/)
         assert.equal(await basePanel.locator('a[href$="survey.html#w734911312"]').count(),1)
+        assert.equal(await basePanel.locator('a[href$="#district/w734911312"]').count(),1)
+        assert.equal(await basePanel.getByText('Base survey credits').count(),0)
+        await basePanel.getByText('Contributor and references').click()
+        await result('district/w734911312')
+        await capture('cubikos')
+
+        // Use a real base-only roof outside the four completed study
+        // boundaries. Its tile attribution should stay distinct.
+        await page.goto(base+'contributors/survey.html#r13584516')
+        await result('r13584516')
+        await page.getByRole('link',{name:'View surroundings'}).click()
+        await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
+        assert.match(page.url(),/#block--2063_1392$/)
+        await page.mouse.click(725,485)
+        await page.waitForSelector('article:not([hidden]) #details')
+        assert.match(await basePanel.innerText(),/Base survey credits/)
+        assert.equal(await basePanel.locator('a[href$="#tile/-2_0"]').count(),1)
+        assert.equal(await basePanel.locator('a[href$="survey.html#r13584516"]').count(),1)
         assert.equal(await basePanel.getByText('Contributor and references').count(),0)
         await capture('basepick')
         await basePanel.getByText('Base survey credits').click()
-        await result('tile/0_-1')
+        await result('tile/-2_0')
       }
       // Door, credit history and floor status are deliberately separate.
       await page.goto(base+'contributors/survey.html#w1221217345')

@@ -959,8 +959,8 @@ const fieldViews = [
   ['street-centro-loteria-oeste','Metro Lotería Oeste · Calle',-1755,282,23.09,85.03,0],
   ['street-centro-loteria-oeste-detail','Metro Lotería Oeste · Fachada',-1758,286,10.2,-11.31,1],
   ['C2-plaza-concordia','Plaza Concordia · Bella Vista',-687,-1641,146,63,18,20],
-  ['street-centro-plaza-concordia','Plaza Concordia · Calle',-643,-1613,41.73,59.74,-3],
-  ['street-centro-plaza-concordia-detail','Plaza Concordia · Fachada',-645,-1612,21.43,100.78,-4],
+  ['street-centro-plaza-concordia','Plaza Concordia · Calle',-631,-1636,21.24,70.71,-4],
+  ['street-centro-plaza-concordia-detail','Plaza Concordia · Fachada',-627,-1639,26.28,49.64,-3],
   ['C2-mercantil-bv','Calle 50 · frente Mercantil · Bella Vista',315,-1623,220,347,27,65],
   ['street-centro-mercantil-bv','Calle 50 · frente Mercantil · Calle',324,-1612,125.16,-36.17,-23],
   ['street-centro-mercantil-bv-detail','Calle 50 · frente Mercantil · Fachada',324,-1610,49.16,45,-23],
@@ -1084,6 +1084,13 @@ const fieldViews = [
   ['C2-espana-remate','Vía España · esquina comercial · Bella Vista',-494.5,-1798.3,43,63,29,19.59],
   ['street-centro-espana-remate','Vía España · esquina comercial · Calle',-494.5,-1798.3,36.03,35.95,-4],
   ['street-centro-espana-remate-detail','Vía España · esquina comercial · Fachada',-494.5,-1798.3,22.13,57.11,-8],
+  ['C2-concordia','Plaza Concordia · paso peatonal',-625,-1604,63,120,30,20.3],
+  ['street-centro-concordia','Vía España · bajo el paso',-631,-1606,44.18,-21.32,-5],
+  ['street-centro-concordia-detail','Plaza Concordia · escalinata',-636,-1611,14.59,65.22,-11],
+  ['C2-concordia-deck','Concordia · cruce cubierto',-635,-1608.68,19.7,54.93,0.55,24.071],
+  ['street-centro-concordia-south','Concordia · parada y aceras',-636,-1606,19.77,-23.96,-5],
+  ['street-centro-concordia-return','Concordia · escalera lateral',-609,-1597,16.71,142.43,-11],
+  ['C2-concordia-arch','Concordia · portal',-638.4,-1611,13.585,85.732,8.466,23.35],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1327,7 +1334,7 @@ const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,lab
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row

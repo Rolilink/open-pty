@@ -551,3 +551,10 @@ Retain just one verified record if the camera and creator agree. When
 creator credits conflict, exclude both from the release pending source
 confirmation. Check that every individual study still has at least two
 distinct photos, then rerun the contributor map tests.
+
+### Follow a pedestrian through the whole junction
+
+- At an elevated crossing, read the deck, stairs, side branches, canopy and receiving doorway as one route. Mark the branch points on the plan before fitting a roof. Leave an opening in the parapet and omit curled ribs at the stair mouths.
+- Preserve the rhythm of the visible supports. Use two curved metal edges with open gaps for a grille. A flat dark stripe hides the opening from a sidewalk camera. Check the arch from a second oblique view.
+- Clip each round landing to the first riser. Keep the supporting pier and fascia thin enough to see the underside. Read the shadow of a raised tree bed from the curb and match the visible soil before adding shrubs.
+- Probe the exported near, middle and distant triangles along the walk and across the roadway. Check both sides of polygons for protruding beams. A distance mesh can close a stair even when the full model is open. Label heights and clearances as model estimates.

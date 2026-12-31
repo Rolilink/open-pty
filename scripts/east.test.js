@@ -185,6 +185,12 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           } else if(m.id==='ecuadoroeste') {
             assert.ok(v.x>=-1579.3 && v.x<=-1541.5 && v.z>=139.1 && v.z<=162.6)
             assert.ok(v.y>=ground(v.x,v.z)-.55 && v.y<=ground(v.x,v.z)+17)
+          } else if(m.id==='concordia') {
+            // Retain the sloping avenue and both sidewalks. Check the full
+            // plan and grade without a flat landmark pad or a coastal apron.
+            const y=v.y-ground(v.x,v.z)
+            assert.ok(v.x>=-677.5 && v.x<=-574.5 && v.z>=-1666.3 && v.z<=-1531.3)
+            assert.ok(y>=-.19 && y<=9.63,m.id+' '+v.toArray())
           } else if(m.id==='ecuador') {
             assert.ok(v.x>=-1528 && v.x<=-1390 && v.z>=166 && v.z<=254)
             assert.ok(v.y>=ground(v.x,v.z)-.42 && v.y<=ground(v.x,v.z)+14.7)
