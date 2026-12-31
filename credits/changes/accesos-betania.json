@@ -1,0 +1,30 @@
+{
+  "key": "accesos-betania",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 20,
+  "summary": "Match nine western bridge profiles to their approaches using OSM way junctions and 17 additional street references.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Adjust the deck grade, bank transitions and beam shapes at the western crossings. Keep the existing street and fixture IDs."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Self-review of five crossings from 17 angles. Verified both ends and the yellow edge at Camino de Cruces."
+    }
+  ],
+  "changes": {
+    "district/streets-occidente": {
+      "before": "671dcb3f64a37e72065f2a39b21649a3f965d176343d05e93e9d5545d3e05aff",
+      "after": "c3eedd1fad3050f3d48a5419bbb78a233bb0946350d6942abb54e584c5389ae6"
+    }
+  }
+}

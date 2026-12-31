@@ -1,5 +1,5 @@
 {
-  "context": "The road views cover commercial drives, traffic lanes, shaded residential streets and the approach to a bus stop between the western blocks and Betania. The base map retains separately modeled roads.",
+  "context": "The road views cover commercial drives, traffic lanes, shaded residential streets and the approach to a bus stop between the western blocks and Betania. The base map retains separately modeled roads. Five crossings have views from several angles. The way tags, road centerlines and terrain establish the connections. Concrete beams, clearances and approach profiles are estimates. The view from Camino de Cruces shows the yellow outer edge below Avenida de la Amistad.",
   "photos": [
     {
       "captureId": "1067441267838420",
@@ -243,6 +243,465 @@
         "streets-occidente"
       ],
       "observations": "A small covered stop stands against a relatively open green verge."
+    },
+    {
+      "captureId": "436173009310375",
+      "url": "https://www.mapillary.com/app/?pKey=436173009310375",
+      "title": "Mapillary 436173009310375",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704558084000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b2f7b15504db6bacf77ecc48231211c48f899fde9e09c7a2dc0088a4e7540cd8",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 436173009310375 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -1529.23,
+        -2854.95,
+        109
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "Ricardo J. Alfaro crosses the through road on a broad concrete deck. Side barriers rise over the traffic below."
+    },
+    {
+      "captureId": "1415100403221941",
+      "url": "https://www.mapillary.com/app/?pKey=1415100403221941",
+      "title": "Mapillary 1415100403221941",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704558104000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d4b988d87939ab4dc15c658470dbe16a0bbea486916f75c562c9aa3937fc952a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1415100403221941 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -1450.17,
+        -2841.2,
+        87.9
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The flyover has a continuous pale outer edge, a darker soffit and spaced piers. Keep the route underneath open."
+    },
+    {
+      "captureId": "381602828221156",
+      "url": "https://www.mapillary.com/app/?pKey=381602828221156",
+      "title": "Mapillary 381602828221156",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704558318000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "86eacefaa48d7c4f4c43fdaad6ae321651600e5a085eb3cd1b139a16275f861d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 381602828221156 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -1505.95,
+        -2817.38,
+        193.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A view under the crossing shows longitudinal beams between the headstocks and open space beside the piers."
+    },
+    {
+      "captureId": "1584578572326489",
+      "url": "https://www.mapillary.com/app/?pKey=1584578572326489",
+      "title": "Mapillary 1584578572326489",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704669475000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5ad9547f0ce2353a076adc7dfab6b2dde867bd2cac2b96f90b8df5adfcc2c64d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1584578572326489 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -834.5,
+        -2840.81,
+        125
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The eastern Simón Bolívar crossing has a low continuous concrete edge and an open lower route."
+    },
+    {
+      "captureId": "7555608521220048",
+      "url": "https://www.mapillary.com/app/?pKey=7555608521220048",
+      "title": "Mapillary 7555608521220048",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704532772000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c0f0e48583cfa9c81f0333851cdc76f177e5fd7e43ad0d2afa8c1299f64516e6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 7555608521220048 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -897.87,
+        -2886.2,
+        113.2
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "There is a separate lower traffic lane and railing alongside the elevated roadway."
+    },
+    {
+      "captureId": "193188753883877",
+      "url": "https://www.mapillary.com/app/?pKey=193188753883877",
+      "title": "Mapillary 193188753883877",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704563501000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "aebb1f2f8893eb076ee3680208968b3667f76e3dfa117ad9abc48bc0f56a9b1a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 193188753883877 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -851.53,
+        -2913.27,
+        222.7
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "Longitudinal shadows from the beams remain visible beyond the marked crossing on the lower road."
+    },
+    {
+      "captureId": "988442752805915",
+      "url": "https://www.mapillary.com/app/?pKey=988442752805915",
+      "title": "Mapillary 988442752805915",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704553060000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6c0a226226de0da4ef71a4a0ea2cd297d59ba51db707a177dcb4b02e30d9dccd",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 988442752805915 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -1400.51,
+        -2013.91,
+        53.4
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The southern Simón Bolívar deck rests on repeated supports. A green verge continues behind the columns."
+    },
+    {
+      "captureId": "1367173137252091",
+      "url": "https://www.mapillary.com/app/?pKey=1367173137252091",
+      "title": "Mapillary 1367173137252091",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704558396000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b561f5d42a5c744b91d0f07b4760187b4f6d56ab645d56db2a61b10c8afc2584",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1367173137252091 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -1431.56,
+        -2086.19,
+        174.7
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A palm stands in the foreground below the continuous elevated structure and its parapet."
+    },
+    {
+      "captureId": "1064990094783419",
+      "url": "https://www.mapillary.com/app/?pKey=1064990094783419",
+      "title": "Mapillary 1064990094783419",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704545882000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "512e1cdb89a29b5f81e058a223ef129c5805a2804c5c92be688f37f38afa5903",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1064990094783419 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -1367.27,
+        -2067.42,
+        0
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The raised road bends past a light-colored wall with open gaps below it."
+    },
+    {
+      "captureId": "464262792953299",
+      "url": "https://www.mapillary.com/app/?pKey=464262792953299",
+      "title": "Mapillary 464262792953299",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636048000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "542ef39906c1f61aad8869b0ea0a0aea72f9df74ebb6cf1118877eaa4bfbb11d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 464262792953299 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -17.47,
+        -6397.17,
+        274.3
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "Calle 80 B Oeste crosses the wide lower road on vertical piers with a narrow edge rail."
+    },
+    {
+      "captureId": "473753151869917",
+      "url": "https://www.mapillary.com/app/?pKey=473753151869917",
+      "title": "Mapillary 473753151869917",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704558915000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "9cf28f903c8b28640facc49879a3d8a86f36d8a211459ca21e88f37c2618833a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 473753151869917 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        11.4,
+        -6343.34,
+        24.2
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The elevated roadway drops gradually toward the wooded bank beyond the main crossing."
+    },
+    {
+      "captureId": "1520512792143554",
+      "url": "https://www.mapillary.com/app/?pKey=1520512792143554",
+      "title": "Mapillary 1520512792143554",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704635324000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "550774581a64b227e9a7676aaab60cd967037f2727c15f0918728c06991d125c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1520512792143554 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        43.72,
+        -6419.02,
+        21.6
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The approach has a shallow concrete edge. The space beneath remains open to the other carriageway."
+    },
+    {
+      "captureId": "817567230422633",
+      "url": "https://www.mapillary.com/app/?pKey=817567230422633",
+      "title": "Mapillary 817567230422633",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704637678000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "38e7e80c96f2e655322302be8c9b6079204e265288e05b26cf0f88ffdc6a897b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 817567230422633 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2728.14,
+        -3634.58,
+        52.5
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "There is a low roadside barrier by the leafy bank at the Amistad crossing. This angle cannot establish its height."
+    },
+    {
+      "captureId": "367733435889788",
+      "url": "https://www.mapillary.com/app/?pKey=367733435889788",
+      "title": "Mapillary 367733435889788",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704877624000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "959b95b688713fa3840d9350c5d4f5d840a6c935afc9ea4bd6f1c49502deddb2",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 367733435889788 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -2785.9,
+        -3642.53,
+        244.4
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The Amistad roadside has a raised green margin. The canopy of the large trees obscures the crossing."
+    },
+    {
+      "captureId": "695932929090556",
+      "url": "https://www.mapillary.com/app/?pKey=695932929090556",
+      "title": "Mapillary 695932929090556",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704920820200,
+      "date": "2024-01-10",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "7a959f4b793af9f5c7c7fbf4d1fbf1e0ab446208aa7abacad08fb854aa11e669",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 695932929090556 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2724.1,
+        -3684.56,
+        243
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A short dark rail follows the edge of the grass in front of the tree cover."
+    },
+    {
+      "captureId": "430036249840259",
+      "url": "https://www.mapillary.com/app/?pKey=430036249840259",
+      "title": "Mapillary 430036249840259",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704877622000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "f2f08bccc136bf1745ddd0e9a5582d24144feac1a47deed5c425b7d65008d51e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 430036249840259 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -2756.21,
+        -3656.69,
+        244.1
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The high side of the Amistad crossing has a short barrier beside a tree-lined grassy slope."
+    },
+    {
+      "captureId": "8024551330963546",
+      "url": "https://www.mapillary.com/app/?pKey=8024551330963546",
+      "title": "Mapillary 8024551330963546",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1724964977176,
+      "date": "2024-08-29",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "98e077a232cd84418b564cefe53c3b18e5bd41db656dfdec3e475fe637b3f54d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 8024551330963546 by edward, CC BY-SA 4.0",
+      "camera": [
+        -2761.8,
+        -3644.18,
+        24
+      ],
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "From Camino de Cruces, a yellow-ochre edge and a sloped grass bank frame the underpass. The abutment is set back from the lane."
     }
   ]
 }

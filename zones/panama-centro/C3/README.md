@@ -72,6 +72,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Betania and the western approach](../../../models/curbs/occidente.json) · [9 photo references](../../../evidence/curbs/occidente.json) · [Pueblo Nuevo](../../../models/curbs/pueblo.json) · [5 photo references](../../../evidence/curbs/pueblo.json) · [Credits](../../../credits/changes/calles-betania-pueblo.json)
 
+## Bridge approaches in Betania and western Panamá
+
+Nine elevated road segments meet sixteen approaches. The ramps extend onto the adjoining road instead of climbing to full height inside the bridge outline. References cover Ricardo J. Alfaro, two crossings on Simón Bolívar, Calle 80 B Oeste and Avenida de la Amistad.
+
+[Ricardo J. Alfaro](https://rolilink.github.io/open-pty/map/#C3-enlacealfaro) · [Tumba Muerto](https://rolilink.github.io/open-pty/map/#street-centro-alfaropaso) · [South approach](https://rolilink.github.io/open-pty/map/#street-centro-alfarorampa) · [Simón Bolívar](https://rolilink.github.io/open-pty/map/#street-centro-bolivarbajo) · [Southern crossing](https://rolilink.github.io/open-pty/map/#street-centro-bolivarsur) · [Aerial view](https://rolilink.github.io/open-pty/map/#C3-vistabolivar) · [Camino de Cruces](https://rolilink.github.io/open-pty/map/#street-centro-pasoamistad) · [Avenida de la Amistad](https://rolilink.github.io/open-pty/map/#C3-vistacruces)
+
+[Profiles](../../../src/west_approaches.js) · [Photo register](../../../evidence/curbs/occidente.json) · [Credits](../../../credits/changes/accesos-betania.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

@@ -1,4 +1,5 @@
-import {northRoad,northDetails} from './north_streets.js'
+import {northRoad} from './north_streets.js'
+import {westernBanks,roadSurface,westernDetails} from './west_approaches.js'
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import {addCentro} from './centro.js'
 import {waterfront,hotel,sharedFront,arcadeLink} from './balboa_frontage.js'
@@ -165,6 +166,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       prev=row
     }
   }
+  const westProfiles=westernBanks(data.streetDetails,data.roads)
   for (const [roadIndex,[id,width,bridge,points]] of data.roads.entries()) {
     if (bridges.has(id)) continue
     if(data.hillside?.has(id)) {
@@ -280,7 +282,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,.18,y+.05,elevation)
       continue
     }
-    if(northRoad(site,data.streetDetails,roadIndex,id,points,width,y,roadGround))continue
+    if(northRoad(site,data.streetDetails,roadIndex,id,points,width,y,roadSurface(westProfiles,id,roadGround)))continue
     const dense=id===85687069 || roadGround!==elevation || (data.lockSite &&
       points.some(([x,z])=>Math.abs(x+10173)<300 && Math.abs(z+5178)<300))
     if (width>=7) {
@@ -290,7 +292,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
     site.street(points,width,y,roadGround,.09,dense)
   }
-  northDetails(site,data.streetDetails,elevation)
+  westernDetails(site,data.streetDetails,elevation,westProfiles)
   // The generic ways may start several tiles away. Their ungraded
   // continuations now stream in short chunks, one owner per chunk.
   for(const [,width,,points] of data.tails||[]) {
