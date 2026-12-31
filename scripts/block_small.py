@@ -333,7 +333,16 @@ LOCERIA = dict(homes=(0xede1cd,0xe7d9bb,0xe0dfd4,0xc8d4ce,0xeae2de,0xd8c7b8),
                profiles=("hipped","gabled","gabled","flat","hipped","hipped"))
 
 
+DORADO = dict(homes=(0xedddc8,0xe1d9c7,0xe7e7de,0xd0c4a8,0xc9d4d5,0xe1cdba),
+              shops=(0xd9d2c7,0xd9d9d0,0xe2d3b3,0xdfdad2,0xc5bcb6,0xbebfbf),
+              roofs=(0x965743,0x985c4d,0x763e36,0x8e8477,0x766f66,0xaeb4b0),
+              trim=(0x38586c,0x815c45,0x4f5d62,0xa65345,0x9e723b,0x55656a),
+              profiles=("hipped","gabled","gabled","flat","hipped","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="el-dorado":
+        return DORADO
     if row.get("neighborhood")=="betania-sur":
         return LOCERIA
     if row.get("neighborhood")=="curundu-ancon":

@@ -600,3 +600,9 @@ distinct photos, then rerun the contributor map tests.
 - When an interchange hides the lower levels, compare the building from the height of the reference camera and from the sidewalk. Keep the mapped levels unless newer approved measurements correct them.
 - Follow every visible turn of a shopping gallery. Separate the deck from recessed glazing and give the projection a visible underside. A bow needs an oblique camera. A front view alone can hide the curve.
 - On sloping ground, sample the storefront and the road separately. Keep the resulting landscape strip clear of the road, other buildings and pedestrian access. Label inferred slopes in the photo record.
+
+### Rebuild a mall whose old study is on hold
+
+- Start with current OSM outlines and new, individually licensed photos. Keep the held sources and geometry quarantined. Count only active releases as existing owners. Verify the actual renderer and the credit ledger use the same rule.
+- Trace every wing. Count levels independently on each volume and leave the wall between adjacent wings free of entrances. Check for a parking deck at street level before adding windows. Review the main entrance, an end view and a wider view across the wings.
+- Check a street camera below the steepest edge of a pad. Sample terrain with the released site list. Historical records available to an authoring tool may contain a platform that is absent from the viewer. Check the bottom of every building on the affected slope and test the JSON terrain output in isolation.

@@ -303,3 +303,11 @@ The shared [boundary](scripts/centro_north.py) follows an approximate red outlin
 2,575 new building records in the marked area. 66 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files. Siglo XXI follows the bends of the interchange. A curved balcony marks Panamá Plaza. The grassy slope below Plaza Dos Mares meets a raised walk. Heights without measurements, wall returns, colors and bay spacing are estimates.
 
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/betania-sur.blend) · [GLB](models/studies/betania-sur.glb) · [21 Mapillary views](evidence/blocks/betania-sur.json) · [Credits](credits/changes/betania-sur.json)
+
+## El Dorado and Los Ángeles
+
+2,099 new building records in the marked area. The 43 prior sites keep their building shapes. Four have updated foundation depths. 14 studies have editable Blender and GLB files. Rebuild three mall volumes from current sources. Refit 26 earlier buildings to terrain without the old mall pad. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/el-dorado.blend) · [GLB](models/studies/el-dorado.glb) · [35 Mapillary views](evidence/blocks/el-dorado.json) · [Credits](credits/changes/el-dorado.json)
+
+The earlier El Dorado study is on hold. The Node authoring list included its terrain pad while the released viewer excluded it. The terrain sampler now drops held sites. Four earlier Centro buildings and 22 southern Betania buildings have corrected elevations or footing depths. Their outlines, floor counts, faces and materials are unchanged. These are corrections and do not add to coverage.

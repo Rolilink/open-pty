@@ -49,7 +49,8 @@ def colonnade(b, wall, poly, top, levels, form):
     column = min(step*.14, b.observed.get("pier", .17))
     repeated = form in ("porch", "band", "loggia", "arcade")
     rows = max(1, int(levels or 1)) if repeated else 1
-    if form in ("showroom", "window", "concourse", "split", "bow"):
+    if form in ("showroom", "window", "concourse", "split", "bow",
+                "dorado", "parking", "ribbons", "glassbox", "arches"):
         # Full-height glazing turns dark behind the edge beam. Short
         # projecting piers give each individual tenancy its own reveal.
         def panes(y, high, frame, reach):
@@ -64,12 +65,103 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.trim(back, at-.038, at+.038, y, high, depth*.21, 6)
             course(y, y+.13, .28, frame)
 
+        if form in ("dorado", "parking", "ribbons", "glassbox", "arches"):
+            # A paint band never substitutes for depth. Openings sit behind
+            # the plane of the frame and the walk has its own soffit.
+            if form == "parking":
+                b.palette.append(0x1f282c)
+                b.wall(*back,0,top,len(b.palette)-1)
+            else:
+                b.wall(*back,0,top,3)
+            if form == "dorado":
+                center = width*.50
+                half = min(width*.10,6.65)
+                for left,right in ((.1,center-half-1.32),(center+half+1.32,width-.1)):
+                    b.trim(back,left,right,0,.22,depth*.61,7)
+                    b.trim(back,left,right,top*.49,top*.556,depth*.82,7)
+                    b.trim(back,left,right,top*.8,top,depth*.68,2)
+                for j in range(1,divisions):
+                    at = j*step
+                    if abs(center-at)<half+1.32:
+                        continue
+                    b.trim(back,at-.18,at+.18,0,top*.81,depth*.87,7)
+                    b.trim(back,at-.85,at+.85,top*.62,top,depth*.99,6)
+                    for i in range(1,4):
+                        u0 = at-.85+i*.425
+                        b.trim(back,u0-.022,u0+.022,top*.63,top-.03,depth,4)
+                # Metallic red entry frame and a full-height glazed core.
+                b.trim(back,center-half,center+half,0,top,depth*.22,3)
+                for at in (center-half,center+half):
+                    b.trim(back,at-1.32,at+1.32,0,top,depth,5)
+                for i in range(1,7):
+                    at = center-half+2*half*i/7
+                    b.trim(back,at-.07,at+.07,0,top,depth*.31,2)
+                b.trim(back,center-half+1.32,center+half-1.32,top*.46,top*.49,depth*.32,2)
+                for left,right in ((.1,center-half-1.32),(center+half+1.32,width-.1)):
+                    b.trim(back,left,right,top*.54,top*.59,depth*.997,5)
+                return True
+            if form == "parking":
+                for j in range(1,divisions):
+                    u0 = j*step
+                    b.trim(back,u0-.11,u0+.11,0,top,depth*.81,7)
+                for i in range(3):
+                    y = top*i/3
+                    course(y,y+min(.68,top*.085),.98,7)
+                course(top-.31,top,.98,7)
+                # Street access has a glazed patch inside a frame on one end.
+                a0, a1 = step*.7, step*3.6
+                b.trim(back,a0,a1,.18,top-.19,depth*.992,3)
+                for k in range(6):
+                    u0=a0+(a1-a0)*k/6
+                    b.trim(back,u0-.047,u0+.047,0,top,depth,6)
+                for k in (a0,a1):
+                    b.trim(back,k-.39,k+.39,0,top,depth,5)
+                b.trim(back,a0,a1,top-.65,top,depth,5)
+                return True
+            if form == "ribbons":
+                floors=max(1,int(levels or 1))
+                for i in range(1,floors+1):
+                    y = top*i/floors
+                    course(y-top*.409/floors,y,1,7)
+                for j in range(1,divisions*2):
+                    at = j*step*.5
+                    b.trim(back,at-.049,at+.049,0,top,depth*.39,6)
+                return True
+            if form == "glassbox":
+                for j in range(1,divisions):
+                    at = j*step
+                    b.trim(back,at-.055,at+.055,0,top,depth*.26,2)
+                for i in range(1,11):
+                    y = top*i/11
+                    course(y,y+.032,.14,6)
+                course(top-.29,top,1,5)
+                course(top*.304,top*.336,.71,5)
+                return True
+            spring=top*.72
+            for j in range(divisions):
+                lo,hi = step*j,step*(j+1)
+                if j:
+                    b.trim(back,lo-.22,lo+.22,0,spring,depth*.79,7)
+                for k in range(12):
+                    def point(i, d):
+                        w=i/12
+                        rise=top*.15*(1-(2*w-1)**2)**.5
+                        return (*xy(margin+lo+step*w,d),spring+rise)
+                    m0,m1=point(k,0),point(k+1,0)
+                    f0,f1=point(k,depth),point(k+1,depth)
+                    b.face(4,[m0,m1,f1,f0])
+                    b.face(7,[m0,(*m0[:2],top),(*m1[:2],top),m1])
+            course(top*.404,top*.46,.97,5)
+            return True
         if form == "concourse":
             rows = max(1, int(levels or 2))
             for i in range(rows):
                 y, high = top*i/rows, top*(i+1)/rows
                 panes(y, high-.32, 7, .95)
                 course(high-.32, high, 1, 7, cap=(i+1==rows))
+                if b.ref=="w1123199466" and i==2:
+                    course(y+.1, high-.52, .8, 7)
+                    course(y+.51, high-.79, .84, 3)
                 if b.observed.get("deck") and i==1:
                     course(high-.82, high-.45, 1, 2)
                     for j in range(1,divisions):
@@ -237,7 +329,7 @@ def frontage(b, poly, height, levels, tags):
         # Carry the visible plinth around the return. Blind walls at the
         # rear stay plain unless the register supports additional relief.
         if top > 3.0:
-            b.wall(*pair[0],*pair[1],0,.37,5)
+            b.wall(*pair[0],*pair[1],0,.37,7 if form=="split" else 5)
             b.wall(*pair[0],*pair[1],.37,top-.23,7)
             b.wall(*pair[0],*pair[1],top-.23,top,2)
         else:

@@ -90,6 +90,12 @@ for(const z of zones){
         '[Southern Betania]('+view('C3-betaniasur')+') · [La Alameda]('+view('C3-laalameda')+') · [Siglo XXI]('+view('street-centro-sigloxxi')+') · [Dos Mares]('+view('street-centro-dosmares')+') · [Panamá Plaza]('+view('street-centro-panamaplaza-detail')+') · [City Plaza]('+view('street-centro-citybetania')+') · [Supermarket]('+view('street-centro-loceria-super')+')','',
         '[Blender](../../../models/studies/betania-sur.blend) · [GLB](../../../models/studies/betania-sur.glb) · [21 Mapillary views](../../../evidence/blocks/betania-sur.json) · [Credits](../../../credits/changes/betania-sur.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## El Dorado and Los Ángeles','',
+        '2,099 new building records in the marked area. The 43 prior sites keep their building shapes. Four have updated foundation depths. 14 studies have editable Blender and GLB files.','',
+        '[Mall district]('+view('C3-doradoplan')+') · [Main entry]('+view('street-centro-doradoesquina')+') · [North wing]('+view('street-centro-doradonorte')+') · [South deck]('+view('street-centro-doradosur-detail')+') · [Sun Tower Mall]('+view('street-centro-suntower')+') · [La Galería]('+view('street-centro-galeria')+') · [Plaza Niko]('+view('street-centro-nikodorado')+') · [Los Ángeles]('+view('C3-angelesnorte')+')','',
+        '[Blender](../../../models/studies/el-dorado.blend) · [GLB](../../../models/studies/el-dorado.glb) · [35 Mapillary views](../../../evidence/blocks/el-dorado.json) · [Credits](../../../credits/changes/el-dorado.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',
