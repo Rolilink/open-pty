@@ -30,6 +30,14 @@ Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa
 
 [Blender](../../../models/studies/rio-abajo-este.blend) · [GLB](../../../models/studies/rio-abajo-este.glb) · [34 Mapillary views](../../../evidence/blocks/rio-abajo-este.json) · [Credits](../../../credits/changes/rio-abajo-este.json)
 
+## Parque Lefevre and the Panamá Viejo approach
+
+671 new building records in the marked area. 193 previously mapped sites retain their existing geometry. 11 studies have editable Blender and GLB files.
+
+[Area](https://rolilink.github.io/open-pty/map/#C4-lefevrenorte) · [Plaza España I](https://rolilink.github.io/open-pty/map/#street-centro-espanauno-detail) · [Victoriano Lorenzo](https://rolilink.github.io/open-pty/map/#street-centro-victorianoph) · [Iglesia Universal](https://rolilink.github.io/open-pty/map/#street-centro-universal) · [Auto Centro](https://rolilink.github.io/open-pty/map/#street-centro-autocentro) · [La Asunción](https://rolilink.github.io/open-pty/map/#street-centro-asuncion-detail) · [Súper 99](https://rolilink.github.io/open-pty/map/#street-centro-balboamercado) · [De Sedas](https://rolilink.github.io/open-pty/map/#street-centro-desedas)
+
+[Blender](../../../models/studies/parque-lefevre.blend) · [GLB](../../../models/studies/parque-lefevre.glb) · [36 Mapillary views](../../../evidence/blocks/parque-lefevre.json) · [Credits](../../../credits/changes/parque-lefevre.json)
+
 ## One task to try
 
 Check the tower silhouette against the shoreline and the arches next to it.

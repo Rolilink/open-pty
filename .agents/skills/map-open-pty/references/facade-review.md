@@ -648,3 +648,9 @@ distinct photos, then rerun the contributor map tests.
 - Follow the visible edge of an awning through every opening. On a two-level facade, a dark line painted across the glazing can leave the false impression of a full-height arch. Recess the lower openings under a real canopy and give its underside a contrasting material.
 - Keep repeated shop eaves inside the measured outline. Check them from an oblique viewpoint and separate adjoining trim sections to prevent duplicate end faces.
 - Use a corner view to separate a parish gate, a courtyard and the sanctuary roof. Record the limits of the photograph when the gate hides the wall behind it.
+
+### Keep a tower separate from the short parts at its base
+
+- A podium may be the only part with a recorded level count. Inspect the upper shaft in at least two views. Preserve the low part and its tags, and label a separate shaft height as estimated if no measurement exists. Test both heights after baking.
+- Check the depth and color order of a service entrance under its canopy in an oblique view. Use a second shot to distinguish a dark door from the shadow of the eave.
+- At a small bell tower, check whether sky shows through the openings before adding glazing. Build the inner returns and verify the silhouette from opposite sides.

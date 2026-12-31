@@ -389,7 +389,16 @@ RIO_EAST = dict(homes=(0xdfd4bc,0xe1dbcb,0xd6c8b1,0xc6d5ca,0xdbbba3,0xc6cfce,0xe
                 profiles=("hipped","gabled","flat","gabled","hipped","flat"))
 
 
+LEFEVRE = dict(homes=(0xded1b9,0xe2dfd6,0xbbd3d4,0xddb4a2,0xe1d7bc,0xd1d8c5,0xd5c0ad,0xe7dbc6),
+               shops=(0xd9d7c9,0xd1dbdc,0xbfbfb5,0xe4cca8,0xe1d293,0xc6ccca),
+               roofs=(0xac6451,0xb37357,0xa5a198,0x818f9a,0xb9b7b5,0xa77460,0x9aa5ac,0x875648),
+               trim=(0xad5547,0xb07348,0x557d83,0x556e93,0x998260,0x80817e),
+               profiles=("gabled","hipped","flat","gabled","flat","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="parque-lefevre":
+        return LEFEVRE
     if row.get("neighborhood")=="rio-abajo-este":
         return RIO_EAST
     if row.get("neighborhood")=="rio-abajo-oeste":

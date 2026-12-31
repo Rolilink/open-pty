@@ -365,3 +365,11 @@ The retaining wall by the road is outside the building outline and remains for t
 [Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/rio-abajo-este.blend) · [GLB](models/studies/rio-abajo-este.glb) · [34 Mapillary views](evidence/blocks/rio-abajo-este.json) · [Credits](credits/changes/rio-abajo-este.json)
 
 The automatic search found partial views of the industrial yards. Hidden service walls, gate spacing and roof rises remain approximate. The frontages keep their tagged floor counts, including the single storey at El Satélite.
+
+## Parque Lefevre and the Panamá Viejo approach
+
+671 new building records in the marked area. 193 previously mapped sites retain their existing geometry. 11 studies have editable Blender and GLB files. The white tower at Plaza España I rises above a two-storey podium beside the red balconies of Victoriano Lorenzo. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/parque-lefevre.blend) · [GLB](models/studies/parque-lefevre.glb) · [36 Mapillary views](evidence/blocks/parque-lefevre.json) · [Credits](credits/changes/parque-lefevre.json)
+
+The tower estimate is 38.4 m, based on approximately twelve levels seen in two views. The separate podium keeps the recorded two levels. The selected boundary cuts through the approach to Panamá Viejo.

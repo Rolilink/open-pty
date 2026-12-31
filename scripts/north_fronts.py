@@ -43,6 +43,20 @@ def colonnade(b, wall, poly, top, levels, form):
         if cap and hi < top-.001:
             b.face(color, [(*t,hi) for t in (r, s, c, a)])
 
+    if form == "portal":
+        from north_lefevre import entry
+        entry(b,back,width,depth,top)
+        return True
+    if form == "chapel":
+        b.wall(*back,0,top,7)
+        course(.16,.42,.54,2)
+        course(top-.26,top,.96,2)
+        count=max(3,round(width/5.1))
+        for j in range(count):
+            at=width*(j+.5)/count
+            b.trim(back,at-.82,at+.82,1.26,3.48,depth*.36,6)
+            b.trim(back,at-.9,at+.9,1.09,1.26,depth*.58,7)
+        return True
     if form == "parish":
         b.wall(*back,0,top,7)
         course(.01,.33,.98,5)
@@ -423,6 +437,19 @@ def colonnade(b, wall, poly, top, levels, form):
             if form=="showroom":
                 course(lip-.17,lip-.02,.91,5)
         return True
+    if form=="workshop" and b.ref=="w1290491406":
+        # Dark service doors below a broad yellow awning with a blue lip.
+        apron = min(top*.61,3.62)
+        b.wall(*back,0,top,6)
+        for j in range(divisions):
+            lo,hi=step*j,step*(j+1)
+            b.trim(back,lo+.08,hi-.08,.05,apron-.11,.11,3)
+            if j:
+                b.trim(back,lo-.10,lo+.10,.02,apron,depth*.82,5)
+        course(apron-.10,apron+.11,1,5,soffit=6)
+        course(apron+.11,top-.28,.98,7)
+        course(top-.28,top,.96,5)
+        return True
     if form in ("store","service","market","workshop"):
         apron = top*.57 if top < 4 else min(top*.62, 3.48)
         # Roll-up shutters sit behind the plinth and under a projecting lip.
@@ -553,6 +580,10 @@ def colonnade(b, wall, poly, top, levels, form):
 
 def frontage(b, poly, height, levels, tags):
     form = b.observed["front"]
+    if form == "asuncion":
+        from north_lefevre import asuncion
+        asuncion(b,poly,height)
+        return
     if form == "terrano":
         from north_terrano import terrano
         terrano(b,poly,height,levels)
@@ -586,6 +617,8 @@ def frontage(b, poly, height, levels, tags):
                 b.trim((*p,*q),.07,d-.07,y,y+.075,.11,4)
     shape = tags.get("roof:shape") or b.observed.get("roofForm")
     roof_height = height-(.86 if b.observed.get("crests") else 0)
+    if form=="portal" and b.ref=="w1286386309":
+        roof_height=height-1.27
     top = b.roof_profile([poly], shape, roof_height, True, tags)
     x, z = b.row["street"]
 

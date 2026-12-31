@@ -1658,3 +1658,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/rio-abajo-este.json) · [Study sources](models/studies/rio-abajo-este.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [34 Mapillary views](evidence/blocks/rio-abajo-este.json) by kaart5, kaart_1, kaart_2, kaart_4 (2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Retail shutters, loading yards with wide painted gates, compact stucco houses and five-storey apartment blocks share the same streets. The low road walls, steel awnings and roof forms inform procedural variants. Unconfirmed boundaries and heights are estimates. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## Parque Lefevre and the Panamá Viejo approach
+
+[Building register](models/blocks/parque-lefevre.json) · [Study sources](models/studies/parque-lefevre.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[36 Mapillary views](evidence/blocks/parque-lefevre.json) by edward, kaart5, kaart_1, kaart_2, kaart_4 (2018-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The residential highrise above Plaza España, Victoriano Lorenzo's red balconies, a narrow bell tower and a tall glazed entrance require their own forms. Nearby homes use short covered porches, low painted walls and a mix of light and red roofs. Estimate only unmeasured heights and keep older or obstructed street views as context. The register links each image with its observations. No photos or sign artwork are bundled.

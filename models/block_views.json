@@ -872,5 +872,45 @@
     "area": "rio-abajo-este",
     "name": "Santiago Apóstol",
     "above": "C4-santiagoapostol"
+  },
+  "w1479366224": {
+    "area": "parque-lefevre",
+    "name": "Plaza Portobelo",
+    "above": "C4-portobelo"
+  },
+  "w1433928615": {
+    "area": "parque-lefevre",
+    "name": "P. H. Plaza España I",
+    "above": "C4-espanauno"
+  },
+  "w1433928611": {
+    "area": "parque-lefevre",
+    "name": "P.H. Victoriano Lorenzo",
+    "above": "C4-victorianoph"
+  },
+  "w1286386309": {
+    "area": "parque-lefevre",
+    "name": "Iglesia Universal",
+    "above": "C4-universal"
+  },
+  "w1290491406": {
+    "area": "parque-lefevre",
+    "name": "Auto Centro Santa Elena",
+    "above": "C4-autocentro"
+  },
+  "w385890681": {
+    "area": "parque-lefevre",
+    "name": "Nuestra Señora de la Asunción",
+    "above": "C4-asuncion"
+  },
+  "w476796693": {
+    "area": "parque-lefevre",
+    "name": "Súper 99 Balboa",
+    "above": "C4-balboamercado"
+  },
+  "w1491873524": {
+    "area": "parque-lefevre",
+    "name": "P.H. De Sedas",
+    "above": "C4-desedas"
   }
 }
