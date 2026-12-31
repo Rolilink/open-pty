@@ -2,11 +2,11 @@
 
 Puedes ayudar aunque nunca hayas programado ni abierto Blender. Un agente es un asistente que, con tu permiso, puede trabajar en una carpeta de tu computadora. Tú eliges el lugar y revisas el resultado. El video usa una computadora Mac como ejemplo. También hay indicaciones para Linux y Windows con WSL.
 
-**[Ver el tutorial en español latino](https://github.com/user-attachments/assets/f58ceaa0-71e9-4c1e-8139-ce03eede8cc7)** · [Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
+**[Empezar con el video corto y tres mensajes](guia-rapida.md)** · [Tutorial detallado en español latino](https://github.com/user-attachments/assets/f58ceaa0-71e9-4c1e-8139-ce03eede8cc7) · [Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
 
 **[Copiar los mensajes para tu agente](mensajes-para-tu-agente.md)**
 
-El tutorial dura 5 min 28 s. Busca el paso que necesites en la barra del video.
+El tutorial detallado dura 5 min 28 s. Busca el paso que necesites en la barra del video.
 
 | Tiempo | Qué aprenderás |
 |---|---|
@@ -99,12 +99,12 @@ Si quieres abrirlo tú, usa [la descarga oficial de Blender](https://www.blender
 Este paso solo hace falta para buscar fotos de calle desde la herramienta. El mapa incluido y las consultas al extracto local de OpenStreetMap funcionan sin esa clave.
 
 1. Inicia sesión en [Mapillary](https://www.mapillary.com/) con tu propia cuenta. Abre el [panel de desarrolladores](https://www.mapillary.com/dashboard/developers).
-2. Si ya tienes una aplicación, ábrela. Si no, elige **Register Application**. Pon un nombre reconocible, como *Mi cuadra de Panamá*, y describe el uso real, por ejemplo *Consultar imágenes públicas para revisar una cuadra de Panamá en 3D*. Completa los campos que te pida el formulario. No necesitas publicar fotos.
-3. **Deja de compartir y grabar tu pantalla.** Abre la ficha de tu aplicación. Localiza **Client Access Token**. Espera el aviso del siguiente paso para copiarlo. El identificador y el secreto de la aplicación son campos distintos. La [guía de Mapillary](https://mapillary.github.io/mapillary-js/docs/intro/try/) explica dónde obtener la clave.
+2. Si ya tienes una aplicación, busca su fila. Si necesitas una, elige **Register application**. En **Application name** puedes escribir *Mi cuadra en Panamá*. En **Description** describe el uso real, por ejemplo *Consultar fotos de calles para modelar mi barrio en Open PTY*. Completa tus datos y activa solo **READ** para esta consulta. Pulsa **Register**.
+3. En la fila de tu aplicación, busca la columna **Access Token**. Al elegir **View** puede aparecer el valor completo. Si grabas o compartes pantalla, oculta esa ventana antes de abrirlo. La [guía de Mapillary](https://mapillary.github.io/mapillary-js/docs/intro/try/) llama a esta clave **Client Access Token**. Espera el aviso del siguiente paso antes de copiarla.
 
 ## 6. Guarda la clave tú mismo
 
-**Pausa cualquier grabación y deja de compartir pantalla.** No pegues la clave en el chat, una instrucción del agente, un comentario, un archivo del repositorio o una captura. El agente solo necesita decirte cómo abrir una terminal personal en la carpeta que contiene `README.md` y `scripts`.
+**Mantén el valor fuera de las grabaciones y la pantalla compartida.** No pegues la clave en el chat, una instrucción del agente, un comentario, un archivo del repositorio o una captura. El agente solo necesita decirte cómo abrir una terminal personal en la carpeta que contiene `README.md` y `scripts`.
 
 En Mac, abre Finder, busca la carpeta del proyecto, haz clic en ella con el botón derecho y elige **Nueva ventana de Terminal en la carpeta** en Servicios. En Linux puedes usar **Abrir en una terminal** en tu gestor de archivos. Si no encuentras la opción, pide instrucciones para tu equipo. Ejecuta esta línea personalmente sin agregar nada al final. En Windows, el ejemplo requiere [WSL](https://learn.microsoft.com/es-es/windows/wsl/), la misma carpeta de trabajo y el mismo usuario que usarás para ejecutar el proyecto.
 
@@ -112,7 +112,7 @@ En Mac, abre Finder, busca la carpeta del proyecto, haz clic en ella con el bot�
 python3 scripts/configurar_mapillary.py
 ```
 
-Espera el aviso. Vuelve a Mapillary, copia el **Client Access Token** en privado, regresa a la terminal y pega la clave **una sola vez**. Pulsa **Enter**. No aparecen letras ni puntos. El programa guarda el valor en tu perfil con acceso solo para tu usuario, en `~/.config/open-pty/mapillary.token`. Es un archivo local de texto con permisos restringidos, no una caja fuerte cifrada. Si detecta una clave existente o una variable configurada, las conserva. Copia un texto sin importancia para sustituir el contenido actual del portapapeles. Si usas un historial del portapapeles, borra también esa entrada.
+Espera el aviso. Vuelve a Mapillary, pulsa **View** y luego **Copy** en privado, regresa a la terminal y pega la clave **una sola vez**. Pulsa **Enter**. No aparecen letras ni puntos. El programa guarda el valor en tu perfil con acceso solo para tu usuario, en `~/.config/open-pty/mapillary.token`. Es un archivo local de texto con permisos restringidos, no una caja fuerte cifrada. Si detecta una clave existente o una variable configurada, las conserva. Copia un texto sin importancia para sustituir el contenido actual del portapapeles. Si usas un historial del portapapeles, borra también esa entrada.
 
 Si no aparece el aviso, no pegues la clave. Comprueba que abriste tu propia terminal, fuera del chat, en la carpeta correcta. Si se publicó una clave por error, revócala en Mapillary y genera una nueva. Consulta la [configuración de Mapillary](../MAPILLARY.md#setup) para otras opciones.
 
