@@ -84,6 +84,12 @@ for(const z of zones){
         '[Curundú from above]('+view('C3-curundu')+') · [La Locería]('+view('street-centro-loceria-detail')+') · [Mercado de Calzados]('+view('street-centro-calzados')+') · [School gallery]('+view('street-centro-aulas-ancon')+') · [Loading bays]('+view('street-centro-curundu-sur')+') · [Fuel canopy]('+view('street-centro-curundu-surtidor')+')','',
         '[Blender](../../../models/studies/curundu-ancon.blend) · [GLB](../../../models/studies/curundu-ancon.glb) · [21 Mapillary views](../../../evidence/blocks/curundu-ancon.json) · [Credits](../../../credits/changes/curundu-ancon.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## La Locería and La Alameda','',
+        '2,575 new building records in the marked area. 66 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files.','',
+        '[Southern Betania]('+view('C3-betaniasur')+') · [La Alameda]('+view('C3-laalameda')+') · [Siglo XXI]('+view('street-centro-sigloxxi')+') · [Dos Mares]('+view('street-centro-dosmares')+') · [Panamá Plaza]('+view('street-centro-panamaplaza-detail')+') · [City Plaza]('+view('street-centro-citybetania')+') · [Supermarket]('+view('street-centro-loceria-super')+')','',
+        '[Blender](../../../models/studies/betania-sur.blend) · [GLB](../../../models/studies/betania-sur.glb) · [21 Mapillary views](../../../evidence/blocks/betania-sur.json) · [Credits](../../../credits/changes/betania-sur.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

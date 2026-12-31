@@ -1604,3 +1604,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Building register](models/blocks/curundu-ancon.json) · [Study sources](models/studies/curundu-ancon.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
 
 [21 Mapillary views](evidence/blocks/curundu-ancon.json) by kaart5, kaart_1, kaart_2, kaart_4, stephanieev, youthmappersup (2018-01, 2021-06, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Mapillary views on the approaches to La Locería, Curundú and the Ancón school frontage show painted masonry, metalwork, shutters, corrugated sheds, open service canopies and sheltered galleries. These patterns guide estimates. The references do not establish present occupancy or hidden walls. The register links each image with its observations. No photos or sign artwork are bundled.
+
+## La Locería and La Alameda
+
+[Building register](models/blocks/betania-sur.json) · [Study sources](models/studies/betania-sur.sources.json). Footprints and tagged heights © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The Geofabrik Panama extract is dated 26 December 2026. Grade uses the pinned Copernicus terrain data credited above.
+
+[21 Mapillary views](evidence/blocks/betania-sur.json) by kaart5, kaart_1, kaart_2, kaart_4, kaartcam (2015-11, 2024-01), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The road sequences show long showrooms, divided fascias, recessed storefronts and projecting gallery slabs. Two residential views show red roof edges and pale boundary walls. Slip roads hide some floors. Shop locations, occupancy and recent renovations remain uncertain. The register links each image with its observations. No photos or sign artwork are bundled.

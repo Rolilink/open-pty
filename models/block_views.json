@@ -607,5 +607,30 @@
     "area": "curundu-ancon",
     "name": "Talleres de Curundú",
     "above": "C3-talleres-curundu"
+  },
+  "w558571882": {
+    "area": "betania-sur",
+    "name": "Centro Comercial Siglo XXI",
+    "above": "C3-sigloxxi"
+  },
+  "w1281352890": {
+    "area": "betania-sur",
+    "name": "Plaza Dos Mares",
+    "above": "C3-dosmares"
+  },
+  "w1319126732": {
+    "area": "betania-sur",
+    "name": "Panamá Plaza",
+    "above": "C3-panamaplaza"
+  },
+  "w1280954980": {
+    "area": "betania-sur",
+    "name": "City Plaza de Betania",
+    "above": "C3-citybetania"
+  },
+  "w1280954970": {
+    "area": "betania-sur",
+    "name": "Salón de La Locería",
+    "above": "C3-salonbetania"
   }
 }

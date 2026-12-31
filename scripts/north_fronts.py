@@ -21,7 +21,7 @@ def colonnade(b, wall, poly, top, levels, form):
 
     margin = min(.71, length*.09)
     width = length-2*margin
-    depth = min(width*.14, b.observed.get("depth", 1.32))
+    depth = min(width*(.37 if form=="bow" else .16), b.observed.get("depth", 1.32))
     p, q = xy(margin, 0), xy(length-margin, 0)
     while depth >= .25:
         r, s = xy(margin, depth), xy(length-margin, depth)
@@ -36,10 +36,10 @@ def colonnade(b, wall, poly, top, levels, form):
     b.wall(*s, *q, 0, top, 2)
     back = (*r, *s)
 
-    def course(lo, hi, reach, color, *, cap=True):
+    def course(lo, hi, reach, color, *, cap=True, soffit=4):
         a, c = xy(margin, depth*(1-reach)), xy(length-margin, depth*(1-reach))
         b.wall(*a, *c, lo, hi, color)
-        b.face(4, [(*t,lo) for t in (a, c, s, r)])
+        b.face(soffit, [(*t,lo) for t in (a, c, s, r)])
         if cap and hi < top-.001:
             b.face(color, [(*t,hi) for t in (r, s, c, a)])
 
@@ -49,6 +49,96 @@ def colonnade(b, wall, poly, top, levels, form):
     column = min(step*.14, b.observed.get("pier", .17))
     repeated = form in ("porch", "band", "loggia", "arcade")
     rows = max(1, int(levels or 1)) if repeated else 1
+    if form in ("showroom", "window", "concourse", "split", "bow"):
+        # Full-height glazing turns dark behind the edge beam. Short
+        # projecting piers give each individual tenancy its own reveal.
+        def panes(y, high, frame, reach):
+            b.wall(*back, y, high, 3)
+            for j in range(divisions):
+                lo, hi = step*j, step*(j+1)
+                if j:
+                    b.trim(back, lo-column, lo+column, y, high, depth*reach, frame)
+                n = max(2,round(step/2.5))
+                for k in range(1,n):
+                    at = lo+step*k/n
+                    b.trim(back, at-.038, at+.038, y, high, depth*.21, 6)
+            course(y, y+.13, .28, frame)
+
+        if form == "concourse":
+            rows = max(1, int(levels or 2))
+            for i in range(rows):
+                y, high = top*i/rows, top*(i+1)/rows
+                panes(y, high-.32, 7, .95)
+                course(high-.32, high, 1, 7, cap=(i+1==rows))
+                if b.observed.get("deck") and i==1:
+                    course(high-.82, high-.45, 1, 2)
+                    for j in range(1,divisions):
+                        k = j*step
+                        b.trim(back,k+.33,k+.56,.02,high-.83,depth*.56,7)
+                course(high-.45, high-.33, .89, 5)
+                if i:
+                    for h in (.46, .87):
+                        course(y+h, y+h+.05, .87, 5)
+            return True
+        if form == "bow":
+            # A swept slab over a flat inset. The closely spaced arc
+            # segments stay inside the surveyed facade at all times.
+            h = top*.5
+            panes(0, h-.34, 7, .22)
+            panes(h, top-.41, 5, .26)
+            def swept(low, high, color, fraction):
+                for j in range(24):
+                    def at(t):
+                        return xy(margin+width*t, depth*(1-fraction*(.23+3.08*t*(1-t))))
+                    left, right = at(j/24), at((j+1)/24)
+                    r0 = xy(margin+width*j/24,depth)
+                    r1 = xy(margin+width*(j+1)/24,depth)
+                    b.wall(*left,*right,low,high,color)
+                    b.face(4,[(*v, low) for v in (left,right,r1,r0)])
+                    b.face(color,[(*v, high) for v in (r0,r1,right,left)])
+                    if j == 0:
+                        b.wall(*r0,*left,low,high,color)
+                    if j == 23:
+                        b.wall(*right,*r1,low,high,color)
+            swept(h-.34,h,7,1)
+            swept(h,h+.69,5,.93)
+            swept(h+.80,h+.89,7,.96)
+            swept(top-.41,top,7,1)
+            return True
+        if b.ref == "w1281352890":
+            # Dos Mares sits approximately four metres above the service
+            # road. Its grass bank is landscape only. The roof and walls
+            # end at the OSM ring. The nearest road edge is >7 m away.
+            b.palette.append(0x84995a)
+            turf = len(b.palette)-1
+
+            def strip(lo, hi, d0, d1, y0, y1, mat):
+                b.face(mat,[(*xy(lo,-d0), y0),(*xy(hi,-d0), y0),
+                            (*xy(hi,-d1), y1),(*xy(lo,-d1), y1)])
+
+            strip(margin,length-margin,0,1.82,.035,.035,2)
+            strip(margin,length-margin,1.82,2.07,.035,.065,7)
+            strip(margin,length-margin,2.07,2.08,.065,-.11,7)
+            strip(margin,length-margin,2.08,6.58,-.11,-4.95,turf)
+            for t in (margin,length-margin):
+                pts=[(*xy(t,0),.035),(*xy(t,-2.08),.035),
+                     (*xy(t,-6.58),-4.95),(*xy(t,0),-4.95)]
+                b.face(4,pts if t==margin else pts[::-1])
+        lip = max(1.7, top*({"showroom":.60, "window":.9, "split":.57}[form]))
+        panes(0,lip,5 if form == "window" else 7,.81)
+        b.wall(*back,lip,top,7)
+        if form == "split":
+            b.palette.append(int(b.observed["splitColor"][1:],16))
+            mid = width*round(divisions*.5)/divisions
+            for start,end,color in [(0,mid,5),(mid,width,len(b.palette)-1)]:
+                b.trim(back,start+.04,end-.04,lip,top-.14,depth*.94,color)
+            course(lip-.13,lip,1,2)
+            course(top-.14,top,.99,7)
+        else:
+            course(lip,top,1,5 if form=="window" else 7, soffit=2 if form=="showroom" else 4)
+            if form=="showroom":
+                course(lip-.17,lip-.02,.91,5)
+        return True
     if form in ("store","service","market","workshop"):
         apron = top*.57 if top < 4 else min(top*.62, 3.48)
         # Roll-up shutters sit behind the plinth and under a projecting lip.
@@ -132,10 +222,17 @@ def frontage(b, poly, height, levels, tags):
         return (1+front)**2*min(32,width)**.69/(dist+10)
 
     shell = set_precision(poly,0).buffer(.003)
-    done = False
+    # Shopping rows can span multiple setbacks. Select the actual edges
+    # by midpoints instead of extending relief across a jog or a driveway.
+    picked = b.observed.get("frontAt", [])
+    found = set()
     for pair in sorted(edges(poly), key=rank, reverse=True):
-        if not done and colonnade(b,pair,shell,top,levels,form):
-            done = True
+        (x0,z0), (x1,z1) = pair
+        match = next((i for i,(a,c) in enumerate(picked)
+                      if hypot((x0+x1)*.5-a,(z0+z1)*.5-c)<1.2), None)
+        want = match is not None if picked else not found
+        if want and colonnade(b,pair,shell,top,levels,form):
+            found.add(match)
             continue
         # Carry the visible plinth around the return. Blind walls at the
         # rear stay plain unless the register supports additional relief.
@@ -145,5 +242,5 @@ def frontage(b, poly, height, levels, tags):
             b.wall(*pair[0],*pair[1],top-.23,top,2)
         else:
             b.wall(*pair[0],*pair[1],0,top,7)
-    if not done:
-        raise ValueError((b.ref, "No clear street frontage"))
+    if len(found) != max(1,len(picked)):
+        raise ValueError((b.ref, "Check the selected facade edges", found))

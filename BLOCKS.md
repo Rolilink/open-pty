@@ -297,3 +297,9 @@ The [crossing guide](models/skyline/paseomar.md) covers two road decks, both sid
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/curundu-ancon.blend) · [GLB](models/studies/curundu-ancon.glb) · [21 Mapillary views](evidence/blocks/curundu-ancon.json) · [Credits](credits/changes/curundu-ancon.json)
 
 The shared [boundary](scripts/centro_north.py) follows an approximate red outline, closed at the northern gap and the cropped eastern margin. The selector assigns an entire footprint by its interior point, skips earlier models and does not trim buildings along the line.
+
+## La Locería and La Alameda
+
+2,575 new building records in the marked area. 66 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files. Siglo XXI follows the bends of the interchange. A curved balcony marks Panamá Plaza. The grassy slope below Plaza Dos Mares meets a raised walk. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/betania-sur.blend) · [GLB](models/studies/betania-sur.glb) · [21 Mapillary views](evidence/blocks/betania-sur.json) · [Credits](credits/changes/betania-sur.json)

@@ -594,3 +594,9 @@ distinct photos, then rerun the contributor map tests.
 
 - Check that a recess remains visible through an open guard against the light. Use thin rails with upright posts where the photo supports them. Give the projecting slab a readable underside and avoid coincident caps between adjacent levels.
 - On a low shopping row, separate the roof material from the shutter paint. Check one level street view and an oblique view. Review the color of the closed doors, the shadow below the lip and the rhythm of the piers before adding sign detail.
+
+### Check the wall on each side of a setback
+
+- When an interchange hides the lower levels, compare the building from the height of the reference camera and from the sidewalk. Keep the mapped levels unless newer approved measurements correct them.
+- Follow every visible turn of a shopping gallery. Separate the deck from recessed glazing and give the projection a visible underside. A bow needs an oblique camera. A front view alone can hide the curve.
+- On sloping ground, sample the storefront and the road separately. Keep the resulting landscape strip clear of the road, other buildings and pedestrian access. Label inferred slopes in the photo record.
