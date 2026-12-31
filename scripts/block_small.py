@@ -29,10 +29,10 @@ def edges(poly):
         yield from zip(ring.coords, ring.coords[1:])
 
 
-def shade(b, poly, h, base):
+def shade(b, poly, h, base, rim=7):
     # Do not turn an open canopy into an enclosed little building.
     lip = min(.46, (h-base)*.18)
-    b.perimeter(poly, h-lip, h, 7)
+    b.perimeter(poly, h-lip, h, rim)
     b.roof(poly, h)
     b.roof(poly, h-lip, 4, down=True)
     width = min(.21, poly.area/poly.length*.22)
@@ -226,7 +226,7 @@ def build_small(b, poly, h, tags, district):
             top = h-height
             # Keep exact intersection points until export. Early centimetre
             # snapping can turn a ridge endpoint into two opposing return walls.
-            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST,EXPO,CENTRAL,*BELLA) else poly
+            roof = set_precision(poly,0) if b.precise_ridge else poly
             if b.ref=="r17620065":
                 school_roof(b,roof,top,h)
             else:
@@ -317,7 +317,18 @@ SERVICE = dict(homes=(0xe1d6c6,0xc7c7b9,0xe3e1cc,0xe1dfcf,0xe9d7b3),
 BELLA=(GARDEN,ESPANA,SERVICE)
 
 
+# Curundú street samples. Corrugated workshop roofs and painted masonry
+# alternate with smaller sheltered entries. Colors are estimates.
+CURUNDU = dict(homes=(0xe9d2a0,0xe1daba,0xf0e7dc,0xb2c9c6,0xdbc6a7,0xc2cdd2),
+               shops=(0xdfddd2,0xc2c6c4,0xaaaead,0xe4ded1,0xeae6d9,0xc5d0d0),
+               roofs=(0x797f82,0x9ca09e,0x965d4d,0xa8a69e,0x6c7c84),
+               trim=(0x3c606c,0xc39c4f,0x5d5848,0x8b6453,0x7d8486,0x437266),
+               profiles=("flat","gabled","gabled","flat","hipped","gabled"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="curundu-ancon":
+        return CURUNDU
     if row.get("neighborhood")=="bella-vista":
         x,z=row["center"]
         if z < -2610 and x < -301:

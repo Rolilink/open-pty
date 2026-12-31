@@ -12,8 +12,11 @@ from shapely.ops import nearest_points
 from calidonia_block import PIN, PBF, ROOT, check_pause, require
 from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
 from city import OUT, rings
+import centro_north as north
 
-AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
+AREAS = {**{k:v for k,v in north.AREAS.items()
+            if (ROOT / f"evidence/blocks/{k}.json").exists()},
+         "centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
          "calidonia": ("Calidonia",),
          "bella-vista": ("Bella Vista",),
          "costa-este": ("Juan Díaz", "Parque Lefevre")}
@@ -53,13 +56,15 @@ def owned():
     return covered
 
 
-def anchors_and_roads(keys):
+def anchors_and_roads(keys, window=None):
     anchors, roads = {}, []
     for path in sorted(OUT.glob("*_*.json")):
         check_pause()
         tile = json.loads(path.read_text())
         for ref, h, basis, paths in tile["buildings"]:
             if ref in keys:
+                if window is not None and not window.covers(Polygon(paths[0], paths[1:]).representative_point()):
+                    continue
                 require(ref not in anchors, f"Non-unique anchor {ref}")
                 anchors[ref] = (path.stem, h, basis, paths)
         for _, _, bridge, line in tile["roads"]:
@@ -83,6 +88,9 @@ def select(area, point, district):
 
 def scan(source, area):
     boundaries = {**DISTRICTS, 11378663: "Juan Díaz"} if area == "costa-este" else DISTRICTS
+    belt = area in north.AREAS
+    if belt:
+        boundaries = north.BOUNDARIES
     districts, axis, buildings, parts = read_pbf(source, boundaries)
     # Some OSM buildings are also labeled as parts, without a containing
     # building. If the city layer owns their footprint, give it a full asset.
@@ -97,6 +105,24 @@ def scan(source, area):
     # are never generated a second time by a neighborhood completion pass.
     if area in {"calidonia", "bella-vista"}:
         release.update(read("models/blocks/centro.json")["sites"])
+    if belt:
+        for prior in north.EARLIER:
+            release.update(read("models/blocks/" + prior + ".json")["sites"])
+        # Anchor first. This resolves duplicate aliases the same way as the
+        # released city tile and preserves standalone building:part features.
+        # Scan only candidate districts in this package. Include boundary
+        # offices explicitly where the administrative ring has a hole.
+        keys = set()
+        for dataset in (buildings, parts):
+            for ref, (_, geom) in dataset.items():
+                if (ref in north.OFFICES or any(districts[name].intersects(geom)
+                                               for name in north.AREAS[area])):
+                    keys.add(ref)
+        anchors, roads = anchors_and_roads(keys, north.MASK)
+        targets = {ref: (name, pt) for ref, name, batch, pt in north.select(anchors, districts)
+                   if batch == area}
+        for ref in targets.keys() & parts.keys():
+            buildings[ref] = parts.pop(ref)
     ids = list(parts)
     shapes = STRtree([p for _, p in parts.values()])
     names = list(districts)
@@ -104,6 +130,11 @@ def scan(source, area):
     inputs = {}
     aliases = {}
     for ref, (tags, geom) in buildings.items():
+        if belt:
+            if ref in targets:
+                district, point = targets[ref]
+                inputs[ref] = (district, tags, geom, point)
+            continue
         point = geom.representative_point()
         regions = sorted(names[i] for i in index.query(point, predicate="within"))
         if not regions or not select(area, point, regions[0]):
@@ -115,7 +146,8 @@ def scan(source, area):
             continue
         if ref not in NESTED:
             inputs[ref] = (regions[0], tags, geom, point)
-    anchors, roads = anchors_and_roads(inputs)
+    if not belt:
+        anchors, roads = anchors_and_roads(inputs)
     counts, chosen = defaultdict(Counter), {}
     register = f"evidence/blocks/{area}.json"
     notes = read(register)["sites"]
@@ -167,7 +199,7 @@ def scan(source, area):
                           shapes=[rings(g) for g in get_parts(set_precision(shape, .01))
                                   if g.geom_type == "Polygon" and g.area > .01])
                           for p, (t, shape, share) in sorted(parts_here.items())})
-        if area in {"calidonia", "bella-vista"}:
+        if belt or area in {"calidonia", "bella-vista"}:
             row["neighborhood"] = area
         if ref in notes:
             row["observed"] = dict(register=register, **notes[ref])
@@ -178,7 +210,8 @@ def scan(source, area):
     require(set(notes) <= set(chosen), f"Outdated observations {set(notes) - set(chosen)}")
     return dict(pin=PIN, area=area, boundaries={k:v for k,v in boundaries.items() if v in AREAS[area]},
                 aliases=aliases, nested={}, counts=dict(sorted(counts.items())), buildings=chosen,
-                **({"window": COSTA_BOX} if area == "costa-este" else {}))
+                **({"window": COSTA_BOX} if area == "costa-este" else {}),
+                **({"windowRing": north.OUTLINE} if belt else {}))
 
 
 if __name__ == "__main__":

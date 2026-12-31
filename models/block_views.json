@@ -587,5 +587,25 @@
     "owner": "centro",
     "name": "Regalia",
     "above": "E1-regalia"
+  },
+  "w1037155090": {
+    "area": "curundu-ancon",
+    "name": "PH La Locería",
+    "above": "C3-loceria"
+  },
+  "w385881023": {
+    "area": "curundu-ancon",
+    "name": "Mercado de Calzados",
+    "above": "C3-calzados"
+  },
+  "w963077788": {
+    "area": "curundu-ancon",
+    "name": "Aulas en Ancón",
+    "above": "C3-aulas-ancon"
+  },
+  "w1346281978": {
+    "area": "curundu-ancon",
+    "name": "Talleres de Curundú",
+    "above": "C3-talleres-curundu"
   }
 }

@@ -289,3 +289,11 @@ The [crossing guide](models/skyline/paseomar.md) covers two road decks, both sid
 ## Paseo del Mar towers
 
 [Two tower studies](models/studies/paseotorres.py) replace the earlier geometry in the same two district records. Matisse has a deep vehicle court, wave screen and separate balcony returns. Regalia has a recessed lobby, a five-level step at the crown and curved balconies between blue glazed bays. Compare the [street and aerial views in E1](zones/panama-este/E1/README.md#paseo-del-mar-towers) with the [14 photos](evidence/studies/paseotorres.json). Open the [Blender file](models/studies/paseotorres.blend) or the [portable GLB](models/studies/paseotorres.glb) to inspect the parts. Building totals stay unchanged.
+
+## Curundú and western Ancón
+
+685 new building records in the marked area. 7 previously mapped sites retain their existing geometry. 9 studies have editable Blender and GLB files. The market has blue edging above ochre shutters. School galleries, loading doors, open fuel islands and La Locería balcony rails use separate geometry. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/curundu-ancon.blend) · [GLB](models/studies/curundu-ancon.glb) · [21 Mapillary views](evidence/blocks/curundu-ancon.json) · [Credits](credits/changes/curundu-ancon.json)
+
+The shared [boundary](scripts/centro_north.py) follows an approximate red outline, closed at the northern gap and the cropped eastern margin. The selector assigns an entire footprint by its interior point, skips earlier models and does not trim buildings along the line.

@@ -8,6 +8,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 
 
+## Curundú and western Ancón
+
+685 new building records in the marked area. 7 previously mapped sites retain their existing geometry. 9 studies have editable Blender and GLB files.
+
+[Curundú from above](https://rolilink.github.io/open-pty/map/#C3-curundu) · [La Locería](https://rolilink.github.io/open-pty/map/#street-centro-loceria-detail) · [Mercado de Calzados](https://rolilink.github.io/open-pty/map/#street-centro-calzados) · [School gallery](https://rolilink.github.io/open-pty/map/#street-centro-aulas-ancon) · [Loading bays](https://rolilink.github.io/open-pty/map/#street-centro-curundu-sur) · [Fuel canopy](https://rolilink.github.io/open-pty/map/#street-centro-curundu-surtidor)
+
+[Blender](../../../models/studies/curundu-ancon.blend) · [GLB](../../../models/studies/curundu-ancon.glb) · [21 Mapillary views](../../../evidence/blocks/curundu-ancon.json) · [Credits](../../../credits/changes/curundu-ancon.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

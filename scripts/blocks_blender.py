@@ -48,7 +48,7 @@ def ridge(poly, shape, run_height, *, eastern=False):
 class Block(Builder):
     def __init__(self, ref, row):
         super().__init__(ref, row)
-        self.precise_ridge = row["district"] in {"Parque Lefevre","Juan Díaz"} or row.get("neighborhood") in {"calidonia","bella-vista"}
+        self.precise_ridge = row["district"] in {"Parque Lefevre","Juan Díaz"} or bool(row.get("neighborhood"))
         self.seed = seed = int(ref[1:])
         self.kind = row["tags"]["building"]
         self.business = self.kind in {"bank", "office", "commercial", "retail", "hotel", "government"}
@@ -282,6 +282,13 @@ class Block(Builder):
             floors = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
             polys = [p for path in caps for p in pieces(make_poly(path))]
             style = self.observed.get("profile")
+            if self.observed.get("front"):
+                if key != self.ref or method != "outline" or len(polys) != 1 or base:
+                    raise ValueError((self.ref, "Separate the mapped parts before cutting the frontage"))
+                from north_fronts import frontage
+                frontage(self, polys[0], h, floors, tags)
+                self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
             if style in ("tower", "mall"):
                 if key != self.ref or method != "outline" or len(polys) != 1 or base:
                     raise ValueError((self.ref, "review part ownership"))

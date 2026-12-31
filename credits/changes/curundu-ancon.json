@@ -1,0 +1,2766 @@
+{
+  "key": "curundu-ancon",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 20,
+  "summary": "Add 685 new building records in Curundú and western Ancón. The market has blue edging above ochre shutters. School galleries, loading doors, open fuel islands and La Locería balcony rails use separate geometry.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Build the northern selection, model Curundú and western Ancón, and add cameras for school galleries and industrial frontages."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compare eight photo and render pairs for gallery rails, loading shutters, entrance shadows and open canopy supports."
+    }
+  ],
+  "changes": {
+    "district/r12938731": {
+      "before": null,
+      "after": "f58e9857c9f3b960f9605ffd05729c60c011258daeb2ef1cb315031bd7745a4b"
+    },
+    "district/r17578767": {
+      "before": null,
+      "after": "8c467116992803a5ef160b2ab57272f88c0f4dbad9500fafa3e5005ad9217118"
+    },
+    "district/r17750801": {
+      "before": null,
+      "after": "5324229f18bb0f4faf1e8776a66114a0c254beb6f665d667cbf4663228a0d1b1"
+    },
+    "district/r17924640": {
+      "before": null,
+      "after": "cdee3bfc177311919d8a4f080e62f220cd49000ab691d867d43e06e059d381eb"
+    },
+    "district/r18052326": {
+      "before": null,
+      "after": "866323c2e3015660302c2371592ea7cb320881ef4017295855258b18b83d3520"
+    },
+    "district/r18052327": {
+      "before": null,
+      "after": "10a216c60637710d5a7eb2fb75e772e9c74662fb29a2f3013c319db0befede7b"
+    },
+    "district/r18475329": {
+      "before": null,
+      "after": "53db4f95a245e007c379e2dad18d95b375cf0a8fac5935ce3e58934fa6a943a8"
+    },
+    "district/w1037155090": {
+      "before": null,
+      "after": "519c46bcc962ffc893a19f445d45d1400583c2bd9ad8631895a12bde56368d32"
+    },
+    "district/w1060162612": {
+      "before": null,
+      "after": "27f08a4257f9f2358e6a74323bdb22f9cc3a01aba411a70d86e6c1b4a694e364"
+    },
+    "district/w1124254042": {
+      "before": null,
+      "after": "33f30918d4289ef3859de718c9684871946289c0391fc059a7ac984680368822"
+    },
+    "district/w1263987036": {
+      "before": null,
+      "after": "8d3cccdc2f74f2f2b51401fd6338b874bcbede2952135c03a35ea415944c62cd"
+    },
+    "district/w1281329150": {
+      "before": null,
+      "after": "fd1789ca860222ece9b3a5b8f5bd062b3d749a862aa3cf2651d1cdb67471cd76"
+    },
+    "district/w1281329151": {
+      "before": null,
+      "after": "50c3a9199dd9a467b8f3cc99478fe8e96eb24303050aa5d96c7ec72e17230ad1"
+    },
+    "district/w1281329154": {
+      "before": null,
+      "after": "55b277be81d0caa8aa46fb17314dd1d891e0e3061381c1627b2350cc92cc97fa"
+    },
+    "district/w1281329157": {
+      "before": null,
+      "after": "186b71fb136f507dbbacc6845210facdf4e4e9331220b72bde5954b75c3f1af3"
+    },
+    "district/w1281329159": {
+      "before": null,
+      "after": "f3e26402c2434fcd39e72b3cfe0f795d8a175611effec56500cc4bf064ddd38a"
+    },
+    "district/w1281329160": {
+      "before": null,
+      "after": "93fb5aab0feb3c0606a4b305b273693baba5eccf3683fb4b325b12407e2e0386"
+    },
+    "district/w1281329162": {
+      "before": null,
+      "after": "73d4a55d171f0b5a862efeedf6f1ed2de0a191015eb380a733cb3ba5c7921fa8"
+    },
+    "district/w1281329165": {
+      "before": null,
+      "after": "3dfabca815f51669bdfaf20c2ea1644df779aa7da39f1c330b127e6613ebda3c"
+    },
+    "district/w1281329176": {
+      "before": null,
+      "after": "9f4d719a7698b3c4b1236077a08e2233450ac525bf40109ca9f2d9bd2197ea01"
+    },
+    "district/w1281329177": {
+      "before": null,
+      "after": "61b32d6568b535907d6583c9c03c1cc366c7dddfa0cb9126e9ba3611f220b9ef"
+    },
+    "district/w1281329178": {
+      "before": null,
+      "after": "54dcdef79c7a6a83ef27520cc0e336c0f1f271840ededd34e67acb0a1010cdfb"
+    },
+    "district/w1281329180": {
+      "before": null,
+      "after": "37b2a575911017d8bc766a770a525d165a7fd2a9068cb0f2280d242e107d0bf9"
+    },
+    "district/w1281329183": {
+      "before": null,
+      "after": "f870b6a0f65aaec668136d2bdcafc14e2e672edf9acb9ca5ac6499609c263732"
+    },
+    "district/w1281329184": {
+      "before": null,
+      "after": "d80908a1f736621549f80f277b82a4a1d2e9e0332a28014f0219c4587b6689ea"
+    },
+    "district/w1281329186": {
+      "before": null,
+      "after": "90b46adfd9ff83c54f584372ea92882b6f6ae9db5f34c2f11ba7a7c7d7fda264"
+    },
+    "district/w1281329187": {
+      "before": null,
+      "after": "56889ce8dfca87dd48669d0d916dcfbf070f417c3bbca03dd47bd44e8d33a368"
+    },
+    "district/w1281329188": {
+      "before": null,
+      "after": "7712a07eaa921e8f3e4c772437ec598df2d62bf2bb7d0269f81badc50dd6ed89"
+    },
+    "district/w1281329189": {
+      "before": null,
+      "after": "21a3562961596104e4270f26503b864ba24c5372572e90c456e8284890b2bec8"
+    },
+    "district/w1281329190": {
+      "before": null,
+      "after": "1299c2de22503dbd995e22be11589f6f5094a08eff88407c554aaa18259f85a4"
+    },
+    "district/w1281329191": {
+      "before": null,
+      "after": "64673f127530162ecf4392aa14c5320b8b5af2aed0312622874d8f9236006811"
+    },
+    "district/w1281329192": {
+      "before": null,
+      "after": "17d329aeae9833107d00617c51b1a078fe45b0660318a2812f765c13c915dbff"
+    },
+    "district/w1295016572": {
+      "before": null,
+      "after": "4b7605ed37b2bb10a551b8c06440cbef523b705aa3667121e8b060bd76ad92f2"
+    },
+    "district/w1295016573": {
+      "before": null,
+      "after": "3ce7b5799f240d141c6ff56c310f11bfe19f513d96fe86fa06a9ebe658acdcec"
+    },
+    "district/w1295016574": {
+      "before": null,
+      "after": "f08a7dbb01250cfecae90a6fe2a33f6f7175fbc913fa5ceb8f54ae8df57b9f4b"
+    },
+    "district/w1295016575": {
+      "before": null,
+      "after": "dad42752079d11618c119c5ae6028c551e9c84af93d45028efeef9aff8f8494f"
+    },
+    "district/w1295016579": {
+      "before": null,
+      "after": "dacb98a954f76381a4273172751196df5586169fb7419063855a7ed0179dde4f"
+    },
+    "district/w1295016580": {
+      "before": null,
+      "after": "746002d5a1af3c2a018c708315b86d244c9805f70112f24fef9c7370f6e409cf"
+    },
+    "district/w1295016581": {
+      "before": null,
+      "after": "9fb9dbed5e6e499acb8fe41add5d7b10ed139ba2c267f57d0052e81960381df7"
+    },
+    "district/w1295016582": {
+      "before": null,
+      "after": "b653b41b3b7c3512fd7a48abe795dbd8bf3aaa7ec963513ad1eca869f640f944"
+    },
+    "district/w1295016583": {
+      "before": null,
+      "after": "066fc586243e25115c6eec6fcc80c3e9edec76de27a2c335c03dc8f0b73c0d52"
+    },
+    "district/w1295016584": {
+      "before": null,
+      "after": "41eacb84532c9afb54cad1ef0a7eb74e7d062608ba98dd45c0120ae8868565af"
+    },
+    "district/w1306884939": {
+      "before": null,
+      "after": "8224e404797254556866d0ed000c9957bc21306aa3fe0bd514d28588c1627c8b"
+    },
+    "district/w1306884940": {
+      "before": null,
+      "after": "28b5c33b1447bc12375648b186187e76c7b1674a449da9d021468ab0af4990fe"
+    },
+    "district/w1306884941": {
+      "before": null,
+      "after": "a92b11f4833da7d67bb8e772920de0c31d1036b3f39cc1f291555bf7b102a767"
+    },
+    "district/w1306884942": {
+      "before": null,
+      "after": "131eae237766e4c161759ce9b0fc57059e210cec89b99a1a6d60199755139d56"
+    },
+    "district/w1306884943": {
+      "before": null,
+      "after": "277b7622128ee469e8b39a118fe0c6215c2ce8c0e5ba647356ff7fdf8fbe6c45"
+    },
+    "district/w1306884944": {
+      "before": null,
+      "after": "3c7c3dc464a00c0dd2da6377c09692bc714a2c40beab5e52a45e7245d38addb8"
+    },
+    "district/w1306884946": {
+      "before": null,
+      "after": "dca870edb90ac456140a02e401e0680ca33e9a59a6687cd73944ce130ea71be8"
+    },
+    "district/w1306884947": {
+      "before": null,
+      "after": "6d5af38b61b853d06807aac1539397bc6f4c5120d2defd370285261eb2750bae"
+    },
+    "district/w1306898072": {
+      "before": null,
+      "after": "9a99d4a9a19fd7fee854f973e2a34eb1cf58468f401f27f1d322eb0736575f63"
+    },
+    "district/w1313600562": {
+      "before": null,
+      "after": "56b1c3ff0fa75b1906d2ec36b2a28794d9d041dd713c7bb4e6729c9acdd73fe9"
+    },
+    "district/w1313600563": {
+      "before": null,
+      "after": "43b9fd0233ed48f6767121252f5e4cd1e536317b079640530b53056bd7deced8"
+    },
+    "district/w1313600564": {
+      "before": null,
+      "after": "fa684d370f10e07b9ea92b36fb6b0ad9a7bf1272160ef37b7e91ab92b6524f4c"
+    },
+    "district/w1313600565": {
+      "before": null,
+      "after": "12ceba2f5701b748aa5f648ad0513f24da79f96053f548f9085bc62b41193fa7"
+    },
+    "district/w1314012937": {
+      "before": null,
+      "after": "493ad44a37e00287894b1a67b202dc872df3214532ab8ad0f6c989b5c009f737"
+    },
+    "district/w1314035649": {
+      "before": null,
+      "after": "190cccdf667f7b387841b78cf4c51a2720304175894111e487272fadb38f02fb"
+    },
+    "district/w1314035650": {
+      "before": null,
+      "after": "d625dea7607c0d7c66ee9605b6efd92541f6035b82522b2cc0a09eaf6fa12940"
+    },
+    "district/w1314035651": {
+      "before": null,
+      "after": "e5b368a9af6a5a16c94ff1f2c851c76502f30da00e514559eebde54d7c732618"
+    },
+    "district/w1314035652": {
+      "before": null,
+      "after": "d55b0006d6fcaeb2107689b9d66b8217eb06c92b31f5e6af7345f32f9f1100c8"
+    },
+    "district/w1314035653": {
+      "before": null,
+      "after": "57e264c7315d1e7be43e179151bf939cf76c5dc1386b3567f9e2037bcbd4abc3"
+    },
+    "district/w1315402173": {
+      "before": null,
+      "after": "8b2266c879c51ded685aae8dcc12214647d21b352850d7f7e1e6e4f8e189c254"
+    },
+    "district/w1315402174": {
+      "before": null,
+      "after": "b9a472bc61f8fe5f5ed0ff5a53ed31fb6c21e2dd62f4e8ce94a3641372459e79"
+    },
+    "district/w1315984363": {
+      "before": null,
+      "after": "8822a1c7efae0d460ebe6ad11b0796c60f484667c8603d1731bc6a0a328842e0"
+    },
+    "district/w1315984364": {
+      "before": null,
+      "after": "220df787d3ed83517feee7e91b0e017cab7d1b5cbe3c8013b607a3efe2ede0af"
+    },
+    "district/w1315996793": {
+      "before": null,
+      "after": "2ae82a1a839479c6e66e76471e262abbb789ab06d1ffbcaa33e32b731cf59f23"
+    },
+    "district/w1315997219": {
+      "before": null,
+      "after": "a765dd5e9c08ccac0e6ac6c3dbf626d8d5789854e8aba5c278834d9e2d620cd1"
+    },
+    "district/w1315997346": {
+      "before": null,
+      "after": "69bb7f5952b16c2a471bcce8f27352d543ad46a95062d90bd9420bd2875e21f3"
+    },
+    "district/w1316231199": {
+      "before": null,
+      "after": "262179f335bdc789373f921880886446aa55e6f925222b3e7a349fa434850668"
+    },
+    "district/w1316231200": {
+      "before": null,
+      "after": "a427316310f90c533cc82d4174d4d251aefee8664e3bffc50275fbfefad1d143"
+    },
+    "district/w1316231201": {
+      "before": null,
+      "after": "7f2094dfbc556150752eb7be83944fcd3900f9e22df7f7c98021e749c01415b7"
+    },
+    "district/w1316231202": {
+      "before": null,
+      "after": "9b75631b08b60f121b37a274d953f81dead17872e8775aa0d8eeccd574279d71"
+    },
+    "district/w1316231203": {
+      "before": null,
+      "after": "c20866bc953db9c796c47b979a17817b36dac1b994916bd754ef1045d535fb3d"
+    },
+    "district/w1316231204": {
+      "before": null,
+      "after": "abd39610d60f2b71bafc140534e3e516d9b3452304c545f2426e52fd4329dee8"
+    },
+    "district/w1316231205": {
+      "before": null,
+      "after": "9b55e55d19859de220c2d3e6b1abdce88179f58b7e614421df7c3e5b16879d4f"
+    },
+    "district/w1316231206": {
+      "before": null,
+      "after": "bc3e7fc2c51243e04bde14b887ebf2b14f2808a7922dbbe92c1b34486e5a94b6"
+    },
+    "district/w1316231207": {
+      "before": null,
+      "after": "aa3b9e508a699d63c4e5b01ca62a1edc64cc4feb38518432de243dcc20902005"
+    },
+    "district/w1316231208": {
+      "before": null,
+      "after": "b118569bcf6c926fc0737bd69aa227abb708a8de4c3ef7e3abce44f2ab9f8cb4"
+    },
+    "district/w1316231209": {
+      "before": null,
+      "after": "6e328c2a29c2101dd8c32efbf0bab43be1082d36f9af4435e224605aa4ba6bad"
+    },
+    "district/w1316231210": {
+      "before": null,
+      "after": "18af2019f502f8c5d5bf08917a2221641a4e2015a5fca661be0487c467528891"
+    },
+    "district/w1316231211": {
+      "before": null,
+      "after": "1f6369407749ddba5df678b41c32572d836908cee9390abe1c29bed99a4079d4"
+    },
+    "district/w1316231212": {
+      "before": null,
+      "after": "114a69685093fe74ab03b4d80c00a7d8875c947520d7390f784f5e7791fe5afe"
+    },
+    "district/w1316231214": {
+      "before": null,
+      "after": "9d221a4188c0f3a6fc3f6dc3be9c7b6c8694dfa7f4206d52c8233e492a3a027b"
+    },
+    "district/w1316231215": {
+      "before": null,
+      "after": "bb67d57a59395cbeff03ab15d5eb0dc944d737852c1bafb99263034ba5efad7f"
+    },
+    "district/w1316267253": {
+      "before": null,
+      "after": "172bd1e9b9f0283a3a96f8d8db35b7e311ad098783a82c53044028cd50299f32"
+    },
+    "district/w1316267254": {
+      "before": null,
+      "after": "cc4e279c72ce27fe7068276fef716ee5cb43763492e0ec83e4055d8be83d9c78"
+    },
+    "district/w1316267255": {
+      "before": null,
+      "after": "352ae0503166e0e014c8e84ccb37611a50a628e6ff44eea734a63ddbf0834f12"
+    },
+    "district/w1316390457": {
+      "before": null,
+      "after": "139899d915a6d725158c4f8481bd3fe92aa50f251b7f29e9eb7043be27e1bb15"
+    },
+    "district/w1316390458": {
+      "before": null,
+      "after": "1d7504e8be0dbbf28d5dca8d15d6d6fddc2c3afb3684786a5cf96e43bd02003d"
+    },
+    "district/w1316390459": {
+      "before": null,
+      "after": "984074d9cbdd95feb92fd19fa56f82c90f71459fb6453530d55a807154890b82"
+    },
+    "district/w1316390460": {
+      "before": null,
+      "after": "a2b89e077a4fe1fe40374b224209e4de02459204fd3bc5581813b3839237ea54"
+    },
+    "district/w1316390461": {
+      "before": null,
+      "after": "6373ba53956a987397a4da8164b01d9adfc59f71318ceee131429369404849ac"
+    },
+    "district/w1316390462": {
+      "before": null,
+      "after": "61d7cf07a30ae807511d6c4f65d0ae3f8419ecf4c309b0eed58d6892d848b2d1"
+    },
+    "district/w1316390463": {
+      "before": null,
+      "after": "b9e3a9d36ef6d21fcadf424bfbed768a806dc20cbf054f3ae74a3954f4f23567"
+    },
+    "district/w1316390464": {
+      "before": null,
+      "after": "9fbcb4455afd3a6b7e7710a869978b516f005087947891bce855ed62308b3b4c"
+    },
+    "district/w1316390922": {
+      "before": null,
+      "after": "6e77c29cc0677ecc86dae7fa2e479ed619f2f712ea1100ffb5d4146e1498d580"
+    },
+    "district/w1316390923": {
+      "before": null,
+      "after": "c6c70702fa5c2be0c39c9fad6619477c3e31700bb4c931c0b48c3c69e0c7aff2"
+    },
+    "district/w1316390924": {
+      "before": null,
+      "after": "ac493b8cfec4b0849ca7725e08c431bd606835bf7691dc2d0079fc9948596d36"
+    },
+    "district/w1316390925": {
+      "before": null,
+      "after": "0aebd0c606d0d1f6393f4e67d653d433343621d13cfff508f95676d39198e9d7"
+    },
+    "district/w1316390926": {
+      "before": null,
+      "after": "6f2960e3d7d512e1924073254cdd5d7331dab258bc1039906775d0429ddf91df"
+    },
+    "district/w1316390927": {
+      "before": null,
+      "after": "14dd5e2c8d5a6f0a6453e33f66538e65557534934a833c07ef04aafab8090803"
+    },
+    "district/w1316390928": {
+      "before": null,
+      "after": "93a1798c7e0b272f6f494b05e82f812ad38256e57bc545cf2af46fc5e56b18cb"
+    },
+    "district/w1316390929": {
+      "before": null,
+      "after": "6a1e04d3f47e2229a5419b6c12f7864fc0f006efcf78c55cc93d06278643dcc8"
+    },
+    "district/w1316390930": {
+      "before": null,
+      "after": "254c25c322374487e73b32e8f6015a256ae4d06ee88be8bb4ed87fbe151d1049"
+    },
+    "district/w1316390931": {
+      "before": null,
+      "after": "5584a4c7bdb4c9a3457812f88fdbf5efd7c296ae90444bad0ba4fd8dc032ad43"
+    },
+    "district/w1316559603": {
+      "before": null,
+      "after": "78b34e0844c1caa4117208d7c1674f2fdf7f9e6248486d62d978ba56848483ea"
+    },
+    "district/w1316559604": {
+      "before": null,
+      "after": "1623cb0497b0409bc439b3a300b1bf762acf8a1a46f83f36859a0065729fd0c2"
+    },
+    "district/w1316559605": {
+      "before": null,
+      "after": "ae1b18f6d469a719bbcec9119a2d7b6f89487ecc8aa45ea345d4d7a0fdb98222"
+    },
+    "district/w1316559607": {
+      "before": null,
+      "after": "15bc8245df664066a6f3a61e2f534540dc09ebe7e4dc5421d217a1ff298efd0e"
+    },
+    "district/w1316559608": {
+      "before": null,
+      "after": "2303fd4037a969d34733c96d72ed5da3f41204e595121d1f70c89c74b977f911"
+    },
+    "district/w1316559609": {
+      "before": null,
+      "after": "1cd96bb05ea51c013e3fc6d79882762864e14754c0a781a79cc49b9c1a334501"
+    },
+    "district/w1316559610": {
+      "before": null,
+      "after": "bd8130256a9dd2234c4dcc70f1423fa5938c97dd50490a5128b8ae30195f3e39"
+    },
+    "district/w1316559611": {
+      "before": null,
+      "after": "67f96b7b87c2eaac57b4264e2a857f6261eacdbb4cbc68a13ad5d8513b9ddccf"
+    },
+    "district/w1316559612": {
+      "before": null,
+      "after": "5cf32368d5daf9a925b5f5fdd09d2cf08435785c67580d64b3de71f5fdd40075"
+    },
+    "district/w1316559613": {
+      "before": null,
+      "after": "1c6396c61ad9cec977a2d8434f8164ebb6f00fb01271b2eb088ce2670e1fc7b5"
+    },
+    "district/w1316559614": {
+      "before": null,
+      "after": "7115ca22293373c9c8c4d98f8ba430168cfa23d49e179fd17682350e33f1fad5"
+    },
+    "district/w1316666822": {
+      "before": null,
+      "after": "1bfe35a53e0d2c58e3b2ca07ffed70fdf978fba62881d2233aa04863554eccad"
+    },
+    "district/w1316666830": {
+      "before": null,
+      "after": "1027fe81358f85c9f5cb3a0d8977c98988e0da0b0d5da096f5cd50ef3a6fbb4c"
+    },
+    "district/w1316666834": {
+      "before": null,
+      "after": "c241afde94884ec91832991230bb652b1822fea52970e1ab411f9aa8ce7ee7ed"
+    },
+    "district/w1316666835": {
+      "before": null,
+      "after": "ae1bbc3bc9afeebc5479e0654b3f170bca01bc69e1ef2b7ef28385a8759668c1"
+    },
+    "district/w1316666837": {
+      "before": null,
+      "after": "65bbadf7c90e225e872b7c6a73f97f1d3129d619d61321616b52dd5e0f5db436"
+    },
+    "district/w1316666844": {
+      "before": null,
+      "after": "2185053563d1f103bc5a82b833ae6983e86ac5eaec623e3ddd407cb91dd8cfde"
+    },
+    "district/w1316666847": {
+      "before": null,
+      "after": "2e6a36357b1c1ab155381602f32d0e17424fe660774af7725a29ea6c2bed704f"
+    },
+    "district/w1316666849": {
+      "before": null,
+      "after": "b10220148160816b979a4470dff24d5d3090462aab6d0e2dec4546ba22398010"
+    },
+    "district/w1316666850": {
+      "before": null,
+      "after": "81549591f80ecbe30ef7242d9a8e0bcbddb26389a41980712753c16cf67ed1be"
+    },
+    "district/w1316666851": {
+      "before": null,
+      "after": "44dc4bff5cf1ae07b6ee697a871e72952af1cb41588d91e6422f685091110aaa"
+    },
+    "district/w1316666852": {
+      "before": null,
+      "after": "14d25393988f613bf422f9de0b6a09374eb35c620933d2b052a51a4bfbc1abfe"
+    },
+    "district/w1316666854": {
+      "before": null,
+      "after": "19e5b2bd8e6ab0857553b74b57beafaa983b3413bfe0413096e4e680a26281f0"
+    },
+    "district/w1316666856": {
+      "before": null,
+      "after": "5c31eea084d5f0634b3c40e5dd5082cb831a962af116475f2c649e9ac8a01cc4"
+    },
+    "district/w1316666857": {
+      "before": null,
+      "after": "57be9a0636a1c44e47e5d69026deff5fecc8cd72bf75139307e97071176b9a0c"
+    },
+    "district/w1316666858": {
+      "before": null,
+      "after": "ad78018b78a8caacc05d7e039409c3a6c374fb9a27440b1ec2e73bc2f7539f1d"
+    },
+    "district/w1316666859": {
+      "before": null,
+      "after": "a378861ebf2ee27a845b565b2daf65d58711e01eccde46772d594e51f4506d14"
+    },
+    "district/w1316666862": {
+      "before": null,
+      "after": "61a9e8480f614b27a04a193309a327107e9ea77eb6c33a7c8f6f0e16435b3be7"
+    },
+    "district/w1316666863": {
+      "before": null,
+      "after": "99fe117e36e7519893ad1ec341a1f6e64e261fb9889572a231cbf3703a6d4518"
+    },
+    "district/w1316666865": {
+      "before": null,
+      "after": "9a816bb4ad8089c176cd96654a26c39d76153a7a8a3a0545558f51f145de2a80"
+    },
+    "district/w1316666867": {
+      "before": null,
+      "after": "4f882f0f7fec400cffcc992768e0e6b039ab7d3b15c41c366212f49623b70e65"
+    },
+    "district/w1316666869": {
+      "before": null,
+      "after": "a0aef96b93743ce0522210ccad1b956ced58f34686f253ef6800af00f4a6c1d2"
+    },
+    "district/w1316666870": {
+      "before": null,
+      "after": "03d99c6c3b0fbb56ecc344cbf213656b917d7dc3df33285a707ea2a4762c0984"
+    },
+    "district/w1316666871": {
+      "before": null,
+      "after": "7f3442fe22389a20d5b833918703a85fded338f87f77995ada38eeebcf1f9442"
+    },
+    "district/w1316666872": {
+      "before": null,
+      "after": "08d0bfda1499e74f77d484a2c9b8a2e028c68aa2226fb046a2c0bc13b454805e"
+    },
+    "district/w1316666873": {
+      "before": null,
+      "after": "4888babfa9f6b6f855ed521ae999fbd59182dd8bfa96ea519e6ddb288198ac13"
+    },
+    "district/w1316666875": {
+      "before": null,
+      "after": "91453df9fcd19ba7c294ddcd959fe8e258822b6b4a58ae93c1b6ab0b1fddb43f"
+    },
+    "district/w1316666876": {
+      "before": null,
+      "after": "f7c0833120229bbbe31dc38b1ea3d0909c526902ec67a3c69cb550f36cbe7c52"
+    },
+    "district/w1316666878": {
+      "before": null,
+      "after": "29638b9f24ea432b14a27c966c149618dd94054c5be08fad98ca6d4fbeb58e6d"
+    },
+    "district/w1316666879": {
+      "before": null,
+      "after": "cd883dfc470470afdea34685173003f13be552807e43ac061363f4ff7a27e398"
+    },
+    "district/w1316666880": {
+      "before": null,
+      "after": "a069e4e1a62616c6e64bf5e415f83fa1d35f3b99177b9fdc32a76bd17600c2b9"
+    },
+    "district/w1316666881": {
+      "before": null,
+      "after": "963acb11198271984156ba6d12514909ee74292e2f91bec4f26b64603a915ab9"
+    },
+    "district/w1316729633": {
+      "before": null,
+      "after": "cf37c994d0d0ac2478419647e8ce3c7189efd1c44e1dc53c0bd97015f8c93622"
+    },
+    "district/w1316729634": {
+      "before": null,
+      "after": "e3504b903e1240111e5c4528f7459ebce9274eca2a91b1ca1aacf6a35399da25"
+    },
+    "district/w1316729635": {
+      "before": null,
+      "after": "80ff74b745db4af5573ec9f8c70eb4d3e8aeb5c88044292f0fef4b99a4341a8a"
+    },
+    "district/w1316729746": {
+      "before": null,
+      "after": "f81d90b8853019c08d9ad275900efafc6ff07d440ad264626f7f3528924d8da2"
+    },
+    "district/w1316729748": {
+      "before": null,
+      "after": "6f0e48145e84719faa7b56e855e7498b459fb53aed77638f1106b873037dd026"
+    },
+    "district/w1316729749": {
+      "before": null,
+      "after": "4b0e691d929db75cb60a7e4fdaca18e146028dda4b3e184dbdcff2320858c814"
+    },
+    "district/w1316730667": {
+      "before": null,
+      "after": "6fa52900e063ea435cc63ce0a6dc1dacbb4b3394f9eec28619323815a3027290"
+    },
+    "district/w1316730669": {
+      "before": null,
+      "after": "1d8c5130b08f39faa6332924d2ed25aabcaa0c00d30f808c95cf0ccd06e80592"
+    },
+    "district/w1316730670": {
+      "before": null,
+      "after": "e619b9c576f7e6b681b3c190b0d5eea3c7a3517dc4a85d115f5e7e4b8da8dc48"
+    },
+    "district/w1316730671": {
+      "before": null,
+      "after": "342db251eed65b3c42e269f3c79df4122ed18d75b7985a951986ce629940f3c8"
+    },
+    "district/w1316730672": {
+      "before": null,
+      "after": "1c4ca8a5d79aa4f338aa1673602aaf06788e106a3e9ea2df89f5d5c02c5af1bd"
+    },
+    "district/w1316730673": {
+      "before": null,
+      "after": "1ca7af1254ca1f21012067d4845c8158d8e288715e4e584ba3d8f21eb5269551"
+    },
+    "district/w1316730674": {
+      "before": null,
+      "after": "26583e1dcba8f945d730412718b5f403b85ce835e713f6bde1294de46ffbbd91"
+    },
+    "district/w1316730675": {
+      "before": null,
+      "after": "7b53a50018dbc597ae28c250bd02b4678e8bf1958707ee00dd3e2fcd06a4e369"
+    },
+    "district/w1316730676": {
+      "before": null,
+      "after": "7a314187deac08d8ff5266ecd67fb1962a86cac3c70d770c45e715e9c17cfd21"
+    },
+    "district/w1316730677": {
+      "before": null,
+      "after": "aca85b543838173e7e7424e48c2fdd638316498ae86e5b990c35241dd061813b"
+    },
+    "district/w1316730679": {
+      "before": null,
+      "after": "5d7bf245428d8873c62c17b0865aeb1a4db74b017302546dbd68c8e4595890e4"
+    },
+    "district/w1316730680": {
+      "before": null,
+      "after": "4b8f1fc1b5ae9f997a82c591ce26c269cedbba6574713bb517435d8c399dacae"
+    },
+    "district/w1316731308": {
+      "before": null,
+      "after": "e235f03c523c46c278225e5870ed5d2d5c346698744cba459a25c6afcef0dea4"
+    },
+    "district/w1316731310": {
+      "before": null,
+      "after": "7cd09d8677c0befa90cc618292255d434f1295cbd506f709feee481aec7a61ff"
+    },
+    "district/w1316731312": {
+      "before": null,
+      "after": "80683f6092122ece4e648b26f757bdeaf7749da5379a95049fe4e8b5696b9b8a"
+    },
+    "district/w1316731446": {
+      "before": null,
+      "after": "7088d1e587d59ba311c75d98bff9a859e30745030cb9b7ad4f88f1f41c4bd4a0"
+    },
+    "district/w1316731447": {
+      "before": null,
+      "after": "ad74ae1f23810be6756aba5d14e88490e0d3f493124648abf274cd73d4a0b14a"
+    },
+    "district/w1316731449": {
+      "before": null,
+      "after": "c20f69354ab3507974bbafa6159a3e00ced55e20bfa6d5a62396ee63c39f0555"
+    },
+    "district/w1316731451": {
+      "before": null,
+      "after": "30c73ba61362159cce75ee2e0ae030c96786293cb048156fe7cbf362f4ec6b95"
+    },
+    "district/w1316731482": {
+      "before": null,
+      "after": "032fc5d1ddd53e48c1e4d601faf8111353bf5f0a97897f846625d7d6d2697bd3"
+    },
+    "district/w1316731866": {
+      "before": null,
+      "after": "00215ffa50f76970b15bad6b2fadfb6af5263eaafba7f3c378c617eac5bd9e05"
+    },
+    "district/w1316731869": {
+      "before": null,
+      "after": "9d093c63996715a307f3c819fcfb2e27f1c9a37f7679640d5606bd981d8e63f4"
+    },
+    "district/w1316731871": {
+      "before": null,
+      "after": "d4743b8b49eed4f8ffe7f11ce2c345b45637c31f94ef613a37605e358840558f"
+    },
+    "district/w1316741882": {
+      "before": null,
+      "after": "da6633b8daa10fae2343dd7f63eec4a5a6216b54e4952e834251c667d12455e8"
+    },
+    "district/w1316741883": {
+      "before": null,
+      "after": "193eeb37fdd2cf9e0c39758ffa9ff0ac02e66c6f9ef71da5a7353c01613b3aab"
+    },
+    "district/w1316741884": {
+      "before": null,
+      "after": "3e18c8664707cc57890ee9e55541497d7c8f4c0d2c62ffab449ef804b07628b6"
+    },
+    "district/w1316741885": {
+      "before": null,
+      "after": "e7862a7200c9e89dec81d6ac804561d108bf7caa36176923bcd4ba89f85aa304"
+    },
+    "district/w1316741886": {
+      "before": null,
+      "after": "e6a2dcea30e002f31634905490c622ca16b3f7b98d58604884077573b1977c05"
+    },
+    "district/w1316741887": {
+      "before": null,
+      "after": "d9b8f9a1c7b73be095c3be9ee115c1f13e49a8ed771862eff13a417e685c966d"
+    },
+    "district/w1316741889": {
+      "before": null,
+      "after": "9f5384c7120538b41f689737529d42aa742c85ecca203d79b642b2ff362b04c6"
+    },
+    "district/w1316792221": {
+      "before": null,
+      "after": "3bca431a1108fe01cf0fcd99fca150d40912920fc0765ca385cff202426ac75d"
+    },
+    "district/w1316792222": {
+      "before": null,
+      "after": "f8bee170473ee0c0aa3a89ef73a16bf9201bbefbcf71f4cc21a1482a215c74ec"
+    },
+    "district/w1316792223": {
+      "before": null,
+      "after": "ab1843162046d1a48b1ccd1d42fc162eb56ab1f233f2d53bda833749d2c6d169"
+    },
+    "district/w1316792224": {
+      "before": null,
+      "after": "4dff91dadd6bf91fd77644a3590456a34de6e960d224d056d7b78a0ccf006783"
+    },
+    "district/w1316792225": {
+      "before": null,
+      "after": "85e9b6cf8b1aefd0ab853a0ea273b5e8e43014f6881ce827c1e1b3331ca1cd89"
+    },
+    "district/w1316792391": {
+      "before": null,
+      "after": "b756c9c11af6beed8868ce68fdbf6b70da7849738cc0a92e64dab2c9fee0ada5"
+    },
+    "district/w1316792392": {
+      "before": null,
+      "after": "c22f3aeb9f24a8b9567fb101892d403f8732c5e3e084d498640df7538134972a"
+    },
+    "district/w1316792393": {
+      "before": null,
+      "after": "7a09be41bc533506b63ed6d34cbd608625c9ac8e5b29b36d79fdf9c897f03aa4"
+    },
+    "district/w1316793008": {
+      "before": null,
+      "after": "c83bdc1361f27522a463fd1051923334f2f752d0dfb68351df1cbde7f30bc5db"
+    },
+    "district/w1316793009": {
+      "before": null,
+      "after": "4075bd430b2b45eed4d47b0aca45a5b5281bf9d01b94c8e43f889948f9748cad"
+    },
+    "district/w1316805884": {
+      "before": null,
+      "after": "05ac3027854099edc080863aaefe03758b758986885df66971714caf5f8ba8a4"
+    },
+    "district/w1316805885": {
+      "before": null,
+      "after": "bc82d4268ae87d510c3e05c0367ebca194d140ce8344868844fe74f6ed1f769a"
+    },
+    "district/w1316805887": {
+      "before": null,
+      "after": "2cd85cd674cd9c51df2907230b732ecd778254e16d112fbbe40368a21ca27ae5"
+    },
+    "district/w1316805888": {
+      "before": null,
+      "after": "6c25786aac3bde5d0b0e076e09a9b3d8f3b631d876452a611cf8fd3689eaaeb5"
+    },
+    "district/w1316805889": {
+      "before": null,
+      "after": "ad9a2e550b5b27b70fdf3e99ff01fa15eec0389a136b651b2c0d55e519b5946f"
+    },
+    "district/w1316805891": {
+      "before": null,
+      "after": "ba17021045a5640ec4aafac3e56744930b87e1dcaee255ff2f15fb26b59f435d"
+    },
+    "district/w1316805892": {
+      "before": null,
+      "after": "0aa0cacaf2512b4067759d24ba510e46a9eb4812fb22710b24665a8783a497af"
+    },
+    "district/w1316805893": {
+      "before": null,
+      "after": "d2b7ec5f2e739757d7abc2e9f90294b07c24b113ce7fc2193d98452f7d3c6d7e"
+    },
+    "district/w1316805894": {
+      "before": null,
+      "after": "af69554e7af810f78415c5598034cad5b19ed8205768f0c148b1dcce770c76c6"
+    },
+    "district/w1316805895": {
+      "before": null,
+      "after": "5eb544168bd8362d754ab2215696f0b422b17e82294bd36a47354878bcd4e5b5"
+    },
+    "district/w1316807005": {
+      "before": null,
+      "after": "2f3db569985b1c82a471b4329f734301c2eb297dbcd1b24d92d3f7aaef0e024c"
+    },
+    "district/w1316807006": {
+      "before": null,
+      "after": "219715d8701affff96a786bd4105bd75a2d0bbfeee3ac51a2ad3e50d9f63df8a"
+    },
+    "district/w1316807007": {
+      "before": null,
+      "after": "2f13606cefd1bd6a53110cf5f4c75114407bb16d3257e601fc59438ebfe99e6d"
+    },
+    "district/w1316807008": {
+      "before": null,
+      "after": "e2a44d4f562c21353d267c370dafdc638ff357b062fd54c34499c4a765b06dd8"
+    },
+    "district/w1316807010": {
+      "before": null,
+      "after": "6786b7aaa1fe7cf17db19dc2a930959895488cc22309f0e056af2f8ce42269c9"
+    },
+    "district/w1316807012": {
+      "before": null,
+      "after": "0b0f3e032c42f702e75baf6ff3c9f8fbabfd20c2fbb2ad6afe21330f4d8d9842"
+    },
+    "district/w1316807013": {
+      "before": null,
+      "after": "6ec5dba6a09bd3c94922186bcccb8aa536c6c7b51407d1b517cf32667975eebe"
+    },
+    "district/w1316807014": {
+      "before": null,
+      "after": "33380c912d1f499bcfd53320e7a457ae4d3932edbf03ea3bd8de72a3595f4b49"
+    },
+    "district/w1316807015": {
+      "before": null,
+      "after": "bf4729f9444cfd95bf00036a65dd9a25285ee50538505f96ed868e499bfa9af0"
+    },
+    "district/w1316807017": {
+      "before": null,
+      "after": "8dc77cffb35a561ca3a8cf51fd668f1023d781542d2ed0eba8560b5d1e893517"
+    },
+    "district/w1316807018": {
+      "before": null,
+      "after": "866a51f7fd4ba45301523bbb1c76d5b9316f63e94848b0a251e631c12affe44e"
+    },
+    "district/w1316808190": {
+      "before": null,
+      "after": "65ee43890b636c4a66b45c4d841c4995a92733d7fcdf06ddf06303274cf64e71"
+    },
+    "district/w1316808194": {
+      "before": null,
+      "after": "8e8fdc23cd58910e92e36c932bc5a64a347ea8486d78dc3278dab1638fa17399"
+    },
+    "district/w1316808196": {
+      "before": null,
+      "after": "3f7afa02c1eea20295b4a1b34fd9936bbe7ceaea250e53ba5c5f33b0635e33ed"
+    },
+    "district/w1316808198": {
+      "before": null,
+      "after": "bc9037fa709c1e9652b8d0801f46b1f428203b44ea9cea7aa7bad3335150d5f4"
+    },
+    "district/w1316808199": {
+      "before": null,
+      "after": "9cf14d7842e58ccd13068908820d226e5c57127956bf4ebb545ec7110470a0ad"
+    },
+    "district/w1317002959": {
+      "before": null,
+      "after": "c13b0eec577797cf2502c5e19eb1e1fc42c8746ca7cbf1669322a0f5fddd39a4"
+    },
+    "district/w1317002960": {
+      "before": null,
+      "after": "e45b221f5e217068026d7529578d2ca07b7a81c3e6c1bc37733218116d9fa6c1"
+    },
+    "district/w1317002961": {
+      "before": null,
+      "after": "2f348330706f304d7efe552910074d11e197f689216f556d6cef3286e1056fba"
+    },
+    "district/w1317002962": {
+      "before": null,
+      "after": "43b0e30f8718ea4a692fa3de6e40e8c6395704d216d021bf3a0c24854ab7a023"
+    },
+    "district/w1317164530": {
+      "before": null,
+      "after": "dcc5e50f3e2e68cdca58c5a3def2b8419bb1b253745b6f724bedc50277131e6c"
+    },
+    "district/w1317164531": {
+      "before": null,
+      "after": "f1ee6473bb05fe119ac347197284c53b284a4f68852dd1205b428724e972b571"
+    },
+    "district/w1317164532": {
+      "before": null,
+      "after": "5f3c3afd3f5209f1f6b059f101e329e1cc9a5bb3856f49c10b8f1f64071a1706"
+    },
+    "district/w1317164533": {
+      "before": null,
+      "after": "79899ec004176e3aa98b69e72c773674f87ebc4d87a4010e0081a595ec02c431"
+    },
+    "district/w1317164534": {
+      "before": null,
+      "after": "d2f3332c0608bc3e8f398134e6a023a922499a08e5628cd4acef89a2a83d1606"
+    },
+    "district/w1317164535": {
+      "before": null,
+      "after": "938aac465ca7887e789d8af99a6a2ed95ca825018c3707932ce2569890494da3"
+    },
+    "district/w1317164536": {
+      "before": null,
+      "after": "32ce9cad45dd0f909b9a8a167c7b904ddea9648ba67d16bef23752dacc54321a"
+    },
+    "district/w1317164537": {
+      "before": null,
+      "after": "9e44de86c549fe65af91378bec558eb9757f6e0957b0a2ffb788f82f75037dd7"
+    },
+    "district/w1317165620": {
+      "before": null,
+      "after": "341ee8b644224cadeb2b7bb346b564ef32a4c225b7184260695ca4d7f82c8d56"
+    },
+    "district/w1317165623": {
+      "before": null,
+      "after": "160f8a761257f0c89e93994e755a31cc3bac7538252b0e58ac84827f47dbf657"
+    },
+    "district/w1317165624": {
+      "before": null,
+      "after": "6dd4792ee384f55048170625bf27255b932e80b706d58118d293c75ed1afc6e8"
+    },
+    "district/w1317165625": {
+      "before": null,
+      "after": "8dfbe6e4c748cb0c8d98cb5f77b3d2ec3c4ec69ae7dc226e0a9ba210db0e20de"
+    },
+    "district/w1317165626": {
+      "before": null,
+      "after": "561b2d5694116fb1ea1a8ba9652990dc11fa03323c7a57615eaada90bd8df462"
+    },
+    "district/w1317165627": {
+      "before": null,
+      "after": "06aac63056b751baef0bd739ce12b25f45b04cade7188cf1250fd10f93f2b467"
+    },
+    "district/w1317165628": {
+      "before": null,
+      "after": "f4c685bf90561e74ba66b237f0d2cb5df86c3ec18abb3d1956e76faa180d66bc"
+    },
+    "district/w1317165629": {
+      "before": null,
+      "after": "ab75607775b9803ef6949ce5d10f8516a0426157dc6c75c3781e4e8a4e46fac5"
+    },
+    "district/w1317165630": {
+      "before": null,
+      "after": "b7413aa79a80da8e9894e475f0bf6aed82f4b58aee0fbd7d6ea8a7154fc34448"
+    },
+    "district/w1317165631": {
+      "before": null,
+      "after": "74379b6bc48dcfc59f516d8d3b907eed46ae24f4829108bd69e3df34ac39ec7c"
+    },
+    "district/w1317165632": {
+      "before": null,
+      "after": "74f0606f239f47fb77b972bcf4fcf4e214c183c12b334d04c17ec7cf2a9b323d"
+    },
+    "district/w1317165633": {
+      "before": null,
+      "after": "b6c2f2741fa40025e487dc30f0a6e81852fbf7d36364d14860b3036d8a830676"
+    },
+    "district/w1317165634": {
+      "before": null,
+      "after": "4e3b66fe474bd5634d06f6d6c2c362d67e40e2241e978823603e25e55e491e83"
+    },
+    "district/w1317165635": {
+      "before": null,
+      "after": "a949c8f821a6e50420b1c0e9c82ebb5de58f3a86c94ab64078213a29236e1486"
+    },
+    "district/w1317165636": {
+      "before": null,
+      "after": "ef16e41284f50f7fe966fc4436c257e120cba33e1c51ba4cc2aff340d622dad6"
+    },
+    "district/w1317165638": {
+      "before": null,
+      "after": "a30d161f769906b25ecca32f813cfc959c450c256b61b091875d617c1c2f72d2"
+    },
+    "district/w1317165639": {
+      "before": null,
+      "after": "afd3a876acdfa24b829255778bba644320ee418df3bb285d51d62a83d33d4d0b"
+    },
+    "district/w1317165640": {
+      "before": null,
+      "after": "b73a60aa712cf05ff54d98fb83741b34cea7ece4b655b925d29adfa38013fa6d"
+    },
+    "district/w1317165641": {
+      "before": null,
+      "after": "910969f99ed02087858f4ca84c8a786b7bc16ea3e3349a7c5e3f72a9dd5a4147"
+    },
+    "district/w1317165642": {
+      "before": null,
+      "after": "5c7ae05ac58607cb983d5febc3703703555a0a839fe90efe0ad9f9b36b059105"
+    },
+    "district/w1317165643": {
+      "before": null,
+      "after": "491e75c8727b55ceea972da7a35845e1b775a8be384ecef02f86d1971a69baf1"
+    },
+    "district/w1317165644": {
+      "before": null,
+      "after": "1a048a293beb82822e08b5551bbc4e974169ba16e5aa62ff91ab2717f24458f9"
+    },
+    "district/w1317166043": {
+      "before": null,
+      "after": "8afdcc286dcbc2589e610df71ce1443545ed71d660a06bfd799fb867e554071c"
+    },
+    "district/w1317166044": {
+      "before": null,
+      "after": "2b00afa9d9e09dfadb3b1de67f96e1788459e67deb5f632d5e7d175886f20834"
+    },
+    "district/w1317166045": {
+      "before": null,
+      "after": "3548621658ec6ef390b5476d4a10fa40d61d0dcbb5d54d127ba0cb0f4eef1c82"
+    },
+    "district/w1317166046": {
+      "before": null,
+      "after": "cab43afe754718e9e6b42b3cba29a31bca3ef92880a0a2ff6bbca504f67570d0"
+    },
+    "district/w1317166047": {
+      "before": null,
+      "after": "b6069b9be89fa183a0e93ab957bdf3e3037edc52faa7ac8472f725c44c809be7"
+    },
+    "district/w1317166048": {
+      "before": null,
+      "after": "6806e3aaaeb3389c82b5eb6a7c41e4befc63886bd96bde75707dac7ab07884f7"
+    },
+    "district/w1317166050": {
+      "before": null,
+      "after": "7a5d4da97e00d3398abdb73e2fdcecad66ff81a4757ae24132e9f8cf185eb720"
+    },
+    "district/w1317166051": {
+      "before": null,
+      "after": "c0bbce8c52aa4e4c8f2bac8f7a2bc7c9aa472ccbf9558537cf09985b7da495b4"
+    },
+    "district/w1317166052": {
+      "before": null,
+      "after": "419c4b5ceede5986383dfd5046e9aa3e0e6f519136578b46cd7dcb4b235deaed"
+    },
+    "district/w1317166053": {
+      "before": null,
+      "after": "a71217ca00b0d947dd6ca970292cd8c33c4a683207faa4c7b23407aa0ec4d541"
+    },
+    "district/w1317166054": {
+      "before": null,
+      "after": "c58825934043c739f1b856d4f765d8024a1af69233a44713941898ad81c27aa6"
+    },
+    "district/w1317621553": {
+      "before": null,
+      "after": "f3d383b2b36aa135080b1494b2bb547819f1f5966d7f9c94c7919eb90b1e65fb"
+    },
+    "district/w1317621554": {
+      "before": null,
+      "after": "730b2e43cee37cc9542ef8069cd2ff0e43b16ef1dee9ec6ee29108a36f72127f"
+    },
+    "district/w1317621555": {
+      "before": null,
+      "after": "f991c7c8564a8f43655de9aa81f3d9325a93843b1610fbbc12093ded3ae1b963"
+    },
+    "district/w1317621556": {
+      "before": null,
+      "after": "6772f4e3ca63bc297a977bcbbc55b2052b609ad8691779e71520c47109f02745"
+    },
+    "district/w1317621557": {
+      "before": null,
+      "after": "07358bd8d51f57fd6acc6453b992c3cc0e178a289028ad914194bafc32749c0d"
+    },
+    "district/w1317661400": {
+      "before": null,
+      "after": "4ce54153e7bbc8a1fe2304b2743cd2d0a1c3e5999b7d8e9bbcaf9426759b6ecc"
+    },
+    "district/w1317661401": {
+      "before": null,
+      "after": "03f3a8baa19ccc7b4fc3bcaea16f35e9d32a3758971f3696ef1fe4247126bb0c"
+    },
+    "district/w1317661402": {
+      "before": null,
+      "after": "6d298935ba4132b6104557c1664999c38153e38bf6c04647ed870bb9430b63fd"
+    },
+    "district/w1317661403": {
+      "before": null,
+      "after": "a8d05c3df2dd0b4ac4d7ecff92553c8a4defbdee7dd67c3f2dfec6d6b15b6de1"
+    },
+    "district/w1317661404": {
+      "before": null,
+      "after": "9ffef910bcb7e68092073a6e60ad383552dbe82d02359c8cff3e79cfae95151f"
+    },
+    "district/w1317661405": {
+      "before": null,
+      "after": "1ab30107f105040cd3dbec7c7407afc1bf49acfad2a7b3aaa8de816bc28c0cb8"
+    },
+    "district/w1317661406": {
+      "before": null,
+      "after": "b9cd9d466bb3ddc0f0f5a8073929b13985b57905fee2f817b864ec429cd07e1f"
+    },
+    "district/w1317661407": {
+      "before": null,
+      "after": "c0f4c80563517bc4257f3b913ff8b9f2e673a04cff2815f4012a972b21c56d0e"
+    },
+    "district/w1317661408": {
+      "before": null,
+      "after": "0e535fe94951e078607a989fc21790714093bb83164dd02ffe0018c6778beab0"
+    },
+    "district/w1317661410": {
+      "before": null,
+      "after": "bfd1bf3158fdda6397f1773ef75170627249dd76af608fceecba04b0a5fb97e4"
+    },
+    "district/w1317661411": {
+      "before": null,
+      "after": "1de12df4dfedd905c05c368306fbb3f4a152255fc082e13632c0db883aadc2f6"
+    },
+    "district/w1317664310": {
+      "before": null,
+      "after": "9f660c6eb0a753b618f82bad0fd3609d100a4b5778e12477fa0ee750739e33c7"
+    },
+    "district/w1317664311": {
+      "before": null,
+      "after": "af36d73779f4c110cfa52d145461e98bedfeaacc92301638771ed4487e61fcb6"
+    },
+    "district/w1317664313": {
+      "before": null,
+      "after": "67fb91f916e8e460eedbe5b39a25b5ab047b22d46200bd405c0a64e30438093f"
+    },
+    "district/w1317666782": {
+      "before": null,
+      "after": "2fb106106ab7bfeae4b27e8d355bca7022745ee25a9ba4b90aaa5bbb6fc171d5"
+    },
+    "district/w1317666783": {
+      "before": null,
+      "after": "888d9247b77d48ea603f3cb0db2fbbcc811ccf14824fc67f28112db5a0600cc6"
+    },
+    "district/w1317666784": {
+      "before": null,
+      "after": "8c35567a4b20a795d1befd5efb90b80699b6ed2452bb5e55b3ebc3eccf1ffc77"
+    },
+    "district/w1317669884": {
+      "before": null,
+      "after": "53d80f14a18b731f687113d3f198ccc3d1fc7a1152e7a43a4bbd38de7dcbb88f"
+    },
+    "district/w1317670526": {
+      "before": null,
+      "after": "1b72a74587a7a38b01710bfcf456786d0775c45d4e926706b5262e842a8769e1"
+    },
+    "district/w1317670527": {
+      "before": null,
+      "after": "125c3faef7215715ce43651a72322a5f1b64afbfb46254c2b53871435d9f07f2"
+    },
+    "district/w1317670528": {
+      "before": null,
+      "after": "0e3a745409d1b981f7437c074ce94803aa8ec950913a36139aea02c48c778d6b"
+    },
+    "district/w1317670529": {
+      "before": null,
+      "after": "935e81455d47fe0c0011424163e6a15c420214c6066a355a56ca1a151b76a267"
+    },
+    "district/w1317670530": {
+      "before": null,
+      "after": "8dc037e8906212f31557f6783fd38447eb0d31a7e84b7bfbba2fb78d10181b3f"
+    },
+    "district/w1317670531": {
+      "before": null,
+      "after": "5ee12d351cf23e793abe151cce9509532604319d0a82224acac357a65447427c"
+    },
+    "district/w1317670532": {
+      "before": null,
+      "after": "fd6f1351b4c44d590a445b0cd2652a1635ad3f1ae3740a69e8eebbf1f0a25070"
+    },
+    "district/w1317670533": {
+      "before": null,
+      "after": "f9638d546c6f65ddbe558c06cdf0139b35c694dbcc60bec0e8dd4742b5d963b4"
+    },
+    "district/w1317671613": {
+      "before": null,
+      "after": "2845659d1371fc19ea4fd9be9a182b6091ecc1c73347b2c9fdc59ba1277cc69f"
+    },
+    "district/w1317671614": {
+      "before": null,
+      "after": "17aa99aca51851ba86ab56fb4130294a30a1e2524a4864e96e5c8677aaf64d74"
+    },
+    "district/w1317671615": {
+      "before": null,
+      "after": "be8f57beb2f7e06b1e307ced2b0d47a502df8537189b2315a831a79cac7502f2"
+    },
+    "district/w1317671616": {
+      "before": null,
+      "after": "f1407f10d000afa6fa44b78164e3da989d9becc11a30dfd139f7a7fa6390bdf0"
+    },
+    "district/w1317671617": {
+      "before": null,
+      "after": "17f95156541cc6cce7ee7d579dce19435832cdb631cd913f51a8dd38bf6562e9"
+    },
+    "district/w1317672248": {
+      "before": null,
+      "after": "b9a91bda4c2047d60ef805fe479e928c7208dff4bbf7efef7ae5ab699407f70c"
+    },
+    "district/w1317672249": {
+      "before": null,
+      "after": "8f5680107b6b240a260a47e7847e9691e5e82a9d706e177f8e03580e18dac136"
+    },
+    "district/w1317672250": {
+      "before": null,
+      "after": "b48c2857ce58cf111b9457a735960f28feb750ab52a8a6ff7c39a7b73bb9448f"
+    },
+    "district/w1317672251": {
+      "before": null,
+      "after": "17b6d7f616e382e84e162df5df1d00f507f6d5445ee244310dc24b1ab7a836e9"
+    },
+    "district/w1317672252": {
+      "before": null,
+      "after": "ea0e0164149342cccb3a78b3cc59cfc5eeca3df13048097c359d8d8d67101f6f"
+    },
+    "district/w1317672253": {
+      "before": null,
+      "after": "ef8db9cfc4af629b5179b202de28e0435508eb324d128acb93707df2f858af9c"
+    },
+    "district/w1317672254": {
+      "before": null,
+      "after": "efbfd20ced337311929a8fd086dfe1ec747b44d50e1ae1eeee50f625618026ef"
+    },
+    "district/w1317673025": {
+      "before": null,
+      "after": "e022543eda31fad66bccae467c0737b83f72a2b0c29b98ca5ccb8af0eb7840a6"
+    },
+    "district/w1317674278": {
+      "before": null,
+      "after": "8ad2b96fcc9b1e7e6412ceda008097ea4eb0e40bdb0226ebd91e72fbd707c0a9"
+    },
+    "district/w1317674279": {
+      "before": null,
+      "after": "514f516f765ca095defda165d9ffb1316d21d0a182fc76a9a196336e4c406b01"
+    },
+    "district/w1317674280": {
+      "before": null,
+      "after": "f7b3eea824e69ea5ad5f56ed673cc6696e85db91494bb17e7cadf64d7eadc879"
+    },
+    "district/w1317675911": {
+      "before": null,
+      "after": "edf686bf5f43b909d032ad9f1f1c98ea1d125b26beb8d82ee8eb19873d749c6a"
+    },
+    "district/w1317675912": {
+      "before": null,
+      "after": "4a5a3261cd4dc9f6577df271aca083cc97981b88ae8624c4d68448bd040519f5"
+    },
+    "district/w1317675913": {
+      "before": null,
+      "after": "baeddacb90ed712ae843665bf72267c2009f9f9953651279a825c187428c1c90"
+    },
+    "district/w1317675914": {
+      "before": null,
+      "after": "2c7c77803173791f074860a3beb6383b4c64d111c8f751b2c53d600b4f974113"
+    },
+    "district/w1317675916": {
+      "before": null,
+      "after": "440ae6863fc339524d2a39c573c16f62293dedeac5e313541927319af576e236"
+    },
+    "district/w1317675918": {
+      "before": null,
+      "after": "7b9d869c9f0245cf732e12a36982f7965a661ac6cd91ed926d3b26a61c0618b2"
+    },
+    "district/w1317675920": {
+      "before": null,
+      "after": "3aa30dc19869b34df1450566634ea1114d5596cb9941fa1abd163cc2cd45be14"
+    },
+    "district/w1317944231": {
+      "before": null,
+      "after": "847bee6b59b3c745641a468bb77ad88c3edf866b40fa8a9bc5d289d8cb0eb71b"
+    },
+    "district/w1317944232": {
+      "before": null,
+      "after": "97e916a7169d8082a84a457ec8db41ee94f405f8b82d602ad4f6182f99a29ce2"
+    },
+    "district/w1317944233": {
+      "before": null,
+      "after": "1dde995bb1c4804719fd929190e013a383d6d7b8a7a1ae97436cdb7fda95ca59"
+    },
+    "district/w1317944234": {
+      "before": null,
+      "after": "1608c43450863f944acee6c58ffd625214933a5676569489b1c0bb1a7dd212f5"
+    },
+    "district/w1317944236": {
+      "before": null,
+      "after": "a57e50265ec68e50aa3d9984f7c103525870a761e3a8d1a4b6aeb22a5b9523de"
+    },
+    "district/w1317944237": {
+      "before": null,
+      "after": "c7e17e30c8862fe519f7cb04c53112e336d2a958513aa06f3704c1f4c8fc9a1f"
+    },
+    "district/w1318450781": {
+      "before": null,
+      "after": "451d172aa47bb53e6350574f901a838ede6d95d18105bc274e32de641290242d"
+    },
+    "district/w1318450782": {
+      "before": null,
+      "after": "6c7689ca59f8cee118c66d680719af0c9ddfdc48f78058cc241f318bf64e722a"
+    },
+    "district/w1318450783": {
+      "before": null,
+      "after": "aaf2979b09ffd9239dcbd030b235b3cfae9d062088b7aa03dcf8fd90fe0fee03"
+    },
+    "district/w1318450784": {
+      "before": null,
+      "after": "2fb7103b195644dcf0e42565b2d86f191562ed14c1cf43d8f3a74262a6033df1"
+    },
+    "district/w1318450785": {
+      "before": null,
+      "after": "a717dedd5fdc311d684275ed744de7a4a1320b34a33f4636a55d6307e4b9c350"
+    },
+    "district/w1318450786": {
+      "before": null,
+      "after": "c72d22374dd70e6edef890e41fcba7bdd5c7e1f9500faa223790d33e4b5300fe"
+    },
+    "district/w1318451500": {
+      "before": null,
+      "after": "5b4fed54599a1e8df703c7fdbab14920339110ababb8802c87f8702b3cc25631"
+    },
+    "district/w1318451502": {
+      "before": null,
+      "after": "5ef161dbde1861ad5dd5b147744e36c74b32cbf2e5cf2a2a2cd7f3c6341949b6"
+    },
+    "district/w1318453611": {
+      "before": null,
+      "after": "83680aaf4822c4148e22bae32d644630b29ac3597d9ab2a13e414527a029493c"
+    },
+    "district/w1318453612": {
+      "before": null,
+      "after": "a0d153ef6dcb5d48f4df3d7fac0e76e8f64d7fd737782fe5e5a9d60dc8bef1a0"
+    },
+    "district/w1318453613": {
+      "before": null,
+      "after": "1e009d377305b21ee21376a71865538b8b88f2988d48db11804e479eb81a0449"
+    },
+    "district/w1318453614": {
+      "before": null,
+      "after": "05a46f833661a01dd32462d2ab366488d92c6d50cb6bec855edac8d5df709d51"
+    },
+    "district/w1318453615": {
+      "before": null,
+      "after": "b08cd7c549811c594532d7fd1662a59bcabf459c397aa96ade992326eaa8e82d"
+    },
+    "district/w1318454013": {
+      "before": null,
+      "after": "f05142088950fd8a39d35dde829dbd0c40c8f78f9f363291705ee1ad5eeaf4f0"
+    },
+    "district/w1318454014": {
+      "before": null,
+      "after": "c8f50f72d2b462865ccfadc04f7380443439e8adea3e296ca8eb52594b1fdd67"
+    },
+    "district/w1318454773": {
+      "before": null,
+      "after": "f90c70b08eed729b45067fd7684cdbac5c414a37e49050af442906215d477af4"
+    },
+    "district/w1318455051": {
+      "before": null,
+      "after": "22bdfa2f740d55b6c5d59b758ad3a7d1dd1ec9daaeb1e2e791593df6d429a086"
+    },
+    "district/w1318455052": {
+      "before": null,
+      "after": "3131575ee09d3f99e99e63e29da72e12b86be10cf861603c67483e9b8779d2be"
+    },
+    "district/w1318455055": {
+      "before": null,
+      "after": "8a84fbc10c6445cd4c279f4beddaf7a59d2ea8b10fb5b969354d729a2fb95371"
+    },
+    "district/w1318456808": {
+      "before": null,
+      "after": "5cce2597b6f6b7a7efeedb235bc286cb9fb67e70ac9096da1ea3ed0e7799de20"
+    },
+    "district/w1318456809": {
+      "before": null,
+      "after": "271e56cf972fd656e1d5900e4471f5263ffb5a98c2e3a51f5c23e540edde63ba"
+    },
+    "district/w1318456810": {
+      "before": null,
+      "after": "63819d26cfbe0cc23c62d8aafafd37925483c913ceb0f5a90424d8df21911b4b"
+    },
+    "district/w1318456811": {
+      "before": null,
+      "after": "b19ca3dfe63b726ce3fabf00e70327113b1a4181b93596192b32ac596bb712f6"
+    },
+    "district/w1318456812": {
+      "before": null,
+      "after": "40fc3d3023b280b52e0b3b520fd03432633b91172c595759aa44f08ef0c18b5f"
+    },
+    "district/w1318456813": {
+      "before": null,
+      "after": "c43964fbace36e6b6f6385de94ee2184c0e1328e9f6b5cb4ef1e2aa0cafa4062"
+    },
+    "district/w1318457506": {
+      "before": null,
+      "after": "c9dd5682186cde7190923a4819a64ec06721cb5fb62e65f3fd4e5dc5f08892f5"
+    },
+    "district/w1318457507": {
+      "before": null,
+      "after": "1060cbf0c954eef0022fcb42c9db42b8acfa2defa22d50116d45ec33aa74ab52"
+    },
+    "district/w1318457508": {
+      "before": null,
+      "after": "18af24b33266d3ec13bd2bb68621e0fa9d8f46e1f53e2f6f383834204907fbd0"
+    },
+    "district/w1318457509": {
+      "before": null,
+      "after": "72a09ad3ecf1cf2ca4cd183c700949c8c991c0ea6a6a8ffa89a01e3fe90520fd"
+    },
+    "district/w1346281960": {
+      "before": null,
+      "after": "aa65b248ea1553763bed6e9340e01469582de33ba168ca4fd528db5cde24eebf"
+    },
+    "district/w1346281961": {
+      "before": null,
+      "after": "cec48eb2e22e41d35624387910ddd4d98f2993b5bd62cc1e673979a111e6c0cf"
+    },
+    "district/w1346281962": {
+      "before": null,
+      "after": "aa58eef4d6576724a413fbc4095d0ce6a6def4d359c9b43cc17e08e714628626"
+    },
+    "district/w1346281963": {
+      "before": null,
+      "after": "7c82dbeb87d005554301271cbe4c15046907ebe1b36983a8d11888be491cec60"
+    },
+    "district/w1346281964": {
+      "before": null,
+      "after": "a9de3d81966a38111bfa3ace9bae43cb83487eed7653c9fc591f8dda11722a32"
+    },
+    "district/w1346281968": {
+      "before": null,
+      "after": "1454dddc10f6f026676befd4057785a1b1c921a20ac959486a888a5bc235d2ea"
+    },
+    "district/w1346281969": {
+      "before": null,
+      "after": "cc39cab179063172d0713bb5cc7f80329512c4722352e650af5a5afd31b96eb1"
+    },
+    "district/w1346281970": {
+      "before": null,
+      "after": "fd4ea3ebde633bfcde2b2161eda0fb3709b40598183cf23d7bc5931c468bb2b6"
+    },
+    "district/w1346281975": {
+      "before": null,
+      "after": "a3c37d2d968f1104483158973996570191ccd02786138db3abc7eaa777d3782a"
+    },
+    "district/w1346281976": {
+      "before": null,
+      "after": "fdcd04637e5fbe7f5b6df7d372286a37a1d035a803b5391fc940bb48c02a92a8"
+    },
+    "district/w1346281978": {
+      "before": null,
+      "after": "63d8165b51c8a60cb83f49f078d99408addae24f29271a2d3a1f402d4299a5d6"
+    },
+    "district/w1346928128": {
+      "before": null,
+      "after": "fee36a6d41cb2d4e6586bc43e90156615328c248c2cd7d6bd022f9e10f739f17"
+    },
+    "district/w1346928129": {
+      "before": null,
+      "after": "3232aa4123404c2df1248374bdc936950678085238722cf84c1fe266e0cfdce7"
+    },
+    "district/w1346928130": {
+      "before": null,
+      "after": "1cbf568db7bfed0edf63797a8c836e8a036e55e47d1ec5978b9e187e9e3d81c9"
+    },
+    "district/w1346928131": {
+      "before": null,
+      "after": "4ee4f1a76279ffb6066ad714e8373afa8cbfd4e1bb8271ef4e1fc5c71425889e"
+    },
+    "district/w1346928132": {
+      "before": null,
+      "after": "783d5a0e66a1c740a50212c3a621a05a201f9d40d97ec1ac0e8c74add8faf237"
+    },
+    "district/w1346928133": {
+      "before": null,
+      "after": "211a42f31aacecaa003d56a73e873e8fd578c825fef4f2fbe8cf55780ec33636"
+    },
+    "district/w1346928134": {
+      "before": null,
+      "after": "4a439319cd8d525bc7e38aa34ec48927ab1ed26e734a7f7eff08a2c10338022c"
+    },
+    "district/w1346928135": {
+      "before": null,
+      "after": "17077114d4bef4e425b8a6f4493e6c901e236a4bd164959065e756d230b8a44f"
+    },
+    "district/w1346928136": {
+      "before": null,
+      "after": "f386aff746fb47fab70a7800a75a5c4e572052cf6f90ec281ece20167db1ede4"
+    },
+    "district/w1346928137": {
+      "before": null,
+      "after": "1963a9750ef2ab889bdcadc78920c25bd42170003f44eb1957541a095f8c4b6b"
+    },
+    "district/w1346928138": {
+      "before": null,
+      "after": "be14d10d12c5f452272eaeb0c19df9d994145502534694c371c171c74c95db53"
+    },
+    "district/w1346928139": {
+      "before": null,
+      "after": "71c790d39ba855002a424ebbf6f8292a96d70d632b57107255a4e0487388e110"
+    },
+    "district/w1346928140": {
+      "before": null,
+      "after": "12489348746db3f183e0b843f3ad5562e740b79e2cc186910526a91cb66ee475"
+    },
+    "district/w1346928141": {
+      "before": null,
+      "after": "398ab884ab850544d1676ab675bc737462dea0a40ea557eb742fe7eafc40e568"
+    },
+    "district/w1346928142": {
+      "before": null,
+      "after": "ea1b4f8037174b1255f592753169a50e7397df54b0d761b7be695d093daee413"
+    },
+    "district/w1346928143": {
+      "before": null,
+      "after": "bfdc3ad8557bb9aa57a5acbee755b586c670a556f44b5b95145f939aa11d4656"
+    },
+    "district/w1346928144": {
+      "before": null,
+      "after": "426ce71c78318533b3bcf5a48afce84be489b87562b2d1c52b67de75d5ad8ab9"
+    },
+    "district/w1346928145": {
+      "before": null,
+      "after": "8fdeb2012de9864ebbdc3799f38379084c19766bd391dc956ddaddd41c003877"
+    },
+    "district/w1346928146": {
+      "before": null,
+      "after": "6fd74c06e5ac1c86a49582fad267e3f73b5dc9a48ea1b7021afdfb9e63304407"
+    },
+    "district/w1346928147": {
+      "before": null,
+      "after": "fc88f147c55c91b05177b8f4f8ccd9d2dc110e017419189cfe86466350a26f64"
+    },
+    "district/w1346928148": {
+      "before": null,
+      "after": "e90a545b5adcefa28379a91708a351b0ea650fa0cbcea1819a845fbd714cbeac"
+    },
+    "district/w1346928151": {
+      "before": null,
+      "after": "2eab4c1ff1062be3d4b42be44b9809b59a75f01b0dbc2195c10a2a0968a5b165"
+    },
+    "district/w1346928152": {
+      "before": null,
+      "after": "aeac8e55c838ceb35c1c3ad7a2ad3273a1037258d8fbdbbd5304dc5f7765c8a1"
+    },
+    "district/w1346928153": {
+      "before": null,
+      "after": "a10fd3f2e0d6bbcfdf996b4de8706803180ea4dcb92e5c520987944b082bd40d"
+    },
+    "district/w1346928154": {
+      "before": null,
+      "after": "f1145f86237257ad43c20d3078b6e2ac5e34f90e65d7748c45e9c8267e9321de"
+    },
+    "district/w1346928155": {
+      "before": null,
+      "after": "73b59034c8c60a5d0a7153c8cccc558acfa482fc381e1a5756b14a2e566dfd31"
+    },
+    "district/w1346928156": {
+      "before": null,
+      "after": "bb5fab7036f990b1c316ad1fe36e8982413b9d28af648a541feb2dbceda30a8e"
+    },
+    "district/w1346928157": {
+      "before": null,
+      "after": "df0a753cff37e0feff17d540ac292606e58edbd36b1012f198ff262da7fcbabe"
+    },
+    "district/w1346928158": {
+      "before": null,
+      "after": "56eaf7c5ae57f7c126fa3e65911b05a3b8599f181c70c98a81f39a07e07319f5"
+    },
+    "district/w1346928159": {
+      "before": null,
+      "after": "1190560b2520f395b0790f1d55673ae1659510e0782ea2a27933c3388a5ca6c0"
+    },
+    "district/w1346928160": {
+      "before": null,
+      "after": "dd8fc955f78651d851f2ee4ac0de09cec9c739197c60b0211b31e73d3be63c23"
+    },
+    "district/w1346928162": {
+      "before": null,
+      "after": "a7d5578b3af30f7de10fe65213c22246b57f6f71b0bb8b99408ff09f731d058c"
+    },
+    "district/w1346928163": {
+      "before": null,
+      "after": "bc3b944b723f557077910f22b61176043f3b6949643d149adb6d3aa723bf6127"
+    },
+    "district/w1346928164": {
+      "before": null,
+      "after": "043aad61f850b4542d896cb8b5e6d01a16191411268c0af50c69cb0d80716df5"
+    },
+    "district/w1346928165": {
+      "before": null,
+      "after": "f2950709f2f4d7fa6815bce6eaaf41ec8c38dc317839fb38235c0db22faa358a"
+    },
+    "district/w1346928166": {
+      "before": null,
+      "after": "0853ecddec2d1e35a668e690f1fcd2640dd01b0e9147817547aa441b6154f1a7"
+    },
+    "district/w1346928167": {
+      "before": null,
+      "after": "84625a8ab540c32fffdceb0f04a8cbccb5859e9d00446e040fbb3dbfeb934cdf"
+    },
+    "district/w1346928168": {
+      "before": null,
+      "after": "5c2b1c4b7fad1cadae86e41e2704d65c20c3160bff23ed3b8af781d570a2a1ba"
+    },
+    "district/w1346928169": {
+      "before": null,
+      "after": "59004073528ec5aacb21b8d00ce118a2a9faeef04864602eea061613131e2dc8"
+    },
+    "district/w1346928172": {
+      "before": null,
+      "after": "df399b7f95781c695ec4991a62a2841d8636abcd4132ac8103929676c03176fc"
+    },
+    "district/w1346928173": {
+      "before": null,
+      "after": "9496a130b1c6f08da929c0c0be3fe77a9fc944ec0b3d9a905ee3e7a7575dcc1f"
+    },
+    "district/w1346928174": {
+      "before": null,
+      "after": "c9ae53f5fedd9eec6b3f08725c61118f637b75fa5aec96d8ff49c2f1c2701d57"
+    },
+    "district/w1346928175": {
+      "before": null,
+      "after": "6e9147581e2bc45905f0dc3ec95b338be30886572ba953e6876bb5cbce0f814d"
+    },
+    "district/w1346928176": {
+      "before": null,
+      "after": "3a82e8613bdb2227df749a24f72698ba57fd09c8933d94d937b25dd8fe22c936"
+    },
+    "district/w1346928177": {
+      "before": null,
+      "after": "740faec512826a64ac2c4ecd90ee240b9724624f262d12bcf9b81e168217e799"
+    },
+    "district/w1346928178": {
+      "before": null,
+      "after": "d8618a16673179e8ce1242303ea632f53d1d0bae608d9b212e8e98d6b66108b4"
+    },
+    "district/w1346928179": {
+      "before": null,
+      "after": "3adf8aef7704c708be24a99e8c201c957b1e7b75dac652a97a3731be9a309774"
+    },
+    "district/w1346928180": {
+      "before": null,
+      "after": "036f9c6a5fbb410d7ed6fff12842dc5762d716f857df69d1783f1e20ea2ed127"
+    },
+    "district/w1349856614": {
+      "before": null,
+      "after": "9f2009be1b9042e58baa4603ec1ec1926a5a11acf7bea0b0f01883f5dde7730f"
+    },
+    "district/w1349856615": {
+      "before": null,
+      "after": "2bb799b28a6bccba1d539856cc592ae7d6ece7218691ae5e5e1faf7010e28477"
+    },
+    "district/w1349856616": {
+      "before": null,
+      "after": "70252f8d560b840a21048014e7ccd0a51e434dd6b1988445c027da1802c3cbf9"
+    },
+    "district/w1349856617": {
+      "before": null,
+      "after": "b9d39fe23605c49eac0094328ddc8e85ccba96a96ec55ff4251d3e3270790384"
+    },
+    "district/w1349856619": {
+      "before": null,
+      "after": "aa4b4e4533c0915981a118b7dd8a4c57659730b022a58e9e8e67ec7aa1fa4f6f"
+    },
+    "district/w1349856620": {
+      "before": null,
+      "after": "996d6c5556366879b0f8774dbb76db7a318182b03e3b273d4c6194440497713d"
+    },
+    "district/w1349856621": {
+      "before": null,
+      "after": "b710bc5d4888d8de64ec8d2ed5aa255e6fa76bbd110ef322e0650c37152e0d48"
+    },
+    "district/w1349856626": {
+      "before": null,
+      "after": "b3dfecef0344cedffd91c63907c69fe313becdc45718c50e5cb7db85b2dea62a"
+    },
+    "district/w1349856629": {
+      "before": null,
+      "after": "793375e74e5800d565deb9d817efa490df4c300dd381389955380236d34c8b62"
+    },
+    "district/w1349856630": {
+      "before": null,
+      "after": "b214884827b3f8fe3e1ee6ce71b1d9c19eaf9b91530ead1a7e48f48f7a6a90d9"
+    },
+    "district/w1349856633": {
+      "before": null,
+      "after": "d5bdb820944c9bf268ef4f9458818cfbf146458bf0f64cbf2de650acf2734b42"
+    },
+    "district/w1349856634": {
+      "before": null,
+      "after": "66dd983ca24916937cbd0e3aaca142e7b80cb505f37e70d567f5738046688cbf"
+    },
+    "district/w1349856636": {
+      "before": null,
+      "after": "1e68c86a1221f7f1884c21fe83013eaa4852eec46d323e85353fbe08357f8154"
+    },
+    "district/w1349856637": {
+      "before": null,
+      "after": "858faee54d0bd26bd21e74dd09370fb6ba9564e6071de5fc1b8ad45ecbb04dcb"
+    },
+    "district/w1349866469": {
+      "before": null,
+      "after": "33c2b09dfa6a5fc077b505ba7904547698c79c2f704890ff96a286a77ecab193"
+    },
+    "district/w1349866470": {
+      "before": null,
+      "after": "5494e23e54d68ef7fdf33524141482a4a1527d98cc70096bb3c1acaec0b9332f"
+    },
+    "district/w1349866472": {
+      "before": null,
+      "after": "02f4a380cdb80aad1c908ccf6ac1e38157618d9789ed5bbb6d47a4ae2e69f9aa"
+    },
+    "district/w1349866473": {
+      "before": null,
+      "after": "edbab5a997c671296a49295020a3ce82051621ef0ecd1b3c23c1f74cc76d2f42"
+    },
+    "district/w1349866474": {
+      "before": null,
+      "after": "ade374eada2020390e36cda7a728a61a0c3c69900829b685bafd632f3b1ffe42"
+    },
+    "district/w1349866475": {
+      "before": null,
+      "after": "317fef9cda2fdb70b029a1676fb40431815af1683c835089ac8309deece383bc"
+    },
+    "district/w1349866476": {
+      "before": null,
+      "after": "00345da643045ea06ff9cd6eb429e0580a073c6a32124ab2da4bfc9afc434680"
+    },
+    "district/w1349866477": {
+      "before": null,
+      "after": "956b9e372a617f4f4552e2f6abe31b1b1c66ad2610fb2b07e14c1bfe0009b595"
+    },
+    "district/w1349866478": {
+      "before": null,
+      "after": "8767053022a934603268314b76201534be77854d133c1ab210b0e9ce238f80fc"
+    },
+    "district/w1349866479": {
+      "before": null,
+      "after": "fe10c648ee0130d3154278164da4ef909bbd9dc738e6e7a55c5904888ade1521"
+    },
+    "district/w1349866480": {
+      "before": null,
+      "after": "d853bbb2cb373c38ad70fd2b6432ae098def4b1dc088cf2417ab5a496b8f14da"
+    },
+    "district/w1349866481": {
+      "before": null,
+      "after": "279bb888051dbb85f96f40795caa992410ca452ef7e5135dd74dfd6356b09bdf"
+    },
+    "district/w1349866482": {
+      "before": null,
+      "after": "508af2b40f60e9ea8047dcc0178360382996cb6f07c6934ed36a41decab3dddf"
+    },
+    "district/w1349866483": {
+      "before": null,
+      "after": "a8edbc377c9a37f708495965309ea85a410e0875f353459ac3e203cf15af31ce"
+    },
+    "district/w1349866484": {
+      "before": null,
+      "after": "57307cde6d3af0d188b80b91f725d5c5f6b7d94a8270a06be8aa846d7dfdbe72"
+    },
+    "district/w1349866485": {
+      "before": null,
+      "after": "cc65956e91fa51f8b0ac6deefb595fbc68f5f8caedbbf53682a5ab1a1e9d84c1"
+    },
+    "district/w1349866486": {
+      "before": null,
+      "after": "c0796557630f0b00aeae9b71ca9345cd81d9d1ed102372d30de1bd11447d297f"
+    },
+    "district/w1349866487": {
+      "before": null,
+      "after": "e241e9bf4ee289314012d13dcc565523cc861e3740bede1ecce523561c37d68a"
+    },
+    "district/w1349866488": {
+      "before": null,
+      "after": "845a914addac080e21d3c4e8abfc722080f6f2c9bd9690f9c244aa337bc65985"
+    },
+    "district/w1349866489": {
+      "before": null,
+      "after": "b8069938fff43ea711a0d88c48cac7c3e9aa30b79689856aec1da961887be2cc"
+    },
+    "district/w1349866490": {
+      "before": null,
+      "after": "42e0df10f6094601a873e593d92a88af8a8843d027d77d1a0168470340e47544"
+    },
+    "district/w1349866491": {
+      "before": null,
+      "after": "28cb49d7cae3b870dfcd36912c306b2d55db6231e35bb4ce95b91074d8864d13"
+    },
+    "district/w1349866492": {
+      "before": null,
+      "after": "0b1469a268e6692ea3c16872442c4c7cd32361ae70de9e2175f4ba2d07403f84"
+    },
+    "district/w1349866493": {
+      "before": null,
+      "after": "9970a77765da53c309a73fabf84d7de77d708157caebefbb565affc1d164c6f4"
+    },
+    "district/w1349866494": {
+      "before": null,
+      "after": "ee17b37e187a356844f62680039a07665387d86e36950b82cb970ccd9ecbe6fa"
+    },
+    "district/w1349866495": {
+      "before": null,
+      "after": "0b7a821026e211d18be20901d7441e2d581f24f0ae57234c840b46347819f9b8"
+    },
+    "district/w1349866496": {
+      "before": null,
+      "after": "f4873f187d1a4a5377862df6ef625938c38fb695e750015a4d3cbcedee413689"
+    },
+    "district/w1349866498": {
+      "before": null,
+      "after": "d2f1eee7b57f0306cd33c7248339eceaaf2d5cd3e2488f9aa5b5f5b7010e5413"
+    },
+    "district/w1349866499": {
+      "before": null,
+      "after": "2c3594b634c8b424cec193259afda22ed5c8ca3ce848dea80f8ce1a421b3c69b"
+    },
+    "district/w1349866503": {
+      "before": null,
+      "after": "a6618eaee8d8d3ae8bec90d75f717729abcdd53df67cfd7ff391ddaf91d31b6f"
+    },
+    "district/w1349866504": {
+      "before": null,
+      "after": "9dd22d2dccccac1b7d0c9de6626cc0855ec34434309a72fccbff6f38250b1a52"
+    },
+    "district/w1349866505": {
+      "before": null,
+      "after": "45dd517b640bcd86577879ef9d4769b6d82f3bad98217437bcdfc89d2d126725"
+    },
+    "district/w1349866506": {
+      "before": null,
+      "after": "998b066067d16a486f8eff4ad0cbb2ebfff6a396912ed8fee25291062fa9043b"
+    },
+    "district/w1349866507": {
+      "before": null,
+      "after": "084f980341a5ec2385082460e2c66ff95dde724be582bd9aec84cfaaaf11383c"
+    },
+    "district/w1349866508": {
+      "before": null,
+      "after": "9d27faab302c5509a100d67c23af74869d055656dcaa91105cec756e2cfc2208"
+    },
+    "district/w1349866509": {
+      "before": null,
+      "after": "de6a827a6aedf6c5f5006c5e477c6f8b604fa8f08db8383aa60ab12b4a4c1384"
+    },
+    "district/w1349866510": {
+      "before": null,
+      "after": "23d4ab6f933e0b417aedba9a83f34c3f4640ee320c6448647425012c3f022428"
+    },
+    "district/w1349866512": {
+      "before": null,
+      "after": "d12b9f63ecca7975846bc689318f7326cdedc582d0a58953a45c55380ef9ebcd"
+    },
+    "district/w1349866515": {
+      "before": null,
+      "after": "1e136cbc791bf79b247b7e385a1a6968db716f1928b6312c348f4e90fa04849e"
+    },
+    "district/w1349866516": {
+      "before": null,
+      "after": "da47b41180d51fd5abd5d4e5dc12dc4715c79f59532de5b68f063691cd5416b2"
+    },
+    "district/w1349866517": {
+      "before": null,
+      "after": "22d444121403a5cdd42c8be9ad7320b38645c96c0f96b40f914fde95f2340054"
+    },
+    "district/w1349866518": {
+      "before": null,
+      "after": "387a98f94c67fcfd7dc7f4e26476dea17bd365c867716da690b606f3da7a3848"
+    },
+    "district/w1349866519": {
+      "before": null,
+      "after": "7a3e94f7d1acaecf78804717e968c75363903163ca5aac1a4b929966784eabcf"
+    },
+    "district/w1349866520": {
+      "before": null,
+      "after": "35afb7e76611e780589fbda44f5f6501cd33e54522ae0a509ec38be8701ae6c1"
+    },
+    "district/w1349866521": {
+      "before": null,
+      "after": "8e7e2c75f33383fd259eba497ba7eb48e8796c58feefee55490c856efa6bf059"
+    },
+    "district/w1349866522": {
+      "before": null,
+      "after": "66b026261c1ee28c9be0239affe61b7979022b268dd5603ed2ac5642bdbaac28"
+    },
+    "district/w1349866523": {
+      "before": null,
+      "after": "4ec433fda01b39b7580adb2cede2e73fa03d2eb71c638705a9bd0a496f73a294"
+    },
+    "district/w1349866524": {
+      "before": null,
+      "after": "2e181ad406856860a9277d8b6312bf9e42d4310fd0350ee3fb366666d6d9bd51"
+    },
+    "district/w1349866525": {
+      "before": null,
+      "after": "d0a914bfb51be4355e37cbb234215194dd3fd0c3b873a7723a1c3440f87d41f2"
+    },
+    "district/w1349866526": {
+      "before": null,
+      "after": "b781c7e8cfcfe656e6ac4b57b6e7b26c407842a570a08a40104adba92f4e39fb"
+    },
+    "district/w1349866527": {
+      "before": null,
+      "after": "ba6beeeac2029406340f99a992a7911ffc72f024d1e7517b93842fd40a02a485"
+    },
+    "district/w1349866528": {
+      "before": null,
+      "after": "a806377d03877ee48b938c56dac08f67d900f8e87766ef3a90ee6775467953b6"
+    },
+    "district/w1349877121": {
+      "before": null,
+      "after": "15c3f91029e60753e8d9dd77ae6d81348c4948d2443b5d052fb05f4071600480"
+    },
+    "district/w1349877127": {
+      "before": null,
+      "after": "7f08043d52a7ed0b6086b48cffaf574c7d26dc47b12daa151dbe37c370068bfc"
+    },
+    "district/w1349877128": {
+      "before": null,
+      "after": "0e06ba39987c1780ebad6f31952b04dc09e011e95d4ce20118291aacee1e0ead"
+    },
+    "district/w1349877129": {
+      "before": null,
+      "after": "0b4f5d661d0439aa58cbee02f3e7518ca013d37bfe2a04d8695633a42e8867d0"
+    },
+    "district/w1349877130": {
+      "before": null,
+      "after": "b73a3135f9bab13ab3b482a634f40d7c030948963cf7ec6c47cba812b57d7a2b"
+    },
+    "district/w1349877131": {
+      "before": null,
+      "after": "24ac6e6efadcf6d458aeb69cd8b57462edfb50ad776e99e850d3853bf2bcf452"
+    },
+    "district/w1349877132": {
+      "before": null,
+      "after": "c24bd74907f75433c95eb3ce31c097dbf969afa55547e93dfa5ed0ed1ed129bb"
+    },
+    "district/w1349877133": {
+      "before": null,
+      "after": "fc3bb89e615c00f25a85dc712af945bdf5a5904e98f293385328be9517d2d657"
+    },
+    "district/w1349877135": {
+      "before": null,
+      "after": "27ecd46c63adb3594289f15d491af411863a5fec17316f7c1c419ecb6b624041"
+    },
+    "district/w1349877136": {
+      "before": null,
+      "after": "7b5033b3bd328fd220e62596b9043c36c0a14e010a2b3b4f00258fce63a6f60c"
+    },
+    "district/w1349877137": {
+      "before": null,
+      "after": "3c33f0361feca82b0836abfaddedfdc36640f6d411757126e31ace0e0244ef6a"
+    },
+    "district/w1349877138": {
+      "before": null,
+      "after": "1139e2e6fe7bef1bd14fa860eda43d2fbafe0a26ac724b052b69218c60706148"
+    },
+    "district/w1349877139": {
+      "before": null,
+      "after": "e22bc2c2fcd94435f86bea3e645ea4616c2b85f80642b36f14463bf1a5cfd3aa"
+    },
+    "district/w1349877140": {
+      "before": null,
+      "after": "3e3f309542da82a5b69a2e75926a360456dbfc79b75a6a4aa7c3405f65b34c56"
+    },
+    "district/w1349877141": {
+      "before": null,
+      "after": "a27ada250ecf78af64f8b9cf7a10d9c65a6ab6c1632a344f1aabdca3273af77e"
+    },
+    "district/w1349877145": {
+      "before": null,
+      "after": "7f5ec7eced3ad25e7d41cbeb8801b2739d045cebce4c8ac5cd00742b6a883897"
+    },
+    "district/w1349877147": {
+      "before": null,
+      "after": "70d62f5d57a367e5d7cb24465a034edc3f8205aab83f46009c1050ade17016d3"
+    },
+    "district/w1349877150": {
+      "before": null,
+      "after": "e1ac9d9526fd9c215dfd7c1fd50ade492359b1f07a0f716d88413120b03cbe48"
+    },
+    "district/w1349877151": {
+      "before": null,
+      "after": "883f7b0d0e099edc62ce53128f45b2b5e9a27b2d182b6cb852bcd1c7c4ce6ab1"
+    },
+    "district/w1349877152": {
+      "before": null,
+      "after": "ff3ad3844b21c5374f6f8021cfcd51437c297f58f13084bdc48c3a43a5390123"
+    },
+    "district/w1349877153": {
+      "before": null,
+      "after": "5f0cfae749778afaa54d5e32e9c540b1bfe3f6908af11c01d4c625ff7d8ac66c"
+    },
+    "district/w1349877154": {
+      "before": null,
+      "after": "25ebc5bbd4a6adc02bf542cb958fb1cbb240335dccf43642a3bfe85b57227b7d"
+    },
+    "district/w1349877155": {
+      "before": null,
+      "after": "a28382ec9d0808a22335301724f5d7d9bfbeae5a3f5b47b4e2c63ada8c2246f1"
+    },
+    "district/w1349877157": {
+      "before": null,
+      "after": "1524a6dd513483cf50ddc8df9991ad8a466df6f14fb6e62eb9e5446d11cd4210"
+    },
+    "district/w1349877158": {
+      "before": null,
+      "after": "dbf4fdadd9d5fe918e0c9da46ac6c963058f0dd799d39afe73b3f477d49e1eb6"
+    },
+    "district/w1349877159": {
+      "before": null,
+      "after": "5048a497fa508450db0a0ecb413c92361761c2bfdd3273873c4c341c0c2849f2"
+    },
+    "district/w1349877161": {
+      "before": null,
+      "after": "3ad4bab46eba20fe8d3f56a0bfec3304e3b54effc5c91949accec47db2f768f6"
+    },
+    "district/w1349877162": {
+      "before": null,
+      "after": "4d7d02f37c40972215f6f66a808ed0b5fa00f240618fac1353fc36c805cab157"
+    },
+    "district/w1349877164": {
+      "before": null,
+      "after": "481d2c7faa2b6bfb751760fe64c26265bb5cb695fcde5ab8bdf51ae863c84e53"
+    },
+    "district/w1349877165": {
+      "before": null,
+      "after": "f410ee9e935315714a39ad2744e80e0bf271e63039655af8f30aa60a4062c5bc"
+    },
+    "district/w1349877166": {
+      "before": null,
+      "after": "2c71eca5fce3a490e86d3a4eee98c19f59228f50fb080e78a5f695460f42cd42"
+    },
+    "district/w1349877167": {
+      "before": null,
+      "after": "c2d5afcdc3ce4f18584c48045c839cf89374b2b013e0a7554f3e92e6fc8e7443"
+    },
+    "district/w1349877168": {
+      "before": null,
+      "after": "b9498bf5ef79aabed7aad2f6779eb0efde30369fa7a450587a767fd0f7e5dcd0"
+    },
+    "district/w1349877169": {
+      "before": null,
+      "after": "a1ddf173a9b6ff27710e27c085636ad9b773a6ef71e468ac68eae92a6e0ec484"
+    },
+    "district/w1349877170": {
+      "before": null,
+      "after": "fe0bc9ac1bea0ff9385bca3ce25d7c19d993d67ae160758d34db85b571c2e543"
+    },
+    "district/w1349877173": {
+      "before": null,
+      "after": "c5948aa99fd6416c35f012c1a0dfd133e25188c0ce6d76d8e939e9592061c29a"
+    },
+    "district/w1349877174": {
+      "before": null,
+      "after": "5be26169553daa0460695314f994b7903aef5c52ded093e442a17df00467bf81"
+    },
+    "district/w1349877175": {
+      "before": null,
+      "after": "ab00ebfbf2036efb35049446ea10dee59f67de8ef541d9fe2f24c223fb9e54d5"
+    },
+    "district/w1349877176": {
+      "before": null,
+      "after": "5e6229861e99ab02eaeba3902fd41c1a83a3e6b5b7ae4b3ae8e1dc64213118cf"
+    },
+    "district/w1349877177": {
+      "before": null,
+      "after": "473009f6f5ec20a1c8a6c5050b65fe95841a44d06ae10c9a530c839b2dfbc73d"
+    },
+    "district/w1349877178": {
+      "before": null,
+      "after": "a5f6154761c68dee6932616ea90a27bfe674d207a0a9741f4a5d53e52f1448dd"
+    },
+    "district/w1349877179": {
+      "before": null,
+      "after": "2c480e3e4a3b3feb2669c1817b6f8a752a27a63c641c2940acca9cb7f6d9f1db"
+    },
+    "district/w1349877180": {
+      "before": null,
+      "after": "37d84ef53ddf91010382c1d401ab78dbebad79284d52b6da13d429c38d7e3e2a"
+    },
+    "district/w1349877181": {
+      "before": null,
+      "after": "6e2905a3ec2452092656000b810852dd30a874e251e9631bb660a09ef6ecd49b"
+    },
+    "district/w1349877182": {
+      "before": null,
+      "after": "ae97f0ca74ff9b33c718590832c6469c798e81cec9973d4367fcd108e12086a5"
+    },
+    "district/w1349877183": {
+      "before": null,
+      "after": "910a467d13ad4929e0c3fc43c4c7cf4b33a092be68cb82b8b3f9575b2f60a0f2"
+    },
+    "district/w1349877184": {
+      "before": null,
+      "after": "68b1d8af8a24fcf1cf7c0f3caaa40892fc1d9cb53e36ef088536f41fa585c7a4"
+    },
+    "district/w1349877185": {
+      "before": null,
+      "after": "4ff012c6e50a9f5771deffd9faa5879b9a0af752a11c9f3883833b98f87e295c"
+    },
+    "district/w1349877186": {
+      "before": null,
+      "after": "3647275d65b1f08c4fb8712261e41c75ddef28954c84bead53e703c42b094eb0"
+    },
+    "district/w1349877187": {
+      "before": null,
+      "after": "0af882afa4783e1611a8e3ebabe677d502c3fba6f09fb82603079463453942ab"
+    },
+    "district/w1349877189": {
+      "before": null,
+      "after": "c2cf81062fd90499750b61d981c5e8e7767c6b805b2f8f89fdf7c63aff1c8d09"
+    },
+    "district/w1349877190": {
+      "before": null,
+      "after": "e7b43093516efab21d045f3529337d4136dd4303154b3d859655cc45e66fe069"
+    },
+    "district/w1349877191": {
+      "before": null,
+      "after": "cd7e2c4232b1725dcd60aa03061ad5a9255ee22c535e5ef61edd802fb2633bb4"
+    },
+    "district/w1349877192": {
+      "before": null,
+      "after": "724bc6fa0a5f37edc6a023d40216f84908b18c59b2eb522fb74fb9a61261954e"
+    },
+    "district/w1349877195": {
+      "before": null,
+      "after": "bf2d61dfd79db65c1e28e1377293202b36ac1fe8c635bab41fa117ade0fb41f5"
+    },
+    "district/w1349877196": {
+      "before": null,
+      "after": "c34e5f2dcdb3b04e8a70821ee7977d1ddd738369e17ebbf81c5db71911b3508a"
+    },
+    "district/w1349877197": {
+      "before": null,
+      "after": "1d95297b9628d920087dc2d929267c4e216db226ace45ffd5e06a25d5f024794"
+    },
+    "district/w1349877198": {
+      "before": null,
+      "after": "3eddd506d6650752798872d727f21b0bd51b6cbfaf1bfce3f8853978d1b86f13"
+    },
+    "district/w1349877199": {
+      "before": null,
+      "after": "2d8cf47ec2e93eea81c8759e729196dd66228105e75f46d26707c055acaa00ec"
+    },
+    "district/w1349877200": {
+      "before": null,
+      "after": "db750bc3eb7aeaeb2a17d1f023e3fd8382ffee01ee1d8c02ff9e639612146380"
+    },
+    "district/w1349877201": {
+      "before": null,
+      "after": "240e32380c6c9d6b6928c5a2661771becba43c0433c8a0b63bd49af593576bda"
+    },
+    "district/w1349881161": {
+      "before": null,
+      "after": "933de7901c8eb52588e515c9c3086a7fc229cc147cd383da44d7f7613b7b1e4b"
+    },
+    "district/w1349881162": {
+      "before": null,
+      "after": "21f43ec4e0466d98c029e7c05f0a58976c1f3697caa3a9d7ccff6680650db0a8"
+    },
+    "district/w1349881163": {
+      "before": null,
+      "after": "7faa1172fefdb9c6ab050a805d962b79a6ca9470d35971527b4d293b4422367d"
+    },
+    "district/w1349881164": {
+      "before": null,
+      "after": "fb2b560cdfb58b3d4f9a151b8cfd518746460eb82f5572385d223004bd9c0211"
+    },
+    "district/w1349881165": {
+      "before": null,
+      "after": "2dc53a4e0f68c166017b93bad52ef1a9245b0070a6fadd7ecebda8d3c1e8a650"
+    },
+    "district/w1349881166": {
+      "before": null,
+      "after": "29aa64143354fd2766e875cbeab9016881d6deb1ffbb56f31f57d3fb88e4c491"
+    },
+    "district/w1349881169": {
+      "before": null,
+      "after": "56c496a4b80f7be96266eee94a2dc78fa99d4b0a1d4698a766d0d68288ab2bc1"
+    },
+    "district/w1349881170": {
+      "before": null,
+      "after": "ca5f0c288dc44d40202753f23a245435765baaeb6b23eb8db8f1a07caa932d9c"
+    },
+    "district/w1349881171": {
+      "before": null,
+      "after": "83de31dc4403fa07eafb316a7918c97857c02465b901e6231c5f2b16435fd751"
+    },
+    "district/w1349881172": {
+      "before": null,
+      "after": "9db38d91c111456c4703cba8ac6fe6f60d6f2b996c3b918408a75c9b7163aca0"
+    },
+    "district/w1349881173": {
+      "before": null,
+      "after": "13e798f81a31e879ac44c80aae51072ceb56c9a5f8c0013bae4fe3dd094dc086"
+    },
+    "district/w1349881175": {
+      "before": null,
+      "after": "b0daa56ff13962c803e483949a0721b429fb2625236d68a35b5acd8e8481a211"
+    },
+    "district/w1349881176": {
+      "before": null,
+      "after": "5389bf0d5a660ff485eb18d7746cba8acbb9683efbd4247ceaee280d5a76d89f"
+    },
+    "district/w1349881177": {
+      "before": null,
+      "after": "060a622d9098a3941191aef6f7f495e0297df66d261d1ef6d46babd0e1f4772b"
+    },
+    "district/w1349881178": {
+      "before": null,
+      "after": "3456ef11707a5c4a422fb2c765c1c3215a1abcbf6cb3c80ae62f64d083a4dcfa"
+    },
+    "district/w1349881179": {
+      "before": null,
+      "after": "d665ca757b9ad4bc7138b13a1894ea1b2ecdbdc1ebc780a4b0e8a4754d719306"
+    },
+    "district/w1349881180": {
+      "before": null,
+      "after": "ea85ee7eb1baf7cf38ceae08b6df561eef4f3a3f1fd66c4812fdcc3fd8ed356a"
+    },
+    "district/w1349881181": {
+      "before": null,
+      "after": "9448746795fb334d9095f1c95f0164b5c95472cc6c0380ef4419279cd90822cf"
+    },
+    "district/w1349881182": {
+      "before": null,
+      "after": "5a8c2f29f73427978072f5a4e86691ac14f3c668b5e9ebbc7a0a239bcba8ee58"
+    },
+    "district/w1349881183": {
+      "before": null,
+      "after": "fb29f87fb0280e98ffe4f57ec8881481d1800c376cfb1c26c6ed4de4dc17e0d7"
+    },
+    "district/w1349881184": {
+      "before": null,
+      "after": "d0ef4f3022c0c2eab31cd5b29b8fa8de75d3ba62c701810aa6f19b74088d6b8c"
+    },
+    "district/w1349881185": {
+      "before": null,
+      "after": "3fe24c53376ef9439fe2d6265bbb36eafe504b8fedec75d39d8aa3cb5e60b70f"
+    },
+    "district/w1349881187": {
+      "before": null,
+      "after": "54e2208c4ad927010b03cd0c25824365ab194df9a8bb2a9a1bfc086ed03c2f87"
+    },
+    "district/w1349881188": {
+      "before": null,
+      "after": "4a83c1c3fa7ed8ecd46722791ab9f29f2cff96850d796879fbc251cb20e24c5b"
+    },
+    "district/w1349881190": {
+      "before": null,
+      "after": "addb118542ffbc096625e95c901a56b0c6bef3329b3f61afdfccf1a825b276a8"
+    },
+    "district/w1349881191": {
+      "before": null,
+      "after": "bf6d66714ca391b04d980b70c0832be83ecb403d764203db2fb6727f78c0abc9"
+    },
+    "district/w1349881194": {
+      "before": null,
+      "after": "e6dc325b6accea6d994c301366e2099ccd18a531a9ecb68788652c8d6416d61f"
+    },
+    "district/w1349881195": {
+      "before": null,
+      "after": "1a3ea1463a5dd3dbe1707475b1ed1822cfa204de192e70fa0b438996c2e80bc9"
+    },
+    "district/w1349881196": {
+      "before": null,
+      "after": "f74fda3ef205ff6af7c00567c27871b24bd7d8963e71d56981bc3d5feba28d47"
+    },
+    "district/w1349881197": {
+      "before": null,
+      "after": "df873047d412a785069f68d862a00ab21291141997422d52f38032afdcf6e1e3"
+    },
+    "district/w1349881198": {
+      "before": null,
+      "after": "16aeeacd488d30e34f659fa34f7c42c9c62065df5cab92d672f3e5b7053b6bdd"
+    },
+    "district/w1349881199": {
+      "before": null,
+      "after": "c32a914ba0235b0a7b4b727d33142e252d026b0e85315434cadd25523bf9713d"
+    },
+    "district/w1349881200": {
+      "before": null,
+      "after": "d50387488aa6432cf2d4d7eb8877c3283e9513c4ccc4878370bbe03c43e02459"
+    },
+    "district/w1349881201": {
+      "before": null,
+      "after": "421d4071ede78723324b9f52c36fb676b416b0591479c3f14727913ae1267d7d"
+    },
+    "district/w1349881203": {
+      "before": null,
+      "after": "1618ee227102fbe91af3bb31fe714c36b5419f527b354f02debf293256f07bb7"
+    },
+    "district/w1349881205": {
+      "before": null,
+      "after": "cc93197d571d4a687569cc5eb0b864c16b3964fc54ff69b7c3bd260030b3604e"
+    },
+    "district/w1349881206": {
+      "before": null,
+      "after": "d4a787de16f3d3a4c04892774aff2f7b027dbcd53495be7317c7d62b71ab0145"
+    },
+    "district/w1349881207": {
+      "before": null,
+      "after": "41bcd6f67f5530ef07b5c75813e66a808c71acc286737b4f3509734439df5f92"
+    },
+    "district/w1349881208": {
+      "before": null,
+      "after": "3b9b25ddbdf0280b4534dd452fbab775457de48eed6e9fbbda683ac2df69001d"
+    },
+    "district/w1349881209": {
+      "before": null,
+      "after": "8c7509750a106b6d36e770ae61a98b02831323da6c37b036fea9453b5ee4c39c"
+    },
+    "district/w1349881210": {
+      "before": null,
+      "after": "b77cddb1ecbdeafa0fc5afe59c0bdea0d37459eb5dcffbfd66fc4a818ed16edb"
+    },
+    "district/w1349881211": {
+      "before": null,
+      "after": "7d3ead94cd445eae4a8461b3e66b19798d71e526c5c9c1c418c5dd3befc3599f"
+    },
+    "district/w1349881212": {
+      "before": null,
+      "after": "de1eee062cf6d8b1f31f90970ac2bd84220b80516fd7d94f05788f2437d4ce59"
+    },
+    "district/w1349881213": {
+      "before": null,
+      "after": "f61e5966c5e61c53341f2346666d49f6ffcbfd5ac0180f830a35c821dd5a80da"
+    },
+    "district/w1349881214": {
+      "before": null,
+      "after": "383a9eab2682364c91260c5044956fb2a37f61e160aea96513317ccb3fa7e183"
+    },
+    "district/w1349881215": {
+      "before": null,
+      "after": "d1fccad5c32a7b8fd2a37fae3b32cb897b56f32e267c7f30923cec4af422a674"
+    },
+    "district/w1349881216": {
+      "before": null,
+      "after": "34434ededbd13d758c6968f22bf4b4d45f45c5258d66ae0a03be441bd51ec713"
+    },
+    "district/w1349881217": {
+      "before": null,
+      "after": "48f27ab979fbecd43f4906178e646446ddc8275734234a0610dbdb9852644cfd"
+    },
+    "district/w1349881218": {
+      "before": null,
+      "after": "3f6930b0976a15e0032887ae1a30db02135a70eb8f58ed84f53e4314640cc0a1"
+    },
+    "district/w1349881219": {
+      "before": null,
+      "after": "51ac58797885366e5dc9f91d1684ac2288a00388ebbb9d7d703540d87db2dc61"
+    },
+    "district/w1349881220": {
+      "before": null,
+      "after": "0e2aef219f8195a625871b05867425b59242ae7d99a0b902328dce92528e3056"
+    },
+    "district/w1349881221": {
+      "before": null,
+      "after": "db55cc2d8e83c22c35d3ff87d93a8f1eb6b304523caad55409e51e663af8b50e"
+    },
+    "district/w1349881222": {
+      "before": null,
+      "after": "7452cc5612178fcb878b00f5f9fc1c967f2d0a99a76ef46a24a653a982c794b5"
+    },
+    "district/w1349881223": {
+      "before": null,
+      "after": "8fdb9093b2ec956b1a3a7a2726dc263d02df70debc23a981f83e2c76822c0990"
+    },
+    "district/w1349881224": {
+      "before": null,
+      "after": "5a40fe308d7abdf8aa44c41d2ee75e91e3160426c0bdccd674430fe64b61e27d"
+    },
+    "district/w1349881225": {
+      "before": null,
+      "after": "b36a44e37660a50b213a9071bb742cb39097848db66e01e3f1d5c481eb64841f"
+    },
+    "district/w1349881226": {
+      "before": null,
+      "after": "2b2262b3888326e2dc6f30d53f484a82c7af54f97f844f76cde36e2ffba70d68"
+    },
+    "district/w1349881227": {
+      "before": null,
+      "after": "31a648d1fffdc5728c0a69cb3f1b75a0f7fa450fa36f2138d6ad265c05166b7e"
+    },
+    "district/w1349881228": {
+      "before": null,
+      "after": "e83c013706d08eb4e0bb6da476ff8f44cc5232a010b4cb54ec3261e79a61e4b3"
+    },
+    "district/w1349881229": {
+      "before": null,
+      "after": "1b6de5de3738d1aa56a43dd9943e52406b78fc9897c39f75d90e4884ea0d3524"
+    },
+    "district/w1349881230": {
+      "before": null,
+      "after": "fc7c0ae2a914b4b564ee539e545a4f79ebad0584e8fec62ff1425c07916c3f7b"
+    },
+    "district/w1349881231": {
+      "before": null,
+      "after": "2842f9b73d74391540b2a9a36bbe3a31052f5b924f5abf3a50d3312bf9305a14"
+    },
+    "district/w1349881232": {
+      "before": null,
+      "after": "7593b8001d4a0b9dbca34b06bfd43e92f79babca217c1191841a55f2f2da31d8"
+    },
+    "district/w1349988884": {
+      "before": null,
+      "after": "1deea24c24f6e4c3dbf887638cc1dbbadd79dbe2242ec83ca3a1900fd9a00ca4"
+    },
+    "district/w1349988887": {
+      "before": null,
+      "after": "96048a7dcc88c89678d6e87bc3091ab507a133fcae0b4e7f28619eaf82848070"
+    },
+    "district/w1589027632": {
+      "before": null,
+      "after": "a5c5f54df9cbd5b45a7158e699903a9ffb7b17b2b111b4c7cdd5eadc07cc5715"
+    },
+    "district/w1590312624": {
+      "before": null,
+      "after": "3551c6673afb9033cd3dc5d371213e91518cefd1e5f47db5c181d2371feb599a"
+    },
+    "district/w1590312625": {
+      "before": null,
+      "after": "54004023800d0f6b461bf66869a5966c3818b8bc4d016c8b8e2fb7fb36381cf9"
+    },
+    "district/w1590312626": {
+      "before": null,
+      "after": "429a375295762fe1db528eb5c4d6467832bc30ba16a32413cc04c8a6d0d67b8d"
+    },
+    "district/w1590312627": {
+      "before": null,
+      "after": "8dc93c7519bbcc2a5a7b63215221d4161af5d7dd13a5160bca65b4da8a3674c3"
+    },
+    "district/w179183858": {
+      "before": null,
+      "after": "57cb858792335f91dd95d36f017ace367d7ab78b91b4aed6d02a2751bf69d2cf"
+    },
+    "district/w179213591": {
+      "before": null,
+      "after": "ee6922a868cc4700ae45a8ed9ed10e6a50704162ef4df675bed2855f77421ce5"
+    },
+    "district/w179213608": {
+      "before": null,
+      "after": "1ad2b7f81fa737f9a8c26d528ce071d23125bd6c49ff936dd42a85a4252ed9ff"
+    },
+    "district/w179213825": {
+      "before": null,
+      "after": "a53e585d20f94afd3711f512da2997cc4e7417460afc24aae3b0410092739c83"
+    },
+    "district/w383896899": {
+      "before": null,
+      "after": "9157966ecd1f546b9b8f3d8b125d8b721df97442e8f359256445725eed0d6955"
+    },
+    "district/w383896900": {
+      "before": null,
+      "after": "bd047868baf470ef2a014a0bdc0a7b76849df9b4703898a745b8bc4718802699"
+    },
+    "district/w385881020": {
+      "before": null,
+      "after": "9e9621f6969664ae3bcf142d1e5c2bc272efcb87abd6a9005be16c17375587a2"
+    },
+    "district/w385881021": {
+      "before": null,
+      "after": "61856906ae3669cf5b5aa2d489f8c0a5059fc178a1d3c877cfc0622a66e072b1"
+    },
+    "district/w385881023": {
+      "before": null,
+      "after": "2d4dfd6b9c5d3aca1970d2155bd7547505427e7c10e324d71ade276d0d95e25c"
+    },
+    "district/w385881024": {
+      "before": null,
+      "after": "c2f9921edcae2f8a21c17edd201bc334eee05c10cda8c20334f8918b091bf85d"
+    },
+    "district/w385881025": {
+      "before": null,
+      "after": "6285288dfca69c141dacf6727fe0f91bd2797bd510f8a0e8bffff1798cd6feae"
+    },
+    "district/w435669723": {
+      "before": null,
+      "after": "56c5600ae4b7092297303356657716a6ebfb75e4f349ffa69cf66ae0dc51fc4b"
+    },
+    "district/w478419772": {
+      "before": null,
+      "after": "23d7d7c68b39cbbd819353fbe059acadabb84d784483267f8f24f6d6a188e8ff"
+    },
+    "district/w478419774": {
+      "before": null,
+      "after": "4a8cb3073e0aefb8a15fe8e32e40501b60586a6838a896e25a0c82b4f8428f76"
+    },
+    "district/w478419776": {
+      "before": null,
+      "after": "759b938b2fec17ae422e557ca5194c98f8e0727444748ff49388158f9afe6f0a"
+    },
+    "district/w478419777": {
+      "before": null,
+      "after": "ac00b95c270b9e26e4dc860a52de58bcd8f69cf129696c2b7616cbabb3080d2e"
+    },
+    "district/w543950594": {
+      "before": null,
+      "after": "e9e5bec753341e5e309873433436972e9522897ce595bc55b8485b87696e9fc1"
+    },
+    "district/w543951770": {
+      "before": null,
+      "after": "a0b6836e76e9aad055619a1a1f34c5eecaf7627f78bfcdc0b73f649a5d032edb"
+    },
+    "district/w593264626": {
+      "before": null,
+      "after": "d9a371d8f9216e5328d868174cf9a3e05c8809e72cfaa0fbccd342f328bc474a"
+    },
+    "district/w593264628": {
+      "before": null,
+      "after": "03d2fce508ee25c108d2ab5609b56c9ceddf86b19f0c3c5e2f6fb5114201eeba"
+    },
+    "district/w593269805": {
+      "before": null,
+      "after": "98d40f72111dda970df512aca6ea799e501a582446b4b21a24ee5bc471457085"
+    },
+    "district/w593269808": {
+      "before": null,
+      "after": "d61bc17407da112eabe9cb9c878e2b7d67240298696c3f9e74a14b8793e1d87f"
+    },
+    "district/w593269819": {
+      "before": null,
+      "after": "4da2d6eeb8f2ae3b06da88c624c44c907a12e74a0b39d187dbeb1d2c94cd157b"
+    },
+    "district/w593269827": {
+      "before": null,
+      "after": "a148db9b5510ec7554c2403f18e02eddbbf2610682544317da8fe3541f395137"
+    },
+    "district/w593269830": {
+      "before": null,
+      "after": "6abf527411d5c86639a7355308e8aeaf2e4d3813b6bd480ce32f84a3e2f2f6a2"
+    },
+    "district/w593463002": {
+      "before": null,
+      "after": "c815c84a3a46dabf169f4acd426ec6ffafddecefb66a39b95fa1b646ac57b844"
+    },
+    "district/w593463009": {
+      "before": null,
+      "after": "b8cc9e23f08d676588d3a2a5fde4704f790b8f41affc8798894647a18ebd107b"
+    },
+    "district/w593463011": {
+      "before": null,
+      "after": "62f2c72b78393d9bdb21acdce0a3f9e9e253d56ce0ccf1eea90e6c56d7f1c550"
+    },
+    "district/w593463017": {
+      "before": null,
+      "after": "6998e62f8ce3630f145daf31e1018fe9c0883a088180bf2e5c2a4c7b63b372c3"
+    },
+    "district/w593463027": {
+      "before": null,
+      "after": "884816f7ef70c6a822eaeb6ff0f9d62a6962ceb7a4fb42b21872b6b4f20f0029"
+    },
+    "district/w593463029": {
+      "before": null,
+      "after": "af8ce2a293fc06d6f420dfdef772e9f71b2f957636eb80ff0809844f2c30b6f6"
+    },
+    "district/w593463030": {
+      "before": null,
+      "after": "e1946aa03ff2e45cb02d6df08446182f788e04d06d9105edc0e55af00cd8593d"
+    },
+    "district/w593463032": {
+      "before": null,
+      "after": "2372c183fe49eb1267dad9f601914daa3666c68111aa5e885b162f552363bccb"
+    },
+    "district/w609637543": {
+      "before": null,
+      "after": "4c994973745b05024a0b440f03f43dd1f76569a48de13b0876cab24281f562ee"
+    },
+    "district/w609637544": {
+      "before": null,
+      "after": "dc5d6eb71ffa5b3d127a5340ec816a213bf970491557fea0cdc4ba02c60469c6"
+    },
+    "district/w669443437": {
+      "before": null,
+      "after": "a1a2bc50afeb0cf0e5c930fcf21ac0fabee14063320f8100cbe0a098dc3dd7c5"
+    },
+    "district/w688250207": {
+      "before": null,
+      "after": "076205d8d1912846bcad803f5095bdaeed3cd49cb0e148bbf24d81bfec2629dd"
+    },
+    "district/w963077763": {
+      "before": null,
+      "after": "00d3209529074a418331c6932b23d3e501078af87fb81f72fb6b2ec83695a495"
+    },
+    "district/w963077764": {
+      "before": null,
+      "after": "11fd45ecb073373aea2dbabe5b907699c8ad70ee965db0dc4137b4bd3432e8df"
+    },
+    "district/w963077765": {
+      "before": null,
+      "after": "53608fa648e114f58e6a339a120895526973d31db17bc7385e306184ffca104f"
+    },
+    "district/w963077766": {
+      "before": null,
+      "after": "2a2ffecc41018cb2fa71580092828d56bbcfbe60961cf33babad2ebb99a2f240"
+    },
+    "district/w963077767": {
+      "before": null,
+      "after": "7f43e0bfbffe7d3aa851b1e57008b2749411baf39de9c5d4b0e1c9c171b52549"
+    },
+    "district/w963077768": {
+      "before": null,
+      "after": "e37fd127f9c2af8b65ec874874dfa9445547ba9aab02ce1afa3f0825cd6b77f5"
+    },
+    "district/w963077769": {
+      "before": null,
+      "after": "2ce26a12b905cfe1754aebb8af631b8c0231df437bcb2aeb497a95aa55e93f53"
+    },
+    "district/w963077771": {
+      "before": null,
+      "after": "5fbe74a9cbfdc3d1486035c230155018b84abc09e794b3f7750f21ad46593524"
+    },
+    "district/w963077772": {
+      "before": null,
+      "after": "7906f42f2cea0eaccbf628d81b4aca0f369e4b195129399e82fbf273d9da39b3"
+    },
+    "district/w963077773": {
+      "before": null,
+      "after": "847aa36e944d3f55c18e6d5a6896fb35dc1cf8f3dedb7b63ad5c447d363a18d9"
+    },
+    "district/w963077774": {
+      "before": null,
+      "after": "4c93f11db569af991802f53a6993a29a9ab8237457ecaadef383f4a95ca7ee04"
+    },
+    "district/w963077775": {
+      "before": null,
+      "after": "ed59b2ab80c21c442991cfc40cda2bcaaaf235a5881900f9882773072ec554d3"
+    },
+    "district/w963077776": {
+      "before": null,
+      "after": "1fc8dc568afa0f57032dde683b6018508248999b3308fa80323ee674d6550c8d"
+    },
+    "district/w963077777": {
+      "before": null,
+      "after": "dadfffa52fc41d571baec54dbd5ddbff5be0e3e23fc6cccc6cf567434f70b6f5"
+    },
+    "district/w963077781": {
+      "before": null,
+      "after": "2814793ae619e6e414e3dd0fdbf783ba9f346230a700a79b7202328277a21470"
+    },
+    "district/w963077782": {
+      "before": null,
+      "after": "59a5cd86082f2f071dcde91c06e7593d509cfc126439f3e5b6a0b64970cbc630"
+    },
+    "district/w963077783": {
+      "before": null,
+      "after": "7d233e102aa1864743583b6c338315030d34c1d63c197d5133a7cacb7be50d04"
+    },
+    "district/w963077784": {
+      "before": null,
+      "after": "ab8a0a03a899acf688ccaa38559584c7274e8bf2381f4c30a5b814c3043deefd"
+    },
+    "district/w963077785": {
+      "before": null,
+      "after": "09b661f80e4a92801f8c0cb9e3efa7d34ec371a9281ecc231ab8ac1f00b95ac1"
+    },
+    "district/w963077786": {
+      "before": null,
+      "after": "1a7c9311139c91a25022f1d5d083dd433fd84178f8e191a4440f52c12bae1804"
+    },
+    "district/w963077788": {
+      "before": null,
+      "after": "eea26bc89706c24d07923f149e3fb3facbd92132c416dd8d8d023f523c770081"
+    },
+    "district/w963077789": {
+      "before": null,
+      "after": "46b9612c20baeec9829834f8aa49959711fc5bb14949226da940a479a8035757"
+    },
+    "district/w963077790": {
+      "before": null,
+      "after": "13a39235ceb1dad34d9c4473d5544cddb493df624953e935c6b97174308d9823"
+    },
+    "district/w963077791": {
+      "before": null,
+      "after": "a75abd57585d7346002a82f60db010625a1a33a1d1df8b51ac92766f96d40693"
+    },
+    "district/w963077792": {
+      "before": null,
+      "after": "ef596764c1daef00a31c89fbc10246d01f4a3046fcdb74f8bcf852061a1c41a1"
+    },
+    "district/w963077793": {
+      "before": null,
+      "after": "4c4a5a031f14a976bff4b5d3c80220fee0d765431e81a557d4aeafb4efd19101"
+    },
+    "district/w963077794": {
+      "before": null,
+      "after": "a9c78e8baa3ab6fa4a62733eca6c5cb17b73d03f6d414483e27044ee48baed3e"
+    },
+    "district/w963077795": {
+      "before": null,
+      "after": "e447dcd0d773088550fc1b6b54d225ca8b7b95b63889ebd69afb788f6770f9f5"
+    },
+    "district/w963077797": {
+      "before": null,
+      "after": "750be63d4eaf332fbcddd53d31f709fb9cb3f780b183792f9949331cf0817549"
+    },
+    "district/w963077798": {
+      "before": null,
+      "after": "a8b2d203f5b4a730f687640bf76a846a5868b68f073a873acece2ea70e36d0c9"
+    },
+    "district/w963077800": {
+      "before": null,
+      "after": "18bd7e592176231e0625e56462236b78e48f7f3a7d198c3403eb1b15056392ce"
+    },
+    "district/w963077801": {
+      "before": null,
+      "after": "2a47b04c5ddd005e04e661baf1a97248e988d8ae6c4b86faa397a8f5069edd42"
+    },
+    "district/w963077802": {
+      "before": null,
+      "after": "76777592641268009dadd428d754ea3645eb68fb3c4ae743362285f1d15ed151"
+    },
+    "district/w963077803": {
+      "before": null,
+      "after": "ca868aa6fca5da201b3cdea8310334cc6a80a997a9eeba4fa62200fd2677588c"
+    },
+    "district/w963077804": {
+      "before": null,
+      "after": "2c8740d9255aee00c4367793a692382d18485f9657271c8c50696c6883c5e97d"
+    },
+    "district/w963077805": {
+      "before": null,
+      "after": "afd84b1198ab6c1d345f03a711f56d4e022835b4a7c935d3c9544d1397539f3c"
+    },
+    "district/w963077806": {
+      "before": null,
+      "after": "3b14688f74d113d749cdb6d7c56c6d0ea243b8988b37d46ccce743ee8a413dd7"
+    },
+    "district/w963299624": {
+      "before": null,
+      "after": "29c64220ff1fa9bc46c8ff58a55ba99ab04f1fca7b750788e5d1896de624c75d"
+    },
+    "district/w992596120": {
+      "before": null,
+      "after": "ee117957325f12a322891d35079326e8bc5c608e9b4c4a6e3a4d704711b07236"
+    }
+  }
+}

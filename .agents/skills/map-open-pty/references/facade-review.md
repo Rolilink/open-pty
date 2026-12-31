@@ -589,3 +589,8 @@ distinct photos, then rerun the contributor map tests.
 - Verify both full heights and the podium from the actual street, including the adjacent massing. Walk laterally when a closer tower hides the building. Confirm the camera still sees the top and base in the aerial view.
 - A count of balcony faces can pass when the core extrusion covers every balcony. Section the center at a typical floor, set the solid wall behind the glass and look for visible slab returns and shadow depth in an oblique view. Repeat at the level where an adjoining wing stops.
 - Match the photo position and vertical field of view before changing the geometry. Use two corners to check shadow gaps between projecting entry blades, the return of a screen and the open depth behind driveway piers.
+
+### Distinguish a guardrail from a parapet
+
+- Check that a recess remains visible through an open guard against the light. Use thin rails with upright posts where the photo supports them. Give the projecting slab a readable underside and avoid coincident caps between adjacent levels.
+- On a low shopping row, separate the roof material from the shutter paint. Check one level street view and an oblique view. Review the color of the closed doors, the shadow below the lip and the rhythm of the piers before adding sign detail.
