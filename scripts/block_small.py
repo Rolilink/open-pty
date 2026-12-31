@@ -326,7 +326,16 @@ CURUNDU = dict(homes=(0xe9d2a0,0xe1daba,0xf0e7dc,0xb2c9c6,0xdbc6a7,0xc2cdd2),
                profiles=("flat","gabled","gabled","flat","hipped","gabled"))
 
 
+LOCERIA = dict(homes=(0xede1cd,0xe7d9bb,0xe0dfd4,0xc8d4ce,0xeae2de,0xd8c7b8),
+               shops=(0xdfded7,0xe7e1dc,0xbdc3c2,0xd0d4d5,0xbbbeba,0xd5d5ca),
+               roofs=(0x9a5546,0xb16b55,0x965247,0x777e7f,0xa0a198),
+               trim=(0x36494c,0xac7856,0x616365,0x506679,0x88766b,0x4b575b),
+               profiles=("hipped","gabled","gabled","flat","hipped","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="betania-sur":
+        return LOCERIA
     if row.get("neighborhood")=="curundu-ancon":
         return CURUNDU
     if row.get("neighborhood")=="bella-vista":

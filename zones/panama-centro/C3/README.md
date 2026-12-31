@@ -16,6 +16,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/curundu-ancon.blend) · [GLB](../../../models/studies/curundu-ancon.glb) · [21 Mapillary views](../../../evidence/blocks/curundu-ancon.json) · [Credits](../../../credits/changes/curundu-ancon.json)
 
+## La Locería and La Alameda
+
+2,575 new building records in the marked area. 66 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files.
+
+[Southern Betania](https://rolilink.github.io/open-pty/map/#C3-betaniasur) · [La Alameda](https://rolilink.github.io/open-pty/map/#C3-laalameda) · [Siglo XXI](https://rolilink.github.io/open-pty/map/#street-centro-sigloxxi) · [Dos Mares](https://rolilink.github.io/open-pty/map/#street-centro-dosmares) · [Panamá Plaza](https://rolilink.github.io/open-pty/map/#street-centro-panamaplaza-detail) · [City Plaza](https://rolilink.github.io/open-pty/map/#street-centro-citybetania) · [Supermarket](https://rolilink.github.io/open-pty/map/#street-centro-loceria-super)
+
+[Blender](../../../models/studies/betania-sur.blend) · [GLB](../../../models/studies/betania-sur.glb) · [21 Mapillary views](../../../evidence/blocks/betania-sur.json) · [Credits](../../../credits/changes/betania-sur.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

@@ -9,6 +9,7 @@ import {checkCapture} from './mapillary_capture.mjs'
 const entries = blockViews()
 const totals = {
   'curundu-ancon': [685, 7],
+  'betania-sur': [2575, 66],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
