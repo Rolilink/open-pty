@@ -3,6 +3,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {streetTile,mergeStreets,northRoad,northDetails} from '../src/north_streets.js'
+import {interchange} from '../src/miguelito.js'
 import {read} from './credit_inventory.mjs'
 import {checkCapture} from './mapillary_capture.mjs'
 
@@ -118,6 +119,7 @@ test('each road, overpass and street object can be drawn in its own streamed til
   for(const key of Object.keys(groups)){
     const scene=await streetTile(key,fetchLocal)
     const tile=read('public/city/'+key+'.json')
+    interchange(scene,tile.roads)
     const start=triangles
     for(const [index] of scene.ways){
       const [id,w,,line]=tile.roads[index]
@@ -127,4 +129,21 @@ test('each road, overpass and street object can be drawn in its own streamed til
     assert(triangles>start&&triangles-start<390000,'check street cost '+key)
   }
   assert.throws(()=>northRoad(batch,mergeStreets([{ways:{0:[1,'primary','',10,0,[],[],42]},decks:[]}]),0,41,[],10,0,elevation),/Stale/)
+})
+
+test('Multi-18 follows both approach roads and meets the tagged span at grade',async()=>{
+  const key='1_-4',tile=read('public/city/'+key+'.json')
+  const scene=interchange(await streetTile(key,fetchLocal),tile.roads)
+  const paths=[559472279,82225434,44883649].map(id=>scene.spans.get(tile.roads.findIndex(row=>row[0]===id))[2][0])
+  assert.equal(paths[0][0][2],.47)
+  assert.equal(paths.at(-1).at(-1)[2],.47)
+  for(let k=0;k<paths.length;k++){
+    const path=paths[k]
+    if(k)assert(Math.abs(paths[k-1].at(-1)[2]-path[0][2])<.001)
+    for(let i=1;i<path.length;i++){
+      const [x,z,h]=path[i-1],[X,Z,H]=path[i]
+      assert(Math.abs(H-h)<=.181*Math.hypot(X-x,Z-z))
+    }
+  }
+  assert(Math.abs(Math.max(...paths[1].map(p=>p[2]))-5.93)<.001)
 })
