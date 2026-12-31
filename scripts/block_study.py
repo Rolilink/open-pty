@@ -22,14 +22,25 @@ def osm(ref, version, label):
                 verified=True)
 
 
-def library(area, label):
+def library(area, label, *, refinements=False):
     check()
     target = ROOT / "models/studies" / area
-    register = "evidence/blocks/" + area + ".json"
+    register = ("evidence/studies/" if refinements else "evidence/blocks/") + area + ".json"
     index = json.loads((ROOT / register).read_text())
-    ledger = json.loads((ROOT / "models/blocks" / (area+".json")).read_text())
-    sites = {k:row for k,row in sorted(ledger["sites"].items())
-             if row.get("observed",{}).get("profile") in {"tower","mall","landmark"}}
+    if refinements:
+        owners = {r["owner"] for r in index["sites"].values()}
+        catalogs = {g:json.loads((ROOT / "models" / (g+".json")).read_text())["sites"]
+                    for g in owners}
+        sites = {}
+        for key, item in sorted(index["sites"].items()):
+            group = item["owner"]
+            row = catalogs[group][key]
+            assert row["study"]["register"] == register
+            sites[key] = dict(row, observed=item, basis=row["study"]["basis"], owner=group)
+    else:
+        ledger = json.loads((ROOT / "models/blocks" / (area+".json")).read_text())
+        sites = {k:dict(row,owner="blocks/"+area) for k,row in sorted(ledger["sites"].items())
+                 if row.get("observed",{}).get("profile") in {"tower","mall","landmark"}}
     assert sites
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.preferences.filepaths.save_version=0
@@ -44,11 +55,11 @@ def library(area, label):
     scene["height_notice"] = terrain+" "+notice
     records = []
     snapshots = {}
-    for tile in sorted({r["tile"] for r in sites.values()}):
+    for group,tile in sorted({(r["owner"],r["tile"]) for r in sites.values()}):
         check()
-        subset = [k for k,r in sites.items() if r["tile"]==tile]
-        batch = json.loads((ROOT / "public/blocks" / area / (tile+".json")).read_text())
-        source = ROOT / ".cache/blocks" / (area+"-scenes") / (tile+".blend")
+        subset = [k for k,r in sites.items() if (r["owner"],r["tile"])==(group,tile)]
+        batch = json.loads((ROOT / "public" / group / (tile+".json")).read_text())
+        source = ROOT / ".cache" / (group+"-scenes") / (tile+".blend")
         with bpy.data.libraries.load(str(source), link=False) as (available, local):
             assert set(subset) <= set(available.objects)
             local.objects = subset.copy()

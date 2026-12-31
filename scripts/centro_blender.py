@@ -378,6 +378,10 @@ def run(write, save, group="centro", builder=Builder):
         bundle.mkdir(exist_ok=True, parents=True)
     tiles = defaultdict(list)
     ledger = {}
+    # Apply enhancements to the original owner. Both renderers keep using
+    # the existing streamed tile, including after a full regeneration.
+    from detail_blocks import refinements, refine
+    upgrades = refinements(group, data["buildings"])
     skipped = data["nested"]
     for key, row in data["buildings"].items():
         if key in skipped:
@@ -404,10 +408,15 @@ def run(write, save, group="centro", builder=Builder):
         meshes = {}
         for key in tiles[tile]:
             check()
-            building = builder(key, data["buildings"][key])
+            if key in upgrades:
+                building, ledger[key]["study"] = refine(key, data["buildings"][key], upgrades[key])
+            else:
+                building = builder(key, data["buildings"][key])
             try:
                 result, method = building.bake(*grade[key])
-                if group.startswith("blocks/"):
+                if key in upgrades:
+                    bpy.data.objects[key]["note"] = ledger[key]["study"]["reason"]
+                elif group.startswith("blocks/"):
                     bpy.data.objects[key]["note"] = "Quick model. Estimated relief and grade. See BLOCKS.md."
                 if group == "streets":
                     bpy.data.objects[key]["note"]="Illustrative finishes and relief. See STREETS.md for evidence and grade."

@@ -428,3 +428,26 @@ Use a similar eye height, sidewalk distance and bearing before revising a height
 * **Verify scale at the curb.** A house can have an opening as wide as a shop in plan. On the Boca la Caja sample, make the doors narrow and separate raised-sill windows with solid jambs. Compare several neighboring houses, including an angled view. Preserve actual common walls and avoid extending details into the street.
 
 Retain the matched before-and-after camera coordinates in the project. Keep working copies of those photos and renders out of Git. Identify the sample and unobserved areas in the contributor record.
+
+## Compare the entrance before repeating the façade
+
+For a detailed revision of an existing district ID, keep its current owner.
+Use a paired camera register like `evidence/studies/cocomar.json`. Check
+two or more credited captures per site, including an approach and a close
+street view. Compare camera heading, pitch, year and neighbouring rooflines
+before adjusting dimensions. Keep the observed sign separate from the mapped
+name when they disagree. Flag an unanchored tower for follow-up.
+
+1. Trace the silhouette of the shaded drive first. Compare the width of the
+   clear opening, angled return and dark underside from a pedestrian view.
+   Leave continuous drives open beneath suspended screens.
+2. Build projecting blades, bowed slabs, screen seams, setback windows and
+   planting only where the references support them. Check bright edges and
+   deep shadows in an untextured view. Avoid the same glazed lobby under
+   every tower.
+3. Mark inferred heights explicitly. Check that the entire mesh stays on its
+   own footprint and that tagged levels, upper parts and garage roofs survive.
+   Copy the exact baked mesh into the editable study and verify its GLB.
+4. Show the reviewer photos with paired renders. Correct the visible issues,
+   repeat the same cameras, update the source register and credit the review.
+   Count revisions separately from newly covered outlines.

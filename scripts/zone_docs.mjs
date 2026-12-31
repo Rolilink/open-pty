@@ -46,6 +46,10 @@ for(const z of zones){
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
       ...(id==='C2'?[
+        '## Coco del Mar','',
+        '[Icon Tower]('+view('street-centro-icon-tower')+') · [Victory Sport]('+view('C2-victory-sport')+') · [Quartier and Panorama]('+view('C2-panorama')+') · [Twelve studies](../../../BLOCKS.md#coco-del-mar)',''
+      ]:[]),
+      ...(id==='C2'?[
         '## San Francisco district study','',
         '[Paitilla from above]('+view('C2-torres-sur')+') · [Torre Alamar at street level]('+view('street-centro-alamar-detail')+') · [Pacific Center]('+view('C2-pacific-center')+') · [Multiplaza screen]('+view('street-centro-multiplaza')+') · [Boca la Caja]('+view('C2-boca')+') · [Model library and sources](../../../BLOCKS.md#san-francisco)',''
       ]:[]),

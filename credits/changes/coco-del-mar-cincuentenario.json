@@ -1,0 +1,74 @@
+{
+  "key": "coco-del-mar-cincuentenario",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 19,
+  "summary": "Twelve Cincuentenario towers with matched street relief, access bays and crowns, including three estimated rises. Retains the original district owners.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Coco del Mar detailed meshes in Blender, 26 credited street observations, camera pairs, GLB and ownership checks."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Two photo reviews of 12 towers covering balconies, screens, rooflines, parking and entrance openings."
+    }
+  ],
+  "changes": {
+    "district/w1278237421": {
+      "before": "f9431ad9918408be7dd90c5813365255d35eab6fe489a428685dac711593c45d",
+      "after": "342beb7825394207f21e0bc2a6844e3da47fb94ced5fe1ba58d80c9f71ddd799"
+    },
+    "district/w1319998990": {
+      "before": "5256fa248827c3f4119a33342901159581d3070faf6dd89a22fc5a9f54e7b5d9",
+      "after": "1401855d3ce9d60d93c90a95d12221338a60e5d1bc283c4f7868c1fb55939708"
+    },
+    "district/w1321738151": {
+      "before": "1f743400c48159bb39a9e8c24f4f2f64828fb9e63d08359b6e7244a76df36b07",
+      "after": "2737ab96f282db55aefe079b8c462abbb68c26401de01cfc1d829fa4b7979530"
+    },
+    "district/w1321738154": {
+      "before": "a66ddcec8a5f09fe73eb45e7b6ba142be692fd25859c98401b7fd9cef0e2eae2",
+      "after": "3a33970519d73f8551c4818ddd53d414c02791f42d66bc4eb8fca572a9169489"
+    },
+    "district/w1322745904": {
+      "before": "8f552536f372fd347bc380c0a2df466cd4182192d46e5b7c103b2a625a0f52d4",
+      "after": "58e3d057afc0e1625005146061169231b4b6db53dd2db2140ff0a46a554414dd"
+    },
+    "district/w1322745916": {
+      "before": "f1a2be1a98cf57d6bb9e373282bb48d0133dc2b9751bc2a2f5b708a98c4cc09b",
+      "after": "5e152cc7af681aadefe853d7a09af525d778aeacd43e906762932e9c242f78de"
+    },
+    "district/w1323650098": {
+      "before": "d9e6ba82c533383e21919c49aaa0024f60ba8b1ac4f93bb12f34da1f85fef757",
+      "after": "532141d5c6b363b81330d6df27d08ebf44723cc5b2703c85315202797f4f301f"
+    },
+    "district/w1350734627": {
+      "before": "458e14438141edd6bdd82f6141487791d1b022f26872c85c413aee5eea74431f",
+      "after": "5ad1242a36aa773a65c045e10b46bfeaf9366f723b297bee6a54838b609222c4"
+    },
+    "district/w1586804225": {
+      "before": "57a91c96edfe856fb99145cd11258a0517fdec65c301c96a3121ea219f850173",
+      "after": "a711146dbc05bd303737b2671b0cb3d813d71149f25aff912398ef8982439d3e"
+    },
+    "district/w385888311": {
+      "before": "c9e47c156e2c208cc9e13d8c1ba96ec21d021fce904ff9facce6b78b1684c9a2",
+      "after": "e3b707a9b09ace2a4293000f617aea1f333835b818cc8086b283b5d6ef09e65e"
+    },
+    "district/w385888313": {
+      "before": "b597045245e2b8446e0bff1b038df34d25138c1036dbb3a5036f5bc7037b8923",
+      "after": "020dd32e3e57e4efddbb864b8111e0cd0c42287b43f03ce632db613084b6a985"
+    },
+    "district/w385888315": {
+      "before": "28d1b47acbd6ab4b2d79f025b7f4fe79585514a7248605821cd20d24db509524",
+      "after": "110ae3639695509f7d00a5b832f0317fde7626d67281f53bc267581f99fc6018"
+    }
+  }
+}
