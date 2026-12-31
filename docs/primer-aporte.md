@@ -2,13 +2,27 @@
 
 Puedes ayudar aunque nunca hayas programado ni abierto Blender. Un agente es un asistente que, con tu permiso, puede trabajar en una carpeta de tu computadora. Tú eliges el lugar y revisas el resultado. El video usa una computadora Mac como ejemplo. También hay indicaciones para Linux y Windows con WSL.
 
-**[Ver el video en español](https://github.com/user-attachments/assets/84f88de3-4ff3-446b-8ec7-52cc04676dbd)** · [Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
+[Elegir una tarea](https://github.com/Rolilink/open-pty/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Leer las reglas del proyecto](../AGENTS.md)
 
-El video dura 3 min 59 s. Ve a **1:11** para Blender, **1:34** para Mapillary, **2:06** para guardar la clave y **3:18** para enviar la propuesta.
+**[Copiar los mensajes para tu agente](mensajes-para-tu-agente.md)**
+
+El tutorial dura 5 min 28 s. Busca el paso que necesites en la barra del video.
+
+| Tiempo | Qué aprenderás |
+|---|---|
+| 0:19 | Encontrar una tarea y crear tu copia en GitHub |
+| 0:55 | Escribir el encargo para tu agente |
+| 1:25 | Instalar GitHub CLI y autorizar la cuenta |
+| 2:02 | Preparar Blender |
+| 2:23 | Consultar OpenStreetMap y registrar una aplicación de Mapillary |
+| 2:59 | Guardar tu clave en privado |
+| 3:28 | Revisar fotos, geometría y créditos |
+| 4:20 | Pedirle al agente que abra el pull request |
+| 4:56 | Abrir el enlace y seguir la revisión |
 
 ## 1. Elige un lugar pequeño
 
-Abre **Issues** en [Open PTY](https://github.com/Rolilink/open-pty). Busca una zona que conozcas. Lee los comentarios y las propuestas relacionadas para no duplicar el trabajo. En el video usamos la [tarea 20 de Betania y El Dorado](https://github.com/Rolilink/open-pty/issues/20) como ejemplo. El arco de San Antonio de Padua ya se corrigió.
+Abre **Issues** en [Open PTY](https://github.com/Rolilink/open-pty). Busca una zona que conozcas. Lee los comentarios y las propuestas relacionadas para no duplicar el trabajo. En el video usamos la [tarea 21 de Río Abajo](https://github.com/Rolilink/open-pty/issues/21) como ejemplo. El [PR 122](https://github.com/Rolilink/open-pty/pull/122) ya incluye Terrano Plaza. Elige otro cambio pendiente para tu aporte.
 
 Puedes dejar un comentario como este.
 
@@ -27,7 +41,8 @@ Abre una carpeta vacía con tu asistente de programación. Pega este mensaje des
 ```text
 Quiero ayudar a Open PTY. Mi copia es [enlace de tu fork].
 La tarea original es [enlace del issue]. Revisa solo [lugar y detalle].
-Descarga mi copia en esta carpeta, lee AGENTS.md, CONTRIBUTING.md,
+Comprueba Git y GitHub CLI. Cuando autorice las instalaciones y el acceso,
+descarga mi copia en esta carpeta. Lee AGENTS.md, CONTRIBUTING.md,
 SOURCES.md y .agents/skills/map-open-pty/SKILL.md.
 Crea una rama separada. Explícame en español qué necesitas instalar
 y pide permiso antes de hacerlo. Comprueba el proyecto localmente.
@@ -37,6 +52,34 @@ Nunca pidas mis contraseñas ni claves. No abras archivos de credenciales.
 ```
 
 El agente puede preparar las herramientas si tiene acceso a tu equipo. Si un programa pide que inicies sesión, hazlo en su propia ventana. Revisa el nombre del programa y los permisos antes de aceptar.
+
+### Conecta GitHub una vez
+
+**Git** guarda los cambios en tu equipo. **GitHub CLI**, también llamada `gh`, le permite al agente enviar tu propuesta a GitHub. El programa de terminal es la ventana donde se escriben los comandos. Puedes dejarle al agente las comprobaciones y las instalaciones que autorices.
+
+```text
+Comprueba Git y GitHub CLI con git --version y gh --version.
+Si falta algo, consulta las instrucciones oficiales para mi equipo.
+Antes de instalar, dime qué necesitas y espera mi autorización.
+Si tengo que iniciar sesión, detente y guíame sin ver mis códigos.
+Comprueba después la conexión sin imprimir mis datos de cuenta.
+```
+
+En una Mac que ya tenga Homebrew, el agente puede usar [la fórmula oficial](https://formulae.brew.sh/formula/gh) si falta GitHub CLI.
+
+```sh
+brew install gh
+```
+
+Si usas otro sistema o no tienes Homebrew, el agente puede seguir [las instrucciones de GitHub CLI](https://github.com/cli/cli#installation) y [las de Git](https://git-scm.com/downloads). En el video ya estaban instalados. La comprobación evita instalarlos dos veces.
+
+Si el agente indica que no hay conexión con tu cuenta, **deja de compartir pantalla**. En tu propia terminal ejecuta esta línea y sigue [la autorización de GitHub](https://cli.github.com/manual/gh_auth_login) desde tu navegador. Confirma el dominio, el usuario y los permisos. Escribe el código temporal únicamente donde te lo pida GitHub.
+
+```sh
+gh auth login --web
+```
+
+Dile al agente que valide la conexión con `gh auth status --hostname github.com` sin mostrar la salida. El ejemplo del video descarga solo la raíz del proyecto para mostrar la rama. Para trabajar, pide una copia completa de tu fork. Si el agente usó una copia parcial como la del video, debe activar el resto de los archivos con `git sparse-checkout disable` antes de continuar. Comprueba que estén las carpetas `scripts` y `.agents`.
 
 ## 4. Comprueba Blender
 
@@ -56,7 +99,7 @@ Si quieres abrirlo tú, usa [la descarga oficial de Blender](https://www.blender
 Este paso solo hace falta para buscar fotos de calle desde la herramienta. El mapa incluido y las consultas al extracto local de OpenStreetMap funcionan sin esa clave.
 
 1. Inicia sesión en [Mapillary](https://www.mapillary.com/) con tu propia cuenta. Abre el [panel de desarrolladores](https://www.mapillary.com/dashboard/developers).
-2. Si ya tienes una aplicación, ábrela. Si no, elige **Register Application**. Pon un nombre reconocible, como *Mi revisión de Betania*, y describe el uso real, por ejemplo *Consultar imágenes públicas para revisar una cuadra de Panamá en 3D*. Completa los campos que te pida el formulario. No necesitas publicar fotos.
+2. Si ya tienes una aplicación, ábrela. Si no, elige **Register Application**. Pon un nombre reconocible, como *Mi cuadra de Panamá*, y describe el uso real, por ejemplo *Consultar imágenes públicas para revisar una cuadra de Panamá en 3D*. Completa los campos que te pida el formulario. No necesitas publicar fotos.
 3. **Deja de compartir y grabar tu pantalla.** Abre la ficha de tu aplicación. Localiza **Client Access Token**. Espera el aviso del siguiente paso para copiarlo. El identificador y el secreto de la aplicación son campos distintos. La [guía de Mapillary](https://mapillary.github.io/mapillary-js/docs/intro/try/) explica dónde obtener la clave.
 
 ## 6. Guarda la clave tú mismo
@@ -79,13 +122,22 @@ Vuelve al agente. Para probar el ejemplo del video, copia este mensaje.
 
 ```text
 Usa el buscador aprobado en MAPILLARY.md. Comprueba la foto pública
-490921025388687 cerca de 9.0218964, -79.5192341, con radio de 65 metros.
+1171424687639166 cerca de 9.0157587, -79.5052548, con radio de 65 metros.
 La herramienta puede usar su configuración local. No leas ni muestres
 la clave. Dime si coincide el identificador de la imagen y muéstrame
 el enlace público. Distingue una foto encontrada de una foto revisada.
 ```
 
-[Ver el punto del ejemplo](https://www.mapillary.com/app/?pKey=490921025388687). Una foto antigua puede mostrar una etapa diferente. Si no aparece o hay un error, anota la duda. Un error aislado no demuestra que falten fotos o que la clave sea inválida.
+[Ver la foto de Terrano Plaza de kaart_1, 7 de enero de 2024, CC BY-SA 4.0](https://www.mapillary.com/app/?pKey=1171424687639166). Una foto antigua puede mostrar una etapa diferente. Si no aparece o hay un error, anota la duda. Un error aislado no demuestra que falten fotos o que la clave sea inválida.
+
+El agente puede reproducir esta prueba desde la raíz del proyecto con el entorno de [MAPILLARY.md](../MAPILLARY.md). No necesita que le entregues tu clave.
+
+```sh
+.cache/mly-tools/bin/python scripts/map_harness.py discover \
+  --near 9.0157587 -79.5052548 --radius 65 --image 1171424687639166
+```
+
+Busca la coincidencia en `sites.near.mapillary.match`. El [registro de Río Abajo](../evidence/blocks/rio-abajo-oeste.json) relaciona tres tomas con [la planta de Terrano Plaza](https://www.openstreetmap.org/relation/17719118). Revisa las curvas de los balcones y el acceso vehicular antes de sugerir un cambio.
 
 Después, vuelve a **tu** lugar con este mensaje.
 
@@ -117,15 +169,29 @@ Detente para que yo revise el resultado.
 Si estás conforme, dale permiso con un último mensaje.
 
 ```text
-Sube solo esta rama a mi copia y abre un pull request en Rolilink/open-pty
+Sube solo esta rama a mi copia. Usa GitHub CLI para abrir un pull request
+en Rolilink/open-pty
 hacia main. Escribe «Refs #[número de tarea]». Adjunta las vistas desde
 la calle y desde arriba, los enlaces de referencia con créditos, las
 pruebas y las dudas pendientes. No cierres la tarea completa ni combines
 la propuesta. Dame el enlace para seguir la revisión.
 ```
 
+El agente puede usar [`gh pr create`](https://cli.github.com/manual/gh_pr_create) después de subir la rama. Si tu copia es un fork, el origen tiene la forma `TU_USUARIO:mi-cuadra`. El agente debe sustituir los campos por los valores reales y preparar la descripción en un archivo local sin credenciales. Por ejemplo, si ya comprobó que está en tu copia y que `origin` apunta a tu cuenta, puede usar estos comandos.
+
+```sh
+git push --set-upstream origin mi-cuadra
+gh pr create --repo Rolilink/open-pty --base main \
+  --head TU_USUARIO:mi-cuadra --title "Mejora la entrada de mi cuadra" \
+  --body-file .cache/propuesta.md
+```
+
+En el video la cuenta podía crear una rama directamente en el proyecto. Por eso se ve `--head atlas/rio-abajo-oeste` sin prefijo de usuario. En ambos casos el agente debe comprobar que el enlace devuelto muestre tu rama, que las vistas se abran y que la propuesta esté dirigida a `main`. Si ya existe una propuesta para esa rama, actualiza la misma.
+
 Un *pull request* es una propuesta. El equipo puede comentarla y pedir cambios. Si prefieres enviarla a mano, sigue la [guía de GitHub](https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork).
 
 ### Créditos del video
 
-Las pantallas de registro son ilustraciones. El recorrido muestra modelos reales de Open PTY y no reproduce las fotografías de referencia. Datos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. [Terreno y cobertura vegetal](../SOURCES.md). Voz sintética local [Daniela, Piper](https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_AR/daniela/high/MODEL_CARD), modelo entrenado por larcanio con [OpenSLR 61](https://www.openslr.org/61/), © 2018, 2019 Google, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Música instrumental original del proyecto.
+Capturas de GitHub, [GitHub CLI](https://cli.github.com/), [Homebrew](https://formulae.brew.sh/formula/gh), [Blender](https://docs.blender.org/manual/en/latest/getting_started/installing/) y [Mapillary](https://mapillary.github.io/mapillary-js/docs/intro/try/). Sesiones de terminal reales reproducidas con letra grande y tiempos ajustados. El ejemplo de ingreso utiliza una clave ficticia en una carpeta temporal. Los recorridos muestran modelos de Open PTY. Las imágenes de referencia se enlazan en el registro del proyecto.
+
+Datos © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. [Créditos del terreno y la cobertura vegetal](../SOURCES.md). Narración sintética en español latino creada con Sound y música original del proyecto.
