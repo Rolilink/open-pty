@@ -26,7 +26,7 @@ No edites el mapa ni publiques nada todavía.
 
 ## 2. Autorizar en privado
 
-En tu propia terminal, si hace falta, conecta GitHub con `gh auth login --web`. Revisa la cuenta, la dirección y los permisos. Para las fotos de calle, crea tu acceso en el [panel de Mapillary](https://www.mapillary.com/dashboard/developers). Detén la grabación y la pantalla compartida. En la carpeta del proyecto ejecuta `python3 scripts/configurar_mapillary.py`. Espera el aviso y pega **Client Access Token** allí. Pulsa Enter. Limpia el portapapeles y su historial.
+En tu propia terminal, si hace falta, conecta GitHub con `gh auth login --web`. Revisa la cuenta, la dirección y los permisos. Para las fotos de calle, crea tu acceso en el [panel de Mapillary](https://www.mapillary.com/dashboard/developers). En tu aplicación, busca **Access Token**. Oculta esa ventana si compartes pantalla. En la carpeta del proyecto ejecuta `python3 scripts/configurar_mapillary.py`. Espera el aviso, elige **View → Copy** en Mapillary y pega el valor solo en la terminal. Pulsa Enter. Limpia el portapapeles y su historial.
 
 ## 3. Revisar las referencias
 
