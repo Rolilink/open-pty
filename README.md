@@ -23,6 +23,8 @@ Each folder has four neighborhood issues and starter tasks. Featured areas also 
 
 ## Contribute a block
 
+**[Guía en español para tu primer aporte](docs/primer-aporte.md)** · Cómo elegir una cuadra, preparar Blender y configurar Mapillary con tu agente.
+
 1. [Pick an issue](zones/) and check what others are working on. Name the building, crossing or short stretch you want to cover.
 2. Check an open source, review a model or build a small feature in Blender. You can also [give a local coding agent one bounded task](CONTRIBUTING.md#use-your-own-ai-budget). Keep your accounts and keys private.
 3. Open a pull request with the issue number, sources, checks and any estimates. For 3D changes, add an aerial view and street views or a short tour.
