@@ -3879,5 +3879,39 @@
       "https://www.mapillary.com/app/?pKey=818895306956202",
       "https://www.mapillary.com/app/?pKey=2474085946105387"
     ]
+  },
+  {
+    "id": "plazafrancia",
+    "name": "Plaza de Francia · Monumento al Canal",
+    "native": "models/casco/plazafrancia.blend",
+    "export": "models/casco/plazafrancia.glb",
+    "generator": "models/casco/plazafrancia.py",
+    "exportOnlyInSource": [],
+    "lat": 8.9493863,
+    "lon": -79.5320252,
+    "x": -1322.3751684,
+    "z": 2279.8958337,
+    "groundM": 0,
+    "heightM": 17.38,
+    "heightBasis": "Model estimate",
+    "modelNote": "Obelisk, raised floor and five pedestals at mapped points. Busts, finial and panels are plain markers. Total height estimated from two photos, about 1.5 m either way.",
+    "replaces": [],
+    "featureRef": "n5718119322",
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/node/5718119322/history/5",
+      "https://www.openstreetmap.org/node/5718141521/history/3",
+      "https://www.openstreetmap.org/node/5718097930/history/3",
+      "https://www.openstreetmap.org/node/5718111327/history/3",
+      "https://www.openstreetmap.org/node/5718141522/history/3",
+      "https://www.openstreetmap.org/node/5718097830/history/3",
+      "https://www.openstreetmap.org/way/1594967586/history/1",
+      "https://www.openstreetmap.org/way/696174774/history/2",
+      "https://commons.wikimedia.org/w/index.php?title=File:Plaza_de_Francia_...jpg&oldid=1231343689",
+      "https://commons.wikimedia.org/w/index.php?title=File:.Plaza_de_Francia..jpg&oldid=1223461772",
+      "https://commons.wikimedia.org/w/index.php?title=File:Plaza_de_Francia%2C_Panam%C3%A1.jpg&oldid=1248386595",
+      "https://commons.wikimedia.org/w/index.php?title=File:Ferdinand_de_Lesseps_-_Ciudad_de_Panam%C3%A1.jpg&oldid=1251219912"
+    ]
   }
 ]

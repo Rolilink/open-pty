@@ -4,7 +4,7 @@
 
 Plaza de Francia, Las Bóvedas, Paseo Esteban Huertas, waterfront.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#H3) · Issue [#32](https://github.com/Rolilink/open-pty/issues/32)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#H3-plazafrancia) · Issue [#32](https://github.com/Rolilink/open-pty/issues/32)
 
 
 

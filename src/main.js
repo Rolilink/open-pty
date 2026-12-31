@@ -769,6 +769,9 @@ const fieldViews = [
   ['C4-arcos','Panamá Viejo · Campanario',3820.74,-4059.18,107,39,26,21],
   ['H2-francisco','San Francisco de Asís · Plaza',-1448,1853,92,-96,12,18],
   ['H2-wing','San Francisco de Asís · Coast',-1402,1860,188,138,35,10],
+  ['H3-plazafrancia','Plaza de Francia · Obelisco',-1322.4,2276,85,150,27,6],
+  ['street-plazafrancia','Plaza de Francia · Paseo',-1320.4,2276,21,172,-14],
+  ['street-plazafrancia-detail','Plaza de Francia · Pedestales',-1320.9,2274.4,13.2,178,-5],
   ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
   ['Z3-gates','Pedro Miguel · Pacific end',-10028,-5049,135,70,30,20],
   ['Z3-upper','Pedro Miguel · Upper approach',-10314,-5304,179,-113,24,28],
@@ -985,9 +988,9 @@ canvas.addEventListener('pointermove',event=>{
   dirty = true
 })
 controls.addEventListener('change',()=>{dirty = true})
-const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo)$/.test(id.replace(/-detail$/,''))
+const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia)$/.test(id.replace(/-detail$/,''))
 const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
-const pavementViews=new Set([...avenueViews,...skylineViews].filter(([id])=>atPavement(id)).map(([,label])=>label))
+const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
