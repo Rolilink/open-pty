@@ -23,9 +23,41 @@ feature IDs, evidence, changes, checks and gaps. Remove local proof images
 after the PR attachment is verified. Published galleries belong in the
 [Pages output](../../../site/README.md), outside the source branch.
 
-When expanding Avenida Balboa, Calle 50, Paitilla and Ocean Reef,
-include three or more mapped levels. Keep sites with no usable count in
-a separate review queue. A guessed height is not a verified floor count.
+Include **every mapped building** in a coverage pass, including one-storey
+shops, houses, outbuildings, open roofs and footprints without floor counts.
+Compare against distinct city anchors. Explain aliases, parts, held evidence,
+existing models and omissions. Store missing counts as null. Label any
+estimated height and separate asset coverage from visual fidelity.
+
+### Choose a treatment before generating geometry
+
+1. Treat **shopping malls as landmarks**. Give each mall, other landmark and
+   high-rise its own footprint, profile, reference notes and editable geometry.
+   Preserve earlier authored work. Keep an individual review item open if the
+   evidence is insufficient. Check the street arrival and a second side, roof
+   parts, garage screens, podium contacts and adjacent towers. A plaza roof,
+   supermarket annex and office shaft can have different owners.
+2. Use procedural variation only on ordinary buildings. First compare several
+   cleared street photos from different positions in the same area. Record
+   what recurs, what varies and what the photos cannot show. Mix compatible
+   roof forms, colors, window depth, shade and entrances within that sample.
+   Keep a deterministic seed per footprint. Respect tags and party walls.
+   Never copy imagery into a texture or assign a nearby photo to an unobserved
+   house. Check for repetitive neighbors and open courtyards from above.
+3. Trace **elevated roads and crossings** through the approach, ramp, deck and
+   exit. Check the way IDs, layers, barriers, openings, pier locations and
+   clearance from a side view and from the road below. Keep underpasses open.
+   Distinguish elevated pavement, roof parts, footbridges and terrain grade.
+   Mark estimated clearances as illustrative.
+4. Audit **parks and public spaces** as places with entrances, paths, planting,
+   shade, seating, play or sports areas and connections across roads. Match
+   paths to the terrain and preserve water edges. Only add a fountain where a
+   cleared source establishes one. A drinking-water tap is a different feature.
+   Use original or separately cleared surfaces for grass, pavement and details.
+5. Check a street view and an aerial view for each treatment. Compare the
+   difficult cases with the exact source views, obtain the independent group
+   review and add the resulting lesson to the guide. Record quick and detailed
+   passes separately on the contributor map.
 
 ## 1. Pick a small, verifiable change
 

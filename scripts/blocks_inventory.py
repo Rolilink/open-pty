@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import json
+import subprocess
 from pathlib import Path
 
 from shapely import LineString, Polygon, STRtree, get_parts, set_precision
@@ -12,7 +13,7 @@ from calidonia_block import PIN, PBF, ROOT, check_pause, require
 from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
 from city import OUT, rings
 
-AREAS = {"centro": ("Calidonia", "Bella Vista")}
+AREAS = {"centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",)}
 # Two ways share identical exterior geometry. Use the ID retained by city.py.
 ALIASES = {"w596680787": "w226292339", "w853871018": "w386082248"}
 # Skip ambiguous canopies, sheds, low houses and industrial shells without levels.
@@ -30,8 +31,19 @@ def owned():
     for name in ("centro", "streets"):
         covered.update(read("models/" + name + ".json")["sites"])
     covered.add(read("models/frontages/hilton.json")["ref"])
+    held = read("models/held.json")
     for model in read("models/native.json"):
-        covered.update(model.get("replaces", []))
+        if model["native"] not in held and model["generator"] not in held:
+            covered.update(model.get("replaces", []))
+            covered.update(model.get("coveredParts", []))
+    # These are already modeled by the transport and waterfront generators.
+    covered.update(read("models/parts.json")["sites"])
+    covered.update(read("public/avenidas.json").get("roofs", {}))
+    covered.update({"w179141198", "w179183849", "w360123295", "w533186431",
+                    "w533186433", "w661612253"})
+    script = "import {platformIds} from './src/metro.js'; console.log(JSON.stringify([...platformIds]))"
+    covered.update(json.loads(subprocess.check_output(
+        ["node", "--input-type=module", "-e", script], cwd=ROOT)))
     return covered
 
 
@@ -57,6 +69,14 @@ def select(area, point, district):
 def scan(source, area):
     boundaries = DISTRICTS
     districts, axis, buildings, parts = read_pbf(source, boundaries)
+    # Some OSM buildings are also labeled as parts, without a containing
+    # building. If the city layer owns their footprint, give it a full asset.
+    if area != "centro":
+        standalone = {"w581437551", "w495835278", "w560133160", "r17956163",
+                      "r17956206", "r17956935", "r17956936", "r17958867"}
+        for ref in standalone:
+            if ref in parts:
+                buildings[ref] = parts.pop(ref)
     release = owned()
     ids = list(parts)
     shapes = STRtree([p for _, p in parts.values()])
@@ -95,14 +115,16 @@ def scan(source, area):
         require(ref in anchors, f"Missing city anchor {ref}")
         tile, h, basis, outline = anchors[ref]
         count = counts[district]
-        if 0 < n < 3:
+        if area == "centro" and 0 < n < 3:
             count["below"] += 1
             continue
         if ref in release:
-            count["priorTagged" if n else "priorOther"] += 1
+            count["priorTagged" if n >= 3 else "priorOther"] += 1
             continue
         if n >= 3:
             category = "tagged"
+        elif n:
+            category = "low"
         elif basis == "height" and h >= 9:
             category = "height"
         elif ref in notes and "estimate" in notes[ref]:
@@ -112,9 +134,11 @@ def scan(source, area):
             # Keep the existing type estimate, including when it looks too low.
             # Explicitly exclude these from the three-plus-storey denominator.
             category = "context"
-        else:
+        elif area == "centro":
             count["unresolved"] += 1
             continue
+        else:
+            category = "heightLow" if basis == "height" else "context"
         count[category] += 1
         row = dict(name=tags.get("name", ""), tags=tags, levels=int(n) or None,
                    district=district, category=category, model=None, tile=tile,

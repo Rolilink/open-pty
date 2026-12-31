@@ -8,5 +8,30 @@
     "area": "centro",
     "name": "P.H. María del Carmen",
     "above": "C2-mariadelcarmen"
+  },
+  "w385055668": {
+    "area": "francisco",
+    "name": "Torre Alamar",
+    "above": "C2-alamar"
+  },
+  "w385055672": {
+    "area": "francisco",
+    "name": "Saboga and El Emperador",
+    "above": "C2-saboga"
+  },
+  "w1313851590": {
+    "area": "francisco",
+    "name": "Pacific Center",
+    "above": "C2-pacific-center"
+  },
+  "w146818755": {
+    "area": "francisco",
+    "name": "Multiplaza",
+    "above": "C2-multiplaza"
+  },
+  "w1472497029": {
+    "area": "francisco",
+    "name": "Boca la Caja",
+    "above": "C2-boca"
   }
 }

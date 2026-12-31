@@ -418,3 +418,13 @@ Terminate perpendicular backing planes at their intersection. A hidden wall can 
 ### Check the underside and the uphill entry
 
 At Edificio Medallón (w1311883203), divide the space below the eaves into the tagged floors before adding the hip. Walk around both visible corners in clay. A continuous slab should keep its underside through the turn. At the green Calidonia corner (w384109499), leave a deep shadow beneath the canopy without adding another level. Check the uphill storefront against the actual grade, and test the clearance of any raised passage. For diagonal walls, clear the snap precision before applying a tolerance smaller than the source grid. Count actual inset faces after baking. A successful export alone can hide lost recesses.
+
+## Paitilla, San Francisco and Boca la Caja
+
+Use a similar eye height, sidewalk distance and bearing before revising a height. A panorama beside a lot edge can put the virtual camera under a canopy. Mark that angle unusable and pick a comparable view across the road. A correct building outline can include the forecourt.
+
+* **Check joints in clay.** Compare the two halves of a façade. On Alamar the sunroom projects ahead of the entrance wing. Deepen the return inside the surveyed lot and keep a warm neighboring block visually separate. At Saboga and El Emperador check a diagonal view for projecting balcony noses, deep soffits, narrow windows and uninterrupted stucco. Avoid a repeated glass grid on a solid tower.
+* **Treat the shopping center as a landmark.** Test the corner silhouette, width of the glazed entry, vertical extent of the screen and roof ownership separately. Pacific Center needs a rounded upper return as well as its tagged dome. The upper slats at Multiplaza span most of the light wall above a recessed dark strip. Preserve the four mapped levels.
+* **Verify scale at the curb.** A house can have an opening as wide as a shop in plan. On the Boca la Caja sample, make the doors narrow and separate raised-sill windows with solid jambs. Compare several neighboring houses, including an angled view. Preserve actual common walls and avoid extending details into the street.
+
+Retain the matched before-and-after camera coordinates in the project. Keep working copies of those photos and renders out of Git. Identify the sample and unobserved areas in the contributor record.
