@@ -1512,3 +1512,23 @@ where available, feature IDs and observations. The original photos carry
 versioned OSM features. The remaining six photos inform the street context.
 No imagery is embedded. [Study notes](BLOCKS.md#costa-del-este) describe
 estimates, representative homes and the limits of the coverage window.
+
+## Calidonia street studies
+
+The [494 additions](models/blocks/calidonia.json) use the pinned 26 December
+2026 Panama extract, the earlier Centro exclusions and the same terrain
+fit as their neighbors. © OpenStreetMap contributors, ODbL 1.0.
+See the [source and attribution terms](https://www.openstreetmap.org/copyright).
+The [library record](models/studies/calidonia.sources.json) includes OSM
+versions, links, credits and the observations used for the individual studies.
+
+The [street register](evidence/blocks/calidonia.json) covers 24 sites and
+48 individual Mapillary captures from 2015 to 2026. Each entry identifies
+the camera, capture ID, creator, date, exact reference, digest, licence and
+permitted factual use. Follow the link to the credited original under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The geometry contains no source-image textures. For Novey the newer June
+2026 street view takes precedence over the 2024 yard. For Calvario, a
+2015 sightline supports the warm trim but cannot establish current finishes.
+A screened shop or church entrance remains provisional where the relevant
+part of the building is outside the photograph.

@@ -496,3 +496,27 @@ two frontages into one. Check at pedestrian height and from above.
    gap under an overhang remains visible and that open belfries show sky.
    Use a matched group of original photos and paired renders for review.
    Record both the changes and anything that remains obscured.
+
+### Check small public buildings at walking height
+
+- Use a corner view and a second approach at pedestrian height. Match
+  bearing, field of view and ground level before inferring height or width.
+  If a nearby roof hides the subject, change the camera and inspect again.
+- Compare roof steps, the top of each opening and the visible band of wall
+  above it. Preserve tagged levels. At the Calidonia museum the round stair
+  volume needs a projecting lip and a shadow above its lower wings. At El
+  Costo the upper wall must remain visible above the red stripe.
+- Check the underside and returns of a marquee. A colored strip on the
+  wall cannot cast a shadow over an entrance. Use an oblique camera and a
+  clay view to confirm the projection in front of piers or railings.
+- Test an entrance canopy at head height across its entire length. Record
+  clearance in the model, without claiming surveyed accessibility. Split
+  the screen, roof, rail and access route. Keep station stairs and tunnels
+  provisional unless documented.
+- Compare capture dates before combining details. An older yard, a newer
+  shop and a screened doorway imply different levels of confidence. Note
+  the obstructed view and avoid guessing current tenants or lettering.
+
+For a circular rail or medallion, triangulate each end cap explicitly.
+The street mesh reader handles only triangles and quads. Check both the
+Blender face count and the streamed triangle count in the local viewer.

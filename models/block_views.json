@@ -255,5 +255,85 @@
     "area": "costa-este",
     "name": "Parroquia San Gerardo Mayela",
     "above": "E1-san-gerardo"
+  },
+  "w179079736": {
+    "area": "calidonia",
+    "name": "Mezquita Jama",
+    "above": "C1-jama-cal"
+  },
+  "w694574390": {
+    "area": "calidonia",
+    "name": "Museo de Ciencias Naturales",
+    "above": "C1-museo-naturales"
+  },
+  "w384052611": {
+    "area": "calidonia",
+    "name": "Iglesia Metodista La Resurrección",
+    "above": "C1-resurreccion-cal"
+  },
+  "w384113630": {
+    "area": "calidonia",
+    "name": "Plaza Presidente",
+    "above": "C1-plaza-presidente"
+  },
+  "w387017526": {
+    "area": "calidonia",
+    "name": "El Costo",
+    "above": "C1-el-costo-cal"
+  },
+  "w387026454": {
+    "area": "calidonia",
+    "name": "Novey",
+    "above": "C1-novey-cal"
+  },
+  "w179213726": {
+    "area": "calidonia",
+    "name": "Ricardo Pérez",
+    "above": "C1-ricardo-perez-cal"
+  },
+  "r17033271": {
+    "area": "calidonia",
+    "name": "Campus universitario",
+    "above": "C1-campus-cal"
+  },
+  "w611272755": {
+    "area": "calidonia",
+    "name": "Pabellón de Cuba",
+    "above": "C1-cuba-cal"
+  },
+  "w146642283": {
+    "area": "calidonia",
+    "name": "Atención Ciudadana",
+    "above": "C1-atencion-cinta"
+  },
+  "w384118432": {
+    "area": "calidonia",
+    "name": "Primera Iglesia Bautista",
+    "above": "C1-bautista-cal"
+  },
+  "w701345656": {
+    "area": "calidonia",
+    "name": "Iglesia Bautista Calvario",
+    "above": "C1-calvario-cal"
+  },
+  "w384048955": {
+    "area": "calidonia",
+    "name": "Metro 5 de Mayo",
+    "above": "C1-cinco-metro"
+  },
+  "w1323031714": {
+    "area": "calidonia",
+    "name": "Metro Santo Tomás",
+    "above": "C1-tomas-metro"
+  },
+  "w385869416": {
+    "area": "calidonia",
+    "name": "Metro Lotería Este",
+    "above": "C1-loteria-este"
+  },
+  "w600887239": {
+    "area": "calidonia",
+    "name": "Metro Lotería Oeste",
+    "above": "C1-loteria-oeste"
   }
 }

@@ -53,7 +53,7 @@ def shade(b, poly, h, base):
                 return
 
 
-def front(b, wall, poly, top, recipe, home):
+def front(b, wall, poly, top, recipe, home, district=None):
     (x,z),(a,c) = wall
     length = hypot(a-x, c-z)
     if length < 2.75 or top < 2.16:
@@ -119,6 +119,22 @@ def front(b, wall, poly, top, recipe, home):
                 b.trim([*r,*s],(start+end)/2-.045,(start+end)/2+.045,1.02,sill-.31,.09,2)
         elif home:
             b.trim([*r,*s],i*width+.07,(i+1)*width-.07,0,sill-.34,.06,5)
+    if district in (EXPO,CENTRAL) and not home:
+        # Shutters, separate shop openings and a rolled metal edge. All
+        # additions fit between the cut line and the mapped frontage.
+        if recipe%5 in {1,2,4}:
+            for i in range(bays):
+                if (i+recipe)%3==1:
+                    continue
+                x1,x2=i*width+.155,(i+1)*width-.155
+                if x2-x1<.56:
+                    continue
+                b.trim([*r,*s],x1,x2,.03,sill-.36,depth*.22,1)
+                for j in range(4):
+                    y=.28+j*(sill-.69)/4
+                    b.trim([*r,*s],x1,x2,y,y+.037,depth*.33,6)
+        if top>=sill+.76:
+            b.trim([*r,*s],.04,run-.04,sill+.22,sill+.52,depth-.017,5)
     if not home or recipe % 3:
         # A shaded front, with a narrow near edge and solid side returns.
         b.trim([*r,*s],0,run,sill-.32,sill-.06,depth-.04,5,False)
@@ -128,7 +144,7 @@ def front(b, wall, poly, top, recipe, home):
 def build_small(b, poly, h, tags, district):
     """One cap per true footprint. Keep the street cut on a solid, unobstructed side."""
     kind = b.kind
-    if kind in OPEN:
+    if kind in OPEN or (district in (EXPO,CENTRAL) and kind=="train_station"):
         shade(b,poly,h,number(tags.get("min_height")) if number(tags.get("min_height")) < h-.5 else 0)
         return
     x,z = b.row["center"]
@@ -168,7 +184,7 @@ def build_small(b, poly, h, tags, district):
             top = h-height
             # Keep exact intersection points until export. Early centimetre
             # snapping can turn a ridge endpoint into two opposing return walls.
-            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST) else poly
+            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST,EXPO,CENTRAL) else poly
             b.pitch(roof,shape,top,h)
     if top == h:
         b.roof(poly,h)
@@ -186,10 +202,15 @@ def build_small(b, poly, h, tags, district):
     shadow = set_precision(poly,0).buffer(.003)
     cut = False
     for wall in sorted(edges(poly),key=facing,reverse=True):
-        if not cut and front(b,wall,shadow,top,lot,home):
+        if not cut and front(b,wall,shadow,top,lot,home,district):
             cut = True
         else:
-            b.wall(*wall[0],*wall[1],0,top,7)
+            # A low plinth ties the opaque return to the slope.
+            if district in (EXPO,CENTRAL) and top>1.21 and lot%4:
+                b.wall(*wall[0],*wall[1],0,.31,5 if lot%3 else 1)
+                b.wall(*wall[0],*wall[1],.31,top,7)
+            else:
+                b.wall(*wall[0],*wall[1],0,top,7)
 
 
 # Local palettes, based on the streets named in the district evidence file.
@@ -218,7 +239,22 @@ ESTE_WEST = dict(homes=(0xe7dfd3,0xd2b194,0xc3c3ba,0xdecbb6),
                  profiles=("flat","gabled","flat","hipped"))
 
 
+# Calidonia's northern showrooms and small shops along the older grid.
+EXPO = dict(homes=(0xefdfbd,0xe2d9c7,0xf1eadd,0xdebca3,0xe2b88e,0xe5d5b0),
+            shops=(0xdedacd,0xe8e8dc,0xc8c8c2,0xced4d9,0xe0d5c8,0xe2e4dd),
+            roofs=(0x9b5c40,0xc07c53,0xa78f7e,0x8c9498,0xa75d3b),
+            trim=(0x9c5038,0x71695e,0x527882,0x336896,0x676e75,0xad8b77),
+            profiles=("hipped","flat","gabled","hipped","flat"))
+CENTRAL = dict(homes=(0xe0c593,0xe4d3b4,0xb19782,0xddcbb7,0xf3e7cb,0xcf9475),
+               shops=(0xd7c4a2,0xcac7b9,0xe5d3b7,0xbfbab2,0xe3dfcf,0xded6c8),
+               roofs=(0x93513c,0x828787,0xa6a4a1,0xc7beac,0x9a8975),
+               trim=(0x668784,0x937757,0x763e34,0x984e40,0x4b6582,0x889899),
+               profiles=("flat","flat","gabled","hipped"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="calidonia":
+        return EXPO if row["center"][1]<240 else CENTRAL
     if row["district"] in {"Parque Lefevre","Juan Díaz"}:
         return ESTE_WEST if row["center"][0] < 4610 else ESTE
     if row["district"] == "San Francisco":
