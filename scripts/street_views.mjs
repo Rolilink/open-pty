@@ -54,11 +54,14 @@ export function sceneViews(){
 export function blockViews(){
   const source=readFileSync('src/main.js','utf8')
   const out=new Map(),books=new Map()
-  for(const [ref,{area,name,above}] of Object.entries(read('models/block_views.json'))){
+  for(const [ref,{area,name,above,owner}] of Object.entries(read('models/block_views.json'))){
     assert(/^[a-z][a-z-]+$/.test(area)&&/^[A-Z][1-4]-[a-z0-9-]+$/.test(above))
-    if(!books.has(area))books.set(area,read('models/blocks/'+area+'.json'))
-    const site=books.get(area).sites[ref]
-    assert(site?.observed?.register&&name.trim()===name&&name.length>1,ref)
+    const layer=owner??'blocks/'+area
+    assert(/^(centro|blocks\/[a-z][a-z-]+)$/.test(layer))
+    if(!books.has(layer))books.set(layer,read('models/'+layer+'.json'))
+    const site=books.get(layer).sites[ref]
+    const evidence=owner ? site?.study?.id===area&&site.study.register : site?.observed?.register
+    assert(evidence&&name.trim()===name&&name.length>1,ref)
     const street='street-centro-'+above.slice(3)
     const cameras=[above,street,street+'-detail']
     for(const id of cameras)assert.equal(source.split("['"+id+"',").length,2,'Expected one camera for '+id)

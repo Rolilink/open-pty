@@ -33,5 +33,77 @@
     "area": "francisco",
     "name": "Boca la Caja",
     "above": "C2-boca"
+  },
+  "w385888315": {
+    "area": "cocomar",
+    "owner": "blocks/francisco",
+    "name": "Baleares",
+    "above": "C2-baleares"
+  },
+  "w1323650098": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Coco Bay",
+    "above": "C2-coco-bay"
+  },
+  "w385888313": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Icon Tower",
+    "above": "C2-icon-tower"
+  },
+  "w1586804225": {
+    "area": "cocomar",
+    "owner": "blocks/francisco",
+    "name": "DalMare",
+    "above": "C2-dalmare"
+  },
+  "w1350734627": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Victory Sport",
+    "above": "C2-victory-sport"
+  },
+  "w1322745916": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Puntarenas",
+    "above": "C2-puntarenas"
+  },
+  "w1278237421": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "A19 Cincuentenario",
+    "above": "C2-a19"
+  },
+  "w1322745904": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Riviera del Golf",
+    "above": "C2-riviera"
+  },
+  "w385888311": {
+    "area": "cocomar",
+    "owner": "blocks/francisco",
+    "name": "Vision Tower",
+    "above": "C2-vision-tower"
+  },
+  "w1319998990": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Coco Place",
+    "above": "C2-coco-place"
+  },
+  "w1321738154": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Boutique Quartier",
+    "above": "C2-quartier"
+  },
+  "w1321738151": {
+    "area": "cocomar",
+    "owner": "centro",
+    "name": "Panorama",
+    "above": "C2-panorama"
   }
 }

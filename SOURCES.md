@@ -1473,3 +1473,14 @@ The [seven credited photographs](evidence/blocks/centro.json) by kaart_2, edward
 The [San Francisco coverage table and rebuild steps](BLOCKS.md#san-francisco) describe 2,144 additional outlines from the 26 December 2026 [Panama PBF](https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf). The SHA-256, district boundary, element versions, height basis and tile digests are in [the ledger](models/blocks/francisco.json). Projected coordinates, outlines, building parts and derived geographic data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The documented Copernicus ground estimates and notices in [TERRAIN.md](TERRAIN.md) still apply.
 
 The [observation register](evidence/blocks/francisco.json) credits 48 specific Mapillary captures under CC BY-SA 4.0 and one historical Commons skyline by flam3boy under CC BY-SA 3.0. The latter establishes area context only. Exact subjects, creators, dates, camera coordinates, digests, terms and limits appear alongside the observations. The [individual library](models/studies/francisco.sources.json) repeats the applicable credits for reuse. Photographs served only as visual evidence. This project contains no photograph pixels or extracted textures. Retain each original credit and apply its share-alike terms to any image adaptation.
+
+## Coco del Mar along Avenida Cincuentenario
+
+[26 dated Mapillary observations](evidence/studies/cocomar.json) record
+the cameras, authors, SHA-256 digests and CC BY-SA 4.0 links used to inform
+the [12 detailed studies](BLOCKS.md#coco-del-mar). Consult the original
+photographer's credit before reuse. No photographic textures or resized
+copies are distributed. The [per-feature register](models/studies/cocomar.sources.json)
+also gives the 27 OSM parent and part versions from the pinned Panama extract.
+The same ODbL database credit and Copernicus elevation notices apply. Assumed
+dimensions, vegetation, hidden returns and finishes are illustrative.

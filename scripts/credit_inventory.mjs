@@ -39,14 +39,15 @@ export function inventory(){
         assert.equal(meta.tile,tile)
         assert(!meta.model)
         const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:
-          meta.observed?.register??null
+          meta.study?.register??meta.observed?.register??null
         let evidence=register?read(register):null
-        if(evidence&&layer.startsWith('blocks/')){
+        if(evidence&&(meta.study||layer.startsWith('blocks/'))){
+          if(meta.study)evidence={...evidence,sites:{[id]:evidence.sites[id]}}
           evidence={...evidence,photos:evidence.photos.filter(p=>p.appliesTo.includes(id))}
           assert(evidence.photos.length,'No matched photos for '+id)
         }
         add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
-          district:meta.district,detail:'quick',register,levels:meta.levels,note:meta.observed?.reason},
+          district:meta.district,detail:meta.study?.detail??'quick',register,levels:meta.levels,note:meta.study?.reason??meta.observed?.reason},
           [ledger.pin,meta,mesh,evidence])
       }
     }
