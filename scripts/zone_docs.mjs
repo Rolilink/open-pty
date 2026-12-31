@@ -132,6 +132,12 @@ for(const z of zones){
         '[Area]('+view('C4-riooeste')+') · [Terrano Plaza]('+view('C4-terrano')+') · [Paired balconies]('+view('street-centro-terrano')+') · [Parking level]('+view('street-centro-terrano-detail')+') · [Plaza Fanny]('+view('street-centro-fanny')+') · [Monte Oscuro]('+view('street-centro-monteoscuro')+') · [Arcom]('+view('street-centro-arcom-detail')+') · [Discovery Center]('+view('street-centro-discoveryra')+') · [Porch]('+view('street-centro-rapatio')+')','',
         '[Blender](../../../models/studies/rio-abajo-oeste.blend) · [GLB](../../../models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](../../../evidence/blocks/rio-abajo-oeste.json) · [Credits](../../../credits/changes/rio-abajo-oeste.json)',''
       ]:[]),
+      ...(id==='C4'?[
+        '## Eastern Río Abajo','',
+        '1,841 new building records in the marked area. 17 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files.','',
+        '[Area]('+view('C4-rioeste')+') · [Banco Nacional]('+view('street-centro-banconalra')+') · [Parish gate]('+view('street-centro-santiagoapostol')+') · [Los Yoses]('+view('C4-losyoses')+') · [San Cristóbal]('+view('street-centro-sancristobal')+') · [Gaudiano]('+view('street-centro-gaudiano-detail')+') · [Poli Center]('+view('street-centro-policenter')+') · [Panaglass]('+view('street-centro-panaglass')+') · [Repuestos Mundiales]('+view('street-centro-repuestosra')+')','',
+        '[Blender](../../../models/studies/rio-abajo-este.blend) · [GLB](../../../models/studies/rio-abajo-este.glb) · [34 Mapillary views](../../../evidence/blocks/rio-abajo-este.json) · [Credits](../../../credits/changes/rio-abajo-este.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

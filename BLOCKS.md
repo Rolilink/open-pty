@@ -357,3 +357,11 @@ The selection includes 39 buildings in Mateo Iturralde. The 18.3 m station envel
 [Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/rio-abajo-oeste.blend) · [GLB](models/studies/rio-abajo-oeste.glb) · [25 Mapillary views](evidence/blocks/rio-abajo-oeste.json) · [Credits](credits/changes/rio-abajo-oeste.json)
 
 The retaining wall by the road is outside the building outline and remains for the street pass. King's Point keeps a quick model based on its five mapped floors. Visible approaches did not establish its facade.
+
+## Eastern Río Abajo
+
+1,841 new building records in the marked area. 17 previously mapped sites retain their existing geometry. 10 studies have editable Blender and GLB files. Three upper arches at Banco Nacional stand above a blue canopy. The parish gate and recessed mall fronts follow the street edge. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C4 camera list](zones/panama-centro/C4/README.md) · [Blender](models/studies/rio-abajo-este.blend) · [GLB](models/studies/rio-abajo-este.glb) · [34 Mapillary views](evidence/blocks/rio-abajo-este.json) · [Credits](credits/changes/rio-abajo-este.json)
+
+The automatic search found partial views of the industrial yards. Hidden service walls, gate spacing and roof rises remain approximate. The frontages keep their tagged floor counts, including the single storey at El Satélite.
