@@ -1,0 +1,248 @@
+{
+  "context": "The road views cover commercial drives, traffic lanes, shaded residential streets and the approach to a bus stop between the western blocks and Betania. The base map retains separately modeled roads.",
+  "photos": [
+    {
+      "captureId": "1067441267838420",
+      "url": "https://www.mapillary.com/app/?pKey=1067441267838420",
+      "title": "Mapillary 1067441267838420",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704636872000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ad41cb1cce4d79bbc688d9c6e17877b1bd4464ed5ca49aea77e1198411660a2a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1067441267838420 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -1488.08,
+        -3994.1,
+        168.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A divided roadway passes a row of palms. The parking apron opens to the street at the mall entrance."
+    },
+    {
+      "captureId": "1100643174569655",
+      "url": "https://www.mapillary.com/app/?pKey=1100643174569655",
+      "title": "Mapillary 1100643174569655",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636336000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a83e1a03c4f5770881dee3bc5b8a7063276ac5487221b2a6635754f709cdba25",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1100643174569655 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -1643.96,
+        -4734.59,
+        173.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A grassy edge runs beside poles and a broad approach to the shopping center."
+    },
+    {
+      "captureId": "303014528199641",
+      "url": "https://www.mapillary.com/app/?pKey=303014528199641",
+      "title": "Mapillary 303014528199641",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1611847524298,
+      "date": "2021-01-28",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "48ed32dc420c86b44ce265ba8d91b63e8254ce59ccac20a6f60cac051ecb90b5",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 303014528199641 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -514.77,
+        -4543.2,
+        311.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A painted yellow line separates traffic by the supermarket. The sky stays open above the road."
+    },
+    {
+      "captureId": "484225060609936",
+      "url": "https://www.mapillary.com/app/?pKey=484225060609936",
+      "title": "Mapillary 484225060609936",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704669169000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "26c3e6ad3723e0dc63ef553e54befd8662e6fccf3d12b3db978218ec7a30e49b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 484225060609936 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        282.48,
+        -5232.33,
+        184.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "Through traffic and a shaded frontage pass below a raised structure. Avoid a solid barrier under it."
+    },
+    {
+      "captureId": "1825842214551748",
+      "url": "https://www.mapillary.com/app/?pKey=1825842214551748",
+      "title": "Mapillary 1825842214551748",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704554907000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "f85f5dd483bb4052d8f2ff1bc53d904de75fddc95a60458854e044d06378078f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1825842214551748 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -162.21,
+        -3844.16,
+        216.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A planted divider carries broad tree crowns beside the multi-lane approach."
+    },
+    {
+      "captureId": "1543695366188672",
+      "url": "https://www.mapillary.com/app/?pKey=1543695366188672",
+      "title": "Mapillary 1543695366188672",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636344000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a329bd6790f9c97ec2268b3015ddabcbaa14725ce18b1e3a0d4acd8b7abef350",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1543695366188672 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -1629.15,
+        -4612.77,
+        169.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "The forecourt has a long driveway opening with little curbside planting in front of it."
+    },
+    {
+      "captureId": "1432967357357627",
+      "url": "https://www.mapillary.com/app/?pKey=1432967357357627",
+      "title": "Mapillary 1432967357357627",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704554633000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ab923893380fa9606751c90d2e424aefd8943d60ce817bacd8dbbb9e547d5518",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1432967357357627 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -236.25,
+        -4874.36,
+        172.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A low wall follows the narrow sidewalk of a residential road. Keep the passage open."
+    },
+    {
+      "captureId": "1183772042660099",
+      "url": "https://www.mapillary.com/app/?pKey=1183772042660099",
+      "title": "Mapillary 1183772042660099",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704636068000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "650b2c5acab959bf64052746be850d8b687fcaf4e1a3eb571b16a2c0aa6a8dbb",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1183772042660099 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -157.91,
+        -6448.82,
+        339.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "Existing shade trees stand close to the street and partially screen the low building."
+    },
+    {
+      "captureId": "419056930463882",
+      "url": "https://www.mapillary.com/app/?pKey=419056930463882",
+      "title": "Mapillary 419056930463882",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704572230000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "510f558cd288c6cd3a660963b54fb9f2af06a7f782e78ddc6e097702a6f93c77",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 419056930463882 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -835.25,
+        -6011.49,
+        325.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "streets-occidente"
+      ],
+      "observations": "A small covered stop stands against a relatively open green verge."
+    }
+  ]
+}

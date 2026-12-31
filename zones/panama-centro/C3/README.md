@@ -64,6 +64,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/pueblo-nuevo.blend) · [GLB](../../../models/studies/pueblo-nuevo.glb) · [29 Mapillary views](../../../evidence/blocks/pueblo-nuevo.json) · [Credits](../../../credits/changes/pueblo-nuevo.json)
 
+## Betania and Pueblo Nuevo · Streets
+
+2,812 OpenStreetMap ways covering 303.5 km of streets and paths inside the selected area. The layer includes 267 crossing locations and 45 transit stops.
+
+[Betania](https://rolilink.github.io/open-pty/map/#C3-viasbetania) · [Ricardo J. Alfaro](https://rolilink.github.io/open-pty/map/#street-centro-viadutoalfaro) · [Tumba Muerto](https://rolilink.github.io/open-pty/map/#street-centro-viasbetania-detail) · [Crossing](https://rolilink.github.io/open-pty/map/#street-centro-crucejuanpablo) · [Pueblo Nuevo](https://rolilink.github.io/open-pty/map/#C3-viaspueblo) · [Plaza Ágora](https://rolilink.github.io/open-pty/map/#street-centro-agoracalle) · [Residential lane](https://rolilink.github.io/open-pty/map/#street-centro-pueblocalle) · [Betania norte](https://rolilink.github.io/open-pty/map/#street-centro-arbolesbetania)
+
+[Betania and the western approach](../../../models/curbs/occidente.json) · [9 photo references](../../../evidence/curbs/occidente.json) · [Pueblo Nuevo](../../../models/curbs/pueblo.json) · [5 photo references](../../../evidence/curbs/pueblo.json) · [Credits](../../../credits/changes/calles-betania-pueblo.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

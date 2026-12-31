@@ -28,6 +28,13 @@ function publicFiles() {
     if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown Centro tile '+key)
     add('centro/'+key+'.json')
   }
+  for(const [key,groups] of Object.entries(json('src/curb-tiles.json'))){
+    if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown curb tile '+key)
+    for(const code of groups){
+      if(!/^[a-z]{2,24}$/.test(code))throw Error('Unknown street group '+code)
+      add('curbs/'+code+'/'+key+'.json')
+    }
+  }
   for(const key of json('src/street-tiles.json')){
     if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown street tile '+key)
     add('streets/'+key+'.json')

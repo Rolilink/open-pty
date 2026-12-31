@@ -1,0 +1,34 @@
+{
+  "key": "calles-betania-pueblo",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 20,
+  "summary": "Add 2,812 street and path records to Betania and Pueblo Nuevo. 267 crossings and 45 stops have source references.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Fit road and footway surfaces to grade. Add curb details and distinguish tagged objects from procedural estimates."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Review crossings, shelter depth, clearance beneath the elevated approach, road markings and shade against the district references."
+    }
+  ],
+  "changes": {
+    "district/streets-occidente": {
+      "before": null,
+      "after": "a4394ce308a64c7bce5457816daad1d129d76b0e65a38833c1713173a69537c5"
+    },
+    "district/streets-pueblo": {
+      "before": null,
+      "after": "c43d5c26ae48fcb6232be8631081e3f5d19ad9a2a1d1ca5b4b3c80bae491d94e"
+    }
+  }
+}

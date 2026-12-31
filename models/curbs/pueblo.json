@@ -1,0 +1,41 @@
+{
+  "ref": "streets-pueblo",
+  "name": "Pueblo Nuevo · Street network",
+  "x": 448,
+  "z": -5090,
+  "zone": "C3",
+  "district": "Pueblo Nuevo",
+  "note": "674 OSM ways. 52.1 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates.",
+  "tiles": [
+    "-1_-2",
+    "0_-2",
+    "0_-3",
+    "0_-4"
+  ],
+  "roadViews": [
+    "C3-viaspueblo",
+    "street-centro-viaspueblo",
+    "street-centro-viaspueblo-detail"
+  ],
+  "stats": {
+    "bus_stop": 17,
+    "crossing": 47,
+    "elevated": 13,
+    "grass": 197,
+    "lamp": 572,
+    "length": 64085,
+    "marked": 8,
+    "overpass": 3,
+    "paint": 9083,
+    "palm": 269,
+    "segments": 683,
+    "shade": 798,
+    "shrub": 281,
+    "supports": 0,
+    "traffic_signals": 3,
+    "tree": 53,
+    "verge": 264,
+    "walk": 52053,
+    "ways": 674
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "ref": "streets-occidente",
+  "name": "Betania and the western approach · Street network",
+  "x": -1476,
+  "z": -2860,
+  "zone": "C3",
+  "district": "Betania",
+  "note": "2,138 OSM ways. 171.0 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates.",
+  "tiles": [
+    "-1_-1",
+    "-1_-2",
+    "-1_-3",
+    "-1_-4",
+    "-2_-1",
+    "-2_-2",
+    "-2_-3",
+    "0_-3",
+    "0_-4"
+  ],
+  "roadViews": [
+    "C3-viasbetania",
+    "street-centro-viasbetania",
+    "street-centro-viasbetania-detail"
+  ],
+  "stats": {
+    "bus_shelter": 11,
+    "bus_stop": 17,
+    "crossing": 220,
+    "drinking_water": 1,
+    "elevated": 32,
+    "grass": 498,
+    "lamp": 1847,
+    "length": 239411,
+    "marked": 14,
+    "overpass": 19,
+    "paint": 22557,
+    "palm": 929,
+    "preserved": 84,
+    "segments": 2154,
+    "shade": 2573,
+    "shelter": 2,
+    "shrub": 914,
+    "stop": 2,
+    "supports": 27,
+    "traffic_signals": 16,
+    "tree": 164,
+    "verge": 915,
+    "walk": 170963,
+    "ways": 2138
+  }
+}
