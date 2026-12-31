@@ -73,6 +73,11 @@ for(const z of zones){
         'Trace [both turns from above]('+view('C4-atlapa')+'), [the Corredor Sur lanes below]('+view('street-centro-atlapa-detail')+') and [the bearings over Avenida Cincuentenario]('+view('street-centro-atlapa-columnas')+'). Compare [the upper deck facing the bay]('+view('C4-atlapa-puente')+') with [the return to Vía Israel]('+view('C4-atlapa-israel')+').','',
         '[Geometry and grade assumptions](../../../models/skyline/atlapa.md) · [30 photo references](../../../models/skyline/atlapa.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/atlapa)',''
       ]:[]),
+      ...(id==='C2'?[
+        '## Centro de Convenciones Atlapa','',
+        'See the [convention centre]('+view('C2-atlapa-salon')+'), [ochre gallery]('+view('street-centro-atlapa-costado')+') and [high hall]('+view('street-centro-atlapa-salon-detail')+'). Compare [both parking canopies]('+view('street-centro-atlapa-control')+') and [the toll roof]('+view('C2-atlapa-peaje')+') from above and [between the islands]('+view('street-centro-atlapa-peaje-detail')+').','',
+        '[Editable study](../../../models/studies/atlapahall.blend) · [Portable GLB](../../../models/studies/atlapahall.glb) · [14 photo references](../../../evidence/studies/atlapahall.json) · [Hall credit](https://rolilink.github.io/open-pty/contributors/#district/w72925454) · [Interchange](../C4/README.md#enlace-de-atlapa)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Costa del Este','',
         'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',

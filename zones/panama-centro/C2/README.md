@@ -30,6 +30,12 @@ See the [playground](https://rolilink.github.io/open-pty/map/#street-centro-omar
 
 [Models and 31 photo references](../../../models/skyline/omar.md) · [Pavilion](../../../models/studies/omarskate.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/omar)
 
+## Centro de Convenciones Atlapa
+
+See the [convention centre](https://rolilink.github.io/open-pty/map/#C2-atlapa-salon), [ochre gallery](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-costado) and [high hall](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-salon-detail). Compare [both parking canopies](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-control) and [the toll roof](https://rolilink.github.io/open-pty/map/#C2-atlapa-peaje) from above and [between the islands](https://rolilink.github.io/open-pty/map/#street-centro-atlapa-peaje-detail).
+
+[Editable study](../../../models/studies/atlapahall.blend) · [Portable GLB](../../../models/studies/atlapahall.glb) · [14 photo references](../../../evidence/studies/atlapahall.json) · [Hall credit](https://rolilink.github.io/open-pty/contributors/#district/w72925454) · [Interchange](../C4/README.md#enlace-de-atlapa)
+
 ## Coco del Mar
 
 [Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-dovle-cincuentenario) · [Next](https://rolilink.github.io/open-pty/map/#C2-next) · [Victory Wellness](https://rolilink.github.io/open-pty/map/#street-centro-victory-wellness-detail) · [Vita](https://rolilink.github.io/open-pty/map/#street-centro-vita-detail) · [Dovle Selva](https://rolilink.github.io/open-pty/map/#C2-dovle-selva)

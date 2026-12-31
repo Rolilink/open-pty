@@ -1,0 +1,42 @@
+{
+  "key": "atlapa-halls",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 19,
+  "summary": "Remodel the convention centre, toll plaza and two parking canopies from 14 Mapillary views. Keep the existing footprints and levels. Check 15 passages beneath three roofs.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Built the white hall and ochre arcade, open truss roof, graded islands, blue booths and parking canopies. Added 16 views and lane tests."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared street views with panoramas. Flagged hall height, arcade relief, truss shape, island grade and separation of the parking roofs."
+    }
+  ],
+  "changes": {
+    "district/w1585020223": {
+      "before": "ffc837de639d5f2721420186fa26b2e10a7f76b7b1f418c95f96188628d5c88e",
+      "after": "9bc07e95ae1c843cd63758e4e7d0174c05fa548de01b3ddf9e8f61f91d0e986e"
+    },
+    "district/w1585020224": {
+      "before": "030e58f4b7560172a82102af1265711fb4fe799e2b1726d10cbd87ede730dcde",
+      "after": "f70a84c48c0b2ef65048f2a3640461e2eda50f4a5fab7bb3c731b93610c43c0a"
+    },
+    "district/w254084122": {
+      "before": "825bd3d4c19bfb6eb097011f2022b064c84d9eee3ab3d30e109c735a11e4eb64",
+      "after": "cd42aba51248fe9ec07854ac27c0bf760d09e940bb81130a5d60b524869a74d5"
+    },
+    "district/w72925454": {
+      "before": "5c4702602c9de73e0dc16a7502d97c7989a095089437f415e7e9dd72f04f0383",
+      "after": "729bf39a39bc082459461383c38f1f8adc5c00ab69bc2537d3dec95fcde522e1"
+    }
+  }
+}

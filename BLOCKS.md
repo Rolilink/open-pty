@@ -273,3 +273,11 @@ The [park guide](models/skyline/omar.md) links four terrain-following scenes, an
 ## Atlapa interchange
 
 The [junction guide](models/skyline/atlapa.md) covers 14 directed ways at the boundary of C2 and C4. The model joins the avenue, return loop and shoulders to the crossings and preserves both existing motorway carriageways. The convention centre and toll roof have separate building records.
+
+## Centro de Convenciones Atlapa
+
+[The editable study](models/studies/atlapahall.blend) and [portable GLB](models/studies/atlapahall.glb) group four existing San Francisco sites. The ochre gallery and white hall share a single building owner. The two parking roofs and toll roof stay separate. See [C2](zones/panama-centro/C2/README.md#centro-de-convenciones-atlapa) for the streets and [C4](zones/panama-centro/C4/README.md#enlace-de-atlapa) for the elevated approaches.
+
+The gallery has two mapped levels and the tall hall four. The visible bays in two rectilinear views suggest about 12.8 m and 30 m respectively. The toll roof reaches an estimated 9.6 m above its model origin. Each parking roof keeps its 4 m height tag. The appearance, number of booths, lanes, islands and structural dimensions are illustrative. Do not use this model for navigation or clearances.
+
+To rebuild after the San Francisco inventory and grade step, run `python scripts/blocks_blender.py francisco --write --save` followed by `python models/studies/atlapahall.py` in the Blender environment. Run `node --test scripts/atlapahall.test.js` to check the saved polygons, 15 passages, evidence and tagged levels.

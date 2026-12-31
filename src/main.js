@@ -1129,6 +1129,22 @@ const fieldViews = [
   ['C4-atlapa-entrada','Cincuentenario · ramal superior',2360,-2097.5,32.8,121.1,1.82,13.884],
   ['street-centro-atlapa-salida','Enlace hacia el centro',2278,-2001,37.85,136.08,-8],
   ['street-centro-atlapa-arboles','Atlapa · mediana oeste',2230,-2009.42,36.63,-87.3,-4],
+  ['C2-atlapa-salon','Centro de Convenciones Atlapa',2204,-2163,184,31,23,13.75],
+  ['street-centro-atlapa-salon','Centro de Convenciones Atlapa · galería',2222,-2131,42.11,28.53,-13],
+  ['street-centro-atlapa-salon-detail','Atlapa · salón alto',2262,-2153,47.39,16.46,-14.5],
+  ['C2-atlapa-peaje','Peaje de Atlapa',2229,-1878,95,-18,24,7],
+  ['street-centro-atlapa-peaje','Peaje · entrada',2235.26,-1871.3,16.45,-46.93,-14],
+  ['street-centro-atlapa-peaje-detail','Peaje · entre cabinas',2211.12,-1909.6,19.07,-47.19,-9],
+  ['C2-atlapa-estacionamiento','Atlapa · estacionamiento',2297,-2100,92,-155,32,7.5],
+  ['street-centro-atlapa-estacionamiento','Atlapa · estacionamiento',2273,-2089,35.08,-93.27,-2],
+  ['street-centro-atlapa-estacionamiento-detail','Atlapa · módulos azules',2295,-2099,16.19,-158.2,-4],
+  ['C2-atlapa-control','Atlapa · control de acceso',2248,-2062,27,-133,22,7.25],
+  ['street-centro-atlapa-control','Atlapa · acceso',2259,-2069,45.66,-118.81,-1],
+  ['street-centro-atlapa-control-detail','Atlapa · cubierta corta',2249,-2061,16.52,-165.96,-3],
+  ['street-centro-atlapa-arcada','Atlapa · bajo el alero',2263,-2129.4,38.82,-79.85,-6],
+  ['street-centro-atlapa-costado','Atlapa · fachada sur',2211,-2132,39.11,-21.25,-9],
+  ['street-centro-atlapa-paso','Peaje · celosías',2242,-1862,12.2,-43.22,-21],
+  ['street-centro-atlapa-cabinas','Peaje · salida',2242,-1862,26.75,119.48,-9],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1372,7 +1388,7 @@ const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,lab
 const pavementEye=2.04
 function inspect(id,immediate=true) {
   closeDrive()
-  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista','C4-atlapa-puente','C4-atlapa-israel','C4-atlapa-bahia','C4-atlapa-entrada'].includes(id)||id.startsWith('street-')?12:80
+  controls.minDistance=['S3-steps','C1-ramp','C1-miramar-entry','C1-archivo','C1-cinta-monumento','C1-cintamirador','C1-cinta-gazebo','C1-cinta-puente-sur','C1-boulevard','C1-daniela','C1-paseotreinta','C1-balboa32','C1-casas32','C1-paseo32','C1-parqueobalboa','C1-crucebalboa','C1-espana','C1-gobernacion','C1-artes','C1-porras','C1-glorieta','C2-concordia-deck','C2-concordia-arch','C2-omar-pista','C4-atlapa-puente','C4-atlapa-israel','C4-atlapa-bahia','C4-atlapa-entrada','C2-atlapa-control'].includes(id)||id.startsWith('street-')?12:80
   const row = [...inspectionViews,...fieldViews].find(r=>r[0]===id) ?? creditCamera(id,models,project,elevation)
   if(!row) return select(0,true)
   const [,label,x,z,d,b,pitch]=row

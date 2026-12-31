@@ -571,3 +571,9 @@ distinct photos, then rerun the contributor map tests.
 - Pair an upper view in each direction with lower views from every through road. Check the solid barrier beneath the mesh, the water horizon, spacing of divider posts and the point where each fork opens. Leave advertising panels unlettered.
 - Fit the support rows to the actual crossing angle. Trace the edges of each road below and preserve room on both sides. Compare the cap, shafts and underside beams in a view looking across the crossing. A single row of aligned columns can look like a wall when viewed along its axis.
 - Test several lines of travel through each approach, including shoulders and joins. Use the same terrain cuts as the running application. Sample the actual three distance meshes for pitch changes, projecting rails, or a gap under a beam. [Atlapa](../../../../models/skyline/atlapa.md) includes the measurements and tests.
+
+### Calibrate a large hall and its approach
+
+- Match two camera positions and straighten panoramic views before judging a span. A curved edge in a panorama may be straight in both perspective views. Compare the exposed upper wall to repeated known-width bays. Preserve the tagged storeys and document any visual height estimate separately.
+- Check the actual web material in daylight. Material slot zero adds synthetic glazing to walls in district batches. Use a separate opaque slot on painted concrete, blank upper walls, fins and soffits. Verify a street and aerial view with the shader enabled.
+- Probe the exported polygons at the middle and both sides of each vehicle passage. Sample terrain separately for each island, and keep the gaps between separate roofs visible. In a second pass inspect the underside of the truss, continuous contact with the ground and the open approaches.
