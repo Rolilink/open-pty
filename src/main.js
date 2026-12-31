@@ -11,6 +11,7 @@ import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
+import {interchange} from './miguelito.js'
 import {streetTile} from './north_streets.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
 import {nativeSites,controller} from './native.js'
@@ -1452,6 +1453,18 @@ const fieldViews = [
   ['street-centro-alfaroparque','Caminos de Betania',-1235,-5853,49.31,29.17,-3],
   ['street-centro-arbolesbetania','Betania · arbolado',-138,-6426,35.05,-143.13,-3],
   ['street-centro-viapueblo','Pueblo Nuevo · estación',1311,-6323,44.97,32.28,-2],
+  ['S1-viasmiguelito','San Miguelito · vías',1559,-6718,371,38,46,42],
+  ['street-centro-viasmiguelito','Domingo Díaz · enlace',1556,-6719,30.53,-43.67,-5],
+  ['street-centro-viasmiguelito-detail','Domingo Díaz · parada',870,-6839,15.01,-126.87,-2],
+  ['street-centro-elevadomiguelito','Domingo Díaz · elevado',1723,-6712,88.4,80.22,-3],
+  ['street-centro-puentemiguelito','San Miguelito · pasarela',1196,-6764,25.19,-163.74,-7],
+  ['street-centro-paradamiguelito','Domingo Díaz · marquesina',2593,-6558,18.45,49.4,-2],
+  ['street-centro-machetazovia','El Machetazo · acceso',1500,-6519,30.67,11.31,-4],
+  ['street-centro-eluertevia','El Fuerte · frente',1431,-6590,31.09,14.93,-3],
+  ['street-centro-corredormulti','Multi-18 · pendiente',2177,-6703,66.47,-66.91,-4],
+  ['street-centro-barriomiguelito','Barrio de Victoriano Lorenzo',2188,-6136,26.42,-114.62,-2],
+  ['street-centro-puentepeatonalmiguelito','Domingo Díaz · cruce',1787,-6720,32.68,100.62,-5],
+  ['S1-vistapuentes','Domingo Díaz · confluencia',1680,-6718,256,-92,20,45],
   ['E1-matisse','P.H. Matisse',5189,-4367,440,7,10,125],
   ['street-centro-matisse','Matisse · alzado sur',5188,-4364,100.53,28.27,-40],
   ['street-centro-matisse-detail','Matisse · entrada',5190,-4346,50.16,-32.27,-11],
@@ -1568,7 +1581,7 @@ function updateTiles() {
     const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
     const hotel=key==='-1_-1'?resource('frontages/hilton.json'):null
     Promise.all([load(t.file),wood,districtTile(key,resource),hotel,streetTile(key,resource)]).then(([data,trees,centro,facade,streets])=>{
-      if(streets)data.streetDetails=streets
+      if(streets)data.streetDetails=interchange(streets,data.roads)
       if(facade)data.hotelFrontage=facade
       if(centro)data.centro=centro
       if(scrubbing || distance(t)>range+size*1.25) return

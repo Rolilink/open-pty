@@ -660,3 +660,9 @@ distinct photos, then rerun the contributor map tests.
 - Align the camera with the photographed approach. At a divided road, verify traffic direction before inferring a missing center line. Do not put a yellow separator on a one-way carriageway to match an adjacent street.
 - Check both ends of a crossing on sloped ground. A ramp should meet the running surface without a ledge. Inspect the pavement and painted lines at oblique angles and turn ninety degrees to check spacing under bridges.
 - Verify the seat projects beyond the shelter back. Use several crowns and scale them to the clear width along the verge. Preserve space through a driveway and across a junction. Keep surveyed fixtures separate from estimated planting.
+
+### Check an elevated crossing beyond the bridge tag
+
+- Follow the centerline onto both approach roads. An OpenStreetMap bridge tag often ends before the rise is complete. Measure changes in the rise relative to the neighboring ground. Match both mouths before judging the midspan.
+- In a separate oblique view, check the underside, piers, walking routes, and the height of connecting landings. Keep a bus shelter, a train station, a road deck and a pedestrian deck separate. Flag estimated gradients and never claim a surveyed clearance.
+- For the San Miguelito interchange, apply the local approach profiles in `src/miguelito.js` to the street layer. The raw source tags remain unchanged. Recheck the profile regression and inspect the shared nodes when changing the extract.

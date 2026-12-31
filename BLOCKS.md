@@ -387,3 +387,9 @@ Use the pinned extract with the project Python environment. Run `python scripts/
 Each key under `ways` is the original row index in the city tile. A road may consist of several rows. The last value identifies its OSM way. A mapped object in `items` ends in the source node ID and version. Two zeroes identify visual estimates. Keep placement off intersections, building footprints, water, existing paths and known driveways. Do not infer a painted crossing from a crossing node alone.
 
 Run `node --test scripts/north_streets.test.js`, inspect views at street level and from above, and update the evidence register, the zone page and credits. Changing the shared geometry code changes the digest of each affected group.
+
+## San Miguelito · Streets
+
+399 OpenStreetMap ways covering 41.0 km of streets and paths inside the selected area. The layer includes 22 crossing locations and 9 transit stops. Around Domingo Díaz, the road deck, station and walkways are independent. Two adjoining road segments carry the estimated slope of the Multi-18 crossing. At the bus stop, the pedestrian deck crosses the through lanes above the shelter approach. Heights of decks, road widths and sidewalk cross sections are estimates. The 993 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
+
+[Street cameras](zones/san-miguelito/S1/README.md) · [San Miguelito interchange](models/curbs/miguelito.json) · [6 photo references](evidence/curbs/miguelito.json) · [Credits](credits/changes/calles-miguelito.json)

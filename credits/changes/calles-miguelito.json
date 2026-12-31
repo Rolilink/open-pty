@@ -1,0 +1,30 @@
+{
+  "key": "calles-miguelito",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 22,
+  "summary": "Add 399 street and path records to San Miguelito. 22 crossings and 9 stops have source references.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Fit road and footway surfaces to grade. Add curb details and distinguish tagged objects from procedural estimates."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Self-review of six reference photos and street views. Extended the Multi-18 grade over two approaches and eased footbridge landings."
+    }
+  ],
+  "changes": {
+    "district/streets-miguelito": {
+      "before": null,
+      "after": "cc73b043a10e8aebf3fbb51658d156a0593605d149113956ee46557c2cf0da82"
+    }
+  }
+}

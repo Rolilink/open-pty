@@ -1670,3 +1670,9 @@ The [evidence index](evidence/studies/paseotorres.json) links 14 January 2024 Ma
 [Betania and the western approach](models/curbs/occidente.json) · [9 photo references](evidence/curbs/occidente.json) · [Pueblo Nuevo](models/curbs/pueblo.json) · [5 photo references](evidence/curbs/pueblo.json) · [Credits](credits/changes/calles-betania-pueblo.json)
 
 Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus terrain data credited above. 14 linked Mapillary views by gondola, kaart5, kaart_1, kaart_2, kaart_4, kaartcam, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each evidence file records the capture date, camera, version digest and observations. No photographs, logos or signage are shipped. Heights of decks, road widths and sidewalk cross sections are estimates. The 10,057 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
+
+## San Miguelito · Streets
+
+[San Miguelito interchange](models/curbs/miguelito.json) · [6 photo references](evidence/curbs/miguelito.json) · [Credits](credits/changes/calles-miguelito.json)
+
+Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Geofabrik Panama extract dated 26 December 2026. Grade uses the Copernicus terrain data credited above. 6 linked Mapillary views by kaart_1, kaart_2, kaart_4, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each evidence file records the capture date, camera, version digest and observations. No photographs, logos or signage are shipped. Heights of decks, road widths and sidewalk cross sections are estimates. The 993 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.

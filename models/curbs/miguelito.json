@@ -1,0 +1,39 @@
+{
+  "ref": "streets-miguelito",
+  "name": "San Miguelito interchange · Street network",
+  "x": 1559,
+  "z": -6718,
+  "zone": "S1",
+  "district": "Victoriano Lorenzo",
+  "note": "399 OSM ways. 22.3 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates.",
+  "tiles": [
+    "0_-4",
+    "1_-4"
+  ],
+  "roadViews": [
+    "S1-viasmiguelito",
+    "street-centro-viasmiguelito",
+    "street-centro-viasmiguelito-detail"
+  ],
+  "stats": {
+    "bus_shelter": 4,
+    "bus_stop": 5,
+    "crossing": 22,
+    "elevated": 20,
+    "grass": 71,
+    "lamp": 235,
+    "length": 41004,
+    "overpass": 9,
+    "paint": 4525,
+    "palm": 113,
+    "segments": 402,
+    "shade": 336,
+    "shrub": 126,
+    "supports": 33,
+    "traffic_signals": 2,
+    "tree": 17,
+    "verge": 112,
+    "walk": 22253,
+    "ways": 399
+  }
+}

@@ -16,6 +16,14 @@ Amelia Denis de Icaza, Victoriano Lorenzo, Mateo Iturralde.
 
 [Blender](../../../models/studies/victoriano-lorenzo.blend) · [GLB](../../../models/studies/victoriano-lorenzo.glb) · [30 Mapillary views](../../../evidence/blocks/victoriano-lorenzo.json) · [Credits](../../../credits/changes/victoriano-lorenzo.json)
 
+## San Miguelito · Streets
+
+399 OpenStreetMap ways covering 41.0 km of streets and paths inside the selected area. The layer includes 22 crossing locations and 9 transit stops.
+
+[San Miguelito](https://rolilink.github.io/open-pty/map/#S1-viasmiguelito) · [Domingo Díaz](https://rolilink.github.io/open-pty/map/#street-centro-viasmiguelito) · [Footbridge](https://rolilink.github.io/open-pty/map/#street-centro-puentemiguelito) · [Bus shelter](https://rolilink.github.io/open-pty/map/#street-centro-paradamiguelito) · [El Fuerte](https://rolilink.github.io/open-pty/map/#street-centro-eluertevia) · [Multi-18](https://rolilink.github.io/open-pty/map/#street-centro-corredormulti) · [Victoriano Lorenzo](https://rolilink.github.io/open-pty/map/#street-centro-barriomiguelito) · [Domingo Díaz](https://rolilink.github.io/open-pty/map/#S1-vistapuentes)
+
+[San Miguelito interchange](../../../models/curbs/miguelito.json) · [6 photo references](../../../evidence/curbs/miguelito.json) · [Credits](../../../credits/changes/calles-miguelito.json)
+
 ## One task to try
 
 Check the relationship between station levels at one transfer point.
