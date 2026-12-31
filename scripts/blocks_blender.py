@@ -6,6 +6,9 @@ from math import hypot
 from shapely import Polygon, LineString, constrained_delaunay_triangles, set_precision, union_all
 from shapely.ops import orient
 
+from block_landmarks import bridge, build_retail, campus
+from block_small import build_small, palette_for, OPEN
+from block_towers import build_tower
 from centro_blender import (Builder, OLD, make_poly, number, pieces, run, surfaces)
 
 
@@ -54,7 +57,7 @@ class Block(Builder):
         if not row["tags"].get("roof:colour"):
             self.palette[1] = (0xadb5b3, 0xcabca5, 0xc0c9c5, 0xb3bec0, 0xd1cec2)[seed % 5]
         self.palette.extend([(0xac7861, 0x85a8ab, 0xb0987b, 0x88a6a1)[seed % 4], 0x374f5b])
-        for k, slot in [("color", 0), ("accent", 5)]:
+        for k, slot in [("color", 0), ("accent", 5), ("glass", 3)]:
             if k in self.observed:
                 self.palette[slot] = int(self.observed[k][1:], 16)
 
@@ -273,6 +276,34 @@ class Block(Builder):
             tags = self.row["tags"] if key == self.ref else self.row["parts"][key]["tags"]
             floors = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
             polys = [p for path in caps for p in pieces(make_poly(path))]
+            style = self.observed.get("profile")
+            if style in ("tower", "mall"):
+                if key != self.ref or method != "outline" or len(polys) != 1 or base:
+                    raise ValueError((self.ref, "review part ownership"))
+                if style == "tower":
+                    build_tower(self, polys[0])
+                    self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                else:
+                    build_retail(self, polys[0], h, basis, floors)
+                continue
+            if key in ("w611279182", "w611280635", "w1286594654"):
+                assert len(polys)==1 and not base and method=="outline"
+                campus(self,polys[0],h)
+                self.groups.append([key,h,basis,base,floors,len(self.faces)])
+                continue
+            if key == "w1315963721":
+                base = bridge(self, polys[0], h)
+                self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
+            local = palette_for(self.row)
+            if (local and method == "outline" and key == self.ref and not base
+                    and not number(tags.get("min_height")) and not number(tags.get("building:min_level"))
+                    and (h <= 8 or self.kind in OPEN) and self.kind not in
+                    {"church", "mosque", "temple", "synagogue", "ruins", "bridge", "construction"}):
+                for poly in polys:
+                    build_small(self, poly, h, tags, local)
+                self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
             top = self.roof_profile(polys, tags.get("roof:shape"), h, method == "outline", tags)
             if key == self.ref and method == "outline":
                 low = number(tags.get("min_height")) or round(3.2*number(tags.get("building:min_level")), 2)
@@ -283,8 +314,7 @@ class Block(Builder):
                     for poly in polys:
                         self.roof(poly, base, 4, down=True)
                     walls = [[*e[:4], max(e[4], low), e[5]] for e in walls]
-            style = self.observed.get("profile")
-            if style and floors and floors >= 3:
+            if style in ("gallery","canopy","ribbon","balconies","shelves") and floors and floors >= 3:
                 if base or len(polys) != 1:
                     raise ValueError((self.ref, "check street frontage"))
                 self.continuous(polys[0], top, floors, style)
@@ -304,7 +334,7 @@ class Block(Builder):
                 return (1+aspect)*min(length, 34)**.65 / (7+distance)
 
             limit = 3 if self.observed or h > 20 else 2 if floors or h >= 10 else 1
-            if self.kind in ("bridge", "ruins", "construction", "church", "synagogue"):
+            if self.kind in ("bridge", "ruins", "construction", "church", "synagogue") and style != "hall":
                 limit = 0
             for wall in sorted(walls, key=score, reverse=True):
                 x, z, a, b, lo, hi = wall

@@ -1,10 +1,10 @@
 # Neighborhood blocks
 
-The [3D map](https://rolilink.github.io/open-pty/) loads these Blender meshes with the surrounding two-kilometre city tile. Pick a building to see the source of its height. Follow the contributor link to check its author, model, review stage and any matched photographs. Godot uses the same terrain, vertices and outlines.
+The [3D map](https://rolilink.github.io/open-pty/map/) loads these Blender meshes with the surrounding two-kilometre city tile. Pick a building to see the source of its height. Follow the contributor link to check its author, model, review stage and any matched photographs. Godot uses the same terrain, vertices and outlines.
 
 ## Calidonia and Bella Vista
 
-[Calidonia from above](https://rolilink.github.io/open-pty/#C1-alturas) · [Edificio Medallón](https://rolilink.github.io/open-pty/#street-centro-medallon) · [Bella Vista](https://rolilink.github.io/open-pty/#C2-trama) · [El Cangrejo](https://rolilink.github.io/open-pty/#street-centro-mariadelcarmen)
+[Calidonia from above](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Edificio Medallón](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Bella Vista](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen)
 
 | District | Already modeled, 3+ | New, 3+ | New context | Other prior models without levels | Unresolved | Below 3 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -37,9 +37,45 @@ Omit `--write` to stage the output under `.cache/blocks/`. With `--save`, each e
 
 * **Tagged** uses the maximum valid OSM level count across an outline and its contained parts. Each parent counts once, even when its sections have different rooflines. The height tag takes precedence on its own part. Otherwise one level is estimated at 3.2 m.
 * **Height** means at least 9 m from a height tag with no usable level count. **Observed** means a separate visual estimate with matched open photographs. Neither is counted as a tagged floor count.
-* **Context** preserves the existing OSM building-type estimate for selected building classes without levels or heights and at least 60 m² in plan. It changes the shape and façade treatment, without establishing a floor count. **Unresolved** covers other uncounted outlines. Missing levels may hide real high-rises.
+* **Context** keeps the existing OSM type estimate when both level count and measured height are missing. The initial western pass limited this treatment to selected classes of at least 60 m² and kept other uncounted outlines as **unresolved**. Subsequent full surveys include all sizes and keep unknown counts null. Missing levels may hide real high-rises.
+* **Low** covers one or two mapped levels. **HeightLow** covers explicit height tags below 9 m without a level count.
 * Boundaries use each valid polygon's interior representative point. The [older tower census](CENTRO.md), [corridor sample](STREETS.md) and this inventory have different scopes. Do not sum them.
 
 Terrain follows [the published local grade](TERRAIN.md), including transport cuts. Sample the footprint perimeter at one metre or closer. The datum uses the midpoint of the range, raised on steep sites to keep the uphill edge at most 1.3 m above it. Ordinary foundations reach at least 40 cm below the low sample. Explicit raised passages retain the tagged opening. The modeled ground, exposed downhill walls and water levels remain estimates.
 
 Geographic database and derived tiles © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The original generator is CC0. Photo terms apply separately to the originals. No source imagery is distributed here.
+
+## San Francisco
+
+[Paitilla skyline](https://rolilink.github.io/open-pty/map/#C2-torres-sur) · [Alamar entrance](https://rolilink.github.io/open-pty/map/#street-centro-alamar-detail) · [Pacific Center](https://rolilink.github.io/open-pty/map/#C2-pacific-center) · [Multiplaza](https://rolilink.github.io/open-pty/map/#street-centro-multiplaza) · [Boca la Caja](https://rolilink.github.io/open-pty/map/#C2-boca)
+
+**2,276 distinct outlines** in the district, including Paitilla, Punta Pacífica and Ocean Reef. The first pass retains 132 earlier assets and adds 2,144 Blender models to seven streaming tiles. Coverage measures the pinned building outlines only. Photographic accuracy, individual tower identification and public spaces need separate review.
+
+| Height basis for new assets | Outlines |
+| --- | ---: |
+| At least three mapped levels | 123 |
+| One or two mapped levels | 427 |
+| Height under 9 m, levels unavailable | 4 |
+| Visual estimate, levels unavailable | 24 |
+| Type estimate, levels unavailable | 1,566 |
+
+See the [ledger](models/blocks/francisco.json) for each outline, [evidence](evidence/blocks/francisco.json) for the matched camera positions and [source register](models/studies/francisco.sources.json) for the landmark library. Estimated profiles preserve unknown level counts. The two Dupont masses, upper portion of the red garage, and several partly screened tops need stronger side views. The low retail entrance at Bal Harbour and the Pacific Center dome are interpretations. The latter follows a separately selectable OSM roof part. The pedestrian link w1315963721 has an illustrative 4.5 m opening, unsuitable for navigation.
+
+The [Blender library](models/studies/francisco.blend) and [self-contained GLB](models/studies/francisco.glb) contain the same 19 selected tower profiles and seven shopping complex outlines as the web tiles. These include six centers and a separate annex. Import one copy only. Inspect those meshes independently while the [street scene](https://rolilink.github.io/open-pty/map/#C2-francisco-oeste) supplies their surroundings. Their shapes are early studies. Preserve their individual profiles during later work.
+
+For ordinary buildings, compare the Boca la Caja houses and Vía Porras shopfronts in the evidence file. The former mix narrow attached frontages, sheet roofs and colored walls. The latter include shop shade, darker canopies and warm pitched roofs. The generator varies those forms within the original footprint. Only the referenced blocks were sampled. Other streets need their own samples before assigning a local identity.
+
+### Rebuild the district and library
+
+Run from the repository root with the documented inventory and Blender environments. Use the same pinned PBF as the western study.
+
+```sh
+.cache/venv/bin/python -B scripts/blocks_inventory.py francisco --pbf .cache/panama-latest.osm.pbf
+node scripts/centro_grade.mjs --blocks francisco
+.venv-blender/bin/python -B scripts/blocks_blender.py francisco --write --save
+.venv-blender/bin/python -B models/studies/francisco.py
+node scripts/check_sources.mjs
+node --test scripts/blocks.test.js
+```
+
+The generator reopens each tile, compares vertices and faces, then builds the library from those same objects. Keep the two named deliverables and source records. Leave intermediate tile scenes and private photographic copies outside Git.

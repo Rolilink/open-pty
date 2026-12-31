@@ -30,9 +30,11 @@ test('every quick block layer belongs to one mapped area and one streaming tile'
       assert(!seen.has(id),id)
       seen.add(id)
       assert(!s.model&&s.version>0&&keys.includes(s.tile),id)
-      assert(['tagged','height','context','observed'].includes(s.category))
+      assert(['tagged','height','context','observed','low','heightLow'].includes(s.category))
       assert.equal(s.category==='tagged',s.levels>=3,id)
       if(s.category==='height')assert(s.peak>=9&&s.basis==='height')
+      if(s.category==='heightLow')assert(s.basis==='height'&&s.peak<9)
+      if(s.category==='low')assert([1,2].includes(s.levels))
       if(s.category==='context')assert(s.levels===null&&s.basis==='type')
       if(s.category==='observed')assert.equal(s.basis,'visual estimate')
       const row=counts[s.district]??={}
@@ -45,7 +47,7 @@ test('every quick block layer belongs to one mapped area and one streaming tile'
       }
     }
     for(const [district,actual] of Object.entries(counts))
-      for(const field of ['tagged','context','height','observed'])
+      for(const field of ['tagged','context','height','observed','low','heightLow'])
         assert.equal(actual[field],book.counts[district][field],district+' '+field)
     for(const ref of Object.keys(evidence.sites))assert(book.sites[ref]?.observed,ref)
     for(const p of evidence.photos){
@@ -113,4 +115,50 @@ test('a block layer cannot mask a second copy on a shared tile',async()=>{
   const key=Object.keys(read('models/centro.json').tiles).find(k=>batches.centro.includes(k))
   assert(key)
   await assert.rejects(districtTile(key,()=>({w1:{}})),/Two district meshes for w1/)
+})
+
+test('San Francisco includes small and uncounted footprints, with one owner per tower and mall',()=>{
+  const area='francisco'
+  const {sites,counts}=read('models/blocks/'+area+'.json')
+  const rows=Object.values(sites)
+  const total=counts['San Francisco']
+  assert.equal(rows.length,2144)
+  assert.equal(total.priorOther+total.priorTagged+rows.length,2276)
+  assert.equal(rows.filter(r=>r.levels>0&&r.levels<=2).length,427)
+  assert.equal(rows.filter(r=>r.category==='observed'&&r.levels==null&&r.basis==='visual estimate').length,24)
+  const meshes=Object.assign({},...batches[area].map(k=>read('public/blocks/'+area+'/'+k+'.json')))
+  const homes=Object.keys(sites).filter(k=>sites[k].kind==='house').map(k=>meshes[k])
+  assert(new Set(homes.map(b=>[b.palette[1],b.palette[5],b.palette[7]].join('/'))).size>65)
+  const named=Object.keys(sites).filter(k=>['tower','mall'].includes(sites[k].observed?.profile))
+  assert.equal(named.filter(k=>sites[k].observed.profile==='tower').length,19)
+  assert.equal(named.filter(k=>sites[k].observed.profile==='mall').length,7)
+  for(const k of named){
+    const mesh=meshes[k]
+    assert(mesh.faces.length>90&&mesh.faces.some(f=>f[0]===4),k)
+    assert.equal(mesh.groups.at(-1).at(-1),mesh.faces.length)
+  }
+  assert.equal(sites.w146818755.levels,4)
+  assert.equal(sites.w146818755.peak,12.8)
+  const mall=meshes.w1313851590
+  assert.equal(mall.groups[1][0],'w1553065144')
+  assert(mall.groups[1][3]>0&&mall.groups[1][1]>mall.groups[0][1])
+  const glass=new Set(mall.faces.slice(mall.groups[0].at(-1)).flatMap(f=>f.slice(1).map(j=>mall.vertices[j][2])))
+  assert(glass.size>=8,'The mapped glass dome needs a curved profile')
+  const link=meshes.w1315963721
+  assert.equal(Math.min(...link.vertices.map(v=>v[2])),450,'Footbridge must clear the street')
+  assert.equal(link.groups[0][3],4.5)
+  const exportFile=readFileSync('models/studies/'+area+'.glb')
+  assert.equal(exportFile.toString('utf8',0,4),'glTF')
+  assert.equal(exportFile.readUInt32LE(8),exportFile.length)
+  const info=JSON.parse(exportFile.toString('utf8',20,20+exportFile.readUInt32LE(12)))
+  assert.deepEqual(info.nodes.filter(n=>n.mesh!=null).map(n=>n.extras.osm).sort(),named.sort())
+  assert(info.buffers.every(b=>!b.uri)&&!info.images)
+  const sources=read('models/studies/'+area+'.sources.json')
+  for(const ref of named){
+    assert(sources.some(s=>s.url.endsWith('/'+ref.slice(1)+'/history/'+sites[ref].version)),ref)
+    assert(sources.some(s=>s.appliesTo?.includes(ref)&&s.verified),ref)
+  }
+  for(const k of ['w385055672','w342631478','w385055668','w146820919','w146820920']){
+    assert(new Set(meshes[k].vertices.map(p=>p[2])).size>32,k+' lost the stack of projecting ledges')
+  }
 })

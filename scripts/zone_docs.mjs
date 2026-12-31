@@ -45,6 +45,10 @@ for(const z of zones){
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      ...(id==='C2'?[
+        '## San Francisco district study','',
+        '[Paitilla from above]('+view('C2-torres-sur')+') · [Torre Alamar at street level]('+view('street-centro-alamar-detail')+') · [Pacific Center]('+view('C2-pacific-center')+') · [Multiplaza screen]('+view('street-centro-multiplaza')+') · [Boca la Caja]('+view('C2-boca')+') · [Model library and sources](../../../BLOCKS.md#san-francisco)',''
+      ]:[]),
       ...(id==='C1'?[
         '## Calidonia blocks','',
         '[Aerial view]('+view('C1-alturas')+') · [Medallón gallery]('+view('street-centro-medallon')+') · [Green corner]('+view('street-centro-calidonia-color')+') · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)',''

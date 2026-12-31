@@ -1,0 +1,1713 @@
+{
+  "context": "The matched views describe these street fronts only. Finishes, depths, rear walls and grade are estimates. No photographic pixels are distributed.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w385055672": {
+      "view": [
+        558.62,
+        -293.79
+      ],
+      "profile": "tower",
+      "estimate": 52,
+      "color": "#e7d6b9",
+      "accent": "#eee2c8",
+      "glass": "#465b62",
+      "reason": "Saboga shares the diagonal run. Raised base and narrow pale ledges. The height assumes about fourteen repeats above the entrance."
+    },
+    "w342631478": {
+      "view": [
+        569.4,
+        -314.25
+      ],
+      "profile": "tower",
+      "estimate": 55,
+      "color": "#e9d8bf",
+      "accent": "#f7e9d1",
+      "glass": "#455967",
+      "reason": "El Emperador meets Saboga at the base. Deeper shaded bays and a slightly different top return. The repeat count is approximate."
+    },
+    "w342631482": {
+      "view": [
+        581.43,
+        -341.58
+      ],
+      "profile": "tower",
+      "estimate": 92,
+      "color": "#eee8dd",
+      "accent": "#b8c3c3",
+      "glass": "#5a7886",
+      "reason": "Pacific Shore has asymmetric light slab edges and a grey stack. Setbacks are inferred. Separate the car park across the street."
+    },
+    "w342631479": {
+      "view": [
+        581.85,
+        -382.2
+      ],
+      "profile": "tower",
+      "estimate": 80,
+      "color": "#d8ddd8",
+      "accent": "#c9cbbf",
+      "glass": "#3d687c",
+      "reason": "Narrow glazed run north of Pacific Shore. The tall screened base and shaft are sketched from oblique views. The crown is uncertain."
+    },
+    "w342631443": {
+      "view": [
+        579.2,
+        -376.59
+      ],
+      "profile": "tower",
+      "estimate": 37,
+      "color": "#ebe1d2",
+      "accent": "#c5c8bd",
+      "glass": "#566f77",
+      "reason": "The pale block has projecting slabs over a raised, dark entry. About ten tiers appear above. The back is hidden."
+    },
+    "w342631445": {
+      "view": [
+        619.3,
+        -332.43
+      ],
+      "profile": "tower",
+      "estimate": 92,
+      "color": "#e8e1d5",
+      "accent": "#985d50",
+      "glass": "#496976",
+      "reason": "The parking screen is red on the street side. A rounded stack appears further back. Attribution of this upper volume to the same polygon is tentative."
+    },
+    "w342631472": {
+      "view": [
+        477.41,
+        -407.56
+      ],
+      "profile": "tower",
+      "estimate": 40,
+      "color": "#ddd5c7",
+      "accent": "#c1836b",
+      "glass": "#536876",
+      "reason": "Shaded balcony edges south of the road. Foliage obscures the upper stack so this is a conservative silhouette estimate."
+    },
+    "w385055670": {
+      "view": [
+        539.81,
+        -399.72
+      ],
+      "profile": "tower",
+      "estimate": 73,
+      "color": "#e9e2d6",
+      "accent": "#7ab4b9",
+      "glass": "#3e858f",
+      "reason": "Aventura has a turquoise curved lower frontage and pale sides. The partly obscured upper mass is estimated."
+    },
+    "w385055673": {
+      "view": [
+        477.41,
+        -407.56
+      ],
+      "profile": "tower",
+      "estimate": 110,
+      "color": "#edebdf",
+      "accent": "#c4d8d9",
+      "glass": "#3e728a",
+      "reason": "Platinum has blue reflective vertical bays above a curved glazed arrival, pale fins and a setback high up. The number of tiers is uncertain."
+    },
+    "w919226006": {
+      "view": [
+        576,
+        -407.33
+      ],
+      "profile": "tower",
+      "estimate": 96,
+      "color": "#f2eee5",
+      "accent": "#78babc",
+      "glass": "#558492",
+      "reason": "Light blade and narrow turquoise bays over a raised podium. Oblique street sightlines only. No measured height."
+    },
+    "w919349661": {
+      "view": [
+        792.99,
+        -848.03
+      ],
+      "profile": "tower",
+      "estimate": 76,
+      "color": "#d9e6e2",
+      "accent": "#83b5bc",
+      "glass": "#437683",
+      "reason": "One of two narrow blue-green towers with light edges. The pair is visible together. Names are assigned by the OSM outlines."
+    },
+    "w919349662": {
+      "view": [
+        801.44,
+        -701.98
+      ],
+      "profile": "tower",
+      "estimate": 78,
+      "color": "#e3ebe5",
+      "accent": "#7ba5ac",
+      "glass": "#477884",
+      "reason": "Parallel pale-edged glazed tower on the east outline of the pair. The relative height and roof offset are approximate."
+    },
+    "w342631498": {
+      "view": [
+        762.38,
+        -521
+      ],
+      "profile": "tower",
+      "estimate": 66,
+      "color": "#f2ebdd",
+      "accent": "#d8d2c4",
+      "glass": "#536775",
+      "reason": "Lalique has faceted continuous balcony fronts above the entrance. About nineteen bands inform the estimate. Exclude the taller blue backdrop."
+    },
+    "w385055668": {
+      "view": [
+        790.02,
+        -649.18
+      ],
+      "profile": "tower",
+      "estimate": 42,
+      "color": "#f6f1e9",
+      "accent": "#c1cac5",
+      "glass": "#344e5c",
+      "reason": "Torre Alamar has a covered raised entrance and strong pale horizontal bands around dark openings. Step the top back from the street."
+    },
+    "w919348114": {
+      "view": [
+        802.89,
+        -696.31
+      ],
+      "profile": "tower",
+      "estimate": 68,
+      "color": "#e3d2b6",
+      "accent": "#c2a382",
+      "glass": "#617077",
+      "reason": "Torre del Parque sits across the road. Broad tan garage and rounded light shaft. The estimate allows about sixteen rhythms over the parking."
+    },
+    "w385055669": {
+      "view": [
+        807.3,
+        -658.77
+      ],
+      "profile": "tower",
+      "estimate": 40,
+      "color": "#dfb471",
+      "accent": "#c79760",
+      "glass": "#586e77",
+      "reason": "Warmer apartment building immediately north of Alamar. The upper edge is hard to read through trees. Mass only."
+    },
+    "w919300971": {
+      "view": [
+        734.33,
+        -766.98
+      ],
+      "profile": "tower",
+      "estimate": 45,
+      "color": "#eee3d0",
+      "accent": "#c7b7a3",
+      "glass": "#4a6771",
+      "reason": "Light angular bays in the row east of Brisamarina. The roof is obscured. Preserve the slant of this individual outline."
+    },
+    "w146820919": {
+      "view": [
+        1400.81,
+        -1223.62
+      ],
+      "profile": "tower",
+      "estimate": 126,
+      "color": "#deded4",
+      "accent": "#bdcabb",
+      "glass": "#407788",
+      "reason": "East mass in the pair seen across the corridor. A pale top and glazed center rise well above a common podium line. Height is an approximation."
+    },
+    "w146820920": {
+      "view": [
+        1400.81,
+        -1223.62
+      ],
+      "profile": "tower",
+      "estimate": 129,
+      "color": "#ebe8da",
+      "accent": "#a0bec5",
+      "glass": "#45818b",
+      "reason": "Dupont on the west outline of the pair. Staggered upper returns over a deep podium. The heights are provisional and the two shafts remain separate."
+    },
+    "w146818755": {
+      "view": [
+        850.21,
+        -1755.57
+      ],
+      "profile": "mall",
+      "color": "#eee7da",
+      "accent": "#976e55",
+      "glass": "#384e57",
+      "reason": "Multiplaza has a long light outer wall, vertical screens and a recessed darker strip along the lower façade. Four mapped levels control total height."
+    },
+    "w1377224638": {
+      "view": [
+        1184.07,
+        -1720.83
+      ],
+      "profile": "mall",
+      "color": "#dcdad4",
+      "accent": "#986348",
+      "glass": "#587178",
+      "reason": "Commercial annex in the Multiplaza complex. Only the approach and overall color family are supported. Retain the type height and separate parcel."
+    },
+    "w386397769": {
+      "view": [
+        411.13,
+        -2629.46
+      ],
+      "profile": "mall",
+      "estimate": 8,
+      "color": "#e5e6df",
+      "accent": "#424d53",
+      "glass": "#42606a",
+      "reason": "City Plaza has a dark deep fascia, open forecourt and glazing under a long projecting cover. Estimate is for the low commercial wings only."
+    },
+    "w386541519": {
+      "view": [
+        1529.02,
+        -1939.9
+      ],
+      "profile": "mall",
+      "estimate": 10,
+      "color": "#d8d7d1",
+      "accent": "#a64440",
+      "glass": "#4b636a",
+      "reason": "Multimall has a narrow signed shop edge, dark glass and light upper cladding facing the busy road. Roof height is uncertain."
+    },
+    "w497988757": {
+      "view": [
+        709.44,
+        -1519.24
+      ],
+      "profile": "mall",
+      "estimate": 13,
+      "color": "#eeeae0",
+      "accent": "#99a5a2",
+      "glass": "#486f7c",
+      "reason": "Street Mall has a pale screen along the approach and a long L-shaped return with deep shade. Height and upper course count are schematic."
+    },
+    "w660474471": {
+      "view": [
+        566.02,
+        -749.71
+      ],
+      "profile": "mall",
+      "estimate": 8,
+      "color": "#f3e6cd",
+      "accent": "#a87a58",
+      "glass": "#4a706c",
+      "reason": "Bal Harbour wraps around open bays. Light fascia and a thin arched vehicle cover at the entrance. The three mapped fingers stay separate."
+    },
+    "w1313851590": {
+      "view": [
+        920.19,
+        -849.54
+      ],
+      "profile": "mall",
+      "estimate": 34,
+      "color": "#efece4",
+      "accent": "#c5d1cc",
+      "glass": "#578894",
+      "reason": "Pacific Center combines a pale curved lower edge, deep vertical glazing and fins. The glass dome uses the mapped roof part. Total height and curvature are illustrative. Adjacent towers remain separate."
+    },
+    "w1472497029": {
+      "view": [
+        1521.21,
+        -1462.51
+      ],
+      "color": "#90bfbb",
+      "accent": "#d9be6a",
+      "glass": "#436574",
+      "reason": "Boca la Caja street sample. Only the narrow attached frontages and roof family are used. No individual color match is claimed."
+    },
+    "w1290496775": {
+      "view": [
+        1622.2,
+        -1692.38
+      ],
+      "color": "#e9ddc6",
+      "accent": "#ab735a",
+      "glass": "#557076",
+      "reason": "Boca la Caja second sample. Light walls and shaded entrances beneath tree cover. Keep the mapped storey count."
+    },
+    "w386399230": {
+      "view": [
+        1722.21,
+        -2974.2
+      ],
+      "color": "#e3caad",
+      "accent": "#b16e54",
+      "glass": "#44646c",
+      "reason": "Vía Porras sample for the retail edge. Shade, low awnings and warm roof tones in the block. Not an identification of a business."
+    },
+    "w1288725682": {
+      "view": [
+        469.94,
+        -3267.42
+      ],
+      "reason": "The McGrath hall has a blue-gray vertical panel and narrow recessed windows. Keep the lower wing on its own mapped part.",
+      "color": "#e5e1d9",
+      "accent": "#7290a4",
+      "glass": "#465762",
+      "profile": "hall"
+    },
+    "w611279182": {
+      "view": [
+        495.7,
+        -3299.78
+      ],
+      "reason": "The diocesan office has a light wall, ochre uprights and horizontal window runs behind them. Color, corner rounding and window spacing are illustrated.",
+      "color": "#ece4d2",
+      "accent": "#c9a661",
+      "glass": "#6c8285",
+      "profile": "office"
+    }
+  },
+  "photos": [
+    {
+      "captureId": "805580957841314",
+      "url": "https://www.mapillary.com/app/?pKey=805580957841314",
+      "title": "Mapillary 805580957841314",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553237000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ace1dd7f267b357787ea0876a4b22204f04682eb0796bde030e6c0da40371ced",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 805580957841314 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        558.62,
+        -293.79,
+        25.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055672",
+        "w342631478",
+        "w342631445"
+      ],
+      "observations": "Diagonal street. Tight paired apartment bases, stacked ledges and an adjoining tall garage edge."
+    },
+    {
+      "captureId": "429703806624000",
+      "url": "https://www.mapillary.com/app/?pKey=429703806624000",
+      "title": "Mapillary 429703806624000",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553240000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a1f900c9841a64e345114ba858c3527291e94d4eb2d600da1990f1cab98d5aca",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 429703806624000 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        569.4,
+        -314.25,
+        23.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055672",
+        "w342631478"
+      ],
+      "observations": "A second oblique separates the pale piers and recesses of the neighboring stacks."
+    },
+    {
+      "captureId": "417091741146828",
+      "url": "https://www.mapillary.com/app/?pKey=417091741146828",
+      "title": "Mapillary 417091741146828",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553242000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c5ece2bef1b5eaa101a91ab875417492c78d8b26afe330a3fc2553e287d75ea7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 417091741146828 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        575.28,
+        -327.47,
+        23.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055672",
+        "w342631478",
+        "w342631482",
+        "w342631479",
+        "w342631445"
+      ],
+      "observations": "The reverse angle resolves the stagger of the stacks across the narrow street and the garage corner."
+    },
+    {
+      "captureId": "346234635162197",
+      "url": "https://www.mapillary.com/app/?pKey=346234635162197",
+      "title": "Mapillary 346234635162197",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535244000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "cc404707449c2efa6559c859eab031d5a233959be8cf6b5abf8a6a47a93ef4b3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 346234635162197 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        581.43,
+        -341.58,
+        354.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631482",
+        "w342631479",
+        "w342631445"
+      ],
+      "observations": "Bright ledges on one side, darker shaft behind and a squared garage on the other."
+    },
+    {
+      "captureId": "1501881084759788",
+      "url": "https://www.mapillary.com/app/?pKey=1501881084759788",
+      "title": "Mapillary 1501881084759788",
+      "creator": "Factoz",
+      "profile": "https://www.mapillary.com/app/user/Factoz",
+      "capturedAt": 1781453379098,
+      "date": "2026-06-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "c24bfccb640a62bc9986bb53847eaf0ff15caccfc1dcb55939254f8023d77cbe",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1501881084759788 by Factoz, CC BY-SA 4.0",
+      "camera": [
+        564.12,
+        -292.23,
+        32.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631482"
+      ],
+      "observations": "The approach shows the pale corner bands on the eastern edge."
+    },
+    {
+      "captureId": "817508549821273",
+      "url": "https://www.mapillary.com/app/?pKey=817508549821273",
+      "title": "Mapillary 817508549821273",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553253000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7cc839eea9bff9ab91605f8b5d331585e6f939f8c1b74e94f3c1439e070e8209",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 817508549821273 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        581.85,
+        -382.2,
+        33.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631479",
+        "w342631443",
+        "w919226006"
+      ],
+      "observations": "Podium heights and the narrow glazed shaft read separately from the short foreground block."
+    },
+    {
+      "captureId": "833881442040334",
+      "url": "https://www.mapillary.com/app/?pKey=833881442040334",
+      "title": "Mapillary 833881442040334",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704534954000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "03e95423d09709037b29be536f85e6b46bbb674bc72f257066b7d3b3afd4ed9c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 833881442040334 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        602.74,
+        -403.12,
+        72.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631479",
+        "w919226006"
+      ],
+      "observations": "Cross-street sightline helps distinguish the tall masses on each side of the junction."
+    },
+    {
+      "captureId": "824397106287164",
+      "url": "https://www.mapillary.com/app/?pKey=824397106287164",
+      "title": "Mapillary 824397106287164",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535250000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "8450bb0d414f8e32548a80e700e3c566ee49d6268b1277fe5bfbf3fc08883071",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 824397106287164 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        579.2,
+        -376.59,
+        25.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631443"
+      ],
+      "observations": "Low angle at the corner shows light projecting ledges above a dark ground floor."
+    },
+    {
+      "captureId": "1153924155052185",
+      "url": "https://www.mapillary.com/app/?pKey=1153924155052185",
+      "title": "Mapillary 1153924155052185",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447593526000,
+      "date": "2015-11-15",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b723e7bd91854f2575823837f2a77241df0a4f5a2c8580d7640da4ee2b66170e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1153924155052185 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        619.3,
+        -332.43,
+        310.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631445"
+      ],
+      "observations": "Return view shows the red parking grid, open entry and stack behind. Extent of the upper mass is uncertain."
+    },
+    {
+      "captureId": "3823392771278242",
+      "url": "https://www.mapillary.com/app/?pKey=3823392771278242",
+      "title": "Mapillary 3823392771278242",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553291000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "9f63413f8a31832a3cb499c560fd2fe0a18bfb6dd5b0184d10aed14c2145cc02",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3823392771278242 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        477.41,
+        -407.56,
+        273.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631472",
+        "w385055673"
+      ],
+      "observations": "Lower balconies in the foliage across from a tall reflective vertically divided shaft."
+    },
+    {
+      "captureId": "801345118636325",
+      "url": "https://www.mapillary.com/app/?pKey=801345118636325",
+      "title": "Mapillary 801345118636325",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535280000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "56c71109a8266cd2dd457376b85602a9aad9209ee77a74b5653012162fcfc591",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 801345118636325 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        539.81,
+        -399.72,
+        268.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055670",
+        "w385055673"
+      ],
+      "observations": "Views of the two arrivals separate curved turquoise lower glazing from the pale upright bays."
+    },
+    {
+      "captureId": "1331337864242838",
+      "url": "https://www.mapillary.com/app/?pKey=1331337864242838",
+      "title": "Mapillary 1331337864242838",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578472200,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "73f1b651d392922cf4d6197897c310f7ee4c7e2b048d7d41278ad664358e9a56",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1331337864242838 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        587.66,
+        -401.26,
+        288
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055670"
+      ],
+      "observations": "At the road bend the projecting entrance contrasts with a bowed glass surface."
+    },
+    {
+      "captureId": "918286730305535",
+      "url": "https://www.mapillary.com/app/?pKey=918286730305535",
+      "title": "Mapillary 918286730305535",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578473000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "05a7c099d030885ab4c45810b4e6822c733afc6bcc810f21928522c126f119ea",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 918286730305535 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        586.12,
+        -401.92,
+        289
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055670"
+      ],
+      "observations": "Second approach shows pale sides. Trees hide much of the upper construction."
+    },
+    {
+      "captureId": "977177477401855",
+      "url": "https://www.mapillary.com/app/?pKey=977177477401855",
+      "title": "Mapillary 977177477401855",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553274000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6288287d93c18c1c52346d3ae698ff8c58503d8b91b0bf099529536c8c776700",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 977177477401855 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        576,
+        -407.33,
+        248.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919226006"
+      ],
+      "observations": "The junction separates the light block with slim turquoise windows from the curved corner to its west."
+    },
+    {
+      "captureId": "405936441819272",
+      "url": "https://www.mapillary.com/app/?pKey=405936441819272",
+      "title": "Mapillary 405936441819272",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578208000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3208e1e40f1c67d7622303e0f892afbec765bbc316163a7c80ad4c0fcecfa755",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 405936441819272 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        797.48,
+        -733.51,
+        321.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919349661",
+        "w919349662"
+      ],
+      "observations": "Slender light edges outline two adjacent dark glazed stacks from the shopping approach."
+    },
+    {
+      "captureId": "1425297908411322",
+      "url": "https://www.mapillary.com/app/?pKey=1425297908411322",
+      "title": "Mapillary 1425297908411322",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578199800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b3f13fc14f6d66dfb0bee7e46b7abcb474a926a8c1c6bda7f1c4b685c63f8857",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1425297908411322 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        801.44,
+        -701.98,
+        358
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919349661",
+        "w919349662"
+      ],
+      "observations": "Northward sightline pairs the two masses. Podium division is uncertain."
+    },
+    {
+      "captureId": "1155628382178967",
+      "url": "https://www.mapillary.com/app/?pKey=1155628382178967",
+      "title": "Mapillary 1155628382178967",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704551255000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "53bd8b14fd96a6cbccb0bb324b0156cecf92fd2e1d30b427946cbdcd19877c70",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1155628382178967 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        792.99,
+        -848.03,
+        91.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919349661",
+        "w919349662"
+      ],
+      "observations": "From the opposite end, the narrow gap between the two mapped towers matters."
+    },
+    {
+      "captureId": "1380427025947382",
+      "url": "https://www.mapillary.com/app/?pKey=1380427025947382",
+      "title": "Mapillary 1380427025947382",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578197000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "6f96f20361e0fe9f58bb1d3b262f0128fdba7cf40ac927624d02df23ccff9d83",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1380427025947382 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        802.76,
+        -677.65,
+        1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919349661",
+        "w919349662"
+      ],
+      "observations": "The wider street approach distinguishes the two uprights behind lower neighbors."
+    },
+    {
+      "captureId": "241308119030157",
+      "url": "https://www.mapillary.com/app/?pKey=241308119030157",
+      "title": "Mapillary 241308119030157",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704552975000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7af5891b6522930125782cc2cfc36caac187e3d4dde8ea784bf7068262a02698",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 241308119030157 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        762.38,
+        -521,
+        29.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631498"
+      ],
+      "observations": "Lalique entrance and angled balcony fronts wrap the corner."
+    },
+    {
+      "captureId": "237237846022443",
+      "url": "https://www.mapillary.com/app/?pKey=237237846022443",
+      "title": "Mapillary 237237846022443",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578165000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "8e998e9b62884a8db0b4ffa8e4bcfc28f635e4b1e495f82472a0a632b0e1502b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 237237846022443 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        676.63,
+        -448.27,
+        56
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w342631498"
+      ],
+      "observations": "Across the bend, a taller blue building is behind the light banded frontage."
+    },
+    {
+      "captureId": "389347884116969",
+      "url": "https://www.mapillary.com/app/?pKey=389347884116969",
+      "title": "Mapillary 389347884116969",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535104000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4932254c933960b0cbc1a32bbf79c5ff29c696ed7a5b5af9136953b78bf9353b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 389347884116969 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        790.02,
+        -649.18,
+        185
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055668",
+        "w919348114",
+        "w385055669"
+      ],
+      "observations": "Alamar sign and raised entrance on one side. Broad tan parking volume opposite, warmer apartment behind."
+    },
+    {
+      "captureId": "287724443024161",
+      "url": "https://www.mapillary.com/app/?pKey=287724443024161",
+      "title": "Mapillary 287724443024161",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447593283000,
+      "date": "2015-11-15",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "4035b4fb6a4e657704b5c547b2937b2bec1ca1552c9ca196b1e2d2a21f895ea7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 287724443024161 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        807.3,
+        -658.77,
+        252.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055668",
+        "w385055669"
+      ],
+      "observations": "Façade return and second warm-colored block on the same side."
+    },
+    {
+      "captureId": "227042580401201",
+      "url": "https://www.mapillary.com/app/?pKey=227042580401201",
+      "title": "Mapillary 227042580401201",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704553107000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4e0847bed5a3be86cc4dd616b033a41ed1446d05672ca9fe1b6451b77e19870e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 227042580401201 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        788.33,
+        -629.95,
+        188.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385055668",
+        "w919348114"
+      ],
+      "observations": "Further along, horizontal Alamar bands stand apart from the rounder tower across the road."
+    },
+    {
+      "captureId": "491185436659487",
+      "url": "https://www.mapillary.com/app/?pKey=491185436659487",
+      "title": "Mapillary 491185436659487",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704534998000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c993d3e3440a52a24d2c0337b38addd927ef13df4f5c01c3cb99600e5d80bbeb",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 491185436659487 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        802.89,
+        -696.31,
+        354.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919348114",
+        "w385055669"
+      ],
+      "observations": "Tan plinth and rounded profile on the east. Keep the warm low stack on the other side distinct."
+    },
+    {
+      "captureId": "405302309151042",
+      "url": "https://www.mapillary.com/app/?pKey=405302309151042",
+      "title": "Mapillary 405302309151042",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704553089000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "feb428343f28c4e477b435451edbef5da439214dc9c733b39b8b891a6f8885dc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 405302309151042 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        734.33,
+        -766.98,
+        93.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919300971"
+      ],
+      "observations": "Cream bay fronts seen from the commercial approach east of Brisamarina."
+    },
+    {
+      "captureId": "1104543173910951",
+      "url": "https://www.mapillary.com/app/?pKey=1104543173910951",
+      "title": "Mapillary 1104543173910951",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578223000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "012fdbf7c52165e48cc31cdd5980581b1a0a6e909f43c21fe57004222bd0605a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1104543173910951 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        749.97,
+        -765.8,
+        278
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w919300971",
+        "w660474471"
+      ],
+      "observations": "Reverse angle distinguishes the apartments from the setback commercial frontage along the same street."
+    },
+    {
+      "captureId": "374273731996690",
+      "url": "https://www.mapillary.com/app/?pKey=374273731996690",
+      "title": "Mapillary 374273731996690",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704473283000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "013c288e27192306449c27e1db58a2001b720c2d65470abe557b44e2d93f9e48",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 374273731996690 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1400.81,
+        -1223.62,
+        235.3
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146820919",
+        "w146820920"
+      ],
+      "observations": "The near corridor side separates two broad upright masses on a common-looking platform."
+    },
+    {
+      "captureId": "4344185335626443",
+      "url": "https://www.mapillary.com/app/?pKey=4344185335626443",
+      "title": "Mapillary 4344185335626443",
+      "creator": "jaakkoh",
+      "profile": "https://www.mapillary.com/app/user/jaakkoh",
+      "capturedAt": 1441983368520,
+      "date": "2015-09-11",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "7a638dcd139a630616fbc8ecded92c5c2a75dd39749c2a493840589e91936c6c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 4344185335626443 by jaakkoh, CC BY-SA 4.0",
+      "camera": [
+        1720.16,
+        -1444.43,
+        180.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146820919",
+        "w146820920"
+      ],
+      "observations": "Distant silhouette supports the relative size against the waterfront group. Exact tier counts are unresolved."
+    },
+    {
+      "captureId": "2108409019558410",
+      "url": "https://www.mapillary.com/app/?pKey=2108409019558410",
+      "title": "Mapillary 2108409019558410",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704533238000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d6010888d39926f195e9b4e06bc6ae303a493dd58ae980dd61dd148276fd8202",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2108409019558410 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        865.79,
+        -1692.54,
+        348.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146818755"
+      ],
+      "observations": "The shopping center occupies much of the view across the central reservation. Tall white buildings are separate."
+    },
+    {
+      "captureId": "967262794890718",
+      "url": "https://www.mapillary.com/app/?pKey=967262794890718",
+      "title": "Mapillary 967262794890718",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535498000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5ef29a9b567745f4ba09c8709b409ecdbb291817226af5136d6e871df8af239b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 967262794890718 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        850.21,
+        -1755.57,
+        349
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146818755"
+      ],
+      "observations": "Long rectangular panels and lower dark shop band along a section of the frontage."
+    },
+    {
+      "captureId": "1115027513001795",
+      "url": "https://www.mapillary.com/app/?pKey=1115027513001795",
+      "title": "Mapillary 1115027513001795",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704579701000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "a70024ea6427526cd2f7f7d3d9ca412781ee2a9a1cc9e638c7f79a154f193f0f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1115027513001795 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        841.8,
+        -1865.73,
+        169
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146818755"
+      ],
+      "observations": "Pale vertical slats screen a long upper volume over a darker continuous opening."
+    },
+    {
+      "captureId": "277626378680355",
+      "url": "https://www.mapillary.com/app/?pKey=277626378680355",
+      "title": "Mapillary 277626378680355",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704533946000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "60bb32bf75c62d3c7e37c21735a3374169f30abede34073d5eeb2a5372e8b013",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 277626378680355 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1184.07,
+        -1720.83,
+        349.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146818755",
+        "w1377224638"
+      ],
+      "observations": "Back approach only. Long shallow volumes and a service wall. The smaller shop outline is fixed by OSM, not a sign match."
+    },
+    {
+      "captureId": "707788554697482",
+      "url": "https://www.mapillary.com/app/?pKey=707788554697482",
+      "title": "Mapillary 707788554697482",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704538493000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "108cb46302bc231ae104a09a8db27ee61ece87a294ad25e0fe219481f4c049a1",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 707788554697482 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        411.13,
+        -2629.46,
+        226.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386397769"
+      ],
+      "observations": "The west-side center has a dark L-shaped fascia over shaded shop windows on a light apron."
+    },
+    {
+      "captureId": "506439217038687",
+      "url": "https://www.mapillary.com/app/?pKey=506439217038687",
+      "title": "Mapillary 506439217038687",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1539353333251,
+      "date": "2018-10-12",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a552af4d0ed463e843257bd206905579019ff196adc0f26bb6803d0e810dcdd1",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 506439217038687 by edward, CC BY-SA 4.0",
+      "camera": [
+        1529.02,
+        -1939.9,
+        261.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386541519"
+      ],
+      "observations": "Tight commercial signs, red and white framing and a recessed glazed front at sidewalk level."
+    },
+    {
+      "captureId": "930697755068990",
+      "url": "https://www.mapillary.com/app/?pKey=930697755068990",
+      "title": "Mapillary 930697755068990",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578049800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b7b66226c5f4947f16323b28fc15c6c5a5ded0550b49ebb05c7eb640f975f133",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 930697755068990 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1430.78,
+        -2039.59,
+        134
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386541519"
+      ],
+      "observations": "Adjoining street context. A shaded lower edge and mixed retail near apartment towers."
+    },
+    {
+      "captureId": "300286861610947",
+      "url": "https://www.mapillary.com/app/?pKey=300286861610947",
+      "title": "Mapillary 300286861610947",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1539353787354,
+      "date": "2018-10-12",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d80c750b8d212bf816f12ffb865b806db61d0940efa2cb8596214e3b27df4357",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 300286861610947 by edward, CC BY-SA 4.0",
+      "camera": [
+        709.44,
+        -1519.24,
+        216.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w497988757"
+      ],
+      "observations": "Close view from the side road shows a pale squared edge and screening."
+    },
+    {
+      "captureId": "663261716045218",
+      "url": "https://www.mapillary.com/app/?pKey=663261716045218",
+      "title": "Mapillary 663261716045218",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1740500624519,
+      "date": "2025-02-25",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "d4fb605501daddb623132c86c1c2841600bb9b25f9c02ddd7938fd80672c440f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 663261716045218 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        661.18,
+        -1439.42,
+        0
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w497988757"
+      ],
+      "observations": "Light open screen with repeated short slots on the right. A separate overhead crossing spans the roadway."
+    },
+    {
+      "captureId": "352199477620331",
+      "url": "https://www.mapillary.com/app/?pKey=352199477620331",
+      "title": "Mapillary 352199477620331",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704535050000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "83f94ac9be4feaa56146799e35cdfe04456bd6b247d62395a3d1abbb0d441c3f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 352199477620331 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        566.02,
+        -749.71,
+        246.3
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w660474471"
+      ],
+      "observations": "A slim arch marks a vehicle arrival in front of a low, pale, open shopping court."
+    },
+    {
+      "captureId": "1064729661436279",
+      "url": "https://www.mapillary.com/app/?pKey=1064729661436279",
+      "title": "Mapillary 1064729661436279",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704578554600,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "4f0f9c2dc88d2697bd5d22316bac09daf908bf51198e88bfdc40234cff69365f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1064729661436279 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        475.94,
+        -679.42,
+        41
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w660474471"
+      ],
+      "observations": "Seen from farther west the commercial edge sits behind a planted strip."
+    },
+    {
+      "captureId": "1179382113233509",
+      "url": "https://www.mapillary.com/app/?pKey=1179382113233509",
+      "title": "Mapillary 1179382113233509",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704533264000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5b5265219e04f9c6d9480e96fc11cbbb87650f9b3e7851eda35f8d6d0b48248a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1179382113233509 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        920.19,
+        -849.54,
+        91.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313851590"
+      ],
+      "observations": "Broad horizontal overhangs turn the glazed corner, with a sequence of close pale fins and a rounded upper return."
+    },
+    {
+      "captureId": "477292484637001",
+      "url": "https://www.mapillary.com/app/?pKey=477292484637001",
+      "title": "Mapillary 477292484637001",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704551495000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "9081991aac389cfd76dc2e4b0254884047fef7161a9247d8c08a5a1060dcd808",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 477292484637001 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        839.52,
+        -851.66,
+        270
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313851590"
+      ],
+      "observations": "From the other end, the finned mass is set in from the glass base. The dark screened block to the west is separate."
+    },
+    {
+      "captureId": "1398531675662716",
+      "url": "https://www.mapillary.com/app/?pKey=1398531675662716",
+      "title": "Mapillary 1398531675662716",
+      "creator": "Elber95",
+      "profile": "https://www.mapillary.com/app/user/Elber95",
+      "capturedAt": 1781786463335,
+      "date": "2026-06-18",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "fa23f49be92ae5b77011a7f2fc7863b55124484a3cc4a8e294ebf96dc4dac3d7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1398531675662716 by Elber95, CC BY-SA 4.0",
+      "camera": [
+        1521.21,
+        -1462.51,
+        254
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1472497029"
+      ],
+      "observations": "Narrow fronts meet along this street. Muted turquoise, yellow, pale neutral walls and shallow sheet roofs."
+    },
+    {
+      "captureId": "969081989281831",
+      "url": "https://www.mapillary.com/app/?pKey=969081989281831",
+      "title": "Mapillary 969081989281831",
+      "creator": "Elber95",
+      "profile": "https://www.mapillary.com/app/user/Elber95",
+      "capturedAt": 1781786635276,
+      "date": "2026-06-18",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "cbd9d6abec8ed152248350b70c76bca4c53547dfde1ac5bc37080055eeb19acf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 969081989281831 by Elber95, CC BY-SA 4.0",
+      "camera": [
+        1622.2,
+        -1692.38,
+        102
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1290496775"
+      ],
+      "observations": "The second block has deep entrance shade, individual low verandas and trees."
+    },
+    {
+      "captureId": "588558878778123",
+      "url": "https://www.mapillary.com/app/?pKey=588558878778123",
+      "title": "Mapillary 588558878778123",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1542382807350,
+      "date": "2018-11-16",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "047e4c72b6c19d8f88545afa1aa40b835492c2b711b815f8317ff98bfcf14bf7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 588558878778123 by edward, CC BY-SA 4.0",
+      "camera": [
+        1722.21,
+        -2974.2,
+        293.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386399230"
+      ],
+      "observations": "A low shopfront with a warm, pitched roof and an awning. A separate open forecourt at the junction."
+    },
+    {
+      "captureId": "329912498547582",
+      "url": "https://www.mapillary.com/app/?pKey=329912498547582",
+      "title": "Mapillary 329912498547582",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447537739000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "dee5d162e9ec9709397ef0d4147b01dee2516bad6c91c35eeb5bf2c4eeda2680",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 329912498547582 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        1712.11,
+        -2976.67,
+        210.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386399230"
+      ],
+      "observations": "Street return distinguishes the small shaded front from an adjacent open canopy."
+    },
+    {
+      "title": "Punta Pacifica Skyline 2013-05-01.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3APunta_Pacifica_Skyline_2013-05-01.jpg&oldid=1140375857",
+      "sha1": "c83ab31ce2f15b8046adb615f8c1473bb1678a71",
+      "date": "2013-07-18",
+      "creator": "flam3boy",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "Punta Pacifica Skyline 2013-05-01.jpg by flam3boy, CC BY-SA 3.0 via Wikimedia Commons",
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w146820919",
+        "w146820920"
+      ],
+      "observations": "Historical skyline context from the corridor. Use the pale stepped waterfront and surrounding scale only, not a direct match for either shaft."
+    },
+    {
+      "captureId": "1483189695612397",
+      "url": "https://www.mapillary.com/app/?pKey=1483189695612397",
+      "title": "Mapillary 1483189695612397",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704544697000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "3eca82f0bcec91b1f50bd6e75664d381b4d0c142b01160b62ebed4d9a563dbb4",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1483189695612397 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        469.94,
+        -3267.42,
+        219.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1288725682",
+        "w611279182"
+      ],
+      "observations": "Blue vertical return on the near hall. Ochre corner appears beyond the shorter wing."
+    },
+    {
+      "captureId": "1012604420582167",
+      "url": "https://www.mapillary.com/app/?pKey=1012604420582167",
+      "title": "Mapillary 1012604420582167",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704544693000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "89115caecd33efbd780e327a896752cc4f47553d97e0f0ca40f5f40f2849cf2d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1012604420582167 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        495.7,
+        -3299.78,
+        215.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1288725682",
+        "w611279182"
+      ],
+      "observations": "Street-side view divides the low pale block from the ochre-trimmed corner building."
+    },
+    {
+      "captureId": "959515435861505",
+      "url": "https://www.mapillary.com/app/?pKey=959515435861505",
+      "title": "Mapillary 959515435861505",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704544695000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a0f75104031475d5a857cef8aa8fabfbff35513784857aed3c12d2ccb7e0a1b1",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 959515435861505 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        484.13,
+        -3283.79,
+        220.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1288725682",
+        "w611279182"
+      ],
+      "observations": "The opposite approach shows the setback of the hall beside the higher window bands."
+    }
+  ]
+}
