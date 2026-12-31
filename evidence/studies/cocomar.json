@@ -83,17 +83,18 @@
       "reason": "Five-level podium with dark interrupted open bands. Narrow glass column, small service windows, single-sided recessed terraces and a projecting cap on the mapped 36-level tower."
     },
     "w1278237421": {
-      "profile": "tower",
+      "profile": "worksite",
       "owner": "centro",
       "version": 1,
       "view": [
-        2444.91,
-        -3187.73
+        2433.22,
+        -3169.16
       ],
-      "color": "#eee8dc",
-      "accent": "#725946",
+      "color": "#efece3",
+      "accent": "#a85836",
       "glass": "#69939c",
-      "reason": "Use the explicit 100 m height and 26 levels. Keep the OSM label provisional. Visible Victory signage here differs from the mapped name. Dark ribbed oval arrival screen, tall framed gallery and open top with an arched brow. Separate from Victory Sport."
+      "reason": "The 26 levels and 100 m describe the plan. The separate A19 sign, low white sales pavilion and temporary frontage appear south of the Victory Wellness fins. Show the observed low works only. The lot interior and height of the hut are illustrative.",
+      "visibleHeight": 5.7
     },
     "w1322745904": {
       "profile": "tower",
@@ -113,13 +114,13 @@
       "owner": "blocks/francisco",
       "version": 2,
       "view": [
-        2330.24,
-        -2950.3
+        2341.62,
+        -2981.96
       ],
       "color": "#ede6d9",
-      "accent": "#78564a",
+      "accent": "#c9934b",
       "glass": "#567f92",
-      "reason": "Uncounted. About 24–26 visible upper intervals above several levels of screened parking imply roughly 96 m. The brown projecting screen, narrow blue seams and tall recessed stack continue to separate vertical roof blades.",
+      "reason": "The Vision entrance has white columns, a projecting wood-tone panel and shallow horizontal garage grilles. An ochre blade accents the pale tower. The dark sculpted base next door belongs to Vita. About 24 visible intervals above parking suggest 96 m. Height and returns are estimates.",
       "estimate": 96
     },
     "w1319998990": {
@@ -596,8 +597,7 @@
       "reviewed": "2026-12-31",
       "verified": true,
       "appliesTo": [
-        "w1322745916",
-        "w1278237421"
+        "w1322745916"
       ],
       "observations": "The northern white tower has inset terraces. Across from the fuel station a separate Victory screen projects over the drop-off under a framed crown."
     },
@@ -624,7 +624,6 @@
       "reviewed": "2026-12-31",
       "verified": true,
       "appliesTo": [
-        "w1278237421",
         "w1322745904"
       ],
       "observations": "Pale southern return with stepped crown beyond low property walls. On the opposite side, Riviera has a paired glazed centre and planted side terraces."
@@ -679,7 +678,6 @@
       "reviewed": "2026-12-31",
       "verified": true,
       "appliesTo": [
-        "w385888311",
         "w1319998990"
       ],
       "observations": "Brown ribbed projecting screen and bright tall gallery opposite a lower grid-fronted residential slab at the crossing."
@@ -707,7 +705,6 @@
       "reviewed": "2026-12-31",
       "verified": true,
       "appliesTo": [
-        "w385888311",
         "w1319998990",
         "w1321738154"
       ],
@@ -879,6 +876,249 @@
         "w385888311"
       ],
       "observations": "South return of the Riviera has a deep central notch. Vision has a broad high window plane with a thin row of service windows on the near side."
+    },
+    {
+      "captureId": "1251129639911013",
+      "url": "https://www.mapillary.com/app/?pKey=1251129639911013",
+      "title": "Mapillary 1251129639911013",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540218372,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "25dba04d131698e54d82db50adb2a8b737be416f5c94025e78e6f0971a4a39e7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1251129639911013 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2433.22,
+        -3169.16,
+        0
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1278237421"
+      ],
+      "observations": "The low white A19 frontage is separate from the driveway and vertical fins to its north. A construction mast rises in the background."
+    },
+    {
+      "captureId": "812840290907011",
+      "url": "https://www.mapillary.com/app/?pKey=812840290907011",
+      "title": "Mapillary 812840290907011",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704534228000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "9fed923d939b58aaf4dc760deaabac46830320d3144b64aaeccb8f9471e21ab3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 812840290907011 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        2445.11,
+        -3169.61,
+        26.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1278237421"
+      ],
+      "observations": "Look south of the Wellness arrival to the A19 sign and the edge of the separate single-storey pavilion."
+    },
+    {
+      "captureId": "415415210826778",
+      "url": "https://www.mapillary.com/app/?pKey=415415210826778",
+      "title": "Mapillary 415415210826778",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577638000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "daac700ecc9ab9b0a0b3c7158ec4de6ad13de30f2a2778ed10bb6d01a82c1efd",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 415415210826778 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2436.1,
+        -3164.85,
+        207
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1278237421"
+      ],
+      "observations": "Low fenced roadside edge and temporary landscaping beyond the projecting Victory screen."
+    },
+    {
+      "captureId": "974326694564568",
+      "url": "https://www.mapillary.com/app/?pKey=974326694564568",
+      "title": "Mapillary 974326694564568",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540215413,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b7f4a2854299a464ca95d2e11bd965853724e386b4eb0369f9e7fbf79e47bd57",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 974326694564568 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2444.06,
+        -3191.31,
+        0
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1278237421"
+      ],
+      "observations": "The landscaped Wellness entry ends before the distinct low frontage in the next frame."
+    },
+    {
+      "captureId": "925417112011960",
+      "url": "https://www.mapillary.com/app/?pKey=925417112011960",
+      "title": "Mapillary 925417112011960",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577653600,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "2f6772bf91bb5ff8d9c69460203510909c10b134a69fbe92977e11cc403fc5ab",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 925417112011960 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2375.51,
+        -3008.46,
+        200
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385888311"
+      ],
+      "observations": "The Vision sign sits on the separate wood-coloured entrance panel beside pale columns, below a shallow louvred garage."
+    },
+    {
+      "captureId": "3856384734626258",
+      "url": "https://www.mapillary.com/app/?pKey=3856384734626258",
+      "title": "Mapillary 3856384734626258",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1740505302448,
+      "date": "2025-02-25",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "9cdbf64802c56461e5ada731f11fc404b31ece573fc4b6dcd4c993963ba54888",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3856384734626258 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2330.16,
+        -2952.77,
+        0
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385888311"
+      ],
+      "observations": "Warm slatted entrance panel under a projecting floor, white uprights and fine horizontal slots above."
+    },
+    {
+      "captureId": "861890362623900",
+      "url": "https://www.mapillary.com/app/?pKey=861890362623900",
+      "title": "Mapillary 861890362623900",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704663264000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "85c715bc06916ba593786a5624413fc6408514ffe6791c39de9920302874ef8f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 861890362623900 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        2341.62,
+        -2981.96,
+        206
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385888311"
+      ],
+      "observations": "Looking up the far side of the avenue shows the separate tower with punched openings beside the narrow Vita frontage."
+    },
+    {
+      "captureId": "2390300741169609",
+      "url": "https://www.mapillary.com/app/?pKey=2390300741169609",
+      "title": "Mapillary 2390300741169609",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704663266000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "82b2bd8d00cabe8deb3428f4adad471977adc3c877e025fb12db1f525a832be4",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2390300741169609 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        2329.04,
+        -2956.35,
+        203.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385888311"
+      ],
+      "observations": "Looking back towards the junction separates the light garage screen and slim golden vertical feature from the darker neighbour."
+    },
+    {
+      "captureId": "488912590172036",
+      "url": "https://www.mapillary.com/app/?pKey=488912590172036",
+      "title": "Mapillary 488912590172036",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704534458000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "97c13c67161d37fb898eb5fb0fe4cee76adb0c88da927f37c0aa5eb4a6778dfc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 488912590172036 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        2319.95,
+        -2940.76,
+        201.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w385888311"
+      ],
+      "observations": "The warm blade is on Vision. The faceted charcoal screen is one frontage farther along the road."
     }
   ]
 }

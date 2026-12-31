@@ -77,7 +77,8 @@ for(const [area,keys] of Object.entries(batches)){
     assert(paths.includes(layer)&&new Set(paths).size===paths.length)
     const buildings=read('public/city/'+key+'.json').buildings.filter(([ref])=>mesh[ref])
     assert.equal(buildings.length,tiles[key].buildings)
-    const [site,batch]=tileMeshes({roads:[],land:[],green:[],water:[],buildings,centro:combined},existing)
+    const [site,batch]=tileMeshes({roads:[],land:[],green:[],water:[],buildings,centro:Object.fromEntries(
+      Object.entries(combined).filter(([,m])=>!m.reference))},existing)
     const attrs=batch.geometry.attributes
     assert.equal(batch.userData.records.length,buildings.length)
     for(const attr of [attrs.position,attrs.normal,attrs.color,attrs.baseY]){

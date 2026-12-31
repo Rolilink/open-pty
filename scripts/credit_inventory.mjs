@@ -29,7 +29,7 @@ export function inventory(){
       counts,detail:'quick'},[readFileSync(source),counts])
   }
   const batches=Object.keys(read('src/block-tiles.json')).map(id=>'blocks/'+id)
-  for(const layer of ['centro','streets',...batches]){
+  for(const layer of ['centro','streets','frontages',...batches]){
     if(!existsSync('models/'+layer+'.json'))continue
     const ledger=read('models/'+layer+'.json')
     for(const tile of Object.keys(ledger.tiles)){

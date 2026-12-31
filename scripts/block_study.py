@@ -10,7 +10,7 @@ from centro_blender import ROOT, check, cm
 
 
 def osm(ref, version, label):
-    kind = {"r":"relation", "w":"way"}[ref[0]]
+    kind = {"r":"relation", "w":"way", "n":"node"}[ref[0]]
     return dict(title=label + " · " + ref + " v" + str(version),
                 creator="OpenStreetMap contributors",
                 url="https://www.openstreetmap.org/"+kind+"/"+ref[1:]+"/history/"+str(version),
@@ -64,7 +64,7 @@ def library(area, label, *, refinements=False):
             assert set(subset) <= set(available.objects)
             local.objects = subset.copy()
         for obj in local.objects:
-            key = obj["osm"]
+            key = obj.get("local_id",obj["osm"])
             row = sites[key]
             piece = batch[key]
             caption = row["name"] or "Study "+key
@@ -75,7 +75,13 @@ def library(area, label, *, refinements=False):
             obj["type"] = row["observed"]["profile"]
             assert not obj.library and obj.type=="MESH" and obj.data.polygons
             scene.collection.objects.link(obj)
-            records.append(osm(key,row["version"],caption))
+            anchor = row["observed"].get("anchor",key)
+            assert obj["osm"] == anchor
+            if not any(source["url"].endswith("/"+anchor[1:]+"/history/"+str(row["version"])) for source in records):
+                role = {"w":"Road alignment","n":"Position only"}.get(anchor[0]) if "anchor" in row["observed"] else None
+                if key == anchor and anchor[0]=="w":
+                    role = "Construction boundary" if role else None
+                records.append(osm(anchor,row["version"],role or caption))
             for part,version in row["parts"].items():
                 records.append(osm(part,version,caption+" part"))
             snapshots[key] = piece
@@ -91,9 +97,9 @@ def library(area, label, *, refinements=False):
     bpy.ops.wm.save_as_mainfile(filepath=str(target)+".blend",compress=True,check_existing=False)
     bpy.ops.wm.open_mainfile(filepath=str(target)+".blend",load_ui=False,use_scripts=False)
     scene = bpy.context.scene
-    assert {o["osm"] for o in scene.objects} == set(sites)
+    assert {o.get("local_id",o["osm"]) for o in scene.objects} == set(sites)
     for obj in scene.objects:
-        ref = obj["osm"]
+        ref = obj.get("local_id",obj["osm"])
         sample = snapshots[ref]
         assert [[cm(v.co.x),-cm(v.co.y),cm(v.co.z)] for v in obj.data.vertices] == sample["vertices"]
         assert [[f.material_index,*f.vertices] for f in obj.data.polygons] == sample["faces"]
@@ -112,6 +118,6 @@ def library(area, label, *, refinements=False):
     info = json.loads(data[20:20+chunk])
     assert all("uri" not in buf for buf in info["buffers"]) and not info.get("images")
     assert len(info["meshes"])==len(sites)
-    assert {n.get("extras",{}).get("osm") for n in info["nodes"] if "mesh" in n} == set(sites)
+    assert {n["extras"].get("local_id",n["extras"]["osm"]) for n in info["nodes"] if "mesh" in n} == set(sites)
     target.with_suffix(".sources.json").write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n")
     print("Checked",len(sites),"landmarks,",len(records),"sources,",size,"GLB bytes")

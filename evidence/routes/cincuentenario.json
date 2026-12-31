@@ -1,0 +1,1462 @@
+{
+  "title": "Panamá Viejo to Atlapa via Avenida Cincuentenario",
+  "metres": 3680,
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "source": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+  "units": "Approximate distance along the selected carriageway in metres. Local planar east and south. Around 38 m interpolate a junction gap between w300925881 and w223219037. Camera positions have drift. This is a study route only.",
+  "ways": [
+    {
+      "id": "w41119617",
+      "version": 8,
+      "points": [
+        [
+          3780.35,
+          -4794.22
+        ],
+        [
+          3777.54,
+          -4774.16
+        ]
+      ]
+    },
+    {
+      "id": "w41119611",
+      "version": 34,
+      "points": [
+        [
+          3777.54,
+          -4774.16
+        ],
+        [
+          3774.1,
+          -4754.11
+        ],
+        [
+          3772.31,
+          -4746.98
+        ],
+        [
+          3769.46,
+          -4733.31
+        ],
+        [
+          3758.09,
+          -4690.1
+        ],
+        [
+          3752.14,
+          -4665.57
+        ],
+        [
+          3739.19,
+          -4616.71
+        ],
+        [
+          3728.83,
+          -4584.23
+        ],
+        [
+          3697.12,
+          -4500.58
+        ],
+        [
+          3684.33,
+          -4466.78
+        ],
+        [
+          3661.54,
+          -4410.66
+        ],
+        [
+          3658.56,
+          -4400.18
+        ],
+        [
+          3656.59,
+          -4387.52
+        ],
+        [
+          3656.35,
+          -4373.44
+        ],
+        [
+          3657.67,
+          -4360
+        ],
+        [
+          3663.19,
+          -4336.41
+        ]
+      ]
+    },
+    {
+      "id": "w300925881",
+      "version": 7,
+      "points": [
+        [
+          3663.19,
+          -4336.41
+        ],
+        [
+          3665.71,
+          -4327.08
+        ],
+        [
+          3666.67,
+          -4322.54
+        ],
+        [
+          3666.96,
+          -4313.16
+        ],
+        [
+          3665.12,
+          -4304.96
+        ],
+        [
+          3662.69,
+          -4298.95
+        ],
+        [
+          3659.27,
+          -4294.38
+        ],
+        [
+          3654.36,
+          -4290.38
+        ],
+        [
+          3648.42,
+          -4286.54
+        ]
+      ]
+    },
+    {
+      "id": "w223219037",
+      "version": 9,
+      "points": [
+        [
+          3628.57,
+          -4254.01
+        ],
+        [
+          3625.52,
+          -4244.16
+        ],
+        [
+          3620.81,
+          -4234.35
+        ],
+        [
+          3616.12,
+          -4228.27
+        ],
+        [
+          3607.98,
+          -4219.61
+        ],
+        [
+          3599.37,
+          -4212.98
+        ],
+        [
+          3582.69,
+          -4207.84
+        ],
+        [
+          3558.22,
+          -4202.93
+        ],
+        [
+          3544.25,
+          -4200.04
+        ],
+        [
+          3523.56,
+          -4192.17
+        ],
+        [
+          3493.66,
+          -4173.14
+        ],
+        [
+          3463.67,
+          -4156.72
+        ],
+        [
+          3420.94,
+          -4136.22
+        ],
+        [
+          3374.13,
+          -4112.52
+        ]
+      ]
+    },
+    {
+      "id": "w619176640",
+      "version": 3,
+      "points": [
+        [
+          3374.13,
+          -4112.52
+        ],
+        [
+          3324.06,
+          -4086.98
+        ],
+        [
+          3281.91,
+          -4064.38
+        ],
+        [
+          3208.02,
+          -4016.63
+        ],
+        [
+          3183.24,
+          -4001.88
+        ],
+        [
+          3157.37,
+          -3986.48
+        ],
+        [
+          3148.58,
+          -3982.96
+        ],
+        [
+          3104.02,
+          -3965.18
+        ],
+        [
+          3052.29,
+          -3945.43
+        ],
+        [
+          3050.53,
+          -3944.75
+        ],
+        [
+          3035.53,
+          -3939.19
+        ],
+        [
+          3021.55,
+          -3931.02
+        ],
+        [
+          3010.79,
+          -3921.75
+        ],
+        [
+          2999.75,
+          -3909.26
+        ],
+        [
+          2993.26,
+          -3899.67
+        ],
+        [
+          2985.81,
+          -3879.91
+        ],
+        [
+          2972.07,
+          -3847.36
+        ],
+        [
+          2964.97,
+          -3834.99
+        ]
+      ]
+    },
+    {
+      "id": "w1053514984",
+      "version": 3,
+      "points": [
+        [
+          2964.97,
+          -3834.99
+        ],
+        [
+          2930.75,
+          -3800.6
+        ],
+        [
+          2920.34,
+          -3793.39
+        ]
+      ]
+    },
+    {
+      "id": "w369554204",
+      "version": 17,
+      "points": [
+        [
+          2920.34,
+          -3793.39
+        ],
+        [
+          2913.95,
+          -3792.87
+        ],
+        [
+          2896.35,
+          -3795.05
+        ],
+        [
+          2880.64,
+          -3798.66
+        ]
+      ]
+    },
+    {
+      "id": "w1422723366",
+      "version": 1,
+      "points": [
+        [
+          2880.64,
+          -3798.66
+        ],
+        [
+          2831.4,
+          -3813.61
+        ]
+      ]
+    },
+    {
+      "id": "w628676786",
+      "version": 3,
+      "points": [
+        [
+          2831.4,
+          -3813.61
+        ],
+        [
+          2820.18,
+          -3814.46
+        ],
+        [
+          2810.62,
+          -3815.56
+        ],
+        [
+          2803.63,
+          -3815.55
+        ],
+        [
+          2798.84,
+          -3813.98
+        ],
+        [
+          2793.54,
+          -3810.28
+        ],
+        [
+          2786.44,
+          -3803.34
+        ]
+      ]
+    },
+    {
+      "id": "w1259118650",
+      "version": 1,
+      "points": [
+        [
+          2786.44,
+          -3803.34
+        ],
+        [
+          2782.39,
+          -3782.74
+        ]
+      ]
+    },
+    {
+      "id": "w628676782",
+      "version": 4,
+      "points": [
+        [
+          2782.39,
+          -3782.74
+        ],
+        [
+          2776.89,
+          -3773.78
+        ],
+        [
+          2772.75,
+          -3767.06
+        ]
+      ]
+    },
+    {
+      "id": "w558376356",
+      "version": 3,
+      "points": [
+        [
+          2772.75,
+          -3767.06
+        ],
+        [
+          2763.47,
+          -3754.7
+        ]
+      ]
+    },
+    {
+      "id": "w558376355",
+      "version": 4,
+      "points": [
+        [
+          2763.47,
+          -3754.7
+        ],
+        [
+          2755.54,
+          -3744.34
+        ],
+        [
+          2745.82,
+          -3734.49
+        ],
+        [
+          2737.78,
+          -3728.7
+        ],
+        [
+          2719.65,
+          -3716.98
+        ],
+        [
+          2708.95,
+          -3707.25
+        ],
+        [
+          2699.81,
+          -3696.36
+        ]
+      ]
+    },
+    {
+      "id": "w1053787340",
+      "version": 2,
+      "points": [
+        [
+          2699.81,
+          -3696.36
+        ],
+        [
+          2690.36,
+          -3681.77
+        ],
+        [
+          2687.76,
+          -3677.17
+        ],
+        [
+          2677.42,
+          -3654.79
+        ],
+        [
+          2677.36,
+          -3643.84
+        ]
+      ]
+    },
+    {
+      "id": "w557049320",
+      "version": 11,
+      "points": [
+        [
+          2677.36,
+          -3643.84
+        ],
+        [
+          2663.71,
+          -3616.62
+        ],
+        [
+          2588.39,
+          -3466.37
+        ]
+      ]
+    },
+    {
+      "id": "w1264215830",
+      "version": 2,
+      "points": [
+        [
+          2588.39,
+          -3466.37
+        ],
+        [
+          2517.11,
+          -3325.06
+        ]
+      ]
+    },
+    {
+      "id": "w1264215829",
+      "version": 2,
+      "points": [
+        [
+          2517.11,
+          -3325.06
+        ],
+        [
+          2510.63,
+          -3311.85
+        ]
+      ]
+    },
+    {
+      "id": "w619200959",
+      "version": 8,
+      "points": [
+        [
+          2510.63,
+          -3311.85
+        ],
+        [
+          2467.74,
+          -3226.31
+        ],
+        [
+          2427.4,
+          -3146.32
+        ],
+        [
+          2417.46,
+          -3126.65
+        ],
+        [
+          2362.39,
+          -3017.7
+        ],
+        [
+          2338.68,
+          -2968.98
+        ],
+        [
+          2318.57,
+          -2923.86
+        ],
+        [
+          2311.83,
+          -2903.76
+        ]
+      ]
+    },
+    {
+      "id": "w1423785807",
+      "version": 1,
+      "points": [
+        [
+          2311.83,
+          -2903.76
+        ],
+        [
+          2306.85,
+          -2888.42
+        ],
+        [
+          2298.78,
+          -2855.7
+        ],
+        [
+          2297.8,
+          -2849.41
+        ],
+        [
+          2293.64,
+          -2822.67
+        ],
+        [
+          2291.92,
+          -2797.02
+        ],
+        [
+          2291.32,
+          -2774.04
+        ],
+        [
+          2293.56,
+          -2738.1
+        ],
+        [
+          2294.4,
+          -2730.53
+        ],
+        [
+          2295.64,
+          -2719.26
+        ],
+        [
+          2306.89,
+          -2658.44
+        ]
+      ]
+    },
+    {
+      "id": "w557052355",
+      "version": 9,
+      "points": [
+        [
+          2306.89,
+          -2658.44
+        ],
+        [
+          2313.31,
+          -2624.95
+        ],
+        [
+          2314.18,
+          -2620.36
+        ],
+        [
+          2317.47,
+          -2602.91
+        ],
+        [
+          2321.11,
+          -2583.6
+        ],
+        [
+          2328.18,
+          -2546.09
+        ],
+        [
+          2349.53,
+          -2431.75
+        ],
+        [
+          2362.22,
+          -2369.17
+        ],
+        [
+          2374.59,
+          -2304.11
+        ],
+        [
+          2381.64,
+          -2269.09
+        ],
+        [
+          2384.67,
+          -2252.72
+        ],
+        [
+          2389.09,
+          -2228.82
+        ]
+      ]
+    },
+    {
+      "id": "w179827899",
+      "version": 10,
+      "points": [
+        [
+          2389.09,
+          -2228.82
+        ],
+        [
+          2390.66,
+          -2220.46
+        ],
+        [
+          2389.95,
+          -2214.07
+        ],
+        [
+          2389.18,
+          -2209.65
+        ],
+        [
+          2388.11,
+          -2205.09
+        ],
+        [
+          2382.02,
+          -2189.21
+        ],
+        [
+          2376.12,
+          -2179.13
+        ],
+        [
+          2367.56,
+          -2168.8
+        ],
+        [
+          2354.61,
+          -2158.04
+        ],
+        [
+          2274.44,
+          -2100.6
+        ],
+        [
+          2244.8,
+          -2080.59
+        ],
+        [
+          2208.21,
+          -2057.67
+        ],
+        [
+          2177.51,
+          -2042.45
+        ],
+        [
+          2173.63,
+          -2040.52
+        ],
+        [
+          2150.18,
+          -2031.42
+        ],
+        [
+          2125.68,
+          -2021.92
+        ],
+        [
+          2097.35,
+          -2011.72
+        ]
+      ]
+    }
+  ],
+  "stops": [
+    {
+      "captureId": "1705082140015788",
+      "url": "https://www.mapillary.com/app/?pKey=1705082140015788",
+      "title": "Mapillary 1705082140015788",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704583975400,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "e303ca2a28f037b37dd05296e616cc349a9d037b3cf69a195f2a7395d2403102",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1705082140015788 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        3782.1,
+        -4798.2,
+        190
+      ],
+      "metre": 0,
+      "label": "Panamá Viejo approach",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at panamá viejo approach."
+    },
+    {
+      "captureId": "24752054247742619",
+      "url": "https://www.mapillary.com/app/?pKey=24752054247742619",
+      "title": "Mapillary 24752054247742619",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704584031400,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "7b1430e1d1d488a7e5a1905015b821e4c97f8a4b09d5b7fe0c6a14ea7e30f71f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 24752054247742619 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        3661.35,
+        -4342.08,
+        165
+      ],
+      "metre": 472,
+      "label": "Southern approach",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at southern approach."
+    },
+    {
+      "captureId": "1481926766013082",
+      "url": "https://www.mapillary.com/app/?pKey=1481926766013082",
+      "title": "Mapillary 1481926766013082",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704558915200,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "310e1ed38ce9a02290ed84f316c907c83ec6b7a49029fb6de2cd290283d4b0fa",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1481926766013082 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        3313.53,
+        -4091.02,
+        242
+      ],
+      "metre": 937,
+      "label": "Road bend",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at road bend."
+    },
+    {
+      "captureId": "1052974142664944",
+      "url": "https://www.mapillary.com/app/?pKey=1052974142664944",
+      "title": "Mapillary 1052974142664944",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704584167600,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "514d514c50fe33f5c45879d170e0690adadacdd4f2a4637bc47fa5bf23118a5c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1052974142664944 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2931.72,
+        -3801.36,
+        231
+      ],
+      "metre": 1432,
+      "label": "Westbound curve",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at westbound curve."
+    },
+    {
+      "captureId": "7113086335465429",
+      "url": "https://www.mapillary.com/app/?pKey=7113086335465429",
+      "title": "Mapillary 7113086335465429",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704552354000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "fffa22bef0420ed1175d93c54a782d85799bc81fedff635e379419fb08ecd41d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 7113086335465429 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2795.91,
+        -3807.99,
+        221
+      ],
+      "metre": 1577,
+      "label": "Junction",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at junction."
+    },
+    {
+      "captureId": "237495742743749",
+      "url": "https://www.mapillary.com/app/?pKey=237495742743749",
+      "title": "Mapillary 237495742743749",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577588000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "ed7e996c198520f206b820afe154801b8b4935e82961d2704f40855f02d20602",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 237495742743749 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2693.42,
+        -3683.01,
+        211
+      ],
+      "metre": 1744,
+      "label": "Approach to Coco del Mar",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at approach to coco del mar."
+    },
+    {
+      "captureId": "750437179969078",
+      "url": "https://www.mapillary.com/app/?pKey=750437179969078",
+      "title": "Mapillary 750437179969078",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577601000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "a75e4535a5bd44a08fca8656ae59795a6b59f56da9db403590f3bab426e0f3c7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 750437179969078 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2644.49,
+        -3580.38,
+        214
+      ],
+      "metre": 1859,
+      "label": "Before the blue facade",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at before the blue facade."
+    },
+    {
+      "captureId": "700851732536072",
+      "url": "https://www.mapillary.com/app/?pKey=700851732536072",
+      "title": "Mapillary 700851732536072",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540137406,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "40d4ef9f81261a5073a0b66ff7bdf0aa59d1b232ace63caa22af989d4b38a037",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 700851732536072 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2625.32,
+        -3551.77,
+        0
+      ],
+      "metre": 1893,
+      "label": "Dovle Cincuentenario opposite Icon",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Dovle Cincuentenario lettering on the blue glazed frontage across the avenue from Icon."
+    },
+    {
+      "captureId": "1071947637184295",
+      "url": "https://www.mapillary.com/app/?pKey=1071947637184295",
+      "title": "Mapillary 1071947637184295",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577618400,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "c0089c67b1584a0f29f15d5941982d8da8d11d2df14f086a9eb0c6ec53037663",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1071947637184295 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2540.46,
+        -3371.23,
+        206
+      ],
+      "metre": 2092,
+      "label": "Approach to Victory Sport",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at approach to victory sport."
+    },
+    {
+      "captureId": "1410399313179022",
+      "url": "https://www.mapillary.com/app/?pKey=1410399313179022",
+      "title": "Mapillary 1410399313179022",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704688433800,
+      "date": "2024-01-08",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "caa0adc018466adcd8dcfde50919a36ebf05c9d46a9242ed1e12e542b35170cf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1410399313179022 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2490.2,
+        -3266.71,
+        212
+      ],
+      "metre": 2208,
+      "label": "Victory Sport entrance",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at victory sport entrance."
+    },
+    {
+      "captureId": "684502927656265",
+      "url": "https://www.mapillary.com/app/?pKey=684502927656265",
+      "title": "Mapillary 684502927656265",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540209413,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3cf35d6cff8e1a4d62568443b80ab3684c9748dec5d907df79cf3de63fe61531",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 684502927656265 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2466.54,
+        -3228.7,
+        0
+      ],
+      "metre": 2253,
+      "label": "Next protective canopy in May 2025",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "An inclined temporary cover shelters the pavement beneath bare concrete decks and columns."
+    },
+    {
+      "captureId": "799506268568242",
+      "url": "https://www.mapillary.com/app/?pKey=799506268568242",
+      "title": "Mapillary 799506268568242",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704663240000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "49c5cf1d15fdcddacb04adfecd675cb95eda78c0bb816bff9b9700dff11699a6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 799506268568242 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        2462.01,
+        -3221.17,
+        207
+      ],
+      "metre": 2262,
+      "label": "Next boundary in January 2024",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "The black NEXT hoarding sits on the north side of the turquoise boundary near the zebra crossing."
+    },
+    {
+      "captureId": "974326694564568",
+      "url": "https://www.mapillary.com/app/?pKey=974326694564568",
+      "title": "Mapillary 974326694564568",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540215413,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b7f4a2854299a464ca95d2e11bd965853724e386b4eb0369f9e7fbf79e47bd57",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 974326694564568 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2444.06,
+        -3191.31,
+        0
+      ],
+      "metre": 2296,
+      "label": "Victory Wellness garden",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Wellness lettering runs alongside the lawn and an undulating rank of vertical fins."
+    },
+    {
+      "captureId": "1251129639911013",
+      "url": "https://www.mapillary.com/app/?pKey=1251129639911013",
+      "title": "Mapillary 1251129639911013",
+      "creator": "macarrizo05",
+      "profile": "https://www.mapillary.com/app/user/macarrizo05",
+      "capturedAt": 1746540218372,
+      "date": "2025-05-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "25dba04d131698e54d82db50adb2a8b737be416f5c94025e78e6f0971a4a39e7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1251129639911013 by macarrizo05, CC BY-SA 4.0",
+      "camera": [
+        2433.22,
+        -3169.16,
+        0
+      ],
+      "metre": 2321,
+      "label": "Separate A19 pavilion",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "The low white A19 frontage is separate from the driveway and vertical fins to its north. A construction mast rises in the background."
+    },
+    {
+      "captureId": "7239994956062642",
+      "url": "https://www.mapillary.com/app/?pKey=7239994956062642",
+      "title": "Mapillary 7239994956062642",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577647800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "2e5737d2cb50467cc908ddaabbbb156382d6b444ae6b9940b6dac4aeba5a511a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 7239994956062642 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2387.05,
+        -3063.98,
+        204
+      ],
+      "metre": 2436,
+      "label": "Towards the next crossing",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at towards the next crossing."
+    },
+    {
+      "captureId": "925417112011960",
+      "url": "https://www.mapillary.com/app/?pKey=925417112011960",
+      "title": "Mapillary 925417112011960",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577653600,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "2f6772bf91bb5ff8d9c69460203510909c10b134a69fbe92977e11cc403fc5ab",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 925417112011960 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2375.51,
+        -3008.46,
+        200
+      ],
+      "metre": 2491,
+      "label": "Vision entrance",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "The Vision sign sits on the separate wood-coloured entrance panel beside pale columns, below a shallow louvred garage."
+    },
+    {
+      "captureId": "1362796517705528",
+      "url": "https://www.mapillary.com/app/?pKey=1362796517705528",
+      "title": "Mapillary 1362796517705528",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577656800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "1be38aab27841efe1f3ba76ac41e8005a86721d4f8938e8f9cd4bac84578e645",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1362796517705528 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2335.48,
+        -2958.91,
+        206
+      ],
+      "metre": 2553,
+      "label": "Vision and Vita corner",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at vision and vita corner."
+    },
+    {
+      "captureId": "488912590172036",
+      "url": "https://www.mapillary.com/app/?pKey=488912590172036",
+      "title": "Mapillary 488912590172036",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704534458000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "97c13c67161d37fb898eb5fb0fe4cee76adb0c88da927f37c0aa5eb4a6778dfc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 488912590172036 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        2319.95,
+        -2940.76,
+        201.7
+      ],
+      "metre": 2576,
+      "label": "Vita blades viewed obliquely",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Massive charcoal blades and planted seams over a driveway. White Vision with its gold stripe is next door."
+    },
+    {
+      "captureId": "1610504893089312",
+      "url": "https://www.mapillary.com/app/?pKey=1610504893089312",
+      "title": "Mapillary 1610504893089312",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577667600,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "e40fc434b9fabce26817575701229f5859b1424e2743b51bb8dd27de55ea8526",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1610504893089312 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2296.77,
+        -2844.44,
+        188
+      ],
+      "metre": 2674,
+      "label": "Calle 79 Este turnoff nearby",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at calle 79 este turnoff nearby."
+    },
+    {
+      "captureId": "767849542050823",
+      "url": "https://www.mapillary.com/app/?pKey=767849542050823",
+      "title": "Mapillary 767849542050823",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577679000,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "8c4fb88679c10387ed25f4131bd9a4fd24f5313ee61ead82678a26844ca93bf3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 767849542050823 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2292.92,
+        -2730.08,
+        172
+      ],
+      "metre": 2789,
+      "label": "Coco del Mar exit",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at coco del mar exit."
+    },
+    {
+      "captureId": "1629066867907217",
+      "url": "https://www.mapillary.com/app/?pKey=1629066867907217",
+      "title": "Mapillary 1629066867907217",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704722282600,
+      "date": "2024-01-08",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "12cd7d28c24df22b96451e1be3c61802b0cdd10dabe2b80acdfbb1ab07a129b9",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1629066867907217 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        2321.51,
+        -2578,
+        170
+      ],
+      "metre": 2943,
+      "label": "Approach to the south curve",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at approach to the south curve."
+    },
+    {
+      "captureId": "933791361593929",
+      "url": "https://www.mapillary.com/app/?pKey=933791361593929",
+      "title": "Mapillary 933791361593929",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577751400,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "6fefd983e3b12887030e729fc6b4f969aae74cf8ffbf830ab2eef844bcd66b3b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 933791361593929 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2354.28,
+        -2423.6,
+        168
+      ],
+      "metre": 3101,
+      "label": "Avenue widens",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at avenue widens."
+    },
+    {
+      "captureId": "395151189581759",
+      "url": "https://www.mapillary.com/app/?pKey=395151189581759",
+      "title": "Mapillary 395151189581759",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577773800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3d0cd8427092955acb8324721a8e7a19a9ad5c2f885f8e310dd3e2a55b59e834",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 395151189581759 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2378.59,
+        -2269.2,
+        169
+      ],
+      "metre": 3258,
+      "label": "Approaching the bend",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at approaching the bend."
+    },
+    {
+      "captureId": "1075238163516988",
+      "url": "https://www.mapillary.com/app/?pKey=1075238163516988",
+      "title": "Mapillary 1075238163516988",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577787800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "0a5e5a4795886c9f4239d5dfa6a53737aa86929bfa25d98adce08447b0261c03",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1075238163516988 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2326.35,
+        -2140.9,
+        234
+      ],
+      "metre": 3415,
+      "label": "West turn",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at west turn."
+    },
+    {
+      "captureId": "1542122173240872",
+      "url": "https://www.mapillary.com/app/?pKey=1542122173240872",
+      "title": "Mapillary 1542122173240872",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577793200,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "1d11d651bea176ed1ab0af37af1be7fd6d680f312c70c97e64507dc5290a7ce7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1542122173240872 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2264.22,
+        -2096.88,
+        235
+      ],
+      "metre": 3491,
+      "label": "Atlapa approach",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at atlapa approach."
+    },
+    {
+      "captureId": "404618895465980",
+      "url": "https://www.mapillary.com/app/?pKey=404618895465980",
+      "title": "Mapillary 404618895465980",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704552598200,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "9f6783e52f9caeb2224faf2e065cd8a3149573db8ac5047d0a834f7532d31409",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 404618895465980 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2200.66,
+        -2065.03,
+        240
+      ],
+      "metre": 3563,
+      "label": "Convention centre side",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at convention centre side."
+    },
+    {
+      "captureId": "366743022731428",
+      "url": "https://www.mapillary.com/app/?pKey=366743022731428",
+      "title": "Mapillary 366743022731428",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704577804800,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "216add862bd5ad79c678519c8f5d0c92dee6fbfc8930b3387ab49eb77f88235d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 366743022731428 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2112.91,
+        -2021.23,
+        253
+      ],
+      "metre": 3662,
+      "label": "Atlapa end of the survey",
+      "verified": true,
+      "reviewed": "2026-12-31",
+      "observations": "Road alignment and approach at atlapa end of the survey."
+    }
+  ],
+  "spur": {
+    "captureId": "1691000248796785",
+    "url": "https://www.mapillary.com/app/?pKey=1691000248796785",
+    "title": "Mapillary 1691000248796785",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576590081,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "0fc52836074422c1d7985f53beff084e5eeb53fe213cce34a614959ee39f04f3",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1691000248796785 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2490.43,
+      -2825.24,
+      7.8
+    ],
+    "verified": true,
+    "label": "Dovle Selva · Calle 79 Este",
+    "reviewed": "2026-12-31",
+    "observations": "Dovle and Selva are legible on adjacent flags beside the stop sign. No tall finished facade is visible here."
+  }
+}

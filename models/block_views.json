@@ -105,5 +105,35 @@
     "owner": "centro",
     "name": "Panorama",
     "above": "C2-panorama"
+  },
+  "coco-dovle": {
+    "area": "cincuentenario",
+    "owner": "frontages",
+    "name": "Dovle Cincuentenario",
+    "above": "C2-dovle-cincuentenario"
+  },
+  "coco-next": {
+    "area": "cincuentenario",
+    "owner": "frontages",
+    "name": "Next · construction",
+    "above": "C2-next"
+  },
+  "coco-wellness": {
+    "area": "cincuentenario",
+    "owner": "frontages",
+    "name": "Victory Wellness",
+    "above": "C2-victory-wellness"
+  },
+  "n6642217885": {
+    "area": "cincuentenario",
+    "owner": "frontages",
+    "name": "PH Vita",
+    "above": "C2-vita"
+  },
+  "w1324578191": {
+    "area": "cincuentenario",
+    "owner": "frontages",
+    "name": "Dovle Selva · site",
+    "above": "C2-dovle-selva"
   }
 }

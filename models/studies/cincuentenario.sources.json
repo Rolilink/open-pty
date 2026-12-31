@@ -1,0 +1,896 @@
+[
+  {
+    "title": "Road alignment · w557049320 v11",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/557049320/history/11",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Road alignment · w619200959 v8",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/619200959/history/8",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Position only · n6642217885 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/node/6642217885/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Construction boundary · w1324578191 v1",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1324578191/history/1",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "captureId": "700851732536072",
+    "url": "https://www.mapillary.com/app/?pKey=700851732536072",
+    "title": "Mapillary 700851732536072",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540137406,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "40d4ef9f81261a5073a0b66ff7bdf0aa59d1b232ace63caa22af989d4b38a037",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 700851732536072 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2625.32,
+      -3551.77,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "Dovle Cincuentenario lettering on the blue glazed frontage across the avenue from Icon.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1198049314807387",
+    "url": "https://www.mapillary.com/app/?pKey=1198049314807387",
+    "title": "Mapillary 1198049314807387",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540138366,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "ef5fd7a6fa5ac250a15a5b892a517032934ea2715b096e52c437b1e077bb2cfe",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1198049314807387 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2620.63,
+      -3539.59,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "Foliage, a fine warm trim and a very dark opening beneath the projecting blue glass.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1150521572806523",
+    "url": "https://www.mapillary.com/app/?pKey=1150521572806523",
+    "title": "Mapillary 1150521572806523",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534268000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "b042dfea15985992ae9a16ad091e943b1643df1e1c4b6d38494810062ad93de6",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1150521572806523 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2621.7,
+      -3523.49,
+      27.1
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "Earlier view of the same corner during glazing shows the projected edge and deep recess.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1919471998475309",
+    "url": "https://www.mapillary.com/app/?pKey=1919471998475309",
+    "title": "Mapillary 1919471998475309",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534402000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "94422e940a46e9ca5ae52b209b661d0c88ca152f2092d09b3e28828e626b2d27",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1919471998475309 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2628.92,
+      -3552.57,
+      206
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "The short end has deep black galleries. The glazed wall breaks into small projecting bays.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "385006207368216",
+    "url": "https://www.mapillary.com/app/?pKey=385006207368216",
+    "title": "Mapillary 385006207368216",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704641431000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "81c4fa759ffc33367487859c3060720be6ca4f288ee78de32fa9dcd396b6b8ac",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 385006207368216 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      2603.46,
+      -3504.65,
+      206.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "Wide blue side elevation with staggered slab edges, vertical shadow gaps and a broad projecting canopy.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "920695403297712",
+    "url": "https://www.mapillary.com/app/?pKey=920695403297712",
+    "title": "Mapillary 920695403297712",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1740505373445,
+    "date": "2025-02-25",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "89fc8bbed8b47262b2c183bfc6fabbbc06f74bca8a64a2469c33e6a5e72b718f",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 920695403297712 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2535.64,
+      -3361.98,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-dovle"
+    ],
+    "observations": "From the other direction the dark central band is inset between reflective blue edges.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "799506268568242",
+    "url": "https://www.mapillary.com/app/?pKey=799506268568242",
+    "title": "Mapillary 799506268568242",
+    "creator": "kaart_4",
+    "profile": "https://www.mapillary.com/app/user/kaart_4",
+    "capturedAt": 1704663240000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "49c5cf1d15fdcddacb04adfecd675cb95eda78c0bb816bff9b9700dff11699a6",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 799506268568242 by kaart_4, CC BY-SA 4.0",
+    "camera": [
+      2462.01,
+      -3221.17,
+      207
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next"
+    ],
+    "observations": "The black NEXT hoarding sits on the north side of the turquoise boundary near the zebra crossing.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "703276272219966",
+    "url": "https://www.mapillary.com/app/?pKey=703276272219966",
+    "title": "Mapillary 703276272219966",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540205414,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "89e338b760354d023fa6110fb5c68f67480d81726f264896b0c5a4fd7c02af25",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 703276272219966 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2475.31,
+      -3249.14,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next"
+    ],
+    "observations": "Exposed concrete frame behind the protective barrier. There is no evidence here for a finished curtain wall.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "684502927656265",
+    "url": "https://www.mapillary.com/app/?pKey=684502927656265",
+    "title": "Mapillary 684502927656265",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540209413,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "3cf35d6cff8e1a4d62568443b80ab3684c9748dec5d907df79cf3de63fe61531",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 684502927656265 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2466.54,
+      -3228.7,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next"
+    ],
+    "observations": "An inclined temporary cover shelters the pavement beneath bare concrete decks and columns.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1618838325322285",
+    "url": "https://www.mapillary.com/app/?pKey=1618838325322285",
+    "title": "Mapillary 1618838325322285",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540213454,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "d12cd5a41ecc44c6d24af91d59a4c5e5cd24457960b15afeb1c00c5f0aa28b6f",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1618838325322285 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2451.04,
+      -3203.9,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next",
+      "coco-wellness"
+    ],
+    "observations": "The temporary edge abuts the Victory entrance and its pale sinuous fins.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "570209859450783",
+    "url": "https://www.mapillary.com/app/?pKey=570209859450783",
+    "title": "Mapillary 570209859450783",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540180417,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "8512343b0a98c493dcde1df6eb501322a268df1bfa740e28e8690bb2b0a63660",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 570209859450783 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2508.28,
+      -3304.76,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next"
+    ],
+    "observations": "Orange safety mesh wraps an unfinished frame behind the lower practice court.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1191228835815391",
+    "url": "https://www.mapillary.com/app/?pKey=1191228835815391",
+    "title": "Mapillary 1191228835815391",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540152366,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "aa4358086e3d0a83c10cbb58ad89b6a63fa46aed19d259de3a3a5ea778067cf7",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1191228835815391 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2561.32,
+      -3421.22,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-next"
+    ],
+    "observations": "Exposed upper slabs and construction equipment rise above the orange mesh on the skyline.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "974326694564568",
+    "url": "https://www.mapillary.com/app/?pKey=974326694564568",
+    "title": "Mapillary 974326694564568",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1746540215413,
+    "date": "2025-05-06",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "b7f4a2854299a464ca95d2e11bd965853724e386b4eb0369f9e7fbf79e47bd57",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 974326694564568 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2444.06,
+      -3191.31,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "Wellness lettering runs alongside the lawn and an undulating rank of vertical fins.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "812840290907011",
+    "url": "https://www.mapillary.com/app/?pKey=812840290907011",
+    "title": "Mapillary 812840290907011",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534228000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "9fed923d939b58aaf4dc760deaabac46830320d3144b64aaeccb8f9471e21ab3",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 812840290907011 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2445.11,
+      -3169.61,
+      26.2
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "Bronze fins bow away from horizontal garage slots. A wide drop-off and single pier sit below, beside the separate A19 property.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "630567312619716",
+    "url": "https://www.mapillary.com/app/?pKey=630567312619716",
+    "title": "Mapillary 630567312619716",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534436000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "b954d9282a1a5c1d4f2e6c7982f345ff8dcb6cc12f1ddace342edf408579c74e",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 630567312619716 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2440.13,
+      -3181.74,
+      206.6
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "Pale vertical posts frame a deep run of galleries. The broad projecting brow rises across the roof.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "384555191212102",
+    "url": "https://www.mapillary.com/app/?pKey=384555191212102",
+    "title": "Mapillary 384555191212102",
+    "creator": "kaart_4",
+    "profile": "https://www.mapillary.com/app/user/kaart_4",
+    "capturedAt": 1704663552000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "c32fabca5d21fb8653c5b123c1e7ffb8a8ed6a4292098c94ebfc0f9509b9b7f2",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 384555191212102 by kaart_4, CC BY-SA 4.0",
+    "camera": [
+      2418.98,
+      -3128.39,
+      26.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "Oblique return separates the top canopy and dark recessed floor from the shaft.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1168293357941369",
+    "url": "https://www.mapillary.com/app/?pKey=1168293357941369",
+    "title": "Mapillary 1168293357941369",
+    "creator": "kaart_4",
+    "profile": "https://www.mapillary.com/app/user/kaart_4",
+    "capturedAt": 1704663244000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "a025a423a19268706e5ebec7f49a4acd7d5096b3ff1c9ef1198717bb1bf3f6fa",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1168293357941369 by kaart_4, CC BY-SA 4.0",
+    "camera": [
+      2444.91,
+      -3187.73,
+      206.8
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "The Victory arrival screen projects into the landscaped drive below a pale framed crown.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "825633612446691",
+    "url": "https://www.mapillary.com/app/?pKey=825633612446691",
+    "title": "Mapillary 825633612446691",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704645254000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "eb112d827abeeee1cc9cb911db746016609f903dc379ad6cfd6b408d6d099e91",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 825633612446691 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      2398.27,
+      -3095,
+      207
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "coco-wellness"
+    ],
+    "observations": "Pale stepped roof and southern return beyond the boundary wall.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1664535614376236",
+    "url": "https://www.mapillary.com/app/?pKey=1664535614376236",
+    "title": "Mapillary 1664535614376236",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534204000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "71daed392921c9482bce08fcd735704f2b504a5dd7bc9413c95c99a7405c515c",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1664535614376236 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2343.76,
+      -2969.07,
+      25.8
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "The Vita sign fixes the planted sculptural garage to the tower south of Vision.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "488912590172036",
+    "url": "https://www.mapillary.com/app/?pKey=488912590172036",
+    "title": "Mapillary 488912590172036",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704534458000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "97c13c67161d37fb898eb5fb0fe4cee76adb0c88da927f37c0aa5eb4a6778dfc",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 488912590172036 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      2319.95,
+      -2940.76,
+      201.7
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "Massive charcoal blades and planted seams over a driveway. White Vision with its gold stripe is next door.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1195082142236355",
+    "url": "https://www.mapillary.com/app/?pKey=1195082142236355",
+    "title": "Mapillary 1195082142236355",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1740505299430,
+    "date": "2025-02-25",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "136de1a0bb2c14ddb27df19c92dd7391fca2fab565f26c7b1ed72ce4f803c4ff",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1195082142236355 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      2322.36,
+      -2927.37,
+      0
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "Vehicle opening and lush planted ledges below an angular overhanging base.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "3620411768172774",
+    "url": "https://www.mapillary.com/app/?pKey=3620411768172774",
+    "title": "Mapillary 3620411768172774",
+    "creator": "kaart_4",
+    "profile": "https://www.mapillary.com/app/user/kaart_4",
+    "capturedAt": 1704663268000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "61fc1955a0ab2adac3f7d65694982d6cfbb0b3a2b52d1183f978e05cb13bf8c9",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 3620411768172774 by kaart_4, CC BY-SA 4.0",
+    "camera": [
+      2318.65,
+      -2932.29,
+      199.7
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "Oblique underside view of a dark projecting screen with planted cuts above the ramp.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "487500963674364",
+    "url": "https://www.mapillary.com/app/?pKey=487500963674364",
+    "title": "Mapillary 487500963674364",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704645538000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "f147a22ae2c1a14773ab8410f02ed10b56bb88dfc1ef5e6b9b1923714f6b99f7",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 487500963674364 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      2330.24,
+      -2950.3,
+      25.4
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "At the crossing the dark sculpted base supports a slim pale tower with a deep balcony stack.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "411521074872623",
+    "url": "https://www.mapillary.com/app/?pKey=411521074872623",
+    "title": "Mapillary 411521074872623",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704534200000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "110de585f3ac034da1e08016f56e80a221bfbc50a968fa8bcc5172abc3e7f6f3",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 411521074872623 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      2321.82,
+      -2918.98,
+      22.5
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "n6642217885"
+    ],
+    "observations": "The tall narrow white gallery has a band of blue glazing with small white horizontal divisions.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "2266959707381820",
+    "url": "https://www.mapillary.com/app/?pKey=2266959707381820",
+    "title": "Mapillary 2266959707381820",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576586080,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "a2ba237763ca58e405bf4465ee5f92e8eb227e6ac1b257f9c195bca0c3d3bbb1",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 2266959707381820 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2487.22,
+      -2798.23,
+      8.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "w1324578191"
+    ],
+    "observations": "Approach along the side street shows temporary hoarding and short grass through the fence.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1973610423333397",
+    "url": "https://www.mapillary.com/app/?pKey=1973610423333397",
+    "title": "Mapillary 1973610423333397",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576588082,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "0bd67e4b9c209f60de3fa9293e8539a9c17f324cc73824a96fda57bbad405785",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1973610423333397 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2488.63,
+      -2811.34,
+      8.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "w1324578191"
+    ],
+    "observations": "Dark banners rise behind the blue barrier near a break in the fence line.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1691000248796785",
+    "url": "https://www.mapillary.com/app/?pKey=1691000248796785",
+    "title": "Mapillary 1691000248796785",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576590081,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "0fc52836074422c1d7985f53beff084e5eeb53fe213cce34a614959ee39f04f3",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1691000248796785 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2490.43,
+      -2825.24,
+      7.8
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "w1324578191"
+    ],
+    "observations": "Dovle and Selva are legible on adjacent flags beside the stop sign. No tall finished facade is visible here.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "2106039350350972",
+    "url": "https://www.mapillary.com/app/?pKey=2106039350350972",
+    "title": "Mapillary 2106039350350972",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576592083,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "e3e373dd25c0d6eb3e3e848e296db928c729fb86a425ef4225a8ff8deb1d1e87",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 2106039350350972 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2492.36,
+      -2840.13,
+      3.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "w1324578191"
+    ],
+    "observations": "The frontage continues as a low temporary screen beyond the flag pair.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1689695498951589",
+    "url": "https://www.mapillary.com/app/?pKey=1689695498951589",
+    "title": "Mapillary 1689695498951589",
+    "creator": "Factoz",
+    "profile": "https://www.mapillary.com/app/user/Factoz",
+    "capturedAt": 1782576593085,
+    "date": "2026-06-27",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "aeaac88b32f39ce75b188ecb0a7c35e79d4331d2da5c4078e80dd4a42fd7fea9",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1689695498951589 by Factoz, CC BY-SA 4.0",
+    "camera": [
+      2493.3,
+      -2847.78,
+      4.9
+    ],
+    "reviewed": "2026-12-31",
+    "verified": true,
+    "appliesTo": [
+      "w1324578191"
+    ],
+    "observations": "Side street view confirms the Dovle banner and the approach to this separate site.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  }
+]

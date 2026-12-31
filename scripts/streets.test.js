@@ -61,7 +61,8 @@ test('the base and street layers stream on demand with one owner per building',a
     const tile=read('public/city/'+key+'.json')
     const anchors=tile.buildings.filter(([id])=>id in mesh)
     assert.equal(anchors.length,buildings)
-    const [,batch]=tileMeshes({buildings:anchors,roads:[],centro:both},new Set())
+    const [,batch]=tileMeshes({buildings:anchors,roads:[],centro:Object.fromEntries(
+      Object.entries(both).filter(([,m])=>!m.reference))},new Set())
     assert.equal(batch.userData.records.length,buildings)
     const actual=batch.userData.records.map(r=>r.ref)
     assert.deepEqual(actual.sort(),Object.keys(mesh).sort())

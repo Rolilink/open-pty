@@ -339,8 +339,12 @@ class Builder:
         obj = bpy.data.objects.new(self.ref, mesh)
         bpy.context.scene.collection.objects.link(obj)
         obj.location = self.x, -self.z, ground
-        obj["osm"] = self.ref
-        obj["name_osm"] = self.row["name"]
+        obj["osm"] = self.row.get("anchor",self.ref)
+        if "anchor" in self.row:
+            obj["local_id"] = self.ref
+            obj["display_name"] = self.row["name"]
+        else:
+            obj["name_osm"] = self.row["name"]
         obj["district"] = self.row["district"]
         obj["attribution"] = "© OpenStreetMap contributors / ODbL 1.0"
         obj["height_m"] = peak
@@ -364,7 +368,7 @@ def save_json(path, obj):
 
 
 def run(write, save, group="centro", builder=Builder):
-    if group not in ("centro","streets") and not re.fullmatch(r"blocks/[a-z][a-z-]{1,48}", group):
+    if group not in ("centro","streets","frontages") and not re.fullmatch(r"blocks/[a-z][a-z-]{1,48}", group):
         raise ValueError(group)
     check()
     data = json.loads((ROOT / f".cache/{group}-plan.json").read_text())
@@ -418,6 +422,9 @@ def run(write, save, group="centro", builder=Builder):
                     bpy.data.objects[key]["note"] = ledger[key]["study"]["reason"]
                 elif group.startswith("blocks/"):
                     bpy.data.objects[key]["note"] = "Quick model. Estimated relief and grade. See BLOCKS.md."
+                if group == "frontages":
+                    anchor = data["buildings"][key]["anchor"]
+                    result["reference"] = ledger[key]["reference"] = anchor
                 if group == "streets":
                     bpy.data.objects[key]["note"]="Illustrative finishes and relief. See STREETS.md for evidence and grade."
             except Exception:

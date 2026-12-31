@@ -1476,7 +1476,7 @@ The [observation register](evidence/blocks/francisco.json) credits 48 specific M
 
 ## Coco del Mar along Avenida Cincuentenario
 
-[26 dated Mapillary observations](evidence/studies/cocomar.json) record
+[35 dated Mapillary observations](evidence/studies/cocomar.json) record
 the cameras, authors, SHA-256 digests and CC BY-SA 4.0 links used to inform
 the [12 detailed studies](BLOCKS.md#coco-del-mar). Consult the original
 photographer's credit before reuse. No photographic textures or resized
@@ -1484,3 +1484,17 @@ copies are distributed. The [per-feature register](models/studies/cocomar.source
 also gives the 27 OSM parent and part versions from the pinned Panama extract.
 The same ODbL database credit and Copernicus elevation notices apply. Assumed
 dimensions, vegetation, hidden returns and finishes are illustrative.
+
+### Cincuentenario photo route
+
+The [27-stop route and Calle 79 Este spur](evidence/routes/cincuentenario.json)
+retain the camera and author of each linked Mapillary original, under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The [supplemental studies](evidence/studies/cincuentenario.json) cite
+29 observations. Some photographs also occur in the route and earlier study.
+No image pixels ship with the meshes. The [model register](models/studies/cincuentenario.sources.json)
+identifies two road ways, one point and one construction parcel.
+The alignment and placement data use the same Geofabrik extract and ODbL
+attribution as the district. See [the comparison guide](zones/panama-centro/C2/CINCUENTENARIO.md)
+for estimated envelopes, source dates and the visible construction stages.
+The separate A19 pavilion preserves its building's planned height in the ledger.
