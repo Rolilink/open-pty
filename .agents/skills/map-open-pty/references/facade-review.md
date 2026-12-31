@@ -565,3 +565,9 @@ distinct photos, then rerun the contributor map tests.
 - Keep individually mapped trees separate from estimated planting. Compare coverage above a path and the gaps in the street fence. Group branches and crowns unevenly. Preserve open lawns and crossing points. A park-wide photo can guide equipment style without locating a specific playground.
 - Trace connecting paths through landings, gates and court fences. Probe both sides of the triangles at every viewing distance. A continuous floor can still have a railing across its center. Check that the slim tree or lamp defining the skyline survives the distant model.
 - Record dated evidence for active water, court type and signage. Keep sculptures, access restrictions and uncertain equipment explicit. [Parque Omar](../../../../models/skyline/omar.md) has examples and reproducible tests.
+
+### Compare both levels of an interchange
+
+- Pair an upper view in each direction with lower views from every through road. Check the solid barrier beneath the mesh, the water horizon, spacing of divider posts and the point where each fork opens. Leave advertising panels unlettered.
+- Fit the support rows to the actual crossing angle. Trace the edges of each road below and preserve room on both sides. Compare the cap, shafts and underside beams in a view looking across the crossing. A single row of aligned columns can look like a wall when viewed along its axis.
+- Test several lines of travel through each approach, including shoulders and joins. Use the same terrain cuts as the running application. Sample the actual three distance meshes for pitch changes, projecting rails, or a gap under a beam. [Atlapa](../../../../models/skyline/atlapa.md) includes the measurements and tests.

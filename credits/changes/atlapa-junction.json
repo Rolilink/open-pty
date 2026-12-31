@@ -1,0 +1,30 @@
+{
+  "key": "atlapa-junction",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 21,
+  "summary": "Atlapa. A paired flyover, northern exit and tidal span replace flat ramps. Two underlying Cincuentenario roads and seven grass plots connect the junction. Modeled grades, supports and planting are estimates.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Blender geometry, exact shared ends, sightlines, roadside planting, evidence and three-distance clearance tests."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Reviewed seven paired photos and renders. Checked columns, parapets, screen coverage, shadow relief and the striped split."
+    }
+  ],
+  "changes": {
+    "scene/atlapa": {
+      "before": null,
+      "after": "c1b193df160d50c2d1f6f80a95e902409b93d8689cf1caba6a4c47479094308c"
+    }
+  }
+}

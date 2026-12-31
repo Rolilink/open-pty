@@ -269,3 +269,7 @@ The [covered bridge and stairs](models/skyline/concordia.md) connect the street 
 ## Parque Omar
 
 The [park guide](models/skyline/omar.md) links four terrain-following scenes, an editable skate pavilion and the open references. The main loop covers 3.29 km. The views in [C2](zones/panama-centro/C2/README.md#parque-omar) include the Vía Porras approach, courts, playgrounds and paths. The southern pavilion belongs to the existing San Francisco mesh. The same tile has nine other foundation adjustments for the new grades.
+
+## Atlapa interchange
+
+The [junction guide](models/skyline/atlapa.md) covers 14 directed ways at the boundary of C2 and C4. The model joins the avenue, return loop and shoulders to the crossings and preserves both existing motorway carriageways. The convention centre and toll roof have separate building records.
