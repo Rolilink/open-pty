@@ -15,6 +15,7 @@ const totals = {
   'betania-centro': [1851, 11],
   'betania-norte': [2191, 27],
   'condado-sur': [76, 2],
+  'pueblo-nuevo': [2313, 61],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {
@@ -126,4 +127,18 @@ test('San Antonio de Padua faces the eastern entrance in a single-sided viewer',
     }
   }
   assert(areaX>60,'vault end must be opaque from the street')
+})
+
+test('Pueblo Nuevo screens stay on their own frontage',()=>{
+  const area='blocks/pueblo-nuevo',ledger=read('models/'+area+'.json')
+  for(const [id,width,depth] of [['w387034247',36.42,98.25],['w72928361',116.59,218.15],['w411546809',90.72,116.77]]){
+    const block=read('public/'+area+'/'+ledger.sites[id].tile+'.json')[id]
+    const span=k=>{
+      const q=block.vertices.map(v=>v[k])
+      return (Math.max(...q)-Math.min(...q))/100
+    }
+    // A misplaced cap can hide the sky even when all triangles are valid.
+    assert(Math.abs(span(0)-width)<.12 && Math.abs(span(1)-depth)<.12,id+' outside mapped extent')
+    assert(block.faces.some(([m])=>m===4),id+' needs recessed soffits')
+  }
 })

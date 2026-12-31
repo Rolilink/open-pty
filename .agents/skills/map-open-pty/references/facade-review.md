@@ -624,3 +624,9 @@ distinct photos, then rerun the contributor map tests.
 - Count shafts and decks by their distinct part IDs. Measure any remaining roof attributed to the parent. A centimetre-wide gap can run the length of a block and become a full-height wall if the outline inherits the maximum level count.
 - Compare approach views with the upper part of the panorama. Keep the solid-to-open ratio of parking levels, not just their floor count. Follow the band across chamfered corners and check for heavy posts that break it.
 - Trace the line of sight before assigning a curved balcony to a specific tower. Where a neighboring wing hides the subject, record a group estimate and leave individual verification open. Keep the height and plan from the map.
+
+### Check the depth behind screens
+
+- Use both approaches to distinguish a perforated wall from its solid ends. Look for daylight between parking slabs and rails. Set the shaded wall back from the outer edge before adding uprights.
+- Compare adjacent panels from a grazing angle. A flat checkerboard needs small joints and little depth change. Reserve deep shadow for the opening below it. Match porch eaves against the height of the upper windows.
+- Keep the origin of the wall fixed when dividing a facade into bays. Check the final mesh extents against the mapped plan, including caps, not only the first row of vertices. A stray face can obscure the sky in a street view.

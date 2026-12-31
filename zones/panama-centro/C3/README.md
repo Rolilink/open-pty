@@ -56,6 +56,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/condado-sur.blend) · [GLB](../../../models/studies/condado-sur.glb) · [33 Mapillary views](../../../evidence/blocks/condado-sur.json) · [Credits](../../../credits/changes/condado-sur.json)
 
+## Pueblo Nuevo and Hato Pintado
+
+2,313 new building records in the marked area. 61 previously mapped sites retain their existing geometry. 14 studies have editable Blender and GLB files.
+
+[Neighborhood](https://rolilink.github.io/open-pty/map/#C3-pueblonuevo) · [La Gran Estación](https://rolilink.github.io/open-pty/map/#street-centro-granestacion-detail) · [Plaza Agora](https://rolilink.github.io/open-pty/map/#street-centro-agora) · [Metro Plaza](https://rolilink.github.io/open-pty/map/#street-centro-metroplaza-detail) · [12 de Octubre](https://rolilink.github.io/open-pty/map/#street-centro-octubre) · [Liberty Plaza](https://rolilink.github.io/open-pty/map/#street-centro-libertad) · [Edificio Bolívar](https://rolilink.github.io/open-pty/map/#street-centro-edificiobolivar-detail) · [Hato Pintado](https://rolilink.github.io/open-pty/map/#street-centro-hatopintado) · [Porch](https://rolilink.github.io/open-pty/map/#street-centro-pncalle)
+
+[Blender](../../../models/studies/pueblo-nuevo.blend) · [GLB](../../../models/studies/pueblo-nuevo.glb) · [29 Mapillary views](../../../evidence/blocks/pueblo-nuevo.json) · [Credits](../../../credits/changes/pueblo-nuevo.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.

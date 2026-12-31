@@ -16,7 +16,7 @@ def colonnade(b, wall, poly, top, levels, form):
         return False
     u, v = (a-x)/length, (c-z)/length
 
-    def xy(at, depth):
+    def xy(at, depth, x=x, z=z):
         return x+u*at-v*depth, z+v*at+u*depth
 
     margin = min(.71, length*.09)
@@ -69,6 +69,44 @@ def colonnade(b, wall, poly, top, levels, form):
                     b.face(7,[e0,b0,a0,f0])
                 if n==crests-1 and j==11:
                     b.face(7,[f1,a1,b1,e1])
+    if form in ("agora", "checks"):
+        # The blocks share a deep lower walk but the perforated red-and-white
+        # mall screen and the staggered dark panel pattern differ in scale.
+        mall = form == "agora"
+        lintel = top*(.41 if mall else .46)
+        b.wall(*back,0,top,3)
+        course(lintel-.24,lintel,1,2)
+        for j in range(1,divisions):
+            at = step*j
+            pier = .108 if mall else .115
+            b.trim(back,at-pier,at+pier,0,lintel-.24,depth*.93,7)
+        if not mall:
+            course(0,.14,1,2)
+            course(lintel-.37,lintel-.25,.94,5)
+        if mall:
+            a, c = width*.32, width*.66
+            b.trim(back,0,a,lintel,top,depth*.98,5)
+            b.trim(back,c,width,lintel,top,depth*.98,5)
+            b.trim(back,a,c,top-.92,top,depth*.95,7)
+            b.trim(back,a,c,lintel,lintel+.52,depth*.95,7)
+            n = max(3,round((c-a)/1.16))
+            for j in range(n+1):
+                at=a+(c-a)*j/n
+                b.trim(back,at-.148,at+.148,lintel+.52,top-.92,depth*.92,7)
+            for i in (1,2,3):
+                h=lintel+.52+(top-.92-lintel-.52)*i/4
+                b.trim(back,a,c,h-.134,h+.134,depth*.94,7)
+        else:
+            n=round(width/2.5)
+            for j in range(n):
+                u0,u1=width*j/n,width*(j+1)/n
+                for i in (0,1):
+                    h=lintel+i*(top-lintel)*.5
+                    light = (i+j)%2
+                    b.trim(back,u0+.04,u1-.04,h,h+(top-lintel)*.5-.08,
+                           depth*(.97 if light else .948),7 if light else 5)
+            course(top-.18,top,1,7)
+        return True
     if form in ("piers","pierblock"):
         # Deep vertical panels group stacked windows into alternating bays.
         red = form=="pierblock"
@@ -199,7 +237,21 @@ def colonnade(b, wall, poly, top, levels, form):
             rows = max(1, int(levels or 2))
             for i in range(rows):
                 y, high = top*i/rows, top*(i+1)/rows
-                panes(y, high-.32, 7, .95)
+                if b.ref == "w411546809":
+                    # Open parking decks have no storefront glazing across
+                    # their outer faces. Recess the shaded inner wall.
+                    b.wall(*back, y, high-.32, 4 if i else 6)
+                    course(y,y+.1,.94,7)
+                    for j in range(1,divisions):
+                        at = step*j
+                        b.trim(back,at-.13,at+.13,y,high-.32,depth*.75,7)
+                    if i:
+                        for j in range(1,divisions*4):
+                            at = step*j/4
+                            b.trim(back,at-.032,at+.032,y+.05,y+.95,depth*.87,5)
+                        course(y+.92,y+.98,.91,7)
+                else:
+                    panes(y, high-.32, 7, .95)
                 course(high-.32, high, 1, 7, cap=(i+1==rows))
                 if b.ref=="w1123199466" and i==2:
                     course(y+.1, high-.52, .8, 7)
@@ -359,6 +411,12 @@ def colonnade(b, wall, poly, top, levels, form):
             course(base, base+sill, .965, 5)
             course(base+sill, base+sill+.08, .99, 2)
         elif form == "porch":
+            if b.ref == "w1341691931":
+                course(ceiling-.74,ceiling-.5,1,5)
+                course(ceiling-.81,ceiling-.74,.98,7)
+                for j in range(1,divisions):
+                    at = step*j
+                    b.trim(back,at-.22,at+.22,0,ceiling-.82,depth*.86,7)
             if b.observed.get("doublePost"):
                 course(ceiling-.65,ceiling-.49,.99,7)
                 for j in range(1,divisions):

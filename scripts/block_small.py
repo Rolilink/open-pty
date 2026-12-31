@@ -361,7 +361,16 @@ CONDADO = dict(homes=(0xecdfce,0xe6ccb0,0xdcb89a,0xe6ddcb,0xe3ddc2,0xe4d4bf),
                profiles=("hipped","gabled","flat","gabled","hipped","flat"))
 
 
+PUEBLO = dict(homes=(0xeadcc6,0xead1a6,0xdfddd2,0xe9d9be,0xe1c3a5,0xcfb5a9,0xd0dcca,0xece7d2),
+              shops=(0xe4ded1,0xc3d0cd,0xddd5c8,0xccd1c7,0xe7e8df,0xd5cabe),
+              roofs=(0xa65a43,0xa56852,0xa6a9a7,0x945b49,0x958179,0xb4785e,0x925843,0x9aa7a5),
+              trim=(0xa66e52,0x8c9894,0x7c8590,0x998574,0xbfb8a2,0x898b7d,0x718c86),
+              profiles=("hipped","gabled","flat","gabled","hipped","flat"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="pueblo-nuevo":
+        return PUEBLO
     if row.get("neighborhood")=="condado-sur":
         return CONDADO
     if row.get("neighborhood")=="betania-norte":

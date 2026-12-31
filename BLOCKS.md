@@ -333,3 +333,11 @@ The church references date to November 2015. Both church heights are estimates. 
 [Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/condado-sur.blend) · [GLB](models/studies/condado-sur.glb) · [33 Mapillary views](evidence/blocks/condado-sur.json) · [Credits](credits/changes/condado-sur.json)
 
 The 2024 views show construction at the east end. Tower 500's final finish and the curved guards at Green Park are estimates. The 15 blocks listed in `INFERRED` in `scripts/north_towers.py` have family studies only. Their individual facades remain open for review.
+
+## Pueblo Nuevo and Hato Pintado
+
+2,313 new building records in the marked area. 61 previously mapped sites retain their existing geometry. 14 studies have editable Blender and GLB files. Open shop galleries, perforated screens and the checkerboard face of Edificio Bolívar distinguish the commercial frontages. Heights without measurements, wall returns, colors and bay spacing are estimates.
+
+[Open the C3 camera list](zones/panama-centro/C3/README.md) · [Blender](models/studies/pueblo-nuevo.blend) · [GLB](models/studies/pueblo-nuevo.glb) · [29 Mapillary views](evidence/blocks/pueblo-nuevo.json) · [Credits](credits/changes/pueblo-nuevo.json)
+
+The gallery lengths, interior parking levels and colors behind the screens are approximate. Adjacent elevated transit is a separate structure.

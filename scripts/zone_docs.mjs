@@ -114,6 +114,12 @@ for(const z of zones){
         '[Area]('+view('C3-condadosur')+') · [Torres 100 and 200]('+view('street-centro-torrescien')+') · [Condado Business Center]('+view('street-centro-cbc')+') · [Terrazas]('+view('street-centro-terrazasrey')+') · [Rokas]('+view('street-centro-rokasdos')+') · [Green Park]('+view('street-centro-greenpark')+') · [Mi Condado]('+view('street-centro-micondado')+') · [Florencia]('+view('street-centro-florencia')+')','',
         '[Blender](../../../models/studies/condado-sur.blend) · [GLB](../../../models/studies/condado-sur.glb) · [33 Mapillary views](../../../evidence/blocks/condado-sur.json) · [Credits](../../../credits/changes/condado-sur.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Pueblo Nuevo and Hato Pintado','',
+        '2,313 new building records in the marked area. 61 previously mapped sites retain their existing geometry. 14 studies have editable Blender and GLB files.','',
+        '[Neighborhood]('+view('C3-pueblonuevo')+') · [La Gran Estación]('+view('street-centro-granestacion-detail')+') · [Plaza Agora]('+view('street-centro-agora')+') · [Metro Plaza]('+view('street-centro-metroplaza-detail')+') · [12 de Octubre]('+view('street-centro-octubre')+') · [Liberty Plaza]('+view('street-centro-libertad')+') · [Edificio Bolívar]('+view('street-centro-edificiobolivar-detail')+') · [Hato Pintado]('+view('street-centro-hatopintado')+') · [Porch]('+view('street-centro-pncalle')+')','',
+        '[Blender](../../../models/studies/pueblo-nuevo.blend) · [GLB](../../../models/studies/pueblo-nuevo.glb) · [29 Mapillary views](../../../evidence/blocks/pueblo-nuevo.json) · [Credits](../../../credits/changes/pueblo-nuevo.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

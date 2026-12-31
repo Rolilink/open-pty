@@ -742,5 +742,40 @@
     "area": "condado-sur",
     "name": "Mi Condado",
     "above": "C3-micondado"
+  },
+  "w179141175": {
+    "area": "pueblo-nuevo",
+    "name": "La Gran Estación",
+    "above": "C3-granestacion"
+  },
+  "w72928361": {
+    "area": "pueblo-nuevo",
+    "name": "Plaza Agora",
+    "above": "C3-agora"
+  },
+  "w411546809": {
+    "area": "pueblo-nuevo",
+    "name": "Metro Plaza",
+    "above": "C3-metroplaza"
+  },
+  "w386255898": {
+    "area": "pueblo-nuevo",
+    "name": "Arrocha · 12 de Octubre",
+    "above": "C3-octubre"
+  },
+  "w1322724588": {
+    "area": "pueblo-nuevo",
+    "name": "Liberty Plaza",
+    "above": "C3-libertad"
+  },
+  "w387034247": {
+    "area": "pueblo-nuevo",
+    "name": "Edificio Bolívar",
+    "above": "C3-edificiobolivar"
+  },
+  "w1343812171": {
+    "area": "pueblo-nuevo",
+    "name": "Plaza Hato Pintado",
+    "above": "C3-hatopintado"
   }
 }
