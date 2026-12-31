@@ -28,7 +28,8 @@ export function inventory(){
     add('tile/'+key,{kind:'tile',name:'Survey tile '+key,source,x:(x+.5)*2000,z:(z+.5)*2000,
       counts,detail:'quick'},[readFileSync(source),counts])
   }
-  for(const layer of ['centro','streets']){
+  const batches=Object.keys(read('src/block-tiles.json')).map(id=>'blocks/'+id)
+  for(const layer of ['centro','streets',...batches]){
     if(!existsSync('models/'+layer+'.json'))continue
     const ledger=read('models/'+layer+'.json')
     for(const tile of Object.keys(ledger.tiles)){
@@ -37,8 +38,13 @@ export function inventory(){
         const meta=ledger.sites[id], [x,z]=mesh.center
         assert.equal(meta.tile,tile)
         assert(!meta.model)
-        const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:null
-        const evidence=register?read(register):null
+        const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:
+          meta.observed?.register??null
+        let evidence=register?read(register):null
+        if(evidence&&layer.startsWith('blocks/')){
+          evidence={...evidence,photos:evidence.photos.filter(p=>p.appliesTo.includes(id))}
+          assert(evidence.photos.length,'No matched photos for '+id)
+        }
         add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
           district:meta.district,detail:'quick',register,levels:meta.levels,note:meta.observed?.reason},
           [ledger.pin,meta,mesh,evidence])

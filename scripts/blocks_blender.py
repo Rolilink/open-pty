@@ -1,0 +1,326 @@
+"""Bake a compact quick model for each selected outline, retaining all mapped steps."""
+# SPDX-License-Identifier: CC0-1.0
+import argparse
+from math import hypot
+
+from shapely import Polygon, LineString, constrained_delaunay_triangles, set_precision, union_all
+from shapely.ops import orient
+
+from centro_blender import (Builder, OLD, make_poly, number, pieces, run, surfaces)
+
+
+def spans(p):
+    return zip(p, p[1:])
+
+
+def ridge(poly, shape, run_height):
+    """Plane clips keep every crease inside the exact outer ring and courtyards open."""
+    rect = poly.minimum_rotated_rectangle
+    a, b = max(spans(rect.exterior.coords), key=lambda pair: hypot(
+        pair[0][0] - pair[1][0], pair[0][1] - pair[1][1]))
+    u, v = b[0] - a[0], b[1] - a[1]
+    width = hypot(u, v)
+    if width < 1 or rect.area / width < 1:
+        return
+    u, v = u / width, v / width
+    x, z = rect.centroid.coords[0]
+    rx, rz = width / 2, rect.area / width / 2
+    height = min(run_height, max(.45, rz * .3))
+    hip = min(rx, rz) if shape == "hipped" else 0
+    if shape == "pyramidal":
+        hip = rx
+
+    def point(i, j):
+        return x + i*u - j*v, z + i*v + j*u
+
+    for sign in (-1, 1):
+        face = Polygon([point(-rx, sign*rz), point(rx, sign*rz),
+                        point(rx-hip, 0), point(-rx+hip, 0)])
+        yield face, lambda a, b: height * max(0, 1-abs((b-z)*u - (a-x)*v)/rz)
+        if hip:
+            end = Polygon([point(sign*rx, rz), point(sign*rx, -rz), point(sign*(rx-hip), 0)])
+            yield end, lambda a, b: height * max(0, min(1, (rx-abs((a-x)*u + (b-z)*v))/hip))
+
+
+class Block(Builder):
+    def __init__(self, ref, row):
+        super().__init__(ref, row)
+        self.seed = seed = int(ref[1:])
+        self.kind = row["tags"]["building"]
+        self.business = self.kind in {"bank", "office", "commercial", "retail", "hotel", "government"}
+        self.observed = row.get("observed", {})
+        if self.business:
+            self.palette[3] = (0x487887, 0x597887, 0x527783, 0x4e6c79)[seed % 4]
+        if not row["tags"].get("roof:colour"):
+            self.palette[1] = (0xadb5b3, 0xcabca5, 0xc0c9c5, 0xb3bec0, 0xd1cec2)[seed % 5]
+        self.palette.extend([(0xac7861, 0x85a8ab, 0xb0987b, 0x88a6a1)[seed % 4], 0x374f5b])
+        for k, slot in [("color", 0), ("accent", 5)]:
+            if k in self.observed:
+                self.palette[slot] = int(self.observed[k][1:], 16)
+
+        self.palette.append(self.palette[0])  # Solid body, free of the context shader.
+
+    def pitch(self, poly, shape, eave, peak):
+        for section, rise in ridge(poly, shape, peak-eave):
+            for piece in pieces(poly.intersection(section)):
+                for tri in pieces(constrained_delaunay_triangles(piece)):
+                    pts = list(orient(tri, sign=-1).exterior.coords)[:-1]
+                    self.face(1, [(x, z, eave+rise(x, z)) for x, z in pts])
+                patch = orient(piece, sign=1)
+                for ring in [patch.exterior, *patch.interiors]:
+                    for a, b in spans(ring.coords):
+                        mid = LineString([a, b]).interpolate(.5, normalized=True)
+                        if poly.boundary.distance(mid) > .001:
+                            continue
+                        h, k = round(rise(*a), 2), round(rise(*b), 2)
+                        # Fill only the exposed gable triangles above the level eave.
+                        pts = [(*a, eave)]
+                        if h:
+                            pts.append((*a, eave+h))
+                        if k:
+                            pts.append((*b, eave+k))
+                        if h or k:
+                            self.face(2, [*pts, (*b, eave)])
+
+    def roof_profile(self, polys, shape, h, standalone, tags):
+        if standalone and len(polys) == 1 and h >= 5:
+            poly = polys[0]
+            if shape in ("gabled", "hipped", "pyramidal") and poly.area > 28:
+                rect = poly.minimum_rotated_rectangle
+                narrow = rect.area / max(hypot(a[0]-b[0], a[1]-b[1])
+                                        for a, b in spans(rect.exterior.coords))
+                if narrow >= 1:
+                    cap = number(tags.get("roof:height")) or min(2.4, .19*h, max(.45, narrow*.15))
+                    eave = h - min(cap, max(.45, narrow*.15), h*.32)
+                    if self.observed.get("profile") == "gallery":
+                        eave = h - min(h*.095, max(.45, narrow*.15))
+                    if not tags.get("roof:colour"):
+                        self.palette[1] = (0xa96852, 0xbc765b, 0x909e9e, 0xb97663)[self.seed % 4]
+                    self.pitch(poly, shape, eave, h)
+                    return eave
+            # Recess the top floor inside the shell. Keep the peak at the source height.
+            if (h >= 18 and not shape) or (h >= 26 and shape == "flat"):
+                inset = [p for p in pieces(poly.buffer(-min(3.1, h*.055), join_style="mitre"))
+                         if p.area >= 19 and poly.contains(p)]
+                if inset:
+                    eave = h - min(4.5, h*.09)
+                    self.roof(poly.difference(union_all(inset)), eave)
+                    for cap in inset:
+                        self.roof(cap, h)
+                        cap = orient(cap, sign=1)
+                        for ring in [cap.exterior, *cap.interiors]:
+                            for a, b in spans(ring.coords):
+                                self.wall(*a, *b, eave, h, 3)
+                    return eave
+        for poly in polys:
+            self.roof(poly, h)
+        return h
+
+    def bay(self, edge, shell, top, floors, reserved):
+        """Carve the facade inward, so balconies never bridge two neighboring footprints."""
+        x, z, a, b, lo, hi = edge
+        length = hypot(a-x, b-z)
+        if length < 4.6 or top-lo < 3.5 or hi < top-.01:
+            return False
+        u, v = (a-x)/length, (b-z)/length
+        margin = min(length*.16, .64 if floors else .88)
+        span = length-2*margin
+        start, end = (x+margin*u, z+margin*v), (a-margin*u, b-margin*v)
+        depth = min(1.35 if floors else .56, span*.112)
+        if self.business:
+            depth *= .81
+        if self.observed:
+            depth = min(1.6, span*.14)
+        # Inspect the entire recess against the top cell, including inner rings.
+        while depth >= .21:
+            left = (start[0]-v*depth, start[1]+u*depth)
+            right = (end[0]-v*depth, end[1]+u*depth)
+            carve = Polygon([start, left, right, end])
+            if shell.covers(carve) and all(carve.disjoint(prev) for prev in reserved):
+                break
+            depth *= .55
+        else:
+            return False
+        reserved.append(carve)
+        base, soffit = lo+.28, top-.32
+        self.wall(x, z, *start, lo, top)
+        self.wall(*end, a, b, lo, top)
+        self.wall(*start, *end, lo, base, 4)
+        self.wall(*start, *end, soffit, top, 2)
+        self.wall(*start, *left, base, soffit, 2)
+        self.wall(*right, *end, base, soffit, 2)
+        contour = (start, left, right, end)
+        self.face(4, [(*p, base) for p in contour])
+        self.face(4, [(*p, soffit) for p in reversed(contour)])
+        back = [*left, *right]
+        steps = int(floors or 0)
+        tall = steps >= 8
+        ground = min(soffit-.3, max(base, (hi/steps if steps else 3.1))) if lo == 0 else base
+        if ground > base+.01:
+            self.wall(*back, base, ground, 6)
+        self.wall(*back, ground, soffit, 3 if (not steps or self.business) else 0)
+        # Slabs, reveals, and fins have horizontal faces and solid end returns.
+        slab = 5 if self.business or self.seed % 4 == 1 else 2
+        if steps:
+            for i in range(1, steps):
+                h = hi*i/steps
+                if h-.14 <= base or h+.16 >= soffit:
+                    continue
+                if self.business and tall and 1 < i < steps-1 and i % 3:
+                    continue
+                self.trim(back, 0, span, h-.14, h+.13, depth-.04, slab, False)
+        elif ground > base:
+            self.trim(back, 0, span, ground-.14, ground+.1, depth-.04, slab, False)
+        count = min(6 if tall or self.observed else 3, max(0, round(span/(4.8 if steps else 8.5))-1))
+        for i in range(1, count+1):
+            at = span*i/(count+1)
+            full = self.business or tall or self.seed % 3 == 0 or ground == base
+            # Stop the piers just forward of the slab edge. No coplanar faces.
+            self.trim(back, at-.17, at+.17, base, soffit if full else ground-.14,
+                      depth-.012, 2 if not full or i % 2 else 5)
+        if self.observed and steps and not self.business:
+            for i in range(1, steps):
+                h = hi*i/steps
+                if h+.19 <= base or h+.98 >= soffit:
+                    continue
+                # Stepped rails give a readable outline without adding floors.
+                self.trim(back, .16, span-.16, h+.14, h+.79, depth-.14, 5)
+        return True
+
+    def perimeter(self, poly, lo, hi, slot):
+        poly = orient(poly, sign=1)
+        for ring in [poly.exterior, *poly.interiors]:
+            for a, b in spans(ring.coords):
+                self.wall(*a, *b, lo, hi, slot)
+
+    def frontage(self, poly, lo, hi, floor, last, style):
+        """Rhythm only. No inferred window count is stored as evidence."""
+        poly = orient(poly, sign=1)
+        for ring in [poly.exterior, *poly.interiors]:
+            for a, b in spans(ring.coords):
+                edge = [*a, *b]
+                length = hypot(b[0]-a[0], b[1]-a[1])
+                ochre = style == "canopy" and (b[1]-a[1]) < -.66*length
+                wall = 5 if ochre else 7
+                if length < 1.6:
+                    self.wall(*edge, lo, hi, wall)
+                    continue
+                open_top = last and style in ("gallery", "canopy")
+                ribbon = style == "ribbon"
+                sill = 0 if floor == 0 or open_top else .22 if ribbon else .66
+                head = .16 if open_top else .36 if floor else .24
+                self.wall(*edge, lo, lo+sill, wall)
+                self.wall(*edge, hi-head, hi, wall)
+                self.wall(*edge, lo+sill, hi-head, 6 if open_top or not floor or ribbon else 3)
+                count = max(1, round(length/(4.3 if ribbon or open_top else 3.4)))
+                step = length/count
+                thickness = .18 if not floor or open_top else .08 if ribbon else min(.76, step*.205)
+                for j in range(count+1):
+                    centre = max(.06+thickness, min(length-.06-thickness, step*j))
+                    self.trim(edge, centre-thickness, centre+thickness,
+                              lo, hi, .11 if ribbon else .18, 2 if open_top else wall)
+
+    def continuous(self, poly, top, levels, style):
+        # Cut the wall behind the slab all around the corner. An overhang
+        # never extends into a neighbor, even on narrow irregular parcels.
+        n = int(levels)
+        depth = {"gallery": 1.05, "canopy": .68, "ribbon": .66,
+                 "balconies": 1.5, "shelves": 1.24}[style]
+        plate = poly
+        if style == "balconies":
+            plate = poly.buffer(-.74, join_style="mitre").buffer(.74, quad_segs=3).intersection(poly)
+        inner = pieces(plate.buffer(-depth, join_style="mitre").simplify(.06).intersection(poly))
+        if not inner or sum(p.area for p in inner) < .3*poly.area:
+            raise ValueError((self.ref, "check setback"))
+        apron = pieces(plate.difference(union_all(inner)))
+        rail = []
+        if style in ("gallery", "balconies"):
+            edge = plate.buffer(-.07)
+            rail = pieces(edge.difference(edge.buffer(-.13)))
+        for i in range(n):
+            lo, hi = top*i/n, top*(i+1)/n
+            thick = .36 if style == "ribbon" else .23
+            open_top = i == n-1 and style == "canopy"
+            fascia = 6 if open_top else 7 if style == "canopy" else 2
+            self.perimeter(plate, hi-thick, hi, fascia)
+            for piece in apron:
+                self.roof(piece, hi-thick, 4, down=True)
+                if i < n-1:
+                    self.roof(piece, hi, 2)
+            for core in inner:
+                self.frontage(core, lo, hi-thick, i, i == n-1, style)
+            if i and rail:
+                for p in rail:
+                    high = lo + (.28 if style == "gallery" else .72)
+                    self.perimeter(p, lo, high, 2)
+                    self.roof(p, high, 2)
+                    if style == "gallery":
+                        self.perimeter(p, lo+.86, lo+.95, 2)
+                        self.roof(p, lo+.95, 2)
+                        self.roof(p, lo+.86, 4, down=True)
+                        line = orient(p, sign=1).exterior
+                        count = round(line.length/1.75)
+                        for j in range(count):
+                            x, z = line.interpolate((j+.5)/count, normalized=True).coords[0]
+                            self.perimeter(Polygon([(x-.045,z-.045),(x+.045,z-.045),
+                                                    (x+.045,z+.045),(x-.045,z+.045)]),
+                                           high, lo+.86, 2)
+
+    def build(self):
+        sections, method = surfaces(self.ref, self.row)
+        sx, sz = self.row["street"]
+        for key, h, basis, base, caps, walls in sections:
+            tags = self.row["tags"] if key == self.ref else self.row["parts"][key]["tags"]
+            floors = OLD["storeys"].get(key) or number(tags.get("building:levels")) or None
+            polys = [p for path in caps for p in pieces(make_poly(path))]
+            top = self.roof_profile(polys, tags.get("roof:shape"), h, method == "outline", tags)
+            if key == self.ref and method == "outline":
+                low = number(tags.get("min_height")) or round(3.2*number(tags.get("building:min_level")), 2)
+                if low:
+                    if not low < top:
+                        raise ValueError((key, "review raised outline"))
+                    base = low
+                    for poly in polys:
+                        self.roof(poly, base, 4, down=True)
+                    walls = [[*e[:4], max(e[4], low), e[5]] for e in walls]
+            style = self.observed.get("profile")
+            if style and floors and floors >= 3:
+                if base or len(polys) != 1:
+                    raise ValueError((self.ref, "check street frontage"))
+                self.continuous(polys[0], top, floors, style)
+                self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
+            # The source partition snaps to a 1 cm grid. Clear that precision
+            # for the sub-centimetre edge tolerance on oblique street walls.
+            shell = set_precision(union_all(polys), 0).buffer(.003)
+            occupied = []
+
+            def score(edge):
+                x, z, a, b = edge[:4]
+                length = hypot(a-x, b-z)
+                mx, mz = sx-(x+a)*.5, sz-(z+b)*.5
+                distance = hypot(mx, mz)
+                aspect = ((b-z)*mx - (a-x)*mz) / max(.01, length*distance)
+                return (1+aspect)*min(length, 34)**.65 / (7+distance)
+
+            limit = 3 if self.observed or h > 20 else 2 if floors or h >= 10 else 1
+            if self.kind in ("bridge", "ruins", "construction", "church", "synagogue"):
+                limit = 0
+            for wall in sorted(walls, key=score, reverse=True):
+                x, z, a, b, lo, hi = wall
+                if len(occupied) < limit and self.bay(wall, shell, top, floors, occupied):
+                    continue
+                self.wall(x, z, a, b, lo, min(hi, top), 7 if self.kind in ("ruins", "bridge") else 0)
+            self.groups.append([key, h, basis, base, floors, len(self.faces)])
+        if not self.faces:
+            raise ValueError(self.ref)
+        return method, max(section[1] for section in sections)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("area")
+    parser.add_argument("--write", action="store_true")
+    parser.add_argument("--save", action="store_true")
+    args = parser.parse_args()
+    run(args.write, args.save, "blocks/" + args.area, Block)

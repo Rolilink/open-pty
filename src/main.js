@@ -751,6 +751,18 @@ const eastViews=[
 ]
 const fieldViews = [
   ...tour,...skylineViews,...avenueViews,...pacoraViews,...northViews,...transitViews,...westViews,...eastViews,...crossingViews,
+  ['C1-alturas','Calidonia · Manzanas',-2100,440,798,139,44,15],
+  ['C1-medallon','Calidonia · Medallón',-1955,-518,112,31,31,12],
+  ['street-centro-medallon','Medallón · Galería',-1956,-519,43.76,27.49,-8],
+  ['street-centro-medallon-detail','Medallón · Esquina',-1959,-523,47.11,-48.47,-7],
+  ['street-centro-calidonia-color','Calidonia · Esquina verde',-2168,731,37.35,-57.17,-9],
+  ['street-centro-calidonia-aleros','Calidonia · Aleros',-1920,-430,27.33,55.71,-13],
+  ['C2-trama','Bella Vista · Trama urbana',-600,-2020,744,-48,38,34],
+  ['street-centro-mariadelcarmen','El Cangrejo · Balcones',-467,-2641,28.54,-55.18,-11],
+  ['street-centro-comercios','El Cangrejo · Locales',-497,-2067,49.96,14.04,-8],
+  ['street-centro-calidonia-aleros-oeste','Calidonia · Aleros al oeste',-1915,-424,33.43,54.87,-9],
+  ['C2-mariadelcarmen','El Cangrejo · P.H. María del Carmen',-467,-2641,113,-34,31,30],
+  ['street-centro-mariadelcarmen-detail','El Cangrejo · Retorno de los balcones',-466,-2641,17.78,-20.56,-16],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],

@@ -414,3 +414,7 @@ When the underside of a corner forms a triangle above the previous floor, model 
 [MultiBank 50](../../../../STREETS.md#edificio-multibank-50) has two walls that look different at the same height. A red beam frames an open front and turns into a broad side wall with a slot. Trace the whole turn on at least two views. Check below the canopy for daylight, columns and parking bays before filling the ground floor with glass.
 
 Terminate perpendicular backing planes at their intersection. A hidden wall can otherwise cross the neighboring recess, filling a slot or leaving a tall dark line through the glass. Measure the side slot, the wall beside it and the opening below with separate ray probes. Check the facing street and the side drive from their own cameras.
+
+### Check the underside and the uphill entry
+
+At Edificio Medallón (w1311883203), divide the space below the eaves into the tagged floors before adding the hip. Walk around both visible corners in clay. A continuous slab should keep its underside through the turn. At the green Calidonia corner (w384109499), leave a deep shadow beneath the canopy without adding another level. Check the uphill storefront against the actual grade, and test the clearance of any raised passage. For diagonal walls, clear the snap precision before applying a tolerance smaller than the source grid. Count actual inset faces after baking. A successful export alone can hide lost recesses.

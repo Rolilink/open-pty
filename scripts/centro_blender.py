@@ -364,7 +364,7 @@ def save_json(path, obj):
 
 
 def run(write, save, group="centro", builder=Builder):
-    if group not in ("centro","streets"):
+    if group not in ("centro","streets") and not re.fullmatch(r"blocks/[a-z][a-z-]{1,48}", group):
         raise ValueError(group)
     check()
     data = json.loads((ROOT / f".cache/{group}-plan.json").read_text())
@@ -372,10 +372,10 @@ def run(write, save, group="centro", builder=Builder):
         raise ValueError("Unexpected plan")
     grade = json.loads((ROOT / f".cache/{group}-grades.json").read_text())
     export = ROOT / f"public/{group}" if write else ROOT / f".cache/{group}-output"
-    export.mkdir(exist_ok=True)
+    export.mkdir(exist_ok=True, parents=True)
     bundle = ROOT / f".cache/{group}-scenes"
     if save:
-        bundle.mkdir(exist_ok=True)
+        bundle.mkdir(exist_ok=True, parents=True)
     tiles = defaultdict(list)
     ledger = {}
     skipped = data["nested"]
@@ -385,6 +385,8 @@ def run(write, save, group="centro", builder=Builder):
         entry = {k:row[k] for k in ["name", "district", "balboa", "levels", "model", "tile"]}
         entry.update(version=row["tags"]["version"], kind=row["tags"]["building"],
                      parts={p:r["tags"]["version"] for p,r in row["parts"].items()})
+        if group.startswith("blocks/"):
+            entry.update(basis=row["basis"], category=row["category"])
         if "observed" in row:
             entry["observed"] = row["observed"]
         ledger[key] = entry
@@ -405,6 +407,8 @@ def run(write, save, group="centro", builder=Builder):
             building = builder(key, data["buildings"][key])
             try:
                 result, method = building.bake(*grade[key])
+                if group.startswith("blocks/"):
+                    bpy.data.objects[key]["note"] = "Quick model. Estimated relief and grade. See BLOCKS.md."
                 if group == "streets":
                     bpy.data.objects[key]["note"]="Illustrative finishes and relief. See STREETS.md for evidence and grade."
             except Exception:
@@ -434,7 +438,15 @@ def run(write, save, group="centro", builder=Builder):
                  attribution="© OpenStreetMap contributors", license="ODbL-1.0",
                  tiles=catalog, sites=ledger)
     manifest = ROOT / f"models/{group}.json" if write else export / f"{group}.json"
+    if not write:
+        manifest = export / (Path(group).name + ".json")
+    manifest.parent.mkdir(exist_ok=True, parents=True)
     save_json(manifest, index)
+    if write and group.startswith("blocks/"):
+        keys = ROOT / "src/block-tiles.json"
+        layers = json.loads(keys.read_text()) if keys.exists() else {}
+        layers[Path(group).name] = sorted(catalog)
+        save_json(keys, dict(sorted(layers.items())))
     print("Blender", bpy.app.version_string, "buildings", sum(summary.values()), "tiles", len(tiles))
     print("Methods", dict(summary), "triangles", sum(t["triangles"] for t in catalog.values()))
 

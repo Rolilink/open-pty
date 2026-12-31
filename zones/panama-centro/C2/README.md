@@ -8,6 +8,10 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 [![Calle 50 and Paitilla in Open PTY](https://rolilink.github.io/open-pty/media/C2.jpg)](https://rolilink.github.io/open-pty/map/#sky-point)
 
+## Bella Vista blocks
+
+[From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
+
 ## Western Calle 50
 
 [Arti Muebles from above](https://rolilink.github.io/open-pty/map/#C2-artimuebles) · [P.H. Koroni 23 at street level](https://rolilink.github.io/open-pty/map/#street-centro-koroni) · [Fundación Gabriel Lewis Galindo](https://rolilink.github.io/open-pty/map/#C2-galindo) · [Pedrechi corner](https://rolilink.github.io/open-pty/map/#street-centro-pedrechi) · [Pacifico stair](https://rolilink.github.io/open-pty/map/#street-centro-pacificocalle-detail) · [Photo record](https://rolilink.github.io/open-pty/contributors/#district/w383809412) · [Models and estimates](../../../STREETS.md#western-calle-50)

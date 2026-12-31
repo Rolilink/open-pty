@@ -1,0 +1,235 @@
+{
+  "context": "The matched views describe these street fronts only. Finishes, depths, rear walls and grade are estimates. No photographic pixels are distributed.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w384109499": {
+      "view": [
+        -2203,
+        758
+      ],
+      "color": "#71976e",
+      "accent": "#d7a659",
+      "reason": "The green and ochre corner abuts a lower block. The color boundary is approximate and the visible roof cover is not another measured level.",
+      "profile": "canopy"
+    },
+    "w1311883203": {
+      "view": [
+        -1936,
+        -481
+      ],
+      "color": "#ded5be",
+      "accent": "#b46346",
+      "reason": "A continuous pale balcony edge turns below the tile roof. The upper gallery is more open. Four levels share the height below the eaves. Crest detail and hidden openings are unresolved.",
+      "profile": "gallery"
+    },
+    "w1569580424": {
+      "view": [
+        -1898,
+        -415
+      ],
+      "color": "#e5dda9",
+      "accent": "#eae2ca",
+      "reason": "Deep pale shelf bands sit above the shaded ground wall. The adjacent low row remains separate.",
+      "profile": "shelves"
+    },
+    "w383857314": {
+      "view": [
+        -485,
+        -2019
+      ],
+      "color": "#cfc2a0",
+      "accent": "#876452",
+      "reason": "Low block on the left side of the junction below its taller neighbor. Horizontal openings are shaded. Three tagged levels remain distinct from the roof sign.",
+      "profile": "ribbon"
+    },
+    "w1346967643": {
+      "view": [
+        -473,
+        -2629
+      ],
+      "color": "#d5d4c6",
+      "accent": "#f0e9d7",
+      "reason": "At the inside corner, horizontal balconies and a recessed ground level face the avenue. Curved rails, vehicles and signage are unresolved.",
+      "profile": "balconies"
+    }
+  },
+  "photos": [
+    {
+      "captureId": "391886370058694",
+      "url": "https://www.mapillary.com/app/?pKey=391886370058694",
+      "title": "Mapillary 391886370058694",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704580560200,
+      "date": "2024-01-06",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "2fd8641cd4d3bbb831ffc25b2d0c883da42378e685db39614d54077fd9c0f12b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 391886370058694 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2203.41,
+        758.06,
+        49
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w384109499"
+      ],
+      "observations": "Facing northeast past the bus, a green street wall and yellow end sit below a dark, overhanging canopy. Street-level openings are obscured."
+    },
+    {
+      "captureId": "339002277599177",
+      "url": "https://www.mapillary.com/app/?pKey=339002277599177",
+      "title": "Mapillary 339002277599177",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1542386217112,
+      "date": "2018-11-16",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6b2d2158cdc1059608a2aa1d46265b44a6723245d2689266afa593b1603d235e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 339002277599177 by edward, CC BY-SA 4.0",
+      "camera": [
+        -1994.08,
+        -492.46,
+        11.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1311883203"
+      ],
+      "observations": "Oblique view at the intersection. Pale balcony edges wrap the low corner building on the right. Wires hide some openings."
+    },
+    {
+      "title": "Mapillary (757220100384502, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H35M28S426.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%28757220100384502%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H35M28S426.jpg&oldid=1315595341",
+      "sha1": "bf19508acf99e761e7f59f962188ee82dd570f81",
+      "date": "2025-08-27",
+      "creator": "edward",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Mapillary (757220100384502, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H35M28S426.jpg by edward, CC BY-SA 4.0 via Wikimedia Commons",
+      "original": "https://www.mapillary.com/app/?pKey=757220100384502",
+      "camera": [
+        -1931.38,
+        -474.11
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1311883203"
+      ],
+      "observations": "From the southeast along the side road, the upper gallery has continuous railings beneath a red-brown roof. Occluded rear elevation."
+    },
+    {
+      "title": "Mapillary (3866356493664254, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H35M29S374.jpg",
+      "url": "https://commons.wikimedia.org/w/index.php?title=File%3AMapillary_%283866356493664254%2C_t95PN0WAXoOs7iJvBujZbg%29_%28edward%29_2025-08-27_14H35M29S374.jpg&oldid=1316630821",
+      "sha1": "12fcafe7663f97092c073c43b9f2d1fe3ac6c139",
+      "date": "2025-08-27",
+      "creator": "edward",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Mapillary (3866356493664254, t95PN0WAXoOs7iJvBujZbg) (edward) 2025-08-27 14H35M29S374.jpg by edward, CC BY-SA 4.0 via Wikimedia Commons",
+      "original": "https://www.mapillary.com/app/?pKey=3866356493664254",
+      "camera": [
+        -1935.97,
+        -480.56
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1311883203"
+      ],
+      "observations": "One step farther northwest on the approach, the upper corner has a crest, the outer shade bands turn the corner, and the ground floor is framed in bays."
+    },
+    {
+      "captureId": "480140599969120",
+      "url": "https://www.mapillary.com/app/?pKey=480140599969120",
+      "title": "Mapillary 480140599969120",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1448114275000,
+      "date": "2015-11-21",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "02a510dcfa624985db70ef1cfce37185e4d6eb16e5d453d701cb70db0c5d17e7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 480140599969120 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -1898.37,
+        -414.85,
+        341.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1569580424"
+      ],
+      "observations": "Looking up the narrow road toward the main intersection, the taller west side has continuous slab-like projections returning at its corner."
+    },
+    {
+      "captureId": "3961037687344670",
+      "url": "https://www.mapillary.com/app/?pKey=3961037687344670",
+      "title": "Mapillary 3961037687344670",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447516823000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "9893a6c286a6049e3feba7969cb0ed53640ba8aa2dd9d44834f79e56c30c3907",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3961037687344670 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -484.66,
+        -2019.34,
+        0.3
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w383857314"
+      ],
+      "observations": "Looking along the street past the low commercial corner on the left. The darker horizontal openings sit under light strips below an upright sign."
+    },
+    {
+      "captureId": "966435831848920",
+      "url": "https://www.mapillary.com/app/?pKey=966435831848920",
+      "title": "Mapillary 966435831848920",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704877002000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e95399af403ef584ff807e7253e46c831ff203e78951c80ce20482486b39ca09",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 966435831848920 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -473.41,
+        -2628.65,
+        290.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1346967643"
+      ],
+      "observations": "On the north side of the avenue a light-colored apartment block has a recessed street wall and projecting, shadowed rail edges under a deep cap."
+    }
+  ]
+}

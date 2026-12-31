@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {checkCapture} from './mapillary_capture.mjs'
 import {execFileSync} from 'node:child_process'
 import {read} from './credit_inventory.mjs'
-import {streetViews,sceneViews} from './street_views.mjs'
+import {streetViews,sceneViews,blockViews} from './street_views.mjs'
 import {streetSurvey} from './street_survey.mjs'
 import {verify,checkEntry} from './credits.mjs'
 import {writeFileSync} from 'node:fs'
@@ -111,7 +111,7 @@ export function records(ledger=verify()){
     edits[event.key]=publishEvent(event)
   }
   corrections(state,edits,base,read('credits/corrections.json'))
-  const views=streetViews(),nativeViews=sceneViews()
+  const views=new Map([...streetViews(),...blockViews()]),nativeViews=sceneViews()
   const places=[]
   for(const [id,m] of items){
     const item=state.get(id)

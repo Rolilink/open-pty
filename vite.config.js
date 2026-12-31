@@ -31,6 +31,13 @@ function publicFiles() {
     if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown street tile '+key)
     add('streets/'+key+'.json')
   }
+  for(const [area,keys] of Object.entries(json('src/block-tiles.json'))){
+    if(!/^[a-z][a-z-]{1,48}$/.test(area))throw Error('Unknown block batch '+area)
+    for(const key of keys){
+      if(!/^-?\d+_-?\d+$/.test(key)||!raw.has('city/'+key+'.json'))throw Error('Unknown block tile '+key)
+      add('blocks/'+area+'/'+key+'.json')
+    }
+  }
   raw.set('THREE-LICENSE.txt','node_modules/three/LICENSE')
   return raw
 }

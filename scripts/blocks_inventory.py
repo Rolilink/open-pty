@@ -1,0 +1,148 @@
+"""Build the reproducible quick-pass queue. Read only the pinned local OSM extract."""
+# SPDX-License-Identifier: CC0-1.0
+from argparse import ArgumentParser
+from collections import Counter, defaultdict
+import json
+from pathlib import Path
+
+from shapely import LineString, Polygon, STRtree, get_parts, set_precision
+from shapely.ops import nearest_points
+
+from calidonia_block import PIN, PBF, ROOT, check_pause, require
+from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
+from city import OUT, rings
+
+AREAS = {"centro": ("Calidonia", "Bella Vista")}
+# Two ways share identical exterior geometry. Use the ID retained by city.py.
+ALIASES = {"w596680787": "w226292339", "w853871018": "w386082248"}
+# Skip ambiguous canopies, sheds, low houses and industrial shells without levels.
+CONTEXT = {"yes", "apartments", "commercial", "hotel", "office", "residential",
+           "college", "university", "dormitory", "retail", "public", "civic",
+           "government", "hospital", "school", "mixed_use", "bank", "detached"}
+
+
+def read(name):
+    return json.loads((ROOT / name).read_text())
+
+
+def owned():
+    covered = set(NESTED)
+    for name in ("centro", "streets"):
+        covered.update(read("models/" + name + ".json")["sites"])
+    covered.add(read("models/frontages/hilton.json")["ref"])
+    for model in read("models/native.json"):
+        covered.update(model.get("replaces", []))
+    return covered
+
+
+def anchors_and_roads(keys):
+    anchors, roads = {}, []
+    for path in sorted(OUT.glob("*_*.json")):
+        check_pause()
+        tile = json.loads(path.read_text())
+        for ref, h, basis, paths in tile["buildings"]:
+            if ref in keys:
+                require(ref not in anchors, f"Non-unique anchor {ref}")
+                anchors[ref] = (path.stem, h, basis, paths)
+        for _, _, bridge, line in tile["roads"]:
+            if not bridge and len(line) >= 2:
+                roads.append(LineString(line))
+    return anchors, STRtree(roads)
+
+
+def select(area, point, district):
+    return district in AREAS[area]
+
+
+def scan(source, area):
+    boundaries = DISTRICTS
+    districts, axis, buildings, parts = read_pbf(source, boundaries)
+    release = owned()
+    ids = list(parts)
+    shapes = STRtree([p for _, p in parts.values()])
+    names = list(districts)
+    index = STRtree(list(districts.values()))
+    inputs = {}
+    aliases = {}
+    for ref, (tags, geom) in buildings.items():
+        point = geom.representative_point()
+        regions = sorted(names[i] for i in index.query(point, predicate="within"))
+        if not regions or not select(area, point, regions[0]):
+            continue
+        if ref in ALIASES:
+            other = ALIASES[ref]
+            require(buildings[other][1].exterior.equals(geom.exterior), f"Check duplicate {ref}")
+            aliases[ref] = other
+            continue
+        if ref not in NESTED:
+            inputs[ref] = (regions[0], tags, geom, point)
+    anchors, roads = anchors_and_roads(inputs)
+    counts, chosen = defaultdict(Counter), {}
+    register = f"evidence/blocks/{area}.json"
+    notes = read(register)["sites"]
+    for ref, (district, tags, geom, point) in sorted(inputs.items()):
+        if len(chosen) % 200 == 0:
+            check_pause()
+        parts_here = {}
+        for i in sorted(shapes.query(geom, predicate="intersects")):
+            p = ids[i]
+            tag, shape = parts[p]
+            share = shape.intersection(geom).area / shape.area
+            if share >= .98 or (REVIEW.get(p) == ref and share > .85):
+                parts_here[p] = tag, shape, share
+        n = max([levels(tags)] + [levels(tag) for tag, _, _ in parts_here.values()])
+        require(n == int(n), f"Check fractional level {ref}")
+        require(ref in anchors, f"Missing city anchor {ref}")
+        tile, h, basis, outline = anchors[ref]
+        count = counts[district]
+        if 0 < n < 3:
+            count["below"] += 1
+            continue
+        if ref in release:
+            count["priorTagged" if n else "priorOther"] += 1
+            continue
+        if n >= 3:
+            category = "tagged"
+        elif basis == "height" and h >= 9:
+            category = "height"
+        elif ref in notes and "estimate" in notes[ref]:
+            require(basis == "type", f"Preserve the tagged height of {ref}")
+            h, basis, category = notes[ref]["estimate"], "visual estimate", "observed"
+        elif basis == "type" and tags["building"] in CONTEXT and geom.area >= 60:
+            # Keep the existing type estimate, including when it looks too low.
+            # Explicitly exclude these from the three-plus-storey denominator.
+            category = "context"
+        else:
+            count["unresolved"] += 1
+            continue
+        count[category] += 1
+        row = dict(name=tags.get("name", ""), tags=tags, levels=int(n) or None,
+                   district=district, category=category, model=None, tile=tile,
+                   balboa=round(axis.distance(geom), 2), outline=outline, height=h, basis=basis,
+                   center=[round(point.x, 2), round(point.y, 2)],
+                   parts={p: dict(tags=t, share=round(share, 4),
+                          shapes=[rings(g) for g in get_parts(set_precision(shape, .01))
+                                  if g.geom_type == "Polygon" and g.area > .01])
+                          for p, (t, shape, share) in sorted(parts_here.items())})
+        if ref in notes:
+            row["observed"] = dict(register=register, **notes[ref])
+        street = roads.geometries[roads.nearest(point)]
+        target = nearest_points(point, street)[1]
+        row["street"] = row.get("observed", {}).get("view", [round(target.x, 2), round(target.y, 2)])
+        chosen[ref] = row
+    require(set(notes) <= set(chosen), f"Outdated observations {set(notes) - set(chosen)}")
+    return dict(pin=PIN, area=area, boundaries={k:v for k,v in boundaries.items() if v in AREAS[area]},
+                aliases=aliases, nested={}, counts=dict(sorted(counts.items())), buildings=chosen)
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("area", choices=AREAS)
+    parser.add_argument("--pbf", type=Path, default=PBF)
+    args = parser.parse_args()
+    plan = scan(args.pbf, args.area)
+    check_pause()
+    out = ROOT / ".cache/blocks" / (args.area + "-plan.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(plan, ensure_ascii=False, separators=(",", ":")) + "\n")
+    print(len(plan["buildings"]), "buildings", plan["counts"])
