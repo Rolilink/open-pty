@@ -1,0 +1,886 @@
+{
+  "context": "Central Betania has pale mid-rise apartment blocks with inset galleries, low multi-bay businesses and narrow residential drives. The camera positions vary between local streets and arterials. Glazing, fencing, occupied units and rear elevations are approximate.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w1287452854": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -327.14,
+        -4203.1
+      ],
+      "version": 1,
+      "reason": "Five tagged apartment levels with a central gallery and exposed upper slab. Light side walls flank a recessed core.",
+      "depth": 2.25,
+      "bays": 3,
+      "pier": 0.33,
+      "wings": true,
+      "front": "loggia",
+      "color": "#e7d095",
+      "accent": "#46515c",
+      "glass": "#556775"
+    },
+    "w1305582973": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -539.01,
+        -4547.03
+      ],
+      "version": 1,
+      "reason": "A central stack of balconies with light front walls and darker slots faces the road. The first entrance is shaded.",
+      "bays": 3,
+      "depth": 1.9,
+      "wings": true,
+      "pier": 0.26,
+      "front": "porch",
+      "color": "#ede4d3",
+      "accent": "#cbb596",
+      "glass": "#576472"
+    },
+    "w1288576475": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -835.5,
+        -4061.95
+      ],
+      "version": 2,
+      "reason": "Four tagged floors with an open lower edge and curved crests. Keep the curved ends below the mapped roof height.",
+      "bays": 4,
+      "depth": 1.6,
+      "crests": 3,
+      "frontAt": [
+        [
+          -819.3,
+          -4029.9
+        ],
+        [
+          -824.8,
+          -4047.9
+        ],
+        [
+          -819.5,
+          -4055.4
+        ]
+      ],
+      "front": "porch",
+      "color": "#e6c788",
+      "accent": "#b69a6f",
+      "glass": "#4d5c65"
+    },
+    "w1312662097": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        37.49,
+        -4793.74
+      ],
+      "version": 1,
+      "reason": "Four levels of light walls with vertical dark panels around a recessed balcony stack. The lower gate is omitted.",
+      "bays": 5,
+      "depth": 1.33,
+      "front": "piers",
+      "color": "#ece7df",
+      "accent": "#4b4b50",
+      "glass": "#435266"
+    },
+    "w1283379940": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -200.15,
+        -4706.42
+      ],
+      "version": 2,
+      "reason": "The parish building has a broad pale front beneath a pitched upper edge. The deeper side passages are uncertain.",
+      "bays": 3,
+      "depth": 1.4,
+      "roofForm": "gabled",
+      "pier": 0.32,
+      "front": "arcade",
+      "color": "#d6c7a9",
+      "accent": "#857965",
+      "glass": "#475b6e"
+    },
+    "w1313401009": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -41.42,
+        -4502.79
+      ],
+      "version": 1,
+      "reason": "Pale hall with a warm pitched roof and shaded lower openings. The two-level outline stays at its tagged height.",
+      "bays": 7,
+      "depth": 1.66,
+      "roofForm": "hipped",
+      "front": "band",
+      "color": "#ead6b3",
+      "accent": "#b05239",
+      "glass": "#4a5e64"
+    },
+    "w386044820": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -658.56,
+        -4573.23
+      ],
+      "version": 2,
+      "reason": "The supermarket has a continuous pale fascia above its glass storefront and shaded parking court. No marks are copied.",
+      "bays": 11,
+      "depth": 1.57,
+      "front": "showroom",
+      "color": "#e2dfd8",
+      "accent": "#a2afb2",
+      "glass": "#435460"
+    },
+    "w386247076": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -20.15,
+        -4444.19
+      ],
+      "version": 2,
+      "reason": "The plaza keeps its mapped low street frontage and separate four-level part. Recent frontage finishes are unknown.",
+      "color": "#b5bbc3",
+      "accent": "#62707f",
+      "glass": "#4d5b6c"
+    },
+    "r18468683": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -238.41,
+        -4955.56
+      ],
+      "version": 1,
+      "reason": "The commercial row has separate roof heights and open bays. Rebuild with the two mapped parts and keep their levels.",
+      "color": "#d5d3c4",
+      "accent": "#977052",
+      "glass": "#4a5f6b"
+    },
+    "w727344167": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        -239.83,
+        -5019.41
+      ],
+      "version": 3,
+      "reason": "Three-level trade building with one bright vertical block and a white return. Openings and entry depth are estimated.",
+      "depth": 1.23,
+      "bays": 2,
+      "front": "pierblock",
+      "color": "#e0dacf",
+      "accent": "#b43a37",
+      "glass": "#444955"
+    },
+    "w1313520426": {
+      "profile": "mall",
+      "region": "betania-centro",
+      "view": [
+        -117.84,
+        -4356.14
+      ],
+      "version": 1,
+      "reason": "One-level plaza with light roller shutters and a short dark edge. The approach view does not establish tenant widths.",
+      "bays": 6,
+      "depth": 0.86,
+      "front": "market",
+      "color": "#e1d9ca",
+      "accent": "#78534b",
+      "glass": "#445462"
+    },
+    "w387032971": {
+      "profile": "landmark",
+      "region": "betania-centro",
+      "view": [
+        246.3,
+        -4575.24
+      ],
+      "version": 3,
+      "reason": "The roadside industrial wall has a nearly continuous pale band and an open loading bay toward its side.",
+      "bays": 6,
+      "glassBays": [
+        4
+      ],
+      "front": "workshop",
+      "color": "#d7d1bf",
+      "accent": "#605e56",
+      "glass": "#475766"
+    },
+    "w1313317619": {
+      "profile": "small",
+      "region": "betania-centro",
+      "view": [
+        17.5,
+        -4709.42
+      ],
+      "version": 1,
+      "reason": "A residential palette sample from a partly obscured street. The roof and upper paint are the visible features."
+    },
+    "w727344177": {
+      "profile": "small",
+      "region": "betania-centro",
+      "view": [
+        -236.25,
+        -4874.36
+      ],
+      "version": 3,
+      "reason": "Neighborhood context for awnings and service doors. The photo cannot establish the levels of the selected outline."
+    }
+  },
+  "photos": [
+    {
+      "captureId": "8421540737865555",
+      "url": "https://www.mapillary.com/app/?pKey=8421540737865555",
+      "title": "Mapillary 8421540737865555",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555799000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "0ddff69777ae7bb97e8fb805e02ad5a8e92d995f12d070d64f1ce0d6b9121f1a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 8421540737865555 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -327.14,
+        -4203.1,
+        340.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1287452854"
+      ],
+      "observations": "Pale vertical returns frame the recessed middle and a shallow cap shades the top level."
+    },
+    {
+      "captureId": "1126876435234717",
+      "url": "https://www.mapillary.com/app/?pKey=1126876435234717",
+      "title": "Mapillary 1126876435234717",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555795000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "49d8214606ec8b49657e59312a6348dec2fc8e9e5504c499f9eae5f8f3bd8846",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1126876435234717 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -313.14,
+        -4165.32,
+        340
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1287452854"
+      ],
+      "observations": "The side angle shows a light wall and a dark vertical stack near the narrow end."
+    },
+    {
+      "captureId": "986765619714885",
+      "url": "https://www.mapillary.com/app/?pKey=986765619714885",
+      "title": "Mapillary 986765619714885",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555847000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "16b696a67350b8c858afb3cae3b7144c008ec70f2443cc4f334a4cba430a3b54",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 986765619714885 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -539.01,
+        -4547.03,
+        306
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1305582973"
+      ],
+      "observations": "The middle balconies sit back from the pale edge with two narrow vertical windows to the sides."
+    },
+    {
+      "captureId": "987912226385727",
+      "url": "https://www.mapillary.com/app/?pKey=987912226385727",
+      "title": "Mapillary 987912226385727",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555845000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e558074ebb414d798f70f4456be7ad0c1a99aca36f00d0a1e9e3e087ed4c9f18",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 987912226385727 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -525.2,
+        -4535.94,
+        309
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1305582973"
+      ],
+      "observations": "The view across the corner shows a much quieter long return with smaller openings."
+    },
+    {
+      "captureId": "1607895083397518",
+      "url": "https://www.mapillary.com/app/?pKey=1607895083397518",
+      "title": "Mapillary 1607895083397518",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555079000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "64ab05dbd60e9048e89ad0ff43b55d5c7dd8cad63f2ea78b3728623c7b4b2b8e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1607895083397518 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -835.5,
+        -4061.95,
+        73.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1288576475"
+      ],
+      "observations": "Curved tops repeat over groups of recessed balconies on the ochre frontage."
+    },
+    {
+      "captureId": "1211741400193324",
+      "url": "https://www.mapillary.com/app/?pKey=1211741400193324",
+      "title": "Mapillary 1211741400193324",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555081000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a8d429551b0f70fb2456239c3b62a7862a9b3359d995974235425c477049d13d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1211741400193324 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -812.96,
+        -4068.7,
+        73
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1288576475"
+      ],
+      "observations": "The corner has an open lower storey under pale rails and a rounded crown."
+    },
+    {
+      "captureId": "802798457305026",
+      "url": "https://www.mapillary.com/app/?pKey=802798457305026",
+      "title": "Mapillary 802798457305026",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530443000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "dbf0b3251e10e5557a6a9081d8348259c7abadc0925ec03908c059580bf4012d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 802798457305026 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        37.49,
+        -4793.74,
+        90.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1312662097"
+      ],
+      "observations": "The four floors have dark vertical bays between tall white piers and a solid upper cap."
+    },
+    {
+      "captureId": "1090130224814554",
+      "url": "https://www.mapillary.com/app/?pKey=1090130224814554",
+      "title": "Mapillary 1090130224814554",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530630000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "7a41470cca793cefe8fd41c4682df5161bf394009b6cb06469687ecc66285eb0",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1090130224814554 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        83.99,
+        -4758.74,
+        345.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1312662097"
+      ],
+      "observations": "The corner reveals a darker side panel and a perimeter fence."
+    },
+    {
+      "captureId": "680751310831096",
+      "url": "https://www.mapillary.com/app/?pKey=680751310831096",
+      "title": "Mapillary 680751310831096",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704554651000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "01890956e87c028800ed75847960e7e9972f6513775f643ba557ea095574280f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 680751310831096 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -200.15,
+        -4706.42,
+        167.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1283379940"
+      ],
+      "observations": "A light facade rises behind a short wall at the side of the road. The central decoration is omitted."
+    },
+    {
+      "captureId": "222802949266505",
+      "url": "https://www.mapillary.com/app/?pKey=222802949266505",
+      "title": "Mapillary 222802949266505",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530841000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "65d6afea73ecbc05f975f9a5dbab52392acff159afbfbd3b10d4b7690b1a3a59",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 222802949266505 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -41.42,
+        -4502.79,
+        69.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313401009"
+      ],
+      "observations": "A shallow red roof and a horizontal row of windows appear above a shaded base."
+    },
+    {
+      "captureId": "478361403499550",
+      "url": "https://www.mapillary.com/app/?pKey=478361403499550",
+      "title": "Mapillary 478361403499550",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530861000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "08e6140ef192f25bb1cd954f326afb2fb029d50434801b012e1afe86614f13a2",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 478361403499550 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -35.28,
+        -4488.87,
+        54.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313401009"
+      ],
+      "observations": "A second street view shows an uphill approach along the edge of the property."
+    },
+    {
+      "captureId": "863820885785188",
+      "url": "https://www.mapillary.com/app/?pKey=863820885785188",
+      "title": "Mapillary 863820885785188",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555183000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "114bd684c0acac3c68839c05ca8b0b430aed7901a2f7a24bd9da75f928faf075",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 863820885785188 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -658.56,
+        -4573.23,
+        51.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386044820"
+      ],
+      "observations": "A low white commercial strip stands on the far side of the court."
+    },
+    {
+      "captureId": "303014528199641",
+      "url": "https://www.mapillary.com/app/?pKey=303014528199641",
+      "title": "Mapillary 303014528199641",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1611847524298,
+      "date": "2021-01-28",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "48ed32dc420c86b44ce265ba8d91b63e8254ce59ccac20a6f60cac051ecb90b5",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 303014528199641 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -514.77,
+        -4543.2,
+        311.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386044820"
+      ],
+      "observations": "The older angle reveals separated storefront bays below a light band."
+    },
+    {
+      "captureId": "1183531842832592",
+      "url": "https://www.mapillary.com/app/?pKey=1183531842832592",
+      "title": "Mapillary 1183531842832592",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704555867000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a7dfca80645fd6c6765074c62c0e05c7b006f62295e5867a8583238a296f0203",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1183531842832592 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -651.93,
+        -4633.26,
+        346.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386044820"
+      ],
+      "observations": "The corner view confirms a thin projecting strip over dark windows."
+    },
+    {
+      "captureId": "1512832129062973",
+      "url": "https://www.mapillary.com/app/?pKey=1512832129062973",
+      "title": "Mapillary 1512832129062973",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530879000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3389cc97a5ebe6a47b9c3fe3016ae94acb5645e5d250879f54d8fa75743c69a6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1512832129062973 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -20.15,
+        -4444.19,
+        71.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386247076"
+      ],
+      "observations": "A shaded metal lip projects over low workshop doors."
+    },
+    {
+      "captureId": "582662265975226",
+      "url": "https://www.mapillary.com/app/?pKey=582662265975226",
+      "title": "Mapillary 582662265975226",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530892000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "8de649492f608e77684c5b0a291e5fad21278d7accb73108857fcf880eb044c8",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 582662265975226 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -7.8,
+        -4425.56,
+        58.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w386247076"
+      ],
+      "observations": "A second angle shows the lower row and a taller light volume set behind."
+    },
+    {
+      "captureId": "1110599796622734",
+      "url": "https://www.mapillary.com/app/?pKey=1110599796622734",
+      "title": "Mapillary 1110599796622734",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704554625000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "98847d339b2df603f2a8f6712847744784fe799d91ee6c7b7d46c4f3084328fd",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1110599796622734 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -238.41,
+        -4955.56,
+        179
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r18468683"
+      ],
+      "observations": "A shaded blue-gray frontage has an upper level behind horizontal rails."
+    },
+    {
+      "captureId": "1034737037606577",
+      "url": "https://www.mapillary.com/app/?pKey=1034737037606577",
+      "title": "Mapillary 1034737037606577",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704653071000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6a4da13b23d1908edf47fa97163a0225273481ac9f6ded2ed1e8cf19d46108eb",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1034737037606577 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -230.94,
+        -4904.46,
+        358.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r18468683"
+      ],
+      "observations": "The next block edge shows adjoining volumes of different height."
+    },
+    {
+      "captureId": "2245506029126764",
+      "url": "https://www.mapillary.com/app/?pKey=2245506029126764",
+      "title": "Mapillary 2245506029126764",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704554619000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b0c78d37fefe8d8a4df0678b19ee484238d168b72ee9771c65ce49d1767e5b83",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2245506029126764 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -239.83,
+        -5019.41,
+        178.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w727344167"
+      ],
+      "observations": "A projecting red volume sits next to a stepped off-white section."
+    },
+    {
+      "captureId": "378495898509001",
+      "url": "https://www.mapillary.com/app/?pKey=378495898509001",
+      "title": "Mapillary 378495898509001",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704554621000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "112229465cbbf9fbffb40ea25203e7063090b4b55e56a453168bbf5a3c6c7120",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 378495898509001 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -239.41,
+        -4999.02,
+        178.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w727344167"
+      ],
+      "observations": "The direct view reveals long dark openings on each floor and a shaded entrance."
+    },
+    {
+      "captureId": "1304429733568884",
+      "url": "https://www.mapillary.com/app/?pKey=1304429733568884",
+      "title": "Mapillary 1304429733568884",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704554687000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "35b45ee087f003b00ff17c9bfc2d350b26c8896c37dcecfdcb6e856cbd31437f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1304429733568884 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -117.84,
+        -4356.14,
+        167.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313520426"
+      ],
+      "observations": "Pale shutters close the lower retail bays next to an open shop."
+    },
+    {
+      "captureId": "765153362443837",
+      "url": "https://www.mapillary.com/app/?pKey=765153362443837",
+      "title": "Mapillary 765153362443837",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704651204000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6ed9085649bd38d28c0d7242940ffb2c8b6d8fac1839703bb507f6b0f884345b",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 765153362443837 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        246.3,
+        -4575.24,
+        189.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w387032971"
+      ],
+      "observations": "A long light wall above a small opening shelters the yard along the road."
+    },
+    {
+      "captureId": "1334306646939523",
+      "url": "https://www.mapillary.com/app/?pKey=1334306646939523",
+      "title": "Mapillary 1334306646939523",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447530777000,
+      "date": "2015-11-14",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "748485bf381152e24483047204eb49b57fa9df20fd6094549030ae33481cad28",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1334306646939523 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        17.5,
+        -4709.42,
+        124.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1313317619"
+      ],
+      "observations": "A wide wall and planting frame an upper storey with a red-brown eave."
+    },
+    {
+      "captureId": "1432967357357627",
+      "url": "https://www.mapillary.com/app/?pKey=1432967357357627",
+      "title": "Mapillary 1432967357357627",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704554633000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ab923893380fa9606751c90d2e424aefd8943d60ce817bacd8dbbb9e547d5518",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1432967357357627 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        -236.25,
+        -4874.36,
+        172.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w727344177"
+      ],
+      "observations": "A projecting metal canopy and a pale wall shade a gray shutter and nearby driveways."
+    }
+  ]
+}

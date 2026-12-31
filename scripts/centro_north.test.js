@@ -12,6 +12,7 @@ const totals = {
   'curundu-ancon': [685, 7],
   'betania-sur': [2575, 66],
   'el-dorado': [2099, 43],
+  'betania-centro': [1851, 11],
 }
 
 for (const [area,[added,prior]] of Object.entries(totals)) {

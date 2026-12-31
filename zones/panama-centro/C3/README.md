@@ -32,6 +32,14 @@ Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuev
 
 [Blender](../../../models/studies/el-dorado.blend) · [GLB](../../../models/studies/el-dorado.glb) · [35 Mapillary views](../../../evidence/blocks/el-dorado.json) · [Credits](../../../credits/changes/el-dorado.json)
 
+## Central Betania
+
+1,851 new building records in the marked area. 11 previously mapped sites retain their existing geometry. 12 studies have editable Blender and GLB files.
+
+[Central Betania](https://rolilink.github.io/open-pty/map/#C3-betaniacentro) · [El Ingenio](https://rolilink.github.io/open-pty/map/#C3-ingenio) · [Camino Real](https://rolilink.github.io/open-pty/map/#street-centro-caminoreal) · [Carrollwood](https://rolilink.github.io/open-pty/map/#street-centro-carrollwood) · [Winifel](https://rolilink.github.io/open-pty/map/#street-centro-winifel) · [Vistaclub](https://rolilink.github.io/open-pty/map/#street-centro-vistaclub) · [Redención](https://rolilink.github.io/open-pty/map/#street-centro-redencion)
+
+[Blender](../../../models/studies/betania-centro.blend) · [GLB](../../../models/studies/betania-centro.glb) · [24 Mapillary views](../../../evidence/blocks/betania-centro.json) · [Credits](../../../credits/changes/betania-centro.json)
+
 ## One task to try
 
 Follow one ramp past the shopping district and check its height over the road.
