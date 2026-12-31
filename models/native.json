@@ -3913,5 +3913,51 @@
       "https://commons.wikimedia.org/w/index.php?title=File:Plaza_de_Francia%2C_Panam%C3%A1.jpg&oldid=1248386595",
       "https://commons.wikimedia.org/w/index.php?title=File:Ferdinand_de_Lesseps_-_Ciudad_de_Panam%C3%A1.jpg&oldid=1251219912"
     ]
+  },
+  {
+    "id": "concordia",
+    "name": "Plaza Concordia · Paso peatonal",
+    "native": "models/skyline/concordia.blend",
+    "export": "models/skyline/concordia.glb",
+    "generator": "models/skyline/concordia.py",
+    "exportOnlyInSource": [],
+    "lat": 8.984502581350982,
+    "lon": -79.52568352323878,
+    "x": -625,
+    "z": -1604,
+    "groundM": 15.58924,
+    "heightM": 10.33936,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "featureRef": "w158536972",
+    "modelNote": "Covered footbridge, two stair approaches and part of Vía España. OSM alignments. Estimated clearances, street details and planting.",
+    "replaces": [],
+    "suppressedRoads": [
+      158536972,
+      1266570259,
+      1316497267,
+      1316497268,
+      1316497270
+    ],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/node/2718982682/history/3",
+      "https://www.openstreetmap.org/way/158536972/history/2",
+      "https://www.openstreetmap.org/way/557053863/history/15",
+      "https://www.openstreetmap.org/way/1266570258/history/1",
+      "https://www.openstreetmap.org/way/1266570259/history/1",
+      "https://www.openstreetmap.org/way/1316497266/history/1",
+      "https://www.openstreetmap.org/way/1316497267/history/1",
+      "https://www.openstreetmap.org/way/1316497268/history/1",
+      "https://www.openstreetmap.org/way/1316497269/history/1",
+      "https://www.openstreetmap.org/way/1316497270/history/1",
+      "https://www.mapillary.com/app/?pKey=1175731460094158",
+      "https://www.mapillary.com/app/?pKey=753623260265276",
+      "https://www.mapillary.com/app/?pKey=1096017294832725",
+      "https://www.mapillary.com/app/?pKey=407465298956469",
+      "https://www.mapillary.com/app/?pKey=994606262037415",
+      "https://www.mapillary.com/app/?pKey=351605544511383"
+    ]
   }
 ]

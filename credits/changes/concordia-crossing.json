@@ -1,0 +1,30 @@
+{
+  "key": "concordia-crossing",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 19,
+  "summary": "Add the Plaza Concordia pedestrian bridge with both stair approaches, the gallery threshold and 145 m of Vía España.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Terrain, open stair turns, ribs, curbs, trees, street furniture, three Blender detail levels and camera tests."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared five Mapillary and model pairs for framing, stair depth, pier visibility, planter edges and portal relief."
+    }
+  ],
+  "changes": {
+    "scene/concordia": {
+      "before": null,
+      "after": "90446e342e562d2d762d60c3b91e2d836b71fa8fea14d963e63c1ed404de667e"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Shared Blender host for additional sea-edge, marina and port scenes.
+"""Shared Blender host for terrain-fitted outdoor scenes.
 Coordinates in the plan are east and south, in metres from the city origin.
 """
 # SPDX-License-Identifier: CC0-1.0
@@ -28,7 +28,9 @@ def build(name,plan,model,paint,collections):
     def way(key):
         p=features[key]["points"]
         return [local(a) for a in (p[:-1] if len(p)>1 and p[0]==p[-1] else p)]
-    g=json.loads(subprocess.check_output(["node","scripts/cinta_ground.mjs","--bay"],cwd=REPO))
+    grid=(["node","scripts/centro_grade.mjs","--lattice",*map(str,row["terrainBounds"])]
+          if "terrainBounds" in row else ["node","scripts/cinta_ground.mjs","--bay"])
+    g=json.loads(subprocess.check_output(grid,cwd=REPO))
     # Match the actual triangulation of the viewer, including adjusted grades.
     def ground(p):
         u=(p[0]+x-g["west"])/g["step"]

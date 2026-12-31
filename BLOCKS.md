@@ -261,3 +261,7 @@ node --test scripts/bella_vista_lots.test.js
 ```
 
 Compare the [source notes](SOURCES.md#bella-vista-street-studies) before changing heights or asset ownership.
+
+## Crossing Vía España at Plaza Concordia
+
+The [covered bridge and stairs](models/skyline/concordia.md) connect the street to the upper entrance of the Bella Vista mall. Look for the turn toward the bus stop, the curved teal ribs and the narrower stair on the other side. See [the C2 walk](zones/panama-centro/C2/) and the [six reference photographs](models/skyline/concordia.sources.json). The model keeps the original two-storey mall and adds no building footprints.

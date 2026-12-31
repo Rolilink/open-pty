@@ -1562,3 +1562,11 @@ storefront spacing, hoods and screens. A sample only establishes what
 the linked photograph shows on its date. Screened sites, older images,
 and differences between the extract and the photographs remain in the
 register for follow-up.
+
+## Plaza Concordia crossing
+
+The [crossing register](models/skyline/concordia.sources.json) records the
+Geofabrik Panama extract from 26 December 2026 and ten individual OSM
+features with history links. © OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright).
+Grade uses the processed Copernicus terrain credited above.
+Mapillary photographs by kaart5, kaart_1, kaart_2 and kaart_4 from 6 January 2024 are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Their individual links, camera positions and observations accompany the [model notes](models/skyline/concordia.md). The photos informed the shape, finishes and street details. All geometry was drawn separately.

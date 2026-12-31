@@ -16,6 +16,12 @@ Walk past [Newberry Plaza](https://rolilink.github.io/open-pty/map/#street-centr
 
 [Models, scope and open questions](../../../BLOCKS.md#bella-vista) · [Street photographs](../../../evidence/blocks/bella-vista.json) · [Contribution record](https://rolilink.github.io/open-pty/contributors/#district/w158536793)
 
+## Crossing Vía España
+
+See [both stairs from above](https://rolilink.github.io/open-pty/map/#C2-concordia), [the four lanes](https://rolilink.github.io/open-pty/map/#street-centro-concordia) and [the rounded turn at Plaza Concordia](https://rolilink.github.io/open-pty/map/#street-centro-concordia-detail). See [the open entrance grille](https://rolilink.github.io/open-pty/map/#C2-concordia-arch), step [under the vaulted roof](https://rolilink.github.io/open-pty/map/#C2-concordia-deck) or [start on the opposite sidewalk](https://rolilink.github.io/open-pty/map/#street-centro-concordia-return).
+
+[Model and assumptions](../../../models/skyline/concordia.md) · [Six photos](../../../models/skyline/concordia.sources.json) · [Scene credit](https://rolilink.github.io/open-pty/contributors/#scene/concordia)
+
 ## Coco del Mar
 
 [Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-dovle-cincuentenario) · [Next](https://rolilink.github.io/open-pty/map/#C2-next) · [Victory Wellness](https://rolilink.github.io/open-pty/map/#street-centro-victory-wellness-detail) · [Vita](https://rolilink.github.io/open-pty/map/#street-centro-vita-detail) · [Dovle Selva](https://rolilink.github.io/open-pty/map/#C2-dovle-selva)
