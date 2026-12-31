@@ -1498,3 +1498,17 @@ The alignment and placement data use the same Geofabrik extract and ODbL
 attribution as the district. See [the comparison guide](zones/panama-centro/C2/CINCUENTENARIO.md)
 for estimated envelopes, source dates and the visible construction stages.
 The separate A19 pavilion preserves its building's planned height in the ledger.
+
+### Costa del Este and approaches
+
+The [eastern inventory](models/blocks/costa-este.json) uses the pinned
+26 December 2026 Panama extract from Geofabrik, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
+under ODbL 1.0. The [photo register](evidence/blocks/costa-este.json) lists
+65 verified Mapillary captures with creator, date, URL, hash, viewing direction
+where available, feature IDs and observations. The original photos carry
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The
+[library register](models/studies/costa-este.sources.json) credits the
+59 photographs relevant to the 35 exported studies, together with the
+versioned OSM features. The remaining six photos inform the street context.
+No imagery is embedded. [Study notes](BLOCKS.md#costa-del-este) describe
+estimates, representative homes and the limits of the coverage window.

@@ -45,6 +45,12 @@ for(const z of zones){
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      ...(id==='E1'?[
+        '## Costa del Este','',
+        'Start on Paseo del Mar with [Pearl]('+view('E1-pearl-este')+'), [the Zeus entrance]('+view('street-centro-torre-zeus-detail')+') and [the stepped balcony frames]('+view('street-centro-paseo-frames-detail')+').','',
+        'Compare [Town Center from above]('+view('E1-town-center')+') with [the recessed bays]('+view('street-centro-town-center')+') and [the cinema wing]('+view('street-centro-town-center-detail')+'). Follow the street to [Pacífica Salud]('+view('street-centro-pacifica-este-detail')+'), [Atrio Mall]('+view('street-centro-atrio')+') and [Plaza 507]('+view('street-centro-plaza507-detail')+').','',
+        '[Scope and Blender files](../../../BLOCKS.md#costa-del-este) · [Photo register](../../../evidence/blocks/costa-este.json) · [Houses and gardens]('+view('E1-jardines-este')+')',''
+      ]:[]),
       ...(id==='C2'?[
         '## Coco del Mar','',
         '[Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario]('+view('C2-dovle-cincuentenario')+') · [Next]('+view('C2-next')+') · [Victory Wellness]('+view('street-centro-victory-wellness-detail')+') · [Vita]('+view('street-centro-vita-detail')+') · [Dovle Selva]('+view('C2-dovle-selva')+')','',

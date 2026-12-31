@@ -475,3 +475,24 @@ two frontages into one. Check at pedestrian height and from above.
   Reframe cameras blocked by a neighbour. Do not move the neighbour to
   make a better picture. Record unresolved construction progress explicitly.
   See the [Cincuentenario drive](../../../../zones/panama-centro/C2/CINCUENTENARIO.md).
+
+### Check the camera before changing the silhouette
+
+1. Place the street camera on the approach shown in the capture. Use the road
+   line and width to check its location. Intersect the eye with building and
+   water polygons. A green strip alone cannot identify a shoreline.
+2. Check the same front from an oblique angle and from above. If another
+   building or a vehicle ramp blocks it, move the camera along the road.
+   Preserve the obstruction. Keep the neighboring podium visible in one view.
+3. Compare the dark and light areas before adjusting colors. Look for deep
+   returns behind piers, balcony undersides, narrow vents beneath fascia,
+   and projecting frames across several levels. Give an open portal a true
+   soffit. Verify the lowest vertex on the raised part itself.
+4. A stepped center can have very different walls on opposite streets.
+   Identify the section being photographed. Inspect seam faces after snapping,
+   especially where two returns meet or a roof ridge meets the eave. Keep the
+   height source and mark uncertain vertical splits in the notes.
+5. Compare the reference and render again at street level. Check that the
+   gap under an overhang remains visible and that open belfries show sky.
+   Use a matched group of original photos and paired renders for review.
+   Record both the changes and anything that remains obscured.

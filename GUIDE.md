@@ -258,11 +258,11 @@ npm run godot
 ```
 
 Open the printed project file in Godot 4.7 and press F5. Use the arrows
-for 30 viewpoints and Space to compare detail levels. The sample opens
-in Marañón. Four adjoining 2 km blocks include terrain, roads and buildings
-around Calidonia and Avenida Balboa. Other blocks have their
-surrounding streets in the web viewer only. The cut edges and simplified
-lighting are intentional. See the [sample controls, coordinate system and
+to visit the viewpoints and Space to compare detail levels. The sample
+opens in Marañón. Four adjoining 2 km blocks and the tiles owning the
+additional street stops include terrain, roads and buildings. The viewer
+unpacks each context GLB from gzip and checks its original bytes before
+loading the mesh. The cut edges and simplified lighting are intentional. See the [sample controls, coordinate system and
 headless verification steps](examples/godot/README.md).
 
 To check a fresh export against the web build, run `npm run build`, then

@@ -8,6 +8,14 @@ Costa del Este, Santa María, Juan Díaz, Costa Sur.
 
 [![Costa del Este in Open PTY](https://rolilink.github.io/open-pty/media/E1.jpg)](https://rolilink.github.io/open-pty/map/#sky-costa)
 
+## Costa del Este
+
+Start on Paseo del Mar with [Pearl](https://rolilink.github.io/open-pty/map/#E1-pearl-este), [the Zeus entrance](https://rolilink.github.io/open-pty/map/#street-centro-torre-zeus-detail) and [the stepped balcony frames](https://rolilink.github.io/open-pty/map/#street-centro-paseo-frames-detail).
+
+Compare [Town Center from above](https://rolilink.github.io/open-pty/map/#E1-town-center) with [the recessed bays](https://rolilink.github.io/open-pty/map/#street-centro-town-center) and [the cinema wing](https://rolilink.github.io/open-pty/map/#street-centro-town-center-detail). Follow the street to [Pacífica Salud](https://rolilink.github.io/open-pty/map/#street-centro-pacifica-este-detail), [Atrio Mall](https://rolilink.github.io/open-pty/map/#street-centro-atrio) and [Plaza 507](https://rolilink.github.io/open-pty/map/#street-centro-plaza507-detail).
+
+[Scope and Blender files](../../../BLOCKS.md#costa-del-este) · [Photo register](../../../evidence/blocks/costa-este.json) · [Houses and gardens](https://rolilink.github.io/open-pty/map/#E1-jardines-este)
+
 ## One task to try
 
 Check the steps in a waterfront podium or a Santa María tower.

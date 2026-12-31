@@ -1,6 +1,7 @@
 """Small building components for the street studies. Dimensions are illustrative."""
 # SPDX-License-Identifier: CC0-1.0
-from math import hypot
+from math import hypot, isfinite
+from warnings import catch_warnings, filterwarnings
 from shapely import Polygon, set_precision
 from shapely.ops import orient
 from centro_blender import pieces, number
@@ -8,6 +9,18 @@ from centro_blender import pieces, number
 HOMES = {"house", "residential", "terrace", "detached", "semidetached_house"}
 HALLS = {"warehouse", "industrial", "commercial", "retail", "workshop", "garage", "garages"}
 OPEN = {"roof", "carport", "estacion_de_gasolina", "pavilion"}
+
+
+def roof_rectangle(poly):
+    # GEOS may report a floating point flag when testing axis-aligned
+    # candidates. Check the chosen rectangle before using it as a ridge.
+    with catch_warnings():
+        filterwarnings("ignore",message=".*encountered in oriented_envelope",category=RuntimeWarning)
+        rect = set_precision(poly,0).convex_hull.minimum_rotated_rectangle
+    if (not rect.is_valid or not isfinite(rect.area) or rect.area<=0
+            or rect.area+.001<poly.area or not rect.buffer(.002).covers(set_precision(poly,0))):
+        raise ValueError("Invalid roof support")
+    return rect
 
 
 def edges(poly):
@@ -145,7 +158,7 @@ def build_small(b, poly, h, tags, district):
         shape = district["profiles"][lot//7 % len(district["profiles"])]
     top = h
     if shape in ("gabled", "hipped", "pyramidal") and h>=2.6 and poly.area >= 10:
-        rect = set_precision(poly,0).convex_hull.minimum_rotated_rectangle
+        rect = roof_rectangle(poly)
         narrow = rect.area / max(hypot(a[0]-c[0],a[1]-c[1])for a,c in edges(rect))
         # On a concave lot the notional ridge can miss the entire footprint.
         # Leave such estimates flat rather than lower the mapped peak.
@@ -153,7 +166,10 @@ def build_small(b, poly, h, tags, district):
             height = min(number(tags.get("roof:height")) or (.65+.09*(lot//29%7)),
                          narrow*.15,h*.21)
             top = h-height
-            b.pitch(poly,shape,top,h)
+            # Keep exact intersection points until export. Early centimetre
+            # snapping can turn a ridge endpoint into two opposing return walls.
+            roof = set_precision(poly,0) if district in (ESTE,ESTE_WEST) else poly
+            b.pitch(roof,shape,top,h)
     if top == h:
         b.roof(poly,h)
         depth = min(.3,h*.13)
@@ -190,7 +206,21 @@ PORRAS = dict(homes=(0xe7d5b7,0xffeed1,0xe1e2dc,0xecc5a7,0xdce1dc,0xe2dbcc),
               profiles=("gabled","hipped","flat","hipped","flat"))
 
 
+ESTE = dict(homes=(0xf2e2cc,0xe4dac8,0xf2e8d8,0xd7b896,0xf1eadd,0xe8d6bb),
+            shops=(0xc9c6bf,0xf3f1e9,0xc3c2bf,0xe0e4e3,0xece4d6),
+            roofs=(0xb77451,0x994a36,0xa25a42,0xb4af9e,0xb9684e,0xd3c3af),
+            trim=(0x975139,0x805846,0xa47049,0x75857c,0x878379),
+            profiles=("hipped","gabled","hipped","flat","hipped","gabled"))
+ESTE_WEST = dict(homes=(0xe7dfd3,0xd2b194,0xc3c3ba,0xdecbb6),
+                 shops=(0xcccac2,0xbfc5c6,0xe1deda,0xcacbc9,0xdde1e0,0xd9d6cd),
+                 roofs=(0xb5b7b6,0x9cabad,0xc5c3b7,0xb5b7bb,0x8d9297,0xbc9f8c),
+                 trim=(0x616e79,0x846d58,0x718a92,0x697884,0xc4b79d),
+                 profiles=("flat","gabled","flat","hipped"))
+
+
 def palette_for(row):
+    if row["district"] in {"Parque Lefevre","Juan Díaz"}:
+        return ESTE_WEST if row["center"][0] < 4610 else ESTE
     if row["district"] == "San Francisco":
         x,z = row["center"]
         return BOCA if x > 1310 and -2125 < z < -1060 else PORRAS

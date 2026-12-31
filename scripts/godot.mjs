@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {scenes} from './scenes.mjs'
+import {gzipSync,gunzipSync} from 'node:zlib'
 
 function checkPause() {
   if(existsSync('.cache/PAUSE')||existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'))
@@ -50,11 +51,14 @@ try {
     // the relevant street before asking the streaming viewer for a new one.
     const visit=visits.find(v=>v.tile===key)
     if(visit&& !['-1_-1','-1_0','-2_-1','-2_0'].includes(key)){
-      await page.goto(server.resolvedUrls.local[0]+'#'+visit.cameras[0])
-      await page.waitForFunction(async ([x,z])=>{
-        const {activeBlock}=await import('/src/main.js')
-        try{return !!activeBlock(x,z).meshes}catch{return false}
-      },key.split('_').map(Number),{timeout:90000})
+      // Adjacent blocks often remain cached. A jump across town can evict
+      // them. Set the exact pose synchronously and wait for this render to
+      // finish streaming before handing its meshes to the exporter.
+      await page.evaluate(async id=>{
+        const {inspectionPose}=await import('/src/main.js')
+        inspectionPose(id)
+      },visit.cameras[0])
+      await page.waitForSelector('canvas[data-ready=true]',{timeout:90000})
     }
     const src=await page.evaluate(async({key,notice})=>{
       const {contextFile}=await import('/scripts/godot_context.js')
@@ -66,10 +70,15 @@ try {
     const meta=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
     assert.equal(meta.asset.copyright,notice)
     assert(meta.nodes.some(n=>n.name==='Terrain')&&meta.images?.every(i=>i.bufferView!=null))
-    const path='context/'+key+'.glb'
-    contexts.push({key,path,sha256:sha(bytes),bytes:bytes.length})
-    files.set(path,bytes)
-    console.log(key,meta.nodes.map(n=>n.name).join(' '),bytes.length,'bytes')
+    // Repeated street triangles and terrain compress well. Preserve every
+    // byte of the stand-alone GLB, including the required source notice.
+    const path='context/'+key+'.glb.gz'
+    const packed=gzipSync(bytes,{level:5})
+    assert(gunzipSync(packed).equals(bytes))
+    contexts.push({key,path,sha256:sha(packed),bytes:packed.length,
+      glbBytes:bytes.length,glbSha256:sha(bytes)})
+    files.set(path,packed)
+    console.log(key,bytes.length,'GLB bytes,',packed.length,'gzip bytes')
   }
   const cameras=visits.flatMap(v=>v.cameras)
   const poses=await page.evaluate(async ids=>{
@@ -109,6 +118,7 @@ function usage(path) {
   return info.isFile()?info.size:0
 }
 const needed=[...project.values()].reduce((n,blob)=>n+Buffer.byteLength(blob),0)
+console.log('Project bytes',needed)
 if(!lstatSync('.cache').isDirectory()||usage('.cache')+needed>512*1024**2)
   throw Error('The new sample would exceed the 512 MiB cache limit. Move a previous project out of .cache and retry.')
 const folder=mkdtempSync('.cache/open-pty-godot-')
