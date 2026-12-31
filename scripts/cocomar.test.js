@@ -27,14 +27,16 @@ test('Cincuentenario studies refine existing owners once, with credited comparis
     const row=owners.get(s.owner)[id]
     assert(!row.model&&row.study.register===register&&row.study.detail==='detailed',id)
     assert.equal(row.version,s.version)
-    assert.equal(row.peak,row.study.height)
+    assert.equal(row.peak,s.visibleHeight??row.study.height)
     if(s.estimate){
       assert.equal(row.levels,null)
       assert.equal(row.study.basis,'visual estimate')
       assert.equal(row.peak,s.estimate)
     }else if(id==='w1278237421'){
       assert.equal(row.study.basis,'height')
-      assert.equal(row.peak,100)
+      assert.equal(row.study.height,100)
+      assert.equal(row.levels,26)
+      assert.equal(row.peak,5.7)
     }else{
       assert.equal(row.study.basis,'levels')
       assert.equal(row.peak,Math.round(row.levels*320)/100)
@@ -48,6 +50,11 @@ test('Cincuentenario studies refine existing owners once, with credited comparis
     assert.deepEqual(b.groups.map(g=>g[0]).sort(),row.parts&&Object.keys(row.parts).length?
       Object.keys(row.parts).sort():[id])
     assert(b.faces.some(f=>f[0]===4)&&b.faces.some(f=>f[0]===3),id)
+    if(s.profile==='worksite'){
+      assert.equal(b.groups[0][2],'worksite estimate')
+      assert(b.faces.length>=150)
+      continue
+    }
     assert(new Set(b.vertices.map(([, ,z])=>z)).size>=30,id+' lost its stacked relief')
     assert(b.faces.length>=500,id+' lost its geometry')
   }

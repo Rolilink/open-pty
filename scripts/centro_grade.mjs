@@ -30,7 +30,8 @@ const grade=cutTerrain(terrain,[...route.ways,...crossings.ways,...east.ways,...
   ...north.ways,...pacora.ways,...avenidas.ways,...streams])
 const block=process.argv.indexOf('--blocks')
 if(block>=0&&!/^[a-z][a-z-]{1,48}$/.test(process.argv[block+1]||''))throw Error('Missing block batch')
-const group=block>=0?'blocks/'+process.argv[block+1]:process.argv.includes('--streets')?'streets':'centro'
+const group=block>=0?'blocks/'+process.argv[block+1]:process.argv.includes('--frontages')?'frontages':
+  process.argv.includes('--streets')?'streets':'centro'
 const input=JSON.parse(read('.cache/'+group+'-plan.json'))
 const grades={},edges={}
 for (const [id,b] of Object.entries(input.buildings)){
@@ -50,7 +51,7 @@ for (const [id,b] of Object.entries(input.buildings)){
   if(!Number.isFinite(high+low))throw Error(id)
   // Keep at least 1.9 m of a nominal 3.2 m storefront on the uphill
   // edge. The downhill foundation still reaches below the lowest sample.
-  const datum=block<0?(low+high)/2:Math.max((low+high)/2,high-1.3)
+  const datum=block<0&&group!=='frontages'?(low+high)/2:Math.max((low+high)/2,high-1.3)
   grades[id]=[Math.round(datum*1000)/1000,Math.floor((low-.4)*100)/100]
 }
 guard()

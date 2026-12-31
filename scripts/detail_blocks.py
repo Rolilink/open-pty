@@ -7,7 +7,7 @@ from shapely import MultiLineString
 from centro_blender import ROOT, check, make_poly
 
 # Only project generators are executable. Never import a path from photo data.
-STUDIES = ("cocomar",)
+STUDIES = ("cocomar","cincuentenario")
 
 
 def refinements(group, buildings):
@@ -57,6 +57,7 @@ def refine(ref, source, job):
                 raise ValueError((ref,"mesh outside registered footprint"))
             return method, top
 
-    result = Individual(ref,row)
+    result = Individual(note.get("anchor",ref),row)
+    result.ref = ref
     return result, dict(id=name, register=register, reason=note["reason"], basis=row["basis"],
                         height=row["height"], detail="detailed")

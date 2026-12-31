@@ -25,8 +25,10 @@ export function centroTile(key,read){
 export function districtTile(key,read){
   const old=centroTile(key,read)
   const layers=blocks.get(key)??[]
-  if(!layers.length&&!streets.has(key))return old
+  const supplemental=key==='1_-2'
+  if(!layers.length&&!streets.has(key)&&!supplemental)return old
   const tasks=[old]
+  if(supplemental)tasks.push(read('frontages/'+key+'.json'))
   if(streets.has(key))tasks.push(read('streets/'+key+'.json'))
   for(const name of layers)tasks.push(read(name))
   return Promise.all(tasks).then(sets=>{
@@ -60,8 +62,8 @@ export function addCentro(batch,ref,site){
     }
     peak=Math.max(peak,h)
     children.push({end:batch.position.length/9,ref:id,parent:ref,h,source,minimum,
-      levels:storeys,centro:true,name,siteLevels:levels})
+      levels:storeys,centro:true,name,siteLevels:levels,reference:site.reference})
   }
   while(batch.bases.length<batch.position.length/3)batch.bases.push(ground)
-  batch.records.push({end:batch.position.length/9,ref,h:peak,levels,centro:true,name,children})
+  batch.records.push({end:batch.position.length/9,ref,h:peak,levels,centro:true,name,children,reference:site.reference})
 }

@@ -10,6 +10,8 @@ El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Pu
 
 ## Coco del Mar
 
+[Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-dovle-cincuentenario) · [Next](https://rolilink.github.io/open-pty/map/#C2-next) · [Victory Wellness](https://rolilink.github.io/open-pty/map/#street-centro-victory-wellness-detail) · [Vita](https://rolilink.github.io/open-pty/map/#street-centro-vita-detail) · [Dovle Selva](https://rolilink.github.io/open-pty/map/#C2-dovle-selva)
+
 [Icon Tower](https://rolilink.github.io/open-pty/map/#street-centro-icon-tower) · [Victory Sport](https://rolilink.github.io/open-pty/map/#C2-victory-sport) · [Quartier and Panorama](https://rolilink.github.io/open-pty/map/#C2-panorama) · [Twelve studies](../../../BLOCKS.md#coco-del-mar)
 
 ## San Francisco district study

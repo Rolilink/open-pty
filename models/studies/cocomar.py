@@ -223,41 +223,63 @@ def puntarenas(b, lot, y, h):
     crown(b,core,h-3.04,h)
 
 
+def tropical(f, centre, depth, scale=1, baseline=0):
+    # Geometry stays inside the setback, including each tapered leaf tip.
+    b = f.b
+    x,z = f.point(centre,depth)
+    h = baseline+1.52*scale
+    for j in range(11):
+        theta = 2.4*j
+        r = scale*(.65+.29*(j%2))
+        def node(d,u,y):
+            return (x+d*cos(theta)-u*sin(theta),z+d*sin(theta)+u*cos(theta),y)
+        low = (x,z,baseline+.23)
+        shoulder = node(r*.54,0,h+.18)
+        tip = node(r,0,h+.45*(j%3)-.42)
+        a,c = node(r*.43,.18*scale,h-.08),node(r*.43,-.18*scale,h-.08)
+        for v in [low,tip]:
+            b.face(9+(j%2),[v,a,shoulder])
+            b.face(9+((j+1)%2),[v,shoulder,c])
+    f.strip(centre-.005,centre+.005,baseline+.14,h,.49,9)
+
+
 def a19(b, lot, y, h):
-    shell, f = plinth(b,lot,61,5.04,21.4,1,recess=7.33,drive=True)
-    f.piers([(.046,.145),(.818,.891)],0,4.84,1.01,5)
-    f.strip(.033,.954,3.98,4.32,1.41,8)
-    f.pane(.16,.796,.01,3.98,-4.77,8)
-    planter(f,.012,.146,0,1.49,4)
-    planter(f,.843,.966,0,1.48,4)
-    f.curve(.056,.969,4.3,21,.03,.68,.65,5,11)
-    for i in range(35):
-        a = .064+i*.0257
-        f.strip(a,a+.006,4.27,21.17,1.38-.59*((a-.505)/.46)**2,6)
-    for side in [151,331]:
-        t = facing(b,shell,side)
-        for i in range(4):
-            t.strip(.23,.94,6.4+3.4*i,7.86+3.4*i,.26,6)
-    core = inset(lot,5.33)
-    b.perimeter(core,21.4,h-6.78,7)
-    f = facing(b,core,61)
-    f.gallery(.264,.69,21.4,h-6.78,20,2.18,rail=6)
-    f.piers([(.023,.139),(.192,.26),(.7,.754),(.876,.981)],21.4,h-.88,1.76)
-    for a in [.14,.76]:
-        f.glazing(a,a+.11,21.4,h-6.78,20,gap=.1)
-    for side in [151,331,241]:
-        t = facing(b,core,side)
-        t.glazing(.115,.854,21.4,h-6.78,20,7,gap=.14)
-        t.piers([(.013,.12),(.558,.6),(.868,.98)],21.4,h-5.6,.94)
-    shelf(b,inset(lot,3.1),h-6.78,h-6.18,7,True)
-    street_piers(b,core,h-6.18,h-2.44,6.37,.56,.76,7)
-    shelf(b,inset(lot,3.46,5),h-2.63,h-1.95,7,True)
-    peak = inset(lot,8.2)
-    shelf(b,peak,h-6.18,h-1.11,1)
-    for t in [facing(b,core,61),facing(b,core,241)]:
-        for i in range(15):
-            top = h-2.13*((i-7)/7)**2
-            t.strip(.15+i*.046,.15+(i+1)*.046,h-2.34,top,.38,5)
+    # The planned 100 m does not describe the visible A19 pavilion.
+    edge = inset(lot,1.7)
+    shelf(b,edge,0,.18,9)
+    f = facing(b,edge,61)
+    for t in fronts(b,edge):
+        if t.aspect(61) < .7:
+            t.strip(.006,.994,.17,2.16,.11,1)
+    f.piers([(.006,.169),(.78,.994)],.18,2.54,.26,7)
+    for i in range(15):
+        x = .787+i*.0136
+        f.strip(x,x+.004,.18,2.64,.36,9)
+    f.strip(.17,.347,.18,.23,1.45,11)
+    # Fine vertical bars over the north driveway, clear of the pavilion.
+    for j in range(17):
+        x = .171+j*.0072
+        f.strip(x,x+.0019,.23,2.47,.37,9)
+    f.strip(.168,.297,2.41,2.5,.42,9)
+    for a in [.07,.117,.812,.885,.954]:
+        tropical(f,a,-.54,1.62,.16)
+    planter(f,.022,.14,.17,1.23,4)
+    planter(f,.792,.976,.17,1.44,6)
+    def box(a, c, front, back):
+        return orient(Polygon([f.point(x,d) for x,d in
+                               [(a,front),(a,back),(c,back),(c,front)]]),sign=1)
+    shelf(b,box(.33,.787,-.39,-10),.17,4.65,7)
+    shelf(b,box(.283,.809,.76,-10.36),4.32,4.83,2,True)
+    f.pane(.368,.685,.26,4.29,-.35,3)
+    f.strip(.696,.771,.18,4.91,.83,7)
+    for i in range(7):
+        f.strip(.362+i*.054,.369+i*.054,.24,4.32,.07,6)
+    f.strip(.361,.463,4.78,h,.48,7)
+    for i in range(3):
+        f.strip(.378+i*.018,.39+i*.018,4.93,5.53,.58,6)
+    f.strip(.338,.694,3.89,4.27,.95,5)
+    f.strip(.342,.684,.18,.31,1.32,1)
+    planter(f,.7,.78,.18,1.44,3)
 
 
 def riviera(b, lot, y, h):
@@ -290,28 +312,33 @@ def riviera(b, lot, y, h):
     crown(b,core,h-1.1,h,depth=1.38)
 
 def vision(b, lot, y, h):
-    shell, f = plinth(b,lot,282,4.2,18.4,1)
-    f.curve(.12,.938,3.94,18.19,.08,.73,.67,5,9)
-    f.strip(.013,.116,0,20.2,1.43,7)
-    f.strip(.139,.226,3.67,19.2,1.37,1)
-    f.strip(.931,.994,4.3,18.49,1.29,7)
-    f.strip(.712,.915,0,4.32,.68,5)
-    planter(f,.01,.23,0,1.5,4)
-    for i in range(11):
-        a = .234+i*.062
-        f.strip(a,a+.022,4.04,18.24,1.403-.62*((a-.503)/.47)**2,6)
+    shell, f = plinth(b,lot,282,4.22,18.4,1,drive=True)
+    # Light horizontal ventilation bands and a low timber screen at the sign.
+    f.piers([(.02,.12),(.763,.854),(.934,.995)],0,4.22,.84,7)
+    f.strip(.53,.974,3.91,7.03,1.18,12)
+    for i in range(19):
+        a = .54+i*.022
+        f.strip(a,a+.006,3.91,7.03,1.29,5)
+    f.strip(.024,.529,4.12,4.55,1.22,7)
+    planter(f,.021,.286,0,1.43,4)
+    tropical(f,.137,-.28,1.32)
+    f.strip(.023,.979,4.84,18.11,.16,1)
+    for i in range(23):
+        f.strip(.024,.978,4.93+i*.566,5.425+i*.566,.26,7)
+    f.piers([(.015,.053),(.184,.221),(.921,.991)],4.84,18.22,.5,7)
+    f.strip(.089,.174,4.64,18.19,.29,3)
     for side in [191,12]:
         t = facing(b,shell,side)
-        t.strip(.1,.385,5.06,17.59,.49,5)
-        for i in range(4):
-            t.strip(.082,.406,5.9+2.71*i,6.11+2.71*i,.75,7)
+        t.strip(.1,.385,5.06,17.59,.19,1)
+        for i in range(17):
+            t.strip(.09,.406,5.31+.71*i,5.92+.71*i,.26,7)
     core = inset(lot,3.12)
     b.perimeter(core,18.4,h-2.61,7)
     f = facing(b,core,282)
-    f.gallery(.294,.745,18.4,h-2.75,23,2.1,rail=7)
-    f.piers([(.01,.061),(.214,.287),(.759,.82),(.92,.99)],18.4,h,1.74)
-    for a in [.073,.822]:
-        f.strip(a,a+.09,18.4,h-2.76,.32,3)
+    f.glazing(.06,.39,18.4,h-2.75,23,2,gap=.25)
+    f.gallery(.416,.733,18.4,h-2.75,23,1.02,rail=13)
+    f.piers([(.011,.056),(.382,.41),(.748,.8),(.929,.989)],18.4,h-.94,.79)
+    f.strip(.808,.916,17.94,h,1.47,5)
     for bearing in [12,191]:
         t = facing(b,core,bearing)
         t.glazing(.06,.517,18.4,h-2.61,23,5)
@@ -452,8 +479,10 @@ def build(b):
         record(base,0,b.podium_end)
         record(shaft,by_ref[base][1],len(b.faces))
     else:
+        top = b.observed.get("visibleHeight",top)
         draw(b,lot,None,top)
-        b.groups.append([b.ref,top,b.row["basis"],0,b.row["levels"],len(b.faces)])
+        basis = "worksite estimate" if "visibleHeight" in b.observed else b.row["basis"]
+        b.groups.append([b.ref,top,basis,0,b.row["levels"],len(b.faces)])
     assert set(by_ref) == {g[0] for g in b.groups}
     return "cocomar",top
 

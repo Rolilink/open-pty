@@ -1,0 +1,70 @@
+{
+  "key": "cincuentenario-route",
+  "day": "2026-12-31",
+  "by": "Rolilink",
+  "issue": 19,
+  "summary": "Five supplemental sites including the Next frame and the Selva boundary. Rebuild A19 and Vision. Four adjacent records have photo link changes only.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Five supplemental Blender studies and two corrected entrances. Reconcile four shared picture records, route and cameras."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Two independent comparisons against dated photos of the entrances, garages, construction, shelter and roof profiles."
+    }
+  ],
+  "changes": {
+    "district/coco-dovle": {
+      "before": null,
+      "after": "7d9d1ddba9728ea140f4064da4ba931c4b5a1d5574f2412a265cd4b563629dce"
+    },
+    "district/coco-next": {
+      "before": null,
+      "after": "8cab6e09772dc311adbe27ffa085b19821ec758c7ad1ae3273553ea1959ea56f"
+    },
+    "district/coco-wellness": {
+      "before": null,
+      "after": "81b40147c57c8b5729e3c11c39fb082ddcb609e755a8325887059c2433dbe3a5"
+    },
+    "district/n6642217885": {
+      "before": null,
+      "after": "c06846138642f5436214309f1dd3485f7463150d5d72e7375937d2164b13c76d"
+    },
+    "district/w1278237421": {
+      "before": "342beb7825394207f21e0bc2a6844e3da47fb94ced5fe1ba58d80c9f71ddd799",
+      "after": "6da6d33ca0a95e3864226444462bdb7058f22678abb5827154ded4b1113a1424"
+    },
+    "district/w1319998990": {
+      "before": "1401855d3ce9d60d93c90a95d12221338a60e5d1bc283c4f7868c1fb55939708",
+      "after": "2ee6e1dd82c41867faf6dcbd56824931add1cd4f30a3122cb4e31b0ba089e5a8"
+    },
+    "district/w1321738154": {
+      "before": "3a33970519d73f8551c4818ddd53d414c02791f42d66bc4eb8fca572a9169489",
+      "after": "ef8c744a92d8ccb9e0b919f5bdc82e2b07685243df83db7a3106592cd77198ec"
+    },
+    "district/w1322745904": {
+      "before": "58e3d057afc0e1625005146061169231b4b6db53dd2db2140ff0a46a554414dd",
+      "after": "950fc4e71dcb9339c551001bba9ebe6d471c3e6d0b86eb76ce91e24ac469727c"
+    },
+    "district/w1322745916": {
+      "before": "5e152cc7af681aadefe853d7a09af525d778aeacd43e906762932e9c242f78de",
+      "after": "3b98f496c97ebc17001b899c07e309d2b0d0bd510a248328628f21266d1d88f9"
+    },
+    "district/w1324578191": {
+      "before": null,
+      "after": "ec96148e290b1dfd2653ec5cdd8a6cf7067aa3b444d0184bb39cc5f67bba12fd"
+    },
+    "district/w385888311": {
+      "before": "e3b707a9b09ace2a4293000f617aea1f333835b818cc8086b283b5d6ef09e65e",
+      "after": "74cfaf07227689a87c81926d9b289a10b4f292b5aed3ad512411819b6a583f87"
+    }
+  }
+}

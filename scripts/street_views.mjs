@@ -57,7 +57,7 @@ export function blockViews(){
   for(const [ref,{area,name,above,owner}] of Object.entries(read('models/block_views.json'))){
     assert(/^[a-z][a-z-]+$/.test(area)&&/^[A-Z][1-4]-[a-z0-9-]+$/.test(above))
     const layer=owner??'blocks/'+area
-    assert(/^(centro|blocks\/[a-z][a-z-]+)$/.test(layer))
+    assert(/^(centro|frontages|blocks\/[a-z][a-z-]+)$/.test(layer))
     if(!books.has(layer))books.set(layer,read('models/'+layer+'.json'))
     const site=books.get(layer).sites[ref]
     const evidence=owner ? site?.study?.id===area&&site.study.register : site?.observed?.register

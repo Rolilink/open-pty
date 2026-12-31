@@ -451,3 +451,27 @@ name when they disagree. Flag an unanchored tower for follow-up.
 4. Show the reviewer photos with paired renders. Correct the visible issues,
    repeat the same cameras, update the source register and credit the review.
    Count revisions separately from newly covered outlines.
+
+### Confirm the entrance before assigning the tower
+
+On a dense avenue, follow the road in both directions. Record an ordered
+sequence through at least the previous and next entrances. Match the sign,
+driveway edge, projecting floor and roof across several dated frames.
+Street names, camera heading, the nearest OSM centroid and a similar
+building name are weak evidence in isolation. A long lens can compress
+two frontages into one. Check at pedestrian height and from above.
+
+- Treat buildings under construction as dated observations. Store planned
+  levels and height separately. Show only supported work, such as a low
+  pavilion, a gate, open decks or temporary shelter.
+- If only a point, parcel or road is available, give the estimate its own
+  record. Label the actual OSM reference type, check adjacent outlines for
+  overlap and exclude it from the building-footprint completion count.
+- Look at the same camera angle before changing geometry. A screen must
+  preserve the visible depth, gaps and light behind individual fins. Inspect
+  a front view and a return. On a sloped sidewalk, verify shelter, headroom
+  and curb at the uphill and downhill ends.
+- Give the independent reviewer the credited reference and both views.
+  Reframe cameras blocked by a neighbour. Do not move the neighbour to
+  make a better picture. Record unresolved construction progress explicitly.
+  See the [Cincuentenario drive](../../../../zones/panama-centro/C2/CINCUENTENARIO.md).

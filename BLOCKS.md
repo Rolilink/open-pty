@@ -86,7 +86,7 @@ Start on [Avenida Cincuentenario](https://rolilink.github.io/open-pty/map/#C2-ic
 in San Francisco. Avenida Centenario in Costa del Este and the route to
 Puente Centenario are separate corridors.
 
-The [street register](evidence/studies/cocomar.json) pairs 26 credited
+The [street register](evidence/studies/cocomar.json) pairs 35 credited
 Mapillary captures with 12 existing building IDs. All 12 now have individually
 authored Blender geometry. The [editable study](models/studies/cocomar.blend),
 [GLB](models/studies/cocomar.glb) and [source records](models/studies/cocomar.sources.json)
@@ -98,17 +98,19 @@ on top of the city. Click a building to inspect its own record.
 | [Baleares](https://rolilink.github.io/open-pty/map/#C2-baleares) to [Coco Bay](https://rolilink.github.io/open-pty/map/#street-centro-coco-bay) | Angled wall, scalloped balconies, tan spine and gate |
 | [Icon Tower](https://rolilink.github.io/open-pty/map/#street-centro-icon-tower) to [DalMare](https://rolilink.github.io/open-pty/map/#street-centro-dalmare-detail) | Slotted garage and cobalt screen above a dark drive |
 | [Victory Sport](https://rolilink.github.io/open-pty/map/#C2-victory-sport) and [Puntarenas](https://rolilink.github.io/open-pty/map/#street-centro-puntarenas-detail) | Brushed screen, rounded crown and open parking bands |
-| [A19](https://rolilink.github.io/open-pty/map/#C2-a19) and [Riviera del Golf](https://rolilink.github.io/open-pty/map/#street-centro-riviera-detail) | Curved entry fins, double gallery, planted terraces |
-| [Vision](https://rolilink.github.io/open-pty/map/#street-centro-vision-tower-detail) and [Coco Place](https://rolilink.github.io/open-pty/map/#C2-coco-place) | Asymmetric blades and the lower grid across the street |
+| [A19](https://rolilink.github.io/open-pty/map/#C2-a19) and [Riviera del Golf](https://rolilink.github.io/open-pty/map/#street-centro-riviera-detail) | Low pavilion beside the Wellness fins, double gallery, planted terraces |
+| [Vision](https://rolilink.github.io/open-pty/map/#street-centro-vision-tower-detail) and [Coco Place](https://rolilink.github.io/open-pty/map/#C2-coco-place) | Amber vertical blade and the lower grid across the street |
 | [Boutique Quartier](https://rolilink.github.io/open-pty/map/#street-centro-quartier-detail) and [Panorama](https://rolilink.github.io/open-pty/map/#C2-panorama) | Splayed parking slabs, corner louvers and a taller white shaft |
 
-Nine retain the mapped height or storey count. Visible repetitions suggest
+Eight models use the mapped height or storey count. Visible repetitions suggest
 approximately 82 m for Baleares, 94 m for DalMare and 96 m for Vision.
-These heights are estimates. See the study field for the current basis.
-The original inventory category remains available. A19 retains its provisional
-OSM name and 100 m tag even though the entrance imagery shows Victory signage.
-Keep the northern Victory Sport separate. The blue tower opposite Icon still
-needs an independently matched footprint. No neighbouring building was reassigned.
+A19 retains the 100 m plan and 26 mapped levels in the record. A separate
+5.7 m pavilion represents the observed site. The curved garage belongs to
+Victory Wellness. The charcoal planted blades south of Vision belong to Vita.
+
+The [photo route from Panamá Viejo to Atlapa](zones/panama-centro/C2/CINCUENTENARIO.md)
+links the updated views, five additional studies and their construction stages.
+They supplement the district without increasing its count of OSM building outlines.
 
 To reproduce, prepare the Centro and Francisco plans and grades as for the
 district releases, bake both with `--write --save`, then run

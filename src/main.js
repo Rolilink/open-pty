@@ -805,15 +805,15 @@ const fieldViews = [
   ['C2-puntarenas','Puntarenas · Coco del Mar',2505.66,-3232.62,175,258,15,70],
   ['street-centro-puntarenas','Puntarenas · Cincuentenario',2505.66,-3232.62,86.83,-51.62,-23],
   ['street-centro-puntarenas-detail','Puntarenas · Acceso',2505.66,-3232.62,36.47,-107.63,-20],
-  ['C2-a19','A19 Cincuentenario · Coco del Mar',2397.06,-3160.06,180,47,13,58],
-  ['street-centro-a19','A19 Cincuentenario · Cincuentenario',2397.06,-3160.06,70.69,0.83,-23],
-  ['street-centro-a19-detail','A19 Cincuentenario · Acceso',2397.06,-3160.06,39.12,79.18,-16],
+  ['C2-a19','A19 Cincuentenario · Coco del Mar',2397.06,-3160.06,68,46,27,6],
+  ['street-centro-a19','A19 Cincuentenario · Cincuentenario',2397.06,-3160.06,38.57,34.69,-3],
+  ['street-centro-a19-detail','A19 Cincuentenario · Acceso',2397.06,-3160.06,34.53,73.02,-4],
   ['C2-riviera','Riviera del Golf · Coco del Mar',2433.63,-3075.29,151,256,12,50],
   ['street-centro-riviera','Riviera del Golf · Cincuentenario',2433.63,-3075.29,108.98,-51.61,-23],
   ['street-centro-riviera-detail','Riviera del Golf · Acceso',2433.63,-3075.29,44.19,-116.44,-18],
   ['C2-vision-tower','Vision Tower · Coco del Mar',2377.4,-2969.5,161,269,14,56],
-  ['street-centro-vision-tower','Vision Tower · Cincuentenario',2377.4,-2969.5,81.44,-47.65,-23],
-  ['street-centro-vision-tower-detail','Vision Tower · Acceso',2377.4,-2969.5,53.6,-67.64,-17],
+  ['street-centro-vision-tower','Vision Tower · Cincuentenario',2377.4,-2969.5,43.74,-137.11,-23],
+  ['street-centro-vision-tower-detail','Vision Tower · Acceso',2377.4,-2969.5,37.22,-103.5,-12],
   ['C2-coco-place','Coco Place · Coco del Mar',2293.1,-2945.41,88,43,15,33],
   ['street-centro-coco-place','Coco Place · Cincuentenario',2293.1,-2945.41,80.43,138.66,-23],
   ['street-centro-coco-place-detail','Coco Place · Acceso',2293.1,-2945.41,37.71,84.57,-17],
@@ -823,6 +823,21 @@ const fieldViews = [
   ['C2-panorama','Panorama · Coco del Mar',2369.16,-2825.66,205,315,14,77],
   ['street-centro-panorama','Panorama · Cincuentenario',2369.16,-2825.66,110.5,-46,-23],
   ['street-centro-panorama-detail','Panorama · Acceso',2369.16,-2825.66,92.28,-66.87,-17],
+  ['C2-dovle-cincuentenario','Dovle Cincuentenario · Coco del Mar',2588.11,-3531.63,117,34,20,38],
+  ['street-centro-dovle-cincuentenario','Dovle Cincuentenario · Cincuentenario',2588.11,-3531.63,51.48,117.16,-27],
+  ['street-centro-dovle-cincuentenario-detail','Dovle Cincuentenario · Acceso',2588.11,-3531.63,32.83,29.64,-19],
+  ['C2-next','Next · construction · Coco del Mar',2435.28,-3228.67,145,39,18,47],
+  ['street-centro-next','Next · construction · Cincuentenario',2435.28,-3228.67,73.13,124.71,-24],
+  ['street-centro-next-detail','Next · construction · Acceso',2435.28,-3228.67,40.51,78.8,-13],
+  ['C2-victory-wellness','Victory Wellness · Coco del Mar',2416.15,-3193.97,160,45,15,54],
+  ['street-centro-victory-wellness','Victory Wellness · Cincuentenario',2416.15,-3193.97,71.31,2.47,-23],
+  ['street-centro-victory-wellness-detail','Victory Wellness · Acceso',2416.15,-3193.97,40.02,49.93,-19],
+  ['C2-vita','PH Vita · Coco del Mar',2358.55,-2938.64,157,239,17,54],
+  ['street-centro-vita','PH Vita · Cincuentenario',2358.55,-2938.64,51.32,-158.65,-25],
+  ['street-centro-vita-detail','PH Vita · Acceso',2358.55,-2938.64,35.83,-112.95,-17],
+  ['C2-dovle-selva','Dovle Selva · site · Coco del Mar',2512.63,-2842.62,77,247,38,6],
+  ['street-centro-dovle-selva','Dovle Selva · site · Calle 79 Este',2512.63,-2842.62,39.43,-37.5,-1],
+  ['street-centro-dovle-selva-detail','Dovle Selva · site · Acceso',2512.63,-2842.62,28.23,-51.94,-3],
   ['S1-transfer','San Miguelito · Transfer',1520,-6670,375,152,28],
   ['S1-viaduct','San Miguelito · Viaduct',1479,-6648,205,-33,12],
   ['N1-station','Villa Zaita · Metro',-792,-12148,223,103,22],
@@ -1482,11 +1497,15 @@ canvas.addEventListener('click',e=>{
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner
   if(!b) { $('article').hidden = true; return }
   const basis = {canopy:'Estimated open roof above local grade',station:'Estimated station roof above local grade',height:'OSM height tag',levels:'Estimated from OSM levels × 3.2 m',type:'Estimated from building type','visual estimate':'Visual estimate from open photos · floor count unknown'}
-  const refs=[...new Set([b.ref,b.parent].filter(Boolean))]
-  const lines=['Mapped outline',basis[b.source],refs.join(' · ')]
+  const refs=b.reference?[b.reference]:[...new Set([b.ref,b.parent].filter(Boolean))]
+  const work=b.source==='worksite estimate'
+  const label=b.reference?'Estimated frontage · OSM anchor only':'Mapped outline'
+  const lines=[label,work?'Low pavilion in the dated photos':basis[b.source],refs.join(' · ')]
+  if(work)lines.push('OSM plan · 26 levels · 100 m')
+  if(b.ref==='coco-next'||b.ref==='w1324578191')lines.push('Construction study · observed stage only')
   if(b.hotelPoint) lines.splice(1,1,'Hilton Panama · n8243944690 · estimated frontage and height',
     'Partial model · entrance and podium only · floor count unknown')
-  if(b.levels) lines.push(b.levels+' OSM levels · illustrative spacing')
+  if(b.levels&&!work) lines.push(b.levels+' OSM levels · illustrative spacing')
   if(b.centro){
     lines.push('Generated Blender mesh · estimated finishes')
     if(b.parent==='w1340639853')lines.push('Outline reports 18 levels. Highest mapped section reports 15.')
@@ -1497,7 +1516,7 @@ canvas.addEventListener('click',e=>{
   }
   if(b.minimum) lines.push('Starts '+b.minimum+' m above model grade')
   const name=b.name||tour.find(([id])=>refs.includes(id))?.[1]
-  const height=b.hotelPoint?'≈'+Math.round(b.h):b.h
-  details((name?name+' · ':'')+height+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':'relation/')+ref.slice(1)),
+  const height=b.reference||work?'≈'+b.h:b.hotelPoint?'≈'+Math.round(b.h):b.h
+  details((name?name+' · ':'')+height+' m',lines,refs.map(ref=>'https://www.openstreetmap.org/'+(ref[0]==='w'?'way/':ref[0]==='n'?'node/':'relation/')+ref.slice(1)),
     b.centro||b.hotelPoint?'district/'+(b.parent||b.ref):item.surveyTile,refs)
 })

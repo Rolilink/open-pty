@@ -312,6 +312,12 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     site.tint(0xcdd1c8)
     site.street(points,width*.45,.72,elevation)
   }
+  // Some photographed frontages have only a road, point or land-use anchor.
+  // They are additional meshes. Never consume an existing building outline.
+  for(const [id,mesh] of Object.entries(data.centro??{}))if(mesh.reference){
+    if(data.buildings.some(([ref])=>ref===id))throw Error('New outline replaces frontage '+id)
+    addCentro(blocks,id,mesh)
+  }
   for (const [ref,h,source,rings] of data.buildings) {
     if (replaced.has(ref)) {
       if(ref==='w146804082')sharedFront(site,rings[0])

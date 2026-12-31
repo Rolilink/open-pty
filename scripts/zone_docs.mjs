@@ -47,6 +47,7 @@ for(const z of zones){
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
       ...(id==='C2'?[
         '## Coco del Mar','',
+        '[Panamá Viejo to Atlapa · 27 street photos and a side trip](CINCUENTENARIO.md) · [Dovle Cincuentenario]('+view('C2-dovle-cincuentenario')+') · [Next]('+view('C2-next')+') · [Victory Wellness]('+view('street-centro-victory-wellness-detail')+') · [Vita]('+view('street-centro-vita-detail')+') · [Dovle Selva]('+view('C2-dovle-selva')+')','',
         '[Icon Tower]('+view('street-centro-icon-tower')+') · [Victory Sport]('+view('C2-victory-sport')+') · [Quartier and Panorama]('+view('C2-panorama')+') · [Twelve studies](../../../BLOCKS.md#coco-del-mar)',''
       ]:[]),
       ...(id==='C2'?[
