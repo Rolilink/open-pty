@@ -86,7 +86,7 @@ export function inventory(){
     assert(survey.photos.length>=3)
     assert(survey.photos.every(p=>p.verified&&p.appliesTo.includes(meta.ref)))
     const inputs=files.map(key=>readFileSync('public/curbs/'+code+'/'+key+'.json'))
-    const recipe=['scripts/north_streets.py','src/north_streets.js',...(code==='miguelito'?['src/miguelito.js']:[])].map(f=>readFileSync(f))
+    const recipe=['scripts/north_streets.py','src/north_streets.js',...(code==='miguelito'?['src/miguelito.js']:[]),...(code==='occidente'?['src/west_approaches.js']:[])].map(f=>readFileSync(f))
     add('district/'+meta.ref,{...meta,kind:'district',detail:'quick',register,source},
       [meta,survey,...recipe,...inputs])
   }

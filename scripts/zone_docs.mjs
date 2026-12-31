@@ -162,6 +162,12 @@ for(const z of zones){
         '[Vía España]('+view('C4-viasrio')+') · [Súper 99]('+view('street-centro-viasrio')+') · [Pedestrian crossing]('+view('street-centro-balboavia')+') · [Terrano Plaza]('+view('street-centro-viasrio-detail')+') · [Street frontage]('+view('street-centro-terrafrente')+') · [Plaza Gaudiano]('+view('street-centro-gaudianovia')+') · [Cincuentenario]('+view('street-centro-paradario')+') · [Cincuentenario]('+view('street-centro-cincuentenarioelevado')+')','',
         '[Río Abajo and Parque Lefevre](../../../models/curbs/rio.json) · [10 photo references](../../../evidence/curbs/rio.json) · [Credits](../../../credits/changes/calles-rio-lefevre.json)',''
       ]:[]),
+      ...(id==='C3'?[
+        '## Bridge approaches in Betania and western Panamá','',
+        'Nine elevated road segments meet sixteen approaches. The ramps extend onto the adjoining road instead of climbing to full height inside the bridge outline. References cover Ricardo J. Alfaro, two crossings on Simón Bolívar, Calle 80 B Oeste and Avenida de la Amistad.','',
+        '[Ricardo J. Alfaro]('+view('C3-enlacealfaro')+') · [Tumba Muerto]('+view('street-centro-alfaropaso')+') · [South approach]('+view('street-centro-alfarorampa')+') · [Simón Bolívar]('+view('street-centro-bolivarbajo')+') · [Southern crossing]('+view('street-centro-bolivarsur')+') · [Aerial view]('+view('C3-vistabolivar')+') · [Camino de Cruces]('+view('street-centro-pasoamistad')+') · [Avenida de la Amistad]('+view('C3-vistacruces')+')','',
+        '[Profiles](../../../src/west_approaches.js) · [Photo register](../../../evidence/curbs/occidente.json) · [Credits](../../../credits/changes/accesos-betania.json)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

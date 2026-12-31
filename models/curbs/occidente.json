@@ -5,7 +5,7 @@
   "z": -2860,
   "zone": "C3",
   "district": "Betania",
-  "note": "2,138 OSM ways. 171.0 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates.",
+  "note": "2,138 OSM ways. 171.0 km of sidewalk strips on both sides combined. Deck rise, widths, fill planting and fixtures without source nodes are estimates. The western approaches join adjoining ways at both ends, including across tile boundaries.",
   "tiles": [
     "-1_-1",
     "-1_-2",
@@ -18,9 +18,9 @@
     "0_-4"
   ],
   "roadViews": [
-    "C3-viasbetania",
-    "street-centro-viasbetania",
-    "street-centro-viasbetania-detail"
+    "C3-enlacealfaro",
+    "street-centro-alfaropaso",
+    "street-centro-alfaropaso-detail"
   ],
   "stats": {
     "bus_shelter": 11,

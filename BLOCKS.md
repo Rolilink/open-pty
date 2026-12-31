@@ -399,3 +399,9 @@ Run `node --test scripts/north_streets.test.js`, inspect views at street level a
 971 OpenStreetMap ways covering 105.9 km of streets and paths inside the selected area. The layer includes 36 crossing locations and 32 transit stops. Río Abajo adds a retaining wall, driveway break and railing at Terrano Plaza. The pedestrian crossing near Súper 99 follows both switchbacks under a blue canopy. Two estimated landing supports supplement the compiled source layer. The shared street mesh measures the slope across and along the roadway separately. All four street registers now point to the updated renderer. Heights of decks, road widths and sidewalk cross sections are estimates. The 5,168 generic plants and lights have no surveyed node. Mapped fixtures keep their source IDs and versions.
 
 [Street cameras](zones/panama-centro/C4/README.md) · [Río Abajo and Parque Lefevre](models/curbs/rio.json) · [10 photo references](evidence/curbs/rio.json) · [Credits](credits/changes/calles-rio-lefevre.json)
+
+## Bridge approaches in Betania and western Panamá
+
+Nine elevated road segments meet sixteen approaches. The ramps extend onto the adjoining road instead of climbing to full height inside the bridge outline. References cover Ricardo J. Alfaro, two crossings on Simón Bolívar, Calle 80 B Oeste and Avenida de la Amistad. The road connections come from OpenStreetMap. The terrain model cannot resolve the height of each deck. Approach slopes, girders, retaining faces and the grassy bank at Camino de Cruces are visual estimates.
+
+[Profiles](src/west_approaches.js) · [Photo register](evidence/curbs/occidente.json) · [Credits](credits/changes/accesos-betania.json) · [Street views](zones/panama-centro/C3/README.md)

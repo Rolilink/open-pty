@@ -672,3 +672,9 @@ distinct photos, then rerun the contributor map tests.
 - Inspect more than one approach in dated street imagery. Identify whether the access is a single stair or two ramps that double back through an intermediate landing. Follow the entire mapped path and distribute the rise over its legs. Check that both halves meet and that the canopy turns with them.
 - Walk around the end of a retaining wall. Check the direction of the ground slope, the height of the parking apron, and the driveway cut. A rail must end before the access.
 - Draw all layers sharing the tile against the same uneven test ground. If the total exceeds the budget, measure the pavement in both axes. Preserve the fixture positions and the existing triangle cap. Refresh every affected credit record after changing the shared renderer.
+
+### Inspect the far side of a raised approach
+
+- A grassy shoulder or the top of a rail can hide the deck. Check a second route below the crossing and a side view. Look for the fascia, number of distinct decks, open space and retaining walls. Do not use a tree canopy to estimate road height.
+- Check gradients on the complete adjoining centerline. At the point where one streamed tile ends and another begins, load both orders. Verify the road top at each joint, the toe on the original terrain, marking heights, and clearance at the crossing. Compare with the raw terrain profile and record remaining estimates.
+- In the western layer use the regression in `scripts/north_streets.test.js` and the views in C3. Keep the source bridge tags intact when the approach continues on an adjacent way.
