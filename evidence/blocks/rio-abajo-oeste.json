@@ -1,0 +1,900 @@
+{
+  "context": "The two balcony curves and height change at Terrano Plaza are visible from both angles. Short low residences, painted compound walls and corrugated roof edges inform the small-building variants. Obscured sites are marked as context only.",
+  "usage": "Factual observations only. Consult each credited original for the licence and any share-alike conditions on adaptations. Camera coordinates are approximate local metres east and south followed by heading where available.",
+  "sites": {
+    "w1351214795": {
+      "profile": "mall",
+      "region": "rio-abajo-oeste",
+      "view": [
+        2029.76,
+        -6145.54
+      ],
+      "version": 2,
+      "reason": "Plaza Monte Oscuro has a long covered second level beside the red end section. Preserve its separate one-level addition and dark recessed entries.",
+      "shopping": true,
+      "color": "#d6d1c4",
+      "accent": "#985250",
+      "glass": "#515a64"
+    },
+    "r17719118": {
+      "profile": "landmark",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1621.49,
+        -5060.96
+      ],
+      "version": 2,
+      "reason": "Terrano Plaza's two balcony arcs trace the mapped front edge. Keep the open parking floor, pale service screens and side setbacks. The outer wall down at the curb is separate.",
+      "front": "terrano",
+      "color": "#f1e1bf",
+      "accent": "#746a59",
+      "glass": "#485350"
+    },
+    "w225861918": {
+      "profile": "landmark",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1886.56,
+        -5284.45
+      ],
+      "version": 3,
+      "reason": "Preserve the three tagged levels and a lower two-level part. A broad pale gable faces the road beside a lower blue fence and returns. The deep entry is partly hidden.",
+      "shopping": true,
+      "color": "#e3e5e1",
+      "accent": "#457bad",
+      "glass": "#525769"
+    },
+    "w1483902606": {
+      "profile": "mall",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1922.67,
+        -5336.74
+      ],
+      "version": 1,
+      "reason": "Plaza Fanny has a split white, yellow and red row above short glazed returns. Keep the narrow high slits in the yellow wall and the separate wrapped corner.",
+      "bays": 4,
+      "depth": 1.47,
+      "frontAt": [
+        [
+          1930.3,
+          -5321.1
+        ],
+        [
+          1939.8,
+          -5332
+        ],
+        [
+          1960.9,
+          -5330.4
+        ]
+      ],
+      "front": "fanny",
+      "color": "#deded7",
+      "accent": "#d5a12f",
+      "glass": "#4d565b"
+    },
+    "w1484285429": {
+      "profile": "mall",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1835.04,
+        -4609.32
+      ],
+      "version": 1,
+      "reason": "The Discovery Center has a bright unbroken white upper panel above an almost black loading bay. The larger white apartment block to its left is separate.",
+      "bays": 4,
+      "depth": 2.48,
+      "frontAt": [
+        [
+          1822.7,
+          -4624
+        ]
+      ],
+      "front": "showroom",
+      "color": "#eaebe9",
+      "accent": "#788692",
+      "glass": "#414956"
+    },
+    "w1351614530": {
+      "profile": "landmark",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1978.32,
+        -6142.34
+      ],
+      "version": 1,
+      "reason": "A low porch is set under the long solid roof of the residential row. The partition spacing is approximate.",
+      "bays": 3,
+      "depth": 1.6,
+      "roofForm": "hipped",
+      "front": "porch",
+      "color": "#cba785",
+      "accent": "#ac4d36",
+      "glass": "#444846"
+    },
+    "w1483122122": {
+      "profile": "landmark",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1620.2,
+        -4519.6
+      ],
+      "version": 1,
+      "reason": "A high shallow metal roof and barred yard gate mark the edge of the light industrial block. The visible roof spans part of an open yard.",
+      "bays": 4,
+      "depth": 2.85,
+      "front": "yardshed",
+      "color": "#cec0aa",
+      "accent": "#796f60",
+      "glass": "#4c595b"
+    },
+    "w1437049516": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1264.55,
+        -5587.54
+      ],
+      "version": 1,
+      "reason": "The white boundary wall has narrow arched openings in a row. This is evidence for the street edge only. The building behind it is not visible."
+    },
+    "w1481261968": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1958.08,
+        -4700.22
+      ],
+      "version": 1,
+      "reason": "Commercial street context for painted blue bands and upper windows. The health center entrance cannot be separated confidently from nearby businesses."
+    },
+    "w1481780891": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1808.26,
+        -4854.46
+      ],
+      "version": 1,
+      "reason": "An earlier street view supplies context for industrial gates and low walls. No specific religious facade is established by this view."
+    },
+    "w1430435758": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1599.59,
+        -5903.3
+      ],
+      "version": 2,
+      "reason": "Use this side-road view for peach and green finishes and open carports. No precise tenant boundary can be inferred here."
+    },
+    "w225861617": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1854.43,
+        -5247.7
+      ],
+      "version": 2,
+      "reason": "The church property is screened by a green wall and trees. Do not infer church windows or doors from the house across the road."
+    },
+    "w1431724709": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1734.27,
+        -5129.9
+      ],
+      "version": 1,
+      "reason": "Context for warmer stucco, painted yard walls and low roof overhangs. The higher section might belong to another plot."
+    },
+    "w1428893814": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        2192.73,
+        -5523.42
+      ],
+      "version": 1,
+      "reason": "Neighborhood context for the fence, low blue edge and school-like yard beside the street. This is not evidence of an individual facade."
+    },
+    "w1441521058": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1224.94,
+        -5390.5
+      ],
+      "version": 1,
+      "reason": "A short undulating boundary wall is visible behind mature vegetation. Low walls and greenery are common in this pocket."
+    },
+    "w1431724694": {
+      "profile": "small",
+      "region": "rio-abajo-oeste",
+      "view": [
+        1870.65,
+        -5265.59
+      ],
+      "version": 1,
+      "reason": "Street context for the shaded one-storey shop row along this block. Avoid reproducing signs or names from the scene."
+    }
+  },
+  "photos": [
+    {
+      "captureId": "982361663553789",
+      "url": "https://www.mapillary.com/app/?pKey=982361663553789",
+      "title": "Mapillary 982361663553789",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704667443000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "29c821f03c42b9284ba8afed4f4ef227cbf48dc0ce51880ec71fe6da4eb58bba",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 982361663553789 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        2029.76,
+        -6145.54,
+        266.3
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1351214795"
+      ],
+      "observations": "A long gray upper strip and dark entry bays stand over the paved forecourt."
+    },
+    {
+      "captureId": "1475514143012651",
+      "url": "https://www.mapillary.com/app/?pKey=1475514143012651",
+      "title": "Mapillary 1475514143012651",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704626463000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5177ac5f2c44c674ba19e315a10c7860d2d145868ee7625ac6619eb8a5ec8243",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1475514143012651 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2098.47,
+        -6150.74,
+        268.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1351214795"
+      ],
+      "observations": "A low white extension has a thin warm red roof edge next to an open side road."
+    },
+    {
+      "captureId": "831776095056842",
+      "url": "https://www.mapillary.com/app/?pKey=831776095056842",
+      "title": "Mapillary 831776095056842",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704649440000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "a2ea7fcf3aa87bb574662accf42fa9e8cc3edd296761e7959f02d5651df32947",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 831776095056842 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        2057.48,
+        -6146.74,
+        267.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1351214795"
+      ],
+      "observations": "The upper end cladding becomes red over a lower counter beside the weathered gray strip."
+    },
+    {
+      "captureId": "1171424687639166",
+      "url": "https://www.mapillary.com/app/?pKey=1171424687639166",
+      "title": "Mapillary 1171424687639166",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625927000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e0e5aa5510cbb20a03b1a30be0988fbcc27e11faeca81ee3f7b644d3d4c95947",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1171424687639166 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1621.49,
+        -5060.96,
+        65.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r17719118"
+      ],
+      "observations": "Two rounded balcony stacks and perforated pale screens sit over an exposed parking level and a retaining wall."
+    },
+    {
+      "captureId": "821660623166421",
+      "url": "https://www.mapillary.com/app/?pKey=821660623166421",
+      "title": "Mapillary 821660623166421",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625925000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "03a68a33f045eed2e42ecff2704b762db0e59540d08c66370315ebb4c17a9a68",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 821660623166421 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1601.16,
+        -5053.49,
+        69.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r17719118"
+      ],
+      "observations": "The building stands above a sloped road behind a warm pale retaining wall. A dark car opening is visible."
+    },
+    {
+      "captureId": "1154119879049652",
+      "url": "https://www.mapillary.com/app/?pKey=1154119879049652",
+      "title": "Mapillary 1154119879049652",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704667813000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "93e2d0d4b5ea78ddc2fb113a860c9aef6d87caf001d56b60ebe53c0493a466ff",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1154119879049652 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        1646.95,
+        -5076.43,
+        243.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "r17719118"
+      ],
+      "observations": "The other approach shows recessed side walls, short windows and a raised first storey."
+    },
+    {
+      "captureId": "963225511939709",
+      "url": "https://www.mapillary.com/app/?pKey=963225511939709",
+      "title": "Mapillary 963225511939709",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625957000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "06593e800f53eed5c1eeaf2e4157fc577726cd21ef23341994bbe9781636f850",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 963225511939709 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1886.56,
+        -5284.45,
+        38
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w225861918"
+      ],
+      "observations": "A broad white industrial gable is visible above a bright blue gate and plain side wall."
+    },
+    {
+      "captureId": "1501691020774307",
+      "url": "https://www.mapillary.com/app/?pKey=1501691020774307",
+      "title": "Mapillary 1501691020774307",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704649786000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "de63a9f29b6bd2ae0bcad84b2ab676782d713f27a46b0934574d5106041cb580",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1501691020774307 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1863.01,
+        -5264.76,
+        223.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w225861918"
+      ],
+      "observations": "From across the driveway the gable end continues over a much darker recessed service area."
+    },
+    {
+      "captureId": "291167340729399",
+      "url": "https://www.mapillary.com/app/?pKey=291167340729399",
+      "title": "Mapillary 291167340729399",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704626917000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "8e4ccc835871d3254dbbb79b30d82ad22b9edcb46cc3214fc9b2160ed01d08c5",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 291167340729399 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1922.67,
+        -5336.74,
+        222.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1483902606"
+      ],
+      "observations": "A yellow upper panel carries narrow vertical openings alongside a white wall and a solid red return."
+    },
+    {
+      "captureId": "721370276729865",
+      "url": "https://www.mapillary.com/app/?pKey=721370276729865",
+      "title": "Mapillary 721370276729865",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704626913000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c49cbcf19a3babf0c35d4dfd5e1af143f1afc310e140a915269ed495f1b4f6cf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 721370276729865 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1952.77,
+        -5354.44,
+        246.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1483902606"
+      ],
+      "observations": "The yellow upper strip continues around the projecting corner beyond the curved sidewalk."
+    },
+    {
+      "captureId": "977193563753415",
+      "url": "https://www.mapillary.com/app/?pKey=977193563753415",
+      "title": "Mapillary 977193563753415",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704540249000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "3b3733f94127d2ef733ede4862c6c2bab77364b94738896f0b72ca3361ee1006",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 977193563753415 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        1835.04,
+        -4609.32,
+        54.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1484285429"
+      ],
+      "observations": "A solid white fascia covers a dark drive behind several parked vehicles."
+    },
+    {
+      "captureId": "363167506264715",
+      "url": "https://www.mapillary.com/app/?pKey=363167506264715",
+      "title": "Mapillary 363167506264715",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625749000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c2bb05f8afe0ae007206e1e407eb5503a26a0bac0417c47021151d7cda89892d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 363167506264715 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1810.38,
+        -4596.33,
+        235.2
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1484285429"
+      ],
+      "observations": "A side view shows the short shop face set back from the taller neighboring apartments."
+    },
+    {
+      "captureId": "1214910279494041",
+      "url": "https://www.mapillary.com/app/?pKey=1214910279494041",
+      "title": "Mapillary 1214910279494041",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704540247000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b136d60d8640154328155ef01dcb01d38be749b5c802487336e87a10fb2260e7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1214910279494041 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        1823.52,
+        -4601.32,
+        55.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1484285429"
+      ],
+      "observations": "The white frontage remains separate from the upper balcony rows across the side street."
+    },
+    {
+      "captureId": "430450166401714",
+      "url": "https://www.mapillary.com/app/?pKey=430450166401714",
+      "title": "Mapillary 430450166401714",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704667447000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7f41219c1083282f2c038b0727cb983d4833b623040915b4edcfac1c202b88bc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 430450166401714 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        1978.32,
+        -6142.34,
+        267.1
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1351614530"
+      ],
+      "observations": "An open low porch and continuous warm roof line sit beside a red entry facing parked cars."
+    },
+    {
+      "captureId": "1105433160797979",
+      "url": "https://www.mapillary.com/app/?pKey=1105433160797979",
+      "title": "Mapillary 1105433160797979",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704668407000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "6b24a777ab6ffe7c1f91d3ec21a43a9a09ccc7a88cb3247084e10cfd984b1271",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1105433160797979 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1620.2,
+        -4519.6,
+        131.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1483122122"
+      ],
+      "observations": "A long sloping metal cover stands over an open yard screened by a high gate."
+    },
+    {
+      "captureId": "1082870859618100",
+      "url": "https://www.mapillary.com/app/?pKey=1082870859618100",
+      "title": "Mapillary 1082870859618100",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704668813000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e5651247993f9f06dbfe02d7c874003b72b86837751c2d427779dc789daffbbc",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1082870859618100 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1264.55,
+        -5587.54,
+        98.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1437049516"
+      ],
+      "observations": "A white wall curves uphill with narrow arched openings, planting and a partial roof behind."
+    },
+    {
+      "captureId": "2334607436884680",
+      "url": "https://www.mapillary.com/app/?pKey=2334607436884680",
+      "title": "Mapillary 2334607436884680",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625719000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "045c8b8cd1fcae93da095e493d5f8cb4d30930af4934a0557121bc41aced7aaf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2334607436884680 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1958.08,
+        -4700.22,
+        234
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1481261968"
+      ],
+      "observations": "A blue upper band and rows of grouped windows stand above a mixed street of commercial and residential doors."
+    },
+    {
+      "captureId": "144830555111338",
+      "url": "https://www.mapillary.com/app/?pKey=144830555111338",
+      "title": "Mapillary 144830555111338",
+      "creator": "Dennismgm",
+      "profile": "https://www.mapillary.com/app/user/Dennismgm",
+      "capturedAt": 1675798007497,
+      "date": "2023-02-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "d9f2acd14d4af2bcf1bdb4ed31031b21df2b34a3cd76fea6f3b94b2f7a6e53e5",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 144830555111338 by Dennismgm, CC BY-SA 4.0",
+      "camera": [
+        1808.26,
+        -4854.46,
+        150.5
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1481780891"
+      ],
+      "observations": "A broad dark metal gate is framed by a yellow and gray structure beside a narrow side street."
+    },
+    {
+      "captureId": "406983685038383",
+      "url": "https://www.mapillary.com/app/?pKey=406983685038383",
+      "title": "Mapillary 406983685038383",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704668847000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "378cee7243efe3508b666061e275048d5e0e12942d13fedcb605fdb6d80ed034",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 406983685038383 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        1599.59,
+        -5903.3,
+        23.9
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1430435758"
+      ],
+      "observations": "The two-floor corner building has a warm wall, a dark eave and a pale green return."
+    },
+    {
+      "captureId": "1418704358779553",
+      "url": "https://www.mapillary.com/app/?pKey=1418704358779553",
+      "title": "Mapillary 1418704358779553",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625953000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "71b0b5e761222916b6ff016169a2353174a1f64046be8b72ad22e182b1402c21",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1418704358779553 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1854.43,
+        -5247.7,
+        42
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w225861617"
+      ],
+      "observations": "A solid green property wall meets a pale industrial frontage across a narrow road."
+    },
+    {
+      "captureId": "943550994184827",
+      "url": "https://www.mapillary.com/app/?pKey=943550994184827",
+      "title": "Mapillary 943550994184827",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625951000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "3e6e937d03d178d6b8760bd5c76e39a8585af6135c8f87aedaddd3afb57b20e9",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 943550994184827 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1836.86,
+        -5229.45,
+        43.7
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w225861617"
+      ],
+      "observations": "The view around the corner is almost entirely obscured by tree cover."
+    },
+    {
+      "captureId": "3821954934705389",
+      "url": "https://www.mapillary.com/app/?pKey=3821954934705389",
+      "title": "Mapillary 3821954934705389",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625939000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5352453552cd3570ffbb5087b3cc7a2e58800dbbd97037a6e587d4deffc0e513",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3821954934705389 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1734.27,
+        -5129.9,
+        49.8
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1431724709"
+      ],
+      "observations": "A tan upper floor with an arched window appears behind a low white wall and trees."
+    },
+    {
+      "captureId": "1079671446512616",
+      "url": "https://www.mapillary.com/app/?pKey=1079671446512616",
+      "title": "Mapillary 1079671446512616",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704626875000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "cf09c0658dfc57fbdb2b9852220842a49ccf09512971d126e7a9c4be13b242e5",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1079671446512616 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        2192.73,
+        -5523.42,
+        211.6
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1428893814"
+      ],
+      "observations": "A thin mesh fence and low blue wall enclose a planted yard beside a tree-shaded walkway."
+    },
+    {
+      "captureId": "1836646816844857",
+      "url": "https://www.mapillary.com/app/?pKey=1836646816844857",
+      "title": "Mapillary 1836646816844857",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704668271000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ec35967c87502bae34b8b8cd916f83c089b23d6366bd9cbf913abdf59c06628c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1836646816844857 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        1224.94,
+        -5390.5,
+        145.4
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1441521058"
+      ],
+      "observations": "Warm cream masonry meets a small green area at the street corner."
+    },
+    {
+      "captureId": "440252062061409",
+      "url": "https://www.mapillary.com/app/?pKey=440252062061409",
+      "title": "Mapillary 440252062061409",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704625955000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7fb72ba6426699051c6041ede772de8aa07e3601189e00294ff819b19abca0c4",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 440252062061409 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1870.65,
+        -5265.59,
+        40
+      ],
+      "reviewed": "2026-12-31",
+      "verified": true,
+      "appliesTo": [
+        "w1431724694"
+      ],
+      "observations": "A low cream wall and shallow continuous roof line are interrupted by dark entrances."
+    }
+  ]
+}

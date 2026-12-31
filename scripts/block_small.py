@@ -375,7 +375,16 @@ MIGUELITO = dict(homes=(0xdfd6bb,0xd4ba96,0xdfc7b0,0xa9c5bb,0xc4d8bf,0xb7c6ca,0x
                  profiles=("hipped","gabled","flat","gabled","hipped","flat"))
 
 
+RIO_WEST = dict(homes=(0xeddec6,0xe9cbaf,0xdccbb1,0xbdc7b4,0xd1c69f,0xe2c3a2,0xcdd5c4,0xe8dbc5),
+                shops=(0xdedad3,0xd6d3cb,0xc0c8c4,0xddd6c8,0xbdc3c4,0xe3dad3),
+                roofs=(0xa9644d,0x9f5640,0x8e6357,0x928b7f,0x8c918e,0x83635a,0x9e7360,0xb1775a),
+                trim=(0xa45642,0x667685,0x818a70,0x638084,0xb99f6e,0x85634e,0xb47864),
+                profiles=("gabled","hipped","flat","gabled","hipped","gabled"))
+
+
 def palette_for(row):
+    if row.get("neighborhood")=="rio-abajo-oeste":
+        return RIO_WEST
     if row.get("neighborhood")=="victoriano-lorenzo":
         return MIGUELITO
     if row.get("neighborhood")=="pueblo-nuevo":

@@ -636,3 +636,9 @@ distinct photos, then rerun the contributor map tests.
 - Overlay the local road and rail lines before placing piers. Check free space from both track centerlines to the inner wall. A station with an open ground floor can still close a rail line with an end wall.
 - Render along the track and across the street. Check for daylight between the station screen and roof. Use the road below as a second reference for the height and thickness of the platform.
 - For a detached pair of stores, match each entrance to its own outer ring. Verify one feature ID and one contribution, even when the same relation occurs twice in a source tile. A long shadow below a bright screen is often a parking level, not a second glazed storefront.
+
+### Check curves in plan and at the guard rail
+
+- Find the surveyed valley between adjacent bows first. Smooth each side from inside the mapped edge, then repeat the same curve on the slab and railing. Keep the vertical service screens distinct from the glazing.
+- Compare the depth of the parking aisle against the open space behind each column. If a retaining wall is separate from the building, preserve its setback for a separate street feature.
+- Read the order of painted shop bays looking toward the wall. Exterior polygon winding can reverse that order on the render. A corner color should continue onto its own return, not restart the entire sequence.
