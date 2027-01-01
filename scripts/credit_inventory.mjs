@@ -47,7 +47,7 @@ export function inventory(){
           assert(evidence.photos.length,'No matched photos for '+id)
         }
         add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
-          district:meta.district,detail:meta.study?.detail??'quick',register,levels:meta.levels,note:meta.study?.reason??meta.observed?.reason},
+          district:meta.district,detail:meta.study?.detail??meta.observed?.detail??'quick',register,levels:meta.levels,note:meta.study?.reason??meta.observed?.reason},
           [ledger.pin,meta,mesh,evidence])
       }
     }
@@ -86,7 +86,11 @@ export function inventory(){
     assert(survey.photos.length>=3)
     assert(survey.photos.every(p=>p.verified&&p.appliesTo.includes(meta.ref)))
     const inputs=files.map(key=>readFileSync('public/curbs/'+code+'/'+key+'.json'))
-    const recipe=['scripts/north_streets.py','src/north_streets.js',...(code==='miguelito'?['src/miguelito.js']:[]),...(code==='occidente'?['src/west_approaches.js']:[])].map(f=>readFileSync(f))
+    const pass=meta.districtPass?['scripts/district_areas.py','scripts/district_streets.py',
+      'src/district_steps.js','src/district_courts.js','src/district_green.js','src/district_transit.js',
+      'scripts/district_cover.py','src/district_cover.js','src/relief.js','scripts/district_terrain.py',
+      'public/relief/districts.json','src/district_relief.js',...(code==='amelia'?['src/amelia_crossing.js','src/amelia_verges.js']:[])]:[]
+    const recipe=['scripts/north_streets.py','src/north_streets.js',...pass,...(code==='miguelito'?['src/miguelito.js']:[]),...(code==='occidente'?['src/west_approaches.js']:[])].map(f=>readFileSync(f))
     add('district/'+meta.ref,{...meta,kind:'district',detail:'quick',register,source},
       [meta,survey,...recipe,...inputs])
   }

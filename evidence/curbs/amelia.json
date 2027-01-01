@@ -1,0 +1,329 @@
+{
+  "context": "Photographs inform the width and appearance of shopping strips, railings and planted residential verges. A local example of a blue pedestrian structure is documented separately from its OSM geometry. Furniture, roadside plants, road strips, tree silhouettes and bank heights are visual estimates.",
+  "photos": [
+    {
+      "captureId": "1867887366996280",
+      "url": "https://www.mapillary.com/app/?pKey=1867887366996280",
+      "title": "Mapillary 1867887366996280",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704576334000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "f48f932582aab3d59a7cfc160bdf85a75b82707a547c24540467606d5631b5df",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1867887366996280 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -882.76,
+        -7825.49,
+        217.2
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "Pruned broadleaf trees and narrow planting strips divide the commercial frontage from the paved road."
+    },
+    {
+      "captureId": "2538386699679385",
+      "url": "https://www.mapillary.com/app/?pKey=2538386699679385",
+      "title": "Mapillary 2538386699679385",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704469904000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "1d14a88941883866ed22011ade2d2c6fb7ff1e2b44f08d9f4b2eb469f3bc07cb",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2538386699679385 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        2318.87,
+        -7422.29,
+        328
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A wire fence, a short rail by the gate and a sloping grass apron meet the local road."
+    },
+    {
+      "captureId": "345882128016020",
+      "url": "https://www.mapillary.com/app/?pKey=345882128016020",
+      "title": "Mapillary 345882128016020",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704469912000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ff78d6a30cefa341d7eac05fe544b7425d1c71e536d24b90b52de063c772c50e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 345882128016020 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        2310.91,
+        -7448.38,
+        355.7
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "The corner seen through the fence has only a narrow path next to the entrance. The open lawn stays on the far side."
+    },
+    {
+      "captureId": "764546879141479",
+      "url": "https://www.mapillary.com/app/?pKey=764546879141479",
+      "title": "Mapillary 764546879141479",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704635978000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "5bbd248c6ac751ed0230e2cf19f3627c7c6abed82e4345db484b29f8b8cf3be8",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 764546879141479 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        779.67,
+        -6878.95,
+        272.7
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A long black roof shelters a waiting area on the pavement in front of the shops."
+    },
+    {
+      "captureId": "1168677280960325",
+      "url": "https://www.mapillary.com/app/?pKey=1168677280960325",
+      "title": "Mapillary 1168677280960325",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704558289000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "1e14326d8a1da2524a2e12cf1c40d3097611a85014d3d0daf0241507d12669b9",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1168677280960325 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -595.89,
+        -7957.35,
+        256.8
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "Narrow palms planted in square beds break up the long grass strip opposite a short driveway."
+    },
+    {
+      "captureId": "3817792125120167",
+      "url": "https://www.mapillary.com/app/?pKey=3817792125120167",
+      "title": "Mapillary 3817792125120167",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704576284000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "29b8f758fa0917e0de2f319572dc6a89cec074f627d3fa6255fefe62f1988fe4",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3817792125120167 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -567.66,
+        -7969.19,
+        243.5
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "The verge has a pale curb, a continuous grass strip and regularly spaced thin palms."
+    },
+    {
+      "captureId": "410545778039644",
+      "url": "https://www.mapillary.com/app/?pKey=410545778039644",
+      "title": "Mapillary 410545778039644",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704575950000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "477ae92a4e2361fa2818cb7a7804dbdf1231a2d157cc36f7cb1dcab961518b05",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 410545778039644 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        190.17,
+        -7385.53,
+        276
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A boundary wall steps along the side street, leaving a very narrow unpaved margin at this corner."
+    },
+    {
+      "captureId": "2491401724339685",
+      "url": "https://www.mapillary.com/app/?pKey=2491401724339685",
+      "title": "Mapillary 2491401724339685",
+      "creator": "stephanieev",
+      "profile": "https://www.mapillary.com/app/user/stephanieev",
+      "capturedAt": 1600267291608,
+      "date": "2020-09-16",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "58518bded69fa2fc0053097bbea12082578aa249a97db2414987b9659a689dec",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2491401724339685 by stephanieev, CC BY-SA 4.0",
+      "camera": [
+        119.17,
+        -7382.72,
+        90.5
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A pitched residential street climbs beside close garden walls and a mixture of palms and broad crowns."
+    },
+    {
+      "captureId": "1888768924895359",
+      "url": "https://www.mapillary.com/app/?pKey=1888768924895359",
+      "title": "Mapillary 1888768924895359",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704470958000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "0587ae901a71a6f1f94ce7ae3e591c7ed5aa68ed90277998d9963c341c7a0658",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1888768924895359 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1583.6,
+        -7035.08,
+        185.6
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A blue translucent cover runs over the metal crossing and the stacked ramps below it."
+    },
+    {
+      "captureId": "1449972795616433",
+      "url": "https://www.mapillary.com/app/?pKey=1449972795616433",
+      "title": "Mapillary 1449972795616433",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704470960000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "f5f5efec85ab83e1e96e609d6337d33d66fab01650a6afc43b7f976d6c4a04b7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1449972795616433 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1581.27,
+        -7011.44,
+        188.4
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "The footbridge has pale triangular side members, an enclosed canopy and a wide concrete pier."
+    },
+    {
+      "captureId": "401020959445575",
+      "url": "https://www.mapillary.com/app/?pKey=401020959445575",
+      "title": "Mapillary 401020959445575",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704470854000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4448ca3e3c963a232265fd24d60fe02611fc9ed5a109b883c061c83768fb8396",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 401020959445575 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        1302.56,
+        -8052.34,
+        200.1
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "A mature canopy hangs above a long rough wall with a narrow sidewalk below."
+    },
+    {
+      "captureId": "982233810301695",
+      "url": "https://www.mapillary.com/app/?pKey=982233810301695",
+      "title": "Mapillary 982233810301695",
+      "creator": "kaart5",
+      "profile": "https://www.mapillary.com/app/user/kaart5",
+      "capturedAt": 1704559369000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "8597c4328246e51ceb6b66f7f72251b5f2778521bd53d59e5289268d01372940",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 982233810301695 by kaart5, CC BY-SA 4.0",
+      "camera": [
+        3092.81,
+        -7249.29,
+        193.9
+      ],
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "streets-amelia"
+      ],
+      "observations": "Short white posts interrupt the low grass beside the bank entrance near the curb."
+    }
+  ]
+}

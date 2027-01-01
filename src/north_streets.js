@@ -2,6 +2,12 @@
 // Road centerlines, tags and fixture positions © OpenStreetMap contributors,
 // ODbL 1.0. Cross sections, pavement colors, grades and generic planting
 // are visual estimates. No external image, texture or live API dependency.
+import {fitCrossing,ameliaCrossing,blueCanopy} from './amelia_crossing.js'
+import {ameliaPlanting} from './amelia_verges.js'
+import {districtGreen} from './district_green.js'
+import {districtTransit} from './district_transit.js'
+import {districtSteps} from './district_steps.js'
+import {districtPitch} from './district_courts.js'
 import districts from './curb-tiles.json' with {type:'json'}
 
 export function streetTile(key,read){
@@ -19,6 +25,18 @@ export function mergeStreets(layers){
       widths.set(row[7],row[3])
     }
     for(const span of data.decks)spans.set(span[4],rioGrade(span))
+  }
+  // Join after reading every layer. Manifest order must not affect a
+  // boundary way. A separate streamed row can share the same OSM id.
+  const extensions=new Set()
+  for(const data of layers)for(const [k,[overlap,row]] of Object.entries(data.extensions??{})){
+    const index=+k,base=ways.get(index)
+    if(extensions.has(index)||!!base!==overlap||row[4]||
+        base&&(!base[6].length||base[7]!==row[7]||base.slice(0,5).some((a,i)=>a!==row[i])))
+      throw Error('Stale street extension '+k)
+    ways.set(index,row)
+    widths.set(row[7],row[3])
+    extensions.add(index)
   }
   return {ways,widths,spans,layers}
 }
@@ -169,7 +187,7 @@ function walkway(batch,points,sign,confirmed,y,ground){
 }
 
 function deck(batch,span,w,kind,color,ground){
-  const [id,above,paths3,piers]=span
+  const [id,above,paths3,piers]=fitCrossing(span,ground)
   const foot=paths.has(kind),edge=foot?.083:.147
   for(const points of paths3){
     const left=offsets(points,-w*.5),right=offsets(points,w*.5)
@@ -178,7 +196,7 @@ function deck(batch,span,w,kind,color,ground){
       const [ax,az]=left[i],[bx,bz]=right[i]
       const row=(u,dy=0)=>{
         const X=ax+(bx-ax)*u,Z=az+(bz-az)*u
-        return [X,ground(X,Z)+h+dy,Z]
+        return [X,(id===ameliaCrossing?0:ground(X,Z))+h+dy,Z]
       }
       if(previous){
         batch.tint(color)
@@ -199,6 +217,7 @@ function deck(batch,span,w,kind,color,ground){
             batch.quad(a(side,y),b(side,y),b(inner,y),a(inner,y))
           }
         }
+        if(id===ameliaCrossing)blueCanopy(batch,previous,row,i)
         if(foot&&sheltered.has(id))coveredSpan(batch,previous,row,i%3===0||i===points.length-1)
         if(!foot&&above&&w>=9&&i%3!==0){
           batch.tint(0xe9e0bd)
@@ -257,6 +276,7 @@ export function northRoad(batch,layer,index,id,points,width,y,ground){
 
 export function northDetails(batch,layer,ground){
   if(!layer)return
+  if(layer.layers.some(row=>row.districtPass))ameliaPlanting(batch,layer.widths,ground)
   if(layer.widths.has(623167652))terranoWall(batch,ground)
   const height=id=>.32+layer.widths.get(id)*.015
   for(const streets of layer.layers){
@@ -292,7 +312,12 @@ export function northDetails(batch,layer,ground){
         batch.quad(...(s>0?ends.reverse():ends))
       }
     }
-    for(const item of streets.items)furnish(batch,item,ground)
+    for(const item of streets.items){
+      if(streets.districtPass && (districtTransit(batch,item,ground) || districtGreen(batch,item,ground)))continue
+      furnish(batch,item,ground)
+    }
+    for(const row of streets.stairs??[])districtSteps(batch,row.points,row.width,ground,row)
+    for(const row of streets.courts??[])districtPitch(batch,row,ground)
   }
 }
 

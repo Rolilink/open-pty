@@ -912,5 +912,45 @@
     "area": "parque-lefevre",
     "name": "P.H. De Sedas",
     "above": "C4-desedas"
+  },
+  "r17956382": {
+    "area": "amelia",
+    "name": "Plaza Norte",
+    "above": "S1-plazanorte"
+  },
+  "w388920296": {
+    "area": "amelia",
+    "name": "Sky Plaza",
+    "above": "S1-skyplaza"
+  },
+  "w1282926105": {
+    "area": "amelia",
+    "name": "Midtown Plaza",
+    "above": "S1-midtown"
+  },
+  "w1319322228": {
+    "area": "amelia",
+    "name": "P.H. Aviñón Towers",
+    "above": "S1-avinon"
+  },
+  "w600892474": {
+    "area": "amelia",
+    "name": "Residencias de Limajo",
+    "above": "S1-limajores"
+  },
+  "w387218859": {
+    "area": "amelia",
+    "name": "Plaza Verbo de Dios",
+    "above": "S1-plazaverbo"
+  },
+  "w613458433": {
+    "area": "amelia",
+    "name": "Rincón de Lo Nuestro",
+    "above": "S1-rinconlocal"
+  },
+  "w701179227": {
+    "area": "amelia",
+    "name": "Cochez y Cía.",
+    "above": "S1-cochezsm"
   }
 }

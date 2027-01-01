@@ -24,6 +24,18 @@ Amelia Denis de Icaza, Victoriano Lorenzo, Mateo Iturralde.
 
 [San Miguelito interchange](../../../models/curbs/miguelito.json) · [6 photo references](../../../evidence/curbs/miguelito.json) · [Credits](../../../credits/changes/calles-miguelito.json)
 
+## Amelia Denis de Icaza
+
+2,848 new building records include 8 individually modeled sites. 2,840 use procedural details inside the mapped outlines. 963 new OSM ways and 39 extensions. 121.2 km of estimated sidewalk strips, counting both sides. Road widths, deck heights, planting, lights and untagged furniture are approximations. ESA WorldCover 2021 classes supply the surrounding terrain.
+
+[Amelia Denis de Icaza](https://rolilink.github.io/open-pty/map/#S1-viasamelia) · [Plaza Norte · Detalle](https://rolilink.github.io/open-pty/map/#street-centro-plazanorte-detail) · [Midtown Plaza · Calle](https://rolilink.github.io/open-pty/map/#street-centro-midtown) · [P.H. Aviñón Towers · Calle](https://rolilink.github.io/open-pty/map/#street-centro-avinon) · [Residencias de Limajo · Calle](https://rolilink.github.io/open-pty/map/#street-centro-limajores) · [Rincón de Lo Nuestro · Calle](https://rolilink.github.io/open-pty/map/#street-centro-rinconlocal) · [Cochez y Cía. · Detalle](https://rolilink.github.io/open-pty/map/#street-centro-cochezsm-detail) · [Amelia Denis de Icaza · Detalle](https://rolilink.github.io/open-pty/map/#street-centro-viasamelia-detail)
+
+Look for the bend in the Midtown storefront, the blind end of Aviñón Towers and the contrasting window banks at Limajo. The blue pedestrian bridge follows two switchbacks with level landings. The 31 stair paths retain their mapped axes. The individual risers and the grass medians are estimates.
+
+The approximately 61 m Aviñón height and the Plaza Verbo massing are visual estimates. The old station hold remains in force. Seven of eight candidate recreation surfaces were deferred where a level slab would cut too far into the ground.
+
+[Blender](../../../models/studies/amelia.blend) · [GLB](../../../models/studies/amelia.glb) · [Building references](../../../evidence/blocks/amelia.json) · [Street references](../../../evidence/curbs/amelia.json) · [Modelers and review](../../../credits/changes/amelia-studies.json) · [Streets](../../../credits/changes/amelia-streets.json) · [Quick pass](../../../credits/changes/amelia-blocks.json)
+
 ## One task to try
 
 Check the relationship between station levels at one transfer point.

@@ -678,3 +678,7 @@ distinct photos, then rerun the contributor map tests.
 - A grassy shoulder or the top of a rail can hide the deck. Check a second route below the crossing and a side view. Look for the fascia, number of distinct decks, open space and retaining walls. Do not use a tree canopy to estimate road height.
 - Check gradients on the complete adjoining centerline. At the point where one streamed tile ends and another begins, load both orders. Verify the road top at each joint, the toe on the original terrain, marking heights, and clearance at the crossing. Compare with the raw terrain profile and record remaining estimates.
 - In the western layer use the regression in `scripts/north_streets.test.js` and the views in C3. Keep the source bridge tags intact when the approach continues on an adjacent way.
+
+### S1 · Amelia Denis de Icaza
+
+Pair a low corner photograph with a second approach before choosing which way a gallery turns. Frame the ground, curb and building base together in the render. A white warehouse with a couple of doors needs large solid walls. A continuous glass ribbon would suggest a different use. Check sloped crossings in absolute elevation. Trace each return and landing separately. From below, make sure the station has an underside and its posts meet the slab. Compare every contact sheet with a second reviewer and record the changes before publishing.

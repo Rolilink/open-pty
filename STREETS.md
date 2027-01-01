@@ -273,3 +273,11 @@ Look up at the two projecting wall ends from the [side street](https://rolilink.
 The [mapped building](https://www.openstreetmap.org/way/1319998977/history/1) has four levels. The [street profile](scripts/calle50_multibank.py) sets a 12.8 m illustrative height. The red beam across the front turns into a solid red volume at the side. An inset slot cuts into that wall. The glass spans the upper corner below the pale roof. A lower, separate white canopy marks the entrance.
 
 The [source register](evidence/streets/callecincuentaeste.json) separates six direct views from wider city references. The rear beyond the turn, the canopy depths and the glass divisions are estimates. The smaller business behind the bank has its own footprint. The five other sites in this block retain preliminary models.
+
+## Extending a northern street
+
+Run `python scripts/district_streets.py amelia` to compare the compiled package with its checked-in tiles. The compiler reads the pinned OSM extract and ESA WorldCover locally. Use `--write` with the package name when adding a zone, then update the street record, evidence and credits. It assigns each way once across all eight areas. If a way belongs to an earlier release, only its newly covered length gets extra strips. The earlier tags and contributor record remain intact.
+
+The original road axis, version, bridge flag and tags remain traceable. A crossing or a shelter with a source node is distinct from a procedurally placed object. The two sidewalk sides contribute separately to strip length. A candidate playing field can remain unbuilt when its corners would need a large cut into the terrain. See [terrain checks](TERRAIN.md) before inserting steps, platforms or retaining walls.
+
+For Amelia, inspect the [street evidence](evidence/curbs/amelia.json), [six tile records](public/curbs/amelia) and [frontage observations](evidence/blocks/amelia.json). The planted medians follow pairs of OSM carriageways. The raised grass strip, planting rhythm, metal frames and blue roof at way 1260734155 are estimates. The two approach returns use separate level landings. The aisle under the roof has a sloping deck spanning the two street elevations.

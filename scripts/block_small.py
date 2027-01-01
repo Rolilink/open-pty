@@ -396,7 +396,21 @@ LEFEVRE = dict(homes=(0xded1b9,0xe2dfd6,0xbbd3d4,0xddb4a2,0xe1d7bc,0xd1d8c5,0xd5
                profiles=("gabled","hipped","flat","gabled","flat","hipped"))
 
 
+# The street registers describe the reference samples. Material and roof
+# variants apply only to untagged properties on a procedural pass.
+DISTRICT_PALETTES = {
+    "amelia": dict(
+        homes=(0xe0c3a3,0xe4dcbf,0xe4dcd2,0xc4cdbb,0xc1d8d7,0xddae95,0xe2ca99,0xc8c6bc),
+        shops=(0xded9ca,0xdadad2,0x9dabaf,0xb7c4cb,0xcac4ad,0xbad2c9),
+        roofs=(0x8b6657,0x895645,0xa78269,0x828583,0x88655c,0x9e8572,0x7b8284,0x9d917d),
+        trim=(0x666251,0x725b47,0x706b63,0x478780,0x548196,0x907558,0x8a664e),
+        profiles=("gabled","hipped","flat","gabled","hipped","gabled","flat")),
+}
+
+
 def palette_for(row):
+    if row.get("neighborhood") in DISTRICT_PALETTES:
+        return DISTRICT_PALETTES[row["neighborhood"]]
     if row.get("neighborhood")=="parque-lefevre":
         return LEFEVRE
     if row.get("neighborhood")=="rio-abajo-este":

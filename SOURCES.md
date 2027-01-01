@@ -1686,3 +1686,9 @@ Street axes, bridge tags and mapped fixtures © [OpenStreetMap contributors](htt
 ## Bridge approaches in Betania and western Panamá
 
 OpenStreetMap contributors, [ODbL 1.0](https://www.openstreetmap.org/copyright), Panama extract of 26 December 2026. The 17 additional [Mapillary views](evidence/curbs/occidente.json) by kaart_1, kaart_2, kaart_4, kaart5 and edward are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The register links to each image with the date, author, camera and observation. Consulted for visual comparison. Photographs and signage are excluded from the geometry. The road connections come from OpenStreetMap. The terrain model cannot resolve the height of each deck. Approach slopes, girders, retaining faces and the grassy bank at Camino de Cruces are visual estimates. The Copernicus terrain credits above apply to the local relief.
+
+## S1 · Amelia Denis de Icaza
+
+The [building studies](evidence/blocks/amelia.json) and [street observations](evidence/curbs/amelia.json) cite 30 distinct Mapillary captures under CC BY-SA 4.0. Each entry links the credited author and records the capture, date and review hash. Study the photographs at their source. The meshes use original procedural materials.
+
+Footprints and the street network come from the pinned OpenStreetMap extract, © OpenStreetMap contributors, ODbL 1.0. The [street record](models/curbs/amelia.json) separates source features from estimated verges, foliage and street furniture. [Terrain](TERRAIN.md) describes the Copernicus GLO-30 source and the use of ESA WorldCover 2021. The approximately 61 m Aviñón height and the Plaza Verbo massing are visual estimates. The old station hold remains in force. Seven of eight candidate recreation surfaces were deferred where a level slab would cut too far into the ground.

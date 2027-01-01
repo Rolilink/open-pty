@@ -13,8 +13,11 @@ from calidonia_block import PIN, PBF, ROOT, check_pause, require
 from centro_inventory import DISTRICTS, NESTED, REVIEW, levels, read_pbf
 from city import OUT, rings
 import centro_north as north
+import district_areas as outer
 
 AREAS = {**{k:v for k,v in north.AREAS.items()
+            if (ROOT / f"evidence/blocks/{k}.json").exists()},
+         **{k:v for k,v in outer.AREAS.items()
             if (ROOT / f"evidence/blocks/{k}.json").exists()},
          "centro": ("Calidonia", "Bella Vista"), "francisco": ("San Francisco",),
          "calidonia": ("Calidonia",),
@@ -102,7 +105,12 @@ def scan(source, area):
     belt = area in north.AREAS
     if belt:
         boundaries = north.BOUNDARIES
-    districts, axis, buildings, parts = read_pbf(source, boundaries)
+    extension = area in outer.AREAS
+    options = {}
+    if extension:
+        boundaries = outer.BOUNDARIES
+        options = dict(window=outer.WINDOW, extra_keys=outer.FEATURES)
+    districts, axis, buildings, parts = read_pbf(source, boundaries, **options)
     # Some OSM buildings are also labeled as parts, without a containing
     # building. If the city layer owns their footprint, give it a full asset.
     if area != "centro":
@@ -134,6 +142,27 @@ def scan(source, area):
                    if batch == area}
         for ref in targets.keys() & parts.keys():
             buildings[ref] = parts.pop(ref)
+    if extension:
+        # Older batches, including the first Victoriano Lorenzo pass and
+        # native station models, retain ownership. The new packages share a
+        # point classifier, so their generation order is immaterial.
+        for prior in (*north.EARLIER, *north.AREAS):
+            release.update(read("models/blocks/" + prior + ".json")["sites"])
+        locate = outer.classifier(districts)
+        joined = buildings | parts
+        window = districts[outer.AREAS[area][0]]
+        for name in outer.AREAS[area][1:]:
+            window = window.union(districts[name])
+        anchors, roads = anchors_and_roads(joined, window, islands)
+        targets = {}
+        for ref, (_, _, _, paths) in anchors.items():
+            point = Polygon(paths[0], paths[1:]).buffer(0).representative_point()
+            district = locate(point)
+            if district not in outer.AREAS[area]:
+                continue
+            targets[ref] = (district, point)
+            if ref in parts:
+                buildings[ref] = parts.pop(ref)
     ids = list(parts)
     shapes = STRtree([p for _, p in parts.values()])
     names = list(districts)
@@ -141,7 +170,7 @@ def scan(source, area):
     inputs = {}
     aliases = {}
     for ref, (tags, geom) in buildings.items():
-        if belt:
+        if belt or extension:
             if ref in targets:
                 district, point = targets[ref]
                 inputs[ref] = (district, tags, geom, point)
@@ -157,7 +186,7 @@ def scan(source, area):
             continue
         if ref not in NESTED:
             inputs[ref] = (regions[0], tags, geom, point)
-    if not belt:
+    if not (belt or extension):
         anchors, roads = anchors_and_roads(inputs)
     counts, chosen = defaultdict(Counter), {}
     register = f"evidence/blocks/{area}.json"
@@ -223,7 +252,7 @@ def scan(source, area):
             require(not row["parts"] and geom.geom_type=="MultiPolygon" and len(geom.geoms)==2,
                     f"Split or recalculate the parts for {ref}")
             row["otherOutlines"] = islands[ref]
-        if belt or area in {"calidonia", "bella-vista"}:
+        if belt or extension or area in {"calidonia", "bella-vista"}:
             row["neighborhood"] = area
         if ref in notes:
             row["observed"] = dict(register=register, **notes[ref])

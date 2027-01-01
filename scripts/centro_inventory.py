@@ -23,11 +23,12 @@ KEYS = ("name", "building", "building:part", "building:levels", "building:min_le
         "roof:colour", "roof:levels", "roof:height", "addr:street", "building:use")
 
 
-def read_pbf(source, boundaries=DISTRICTS):
+def read_pbf(source, boundaries=DISTRICTS, *, window=(-6500, -11000, 11500, 2200), extra_keys=()):
     check_pause()
     with source.open("rb") as file:
         require(file_digest(file, "sha256").hexdigest() == PIN, "Expected the pinned OSM extract")
     districts, axis, buildings, parts = {}, [], {}, {}
+    west, north, east, south = window
     for step, obj in enumerate(osmium.FileProcessor(source).with_locations().with_areas()):
         if step % 100000 == 0:
             check_pause()
@@ -47,7 +48,7 @@ def read_pbf(source, boundaries=DISTRICTS):
         if not outer:
             continue
         x, z = project(outer[0][0].location)
-        if not region and not (-6500 < x < 11500 and -11000 < z < 2200):
+        if not region and not (west < x < east and north < z < south):
             continue
         ring = lambda nodes: [project(n.location) for n in nodes]
         shapes = [Polygon(ring(o), [ring(i) for i in obj.inner_rings(o)]) for o in outer]
@@ -59,7 +60,7 @@ def read_pbf(source, boundaries=DISTRICTS):
         if not all(g.is_valid and g.area > 0 for g in shapes):
             continue
         ref = ("w" if obj.from_way() else "r") + str(obj.orig_id())
-        tags = {k: obj.tags[k] for k in KEYS if k in obj.tags}
+        tags = {k: obj.tags[k] for k in KEYS + extra_keys if k in obj.tags}
         record = (dict(version=obj.version, **tags), union_all(shapes))
         (parts if is_part else buildings)[ref] = record
     check_pause()

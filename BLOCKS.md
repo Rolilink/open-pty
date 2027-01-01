@@ -405,3 +405,13 @@ Run `node --test scripts/north_streets.test.js`, inspect views at street level a
 Nine elevated road segments meet sixteen approaches. The ramps extend onto the adjoining road instead of climbing to full height inside the bridge outline. References cover Ricardo J. Alfaro, two crossings on Simón Bolívar, Calle 80 B Oeste and Avenida de la Amistad. The road connections come from OpenStreetMap. The terrain model cannot resolve the height of each deck. Approach slopes, girders, retaining faces and the grassy bank at Camino de Cruces are visual estimates.
 
 [Profiles](src/west_approaches.js) · [Photo register](evidence/curbs/occidente.json) · [Credits](credits/changes/accesos-betania.json) · [Street views](zones/panama-centro/C3/README.md)
+
+## S1 · Amelia Denis de Icaza
+
+2,848 new building records include 8 individually modeled sites. 2,840 use procedural details inside the mapped outlines. 963 new OSM ways and 39 extensions. 121.2 km of estimated sidewalk strips, counting both sides. Road widths, deck heights, planting, lights and untagged furniture are approximations. ESA WorldCover 2021 classes supply the surrounding terrain.
+
+Look for the bend in the Midtown storefront, the blind end of Aviñón Towers and the contrasting window banks at Limajo. The blue pedestrian bridge follows two switchbacks with level landings. The 31 stair paths retain their mapped axes. The individual risers and the grass medians are estimates.
+
+The approximately 61 m Aviñón height and the Plaza Verbo massing are visual estimates. The old station hold remains in force. Seven of eight candidate recreation surfaces were deferred where a level slab would cut too far into the ground.
+
+Follow [issue #22](https://github.com/Rolilink/open-pty/issues/22). The [building register](models/blocks/amelia.json) links to the [reviewed views](evidence/blocks/amelia.json). Rebuild the editable studies with `python models/studies/amelia.py` after the Blender tile pass.

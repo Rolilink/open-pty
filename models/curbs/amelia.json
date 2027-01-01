@@ -1,0 +1,58 @@
+{
+  "ref": "streets-amelia",
+  "name": "Amelia Denis de Icaza · Street network",
+  "x": -796,
+  "z": -7844,
+  "zone": "S1",
+  "district": "Amelia Denis de Icaza · San Miguelito",
+  "districtPass": true,
+  "note": "963 new OSM ways and 39 extensions. 121.2 km of estimated sidewalk strips, counting both sides. Road widths, deck heights, planting, lights and untagged furniture are approximations. ESA WorldCover 2021 classes supply the surrounding terrain.",
+  "tiles": [
+    "-1_-4",
+    "-1_-5",
+    "0_-4",
+    "0_-5",
+    "1_-4",
+    "1_-5"
+  ],
+  "roadViews": [
+    "S1-viasamelia",
+    "street-centro-viasamelia",
+    "street-centro-viasamelia-detail"
+  ],
+  "stats": {
+    "bus_shelter": 1,
+    "bus_stop": 14,
+    "canopy": 104,
+    "courts": 8,
+    "coverCells": 13348,
+    "crossing": 42,
+    "elevated": 29,
+    "extensionSegments": 40,
+    "extensions": 39,
+    "grass": 171,
+    "lamp": 1218,
+    "length": 112424,
+    "marked": 5,
+    "overpass": 4,
+    "paint": 6992,
+    "palm": 614,
+    "preserved": 5,
+    "segments": 963,
+    "shade": 1803,
+    "shrub": 643,
+    "splitSegments": 9,
+    "stairs": 31,
+    "supports": 5,
+    "traffic_signals": 2,
+    "tree": 66,
+    "verge": 638,
+    "walk": 121189,
+    "ways": 963
+  },
+  "cameraTiles": [
+    "-1_-4",
+    "-1_-4",
+    "0_-4"
+  ]
+}

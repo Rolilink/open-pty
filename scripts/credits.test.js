@@ -61,7 +61,16 @@ test('authored native stops follow the existing street tour in both engines',asy
   const first=[...streetViews().values()]
   assert.deepEqual(list.slice(0,first.length),first)
   const blocks=blockViews()
-  assert.deepEqual(list.slice(first.length),[...native.values(),...blocks.values()])
+  const roads=[...new Set(Object.values(read('src/curb-tiles.json')).flat())].sort()
+    .map(code=>read('models/curbs/'+code+'.json')).filter(r=>r.districtPass)
+    .map(({ref,name,roadViews,x,z})=>{
+      const item=row('district/'+ref)
+      assert(item.streetScene&&item.photos.length>=3)
+      assert.deepEqual(item.views,roadViews)
+      assert.equal(item.name,name)
+      return {name,cameras:roadViews,tile:Math.floor(x/2000)+'_'+Math.floor(z/2000)}
+    })
+  assert.deepEqual(list.slice(first.length),[...native.values(),...blocks.values(),...roads])
   for(const [ref,stop] of blocks){
     const item=row('district/'+ref)
     assert.deepEqual(item.views,stop.cameras)

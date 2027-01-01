@@ -15,7 +15,7 @@ const fetchLocal=k=>Promise.resolve(read('public/'+k))
 
 test('street data is lazy and a base row cannot have two authors',async()=>{
   assert.equal(streetTile('99_99',()=>assert.fail('unrelated tile')),null)
-  const key=Object.keys(groups)[0],first=groups[key][0]
+  const key=Object.keys(groups).find(k=>groups[k].includes('miguelito')),first='miguelito'
   const layer=read('public/curbs/'+first+'/'+key+'.json')
   assert.throws(()=>mergeStreets([layer,layer]),/Multiple curbs/)
   const calls=[]
@@ -38,6 +38,8 @@ test('one register per road, evidence and separate sources for real and procedur
     assert.equal(meta.roadViews[1]+'-detail',meta.roadViews[2])
     for(const v of meta.roadViews)assert.equal(viewSource.split("['"+v+"',").length,2)
     const ways=new Set(),types={}
+    const extensions=new Set()
+    let continuations=0
     let rows=0,marked=0,bridges=0,seams=0,crossings=0,supports=0
     for(const key of meta.tiles){
       const tile=read('public/city/'+key+'.json')
@@ -62,6 +64,23 @@ test('one register per road, evidence and separate sources for real and procedur
           seams++
         }
         rows++
+      }
+      for(const [i,[overlap,[version,kind,,w,raised,inside,outside,id]]] of Object.entries(layer.extensions??{})){
+        const [original,width,bridge,path]=tile.roads[i]
+        assert.equal(id,original)
+        assert.equal(w,width)
+        assert(version&&kind&&!raised&&!bridge)
+        const length=ls=>ls.reduce((a,p)=>a+p.slice(1).reduce((d,[x,z],j)=>d+Math.hypot(x-p[j][0],z-p[j][1]),0),0)
+        const old=groups[key].map(name=>read('public/curbs/'+name+'/'+key+'.json').ways[i]).filter(Boolean)
+        assert.equal(old.length,overlap?1:0)
+        if(overlap){
+          assert.equal(old[0][7],id)
+          assert(length(old[0][6])>length(outside))
+        }
+        if(outside.length)assert(Math.abs(length([...inside,...outside])-length([path]))<.25,'extension '+id)
+        extensions.add(id)
+        widths.set(id,w)
+        continuations++
       }
       for(const [id,,paths,piers,index] of layer.decks){
         assert.equal(layer.ways[index][7],id)
@@ -97,7 +116,12 @@ test('one register per road, evidence and separate sources for real and procedur
     assert.equal(marked,totals.marked||0)
     assert.equal(crossings,totals.crossing)
     assert.equal(supports,totals.supports||0)
-    assert(seams>0)
+    if(!meta.districtPass)assert(seams>0)
+    else {
+      assert.equal(seams,totals.splitSegments)
+      assert.equal(extensions.size,totals.extensions)
+      assert.equal(continuations,totals.extensionSegments||0)
+    }
     for(const [id,k] of Object.entries(types))assert.equal(k,totals[id])
   }
 })
@@ -128,7 +152,10 @@ test('each road, overpass and street object can be drawn in its own streamed til
       assert(northRoad(batch,scene,index,id,line,w,.32+w*.015,roadSurface(profiles,id,elevation)))
     }
     westernDetails(batch,scene,elevation,profiles)
-    assert(triangles>start&&triangles-start<390000,'check street cost '+key)
+    if(scene.layers.every(row=>!Object.keys(row.ways).length&&!row.extensions&&!row.items.length&&!row.stairs?.length&&!row.courts?.length)){
+      assert(scene.layers.some(row=>row.cover?.length),'empty cover '+key)
+      assert.equal(triangles,start)
+    }else assert(triangles>start&&triangles-start<390000,'check street cost '+key)
   }
   assert.throws(()=>northRoad(batch,mergeStreets([{ways:{0:[1,'primary','',10,0,[],[],42]},decks:[]}]),0,41,[],10,0,elevation),/Stale/)
 })

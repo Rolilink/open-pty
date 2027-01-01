@@ -1,7 +1,11 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {compileFunction} from 'node:vm'
 import {blockRoads} from './block_roads.mjs'
+import {read} from './credit_inventory.mjs'
+import {engineViews,engineCameras} from './street_views.mjs'
+import {roadDecks} from '../src/decks.js'
 
 test('cut an entire elevated span even when neither endpoint belongs to the block',()=>{
   const way={id:7,bridge:true,width:11,points:[[-5,10,2],[15,30,8]]}
@@ -63,4 +67,53 @@ test('four terrain blocks include only the local sections of special roads',()=>
     }
   }
   assert.deepEqual(ids,new Set([82220761,74465916,82306586,557461654]))
+})
+
+test('flagged district road cameras append in order and use the anchor tile',()=>{
+  const legacy=engineViews([])
+  const stop=read('models/curbs/miguelito.json')
+  assert.deepEqual(engineViews([stop]),legacy)
+  const district={...stop,districtPass:true,tiles:[...stop.tiles].reverse()}
+  const rows=engineViews([district])
+  assert.deepEqual(rows,[...legacy,{name:stop.name,cameras:stop.roadViews,tile:'0_-4'}])
+  assert.deepEqual(engineViews([{...district,zone:'C1'}]),legacy)
+  assert.throws(()=>engineViews([{...district,roadViews:district.roadViews.slice(0,2)}]),/three road cameras/)
+  assert.throws(()=>engineViews([district,district]),/Duplicate exported camera/)
+})
+
+test('Godot clips the Chagres and eastern road profiles without duplicating landmark decks',()=>{
+  // Read the export entry point without starting the browser viewer.
+  const source=readFileSync('src/main.js','utf8')
+  const [,body]=source.match(/export function activeBlock\(x,z\) \{([\s\S]*?)\n\}/)
+  const north=read('public/north.json'),east=read('public/east.json')
+  const avenidas=read('public/avenidas.json'),west=read('public/west.json')
+  const {ways:decks}=roadDecks(read('public/decks.json'))
+  const manifest={tiles:[{x:-6,z:-14},{x:-6,z:-13},{x:5,z:-6}]}
+  const tiles=new Map(manifest.tiles.map(tile=>[tile,[]]))
+  const models=[],size=2000
+  const activeBlock=compileFunction(body,['x','z'],{
+    contextExtensions:[{manifest,tiles,avenidas,west,north,east,decks,models,size}]
+  })
+  function roadsAt(x,z){
+    const block=activeBlock(x,z)
+    return blockRoads(block.roads,x,z,block.size)
+  }
+  const [upper,lower]=[-14,-13].map(z=>roadsAt(-6,z).find(w=>w.id===177689218))
+  assert(upper.bridge&&lower.bridge)
+  assert.deepEqual(upper.points.at(-1),lower.points[0])
+  assert.equal(lower.points[0][2],-26000)
+  assert(roadsAt(-6,-14).some(w=>w.id===380601091&&w.deckAxis))
+  const donBosco=roadsAt(5,-6).filter(w=>w.id===387201931)
+  assert.equal(donBosco.length,1)
+  assert(donBosco[0].bridge&&donBosco[0].points.every(p=>p[1]===27.6))
+  models.push({suppressedRoads:[177689218]})
+  assert(!roadsAt(-6,-13).some(w=>w.id===177689218))
+})
+
+test('each stop on a district route exports the tile at its own end of town',()=>{
+  const group=read('models/curbs/amelia.json')
+  const cameras=engineCameras([group]).slice(-3)
+  assert.deepEqual(cameras.map(c=>c.camera),group.roadViews)
+  assert.deepEqual(cameras.map(c=>c.tile),['-1_-4','-1_-4','0_-4'])
+  assert.throws(()=>engineCameras([{...group,cameraTiles:['-1_-4','-1_-4','99_99']}]),/Unmapped/)
 })

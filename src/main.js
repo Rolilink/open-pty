@@ -5,12 +5,14 @@ import {cover} from './west.js'
 import {stadiumPads,crossingMeshes,tideMask} from './crossings.js'
 import {buildRoad} from './roadway.js'
 import {buildWoodland} from './canopy.js'
+import {districtCover} from './district_cover.js'
 import {cutTerrain,tunnelRoofs,locate,driveHeight} from './centenario.js'
 import {roadDecks} from './decks.js'
 import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
+import {districtTerrain,districtBytes} from './district_relief.js'
 import {interchange} from './miguelito.js'
 import {streetTile} from './north_streets.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
@@ -55,12 +57,13 @@ async function load(file) {
 }
 async function resource(file){
   if(file==='relief/heights.bin')return binary('./'+file,terrainBytes)
+  if(file==='relief/districts.bin')return binary('./'+file,districtBytes)
   const res=await fetch('./'+file)
   if(!res.ok)throw Error('Missing geography '+file)
   return res.json()
 }
-const [manifest,corridors,grid,samples,route,crossings,west,east,north,pacora,avenidas,bridges]=
-  await Promise.all(['city/manifest.json','corridors.json','relief/grid.json','relief/heights.bin',
+const [manifest,corridors,grid,samples,districtSamples,route,crossings,west,east,north,pacora,avenidas,bridges]=
+  await Promise.all(['city/manifest.json','corridors.json','relief/grid.json','relief/heights.bin','relief/districts.bin',
     'centenario.json','crossings.json','west.json','east.json','north.json','pacora.json',
     'avenidas.json','decks.json'].map(resource))
 const models=nativeSites()
@@ -79,7 +82,7 @@ for(const [tile,river] of Object.entries(pacora.streams)) streams[tile]=channel(
 const hillside=new Set(pacora.slopes.ways)
 const paths=new Map(pacora.walks.map(w=>[w.id,w]))
 for(const w of west.ways)w.width=avenidas.widths[w.id]??w.width
-const elevation=cutTerrain(makeTerrain(grid,samples,[...platforms,...ties,...north.waterLevels,...pacora.waterLevels,...pacora.slopes.anchors]),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,...pacora.ways,...avenidas.ways,...Object.values(streams)])
+const elevation=cutTerrain(districtTerrain(grid,samples,[...platforms,...ties,...north.waterLevels,...pacora.waterLevels,...pacora.slopes.anchors],districtSamples),[...route.ways,...crossings.ways,...east.ways,...west.ways,...north.ways,...pacora.ways,...avenidas.ways,...Object.values(streams)])
 for(const w of crossings.ways) bridgeRoads.add(w.id)
 scene.add(ocean(tideMask(crossings)),...crossingMeshes(crossings,elevation))
 for(const w of [...decks,...route.ways,...west.ways,...east.ways,...east.curbs,...north.ways,...pacora.ways,...avenidas.ways]) {
@@ -712,8 +715,8 @@ const transitViews=[
   ['S4-entry','Villa Lucre · Access',4281,-7410,76,41,12,18],
   ['S4-avenue','Villa Lucre · Domingo Díaz',4250,-7416,114,-58.5,2,17],
   ['S2-ridge','Samaria · Stair network',2800,-8840,740,16,57],
-  ['S2-climb','Samaria · Hillside steps',3345,-8895,42,53,17,43],
-  ['S2-path','Samaria · Footpaths',2712,-8701,123,-37,34,45]
+  ['S2-climb','Samaria · Hillside steps',3345,-8895,42,53,17],
+  ['S2-path','Samaria · Footpaths',2712,-8701,123,-37,34]
 ]
 const westViews=[
   ['C2-megapolis','Megapolis · Tower',247,-824,492,20,13,109],
@@ -1494,6 +1497,33 @@ const fieldViews = [
   ['C3-vistacruces','Amistad y Camino de Cruces',-2761,-3660,117,142,24,32],
   ['street-centro-amistadacceso','Avenida de la Amistad · acceso',-2745,-3666,94.17,121.49,-5],
   ['street-centro-pasoaltocalle','Calle 80 B Oeste · rampa',18,-6379,57.49,-102.09,-5],
+  ['S1-plazanorte','Plaza Norte',-794,-7868,142,-104,29,45],
+  ['street-centro-plazanorte','Plaza Norte · Calle',-799,-7861,48.19,-91.19,-5],
+  ['street-centro-plazanorte-detail','Plaza Norte · Detalle',-787,-7877,34.43,-110.56,-7],
+  ['S1-skyplaza','Sky Plaza',-845,-7810,129,-149,29,42],
+  ['street-centro-skyplaza','Sky Plaza · Calle',-851,-7821,32.37,-97.13,-5],
+  ['street-centro-skyplaza-detail','Sky Plaza · Detalle',-832,-7822,42.88,-159.44,-5],
+  ['S1-midtown','Midtown Plaza',803,-6905,134,18,31,39],
+  ['street-centro-midtown','Midtown Plaza · Calle',805,-6903,35.31,-55.41,-4],
+  ['street-centro-midtown-detail','Midtown Plaza · Detalle',804,-6904,30.96,29.05,-4],
+  ['S1-avinon','P.H. Aviñón Towers',858,-6938,183,48,21,62.1],
+  ['street-centro-avinon','P.H. Aviñón Towers · Calle',863,-6937,81.73,10.44,-19],
+  ['street-centro-avinon-detail','P.H. Aviñón Towers · Detalle',866,-6936,48.4,44.09,-23],
+  ['S1-limajores','Residencias de Limajo',-91,-7912,102,-47,24,72.8],
+  ['street-centro-limajores','Residencias de Limajo · Calle',-95,-7908,35.78,-36.87,-12],
+  ['street-centro-limajores-detail','Residencias de Limajo · Detalle',-82,-7910,51.93,-13.5,-8],
+  ['S1-plazaverbo','Plaza Verbo de Dios',3090,-6716,143,-61,22,56],
+  ['street-centro-plazaverbo','Plaza Verbo de Dios · Calle',3101,-6710,44.85,-58.82,-8],
+  ['street-centro-plazaverbo-detail','Plaza Verbo de Dios · Detalle',3099,-6709,32.6,64.23,-9],
+  ['S1-rinconlocal','Rincón de Lo Nuestro',1242,-7811,104,-41,26,51.2],
+  ['street-centro-rinconlocal','Rincón de Lo Nuestro · Calle',1246,-7808,32.69,33.69,-7],
+  ['street-centro-rinconlocal-detail','Rincón de Lo Nuestro · Detalle',1247,-7811,20.77,140.91,-7],
+  ['S1-cochezsm','Cochez y Cía.',1231,-7677,177,62,25,56],
+  ['street-centro-cochezsm','Cochez y Cía. · Calle',1259,-7667,37.83,52.52,-2],
+  ['street-centro-cochezsm-detail','Cochez y Cía. · Detalle',1264,-7673,25.16,118.61,-5],
+  ['S1-viasamelia','Amelia Denis de Icaza',-796,-7844,445,-79,30,48],
+  ['street-centro-viasamelia','Amelia Denis de Icaza · Calle',-581,-7953,13.04,-94.4,-1],
+  ['street-centro-viasamelia-detail','Amelia Denis de Icaza · Detalle',1573,-7048,27.13,21.8,-7],
   ['E1-matisse','P.H. Matisse',5189,-4367,440,7,10,125],
   ['street-centro-matisse','Matisse · alzado sur',5188,-4364,100.53,28.27,-40],
   ['street-centro-matisse-detail','Matisse · entrada',5190,-4346,50.16,-32.27,-11],
@@ -1568,9 +1598,12 @@ export function activeBlock(x,z) {
   const owner=manifest.tiles.find(t=>t.x===x&&t.z===z)
   const meshes=tiles.get(owner)
   if(!meshes)throw Error('Load the requested block before exporting')
-  // These two batches contain the special roads in the sample area.
-  // The exporter cuts their centre lines to each block before meshing.
-  return {meshes,roads:[...avenidas.ways,...west.ways],size}
+  // Tile meshes already suppress these ways. Include the Chagres spans
+  // between the north approaches unless a released landmark owns them.
+  const northernDecks=decks.filter(w=>north.ends.some(([id])=>id===w.id))
+  const districtRoads=[...north.ways,...northernDecks,...east.ways]
+    .filter(w=>!models.some(m=>m.suppressedRoads?.includes(w.id)))
+  return {meshes,roads:[...avenidas.ways,...west.ways,...districtRoads],size}
 }
 
 function updateTiles() {
@@ -1629,7 +1662,9 @@ function updateTiles() {
       data.verges=route.forest.verges[t.x+'_'+t.z]
       const extra=crossings.wood.tiles[t.x+'_'+t.z] || west.wood.tiles[t.x+'_'+t.z]
       if(extra) trees=trees?trees.concat(extra):extra
-      data.trees=trees
+      const cover=districtCover(data.streetDetails,t.x*size,t.z*size,trees)
+      data.classColors=cover.colors
+      data.trees=trees=cover.trees
       data.stairs=stairsByTile.get(t.x+'_'+t.z)
       data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
@@ -2124,8 +2159,8 @@ $('#info').onclick = ()=>details('Map guide',[
   'Corredor Norte and Sur sections use estimated grades and supports. Río Abajo width, tidal level and stadium heights are estimates.',
   'Eastern roads follow OSM. Airport service decks are for context only. Tap landmarks and building parts to distinguish height tags, published figures and estimates.',
   'Metro tracks follow mapped alignments. Deck heights, grades and pier locations are estimates.',
-  'Terrain estimated from Copernicus GLO-30 surface data on a 50 m grid. Elevations use EGM2008. Decks and water levels are model estimates. Approach transitions vary by crossing. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
-  'Canopy estimates in the north, east, Rivera and Pan de Azúcar supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0.',
+  'Terrain uses the Copernicus GLO-30 surface in EGM2008 metres. A 25 m display grid refines San Miguelito and Panamá Norte within the 50 m regional grid. Decks and water levels are model estimates. Approach transitions vary by crossing. Airport aprons and selected sites are leveled. Heights use tags, levels × 3.2 m or type estimates. Landmark sources vary. Coverage ends at the extract frame.',
+  'Trees and land cover in San Miguelito and the north, east, Rivera and Pan de Azúcar supplement OSM using ESA WorldCover 10 m 2021 v200, Zanaga et al. · CC BY 4.0. Urban tint does not imply an individual mapped building.',
   north.cover.credit,
   grid.credit,
   grid.disclaimer
