@@ -1,0 +1,52 @@
+{
+  "key": "naos-entradas-20270101",
+  "issue": 1592,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "La Playita, marine research buildings and the Causeway. Relief, entrances, paired lighting, crossings and bus stops.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Building models, frontage relief, paving, lighting, stops and path transitions.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Ground clearances and road continuity. Clipped approaching asphalt to the surviving roundabout mesh and regression-tested the seams.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/naosplayita": {
+      "before": null,
+      "after": "4ffad5c50a5cd67f988641fb9ff5d39d2db67227fbcd2350936acfe2fc44980e"
+    },
+    "scene/naoslaboratorio": {
+      "before": null,
+      "after": "2255f4026806154ed888c1d661649b60240d5ca7a07441b6176bc4d62fd2d7c3"
+    },
+    "scene/naoscalzada": {
+      "before": null,
+      "after": "78080d588a96ddefae3fcc7d46227627cec964669cc61828169d332b1c2fd9d0"
+    }
+  }
+}

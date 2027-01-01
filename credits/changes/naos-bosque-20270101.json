@@ -1,0 +1,37 @@
+{
+  "key": "naos-bosque-20270101",
+  "issue": 1592,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Tagged and inferred island vegetation, separated from routes and mapped roofs.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Tree placement, clearances, understory and screening.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/naosbosque": {
+      "before": null,
+      "after": "8a236390752248891132f5ca0f2296d0cab27be5db0886db6e1490448acbc936"
+    }
+  }
+}

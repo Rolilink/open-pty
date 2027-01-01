@@ -18,6 +18,14 @@ Walk the Calzada de Amador from the Biomuseo to Naos, Perico and Flamenco. Revie
 
 
 
+## Isla Naos and Punta Culebra
+
+Start at [the pier](https://rolilink.github.io/open-pty/map/#street-amador-naosbancas) and cross [the first median](https://rolilink.github.io/open-pty/map/#street-amador-naosisleta). Compare [the laboratory entrance](https://rolilink.github.io/open-pty/map/#street-amador-naosacceso) with [the hotel court](https://rolilink.github.io/open-pty/map/#street-amador-naospatio). Follow [the path through the park](https://rolilink.github.io/open-pty/map/#street-amador-naosparque-detail) and [the stairs](https://rolilink.github.io/open-pty/map/#street-amador-naospie) to [the lookout](https://rolilink.github.io/open-pty/map/#street-amador-naosescalones).
+
+The [roof and access review](https://github.com/Rolilink/open-pty/issues/1593) lists the 32 provisional buildings. Check each door from the path and both corners of the landing. The modeled paths do not establish public access.
+
+[Courtyard](../../../models/skyline/naosplayita.md) · [Laboratories](../../../models/skyline/naoslaboratorio.md) · [Pier](../../../models/skyline/naosmuelle.md) · [Punta Culebra](../../../models/skyline/naosculebra.md) · [Housing](../../../models/skyline/naosharbour.md) · [Stops](../../../models/skyline/naoscalzada.md) · [Park](../../../models/skyline/naosparque.md) · [Steps](../../../models/skyline/naossendero.md) · [Woodland](../../../models/skyline/naosbosque.md)
+
 ## From the restaurants to the Biomuseo
 
 Start [above the Calzada](https://rolilink.github.io/open-pty/map/#Z1-amadorcamino). Compare the [restaurant veranda](https://rolilink.github.io/open-pty/map/#street-amador-pabellon-detail), [Pencas stairs](https://rolilink.github.io/open-pty/map/#street-amador-pencas-detail) and [cycle shop](https://rolilink.github.io/open-pty/map/#street-amador-moses). Cross at the [roundabout](https://rolilink.github.io/open-pty/map/#Z1-amadorcruce) and follow the [waterfront](https://rolilink.github.io/open-pty/map/#street-amador-biotramo) to the [museum ramp](https://rolilink.github.io/open-pty/map/#street-amador-biorampa). Look up at the [steel trusses](https://rolilink.github.io/open-pty/map/#street-amador-biomuseo-detail) and back at the [folded roofs](https://rolilink.github.io/open-pty/map/#Z1-bioatrio).

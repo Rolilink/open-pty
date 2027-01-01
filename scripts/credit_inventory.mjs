@@ -120,6 +120,7 @@ export function inventory(){
       'models/skyline/cocolipresas.glb','models/skyline/cocolivias.glb')
     if(['pedrovia','pedronaves','pedropatio','pedroparadas'].includes(m.id))
       inputs.push('scripts/pedromiguel_plan.py','models/skyline/pedromiguel.plan.json')
+    if(m.id.startsWith('naos'))inputs.push('scripts/naos_plan.py','models/skyline/naos.plan.json')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
       'models/skyline/amadorlocal.py','scripts/amadorpaseo_plan.py')

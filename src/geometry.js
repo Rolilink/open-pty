@@ -60,7 +60,7 @@ class Batch {
       }
     })
   }
-  street(points,width,y,elevation,overlap=.09,dense=false) {
+  street(points,width,y,elevation,overlap=.09,dense=false,triangle) {
     const vertex=(x,z)=>[x,elevation(x,z)+y,z]
     for (let i=1;i<points.length;i++) {
       const [x,z] = points[i-1], [u,v] = points[i]
@@ -76,7 +76,11 @@ class Batch {
         const bands=detail?Math.ceil(width/3):1
         for(let j=0;j<bands;j++) {
           const left=1-2*j/bands,right=1-2*(j+1)/bands
-          this.quad(edge(from,left),edge(to,left),edge(to,right),edge(from,right))
+          const a=edge(from,left),b=edge(to,left),c=edge(to,right),d=edge(from,right)
+          if (triangle) {
+            triangle(a,b,c)
+            triangle(a,c,d)
+          } else this.quad(a,b,c,d)
         }
       }
     }
@@ -110,6 +114,110 @@ class Batch {
 }
 
 // Approach way IDs adjoining the mapped bridge endpoints.
+// Retain the draped roadway, including the curves beneath the painted crossings.
+const naosAsphalt=new Set([168306100,661285146,661298075,661298076,661298078,661298079,700669425])
+const naosConcrete=new Set([661298074,661298077,700669421,700669422,700669423,700669424,700671802,700671803])
+const naosRoundabout=new Map([
+  [661298078,[700669421,700669422]],
+  [661298079,[700669421,700671803]]
+])
+const naosRingWays=new Set([...naosRoundabout.values()].flat())
+
+// Signed double area in XZ. Street triangles wind clockwise in this plane.
+const roadSide=(a,b,p)=>(b[0]-a[0])*(p[2]-a[2])-(b[2]-a[2])*(p[0]-a[0])
+const roadEdges=points=>points.map((p,i)=>[p,points[(i+1)%points.length]])
+const roadLerp=(a,b,t)=>a.map((value,i)=>value+(b[i]-value)*t)
+const roadEpsilon=1e-8
+
+function roadBounds(points) {
+  const x=points.map(p=>p[0]),z=points.map(p=>p[2])
+  return [Math.min(...x),Math.min(...z),Math.max(...x),Math.max(...z)]
+}
+
+function roadArea(points) {
+  return points.slice(1,-1).reduce((area,p,i)=>area-roadSide(points[0],p,points[i+2]),0)
+}
+
+// Split a convex polygon along a cutter edge, keeping XYZ interpolation
+// on the original draped approach plane until all overlap is removed.
+function splitRoad(poly,a,b) {
+  const inside=[],outside=[]
+  for (const [p,q] of roadEdges(poly)) {
+    const s=roadSide(a,b,p),t=roadSide(a,b,q)
+    if (s<=roadEpsilon) inside.push(p)
+    if (s>=-roadEpsilon) outside.push(p)
+    if ((s>roadEpsilon && t< -roadEpsilon)||(s< -roadEpsilon && t>roadEpsilon)) {
+      const cross=roadLerp(p,q,s/(s-t))
+      inside.push(cross)
+      outside.push(cross)
+    }
+  }
+  return [inside,outside]
+}
+
+function clipNaosRoad(site,road,cutters) {
+  const pieces=[]
+  const seam=new Map()
+  for (const tri of road) {
+    const [x,z,u,v]=roadBounds(tri)
+    let remaining=[tri]
+    for (const {bounds:[a,b,c,d],edges} of cutters) {
+      if (u<a || c<x || v<b || d<z) continue
+      remaining=remaining.flatMap(poly=>{
+        let inside=poly
+        const outside=[]
+        for (const [a,b] of edges) {
+          const [next,fragment]=splitRoad(inside,a,b)
+          if (roadArea(next)<=roadEpsilon) return [poly]
+          if (roadArea(fragment)>roadEpsilon) outside.push(fragment)
+          inside=next
+        }
+        for (const p of inside) seam.set(p,null)
+        return outside
+      })
+    }
+    pieces.push(...remaining)
+  }
+
+  // Match the visible ring grade on the cut. Share breakpoints with
+  // adjacent approach fragments so their edges interpolate the same Y.
+  for (const p of seam.keys()) {
+    let y=-Infinity
+    for (const {tri:[a,b,c],edges} of cutters) {
+      if (edges.some(([a,b])=>roadSide(a,b,p)>roadEpsilon)) continue
+      const area=roadSide(a,b,c)
+      y=Math.max(y,(a[1]*roadSide(b,c,p)+b[1]*roadSide(c,a,p)+c[1]*roadSide(a,b,p))/area)
+    }
+    seam.set(p,y)
+  }
+  for (const poly of pieces) {
+    const perimeter=[]
+    let changed=false
+    for (const [p,q] of roadEdges(poly)) {
+      const dx=q[0]-p[0],dz=q[2]-p[2],length=dx*dx+dz*dz
+      if (length<=roadEpsilon**2) continue
+      const stops=new Map([[0,p]])
+      for (const [point,y] of seam) {
+        if (Math.abs(roadSide(p,q,point))>roadEpsilon) continue
+        const t=((point[0]-p[0])*dx+(point[2]-p[2])*dz)/length
+        if (t< -roadEpsilon || t>=1-roadEpsilon) continue
+        stops.set(t<roadEpsilon?0:t,[point[0],y,point[2]])
+        changed=true
+      }
+      perimeter.push(...[...stops].sort(([a],[b])=>a-b).map(([,p])=>p))
+    }
+    if (changed) {
+      const center=poly[0].map((_,i)=>poly.reduce((sum,p)=>sum+p[i],0)/poly.length)
+      for (const [a,b] of roadEdges(perimeter)) {
+        if (roadSide(center,a,b)< -roadEpsilon) site.triangle(center,a,b)
+      }
+    } else {
+      for (let i=1;i<poly.length-1;i++) {
+        if (roadSide(poly[0],poly[i],poly[i+1])< -roadEpsilon) site.triangle(poly[0],poly[i],poly[i+1])
+      }
+    }
+  }
+}
 const approaches=new Set([147612759,160390032,147613374,147613375,82106837,863696428])
 // These short links carry the loop roads through the OSM roof.
 const roofLinks=new Set([476476987,476476988,476476989,476476990])
@@ -181,6 +289,7 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
     }
   }
   const westProfiles=westernBanks(data.streetDetails,data.roads)
+  const naosRing=new Map(),naosIncoming=[]
   for (const [roadIndex,[id,width,bridge,points]] of data.roads.entries()) {
     if (bridges.has(id)) continue
     if(data.hillside?.has(id)) {
@@ -304,9 +413,31 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,width+2,y-.08,roadGround,.09,dense)
     }
     const avenue=id===620917934 || id===1256119013
-    site.tint(avenue ? 0x646863 : width>=9 ? 0xfff6da : 0xf4efe2)
-    site.street(points,width,y,roadGround,.09,dense)
+    site.tint(avenue || naosAsphalt.has(id) ? 0x646863 : naosConcrete.has(id) ? 0x999991 : width>=9 ? 0xfff6da : 0xf4efe2)
+    let triangle
+    if (naosRingWays.has(id)) {
+      const cutters=[]
+      naosRing.set(id,cutters)
+      triangle=(a,b,c)=>{
+        const tri=[a,b,c]
+        cutters.push({tri,bounds:roadBounds(tri),edges:roadEdges(tri)})
+        site.triangle(a,b,c)
+      }
+    } else if (naosRoundabout.has(id)) {
+      const road=[]
+      naosIncoming.push({id,road,rgb:site.rgb})
+      triangle=(...tri)=>road.push(tri)
+    }
+    site.street(points,width,y,roadGround,.09,dense,triangle)
   }
+  const roadTint=site.rgb
+  // Resolve after the road pass so only ring triangles actually emitted
+  // by this tile can claim wearing surface from the approaches.
+  for (const {id,road,rgb} of naosIncoming) {
+    site.rgb=rgb
+    clipNaosRoad(site,road,naosRoundabout.get(id).flatMap(ref=>naosRing.get(ref)??[]))
+  }
+  site.rgb=roadTint
   westernDetails(site,data.streetDetails,elevation,westProfiles)
   // The generic ways may start several tiles away. Their ungraded
   // continuations now stream in short chunks, one owner per chunk.

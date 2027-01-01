@@ -45,6 +45,16 @@ const canalLimits={
   pedropatio:[-10084.88,-9761.58,-5289.7,-5010.74,-0.25,15.64],
   pedrovia:[-10377.49,-9749.03,-5537.73,-5023.42,-0.28,11.37],
   pedroparadas:[-10866.02,-9759.32,-6088.74,-5272.58,-0.52,11.55],
+  // Bounds include the entire waterfront and its beach approaches.
+  naosplayita:[-1139.07,-1024.58,6090.09,6192.58,-0.17,13.09],
+  naoslaboratorio:[-1502.91,-1193.93,5807.87,6072.91,-0.33,14.6],
+  naosmuelle:[-1786.4,-1313.38,5485.09,6002.64,-2.88,8.18],
+  naosculebra:[-1100.72,-894.58,6202.85,6570.9,-0.21,6.84],
+  naosharbour:[-1529.5,-1379.11,6070.1,6173.06,-0.06,17.92],
+  naoscalzada:[-2075.1,-891.18,5129.19,6093.02,-0.14,8.6],
+  naosparque:[-1191.88,-884.04,5988.81,6067.99,-1.92,9.15],
+  naossendero:[-1769.8,-883.57,5495.63,6581.29,-0.46,5.2],
+  naosbosque:[-1596.68,-909.25,5789.72,6555.48,-0.07,15.95],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
 }
 const read=f=>JSON.parse(readFileSync(f))
@@ -423,6 +433,18 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
         windows.push([ref,new T.Box3(new T.Vector3(x-7,0,z-7),new T.Vector3(x+7,height,z+7))])
       }
       assert.equal(windows.length,9)
+    } else if(m.id==='naoscalzada'||m.id==='naossendero') {
+      // A single mask can miss all five shelter roofs along the causeway.
+      // Check each of those roofs and both independent path heads.
+      const plan=read('models/skyline/naos.plan.json')
+      const road=m.id==='naoscalzada'
+      for(const ref of plan.regions[m.id].refs) {
+        const {tags,points}=plan.features[ref]
+        if(!(road?['bus_stop']:['steps','track']).includes(tags.highway))continue
+        const [x,z]=points[0],r=road?7:5
+        windows.push([ref,new T.Box3(new T.Vector3(x-r,0,z-r),new T.Vector3(x+r,height,z+r))])
+      }
+      assert.equal(windows.length,road?5:2)
     } else windows.push([m.id,full])
     const samples=windows.map(([id,box])=>({id,box,roof:roofMask(m.object,box,height+2)}))
     let previous=0
