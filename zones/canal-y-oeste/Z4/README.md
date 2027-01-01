@@ -18,6 +18,14 @@ Follow both sides of Puente Centenario across the Canal. Test both driving direc
 
 
 
+## Cross the Centenario bridge
+
+Enter from the [wooded approach](https://rolilink.github.io/open-pty/map/#Z4-centenariobosque). Inspect the [median rail and anchor sleeves](https://rolilink.github.io/open-pty/map/#street-puentes-centenariotorres-detail), then look back from the [return carriageway](https://rolilink.github.io/open-pty/map/#street-puentes-centenarioregreso).
+
+Compare the [west fan](https://rolilink.github.io/open-pty/map/#Z4-centenarioabanico) with the [east fan](https://rolilink.github.io/open-pty/map/#Z4-centenariocable). Drop below the [concrete ribs](https://rolilink.github.io/open-pty/map/#street-puentes-centenarioperfil) to see what supports each lane. The tower and cable dimensions are estimates.
+
+[Blender, evidence and deck checks](../../../models/skyline/centenariotorres.md) · [Help verify both wooded banks](https://github.com/Rolilink/open-pty/issues/1588)
+
 ## One task to try
 
 Check the bridge profile or one forested road segment towards Arraiján.

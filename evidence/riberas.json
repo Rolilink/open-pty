@@ -1,0 +1,183 @@
+{
+  "context": "Wooded banks and canopy beside the Centenario crossing. Photographs show the gap above the Canal and wooded approaches. Individual tree positions, species, colours and crowns are estimates.",
+  "geometry": "OpenStreetMap contributors · ODbL 1.0 · Panama extract 2026-12-26. The Canal way locates the study area. Vegetation comes from woodland polygons and ESA WorldCover class 10.",
+  "canopy": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0. Cropped, projected and sampled to estimate wooded slopes.",
+  "sources": [
+    "https://www.openstreetmap.org/way/603141917",
+    "https://www.openstreetmap.org/copyright",
+    "https://doi.org/10.5281/zenodo.7254221",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "photos": [
+    {
+      "title": "Underneath Centennial Bridge.JPG",
+      "creator": "Jean-Philippe Boulet",
+      "url": "https://commons.wikimedia.org/wiki/File:Underneath_Centennial_Bridge.JPG",
+      "date": "2008-01-30",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "fileVersion": "2008-06-08T01:47:53Z, 1536 × 2048, 812058 bytes",
+      "revision": "https://commons.wikimedia.org/w/index.php?title=File:Underneath_Centennial_Bridge.JPG&oldid=845151170",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Underneath_Centennial_Bridge.JPG",
+      "authority": "Own work, uploaded to Wikimedia Commons by Phil13. Checked the version, author statement, terms and file digests.",
+      "sha1": "49d067975090815c9975bd4ae116a16c6934fed0",
+      "sha256": "b9a42e55dc91444428205b4654edf5bfe624591d6bd6c636d4432b70c906084c",
+      "attribution": "Underneath Centennial Bridge.JPG by Jean-Philippe Boulet, Wikimedia Commons, CC-BY-3.0. Retain attribution, source, licence and notices of changes.",
+      "observations": "View from below. A continuous central trough is flanked by repeated transverse ribs under projecting slab edges. Darker lines punctuate the soffit and the wall of the pier tapers towards it.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Credit the photographer and link to the source and licence when reusing the photograph.",
+      "appliesTo": [
+        "w603141917"
+      ]
+    },
+    {
+      "title": "Centenario Arriba.JPG",
+      "creator": "Dr.eliecerhernandezmina",
+      "url": "https://commons.wikimedia.org/wiki/File:Centenario_Arriba.JPG",
+      "date": "2013-09-04",
+      "license": "CC-BY-SA-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fileVersion": "2013-09-04T01:15:44Z, 3264 × 2448, 2072583 bytes",
+      "revision": "https://commons.wikimedia.org/w/index.php?title=File:Centenario_Arriba.JPG&oldid=1224741634",
+      "fileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Centenario_Arriba.JPG",
+      "authority": "Own work, uploaded to Wikimedia Commons by Dr.eliecerhernandezmina. Checked the version, author statement, terms and file digests.",
+      "sha1": "9ede1d52c30cc1f0c0f51615c2588b9657e1e6ef",
+      "sha256": "4ec3927c0c8026057dc6559a47229d2d4292228c67178a31f1ed2d63c0e57634",
+      "attribution": "Centenario Arriba.JPG by Dr.eliecerhernandezmina, Wikimedia Commons, CC-BY-SA-3.0. Retain attribution, source, licence and notices of changes.",
+      "observations": "Low oblique view distinguishes a slender, isolated concrete pylon from both cable fans. The central vertical pier continues to the soffit.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+      "appliesTo": [
+        "w603141917"
+      ]
+    },
+    {
+      "captureId": "983783839772818",
+      "url": "https://www.mapillary.com/app/?pKey=983783839772818",
+      "title": "Mapillary 983783839772818",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704924203000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "af132edb3ac8552f7a7d1cdfa794d5bd744d08e273a5bbe0257265be42195b25",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 983783839772818 by kaart_1, CC BY-SA 4.0",
+      "observations": "The other approach has closely spaced stay anchors and a clear outer lane. The far side is partly occluded by traffic.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+      "reviewBearing": 195.77,
+      "positionMeters": [
+        -12777.2,
+        -6623.56
+      ],
+      "heading": 42.4,
+      "rangeMeters": 21.36,
+      "appliesTo": [
+        "w603141917"
+      ]
+    },
+    {
+      "captureId": "934079527381118",
+      "url": "https://www.mapillary.com/app/?pKey=934079527381118",
+      "title": "Mapillary 934079527381118",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1448127328000,
+      "date": "2015-11-21",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "2aa3189238b2d511423db1758098c25f042c5fd92bf8740bfbacd68c684000d7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 934079527381118 by kaartcam, CC BY-SA 4.0",
+      "observations": "Older west approach shows an isolated shaft on the median, a break in the edge treatment, and long lamp arms.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+      "reviewBearing": 44.99,
+      "positionMeters": [
+        -12924.18,
+        -6461.79
+      ],
+      "heading": 44.3,
+      "rangeMeters": 199.68,
+      "appliesTo": [
+        "w603141917"
+      ]
+    },
+    {
+      "captureId": "1171020840695981",
+      "url": "https://www.mapillary.com/app/?pKey=1171020840695981",
+      "title": "Mapillary 1171020840695981",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704924187000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "34d807344059ae12ea79278e3c26df70addaf8df2ce5133568cbaf99fac1f0bf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1171020840695981 by kaart_1, CC BY-SA 4.0",
+      "observations": "The approach passes from a wooded embankment to a narrower metal rail and continues across an uninterrupted paved connection.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+      "reviewBearing": 61.27,
+      "positionMeters": [
+        -12992.84,
+        -6373.67
+      ],
+      "heading": 35.9,
+      "rangeMeters": 21.49,
+      "appliesTo": [
+        "w603141917"
+      ]
+    },
+    {
+      "captureId": "1527850417560536",
+      "url": "https://www.mapillary.com/app/?pKey=1527850417560536",
+      "title": "Mapillary 1527850417560536",
+      "creator": "roadroid",
+      "profile": "https://www.mapillary.com/app/user/roadroid",
+      "capturedAt": 1516192300143,
+      "date": "2018-01-17",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "58ed48e6efffeabda1f7845a8933d6204b21f4c24b1927b47035de2add7d277a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1527850417560536 by roadroid, CC BY-SA 4.0",
+      "observations": "Reverse view shows stay sockets behind the low barrier and a high straight perimeter mesh with a light upper rail.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+      "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+      "reviewBearing": 215.5,
+      "positionMeters": [
+        -12850.54,
+        -6557.05
+      ],
+      "heading": 219.6,
+      "rangeMeters": 212.57,
+      "appliesTo": [
+        "w603141917"
+      ]
+    }
+  ]
+}

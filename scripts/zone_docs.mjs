@@ -211,6 +211,12 @@ for(const z of zones){
         'Start [above the Canal]('+view('Z2-americasmapa')+'). Follow the [west approach]('+view('street-puentes-americasoeste')+') under the [steel arch]('+view('street-puentes-americasarco-detail')+'). Look back [towards Arraiján]('+view('street-puentes-americasregreso')+') to compare the two directions.','',
         'From the water, look up at a [pier and its bearings]('+view('street-puentes-americaspie')+') and the [open span]('+view('street-puentes-americasagua')+'). Deck grades, supports and fixtures are estimates. [Model and evidence](../../../models/skyline/americasarco.md) · [Help check the shores and approaches](https://github.com/Rolilink/open-pty/issues/1580)',''
       ]:[]),
+      ...(id==='Z4'?[
+        '## Cross the Centenario bridge','',
+        'Enter from the [wooded approach]('+view('Z4-centenariobosque')+'). Inspect the [median rail and anchor sleeves]('+view('street-puentes-centenariotorres-detail')+'), then look back from the [return carriageway]('+view('street-puentes-centenarioregreso')+').','',
+        'Compare the [west fan]('+view('Z4-centenarioabanico')+') with the [east fan]('+view('Z4-centenariocable')+'). Drop below the [concrete ribs]('+view('street-puentes-centenarioperfil')+') to see what supports each lane. The tower and cable dimensions are estimates.','',
+        '[Blender, evidence and deck checks](../../../models/skyline/centenariotorres.md) · [Help verify both wooded banks](https://github.com/Rolilink/open-pty/issues/1588)',''
+      ]:[]),
       ...(id==='Z3'?[
         '## Miraflores from the water to the visitor terrace','',
         'Follow the [two lock lanes]('+view('Z3-miraplanta')+'). Inspect a [gate hinge]('+view('street-canal-mirabisagra-detail')+'), [locomotive]('+view('street-canal-riel-detail')+') and the [control house]('+view('street-canal-miraflores')+'). The water levels illustrate one possible scene.','',
