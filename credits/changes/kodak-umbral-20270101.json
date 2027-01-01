@@ -1,0 +1,44 @@
+{
+  "key": "kodak-umbral-20270101",
+  "issue": 1599,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Edificio Kodak. Two sloping shutter sills and headroom on the Santa Ana pedestrian street. These local clearances describe the model. The surrounding business units still require a separate access survey.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Fitted two shutter openings, guides and headroom to the model terrain.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Probed the original pedestrian approach to locate the buried sills.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/r18226470": {
+      "before": "f9a61d14af58b500c837382fb9346ae903e8d59251d96b37644a4e31c6cd4b21",
+      "after": "4fac569cb466022978a2109449a840d4d7810222bcd000f5504419e0c8d78fae"
+    }
+  }
+}

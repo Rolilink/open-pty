@@ -212,6 +212,32 @@ def market(r,a,b,d,dy,top):
     r.sill(a+.064,a+.252,dy+.039,top-.052,.032,.355,DARK)
 
 
+def kodak_shutter(r,a,b,d,head,slot,levels):
+    # Relative heights of the rendered ground triangles at the two jambs.
+    # The recess is behind the curb samples. Allow for crossfall and cm
+    # rounding with a shallow, sloped threshold. Keep the roll head level.
+    def sill(t):
+        return levels[0]+(levels[1]-levels[0])*(t-a)/(b-a)+.035
+
+    def box(left,right,near,far,material,cap=None):
+        corners=[(left,near),(right,near),(right,far),(left,far)]
+        bottom=[(*r.pt(t,z),sill(t)-(.09 if cap is None else 0)) for t,z in corners]
+        upper=[(*r.pt(t,z),sill(t) if cap is None else cap) for t,z in corners]
+        for i in range(4):
+            j=(i+1)%4
+            r.m.face(material,[bottom[i],upper[i],upper[j],bottom[j]])
+        r.m.face(material,upper[::-1])
+        r.m.face(DARK,bottom)
+
+    box(a-.075,b+.075,d-.51,d-.012,STEP)
+    box(a,b,d-.18,d-.027,slot,head)
+    box(a-.055,a+.066,d-.258,d-.017,METAL,head+.021)
+    box(b-.064,b+.053,d-.256,d-.018,METAL,head+.009)
+    for k in range(1,10):
+        y=sill(a)+(head-sill(a))*k/10
+        r.quad(a+.015,b-.015,y,y+.035,d-.209,STONE)
+
+
 def store(r,a,b,d,dy,top):
     if r.m.ref==PANTERA:
         shops(r,a,b,d,dy,4.47,EDGE)
@@ -231,30 +257,63 @@ def store(r,a,b,d,dy,top):
     # The center insert and the main gable meet at different eaves.
     # A separate row of short, sloping metal canopies shelters the stalls.
     h=2.53
-    rear=r.u<0
-    r.sill(a,b,h+.021,top-.012,.652,d-.029,FACE)
-    if rear:
+    paseo=(round(r.a),round(r.b))==(-2261,1386)
+    if not paseo:
+        r.sill(a,b,h+.021,top-.012,.652,d-.029,FACE)
+    if r.u<0:
         r.sill(a,b,.052,h+.032,.401,d-.033,PLASTER)
         r.sill(a,b,h-.41,h-.21,.252,d-.016,EDGE)
         return
     n=max(3,round((b-a)/3.62))
+    # Only the two recessed shutters facing the Paseo on the gabled run.
+    # The old lip at 2.068 m left just 0.85 / 1.52 m above the approach.
+    # Step the head and its short visor only across the clear opening.
+    grades={3:(1.235,1.042),6:(.559,.361)} if paseo else {}
+    start=a
     for i,(x,z) in enumerate(spans(a,b,n)):
         slot=(ACCENT,METAL,STONE,SHADOW,ACCENT)[i%5]
         r.sill(x+.04,x+.237,.071,h-.13,.53,d-.03,STONE)
+        if i in grades:
+            left=x+.265
+            raised=h+grades[i][0]+.06
+            kodak_shutter(r,x+.316,z-.131,d,raised-.147,DOOR if i%2 else ACCENT,grades[i])
+            # Close the returns only below the higher lintel. Above it
+            # the wall is continuous, with no overlapping end faces.
+            r.sill(start,left,h+.021,top-.012,.652,d-.029,FACE,False)
+            r.sill(left,z,raised+.021,top-.012,.652,d-.029,FACE,False)
+            for t,near,far in ((left,.652,d-.029),(z,d-.029,.652)):
+                p,q=r.pt(t,near),r.pt(t,far)
+                r.m.face(FACE,[(*p,h+.021),(*p,raised+.021),(*q,raised+.021),(*q,h+.021)])
+            r.sill(start,left,h+.62,h+.706,.581,.742,EDGE)
+            r.sill(left,z,raised+.62,raised+.706,.581,.742,EDGE)
+            start=z
+            # Retain the low end over the fixed divider beside the guide.
+            visor(r,x,left,h,0,slot,1)
+            visor(r,left,z,raised,0,slot,7)
+            continue
         if i%3==0:
             shutter(r,x+.316,z-.131,d,h-.147,DOOR if i%2 else ACCENT)
         else:
             glazing(r,x+.266,z-.115,d,.11,h-.16)
             r.sill(x+.262,z-.071,.045,.87,.857,d-.07,DOOR if i%2 else METAL)
-        lip=h-.33+.103*(i%3)
-        r.m.face(slot,[(*r.pt(x+.017,.909),h+.073),(*r.pt(z-.018,.909),h+.073),
-                       (*r.pt(z-.018,.035),lip),(*r.pt(x+.017,.035),lip)])
-        r.sill(x+.013,z-.019,lip-.132,lip+.017,.028,.154,slot)
-        for k in range(8):
-            t=x+(k+.5)*(z-x)/8
-            r.m.face(METAL,[(*r.pt(t,.909),h+.093),(*r.pt(t+.066,.909),h+.093),
-                            (*r.pt(t+.066,.038),lip+.031),(*r.pt(t,.038),lip+.031)])
-    r.sill(a,b,h+.62,h+.706,.581,.742,EDGE)
+        visor(r,x,z,h,i%3,slot,8)
+    if paseo:
+        r.sill(start,b,h+.021,top-.012,.652,d-.029,FACE,False)
+        for t,near,far in ((a,d-.029,.652),(b,.652,d-.029)):
+            p,q=r.pt(t,near),r.pt(t,far)
+            r.m.face(FACE,[(*p,h+.021),(*p,top-.012),(*q,top-.012),(*q,h+.021)])
+    r.sill(start,b,h+.62,h+.706,.581,.742,EDGE)
+
+
+def visor(r,x,z,h,pitch,slot,ribs):
+    lip=h-.33+.103*pitch
+    r.m.face(slot,[(*r.pt(x+.017,.909),h+.073),(*r.pt(z-.018,.909),h+.073),
+                   (*r.pt(z-.018,.035),lip),(*r.pt(x+.017,.035),lip)])
+    r.sill(x+.013,z-.019,lip-.132,lip+.017,.028,.154,slot)
+    for k in range(ribs):
+        t=x+(k+.5)*(z-x)/ribs
+        r.m.face(METAL,[(*r.pt(t,.909),h+.093),(*r.pt(t+.066,.909),h+.093),
+                        (*r.pt(t+.066,.038),lip+.031),(*r.pt(t,.038),lip+.031)])
 
 
 def apartments(r,a,b,d,dy,num):
