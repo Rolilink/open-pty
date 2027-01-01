@@ -1,0 +1,8 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig544,Centro de Aprendizaje TIC´s MINISTERIO DE SEGURIDAD,El Chorrillo,civic,8.950667,-79.547787,-25,17,,2022-09-16
+aig,aig654,Escuela Manuel José Hurtado,Santa Ana,education,8.952688,-79.539576,-18,15,r2389828,2022-09-16
+aig,aig1047,Escuela Manuel Amador Guerrero,El Chorrillo,education,8.950002,-79.542342,-20,17,w834037511,2022-09-16
+aig,aig1099,Cuerpo de Bomberos Juan Antonio Guizado,Santa Ana,other-public-place,8.952366,-79.540302,-18,15,w1348034079 n7313851486,2022-09-16
+aig,aig1162,Centro de Formación Bonifacio Pereira - El Chorrillo,El Chorrillo,other-public-place,8.947653,-79.54801,-25,19,w602170161,2022-09-16
+aig,aig1163,Centro de Salud Chorrillo,El Chorrillo,health,8.947415,-79.548256,-25,19,w602170161 w759631124,2022-09-16
+aig,aig1164,Policia Chorrillo frente a Parque Los Aburridos,El Chorrillo,park,8.951746,-79.541372,-19,16,w387436514 w695030491,2022-09-16

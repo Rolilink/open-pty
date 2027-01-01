@@ -4,7 +4,17 @@
 
 Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuevo, Hato Pintado.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#C3-rivera) · Issue [#20](https://github.com/Rolilink/open-pty/issues/20)
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+At El Dorado and Betania, compare the shopping center with its parking entrances and loading edges. Follow the ramp, bridge and sidewalk through each change of level.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#C3-rivera) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
+
+**Corregimientos** · [Curundú #142](https://github.com/Rolilink/open-pty/issues/142) · [Betania #143](https://github.com/Rolilink/open-pty/issues/143) · [Pueblo Nuevo #144](https://github.com/Rolilink/open-pty/issues/144)
 
 
 
@@ -84,13 +94,13 @@ Nine elevated road segments meet sixteen approaches. The ramps extend onto the a
 
 Follow one ramp past the shopping district and check its height over the road.
 
-Read the discussion on [#20](https://github.com/Rolilink/open-pty/issues/20) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Vía España, Transístmica and Corredor Norte access.
 
 ## Inspect the sample
 
-The survey starts at [Betania](https://rolilink.github.io/open-pty/map/#C3) (9.01235, -79.52756). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Betania](https://rolilink.github.io/open-pty/map/#C3) (9.01235, -79.52756). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -99,7 +109,7 @@ The survey starts at [Betania](https://rolilink.github.io/open-pty/map/#C3) (9.0
 
 Sample tiles from [inspections.json](../../../inspections.json) — `-1_-2`, `-1_-3`, `0_-3`.
 
-In your PR, use `Refs #20`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

@@ -1,0 +1,18 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig606,Biblioteca Miguel Angel Ordoñez,Parque Lefevre,community,9.0,-79.498728,18,-27,,2022-09-16
+aig,aig609,Escuela Manuel Espinoza Batista,Parque Lefevre,education,9.0,-79.504069,14,-27,,2022-09-16
+aig,aig640,Biblioteca José María Pinilla,San Francisco,community,8.993778,-79.501347,16,-22,,2022-09-16
+aig,aig641,Escuela Belisario Porras,San Francisco,education,8.988705,-79.504703,13,-17,w611614373,2022-09-16
+aig,aig642,Escuela Federico A. Velazquez (Boca La Caja),San Francisco,education,8.983444,-79.505892,12,-12,n7784962741,2022-09-16
+aig,aig643,Escuela Isabel Herrera de Obaldía,San Francisco,education,8.983052,-79.512933,6,-12,w833962066,2022-09-16
+aig,aig644,Escuela Isabel Herrera de Obaldía 2,San Francisco,education,8.983052,-79.512933,6,-12,w833962066,2022-09-16
+aig,aig645,Escuela José A. Remón Cantera,San Francisco,education,8.982195,-79.513793,5,-11,w833962067,2022-09-16
+aig,aig646,Escuela Puerto Rico,San Francisco,education,8.998552,-79.514235,5,-26,w324635196,2022-09-16
+aig,aig647,Escuela Republica de Finlandia,San Francisco,education,8.979638,-79.511995,7,-9,w1580772210,2022-09-16
+aig,aig648,Escuela Richard Neumann,San Francisco,education,8.981369,-79.514144,5,-11,w1592547425,2022-09-16
+aig,aig650,Parque Omar - área recreativa techada,San Francisco,park,8.99715,-79.508127,10,-25,,2022-09-16
+aig,aig651,Parque Omar Salón de la Tercera Edad,San Francisco,park,9.000112,-79.508251,10,-27,n14243158802,2022-09-16
+aig,aig1168,"Parque de la Democracia, Paitilla",San Francisco,park,8.974224,-79.517728,1,-4,w228387917,2022-09-16
+aig,aig1171,Centro de Salud Boca La Caja,San Francisco,health,8.987196,-79.504595,13,-16,,2022-09-16
+aig,aig1172,Parque Omar Área Cerca de la Administracion,San Francisco,park,8.998207,-79.506819,11,-25,n14243158802,2022-09-16
+css,css7,Policlínica Especializada Dr. Carlos N. Brin / Policlínica Especializada de San Francisco,,health,8.997185,-79.511221,7,-25,w306173022,2020-01-08

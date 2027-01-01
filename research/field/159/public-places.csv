@@ -1,0 +1,14 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig589,Centro de Salud de Pacora,Pacora,health,9.086851,-79.289839,202,-104,w1353009366 w600919013 w1354738152 w600917649,2022-09-16
+aig,aig590,ESC. CARLOS C. AROSEMENA,Pacora,education,9.131111,-79.296667,196,-143,,2022-09-16
+aig,aig594,Escuela China Taiwan,Pacora,education,9.081697,-79.296399,196,-99,,2022-09-16
+aig,aig595,Escuela Luis N. Herazo,Pacora,education,9.113136,-79.337193,160,-127,w388754600,2022-09-16
+aig,aig597,Escuela Pueblo Nuevo,Pacora,education,9.126275,-79.308003,186,-139,n7779727641,2022-09-16
+aig,aig598,Escuela Rep. de Honduras,Pacora,education,9.085474,-79.291282,201,-103,,2022-09-16
+aig,aig600,ESCUELA UTIVÉ,Pacora,education,9.15508,-79.323582,172,-164,,2022-09-16
+aig,aig601,Junta Comunal de Pacora,Pacora,community,9.08212,-79.2893,202,-100,w1353688953 w303537453 w303537452 n931383178,2022-09-16
+aig,aig602,la Iglesia Inmaculada Concepción,Pacora,community,9.082551,-79.286206,205,-100,w600917609 w600917610,2022-09-16
+aig,aig603,PISCINA MUNICIPAL PACORA,Pacora,civic,9.088303,-79.291093,201,-105,w600917649 w1353009366 w600919013,2022-09-16
+aig,aig604,Policía de Pacora,Pacora,other-public-place,9.084487,-79.287252,204,-102,w600919013 w1353688953,2022-09-16
+aig,aig605,Terminal de Transporte Pacora,Pacora,transit,9.087256,-79.28758,204,-104,w600919013 w1353009366,2022-09-16
+aig,aig1169,Escuela Fernando Guardia Jaén,Pacora,education,9.085937,-79.29456,198,-103,w824408155,2022-09-16

@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig554,Escuela Primaria Federico Escobar (Escuela Las Acacias),Juan Díaz,education,9.050292,-79.419875,88,-72,w382320188,2022-09-16
+aig,aig557,Escuela Villa Catalina,Juan Díaz,education,9.061094,-79.414991,92,-81,w833686166 w387027915 n7782379397 w387027916,2022-09-16
+aig,aig558,IPT Don Bosco,Juan Díaz,other-public-place,9.049925,-79.413939,93,-71,w1126577192 w382317436 w386562734 w382317437,2022-09-16
+aig,aig585,Escuela Primaria Don Bosco,Las Mañanitas,education,9.050815,-79.414431,92,-72,w382317437 w382317436 w1126577192 w386562734,2022-09-16
+css,css13,CAPPS de Plaza Tocumen,,health,9.060664,-79.422784,85,-81,w386561068 n12211319708 w176380775,2020-01-08

@@ -1,0 +1,13 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig711,Escuela Domingo Faustino Sarmiento,Omar Torrijos,education,9.06431,-79.508575,10,-84,w835123100,2022-09-16
+aig,aig712,Escuela Juan José. Amado,Omar Torrijos,education,9.06517,-79.52216,-2,-85,w835085014,2022-09-16
+aig,aig713,Escuela Los Andes # 2 No.1,Omar Torrijos,education,9.049867,-79.511956,7,-71,w1288076998 w1319280297 w1307170266 w1287516766,2022-09-16
+aig,aig714,Escuela María del Rosario Salazar,Omar Torrijos,education,9.062284,-79.506235,12,-82,w835123099,2022-09-16
+aig,aig715,Escuela Santa Librada,Omar Torrijos,education,9.072345,-79.502906,15,-91,w835085019 w835085020 n7795035261 w626007001,2022-09-16
+aig,aig716,Escuela Santiago de la Guardia,Omar Torrijos,education,9.076665,-79.515202,4,-95,,2022-09-16
+aig,aig717,IPT Nicolas del Rosario Los Andes,Omar Torrijos,other-public-place,9.047033,-79.511117,7,-69,w835081956 w835081955,2022-09-16
+aig,aig718,Junta Comunal Omar Torrijos,Omar Torrijos,community,9.076665,-79.515202,4,-95,,2022-09-16
+aig,aig719,Parque Santa Librada tercera etapa,Omar Torrijos,park,9.077398,-79.512476,6,-96,,2022-09-16
+aig,aig720,Policlínica Generoso Guardia,Omar Torrijos,health,9.072163,-79.505318,12,-91,,2022-09-16
+aig,aig721,Primer Ciclo Santa Librada,Omar Torrijos,other-public-place,9.072841,-79.502243,15,-91,w835085020 w835085019 n7795035261 w626007001,2022-09-16
+css,css17,Policlínica Especializada Dr. Generoso Guardia / Policlínica de Santa Librada,,health,9.072028,-79.505415,12,-91,w626007001 n7795035261 w835085019 w842876657,2020-01-08

@@ -101,7 +101,7 @@ compare Nuovo at `/#C1-nuovo` and see the Aquazul corner at
 `/#street-porras`, then inspect the clock above the former Palacio
 de Arte at `/#street-artes`. The [block guide](models/skyline/exposicion.md)
 links the five Blender scenes, the two engines and the remaining
-evidence gaps for [C1](https://github.com/Rolilink/open-pty/issues/18).
+evidence gaps for [C1](zones/panama-centro/C1/).
 
 **Cinta Costera and Avenida Balboa** have two distinct approaches.
 See the [parking boundary and the marked crossing](models/skyline/balboa-access.md)
@@ -464,5 +464,6 @@ Optional backend tools can import `mapillary_token` from
 local file `~/.config/open-pty/mapillary.token`. Keep any file owner-readable
 only. The viewer and map build do not use this credential.
 
-The ODbL notice applies to the database. No separate licence for original
-code or models has been selected by the owner.
+The ODbL notice applies to the map database. Read the [reuse guide](LICENSING.md)
+for the separate software, model and documentation licenses. It also explains
+which credits, prior grants and evidence holds apply to an exported scene.

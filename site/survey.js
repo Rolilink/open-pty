@@ -51,7 +51,7 @@ function details(card,m){
     :m.owner?'Check the approach, corners and roof against open photos. Include comparison views in your PR.'
     :'Start from the mapped outline and floor count. Check adjoining walls before adding windows or balconies.'
   if(m.owner&&m.levels===null)guidance+=' This site already links to geometry. Check its record before adding another model.'
-  help.append(el('h3',title),el('p',guidance),link(gh+'issues/'+m.issue,'Coordinate on #'+m.issue),' · ',
+  help.append(el('h3',title),el('p',guidance),link(gh+'tree/main/research','Find the barrio issue'),' · ',
     link(gh+'tree/main/.agents/skills/map-open-pty','Open data guide'))
   card.append(help)
 }

@@ -1,0 +1,8 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig634,Arco Chato,San Felipe,other-public-place,8.951586,-79.533529,-12,16,w301268840,2022-09-16
+aig,aig635,Escuela - República de México,San Felipe,education,8.953378,-79.536003,-15,14,w301268975,2022-09-16
+aig,aig636,Plaza de Francia,San Felipe,park,8.95177,-79.533544,-12,16,w301269010,2022-09-16
+aig,aig637,Plaza de La Catedral,San Felipe,park,8.952761,-79.53502,-14,15,w1272613852 n14404851635 n3907330307,2022-09-16
+aig,aig638,Plaza Herrera,San Felipe,park,8.951947,-79.536912,-15,15,w1328293765 n5804638649 w301268888 w696955464,2022-09-16
+aig,aig639,Primaria - Estados Unidos de América,San Felipe,other-public-place,8.951333,-79.537918,-16,16,w834037513,2022-09-16
+aig,aig1050,Plaza Bolívar,San Felipe,park,8.953378,-79.533315,-12,14,w696176200 r17595349 n10911525905 w301268997,2022-09-16

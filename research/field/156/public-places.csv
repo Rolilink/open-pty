@@ -1,0 +1,12 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig578,Centro de salud Mañanitas,Las Mañanitas,health,9.095932,-79.405547,100,-112,n7781939263 n3120609926 w833636670 w833636671,2022-09-16
+aig,aig579,Centro Parvulario Municipal,Las Mañanitas,civic,9.08126,-79.404317,101,-99,,2022-09-16
+aig,aig580,Corregiduria Las Mañanitas,Las Mañanitas,other-public-place,9.080716,-79.4037,102,-98,n3120557070,2022-09-16
+aig,aig581,Escuela de Holanda,Las Mañanitas,education,9.081353,-79.406558,99,-99,,2022-09-16
+aig,aig582,Escuela El Salvador,Las Mañanitas,education,9.101692,-79.407306,99,-117,w833639588,2022-09-16
+aig,aig583,Escuela Génesis,Las Mañanitas,education,9.109284,-79.395959,109,-124,w833639583 n7781988627,2022-09-16
+aig,aig584,Escuela Jardín de las Mañanitas,Las Mañanitas,education,9.094391,-79.407097,99,-111,w833636671 w833636670 n3120609926 n7781939263,2022-09-16
+aig,aig586,Escuela Primer Ciclo San Miguel Arcángel,Las Mañanitas,education,9.095724,-79.405683,100,-112,w833636672,2022-09-16
+aig,aig587,Junta Comunal de Mañanitas,Las Mañanitas,community,9.094938,-79.406514,99,-111,n3120609926 w833636670 w833636671 n7781939263,2022-09-16
+aig,aig588,Policía Nacional Las Mañanitas,Las Mañanitas,other-public-place,9.096544,-79.408977,97,-112,w1427581104 n3120609926 n7781939263,2022-09-16
+css,css14,CAPPS de Los Nogales,,health,9.077122,-79.411916,95,-95,w1234935083,2020-01-08

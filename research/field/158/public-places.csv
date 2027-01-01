@@ -1,0 +1,14 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig454,C.E.B.G. Vista Hermosa,24 de Diciembre,education,9.117719,-79.358216,142,-131,,2022-09-16
+aig,aig455,Centro de Salud Chase Kiwanis 24 de Diciembre,24 de Diciembre,health,9.106205,-79.362132,138,-121,n6501475785,2022-09-16
+aig,aig456,ESC. CERRO AZUL,24 de Diciembre,education,9.188333,-79.406111,100,-194,,2022-09-16
+aig,aig457,Esc. Primaria Sta. Maria de los Angeles,24 de Diciembre,education,9.098251,-79.35672,143,-114,w833563997,2022-09-16
+aig,aig459,Escuela 24 de Diciembre,24 de Diciembre,education,9.098316,-79.364728,136,-114,w833563996 n4941268891 n3120569865,2022-09-16
+aig,aig460,Escuela Juan E. Jiménez,24 de Diciembre,education,9.190914,-79.405804,100,-196,,2022-09-16
+aig,aig461,Junta Comunal 24 de Diciembre,24 de Diciembre,community,9.097441,-79.362166,138,-113,n3120569865 n4941268891 w833563996,2022-09-16
+aig,aig462,Municipio 24 de Diciembre,24 de Diciembre,civic,9.102703,-79.365626,135,-118,n3109740088 n10856704215 n10856704223,2022-09-16
+aig,aig463,Policia Nacional 24 de Diciembre,24 de Diciembre,other-public-place,9.103241,-79.365652,135,-118,n10856704215 n3109740088 n10856704223,2022-09-16
+aig,aig665,IPT Jephta B. Duncan ( 24 dic.),24 de Diciembre,other-public-place,9.106257,-79.364445,136,-121,,2022-09-16
+aig,aig1165,CEBG Francisco de Miranda,24 de Diciembre,education,9.098478,-79.326555,170,-114,w600917599,2022-09-16
+aig,aig1179,Iglesia Virgen del Carmen,Tocumen,community,9.113124,-79.370689,131,-127,,2022-09-16
+aig,aig1293,Escuela Altos de Cabuya,24 de Diciembre,education,9.114223,-79.372958,129,-128,w833586801,2022-09-16

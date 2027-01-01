@@ -35,11 +35,21 @@ function showTasks(zone){
     const note=document.createElement('p')
     note.textContent=place.task
     content.append(link(root+place.id+'/',place.id+' · '+place.title,'task'),note)
-    row.append(content,link(repo+'/issues/'+place.issue,'Issue #'+place.issue+' ↗','issue'))
+    const districts=document.createElement('div')
+    districts.className='districts'
+    for(const {issue,name} of place.districts){
+      const item=link(repo+'/issues/'+issue,name+' ↗','issue')
+      item.setAttribute('aria-label',name+' · #'+issue)
+      districts.append(item)
+    }
+    content.append(districts)
+    row.append(content)
     return row
   })
   byId('tasks').replaceChildren(...tasks)
   byId('folder').href=root
+  byId('epic').href=repo+'/issues/'+zone.epic
+  byId('epic').textContent='Zone epic #'+zone.epic+' ↗'
 }
 function focusView(id){
   const zone=zones.find(z=>z.places.some(p=>p.preview&&p.id===id))

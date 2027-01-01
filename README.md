@@ -8,9 +8,19 @@ Explore Panama City in 3D, from the waterfront towers to the streets of Casco An
 
 *Avenida Balboa from Panamá Bay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain and credits](TERRAIN.md#credits).*
 
+## What to model next
+
+Start with the [Panama Canal and Amador](zones/canal-y-oeste/). In priority areas, follow every building down to its entrance, pavement and planting. Elsewhere, model landmarks and Metro entrances individually and vary ordinary buildings using local references.
+
+[Modeling priorities and examples](STRATEGY.md) · [Estrategia en español](docs/estrategia.md)
+
+## Pick a block to research
+
+[Download the neighborhood atlas](https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research-atlas.html) or [browse the 37 district plans](research/field/). Search for a barrio, a GitHub issue or an OpenStreetMap ID. Try `w581765112` to see the evidence for Pan de Azúcar station. The atlas distinguishes mapped features, estimates and gaps.
+
 ## Explore the six zones
 
-Each folder has four neighborhood issues and starter tasks. Featured areas also have images and short tours of detailed models. On the [interactive map](https://rolilink.github.io/open-pty/), nearby blocks load first. Zoom in to see individual buildings. On a phone, drag with one finger and pinch with two.
+[Find your barrio](research/) in one of six zone epics. Each zone folder has four starting views and tasks. Featured areas also have images and short tours of detailed models. On the [interactive map](https://rolilink.github.io/open-pty/), nearby blocks load first. Zoom in to see individual buildings. On a phone, drag with one finger and pinch with two.
 
 | Zone | Places to start | Tour |
 | --- | --- | --- |
@@ -25,7 +35,7 @@ Each folder has four neighborhood issues and starter tasks. Featured areas also 
 
 **[Tu barrio en 3D con un agente · 2 min 13 s](https://github.com/user-attachments/assets/ba1eb15a-6f32-46e2-b7b1-063add13ae1f)** · [Pasos y mensajes para copiar](docs/guia-rapida.md) · [Guía completa en español](docs/primer-aporte.md)
 
-1. [Pick an issue](zones/) and check what others are working on. Name the building, crossing or short stretch you want to cover.
+1. [Pick a barrio issue](research/) and check what others are working on. Name the building, crossing or short stretch you want to cover.
 2. Check an open source, review a model or build a small feature in Blender. You can also [give a local coding agent one bounded task](CONTRIBUTING.md#use-your-own-ai-budget). Keep your accounts and keys private.
 3. Open a pull request with the issue number, sources, checks and any estimates. For 3D changes, add an aerial view and street views or a short tour.
 
@@ -46,6 +56,8 @@ Open [localhost:5178](http://127.0.0.1:5178/). See the [viewer and rebuild guide
 
 ## Sources and reuse
 
+Open PTY uses [MIT](LICENSE) for general code, [GPL-3.0-or-later](LICENSES/GPL-3.0-or-later.txt) for Blender API scripts and [CC BY 4.0](LICENSES/CC-BY-4.0.txt) for original models and documentation. Individual grants and source terms take precedence.
+
 This is a work in progress. Some buildings have detailed models, others use mapped outlines. Many heights are estimates. See [coverage](NEIGHBORHOODS.md), the [source register](SOURCES.md) and [full notices](GUIDE.md#coverage-and-attribution).
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived database is available in this repository. [Terrain](TERRAIN.md) uses modified Copernicus data. [Canopy](NORTH.md) uses ESA WorldCover 2021. Three.js is MIT licensed. The project has no blanket licence for original code and models. Check each file before reuse.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The derived database is available in this repository. [Terrain](TERRAIN.md) uses modified Copernicus data. [Canopy](NORTH.md) uses ESA WorldCover 2021. Three.js is MIT licensed. See [reuse by file type](LICENSING.md) for credits, existing CC0 grants and material on hold.

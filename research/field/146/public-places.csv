@@ -1,0 +1,9 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig607,Centro de Artesanias Panamá Viejo,Parque Lefevre,other-public-place,9.003576,-79.493885,22,-30,w551719914 w558376351,2022-09-16
+aig,aig608,Escuela Juan Bautista Sosa,Parque Lefevre,education,9.007689,-79.49319,23,-34,,2022-09-16
+aig,aig610,Escuela María Ossa de Amador,Parque Lefevre,education,9.011128,-79.500537,17,-37,w833940134 w1485748571,2022-09-16
+aig,aig611,Escuela República de Haití,Parque Lefevre,education,9.019012,-79.49199,24,-44,w833928672,2022-09-16
+aig,aig612,Escuela Sara Sotillo,Parque Lefevre,education,9.012558,-79.485377,30,-38,w833934597,2022-09-16
+aig,aig613,Instituto Jose Dolores Moscote,Parque Lefevre,education,9.02002,-79.488141,28,-45,w477023304,2022-09-16
+aig,aig709,Policlínica Manuel Maria Valdéz,Mateo Iturralde,health,9.008434,-79.487789,28,-35,,2022-09-16
+aig,aig1272,Parque Recreativo en Chanis,Parque Lefevre,park,9.022726,-79.482324,33,-47,w1097850817 n5485565546,2022-09-16

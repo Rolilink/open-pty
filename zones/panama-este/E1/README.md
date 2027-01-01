@@ -4,7 +4,17 @@
 
 Costa del Este, Santa María, Juan Díaz, Costa Sur.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#sky-costa) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-panama-este) · Issue [#14](https://github.com/Rolilink/open-pty/issues/14)
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+In Costa del Este and Santa María, work entrance by entrance. Match high-rise bases, workplace drop-offs and shaded walks. Trace the tidal channels, park edges and elevated Corredor Sur approaches.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#sky-costa) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-panama-este) · [Zone epic #136](https://github.com/Rolilink/open-pty/issues/136)
+
+**Corregimientos** · [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146) · [Juan Díaz #153](https://github.com/Rolilink/open-pty/issues/153) · [Don Bosco #155](https://github.com/Rolilink/open-pty/issues/155)
 
 [![Costa del Este in Open PTY](https://rolilink.github.io/open-pty/media/E1.jpg)](https://rolilink.github.io/open-pty/map/#sky-costa)
 
@@ -32,13 +42,13 @@ Compare [Town Center from above](https://rolilink.github.io/open-pty/map/#E1-tow
 
 Check the steps in a waterfront podium or a Santa María tower.
 
-Read the discussion on [#14](https://github.com/Rolilink/open-pty/issues/14) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Skyline, tidal channels, stadium district, Corredor Sur.
 
 ## Inspect the sample
 
-The survey starts at [Costa del Este](https://rolilink.github.io/open-pty/map/#E1) (9.01069, -79.46425). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Costa del Este](https://rolilink.github.io/open-pty/map/#E1) (9.01069, -79.46425). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -47,7 +57,7 @@ The survey starts at [Costa del Este](https://rolilink.github.io/open-pty/map/#E
 
 Sample tiles from [inspections.json](../../../inspections.json) — `2_-3`, `3_-3`.
 
-In your PR, use `Refs #14`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

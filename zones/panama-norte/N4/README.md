@@ -4,7 +4,17 @@
 
 Caimitillo, Chilibre reservoir edge and surrounding communities.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#N4-shore) · Issue [#13](https://github.com/Rolilink/open-pty/issues/13)
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Compare Nuevo Caimitillo and the Puerto Corotú landing. Date the shoreline view and keep surface estimates separate from missing terrain along the northern edge.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#N4-shore) · [Zone epic #138](https://github.com/Rolilink/open-pty/issues/138)
+
+**Corregimientos** · [Caimitillo #175](https://github.com/Rolilink/open-pty/issues/175)
 
 
 
@@ -12,13 +22,13 @@ Caimitillo, Chilibre reservoir edge and surrounding communities.
 
 Check one reservoir shoreline against the modeled slope.
 
-Read the discussion on [#13](https://github.com/Rolilink/open-pty/issues/13) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Lake Alajuela shoreline, rural roads, forest limits.
 
 ## Inspect the sample
 
-The survey starts at [Caimitillo](https://rolilink.github.io/open-pty/map/#N4) (9.16104, -79.54192). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Caimitillo](https://rolilink.github.io/open-pty/map/#N4) (9.16104, -79.54192). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -27,7 +37,7 @@ The survey starts at [Caimitillo](https://rolilink.github.io/open-pty/map/#N4) (
 
 Sample tiles from [inspections.json](../../../inspections.json) — `-1_-10`, `-1_-11`, `-2_-11`, `-2_-12`.
 
-In your PR, use `Refs #13`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

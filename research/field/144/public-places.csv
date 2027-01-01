@@ -1,0 +1,9 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig568,Policlinica Manuel Ferrer Marañon (Pediatrica),Calidonia,health,9.009054,-79.50789,10,-35,,2022-09-16
+aig,aig623,Casa de la tercera edad (Pueblo Nuevo),Pueblo Nuevo,other-public-place,9.016684,-79.515773,3,-42,w553373240 w1282508546 w304700730,2022-09-16
+aig,aig624,Escuela Francisco Arias Paredes,Pueblo Nuevo,education,9.012071,-79.515852,3,-38,w834360731,2022-09-16
+aig,aig626,Instituto Comercial Panama,Pueblo Nuevo,education,9.017155,-79.511378,7,-42,w556677928 w556532998,2022-09-16
+aig,aig627,Municipio (Junta Comunal),Pueblo Nuevo,community,9.016191,-79.516388,3,-41,,2022-09-16
+aig,aig628,Parque del Comercial Panamá,Pueblo Nuevo,park,9.017156,-79.511378,7,-42,w556677928 w556532998,2022-09-16
+aig,aig649,Hospital de Especialidades Pediatricas Las Americas,San Francisco,health,9.001222,-79.516827,2,-28,w1286958358 w1343490187,2022-09-16
+css,css20,Hospital de Especialidades Pediátricas Omar Torrijos Herrera / Hospital de Especialidades Pediátricas,,health,9.00091,-79.517411,2,-28,w1286958358 w1343490187,2020-01-08

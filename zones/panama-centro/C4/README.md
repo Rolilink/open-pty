@@ -4,7 +4,17 @@
 
 Río Abajo, Parque Lefevre, Chanis, Panamá Viejo, Coco del Mar, Boca la Caja.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#C4-torre) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · Issue [#21](https://github.com/Rolilink/open-pty/issues/21)
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Follow Avenida Cincuentenario through Coco del Mar toward ATLAPA. Match each tower to its footprint and capture date. Check setbacks, construction status and the transition down to the coast.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#C4-torre) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
+
+**Corregimientos** · [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141) · [Río Abajo #145](https://github.com/Rolilink/open-pty/issues/145) · [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146)
 
 [![Panamá Viejo in Open PTY](https://rolilink.github.io/open-pty/media/C4.jpg)](https://rolilink.github.io/open-pty/map/#C4-torre)
 
@@ -50,13 +60,13 @@ Trace [both turns from above](https://rolilink.github.io/open-pty/map/#C4-atlapa
 
 Check the tower silhouette against the shoreline and the arches next to it.
 
-Read the discussion on [#21](https://github.com/Rolilink/open-pty/issues/21) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Ruins, coast, river and eastward road continuity.
 
 ## Inspect the sample
 
-The survey starts at [Panamá Viejo](https://rolilink.github.io/open-pty/map/#C4) (9.00556, -79.48583). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Panamá Viejo](https://rolilink.github.io/open-pty/map/#C4) (9.00556, -79.48583). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -65,7 +75,7 @@ The survey starts at [Panamá Viejo](https://rolilink.github.io/open-pty/map/#C4
 
 Sample tiles from [inspections.json](../../../inspections.json) — `1_-2`, `1_-3`, `2_-3`.
 
-In your PR, use `Refs #21`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

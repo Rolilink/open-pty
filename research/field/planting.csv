@@ -1,0 +1,13 @@
+id,date,district,location,seedlings,groups
+TR25-04,2025-10-05,159,Pacora,100,"{""guayacán"":100}"
+TR25-05,2025-10-09,150,Ancon/ Ciudad de la Salud,1000,"{""guayacán"":800,""tecomas"":200}"
+TR25-06,2025-10-14,150,Ancon,100,"{""guayacán"":100}"
+TR25-07,2025-10-20,155,Don Bosco,250,"{""guayacán"":250}"
+TR25-08,2025-10-22,157,Tocumen,200,"{""robles"":100,""guayacán"":100}"
+TR25-09,2025-10-28,158,24 de diciembre,200,"{""robles"":100,""guayacán"":100}"
+TR25-10,2025-10-31,150,Ancon / Isleta,50,"{""nativos"":50}"
+TR25-19,2025-11-06,172,Ernesto Cordova,1000,"{""guayacán"":400,""flamboyán"":250,""tecomas"":350}"
+TR25-20,2025-11-10,155,Don Bosco,250,"{""guayacán"":250}"
+TR25-21,2025-11-14,150,Ancon,70,"{""flamboyán"":20,""nativos"":30,""reyna de las flores"":20}"
+TR25-34,2025-12-07,150,Ancon / isleta Albroock,100,"{""guayacán"":100}"
+TR25-35,2025-12-13,157,Tocumen / Torremolino,100,"{""robles"":100}"

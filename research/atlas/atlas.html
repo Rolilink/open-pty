@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- Open PTY offline atlas code
+MIT License
+
+Copyright (c) 2026-2027 Open PTY contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+associated documentation files (the "Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the
+following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial
+portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE
+USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+This software notice covers original atlas code. See the in-app credits
+for maps, data, fonts, text and imagery. https://github.com/Rolilink/open-pty
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a4150">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Atlas de barrios · Open PTY</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="outside" viewBox="0 0 24 24"><path d="M13 4h7v7m0-7L9 15m9-1v6H4V6h6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 8 7 7 7-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4.5 14 4.5 9a7.5 7.5 0 1 1 15 0C19.5 14 12 22 12 22Z"/><circle cx="12" cy="9" r="2.6"/></symbol>
+<symbol id="mapicon" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="3"/><circle cx="12" cy="13" r="4"/><path d="m7 6 2-3h6l2 3"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+<symbol id="chain" viewBox="0 0 24 24"><path d="m8 16 8-8M8 9l-3 3a5 5 0 0 0 7 7l3-3M9 8l3-3a5 5 0 1 1 7 7l-3 3"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6m0-10v.45"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+</defs></svg>
+<header class="topbar">
+<button id="home" class="home" data-act="home" aria-label="Open PTY">
+<svg class="mark" width="44" height="41" viewBox="0 0 54 48" aria-hidden="true">
+<path d="M2 34V18l10-3v19l4 2V5l8-3v30l4-3V16l6-2v9l3-3v-9l6-2v12l9-4v11L24 40Z" fill="#e0fff0"/>
+<path d="M2 36q14 9 27 3l23-10v6L29 45Q14 51 2 41Z" fill="#68d9c7"/>
+</svg>
+<span class="brand">Open PTY</span><span class="edition" id="edition">Atlas de barrios</span>
+</button>
+<div class="search" id="search">
+<label for="query" aria-label="Buscar"><svg class="ic"><use href="#find"/></svg></label>
+<input id="query" type="search" placeholder="Busca un barrio, una vía o un lugar" aria-label="Buscar" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matches"/>
+<kbd>/</kbd>
+<div id="matches" role="listbox" hidden></div>
+</div>
+<nav id="actions">
+<button data-act="lang" class="lang" id="lang">EN</button>
+<button data-act="about" class="icon" id="about" aria-label="Guía"><svg class="ic"><use href="#info"/></svg></button>
+</nav>
+</header>
+<main id="atlas">
+<section class="map" aria-label="Mapa de investigación">
+<canvas id="plan" tabindex="0" role="img" aria-label="Mapa de la ciudad. Usa las flechas para moverte y más o menos para cambiar la escala."></canvas>
+<div id="views"></div>
+<div id="keys"></div>
+<div id="tools"></div>
+<div id="cursor" hidden></div>
+<div id="mapfoot"><button data-act="about">© OpenStreetMap contributors · ODbL</button><button id="morecredit" data-act="about">Otras fuentes</button></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div id="progress" role="status"><div class="spinner"></div><strong>Abriendo el atlas…</strong></div>
+</section>
+<aside id="inspector" aria-label="Ficha de investigación">
+<button class="handle" data-act="toggle" id="handle" aria-expanded="false" aria-label="Ver ficha"><i></i></button>
+<div id="breadcrumbs"></div>
+<div id="body" tabindex="-1"></div>
+<div id="links"></div>
+</aside>
+</main>
+<dialog id="dialog"><div id="dialoginner"></div></dialog>
+<noscript>Esta aplicación local necesita JavaScript. Las hojas de barrio, los mapas y el informe se pueden leer por separado.</noscript>
+<script type="application/json" id="manifest">/*MANIFEST*/</script>
+<!--PACKETS-->
+<script>/*APP*/</script>
+</body></html>

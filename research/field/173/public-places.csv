@@ -1,0 +1,9 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig458,ESC. UNION CENTROAMERICANA,24 de Diciembre,education,9.120137,-79.552397,-29,-133,,2022-09-16
+aig,aig464,C.E.B.G. Melchor Lasso de La Vega,Alcalde Díaz,education,9.116421,-79.544758,-22,-130,w435743352,2022-09-16
+aig,aig465,Escuela La Cabima,Alcalde Díaz,education,9.114173,-79.537732,-16,-128,w834445663 w834720576,2022-09-16
+aig,aig466,Escuela María Henríquez,Alcalde Díaz,education,9.11084,-79.528597,-8,-125,w834706942,2022-09-16
+aig,aig467,Escuela Nicole Garay,Alcalde Díaz,education,9.126063,-79.571626,-46,-139,w834711991,2022-09-16
+aig,aig468,Escuela Unión Panamericana,Alcalde Díaz,education,9.1206,-79.552178,-29,-134,w834704083,2022-09-16
+aig,aig469,Junta Comunal de Alcalde Díaz,Alcalde Díaz,community,9.115834,-79.544415,-22,-130,,2022-09-16
+aig,aig577,Instituto Mons. Francisco Beckman,Las Cumbres,education,9.100084,-79.530969,-10,-116,,2022-09-16

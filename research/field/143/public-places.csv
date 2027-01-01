@@ -1,0 +1,13 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig475,Corregiduria Municipal,Betania,civic,9.004954,-79.522351,-3,-31,n3093958298,2022-09-16
+aig,aig476,Escuela El Japón,Betania,education,8.993125,-79.537293,-16,-21,w834361453,2022-09-16
+aig,aig477,Escuela José A. Arango,Betania,education,9.005832,-79.528223,-8,-32,w834359970,2022-09-16
+aig,aig478,Escuela Octavio Méndez Pereira,Betania,education,9.018464,-79.531289,-10,-43,w834354612,2022-09-16
+aig,aig479,Escuela Santa Familia,Betania,education,9.005683,-79.525006,-5,-32,,2022-09-16
+aig,aig480,Instituto América,Betania,education,9.020321,-79.528729,-8,-45,w555005917,2022-09-16
+aig,aig481,IPT de Comercio,Betania,other-public-place,9.01014,-79.519111,0,-36,,2022-09-16
+aig,aig482,Policlinica Alejandro de la Guardia,Betania,health,9.021731,-79.525523,-5,-46,w1283776962,2022-09-16
+aig,aig499,Escuela Artes y Oficios (Melchor Lasso de la Vega),Curundú,education,8.991987,-79.531715,-11,-20,,2022-09-16
+aig,aig1158,Escuela José A. Arango #2,Betania,education,9.005988,-79.528619,-8,-32,w834359970,2022-09-16
+aig,aig1159,Instituto América #2,Betania,education,9.020139,-79.528272,-8,-45,,2022-09-16
+css,css8,Policlínica Especializada Don Alejandro de la Guardia / Policlínica Especializada de Bethania,,health,9.021664,-79.525864,-6,-46,w1283776962,2020-01-08

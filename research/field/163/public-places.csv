@@ -1,0 +1,8 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig682,C.E.B.G. Samaria Sinaí,Belisario Frías,education,9.053827,-79.494689,22,-75,w835125715 n4680859140,2022-09-16
+aig,aig685,Escuela Carlos A. Mendoza,Belisario Frías,education,9.047716,-79.499344,18,-69,w824631881,2022-09-16
+aig,aig688,Escuela Josefina Tapia,Belisario Frías,education,9.047705,-79.499333,18,-69,w824631882,2022-09-16
+aig,aig690,Escuela Republica de Corea,Belisario Frías,education,9.049339,-79.4927,24,-71,w835127716,2022-09-16
+aig,aig692,Escuela República de Yugoslavia,Belisario Frías,education,9.047683,-79.50001,17,-69,,2022-09-16
+aig,aig698,Escuela Primaria Don Bosco en Belisario Porras,Belisario Porras,education,9.056086,-79.503122,14,-77,w835123102 w584030791,2022-09-16
+aig,aig1056,Junta Comunal Belisario Porras,Omar Torrijos,community,9.04927,-79.50034,17,-71,w560350626,2022-09-16

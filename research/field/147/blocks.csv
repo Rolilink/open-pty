@@ -1,0 +1,47 @@
+block,lat,lon,i,j,area_m2,perimeter_roads,assigned_objects,assigned_buildings,possible_roofs,perimeter_m,strip_check,first_task,perimeter_names,reviewed_features
+B039f08b99f98,8.9525464,-79.5347272,-13,15,3974.2,w147097594 w387438771 w45788517 w45788520,30,1,0,244.656,0,review_frontage,Avenida Central / Avenida Pedro A. Sosa / Calle 5a Oeste / Calle 7a Oeste,w147097594 w1571507728
+B0ad4fc0e7837,8.9532865,-79.5374657,-16,14,1064.4,w140631650 w147100765 w82930671,4,0,0,154.682,0,verify_land_use,Avenida B / Calle 11 A,
+B0bfdc8b07dbb,8.9516598,-79.5330774,-12,16,8130.9,w140631644 w140631653 w147109403 w49696342 w49703438,30,17,0,355.499,0,review_frontage,Avenida A / Avenida Central / Calle 2 Oeste / Calle 3a Oeste / Calle Central,
+B0e9b866da381,8.9521445,-79.5381485,-16,15,1775.1,w387436517 w387444164 w388280556 w45788463 w696184766,5,3,0,198.572,0,review_frontage,Avenida A / Calle 11 Este / Calle 11 Oeste,w387444164
+B1415f975bf78,8.9522883,-79.5361066,-15,15,2658.8,w1229705347 w147098939 w380068734 w45788454,21,8,0,214.613,0,review_frontage,Avenida Central / Calle 8va Oeste / Calle 9a Este / Calle José D. de la Obaldía,
+B16e7fec2df17,8.9512237,-79.5350084,-14,16,1984.7,w140631648 w140631649 w147098938 w49696342,13,8,0,190.985,0,review_frontage,Avenida A / Avenida Demetrio H. Brid / Calle 6a Oeste / Calle 7a Oeste,
+B1c9b93c6d511,8.9517301,-79.5342188,-13,16,6443.0,w140590581 w140631647 w147097594 w49696342 w49703438,43,13,0,325.137,0,review_frontage,Avenida A / Avenida Central / Calle 4a Oeste / Calle 5a Oeste,w147097594
+B1d37cd38a647,8.9525363,-79.5341485,-13,15,6765.5,w1194029726 w140590579 w141627730 w147097594 w299168016 w49703438,20,7,0,330.964,0,review_frontage,Avenida B / Avenida Central / Calle 4a Este / Calle 5a Oeste,w147097594
+B20b76452bd9e,8.9526215,-79.5360734,-15,15,2417.2,w1229705347 w147097596 w234196428 w380068735,11,5,0,207.936,0,review_frontage,Avenida Central / Calle 8va Este / Calle 9a Este / Calle Boquete,
+B20bc6c458583,8.952042,-79.5383792,-17,15,1308.6,w147099692 w387436517 w45788463 w696184766,7,5,0,155.992,0,review_frontage,Avenida A / Calle 11 Este / Calle 12 Oeste,
+B25a86f281a3f,8.952297,-79.537174,-16,15,1463.5,w147099689 w179808010 w28878042 w387444163 w82930703,1,1,0,174.961,0,review_frontage,Avenida Central / Calle 10ma Oeste / Calle José D. de la Obaldía / Calle Pedro A. Díaz,
+B2cf05f4d3701,8.9527618,-79.5381905,-17,15,3431.1,w1229705346 w387887161 w42935993 w45788463,14,9,0,282.85,0,review_frontage,Avenida Central / Calle 11 Este / Calle 12 Oeste / Calle B,
+B3793f1f29748,8.951835,-79.535465,-14,16,7564.5,w1229705347 w140631646 w147098939 w387438771 w49696342,40,8,1,352.279,0,check_roofs,Avenida A / Avenida Central / Calle 7a Oeste / Calle 8va Oeste,
+B3c41add86e5b,8.9513498,-79.5361995,-15,16,4201.5,w147098939 w387436515 w387436518 w45788514 w49696342,18,8,0,259.551,0,review_frontage,Avenida A / Avenida Demetrio H. Brid / Calle 8va Oeste / Calle 9a Oeste,
+B3cf847841070,8.9530512,-79.5353477,-14,14,3065.4,w147097593 w299168016 w45788512 w49703439,28,8,0,238.056,0,review_frontage,Avenida B / Calle 7a Oeste / Calle 8 Este / Calle Pedro J Sosa,
+B40330e836053,8.9536548,-79.5362245,-15,14,797.8,w147098890 w1567028278 w176099329 w299168016 w388102693 w45788485,3,0,0,179.187,1,verify_land_use,Avenida B / Avenida Eloy Alfaro / Calle 9a Este,
+B404018241370,8.9516909,-79.5346836,-13,16,2126.3,w140590581 w45788335 w45788517 w49696342,7,1,0,210.036,0,review_frontage,Avenida A / Avenida Central / Calle 5a Oeste / Calle 6a Oeste,
+B442181de2ff8,8.9516342,-79.5382268,-17,16,4061.7,w1229705345 w147099688 w387436517 w45788410,20,8,0,257.318,0,review_frontage,Avenida A / Calle 11 Oeste / Calle 12 Oeste / Calle Victoriano Lorenzo,
+B4a7081ebecde,8.9518193,-79.5336836,-13,16,4101.9,w140631647 w140631653 w49696342 w49703438,37,12,0,271.775,0,review_frontage,Avenida A / Avenida Central / Calle 3a Oeste / Calle 4a Oeste,
+B5243894e3877,8.9537445,-79.5352885,-14,14,6904.7,w140590573 w140590577 w1590457518 w299168016 w45788512,30,13,0,331.604,0,review_frontage,Avenida B / Avenida Eloy Alfaro / Calle 7a Oeste / Calle 8 Este,
+B53928f6e9876,8.9515737,-79.5374209,-16,16,6475.4,w140590582 w147099688 w180594089 w387444165 w45788410,25,11,0,347.757,0,review_frontage,Avenida A / Calle 10ma B Oeste / Calle 11 Oeste / Calle Victoriano Lorenzo,
+B53a0711cb7b2,8.9543013,-79.5376143,-16,13,6926.7,w1264220762 w178312156 w386569935 w45788451 w82106834 w834032654,16,12,0,357.721,0,review_frontage,Avenida B / Avenida Eloy Alfaro / Calle 12 Este / Calle 13 Este,
+B578286b07b68,8.9524752,-79.5376784,-16,15,5551.0,w147099697 w28878042 w388280556 w45788463 w82930703,23,7,1,295.145,0,check_roofs,Avenida Central / Calle 10ma Oeste / Calle 11 Este / Calle 11 Oeste / Calle Pedro A. Díaz,
+B58883f4c2354,8.9525903,-79.5353628,-14,15,4817.6,w1169334587 w1229705347 w147097593 w147097596 w387438771,15,3,0,285.439,0,review_frontage,Avenida Central / Calle 7a Oeste / Calle 8va Este / Calle Pedro J Sosa,w140348509
+B63c8ae9a7aa3,8.9526181,-79.5331242,-12,15,5505.4,w147098891 w223188918 w28878032 w49703438,20,1,0,307.694,0,review_frontage,Avenida B / Avenida Central / Calle 2 Este / Calle 3a Este,
+B6447b1e19d1d,8.9518896,-79.5367699,-15,16,3390.8,w140590582 w147099689 w387436516,88,0,0,231.885,0,verify_land_use,Avenida A / Calle 9a Oeste / Calle José D. de la Obaldía,
+B7ff261e025da,8.9523617,-79.5367379,-15,15,2918.8,w147099689 w28878042 w380068734 w387444163,15,6,0,229.196,0,review_frontage,Avenida Central / Calle 9a Este / Calle José D. de la Obaldía,
+B9315e4ad3d82,8.9530042,-79.5346979,-13,15,2414.8,w1169334587 w1194029726 w140590579 w299168016 w45788520 w49703439,18,4,0,204.114,0,review_frontage,Avenida B / Avenida Pedro A. Sosa / Calle 5a Oeste / Calle 7a Oeste,
+B95944e35d8f2,8.9540064,-79.5373095,-16,14,8716.9,w140631650 w179808022 w386569935 w388102693 w82106834,32,15,0,390.469,0,review_frontage,Avenida B / Avenida Eloy Alfaro / Calle 11 Este / Calle 12 Este,
+B9ca87df1f0b9,8.9533594,-79.5378831,-16,14,5509.0,w147099694 w386569935 w387887161 w618628606 w82106834 w82930671,18,15,0,314.217,0,review_frontage,Avenida B / Avenida Central / Calle 11 A / Calle 12 Este,
+B9e34eed062a5,8.950852,-79.5325173,-12,16,4647.7,w140631643 w45788352 w49696342 w49703445 w82106817,20,10,0,324.652,0,review_frontage,Avenida A / Calle 1ra Oeste / Calle 2da Oeste,
+Ba4e0de2972ba,8.9530562,-79.5365728,-15,14,4730.8,w1256096113 w28878042 w380068735 w82930663,35,9,0,290.93,0,review_frontage,Avenida B / Avenida Central / Calle 10ma Este / Calle 9a Este,
+Bacebc2eaf574,8.9519826,-79.5349356,-14,15,2139.6,w140631646 w45788335 w45788517 w49696342,11,4,0,206.373,0,review_frontage,Avenida A / Avenida Central / Calle 6a Oeste / Calle 7a Oeste,
+Bb419b48ee263,8.9537862,-79.5366544,-15,14,7318.9,w1256096113 w176099329 w179808022 w388102693 w45788485,34,13,0,346.518,0,review_frontage,Avenida B / Avenida Eloy Alfaro / Calle 11 Este / Calle 9a Este,
+Bb7c8fe078d69,8.951461,-79.5325037,-11,16,2417.8,w140631644 w179808016 w49703445,15,10,0,209.167,0,review_frontage,Avenida A / Calle 2 Oeste / Calle Central,w179808016
+Bbcd39a8af49b,8.9535928,-79.5359365,-15,14,4078.8,w147098890 w1567028278 w299168016 w45788489 w45788512,14,6,0,256.085,0,review_frontage,Avenida B / Avenida Eloy Alfaro / Calle 8 Este / Calle 9a Este,
+Bc2d58ab5d1b3,8.9532937,-79.5335286,-12,14,2225.1,w1544802301 w223188918 w45788503 w72630910,19,0,0,189.014,0,verify_land_use,Avenida Antonio J De Sucre / Avenida B / Calle 3ra Este / Calle 4a Este,
+Bc7883816673b,8.9529701,-79.5372579,-16,15,6270.4,w1256096113 w147099694 w147100765 w28878042 w82930663,25,12,0,317.388,0,review_frontage,Avenida B / Avenida Central / Calle 10ma Este / Calle 11 A,
+Bcc138e0ecfe4,8.9531069,-79.5360258,-15,14,3961.1,w147097596 w234196428 w299168016 w380068735 w45788512,25,9,0,252.859,0,review_frontage,Avenida B / Calle 8 Este / Calle 8va Este / Calle 9a Este / Calle Boquete,
+Bd260657c53ed,8.9532973,-79.5382889,-17,14,2656.5,w42935993 w618628606 w82106834 w860374886,12,8,0,235.964,0,review_frontage,Avenida Central / Calle 12 Este / Calle 12 Oeste / Calle B,
+Beb2a79062633,8.951312,-79.5355182,-14,16,5308.9,w140631649 w147098938 w147098939 w49696342,23,11,0,294.027,0,review_frontage,Avenida A / Avenida Demetrio H. Brid / Calle 7a Oeste / Calle 8va Oeste,
+Becde11a4d452,8.9520748,-79.5376104,-16,15,4568.7,w147099689 w147099697 w179808010 w387444164 w387444165,18,1,2,304.943,0,check_roofs,Avenida A / Calle 11 Oeste / Calle José D. de la Obaldía / Calle Pedro A. Díaz,w387444164
+Bf0474f56d60b,8.9541115,-79.5382576,-17,14,8682.5,w386569935 w555281606 w82106834 w834032654,31,13,1,374.056,0,check_roofs,Avenida B / Avenida Central / Calle 12 Este / Calle 13 Este,
+Bf6d887262ce1,8.9526424,-79.5335949,-12,15,4152.0,w141627730 w147098891 w223188918 w49703438,20,12,0,274.677,0,review_frontage,Avenida B / Avenida Central / Calle 3a Este / Calle 4a Este,
+Bfaa69f8536cd,8.9519021,-79.5361464,-15,16,3515.6,w147098939 w387436516 w387436518 w45788454 w49696342,24,9,0,239.053,0,review_frontage,Avenida A / Calle 8va Oeste / Calle 9a Oeste / Calle José D. de la Obaldía,
+Bfed82a2e39f7,8.9544265,-79.5366701,-15,13,1055.5,w1264220762 w147098890 w388102693 w45788451 w616989734,4,0,0,308.63,1,verify_land_use,Avenida Eloy Alfaro / Calle 9a Este,

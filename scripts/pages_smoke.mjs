@@ -40,7 +40,9 @@ try{
     }
     for(const z of zones){
       await page.selectOption('#area',z.slug)
-      assert.deepEqual(await page.locator('.issue').evaluateAll(ns=>ns.map(a=>+a.href.split('/').pop())),z.places.map(p=>p.issue))
+      assert.deepEqual(await page.locator('.issue').evaluateAll(ns=>ns.map(a=>+a.href.split('/').pop())),z.places.flatMap(p=>p.districts))
+      assert.equal(await page.locator('#epic').getAttribute('href'),'https://github.com/Rolilink/open-pty/issues/'+z.epic)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     }
     const shots=mobile?['film']:['film',...zones.filter(z=>z.details.length).map(z=>'tour-'+z.slug)]
     for(const hash of shots){
@@ -58,7 +60,7 @@ try{
       assert.equal(await page.locator('dialog[open]').count(),0)
     }
     await page.locator('[data-id="C1"]').click()
-    console.log(name,'five views and 24 issues,',shots.length,'videos, no preloaded video or 3D')
+    console.log(name,'five views, six epics and 37 corregimientos,',shots.length,'videos, no preloaded video or 3D')
     const siteRequests=files.length
     await page.locator('#enter').click()
     await page.waitForURL('**/map/#sky-balboa')

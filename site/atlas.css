@@ -84,12 +84,14 @@ h1 { color:white; font-size:clamp(3rem,5.6vw,6rem); line-height:1.02; letter-spa
 .lead p { margin:18px 0; font-size:1.08rem; color:var(--muted) }
 h3 { font-size:1.22rem; margin-bottom:10px; letter-spacing:-.025em }
 #tasks { margin:0 0 20px }
-#tasks article { display:grid; align-items:center; border-bottom:1px solid var(--edge); gap:15px; padding:14px 0; grid-template-columns:98px 1fr auto }
+#tasks article { display:grid; align-items:center; border-bottom:1px solid var(--edge); gap:15px; padding:14px 0; grid-template-columns:98px minmax(0,1fr) }
 #tasks p { color:var(--muted); font-size:.93rem; line-height:1.43; margin-top:3px }
 #tasks img { object-fit:cover; width:100%; height:68px; border-radius:6px }
 #tasks .task { color:var(--ink); font-weight:750; text-decoration:none }
 #tasks .task:hover { text-decoration:underline }
-.issue { background:var(--foam); padding:7px 13px; border-radius:6px; text-decoration:none; font-size:.92rem; white-space:nowrap }
+.how { margin:12px 0 6px; color:var(--muted); font-size:.94rem }
+.districts { display:flex; flex-wrap:wrap; gap:6px; margin-top:9px }
+.issue { background:var(--foam); padding:6px 10px; border-radius:6px; text-decoration:none; font-size:.88rem; line-height:1.4 }
 .issue:hover { background:#bce8e5 }
 footer { font-size:.86rem; border-top:1px solid var(--edge); padding:24px 0; color:var(--muted) }
 footer p { margin-bottom:10px; max-width:95ch }
@@ -110,7 +112,7 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
   .zones { padding:15px 9px 9px; gap:7px }
   #neighborhoods { grid-template-columns:1fr; gap:26px; padding:40px 0 }
   .lead { max-width:56ch }
-  #tasks article { grid-template-columns:116px 1fr auto }
+  #tasks article { grid-template-columns:116px minmax(0,1fr) }
 }
 @media(max-width:740px){
   header { gap:10px; min-height:68px }
@@ -136,8 +138,6 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
   .git { background:none; color:var(--ink); padding:0 }
   .contribute, header .git { display:none }
   #tasks article { grid-template-columns:76px 1fr; align-items:start; gap:8px 13px }
-  #tasks .issue { grid-column:2; justify-self:start }
-  #tasks article>a:first-child { grid-row:span 2 }
   #tasks img { height:65px }
   #neighborhoods { padding:32px 0 }
   .lead p { font-size:1rem }
@@ -159,9 +159,4 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
 }
 .zone-label { display:block; font-size:.88rem; color:var(--muted); margin-bottom:6px }
 #area { background:white; border:1px solid #a8bfc5; border-radius:8px; padding:10px 12px; width:100%; color:var(--ink); font:inherit; font-weight:650 }
-#tasks .plain { display:grid; grid-template-columns:1fr auto }
-@media(max-width:740px){
-  .routes a:last-child { grid-column:1/-1 }
-  #tasks .plain { grid-template-columns:minmax(0,1fr) }
-  #tasks .plain .issue { grid-column:1 }
-}
+#tasks .plain { grid-template-columns:minmax(0,1fr) }

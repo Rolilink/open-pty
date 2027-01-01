@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig545,Escuela Nuevo Progreso,Ernesto Córdoba Campos,education,9.093618,-79.496543,20,-110,,2022-09-16
+aig,aig546,Escuela San Juan Pablo II,Ernesto Córdoba Campos,education,9.098241,-79.51486,4,-114,,2022-09-16
+aig,aig547,Escuela Santa Rita,Ernesto Córdoba Campos,education,9.077369,-79.502683,15,-96,w598671572 w762953517,2022-09-16
+aig,aig548,Escuela Villa Milagros,Ernesto Córdoba Campos,education,9.091225,-79.504271,13,-108,,2022-09-16
+aig,aig573,Escuela Republica de Rumania,Las Cumbres,education,9.097456,-79.515202,4,-113,,2022-09-16

@@ -6,9 +6,9 @@ The landing page uses five rendered building views. It requests a film only when
 
 ## Update a neighborhood
 
-Edit [areas.json](../zones/areas.json). Match the package ID and issue to [the plan](../NEIGHBORHOODS.md). Choose an existing camera and a task that one contributor can finish. The public gallery shows locations with a reviewed detailed model. Keep unfinished locations in the issue directory. A zone without selected views has no preview film.
+Edit [areas.json](../zones/areas.json). Match the package ID and corregimientos to [the plan](../NEIGHBORHOODS.md) and the [epic directory](../research/areas.json). Choose an existing camera and a task that one contributor can finish. The public gallery shows locations with a reviewed detailed model. Keep unfinished locations in the issue directory. A zone without selected views has no preview film.
 
-Run `npm run zones` and review the generated Markdown diff. The generator checks the 24 issue numbers and uses [the inspection anchors](../inspections.json) for two local street checks per package. The film transcript follows [film.json](film.json).
+Run `npm run zones` and review the generated Markdown diff. The generator checks all 24 packages and their linked corregimientos and uses [the inspection anchors](../inspections.json) for two local street checks per package. The film transcript follows [film.json](film.json).
 
 ## Render media on a workstation
 

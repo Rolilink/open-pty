@@ -2,18 +2,36 @@
 
 For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
-zone issue in each mapping PR. Keep partial work open for other contributors.
+[barrio or locality issue](research/) in each mapping PR. Claim a block or feature within it. Keep partial work open for other contributors.
+
+## Pick a route and a level of detail
+
+Read [the modeling strategy](STRATEGY.md) and the first check in the relevant
+[area guide](zones/). Start with the Canal when the assignment is open.
+Account for every structure and entrance in priority areas. Model landmarks,
+high-rises, malls and Metro entrances individually everywhere. Group ordinary
+buildings elsewhere only after checking references from several local streets.
+Test the walk from the crossing to the door and the return across the tile edge.
+
+Set a checkpoint and a hard stop from the contributor’s limits. At the
+checkpoint, identify anything that will not fit. Label provisional work
+`quick`, retain source holds and link the remaining IDs, missing details and
+acceptance views in a follow-up issue or draft it if posting is outside scope.
+Keep the locality open. Report usage, tests and unresolved coverage.
 
 ## Contribution register
 
-Every PR that changes mapped assets must update the [contributor register](credits/README.md) in the same PR. Run `npm run credits -- status` and record the public contributor, zone issue, quick or detailed pass and every agent's role, model and open-weight status. Separate modeling from review. Identify the relevant part under `scope`. Use `unknown` when weights are uncertain. The historical Astra assumption applies only to the imported baseline.
+Every PR that changes mapped assets must update the [contributor register](credits/README.md) in the same PR. Run `npm run credits -- status` and record the public contributor, barrio issue, quick or detailed pass and every agent's role, model and open-weight status. Separate modeling from review. Identify the relevant part under `scope`. Use `unknown` when weights are uncertain. The historical Astra assumption applies only to the imported baseline.
 
 Link the exact approved photo versions and credits in the source register. Run `python3 scripts/credit_pictures.py` for new Commons photos, check the previews and commit the metadata only. Run `npm run credits`, then the normal source and test checks. Include the specific map entry and evidence in the PR.
+
+Follow [the licensing guide](LICENSING.md) for the files you touch. Preserve
+specific grants, keep data notices with their layers and exclude material on hold.
 
 ## Scope and budget
 
 Use the contributor's own checkout, credentials and stated budget. Ask for a
-specific zone issue and feature only if neither is clear from the request.
+specific barrio issue and feature only if neither is clear from the request.
 Choose one deliverable and outline the files and checks it needs. Start with
 the smallest reproducible check. Stop at the requested time or usage limit.
 Never request a transfer of tokens, account access or shared login details.

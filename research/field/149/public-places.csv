@@ -1,0 +1,10 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig562,Biblioteca Pública Eusebio A. Morales,Santa Ana,community,8.961011,-79.542435,-20,7,w697843047,2022-09-16
+aig,aig655,Instituto Nacional,Santa Ana,education,8.957764,-79.542835,-21,10,,2022-09-16
+aig,aig657,Mercado San Felipe Nery,Santa Ana,other-public-place,8.957458,-79.538665,-17,11,n14413322453 r11381880,2022-09-16
+aig,aig658,Primaria - Dr. Justo Arosemena,Santa Ana,other-public-place,8.954977,-79.542299,-20,13,w834036374 w388295725,2022-09-16
+aig,aig1052,Centro de Salud Santa Ana,Santa Ana,health,8.953411,-79.541453,-19,14,,2022-09-16
+aig,aig1053,Autoridad Marítima de Panamá,San Felipe,other-public-place,8.958717,-79.536507,-15,9,,2022-09-16
+aig,aig1196,Muelle Multiproposito Cinta Costera II,Calidonia,other-public-place,8.958727,-79.537442,-16,9,w495813259,2022-09-16
+css,css2,Centro Especializado de Toxicología,,health,8.956295,-79.541686,-20,12,w386030121,2020-01-08
+css,css3,Policlínica Especializada Presidente Remón / Policlínica Especializada de Calle 17,,health,8.956546,-79.54153,-19,11,w1327651547 w386021884,2020-01-08

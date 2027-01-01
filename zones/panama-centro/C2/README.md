@@ -4,7 +4,17 @@
 
 El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Punta Pacífica.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#sky-point) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · Issue [#19](https://github.com/Rolilink/open-pty/issues/19)
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Walk from Calle 50 through San Francisco and Paitilla. Check shared podiums, side gaps, service entrances, garage screens and individual balcony depth. Trace the public entrances to Parque Omar.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
+[Open in 3D](https://rolilink.github.io/open-pty/map/#sky-point) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
+
+**Corregimientos** · [Bella Vista #140](https://github.com/Rolilink/open-pty/issues/140) · [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141)
 
 [![Calle 50 and Paitilla in Open PTY](https://rolilink.github.io/open-pty/media/C2.jpg)](https://rolilink.github.io/open-pty/map/#sky-point)
 
@@ -84,13 +94,13 @@ See the [convention centre](https://rolilink.github.io/open-pty/map/#C2-atlapa-s
 
 Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.
 
-Read the discussion on [#19](https://github.com/Rolilink/open-pty/issues/19) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Tower heights, podiums, Parque Omar and waterfront.
 
 ## Inspect the sample
 
-The survey starts at [Obarrio](https://rolilink.github.io/open-pty/map/#C2) (8.98286, -79.5184). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Obarrio](https://rolilink.github.io/open-pty/map/#C2) (8.98286, -79.5184). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -99,7 +109,7 @@ The survey starts at [Obarrio](https://rolilink.github.io/open-pty/map/#C2) (8.9
 
 Sample tiles from [inspections.json](../../../inspections.json) — `-1_-1`, `-1_-2`, `0_-1`, `0_-2`.
 
-In your PR, use `Refs #19`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

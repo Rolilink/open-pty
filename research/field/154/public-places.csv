@@ -1,0 +1,13 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig614,Biblioteca en la junta comunal,Pedregal,community,9.070505,-79.424274,84,-89,,2022-09-16
+aig,aig615,Escuela Ascanio Villalaz,Pedregal,education,9.077202,-79.420497,87,-95,w833648812 w1239488907 w651174279,2022-09-16
+aig,aig616,Escuela Dr. Juan Arturo Martinelli,Pedregal,education,9.110358,-79.454415,57,-125,,2022-09-16
+aig,aig617,Escuela José Pablo Paredes,Pedregal,education,9.100427,-79.424502,84,-116,,2022-09-16
+aig,aig618,Escuela Narciso Garay,Pedregal,education,9.076746,-79.436296,73,-95,w833649151,2022-09-16
+aig,aig619,Escuela Sta. Cruz,Pedregal,education,9.10999,-79.442244,68,-124,,2022-09-16
+aig,aig620,Parque de las Madres Pedregal,Pedregal,park,9.07151,-79.424923,83,-90,w1309071174 w305902758 n7782084843 n5427159590,2022-09-16
+aig,aig621,Primaria - Cirilo J. Martinez,Pedregal,other-public-place,9.07151,-79.424923,83,-90,w833648814,2022-09-16
+aig,aig622,Primaria - Gran Bretaña,Pedregal,other-public-place,9.062509,-79.430304,78,-82,w833649152,2022-09-16
+aig,aig1170,Centro de Salud Pedregal,Pedregal,health,9.070259,-79.424269,84,-89,n7782084843 w305902758 w305898000,2022-09-16
+aig,aig1177,Nueva sede del centro de Educación Pre-Escolar de Montería,Pedregal,education,9.067623,-79.419017,88,-87,w254084149 w853865982,2022-09-16
+css,css15,CAPPS de Pedregal,,health,9.06343,-79.431989,77,-83,,2020-01-08

@@ -1,0 +1,134 @@
+block,lat,lon,i,j,area_m2,perimeter_roads,assigned_objects,assigned_buildings,possible_roofs,perimeter_m,strip_check,first_task,perimeter_names,reviewed_features
+B03485daa92da,8.9702465,-79.5348551,-14,-1,9401.3,w265035144 w589716804 w589716807 w619834153,21,6,0,401.352,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 34 Este / Calle 35,w619834153
+B03e393ef00db,8.9698121,-79.5387519,-17,0,12761.1,w146990454 w223188912 w223218416 w380228815 w619827512,25,6,0,473.381,0,review_frontage,Avenida Central / Avenida Nacional / Calle 31 / Calle José Domingo Espinar / Calle U,
+B03ed80933582,8.9645931,-79.540902,-19,4,7849.5,w223760845 w265035151 w384094536 w41118365 w82106836,20,12,0,362.696,0,review_frontage,Avenida 1A Norte / Avenida Central / Calle N / Calle O,
+B04c7072a6716,8.9651495,-79.5414806,-19,4,5389.6,w265166492 w384094536 w82106836,9,9,0,323.905,0,review_frontage,Avenida 1A Norte / Calle 26 Este / Calle N,w265166492
+B08b0341fbca2,8.9726046,-79.5335052,-12,-3,9469.5,w28878053 w28878128 w28878137 w386989162,7,2,0,402.435,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 38 / Calle 39 Este,
+B0d127a9a8307,8.9663889,-79.535127,-14,3,828.7,w28878254 w380227012 w380231546 w384052614,3,0,0,172.926,1,verify_land_use,Avenida México / Calle 30 Este / Calle 31 Este,
+B0d52821f0ebe,8.9611344,-79.5386151,-17,7,13172.0,w1427235719 w1427235720 w179808011 w265039137 w265039138 w45788375,27,13,0,500.969,0,review_frontage,Avenida Haití / Avenida México / Calle 23 Este / Calle 24 Este,
+B0e20b9906190,8.9669795,-79.5347804,-14,2,816.4,w28878221 w380227012 w380231546 w384052614,1,0,0,172.593,1,verify_land_use,Avenida México / Calle 31 Este / Calle 32 Este,
+B1309a6d73259,8.9706253,-79.5359505,-15,-1,14857.8,w1183745223 w223218418 w28878153 w619834153 w702927500,33,4,1,487.185,0,check_roofs,Avenida Cuba / Avenida Perú / Calle 35 / Calle de la Concordia,w619834153
+B1485ab11cd84,8.9627025,-79.5399481,-18,6,12535.2,w147110408 w265036286 w41118347 w697812342 w824615511,37,13,1,478.321,0,check_roofs,Avenida B / Avenida Justo Arosemena / Calle 23 Este / Calle 24,w265036286
+B17e75d17e48d,8.9642474,-79.5382259,-17,5,8619.4,w265166489 w28878106 w28878300 w28878302,12,3,0,379.957,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 25 Este / Calle 26 Este,
+B186674d53b5e,8.9726444,-79.5322001,-11,-3,8827.7,w28878111 w28878113 w28878137 w386989162,25,10,1,386.949,0,check_roofs,Avenida Justo Arosemena / Calle 39 Este / Calle 40 Este / Calle Republica De Bolivia,
+B1ad9bbe98b83,8.9680771,-79.5331689,-12,1,1772.2,w1422723353 w380227014 w384052614 w384060298,1,0,0,334.627,1,verify_land_use,Avenida Balboa / Avenida Ecuador / Avenida México,
+B1ae45c04c8cb,8.970174,-79.5374459,-16,-1,7120.0,w28878183 w28878196 w619834155 w702927500,22,5,0,349.372,0,review_frontage,Avenida Central / Avenida Perú / Calle 33 Este / Calle Basilica,
+B1ec6345c08d9,8.9640327,-79.5364817,-15,5,729.5,w28878268 w28878300 w380231546 w384052614,7,0,0,167.736,1,verify_land_use,Avenida México / Calle 26 Este / Calle 27 Este,
+B1f10929485c3,8.965506,-79.5363149,-15,3,9327.6,w176584225 w380231546 w384115912 w387003176,10,4,0,395.594,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 28 Este / Calle 29 Este,
+B224d424cbaab,8.9631664,-79.5363191,-15,6,8567.8,w265170931 w28878300 w28878302 w384052614,4,2,0,381.343,0,review_frontage,Avenida Balboa / Avenida México / Calle 25 Este / Calle 26 Este,
+B22ae55f47b26,8.9698822,-79.5363759,-15,0,9376.8,w179816301 w223218418 w619834153 w702927500,29,0,1,400.176,0,check_roofs,Avenida Cuba / Avenida Perú / Calle 34 Este / Calle de la Concordia,w619834153
+B239edbba8820,8.9664267,-79.5418885,-20,3,19285.3,w1595676667 w265166492 w380236755 w382753932,45,15,1,585.187,0,check_roofs,Avenida 1A Norte / Calle 26 Este / Calle Doctor José M. Vázquez,w265166492
+B2513f84a373a,8.9731585,-79.5344937,-13,-3,9326.6,w28878053 w28878129 w28878137 w619834152,31,7,0,398.12,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 38 / Calle 39 Este,
+B25cc6655d78f,8.9720126,-79.5338435,-13,-2,9450.4,w265035144 w28878128 w380227015 w619834153,33,10,0,401.85,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 37 / Calle 38,w619834153
+B28ef21db9739,8.9631683,-79.5381356,-16,6,11657.0,w176584219 w176584224 w28878106 w28878302,25,12,0,466.317,0,review_frontage,Avenida Justo Arosemena / Avenida Nicaragua / Calle 24 Este / Calle 25 Este,
+B29381f91769d,8.973771,-79.5328343,-12,-4,9511.4,w28878053 w28878111 w28878456 w386989162,27,8,0,402.899,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 40 Este / Calle 41,
+B2986c5011ee8,8.9654497,-79.5389362,-17,4,8993.4,w1587007435 w265035152 w380231547 w387003178,18,6,0,393.064,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 26 Este / Calle 27 Este,
+B2fd5f21a2476,8.9658069,-79.535462,-14,3,758.2,w176584225 w28878254 w380231546 w384052614,5,0,0,167.246,1,verify_land_use,Avenida México / Calle 29 Este / Calle 30 Este,
+B2fe3ff914af7,8.9688179,-79.5337161,-13,1,670.4,w265035155 w380227014 w380231546 w384052614,7,0,0,167.132,1,verify_land_use,Avenida Ecuador / Avenida México / Calle 34 Este,
+B318ec4bb4cca,8.9695093,-79.5395828,-18,0,4411.3,w1263088510 w223188912 w28878243,4,2,0,316.426,0,review_frontage,Calle 31 / Calle José Domingo Espinar,
+B32f878547cec,8.9730643,-79.5377967,-16,-3,46594.6,w1423785818 w179816316 w223218417 w265048835 w29426452 w618626188 w619834155,40,7,7,974.861,0,check_roofs,Avenida Central / Avenida Simón Bolívar / Calle Juan Antonio Guisado / Calle V,w179816316
+B340a6f3a9cb6,8.968341,-79.5385461,-17,1,9311.5,w265035152 w28878254 w380227012 w619827512,8,7,0,395.325,0,review_frontage,Avenida Central / Avenida Perú / Calle 30 Este / Calle 31 Este,
+B3552140e437a,8.9708352,-79.5345182,-13,-1,9374.5,w265035144 w386987699 w589716807 w619834153,5,1,0,399.637,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 35 / Calle 36,w619834153
+B3672994014eb,8.9661532,-79.538668,-17,3,9515.0,w1587007435 w265035152 w28878255 w387003178,27,11,0,403.176,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 27 Este / Calle 28 Este,
+B37487d12b317,8.9759886,-79.5354814,-14,-6,80843.9,w148286757 w148286766 w31845222 w37958761 w618626190 w618626191 w619834154 w619834156 w701653895 w860209441,91,27,2,1128.275,0,check_roofs,Avenida 1a Perejil Nte / Avenida Central / Avenida Central España / Avenida Martín Sosa / Calle 2a Perejil / Calle 3,w148286766
+B3afda2c9f3c0,8.9742854,-79.5365347,-15,-4,22030.6,w1427235705 w37958741 w37958761 w37958765,68,29,0,641.669,0,review_frontage,Avenida 1a Perejil Nte / Avenida Central / Calle 1a Perejil / Calle 2a Perejil,
+B3c90a7267f98,8.9603952,-79.5375664,-16,8,6680.4,w1427235721 w176584212 w254291780 w265035163 w265170931,12,6,0,350.487,0,review_frontage,Avenida Balboa / Calle 23 Este / Calle 24 Este / Calle República de Belice,
+B3cdf5c0df1c8,8.9722207,-79.5300802,-9,-2,6255.3,w28878111 w28878447 w561329248 w860209444,16,3,0,317.174,0,review_frontage,Avenida 5a Sur / Avenida Balboa / Calle 40 Este / Calle 41,
+B3eaa596c728b,8.9689685,-79.5369103,-15,0,9245.6,w1587007436 w28878221 w380227013 w619834153,22,9,1,397.388,0,check_roofs,Avenida Cuba / Avenida Perú / Calle 32 Este / Calle 33,w619834153
+B454db85b9915,8.968295,-79.5406831,-19,1,5470.9,w1263088508 w223218410 w223218411 w619827506,7,6,0,306.599,0,review_frontage,Avenida 1A Norte / Calle 31 / Calle R / Calle S,
+B45be633b60de,8.9672974,-79.5339067,-13,2,9999.4,w1422723353 w28878221 w28878225 w384052614,14,3,1,418.713,0,check_roofs,Avenida Balboa / Avenida México / Calle 32 Este / Calle 33,
+B4905b429d905,8.9678585,-79.5349519,-14,1,8680.4,w28878221 w28878225 w380231546 w386987696,29,12,0,383.66,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 32 Este / Calle 33,
+B49a03f0c7290,8.9654573,-79.537623,-16,4,9167.4,w1587007435 w28878268 w384115912 w387003176,6,5,0,395.299,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 27 Este / Calle 28 Este,
+B4bfdad32cce5,8.9694488,-79.5366909,-15,0,5253.9,w179816301 w380227013 w619834153 w702927500,9,2,0,333.603,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 33 / Calle 34 Este,w619834153
+B4d9560ab220c,8.9716436,-79.5366657,-15,-2,19291.0,w28878153 w28878182 w380228813 w619834151 w619834155,37,14,0,543.903,0,review_frontage,Avenida Central / Avenida Perú / Calle 34 Este / Calle 36,
+B4e0eb973f760,8.9646882,-79.5419022,-20,4,6239.4,w176584211 w380236757 w384094536 w701345660,14,5,0,335.213,0,review_frontage,Calle Higinio Duran / Calle M / Calle N,
+B4f25b574d198,8.9649121,-79.5366612,-15,4,9056.9,w28878268 w380231546 w384115912 w387003176,12,6,0,392.087,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 27 Este / Calle 28 Este,
+B527c3ec38558,8.9652457,-79.5406982,-19,4,9495.9,w223760845 w265035151 w265166492 w82106836,19,11,0,393.181,0,review_frontage,Avenida 1A Norte / Avenida Central / Calle 26 Este / Calle O,w265166492
+B52ad177070b6,8.9684354,-79.5346127,-13,1,9078.8,w28878225 w380231546 w384060298 w702928750,39,14,0,390.611,0,review_frontage,Avenida Ecuador / Avenida Justo Arosemena / Avenida México / Calle 33,
+B54ca7b19d6e3,8.9676771,-79.5417428,-20,2,1195.2,w146990454 w1595676667 w382753932 w619827510,0,0,0,227.525,1,survey_perimeter,Avenida Nacional / Calle Doctor José M. Vázquez / Calle Q,
+B58c18f56e83d,8.9651142,-79.5358559,-14,4,735.1,w176584225 w380231546 w384052614 w387003176,6,0,0,172.795,1,verify_land_use,Avenida México / Calle 28 Este / Calle 29 Este,
+B592fa61c7484,8.9739379,-79.5314613,-11,-4,12689.2,w1413152632 w265048833 w28878447 w380227016 w386989162,26,8,1,457.934,0,check_roofs,Avenida Justo Arosemena / Calle 41 / Calle 42 / Calle Republica De Bolivia,
+B5c7a0f89bbae,8.9628904,-79.5371459,-16,6,701.2,w28878302 w384052613 w384052614,6,0,0,164.112,1,verify_land_use,Avenida México / Calle 25 Este,
+B5f8701f49cbb,8.9731914,-79.5331707,-12,-3,9289.4,w28878053 w28878111 w28878137 w386989162,22,7,1,398.638,0,check_roofs,Avenida Cuba / Avenida Justo Arosemena / Calle 39 Este / Calle 40 Este,
+B5f8ea12c3896,8.9713956,-79.5355105,-14,-2,9272.1,w1183745223 w380228814 w619834151 w619834153,9,2,0,398.431,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 35 / Calle 36,w619834153
+B61ffc6a8a8b2,8.9687925,-79.534457,-13,1,1011.8,w380227014 w380231546 w384060298 w702928750,1,0,0,257.171,1,verify_land_use,Avenida Ecuador / Avenida Justo Arosemena / Avenida México,
+B629d6755c40f,8.9668504,-79.542542,-20,2,1183.8,w146990454 w1595676667 w265166492 w382753932,0,0,0,241.179,1,survey_perimeter,Avenida Nacional / Calle 26 Este / Calle Doctor José M. Vázquez,w265166492
+B630dd3f617fb,8.9620148,-79.5373696,-16,7,10920.6,w1427235719 w265039136 w384052610 w563396145,27,8,0,449.526,0,review_frontage,Avenida Haití / Avenida México / Calle 24 Este / Calle 24A Este,
+B65025302101d,8.9722473,-79.5359905,-15,-2,8282.8,w1427235705 w380227015 w380228813 w619834151,20,10,0,374.144,0,review_frontage,Avenida Central / Avenida Perú / Calle 36 / Calle 37,
+B65736123e16b,8.9684669,-79.5331011,-12,1,12057.1,w1422723353 w265035155 w380227014 w384052614,29,11,2,478.788,0,check_roofs,Avenida Balboa / Avenida Ecuador / Avenida México / Calle 34 Este,
+B68f7140d8911,8.9742249,-79.5324553,-11,-4,8074.6,w1413152632 w28878053 w28878456 w386989162 w860209443,23,7,0,379.675,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 41 / Calle 42,
+B69404a9b293e,8.9720568,-79.5325351,-12,-2,9023.9,w28878113 w28878128 w28878137 w386989162,19,8,1,389.55,0,check_roofs,Avenida Justo Arosemena / Calle 38 / Calle 39 Este / Calle Republica De Bolivia,
+B69c673ce06cd,8.9660527,-79.5372763,-16,3,9511.5,w1587007435 w176584225 w384115912 w387003176,17,4,1,401.713,0,check_roofs,Avenida Cuba / Avenida Justo Arosemena / Calle 28 Este / Calle 29 Este,
+B6ee1d9accf78,8.9683792,-79.5372497,-16,1,9372.2,w1587007436 w28878221 w380227012 w619834153,11,1,0,399.503,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 31 Este / Calle 32 Este,w619834153
+B6f25dd3af3ca,8.9690949,-79.534234,-13,0,9013.5,w265035155 w380227014 w380231546 w702928750,22,7,1,390.539,0,check_roofs,Avenida Ecuador / Avenida Justo Arosemena / Avenida México / Calle 34 Este,
+B708bc7d6eb05,8.9634561,-79.5368168,-15,5,728.6,w28878300 w28878302 w380231546 w384052614,6,0,0,167.47,1,verify_land_use,Avenida México / Calle 25 Este / Calle 26 Este,
+B7444487b60a0,8.9671635,-79.5391661,-17,2,8743.9,w1262569399 w176584225 w265035152 w265166490,1,1,0,376.826,0,review_frontage,Avenida Central / Avenida Perú / Calle 28 Este / Calle 29 Este,
+B74583380e087,8.970731,-79.5371186,-16,-1,8708.6,w28878182 w28878183 w619834155 w702927500,18,6,0,379.574,0,review_frontage,Avenida Central / Avenida Perú / Calle 34 Este / Calle Basilica,
+B74b6a06d0a12,8.9719808,-79.5351711,-14,-2,9338.2,w380227015 w380228814 w619834151 w619834153,27,11,0,398.969,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 36 / Calle 37,w619834153
+B7a3fde3b2099,8.964338,-79.5356502,-14,5,8683.1,w265170931 w28878268 w384052614 w387003176,8,2,0,381.657,0,review_frontage,Avenida Balboa / Avenida México / Calle 27 Este / Calle 28 Este,
+B7c3ff35d357d,8.9664461,-79.5381608,-16,3,9227.8,w1587007435 w176584225 w265035152 w28878255,14,7,0,398.298,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 28 Este / Calle 29 Este,
+B7e1e6f94b06b,8.9615515,-79.5370201,-15,7,11079.6,w265035163 w265170931 w384052610 w563396145,8,1,1,472.354,0,check_roofs,Avenida Balboa / Avenida Haití / Calle 24 Este / Calle 24A Este,
+B7edb8a4742d5,8.9649393,-79.5353089,-14,4,8779.6,w176584225 w265170931 w384052614 w387003176,14,1,0,382.684,0,review_frontage,Avenida Balboa / Avenida México / Calle 28 Este / Calle 29 Este,
+B8094e86ddbd4,8.9676588,-79.5408782,-19,2,6261.0,w223218410 w380236755 w41118233 w619827507,4,1,0,325.18,0,review_frontage,Avenida 1A Norte / Calle 31 / Calle Q / Calle R,
+B811f426cbc32,8.9677803,-79.5375878,-16,1,9455.9,w1587007435 w265035152 w28878254 w380227012,34,12,0,400.479,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 30 Este / Calle 31 Este,
+B838c16371d6f,8.9638292,-79.5401458,-18,5,8656.9,w265035151 w265035156 w28878302 w380236759,28,12,0,378.8,0,review_frontage,Avenida Central / Calle 25 Este / Calle M,
+B84f5ad081a8a,8.9720958,-79.531234,-10,-2,9132.0,w28878111 w28878113 w28878137 w561329246,34,12,0,395.788,0,review_frontage,Avenida 5a Sur / Calle 39 Este / Calle 40 Este / Calle Republica De Bolivia,
+B8daa19a8c6b8,8.9642007,-79.5414187,-19,5,7193.2,w380236757 w384094536 w41118365 w701345660 w82586693,16,2,0,356.137,0,review_frontage,Avenida José Vallarino / Calle M / Calle N,
+B8e5fef7880f3,8.9732218,-79.5318657,-11,-3,8849.4,w28878111 w28878113 w28878447 w386989162,8,1,0,387.34,0,review_frontage,Avenida Justo Arosemena / Calle 40 Este / Calle 41 / Calle Republica De Bolivia,
+B8ef437005917,8.9646229,-79.5361407,-15,4,707.2,w28878268 w380231546 w384052614 w387003176,6,0,0,169.388,1,verify_land_use,Avenida México / Calle 27 Este / Calle 28 Este,
+B8efedb015674,8.9667761,-79.5342846,-13,2,9053.3,w1422723353 w28878221 w380227012 w384052614,22,11,0,392.57,0,review_frontage,Avenida Balboa / Avenida México / Calle 31 Este / Calle 32 Este,
+B90caff6a95d8,8.9666328,-79.5369421,-15,2,9228.4,w1587007435 w176584225 w28878254 w384115912,33,11,1,397.499,0,check_roofs,Avenida Cuba / Avenida Justo Arosemena / Calle 29 Este / Calle 30 Este,
+B91f0c6ca4163,8.9657988,-79.5397252,-18,3,5568.3,w265035152 w265166490 w265166491 w387003178,18,5,0,302.257,0,review_frontage,Avenida Central / Avenida Perú / Calle 26 Este / Calle 27 Este,
+B93625e188bdd,8.9688379,-79.5403667,-18,1,2961.6,w223218411 w619827506 w698721718,10,7,0,261.263,0,review_frontage,Avenida 1A Norte / Calle 31 / Calle S,
+B94ed6a4d1490,8.966994,-79.5409477,-19,2,7079.1,w380236755 w382753932 w41118233 w600774949,13,11,0,347.653,0,review_frontage,Avenida 1A Norte / Calle Doctor José M. Vázquez / Calle Q / Calle San Miguel,
+B96082946cf9b,8.9725685,-79.5348335,-14,-3,9317.1,w28878129 w380227015 w619834151 w619834153,27,13,0,398.262,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 37 / Calle 38,w619834153
+B966f521eed5e,8.9732601,-79.530162,-9,-3,30106.5,w1124504382 w146803164 w265048833 w28878447 w380227016 w860209444,72,18,0,718.337,0,review_frontage,Avenida Balboa / Calle 41 / Calle 42 / Calle Republica De Bolivia,
+B9dd10fb3f73d,8.9738687,-79.5351525,-14,-4,21942.2,w1427235705 w31845222 w380227015 w383633280 w618626190 w618626191 w619834151 w619834152 w700009696,85,21,0,758.704,0,review_frontage,Avenida Central / Avenida Central España / Avenida Perú / Calle 37 / Calle 42,
+B9e3d30cade61,8.9677411,-79.5388773,-17,1,8729.5,w176584225 w265035152 w28878254 w619827512,14,5,0,384.217,0,review_frontage,Avenida Central / Avenida Perú / Calle 29 Este / Calle 30 Este,
+B9e4e198acf9d,8.9647983,-79.5390788,-17,4,9519.2,w265035152 w265166489 w28878302 w380231547,19,7,0,450.418,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 25 Este / Calle 26 Este,
+B9fdfc8f8c2a1,8.9741054,-79.5339435,-13,-4,24091.9,w28878053 w28878137 w383633280 w619834152 w700009696 w860209443,71,18,2,658.029,0,check_roofs,Avenida Cuba / Avenida Perú / Calle 39 Este / Calle 42,
+Ba112f2f93cd1,8.960543,-79.5382594,-17,8,12217.0,w146990453 w176584212 w179808011 w265035163,21,2,0,478.798,0,review_frontage,Avenida Haití / Calle 23 Este / Calle 24 Este / Calle República de Belice,
+Ba3227d52b9eb,8.9710119,-79.530722,-10,-1,7150.9,w28878128 w386567272 w561329247 w860209444,17,3,0,340.637,0,review_frontage,Avenida 5a Sur / Avenida Balboa / Calle 38 / Calle 39 Este,
+Ba4f397e101a2,8.9661079,-79.5346401,-13,3,8472.8,w265170931 w28878254 w380227012 w384052614,15,7,0,375.742,0,review_frontage,Avenida Balboa / Avenida México / Calle 30 Este / Calle 31 Este,
+Ba79f60f587a2,8.9625884,-79.5366618,-15,6,9036.4,w265170931 w28878302 w384052614 w563396145,12,1,0,395.83,0,review_frontage,Avenida Balboa / Avenida México / Calle 24A Este / Calle 25 Este,
+Baafa5cd083a3,8.9626076,-79.5378401,-16,6,11900.7,w176584219 w176584224 w265039136 w28878302 w384052613,14,4,1,479.864,0,check_roofs,Avenida México / Avenida Nicaragua / Calle 24 Este / Calle 25 Este,
+Bab75a90e7b64,8.9709416,-79.5383003,-17,-1,21667.4,w223218416 w223218417 w29426452 w619834155,39,7,0,588.629,0,review_frontage,Avenida Central / Avenida Simón Bolívar / Calle U / Calle V,
+Bad6647ecfa8c,8.967225,-79.5366112,-15,2,9366.0,w1587007435 w28878254 w380227012 w386987696,24,11,0,399.504,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 30 Este / Calle 31 Este,
+Bad8eb62e4c1c,8.9726809,-79.530901,-10,-3,9283.2,w28878111 w28878113 w28878447 w561329248,18,6,0,397.421,0,review_frontage,Avenida 5a Sur / Calle 40 Este / Calle 41 / Calle Republica De Bolivia,
+Bafa650f354cb,8.9660978,-79.5359735,-15,3,8695.4,w176584225 w28878254 w380231546 w384115912,2,2,0,384.342,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 29 Este / Calle 30 Este,
+Bb1bdb2901595,8.9689247,-79.5355607,-14,0,9501.3,w380227013 w384060298 w619834153 w702928750,31,6,0,402.442,0,review_frontage,Avenida Cuba / Avenida Ecuador / Avenida Justo Arosemena / Calle 33,w619834153
+Bb4c05a5c9bc7,8.9696432,-79.535202,-14,0,9618.1,w589716804 w619834153 w702928750 w73158878,23,7,0,403.928,0,review_frontage,Avenida Cuba / Avenida Ecuador / Avenida Justo Arosemena / Calle 34 Este,w619834153
+Bb6626d6d9439,8.9637501,-79.5373278,-16,5,8901.5,w28878106 w28878300 w28878302 w380231546,4,1,0,389.515,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 25 Este / Calle 26 Este,
+Bb688e9aab260,8.969216,-79.5352192,-14,0,1037.7,w384060298 w619834153 w702928750 w73158878,1,0,1,266.572,1,check_roofs,Avenida Cuba / Avenida Ecuador / Avenida Justo Arosemena,w619834153
+Bb689b0592037,8.9645287,-79.5398173,-18,4,1198.0,w265035152 w28878302 w600364711,5,1,0,151.124,0,review_frontage,Avenida Perú / Calle 25 Este / Calle Chepo,
+Bb83d83f78d89,8.9672686,-79.5352974,-14,2,9122.1,w28878221 w380227012 w380231546 w386987696,30,10,0,391.862,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 31 Este / Calle 32 Este,
+Bb8df93484f9b,8.9637559,-79.5359814,-15,5,8722.9,w265170931 w28878268 w28878300 w384052614,7,2,0,382.744,0,review_frontage,Avenida Balboa / Avenida México / Calle 26 Este / Calle 27 Este,
+Bbed0135a3cfd,8.9716331,-79.5303884,-10,-2,6770.7,w28878111 w386567272 w561329246 w860209444,6,2,0,330.46,0,review_frontage,Avenida 5a Sur / Avenida Balboa / Calle 39 Este / Calle 40 Este,
+Bc4d45c0af9fa,8.967818,-79.5362558,-15,1,9541.8,w28878221 w380227012 w386987696 w619834153,11,6,0,403.023,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 31 Este / Calle 32 Este,w619834153
+Bc6aaf6a5d595,8.9650919,-79.5423497,-20,4,10741.7,w176584211 w176584214 w265166492 w380236757 w384094536,18,14,0,433.581,0,review_frontage,Calle 26 Este / Calle Higinio Duran / Calle M / Calle N,w265166492
+Bc716c1aceee2,8.9685188,-79.5359906,-15,1,9295.0,w28878221 w380227013 w386987696 w619834153,20,13,0,400.44,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 32 Este / Calle 33,n5208805273 w619834153
+Bcb7897fc8bb4,8.9696081,-79.5377986,-16,0,10349.3,w1587007436 w28878196 w28878221 w619827512 w619834155 w702927500,27,8,0,409.552,0,review_frontage,Avenida Central / Avenida Perú / Calle 32 Este / Calle 33 Este,
+Bd6bbde1276b5,8.9638291,-79.5393117,-17,5,12351.5,w265035156 w265166489 w28878302 w697812342,51,19,0,473.733,0,review_frontage,Avenida Cuba / Calle 24 / Calle 25 Este / Calle M,
+Bdb3e0fce6f14,8.9643323,-79.5370005,-15,5,9023.2,w28878268 w28878300 w380231546 w384115912,7,2,0,391.866,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 26 Este / Calle 27 Este,
+Bdbcb129f0505,8.971515,-79.5315769,-11,-2,9597.5,w28878113 w28878128 w28878137 w561329247,16,9,0,403.796,0,review_frontage,Avenida 5a Sur / Calle 38 / Calle 39 Este / Calle Republica De Bolivia,
+Bdbe784d3fb31,8.9646204,-79.5378204,-16,4,8999.4,w1587007435 w28878268 w28878300 w384115912,11,1,0,392.653,0,review_frontage,Avenida Cuba / Avenida Justo Arosemena / Calle 26 Este / Calle 27 Este,
+Bde548f4e68e7,8.9673254,-79.541579,-19,2,8485.4,w1595676667 w382753932 w41118233 w600774949,19,7,0,378.988,0,review_frontage,Calle Doctor José M. Vázquez / Calle Q / Calle San Miguel,
+Bdee514907fe0,8.9678244,-79.5335255,-12,1,11091.2,w1422723353 w28878225 w384052614 w384060298,26,9,0,446.968,0,review_frontage,Avenida Balboa / Avenida Ecuador / Avenida México / Calle 33,
+Be203e102f785,8.9637539,-79.540915,-19,5,6192.5,w265035151 w380236757 w41118365 w82586693,12,4,0,329.769,0,review_frontage,Avenida Central / Avenida José Vallarino / Calle M / Calle N,
+Be257266120a8,8.9686498,-79.5380576,-16,1,8712.6,w1587007436 w28878221 w380227012 w619827512,12,2,0,384.273,0,review_frontage,Avenida Central / Avenida Perú / Calle 31 Este / Calle 32 Este,
+Be398e69b31ac,8.971419,-79.5341864,-13,-2,9358.2,w265035144 w380227015 w386987699 w619834153,37,12,1,400.083,0,check_roofs,Avenida Cuba / Avenida Justo Arosemena / Calle 36 / Calle 37,w619834153
+Be4c5e484a336,8.9671455,-79.5379102,-16,2,9241.4,w1587007435 w176584225 w265035152 w28878254,21,8,0,397.734,0,review_frontage,Avenida Cuba / Avenida Perú / Calle 29 Este / Calle 30 Este,
+Be65d08c69914,8.9675658,-79.534442,-13,2,759.8,w28878221 w28878225 w380231546 w384052614,4,0,0,168.759,1,verify_land_use,Avenida México / Calle 32 Este / Calle 33,
+Be87c57508193,8.9681518,-79.5341013,-13,1,800.9,w28878225 w380231546 w384052614 w384060298,1,0,0,172.473,1,verify_land_use,Avenida Ecuador / Avenida México / Calle 33,
+Be929218ffd47,8.9655286,-79.5349788,-14,3,8298.3,w176584225 w265170931 w28878254 w384052614,10,3,0,372.805,0,review_frontage,Avenida Balboa / Avenida México / Calle 29 Este / Calle 30 Este,
+Be947a01ad108,8.962859,-79.5405042,-19,6,4683.0,w1550722639 w265035151 w265035156 w265189882 w380236759 w384100594 w41118347 w700730595 w824615511,6,1,0,361.086,0,review_frontage,Avenida B / Avenida Central / Calle 23 Este / Calle 24 / Calle M,
+Bea57478b910f,8.9617657,-79.5389164,-17,7,13313.3,w176584224 w265039137 w265039138 w380227011 w45788375 w633413359,23,3,0,499.043,0,review_frontage,Avenida México / Avenida Nicaragua / Calle 23 Este / Calle 24 Este,w1285239590
+Beac39be39cb6,8.9665016,-79.539439,-18,3,6775.9,w1262569399 w265035152 w265166490 w387003178,11,2,0,333.618,0,review_frontage,Avenida Central / Avenida Perú / Calle 27 Este / Calle 28 Este,
+Bebb71c21a488,8.9649409,-79.5398409,-18,4,9020.4,w265035151 w265035152 w265166491 w28878302 w600364711,27,13,0,386.782,0,review_frontage,Avenida Central / Avenida Perú / Calle 25 Este / Calle 26 Este / Calle Chepo,
+Bed496a78b4ed,8.962346,-79.5392722,-17,6,12325.8,w147110408 w176584224 w380227011 w633413359,26,7,1,486.69,0,check_roofs,Avenida Justo Arosemena / Avenida Nicaragua / Calle 23 Este / Calle 24 Este,
+Bed629542f07e,8.9635529,-79.5385401,-17,5,6423.4,w265166489 w28878106 w28878302,19,5,1,370.116,0,check_roofs,Avenida Cuba / Avenida Justo Arosemena / Calle 25 Este,
+Bf0a4bd2cdeaa,8.9685113,-79.5392635,-17,1,5263.5,w223188912 w380228815 w619827512,16,4,0,377.754,0,review_frontage,Avenida Central / Calle 31 / Calle José Domingo Espinar,
+Bf2d7dd012a1a,8.9681922,-79.5399149,-18,1,20053.9,w1263088510 w223188912 w265166490 w380236755 w41118233 w619827506,46,31,0,636.638,0,review_frontage,Avenida 1A Norte / Avenida Central / Calle 31 / Calle José Domingo Espinar / Calle Q,
+Bf538635124ef,8.9666807,-79.5356419,-14,2,8974.2,w28878254 w380227012 w380231546 w386987696,25,10,0,389.057,0,review_frontage,Avenida Justo Arosemena / Avenida México / Calle 30 Este / Calle 31 Este,
+Bfb4c615b724f,8.9665206,-79.540335,-18,3,17020.0,w265166490 w265166492 w380236755 w41118233,37,16,0,548.575,0,review_frontage,Avenida 1A Norte / Avenida Central / Calle 26 Este / Calle Q,w265166492
+Bfc145020f368,8.9691602,-79.5403273,-18,0,4491.1,w1263088508 w146990454 w223188912 w28878243 w619827507 w619827510 w698721718,0,0,0,791.771,1,survey_perimeter,Avenida Nacional / Calle 31 / Calle José Domingo Espinar / Calle Q,

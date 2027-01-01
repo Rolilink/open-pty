@@ -1,0 +1,660 @@
+park,year,district,description,compare,osm_review,census_review
+PA22-001,2022,157,,missing,,
+PA22-002,2022,157,Parque Calle Gatún,name-only,,
+PA22-003,2022,157,Parque La Cordillera,name-only,,
+PA22-004,2022,157,Punta del Este Av. Transversal Este Parque #7,name-only,,b2-2962
+PA22-005,2022,157,Punta del Este calle 5ta este parque #6,name-only,,b2-2962
+PA22-006,2022,157,Punta del Este calle 8va Este,name-only,,b2-2962
+PA22-007,2022,157,Punta del Este calle 10ma oeste #4,name-only,,b2-2962
+PA22-008,2022,158,Cuadro Sector 3 de la 24 de Diciembre,name-only,,
+PA22-009,2022,157,Punta del Este calle 9na oeste #3,name-only,,b2-2962
+PA22-010,2022,157,Calle La Siesta Principal,equivalent,w585762935,b2-2992 b2-3004
+PA22-011,2022,157,Hacienda Santa Fe #2,equivalent,w1575039396,b2-2989
+PA22-012,2022,157,Hacienda Santa Fe #1,equivalent,w833631360,b2-2989
+PA22-013,2022,157,Santa Lucia #5,equivalent,w1575533880,
+PA22-014,2022,157,Santa Lucia #4,equivalent,w391259374,
+PA22-015,2022,157,Santa Lucia #3,equivalent,w833631364,
+PA22-016,2022,173,Altos de Calzada Larga,name-only,,b2-3135
+PA22-017,2022,173,Cumbres del Este Calle C,name-only,,b2-3140
+PA22-018,2022,157,Santa Lucia #2,equivalent,w391259372,
+PA22-019,2022,173,Ciudad Bolivar,name-only,,b2-3129
+PA22-020,2022,173,Alameda de las Cumbres,name-only,,
+PA22-021,2022,157,Santa Lucia #1,equivalent,w833631363,
+PA22-022,2022,157,Buena Vista #2,equivalent,w1575529195,b2-2983
+PA22-023,2022,157,Buena Vista #1,equivalent,w567234145,b2-2983
+PA22-024,2022,149,Santa Ana edificio #4,name-only,,
+PA22-025,2022,149,Santa Ana edificio #1 y 2,name-only,,
+PA22-026,2022,149,Edificio centenario,name-only,,
+PA22-027,2022,160,Parque Juan Gill de San martín,name-only,,
+PA22-028,2022,160,Parque Loma Bonita,name-only,,p3-east-705
+PA22-029,2022,160,Parque La Mesa arriba de Pedro navarro,name-only,,p3-east-702
+PA22-030,2022,141,Parque matador Carrasquilla,name-only,,
+PA22-031,2022,141,Parque Loma alegre #2 Al final de la calle los girasoles,partial,w1321738150,b2-2350
+PA22-032,2022,141,Parque Loma alegre,equivalent,w1321738150,b2-2350
+PA22-033,2022,150,Parque avenida Cárdenas Papaya #1,name-only,,
+PA22-034,2022,150,Parque avenida Cárdenas Papaya #2,name-only,,
+PA22-035,2022,150,Parque avenida Cárdenas Papaya #3,name-only,,
+PA22-036,2022,150,Parque avenida Cárdenas Papaya #4,name-only,,
+PA22-037,2022,150,Parque calle Alemania Diablo,name-only,,
+PA22-038,2022,150,Parque calle Carr Clayton,name-only,,
+PA22-039,2022,150,Parque calle Guanábana,name-only,,
+PA22-040,2022,150,Parque calle La arboleda Albrook,name-only,,
+PA22-041,2022,150,Parque calle Lassieter Clayton,name-only,,
+PA22-042,2022,150,Parque calle Los Mandos,name-only,,
+PA22-043,2022,150,Parque calle Mabry #2 (el cerro),name-only,,
+PA22-044,2022,150,Parque calle Math llanos de Curundú,name-only,,b2-2688
+PA22-045,2022,150,Parque calle Mc. Manus Clayton,name-only,,
+PA22-046,2022,150,Parque calle Smith,name-only,,
+PA22-047,2022,150,Parque calle Wheeler llanos de Curundú,name-only,,b2-2688
+PA22-048,2022,150,Parque casa Bayano,equivalent,w1354701185,
+PA22-049,2022,150,Parque Clayton Hill Loop,name-only,,
+PA22-050,2022,150,Parque Colibrí,name-only,,
+PA22-051,2022,150,Parque Diogenes de la Rosa,name-only,,
+PA22-052,2022,150,Parque Green Valley calle D,name-only,,b2-2690
+PA22-053,2022,150,Parque Green Valley calle F,name-only,,b2-2690
+PA22-054,2022,150,Parque ñeque llanos de Curundú,name-only,,b2-2688
+PA22-055,2022,150,Parque Papaya #2,name-only,,
+PA22-056,2022,150,Sector la prosperidad,name-only,,
+PA22-057,2022,145,Villa Gabriela Edificio Z-9,name-only,,b2-2450
+PA22-058,2022,145,Villa Gabriela Edificio Z-4,name-only,,b2-2450
+PA22-059,2022,145,Villa Gabriela Z-10,name-only,,b2-2450
+PA22-060,2022,145,Villa Gabriela edificio Z-7,name-only,,b2-2450
+PA22-061,2022,145,Vistorino Lorenzo,name-only,,
+PA22-062,2022,145,Loma Bonita,name-only,,b2-2441
+PA22-063,2022,144,Parque Villa Ninfa,name-only,,
+PA22-064,2022,175,Parque praderas de San Lorenzo,name-only,,b2-3289
+PA22-065,2022,175,Parque recreaciónal 4ta etapa praderas de San Lorenzo,name-only,,b2-3289
+PA22-066,2022,175,Calle San Francisco 4ta etapa praderas de San Lorenzo,name-only,,b2-3289
+PA22-067,2022,175,Calle Valencia praderas de San Lorenzo segunda etapa,name-only,,b2-3289
+PA22-068,2022,154,Las Madres,equivalent,w1309071174,
+PA22-069,2022,154,Parque bello horizonte calle 23,name-only,,
+PA22-070,2022,154,San José,name-only,,
+PA22-071,2022,154,La Marquesa,name-only,,b2-2641
+PA22-072,2022,154,Calle Nogal,name-only,,
+PA22-073,2022,154,Altos de Villa Lobos calle 3era oeste,name-only,,
+PA22-074,2022,154,Av. La Rivera,name-only,,
+PA22-075,2022,154,"Calle 4ta. Sur, Villa Lobos",name-only,,
+PA22-076,2022,154,"Calle 8va., Villa Lobos",name-only,,
+PA22-077,2022,174,Parque el chagres,name-only,,b2-2786
+PA22-078,2022,174,Parque La Palmita,name-only,,
+PA22-079,2022,174,Parque calle San José,name-only,,
+PA22-080,2022,154,"Calle 9na., Villa Lobos",name-only,,
+PA22-081,2022,154,"Calle F, Villa Lobos",name-only,,
+PA22-082,2022,154,Calle D3,name-only,,
+PA22-083,2022,154,Pedregalito,name-only,,
+PA22-084,2022,142,Parque calle 4ta Norte,name-only,,
+PA22-085,2022,142,Parque calle 4ta Norte entre las torres 21 y 17,name-only,,
+PA22-086,2022,142,Parque frente a la Torre 23,name-only,,
+PA22-087,2022,142,Parque frente al parvulario,name-only,,
+PA22-088,2022,142,Parque infantil La rotando edificio #3,name-only,,
+PA22-089,2022,142,Parque infantil Torre #2,name-only,,
+PA22-090,2022,142,Parque Santa Cruz,name-only,,
+PA22-091,2022,142,Parque llano bonito,name-only,,b2-2239
+PA22-092,2022,142,Parque infantil cabo Verde,name-only,,
+PA22-093,2022,142,Parque La Municipal,name-only,,
+PA22-094,2022,142,Parque renovación urbana sector M,name-only,,
+PA22-095,2022,155,La Riviera #6,name-only,,
+PA22-096,2022,155,La Riviera #7,name-only,,
+PA22-097,2022,155,La Riviera #8,name-only,,
+PA22-098,2022,155,Bello Horizonte calle #23,name-only,,b2-3376
+PA22-099,2022,155,Colonia del Prado,name-only,,
+PA22-100,2022,155,Los Robles frente a la iglesia,name-only,,
+PA22-101,2022,155,Calle #15 Las Acacias,name-only,,
+PA22-102,2022,155,Villas Las Acacias,name-only,,b2-3397
+PA22-103,2022,146,Parque y cancha calle 9na Panama Viejo,partial,w551719914,b2-2396
+PA22-104,2022,146,Parque Centro de caminante,name-only,,
+PA22-105,2022,146,Parque calle 1era Panamá viejo,partial,w551719914,b2-2396
+PA22-106,2022,146,Parque calle 2da Panamá Viejo,partial,w551719914,b2-2396
+PA22-107,2022,146,Parque calle 5ta Panamá viejo,partial,w551719914,b2-2396
+PA22-108,2022,172,Parque pradera del rocío calle 8va,name-only,,
+PA22-109,2022,172,Pradera del rocío calle 9na Parque #1,name-only,,
+PA22-110,2022,172,Praderas del rocío calle 9na Parque #2,name-only,,b2-3206
+PA22-111,2022,172,Parque La alambra calle genova,name-only,,
+PA22-112,2022,172,Parque La alambra calle M al final,name-only,,
+PA22-113,2022,172,La alambra parque calle L,name-only,,
+PA22-114,2022,172,Parque Villa campestre #2,name-only,,b2-3234
+PA22-115,2022,172,Parque Los Caobos calle 8va,name-only,,
+PA22-116,2022,172,Parque villas del Rocío,name-only,,b2-3240
+PA22-117,2022,153,Villa María,name-only,,
+PA22-118,2022,171,Parque sector #1 de Villa Grecia,name-only,,b2-2855
+PA22-119,2022,161,Parque Pácora Gardens,name-only,,b2-3316
+PA22-120,2022,161,Parque San Francisco,name-only,,
+PA22-121,2022,156,Calle Bajada del Cielo,name-only,,
+PA22-122,2022,156,Parque Génesis,name-only,,b2-3037
+PA22-123,2022,156,Los Pinos,name-only,,
+PA22-124,2022,156,Alicante #2,name-only,,
+PA22-125,2022,156,Centro Recreativo Los Pinos,name-only,,
+PA22-126,2022,156,Los Nogales #2,name-only,,b2-3047
+PA22-127,2022,156,Villa Daniela,name-only,,b2-3060
+PA22-128,2022,159,Las Colinas campestres Calle 3ra.,name-only,,
+PA22-129,2022,159,Los Portales Calle 3ra.,name-only,,
+PA22-130,2022,159,Altos de Santa Rita calle 40ta.,name-only,,b2-2933
+PA22-131,2022,159,Santa Isabel Calle 6ta.,name-only,,
+PA22-132,2022,159,Los Jardines Calle 5ta. Norte #2,name-only,,b2-2925
+PA22-133,2022,159,Los Jardines Calle 5ta. Norte #1,name-only,,
+PA22-134,2022,159,Los Jardines Calle 5ta. Oeste #5,name-only,,
+PA22-135,2022,159,Los Jardines Calle 5ta. Oeste #4,name-only,,
+PA22-136,2022,159,Los Jardines Calle 5ta. Oeste #3,name-only,,b2-2926
+PA22-137,2022,159,Los Jardines Calle 5ta. Oeste #2,name-only,,b2-2925
+PA22-138,2022,159,Los Jardines Calle 5ta. Oeste #1,name-only,,
+PA22-139,2022,159,Los Jardines Calle 2da. Oeste #2,name-only,,b2-2925
+PA22-140,2022,159,Los Jardines Calle 2da. Oeste #1,name-only,,
+PA22-141,2022,159,Av. Los Jardines,name-only,,
+PA22-142,2022,159,Los Jardines calle 3ra. Oeste,name-only,,
+PA22-143,2022,159,Los Jardines Calle 1ra. norte,name-only,,
+PA22-144,2022,158,24 de diciembre,name-only,,b2-3104
+PA22-145,2022,158,Felipillo,equivalent,w388518516,b2-3071
+PA22-146,2022,158,Nuevo Tocumen - 1,name-only,,
+PA22-147,2022,158,Nuevo Tocumen - 2,name-only,,
+PA22-148,2022,158,Nuevo Tocumen - 3,name-only,,
+PA22-149,2022,158,Nuevo Tocumen - 4,name-only,,
+PA22-150,2022,158,Piquera 2 de Nuevo Tocumen,name-only,,
+PA22-151,2022,158,(Complemento) Piquera 2 de Nuevo Tocumen,name-only,,
+PA22-152,2022,158,Los Cantaros 1,name-only,,
+PA22-153,2022,158,Los Cantaros 3,name-only,,
+PA22-154,2022,158,La Piquera N° 1 de Nuevo Tocumen,name-only,,
+PA22-155,2022,158,Mirador de los Cantaros,name-only,,
+PA22-156,2022,158,Los Cantaros 2,name-only,,
+PA22-157,2022,158,Campo Deportivo Nuevo Tocumen,equivalent,w1292267733,b2-3090
+PA22-158,2022,158,Altos del Angel 2,equivalent,w1577525311,b2-3088
+PA22-159,2022,158,Altos Del Angel 3,equivalent,w1577525312,b2-3088
+PA22-160,2022,158,Altos del Angel 1,equivalent,w1577525313,b2-3088
+PA22-161,2022,158,Altos del Angel 4,name-only,,b2-3088
+PA22-162,2022,158,La Parede,name-only,,
+PA22-163,2022,158,Parque Nuevo Tocumen #1B (La Iglesia),name-only,,
+PA22-164,2022,158,parque los Cantaros #4,name-only,,
+PA22-165,2022,158,Parque Entrada de Cerro Azul,multiple,w1125595254 w1130875762,p3-east-746 b2-3067 p3-east-741 p3-east-755
+PA22-166,2022,158,Monterrico #1,name-only,,
+PA22-167,2022,158,Monterrico #2,name-only,,
+PA22-168,2022,173,Proyecto Palmeras de San Lorenzo Parque 1,name-only,,b2-3158
+PA22-169,2022,173,Proyecto Palmeras de San Lorenzo Parque 2,name-only,,b2-3158
+PA22-170,2022,173,Las Cumbres Sector 16,name-only,,
+PA22-171,2022,173,Proyecto Montserrat (Polígono #1) Finca No.236618 Documento No.639981,name-only,,
+PA22-172,2022,173,Proyecto Montserrat (Polígono #1) Finca No.3008618 Documento No.1727390,name-only,,
+PA22-173,2022,173,Proyecto Las Cumbres del Norte UP2A,name-only,,b2-3165
+PA22-174,2022,173,Proyecto Las Cumbres del Norte UP2B,name-only,,b2-3165
+PA22-175,2022,173,Proyecto Las Cumbres del Norte UP3A,name-only,,b2-3165
+PA22-176,2022,173,Proyecto Las Cumbres del Norte UP3B,name-only,,b2-3165
+PA22-177,2022,173,Proyecto Las Cumbres del Norte UP1A,name-only,,b2-3165
+PA22-178,2022,173,Proyecto Las Cumbres del Norte UP2A,name-only,,b2-3165
+PA22-179,2022,173,Proyecto Las Cumbres del Norte UP5A,name-only,,b2-3165
+PA22-180,2022,173,Proyecto Las Cumbres del Norte UP5B,name-only,,b2-3165
+PA22-181,2022,173,Proyecto Las Cumbres del Norte UP6A,name-only,,b2-3165
+PA22-182,2022,173,Proyecto Las Cumbres del Norte UP6B,name-only,,b2-3165
+PA22-183,2022,173,Proyecto Las Cumbres del Norte UP4A,name-only,,b2-3165
+PA22-184,2022,173,Proyecto Las Cumbres del Norte UP4B,name-only,,b2-3165
+PA22-185,2022,173,Cuadro Deportivo La Cabima Sector 11,name-only,,
+PA22-186,2022,173,Parque Infantil Colina de las Cumbres #1,name-only,,
+PA22-187,2022,173,Parque Colina de las Cumbres #2,name-only,,
+PA22-188,2022,173,Parque Villa Acuario,name-only,,b2-3145
+PA22-189,2022,173,Calle 4ta,name-only,,
+PA22-190,2022,173,La Medalla Milagrosa,name-only,,
+PA22-191,2022,173,Ciudad Bolívar,name-only,,b2-3129
+PA22-192,2022,173,El Chungal (Reemplaza a parque Ciudad Bolivar),name-only,,b2-3159 b2-3129
+PA22-193,2022,173,San Lorenzo Viejo 1,name-only,,
+PA22-194,2022,173,San Lorenzo Viejo 2,name-only,,
+PA22-195,2022,173,San Lorenzo Viejo 3,name-only,,
+PA22-196,2022,173,San Lorenzo Viejo 4,name-only,,
+PA22-197,2022,173,Altos de Calzada Larga,name-only,,b2-3135
+PA22-198,2022,173,Nuevo Amanecer,name-only,,
+PA22-199,2022,173,Parvulario Alcalde Diaz,partial,w834445667,b2-3119
+PA22-200,2022,157,Proyecto Los Nogales (Polígono #1) Finca No.212424 Documento No. 327942,name-only,,
+PA22-201,2022,157,Dos Ríos #2 –Derecha,name-only,,b2-2987
+PA22-202,2022,157,Dos Ríos #1 - Izq.,name-only,,b2-2987
+PA22-203,2022,157,Proyecto la Siesta (PF-1 ),name-only,,
+PA22-204,2022,157,Parque Punta del Este,name-only,,b2-2962
+PA22-205,2022,157,Parvulario de Las Siesta,name-only,,
+PA22-206,2022,157,Parque entre calle 6ta y 7ma,name-only,,
+PA22-207,2022,157,Puertas Del Este 2,name-only,,
+PA22-208,2022,150,9 de Enero- (Ancón),name-only,,
+PA22-209,2022,150,Área verde- Parque L-S/N (Balboa),name-only,,b2-2684
+PA22-210,2022,150,Área verde 1 (L-Av-2)- Balboa,name-only,,b2-2684
+PA22-211,2022,150,Área verde 1 - (Diablo),equivalent,w1591790913,
+PA22-212,2022,150,Área verde 1- (Clayton),equivalent,w225959150,b2-2706
+PA22-213,2022,150,Área verde 2 - (Clayton),equivalent,w225959150,b2-2706
+PA22-214,2022,150,Área verde 2 - (Diablo),equivalent,w1591790913,
+PA22-215,2022,157,Puertas Del Este 1,name-only,,
+PA22-216,2022,157,Torremolinos 4,name-only,,
+PA22-217,2022,150,Bayano,equivalent,w1354701185,
+PA22-218,2022,157,Torremolinos 3,name-only,,
+PA22-219,2022,150,Camarón- (Los Ríos),name-only,,
+PA22-220,2022,150,CAR-007 (Parque Cardenas) - Cardenas,name-only,,b2-2709
+PA22-221,2022,150,CAR-017 (Parque Curtis) – Cardenas,name-only,,b2-2709
+PA22-222,2022,150,Cascada- (Pedro Miguel),multiple,w834274569 w834273895,b2-2698
+PA22-223,2022,150,Chiriquí- (Paraíso),name-only,,b2-2702
+PA22-224,2022,150,Curundú- (Clayton),equivalent,w225959150,b2-2688 b2-2706
+PA22-225,2022,157,Miguel Moreno Sector Sur,name-only,,
+PA22-226,2022,157,Parque entre Calle 2º y calle LL,name-only,,
+PA22-227,2022,157,Torremolinos 2,name-only,,
+PA22-228,2022,157,Torremolinos 1,name-only,,
+PA22-229,2022,157,Ciudad Belén 1,name-only,,b2-2968
+PA22-230,2022,157,La Siesta 3 (por la rotonda 1 a la Izq),name-only,,
+PA22-231,2022,150,Dos Bocas- (Los Ríos),name-only,,
+PA22-232,2022,157,La Siesta 2 (al final a la derecha.),equivalent,w1575529196,
+PA22-233,2022,150,Gavilán (Balboa),name-only,,b2-2684
+PA22-234,2022,150,Gorgona- (Balboa),name-only,,b2-2684
+PA22-235,2022,150,Guna Nega,name-only,,
+PA22-236,2022,150,Guna Nega 2 (Tanque de agua),name-only,,
+PA22-237,2022,150,Hains- (Diablo),equivalent,w1591790913,
+PA22-238,2022,157,La Siesta 1 (por la rotonda 1 a la derecha),equivalent,w1575622224,
+PA22-239,2022,157,Urbanización La Siesta 2 rotonda,name-only,,
+PA22-240,2022,157,Urbanización La Siesta 1 rotonda,name-only,,
+PA22-241,2022,157,Ciudad Belén 4,name-only,,b2-2968
+PA22-242,2022,157,Ciudad Belén 3,name-only,,b2-2968
+PA22-243,2022,157,Ciudad Belén 2,name-only,,b2-2968
+PA22-244,2022,149,Santa Ana,name-only,,
+PA22-245,2022,149,Plaza 5 de Mayo,name-only,,
+PA22-246,2022,149,Edificio Centenario,name-only,,
+PA22-247,2022,149,Pedro Pablo arosemena,name-only,,
+PA22-248,2022,149,Carlos A. Mendoza,name-only,,
+PA22-249,2022,149,Patio Pinel,name-only,,b2-2217
+PA22-250,2022,149,Infantil de Huertas Sandoval,name-only,,
+PA22-251,2022,149,Infantil de Ave. Ancón,name-only,,
+PA22-252,2022,149,Infantil Santa Ana,name-only,,
+PA22-253,2022,147,Mirador de San Felipe,name-only,,
+PA22-254,2022,147,Paseo Esteban Huertas,name-only,,
+PA22-255,2022,147,La Mano de Tigre,name-only,,
+PA22-256,2022,147,"Mirador de la Presidencia ""Plazoleta del Mar""",name-only,,
+PA22-257,2022,147,Plaza Arango,equivalent,w650710800,
+PA22-258,2022,147,Plaza Medio Baluarte,partial,w1572515623,
+PA22-259,2022,147,Plaza Tomas Herrera,name-only,,
+PA22-260,2022,147,Plaza de Francia,name-only,,
+PA22-261,2022,147,Plaza Simón Bolívar,name-only,,
+PA22-262,2022,147,Plaza de la Independencia,equivalent,w1571507728,
+PA22-263,2022,150,Mango- (Balboa),name-only,,b2-2684
+PA22-264,2022,150,Mi Pueblito,name-only,,
+PA22-265,2022,147,Plaza Carlos V,equivalent,w140590576,
+PA22-266,2022,150,Paraíso - (Paraíso),name-only,,b2-2702
+PA22-267,2022,150,Parque Ancón,name-only,,
+PA22-268,2022,150,Parque Magoon- (Diablo),equivalent,w1591790913,
+PA22-269,2022,150,Parque Natural Metropolitano (Áreas de oficina),equivalent,r11719090,
+PA22-270,2022,150,Parque Natural Metropolitano (La Garita),equivalent,r11719090,
+PA22-271,2022,150,Parque S/N 2 - (La Boca),name-only,,
+PA22-272,2022,150,Parque y Cancha del Valle de San Francisco,name-only,,p3-east-597
+PA22-273,2022,150,Parque 1 - La Boca,name-only,,
+PA22-274,2022,150,Parque 2- La Boca,name-only,,
+PA22-275,2022,150,Parque Infantil Mabry- (Clayton),equivalent,w225959150,b2-2706
+PA22-276,2022,150,Parque Olte- (Albrook),name-only,,b2-2677
+PA22-277,2022,150,Parque Parker- (Clayton),equivalent,w225959150,b2-2706
+PA22-278,2022,150,Parque Robinson- (Clayton),equivalent,w225959150,b2-2706
+PA22-279,2022,150,Parque S/N 1- (La Boca),name-only,,
+PA22-280,2022,150,Parque S/N 3 - (La Boca),name-only,,
+PA22-281,2022,150,Parque Shonts - (Diablo),equivalent,w1591790913,
+PA22-282,2022,150,Parque Summit,multiple,w22946547 w568373995,
+PA22-283,2022,150,Parque Tread Well- (Clayton),equivalent,w225959150,b2-2706
+PA22-284,2022,150,Parque Trinidad - (Pedro Miguel),multiple,w1074881303 w834274569 w834273895,b2-2698
+PA22-285,2022,150,PE024-050 (Akee) – Balboa,name-only,,b2-2684
+PA22-286,2022,150,Perico- (Ancón),name-only,,
+PA22-287,2022,150,Plaza Iberoamericana,name-only,,
+PA22-288,2022,150,Poinciana - (Ancón),name-only,,
+PA22-289,2022,150,Porcona- (Paraíso),name-only,,b2-2702
+PA22-290,2022,150,PV BA02-13 (Balboa),name-only,,b2-2684
+PA22-291,2022,147,Plaza 2 de Enero,name-only,,
+PA22-292,2022,150,"S/N 1, Altos de Curundú",name-only,,b2-2687
+PA22-293,2022,150,"S/N 2, Altos de Curundú",name-only,,b2-2687
+PA22-294,2022,150,S/N Tobago- (Pedro Miguel),multiple,w834274569 w834273895,b2-2698
+PA22-295,2022,150,Silvert - (Diablo),equivalent,w1591790913,
+PA22-296,2022,150,Tabernilla- (Balboa),name-only,,b2-2684
+PA22-297,2022,147,Miguel Angel Cardenas,name-only,,
+PA22-298,2022,160,San Miguel,name-only,,p3-east-709
+PA22-299,2022,160,Infantil de la Mesa,name-only,,
+PA22-300,2022,160,La Iglesia De San Sebastián,name-only,,
+PA22-301,2022,141,La Democracia (El Florista),equivalent,w228387917,
+PA22-302,2022,141,Erick Del Valle,name-only,,
+PA22-303,2022,141,Monumento a las Madres,name-only,,
+PA22-304,2022,141,Las Acacias,name-only,,
+PA22-305,2022,141,La Loma,name-only,,
+PA22-306,2022,141,Ignacio Nacho Valdez,name-only,,
+PA22-307,2022,141,Boca la Caja 2,name-only,,b2-2348
+PA22-308,2022,141,Boca la Caja 1,name-only,,b2-2348
+PA22-309,2022,141,Pual Duran,name-only,,
+PA22-310,2022,141,Leonidas Prettel,name-only,,
+PA22-311,2022,141,Rosendo Jurado,name-only,,
+PA22-312,2022,145,Parvulario Municipal Joaquín H. Torrijos,name-only,,
+PA22-313,2022,145,El Progreso 1,name-only,,b2-2426
+PA22-314,2022,140,Andrés Bello,equivalent,w73814953,
+PA22-315,2022,140,Ricardo Galindo,partial,w445523354,
+PA22-316,2022,140,Rodolfo Gerbruger,name-only,,
+PA22-317,2022,140,Parque Héctor Montemayor,name-only,,
+PA22-318,2022,140,Parque La Cresta,name-only,,b2-2311
+PA22-319,2022,140,Parque Urraca,equivalent,w73319743,
+PA22-320,2022,140,Parque Benito Juárez,equivalent,w74098681,
+PA22-321,2022,140,Parque Harry Strunz,equivalent,w478415201,
+PA22-322,2022,145,Avenida San Cristóbal,equivalent,w835116187,b2-2443
+PA22-323,2022,145,La Florida,name-only,,b2-2429
+PA22-324,2022,145,Marcasa,equivalent,w1308608307,b2-2442
+PA22-325,2022,145,San Cristóbal 2,name-only,,
+PA22-326,2022,145,El Progreso 2,name-only,,b2-2427
+PA22-327,2022,145,San Cristóbal,equivalent,w835116187,b2-2443
+PA22-328,2022,145,Sidney Young,name-only,,
+PA22-329,2022,143,Pribanco,equivalent,w1309971763,b2-2257
+PA22-330,2022,143,Santa Eduviges,name-only,,
+PA22-331,2022,143,Libertad,name-only,,
+PA22-332,2022,143,Sara Sotillo,equivalent,w677697958,b2-2291
+PA22-333,2022,143,Villa de la Fuente-1,name-only,,
+PA22-334,2022,143,Villa de la fuente-2,equivalent,w1288562934,
+PA22-335,2022,143,Fe y Alegría,name-only,,
+PA22-336,2022,143,Miraflores,equivalent,w499388809,b2-2277
+PA22-337,2022,143,Milano,name-only,,
+PA22-338,2022,143,Chucunaque,name-only,,
+PA22-339,2022,143,León A. Soto,equivalent,w386093645,
+PA22-340,2022,143,Los Libertadores,equivalent,w1569008879,b2-2276
+PA22-341,2022,143,Las Mercedes,multiple,w1318893605 w550968002,b2-2264
+PA22-342,2022,143,Residencial Coloniales,name-only,,
+PA22-343,2022,143,Altos de Miraflores,equivalent,w1312319132,b2-2273
+PA22-344,2022,143,Los Ángeles,name-only,,b2-2256
+PA22-345,2022,143,Jardines de Iglesia Los Angeles,name-only,,
+PA22-346,2022,143,George Hilbert,partial,r8216215,
+PA22-347,2022,143,Los Guayacanes,name-only,,
+PA22-348,2022,143,Villa Soberanía,name-only,,b2-2265
+PA22-349,2022,143,El Milagro-1,name-only,,
+PA22-350,2022,143,"""La Guayabita"" (El Milagro 2)",equivalent,w600846716,
+PA22-351,2022,143,Mirador el Dorado,equivalent,w550967800,
+PA22-352,2022,143,La Rotonda,name-only,,
+PA22-353,2022,143,La Locería -1 (Juan Rafael Urriola),name-only,,
+PA22-354,2022,143,La Locería -2,name-only,,
+PA22-355,2022,143,Altos de Chase,equivalent,w557065183,b2-2296
+PA22-356,2022,143,Santa María Centenario,name-only,,
+PA22-357,2022,143,Ramón H. Jurado,name-only,,
+PA22-358,2022,143,J.J.Vallarino,name-only,,
+PA22-359,2022,143,Heliodoro Patiño,name-only,,
+PA22-360,2022,143,Guillermo de Roux,name-only,,
+PA22-361,2022,143,Villa de las Fuentes 2B,name-only,,b2-2297
+PA22-362,2022,143,Urb. Colonial Real 1,name-only,,
+PA22-363,2022,143,Urb. Colonial Real 2,name-only,,
+PA22-364,2022,145,El Porvenir,name-only,,b2-2425
+PA22-365,2022,143,Extensión del Parque de Miraflores (parte de atrás),name-only,,
+PA22-366,2022,145,Villa Lorena # 3,name-only,,b2-2451
+PA22-367,2022,145,Villa Rica,equivalent,w1351594298,b2-2453
+PA22-368,2022,145,Villa Lorena # 2,name-only,,b2-2451
+PA22-369,2022,145,Villa Lorena # 1,name-only,,b2-2451
+PA22-370,2022,145,Villa Gabriela,name-only,,b2-2450
+PA22-371,2022,145,Los Yoses,name-only,,
+PA22-372,2022,145,8 de Noviembre,name-only,,
+PA22-373,2022,143,Parvulario Municipal de Bethania Minerva Marin,name-only,,
+PA22-374,2022,144,Hampton Court,name-only,,b2-2334
+PA22-375,2022,175,El Guarumal,name-only,,b2-3275
+PA22-376,2022,175,Calzada Larga,name-only,,p3-east-797
+PA22-377,2022,175,Caimitillo Centro,name-only,,b2-3273
+PA22-378,2022,175,Infantil Los Pinos,name-only,,
+PA22-379,2022,175,Nuevo México (Guarumalito),name-only,,
+PA22-380,2022,144,San Fernando (La Cholita),name-only,,b2-2335
+PA22-381,2022,144,Los Sauces # 1,equivalent,w1441734162,
+PA22-382,2022,175,Parque Infantil Nuevo Caimitillo #1,name-only,,
+PA22-383,2022,175,Parque Infantil Nuevo Caimitillo #2,name-only,,
+PA22-384,2022,175,Proyecto Praderas de San Lorenzo (Área verde # 5) Finca No.278067 Documento No. 1266525,name-only,,b2-3289
+PA22-385,2022,175,Proyecto Praderas de San Lorenzo (Área verde # 4) Finca No.278065 Documento No. 1266525,name-only,,b2-3289
+PA22-386,2022,175,Proyecto Praderas de San Lorenzo (Área verde #3) Finca No.278063 Documento No.1266525,name-only,,b2-3289
+PA22-387,2022,175,Proyecto Praderas de San Lorenzo (Área verde #2) Finca No.278062 Documento No. 1266525,name-only,,b2-3289
+PA22-388,2022,175,Proyecto Praderas de San Lorenzo (Área verde #1) Finca No. 278061 Documento No. 1266525,name-only,,b2-3289
+PA22-389,2022,175,Proyecto Praderas de San Lorenzo (Parque P-6B) Finca No. 278060 Documento No. 1266525,name-only,,b2-3289
+PA22-390,2022,175,Proyecto Praderas de San Lorenzo (Parque P-5) Finca No. 278056 Documento No. 1266525,name-only,,b2-3289
+PA22-391,2022,175,Proyecto Praderas de San Lorenzo (Parque P-4) Finca No. 278054 Documento No. 1266525,name-only,,b2-3289
+PA22-392,2022,144,Laurentino Conte,name-only,,
+PA22-393,2022,144,Parvulario Municipal de Pueblo Nuevo,name-only,,
+PA22-394,2022,144,Forestal Hato Pintado,partial,w496262615,b2-2323
+PA22-395,2022,144,Villa Lucena,equivalent,w550962620,b2-2340
+PA22-396,2022,144,Nidia Endara,name-only,,b2-2331
+PA22-397,2022,139,La Arenilla,name-only,,
+PA22-398,2022,139,Cesar Vásquez Girón,name-only,,
+PA22-399,2022,139,Guillermo Andrave,name-only,,
+PA22-400,2022,139,Ascanio Arosemena (Modificar),name-only,,
+PA22-401,2022,139,La Cuchilla (la virgencita),name-only,,
+PA22-402,2022,139,Mahatma Gandhi,name-only,,
+PA22-403,2022,139,Belisario Porras,equivalent,w304803492,
+PA22-404,2022,139,Remón Canteras,name-only,,
+PA22-405,2022,139,San Miguel 1,name-only,,
+PA22-406,2022,139,San Miguel 2,name-only,,
+PA22-407,2022,144,Luis Branca,equivalent,w553371598,
+PA22-408,2022,144,Annapolis,name-only,,
+PA22-409,2022,144,Altos de Miramar,equivalent,w386258059,
+PA22-410,2022,144,Villa Bonanza 2,name-only,,b2-2339
+PA22-411,2022,144,Villa Bonanza 1,name-only,,b2-2339
+PA22-412,2022,154,Altos de Villa Lobos #10,name-only,,
+PA22-413,2022,174,Chilibre Centro,name-only,,b2-2749
+PA22-414,2022,174,La Unión,name-only,,
+PA22-415,2022,174,Villa Unida,name-only,,b2-2788
+PA22-416,2022,174,Agua Buena,name-only,,b2-2757
+PA22-417,2022,174,San Vicente 2,name-only,,
+PA22-418,2022,148,Amelia Denis de Icaza,equivalent,r10133624,
+PA22-419,2022,148,24 de Diciembre,equivalent,w544172170,
+PA22-420,2022,148,Luis Polanco,name-only,,
+PA22-421,2022,148,Antonio Gordòn,name-only,,
+PA22-422,2022,148,Mirador del Chorrillo,name-only,,
+PA22-423,2022,148,TOMAS A LOPEZ,name-only,,
+PA22-424,2022,154,Parvulario Municipal de Pedregal,name-only,,
+PA22-425,2022,154,Altos de Villa Lobos # 11,name-only,,
+PA22-426,2022,154,Altos de Villa Lobos #9,name-only,,
+PA22-427,2022,154,Villa Graciela,name-only,,b2-2602
+PA22-428,2022,142,Infantil Curundu,equivalent,w1282272067,b2-2236
+PA22-429,2022,142,Gabriel Barrios,name-only,,
+PA22-430,2022,142,Leopoldo Hernández,name-only,,
+PA22-431,2022,142,Las Hortensias,name-only,,
+PA22-432,2022,142,Infantil de Santa cruz,name-only,,
+PA22-433,2022,142,Santa Cruz,name-only,,
+PA22-434,2022,142,Llano Bonito,name-only,,b2-2239
+PA22-435,2022,142,Viejo Veranillo,name-only,,b2-2242
+PA22-436,2022,142,Cabo Verde,name-only,,
+PA22-437,2022,154,Altos de Villa Lobos #8,name-only,,
+PA22-438,2022,154,Altos de Villa Lobos # 7,name-only,,
+PA22-439,2022,154,Altos de Villa Lobos #6,name-only,,
+PA22-440,2022,154,Altos de Villa Lobos #5,name-only,,
+PA22-441,2022,154,Altos de Villa Lobos #4,name-only,,
+PA22-442,2022,154,Altos de Villa Lobos #3,name-only,,
+PA22-443,2022,154,Altos de Villa Lobos #2,name-only,,
+PA22-444,2022,154,Altos de Villa Lobos #1,name-only,,
+PA22-445,2022,154,La Primavera,name-only,,b2-2649 b2-2652
+PA22-446,2022,154,Balmoral,name-only,,b2-2600
+PA22-447,2022,154,La Aldea (Multis de San Juaquin),name-only,,
+PA22-448,2022,154,Villa Grecia (multis de San Juaquin),name-only,,
+PA22-449,2022,155,Colonia Del Prado,name-only,,
+PA22-450,2022,155,Los Caobos 1,name-only,,
+PA22-451,2022,155,Los Caobos 2,name-only,,
+PA22-452,2022,155,Villa de Don Bosco 1,partial,w592150116,b2-3381 b2-3385
+PA22-453,2022,155,Los Robles Sur,name-only,,b2-3437
+PA22-454,2022,155,Los Robles Norte,name-only,,
+PA22-455,2022,155,Parque de Calle Jacaranda,name-only,,
+PA22-456,2022,155,Altos De Plaza Tocumen 1,name-only,,b2-3435
+PA22-457,2022,155,Infantil de las Acacias,name-only,,
+PA22-458,2022,155,Parque entre calle 2da y 3ra,name-only,,
+PA22-459,2022,155,parque entre calle 6ta y 7ma,name-only,,
+PA22-460,2022,155,Parque entre calle 25 y 26,name-only,,
+PA22-461,2022,155,Parque entre calle 42 y 43,name-only,,
+PA22-462,2022,155,Parque entre calle 60 y 61,name-only,,
+PA22-463,2022,155,Villa De Don Bosco 2,partial,w592150116,b2-3381 b2-3382 b2-3385
+PA22-464,2022,155,Villa Catalina,equivalent,w387027915,b2-3388
+PA22-465,2022,155,Brisas de Las Acacias,equivalent,w555008849,
+PA22-466,2022,155,Don Bosco 1,partial,w592150116,b2-3381
+PA22-467,2022,155,Club De Leones Don Bosco,partial,w592150116,b2-3381
+PA22-468,2022,155,Altos De Plaza Tocumen 2,name-only,,b2-3436 b2-3435
+PA22-469,2022,155,Parque entre 4ta y 5ta,name-only,,
+PA22-470,2022,155,Entre calle 27 y 28,name-only,,
+PA22-471,2022,155,Entre calle 30 y 31,name-only,,
+PA22-472,2022,155,Entre calle 44 y 45,name-only,,
+PA22-473,2022,155,Entre calle 46 y 47,name-only,,
+PA22-474,2022,155,Entre calle 50 y 51,name-only,,
+PA22-475,2022,155,Entre calle 52 y 53,name-only,,
+PA22-476,2022,155,Entre calle 56 y 57,name-only,,
+PA22-477,2022,155,Entre calle 58 y 59,name-only,,
+PA22-478,2022,155,Don Bosco,multiple,w592150116 w1490414601 w592150118,b2-3381 b2-3382 b2-3385
+PA22-479,2022,155,Villa de las Acacias,multiple,w592150117 w1529909951 w1529909952,
+PA22-480,2022,155,Virgen de Guadalupe,name-only,,
+PA22-481,2022,155,Circunvalación,name-only,,
+PA22-482,2022,155,Parque Infantil de la Riviera,name-only,,b2-3378
+PA22-483,2022,155,Parque de la Riviera (Cancha de Tenis),name-only,,b2-3378
+PA22-484,2022,155,Parque Infantil Circunvalación la Riviera 1,name-only,,
+PA22-485,2022,155,Parque Infantil Circunvalación la Riviera 2,name-only,,
+PA22-486,2022,155,Parque Infantil Circunvalación la Riviera 3,name-only,,
+PA22-487,2022,155,Parque Infantil Circunvalación la Riviera 4,name-only,,
+PA22-488,2022,155,Parque Infantil Circunvalación la Riviera 5,name-only,,
+PA22-489,2022,155,Parque Villa Andalucia 1,name-only,,
+PA22-490,2022,155,Parque Villa Andalucia 2,name-only,,
+PA22-491,2022,155,Parque Villa andalucia 3,name-only,,
+PA22-492,2022,155,Urbanizacion Terramar,name-only,,
+PA22-493,2022,155,"Parque Don Bosco, ave. 3ra y calle 8va",partial,w592150116,b2-3381
+PA22-494,2022,155,Parque Don Bosco Ave. 1era y 2da,partial,w592150116,b2-3381
+PA22-495,2022,155,Triangulo quinta de las Acacias,name-only,,
+PA22-496,2022,154,Mi Felicidad(Multis de San Joaquin),name-only,,
+PA22-497,2022,155,Parque Quinta de las Acacias 1,name-only,,
+PA22-498,2022,155,Parque Quinta de las Acacias 2,name-only,,
+PA22-499,2022,155,Parque Quinta de las Acacias 3,name-only,,
+PA22-500,2022,155,Parque Estadio la Bombonera,name-only,,
+PA22-501,2022,154,La Paz(Multis de San Joaquin),name-only,,
+PA22-502,2022,154,La Florida,name-only,,b2-2591
+PA22-503,2022,154,La Montería,equivalent,w853865982,b2-2595
+PA22-504,2022,154,La Amistad,name-only,,
+PA22-505,2022,154,Mi lucha(Multis de San Joaquin),name-only,,
+PA22-506,2022,154,La Riviera,name-only,,b2-2592
+PA22-507,2022,155,Urbanizacion Mediterraneo,name-only,,
+PA22-508,2022,172,Parque Palmas Bellas 2,name-only,,b2-3219
+PA22-509,2022,172,Parque Palmas Bellas 3,name-only,,b2-3219
+PA22-510,2022,172,Parque Palmas Bellas 4,name-only,,b2-3219
+PA22-511,2022,172,PLAZA VALENCIA #7 (CALLE SERRANO),name-only,,
+PA22-512,2022,172,Alegria #2,name-only,,
+PA22-513,2022,172,Gonzalillo (Villa Brasilia),name-only,,b2-3181 b2-3189
+PA22-514,2022,172,Villa Campestre,name-only,,b2-3234
+PA22-515,2022,172,Gonzalillo – Sector 8,name-only,,
+PA22-516,2022,172,Louis Martinz,name-only,,b2-3229
+PA22-517,2022,172,Naos,name-only,,
+PA22-518,2022,172,Villa Alpina,name-only,,b2-3232 b2-3233
+PA22-519,2022,172,Quinta etapa de Santa Librada,name-only,,
+PA22-520,2022,172,Mirador De Santa Librada,name-only,,
+PA22-521,2022,172,Alto de Villa Zaita,name-only,,b2-3235 b2-3236
+PA22-522,2022,172,Entrada Palmas Bellas,name-only,,b2-3219
+PA22-523,2022,172,Palmas Bellas,name-only,,b2-3219
+PA22-524,2022,172,Casa Real # 1,name-only,,
+PA22-525,2022,172,Casa Real # 2,name-only,,
+PA22-526,2022,172,Casa Real # 3,name-only,,
+PA22-527,2022,172,Casa Real #4,name-only,,
+PA22-528,2022,172,Posada Roble,name-only,,b2-3230
+PA22-529,2022,172,Jardines de Sevilla # 1,partial,w844108459,b2-3228
+PA22-530,2022,172,Jardines de Sevilla # 2,partial,w844108459,b2-3228
+PA22-531,2022,172,Suntrac,name-only,,
+PA22-532,2022,172,Plaza Valencia # 1,name-only,,
+PA22-533,2022,172,Plaza Valencia # 2,name-only,,
+PA22-534,2022,172,Plaza Valencia #3,name-only,,
+PA22-535,2022,172,Plaza Valencia #4,name-only,,
+PA22-536,2022,172,Plaza Valencia #5,name-only,,
+PA22-537,2022,172,Plaza Valencia #6,name-only,,
+PA22-538,2022,172,Sexta Etapa de Santa Librada,name-only,,
+PA22-539,2022,172,Alambra # 1,name-only,,
+PA22-540,2022,172,Alambra # 2,name-only,,
+PA22-541,2022,172,ALAMBRA #3,name-only,,
+PA22-542,2022,172,Alegría,name-only,,b2-3204
+PA22-543,2022,172,Praderas del Rocio,name-only,,b2-3206
+PA22-544,2022,172,El Rocio,name-only,,
+PA22-545,2022,172,Edgardo Bernaza,name-only,,
+PA22-546,2022,172,Rotonda,name-only,,
+PA22-547,2022,172,El Colmenar,name-only,,b2-3176
+PA22-548,2022,146,Parvulario Municipal Andrés Gesto (Panamá Viejo),multiple,w551719914 w1478721554 w317525706,b2-2396 b2-2395
+PA22-549,2022,146,Plaza Morelos,name-only,,b2-2388
+PA22-550,2022,146,San Gerardo de Mayela,equivalent,w552162088,b2-2408
+PA22-551,2022,146,Romeral 4,name-only,,
+PA22-552,2022,146,Romeral 3,name-only,,
+PA22-553,2022,146,Romeral 2,name-only,,
+PA22-554,2022,146,Romeral 1,name-only,,
+PA22-555,2022,146,La Fontana 3,name-only,,
+PA22-556,2022,153,Greetingman,name-only,,
+PA22-557,2022,146,La Fontana 2,name-only,,
+PA22-558,2022,153,El Nance,name-only,,
+PA22-559,2022,153,Infantil de Concepción,name-only,,b2-2470 b2-2485
+PA22-560,2022,153,Parque de calle 6ta,name-only,,
+PA22-561,2022,153,Chorrillito,name-only,,
+PA22-562,2022,153,Infantil Santa Inés,name-only,,
+PA22-563,2022,153,Los Guayacanes,name-only,,
+PA22-564,2022,153,Altos Del Hipódromo,name-only,,b2-2461
+PA22-565,2022,153,San Pedro N° 2,name-only,,b2-2508
+PA22-566,2022,153,La Toscana,name-only,,b2-2531
+PA22-567,2022,153,San Fernando,name-only,,b2-2506
+PA22-568,2022,153,San Cristóbal,name-only,,b2-2505
+PA22-569,2022,153,Infantil Jardín Olímpico,name-only,,b2-2477
+PA22-570,2022,153,Concepción,name-only,,b2-2470 b2-2485
+PA22-571,2022,153,San Pedro 1,name-only,,b2-2507
+PA22-572,2022,153,Villa Venus Nº 2,name-only,,b2-2545
+PA22-573,2022,153,Residencial Olímpico,name-only,,b2-2477
+PA22-574,2022,153,Los Almendros,multiple,w832955051 w832955052,b2-2484
+PA22-575,2022,153,Heliodoro Patiño,equivalent,w307017291,
+PA22-576,2022,153,Nueva California,name-only,,b2-2526
+PA22-577,2022,153,Jose M. Torrijos,name-only,,
+PA22-578,2022,146,La Fontana 1,name-only,,
+PA22-579,2022,146,El Marañón (Reparto Nuevo Panamá 2),name-only,,b2-2394
+PA22-580,2022,146,Reparto Nuevo Panamá,name-only,,b2-2394
+PA22-581,2022,153,Estadio Los Almendros,name-only,,
+PA22-582,2022,146,Urbanopat,name-only,,b2-2410
+PA22-583,2022,146,Villa Istmeña,name-only,,
+PA22-584,2022,146,Santa Elena,name-only,,
+PA22-585,2022,146,Infantil Morelos,name-only,,b2-2388
+PA22-586,2022,146,Santa Marta,name-only,,
+PA22-587,2022,171,Urb. La Providencia,name-only,,
+PA22-588,2022,171,Chivo Chivo,name-only,,b2-2814
+PA22-589,2022,171,Villa Grecia,name-only,,b2-2855 b2-2805
+PA22-590,2022,171,Las Cumbrecitas,name-only,,b2-2810
+PA22-591,2022,171,Villa Grecia 2,name-only,,b2-2855
+PA22-592,2022,171,Parque Villa Grecia Sector 1,name-only,,b2-2855
+PA22-593,2022,171,Cancha Villa Grecia Sector 5,name-only,,b2-2855
+PA22-594,2022,171,Biblioteca y casa local,name-only,,
+PA22-595,2022,171,Parque y campo de juego Mocambo Arriba,name-only,,p3-east-635
+PA22-596,2022,146,Chanis,equivalent,w1097850817,b2-2391 b2-2405
+PA22-597,2022,171,Parque Las Lajas,name-only,,
+PA22-598,2022,171,Barriada Santa Barbara,name-only,,b2-2841
+PA22-599,2022,146,San Gerardo de Mayela 2,partial,w552162088,b2-2408
+PA22-600,2022,146,Milciades Manzanares,name-only,,
+PA22-601,2022,161,Sector 4,name-only,,
+PA22-602,2022,161,Paso Blanco,name-only,,b2-3339 b2-3336 b2-3346 b2-3347
+PA22-603,2022,161,las Garzas,name-only,,b2-3317 b2-3323
+PA22-604,2022,146,Casa Blanca # 2,name-only,,
+PA22-605,2022,156,Palermo,name-only,,
+PA22-606,2022,156,Toscana,name-only,,
+PA22-607,2022,156,Los Nogales,equivalent,w1234935083,b2-3046
+PA22-608,2022,156,Las Américas,equivalent,w680797866,b2-3042
+PA22-609,2022,156,Genesis,name-only,,b2-3037
+PA22-610,2022,156,Sector 9,name-only,,
+PA22-611,2022,156,Ciudad Jardín las Mañanitas,name-only,,b2-3018
+PA22-612,2022,156,Turín,name-only,,
+PA22-613,2022,156,Parque Real 1,name-only,,
+PA22-614,2022,156,Parque Real 2,name-only,,
+PA22-615,2022,156,Parvulario Municipal de Las Mañanitas,name-only,,
+PA22-616,2022,156,Proyecto Nogales I,name-only,,
+PA22-617,2022,156,Proyecto Nogales II,name-only,,b2-3047
+PA22-618,2022,156,Parque Alicante #1,name-only,,
+PA22-619,2022,146,Casa Blanca # 1,name-only,,
+PA22-620,2022,146,Villa del Rey,equivalent,w385907053,b2-2411
+PA22-621,2022,146,Los Pinos,name-only,,
+PA22-622,2022,159,Escuela Republica De Honduras,name-only,,
+PA22-623,2022,159,Pacora Centro,name-only,,
+PA22-624,2022,159,Los Lotes,name-only,,
+PA22-625,2022,159,Infantil Pacora Centro,name-only,,
+PA22-626,2022,159,Infantil de Utivé,name-only,,
+PA22-627,2022,159,Cabras,name-only,,
+PA22-628,2022,159,Infantil de Tataré,multiple,w487521944 w810630893,
+PA22-629,2022,159,Las Mireyas,name-only,,
+PA22-630,2022,159,Trebol 1ª,name-only,,
+PA22-631,2022,159,Trebol 1b,name-only,,
+PA22-632,2022,159,Trebol 1c,name-only,,
+PA22-633,2022,159,Trebol 2ª,name-only,,
+PA22-634,2022,159,Trebol 2b,name-only,,
+PA22-635,2022,159,San Juan 1,name-only,,
+PA22-636,2022,159,San Juan 2,equivalent,w810630896,
+PA22-637,2022,159,San Juan 3,name-only,,
+PA22-638,2022,159,San Juan 4,name-only,,
+PA22-639,2022,159,Cabras Nuevo,name-only,,
+PA22-640,2022,159,Proyecto Santa Isabel,name-only,,
+PA22-641,2022,159,Proyecto Villas de Santa Rita (PQ-3),name-only,,b2-2934
+PA22-642,2022,159,Proyecto Villas de Santa Rita (PQ-2),name-only,,b2-2934
+PA22-643,2022,159,Proyecto Villas de Santa Rita (PQ-1),name-only,,b2-2934
+PA22-644,2022,159,Polígono Santa Rita UP1-A calle 2,name-only,,
+PA22-645,2022,159,Polígono Santa Rita UP1-B calle 3,name-only,,
+PA22-646,2022,159,Polígono Santa Rita UP2-A calle 1 y 9,name-only,,
+PA22-647,2022,159,Polígono Santa Rita UP2-B calle 1 y 10,name-only,,
+PA22-648,2022,159,Polígono Santa Rita UP3-A,name-only,,
+PA22-649,2022,159,Polígono Santa Rita UP3-B,name-only,,
+PA22-650,2022,159,Proyecto Altos de Santa Rita PQ-1 Finca No.267648 Rollo No.1083354,name-only,,b2-2933
+PA22-651,2022,159,Proyecto Santa Rita (Polígono #1) Finca No. 419102 Documento No. 2354203,name-only,,
+PA22-652,2022,159,Condado Real Rotonda #1,name-only,,b2-2946
+PA22-653,2022,159,Condado Real Rotonda #2,name-only,,b2-2946
+PA22-654,2022,159,Condado Real Rotonda #3,name-only,,b2-2946
+PA22-655,2022,159,Santa Isabel Primera Etapa,name-only,,
+PA22-656,2022,159,Santa Isabel Segunda Etapa,name-only,,
+PA22-657,2022,159,Proyecto Condado Real Polígono Up-1 Finca No.297029 Rollo No.3505,name-only,,b2-2946
+PA22-658,2022,159,Proyecto Condado Real Polígono Up-2 Finca No.297029 Rollo No.3505,name-only,,b2-2946
+PA22-659,2022,159,Proyecto Condado Real Polígono Up-3 Finca No. 297029 Rollo No. 3505,name-only,,b2-2946

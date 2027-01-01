@@ -1,0 +1,12 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig483,C.E.B.G. Presidente Roosevelt,Chilibre,education,9.164287,-79.618498,-87,-172,,2022-09-16
+aig,aig486,Centro de Salud de Chilibre,Chilibre,health,9.174379,-79.610989,-81,-181,w834520956 n7789972747,2022-09-16
+aig,aig488,ESC. EL ÑAJU,Chilibre,education,9.164986,-79.626943,-95,-173,,2022-09-16
+aig,aig489,Escuela Don Bosco Rural,Chilibre,education,9.133365,-79.613538,-83,-145,w1258308631 w388323016,2022-09-16
+aig,aig490,Escuela John F. Kennedy,Chilibre,education,9.121963,-79.60355,-74,-135,w834824114,2022-09-16
+aig,aig491,Escuela Santos Jorge A.,Chilibre,education,9.154997,-79.619812,-88,-164,w834520940,2022-09-16
+aig,aig492,Escuela Tomás Arias,Chilibre,education,9.174296,-79.611647,-81,-181,w620952559,2022-09-16
+aig,aig493,Escuela Villa Unida,Chilibre,education,9.191468,-79.624003,-92,-196,w834824137,2022-09-16
+aig,aig494,I.P.T. Chilibre,Chilibre,other-public-place,9.186953,-79.64523,-111,-192,w624481450,2022-09-16
+aig,aig495,Policía Nacional de Chilibre (María Eugenia),Chilibre,other-public-place,9.151078,-79.619925,-88,-161,w388329613,2022-09-16
+aig,aig1178,Junta Comunal de Chilibre,Chilibre,community,9.172989,-79.610444,-80,-180,n7789972747 w834520956,2022-09-16

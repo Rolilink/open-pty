@@ -88,7 +88,12 @@ const rows=views.map(p=>'<a data-id="'+p.id+'" href="#show-'+p.id+'" aria-curren
 const select=zones.map(z=>'<option value="'+z.slug+'">'+esc(z.name)+'</option>').join('')
 const notices=read('TERRAIN.md').split('## Credits\n')[1].split('[Product licence]')[0].trim()
 assert(notices.includes('WorldDEM-30')&&notices.includes('European Union'))
-const data=JSON.stringify(zones).replaceAll('<','\\u003c')
+const districts=JSON.parse(read('research/areas.json')).corregimientos
+const names=new Map(districts.map(row=>[row.issue,row.name]))
+const catalog=zones.map(z=>({...z,places:z.places.map(p=>({...p,
+  districts:p.districts.map(issue=>({issue,name:names.get(issue)}))
+}))}))
+const data=JSON.stringify(catalog).replaceAll('<','\\u003c')
 put('index.html',read('site/atlas.html').replace('%ZONES%',rows).replace('%OPTIONS%',select)
   .replace('%TERRAIN%',esc(notices)).replace('</body>','<script type="application/json" id="atlas-data">'+data+'</script></body>'))
 put('release.json',JSON.stringify({contributions,scenes:revision.sites.length,areas:zones.length,previews:views.map(v=>v.id),media:hashes},null,2)+'\n')

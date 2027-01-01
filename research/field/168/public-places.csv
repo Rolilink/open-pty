@@ -1,0 +1,14 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig683,Centro de Orientación Infantil Katiuska,Belisario Frías,other-public-place,9.078707,-79.495917,21,-97,,2022-09-16
+aig,aig684,Centro de Salud de Torrijos Carter,Belisario Frías,health,9.080674,-79.491743,24,-98,w835131472 n7795390498,2022-09-16
+aig,aig686,Escuela El Mirador,Belisario Frías,education,9.072678,-79.487745,28,-91,w835131469,2022-09-16
+aig,aig687,Escuela General José de San Martin,Belisario Frías,education,9.065753,-79.501589,16,-85,w835123101,2022-09-16
+aig,aig689,Escuela República de Polonia,Belisario Frías,education,9.073178,-79.482928,32,-92,w825236355,2022-09-16
+aig,aig691,Escuela Republica de Francia,Belisario Frías,education,9.062837,-79.495038,21,-83,,2022-09-16
+aig,aig693,Escuela Rogelio Sinán,Belisario Frías,education,9.079664,-79.487745,28,-98,w825234039,2022-09-16
+aig,aig694,Escuela Santa Marta,Belisario Frías,education,9.079631,-79.495214,21,-98,w825234018,2022-09-16
+aig,aig695,Escuela Torrijos Carter,Belisario Frías,education,9.069516,-79.493281,23,-89,w825216022,2022-09-16
+aig,aig696,IPT San Miguelito,Belisario Frías,other-public-place,9.079127,-79.492754,23,-97,,2022-09-16
+aig,aig1055,Junta Comunal Belisario Frias,Belisario Frías,community,9.073269,-79.489936,26,-92,n7795390494,2022-09-16
+aig,aig1175,Iglesia Nuestra Señora del Rosario,Belisario Frías,community,9.0825,-79.491935,24,-100,w835132823,2022-09-16
+css,css16,CAPPS de Torrijos Carter,,health,9.077475,-79.491826,24,-96,n7795390498,2020-01-08
