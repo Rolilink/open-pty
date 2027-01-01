@@ -34,17 +34,22 @@ export function streetViews(rows=read('models/street_views.json')){
 export function sceneViews(){
   const source=readFileSync('src/main.js','utf8'),held=read('models/held.json')
   const result=new Map()
-  for(const {id,name,x,z,native,generator} of read('models/native.json')){
+  for(const {id,name,x,z,native,generator,inspection} of read('models/native.json')){
     if(native in held||generator in held)continue
-    const street='street-centro-'+id
-    const above=['C1','C2','C3','C4','E1'].map(zone=>zone+'-'+id)
+    if(inspection){
+      assert(Array.isArray(inspection)&&inspection.length===2,id+' needs an overview and a street view')
+      assert(/^[A-Z][1-4]-[a-z0-9-]+$/.test(inspection[0])&&inspection[0].endsWith('-'+id))
+      assert(/^street-[a-z0-9-]+$/.test(inspection[1]))
+    }
+    const street=inspection?.[1]??'street-centro-'+id
+    const above=inspection?[inspection[0]]:['C1','C2','C3','C4','E1'].map(zone=>zone+'-'+id)
       .filter(k=>source.includes("['"+k+"',"))
     if(!above.length)continue
     assert.equal(above.length,1,'Ambiguous native view for '+id)
     const cameras=[above[0],street,street+'-detail']
     // Earlier sites can have a different prefix or an entirely manual tour.
-    if(!cameras.every(k=>source.includes("['"+k+"',")))continue
-    for(const k of cameras)assert.equal(source.split("['"+k+"',").length,2,'Duplicate '+k)
+    if(!inspection&&!cameras.every(k=>source.includes("['"+k+"',")))continue
+    for(const k of cameras)assert.equal(source.split("['"+k+"',").length,2,'Expected one camera for '+k)
     result.set(id,{name,cameras,tile:Math.floor(x/2000)+'_'+Math.floor(z/2000)})
   }
   return result

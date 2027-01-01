@@ -10,6 +10,17 @@ import {nativePads,prepareMetro,stationPads} from '../src/metro.js'
 import {cutTerrain} from '../src/centenario.js'
 import {buildRoad} from '../src/roadway.js'
 
+import {grade as displayGrade} from './display_grade.mjs'
+
+// Bounds in metres. Check every near vertex against the rendered grade,
+// including the ends of the sloping approaches and the buried footings.
+const canalLimits={
+  biomuseo:[-2764,-2683,4155.9,4265.3,-1.88,22.57],
+  amadorlocal:[-2838,-2779,3766,3918,-2.1,11.66],
+  biojardin:[-2887.2,-2571.5,3978,4447.3,-.44,13.94],
+  amadorpaseo:[-2894.2,-2723.6,3567.2,4153.4,-.16,12.04],
+  amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
+}
 const read=f=>JSON.parse(readFileSync(f))
 const grid=read('public/relief/grid.json'),buffer=readFileSync('public/relief/heights.bin').buffer
 const raw=makeTerrain(grid,buffer)
@@ -156,6 +167,13 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
           const dy=v.y-atlapaGround(v.x,v.z)
           assert.ok(m.terrainFollowing&&v.x>=4867&&v.x<=6025&&v.z>=-4522&&v.z<=-4198)
           assert.ok(dy>=-.87&&dy<=15.13,m.id+' '+v.toArray())
+          continue
+        }
+        if(Object.hasOwn(canalLimits,m.id)){
+          const [west,east,north,south,base,top]=canalLimits[m.id]
+          const dy=v.y-displayGrade(v.x,v.z)
+          assert.ok(m.terrainFollowing&&!m.pad&&v.x>=west&&v.x<=east&&v.z>=north&&v.z<=south,m.id+' '+v.toArray())
+          assert.ok(dy>=base&&dy<=top,m.id+' '+v.toArray()+' height above terrain '+dy)
           continue
         }
         if(m.id==='atlapa'){

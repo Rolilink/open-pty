@@ -1,0 +1,51 @@
+{
+  "key": "amador-paseo",
+  "issue": 1238,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Commercial avenue and planted roundabout, walking links to the storefronts, beach access, formal paving and balustrade.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Street surfaces, walks, steps, landings and waterfront edges.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Roundabout, curved beds, shop approaches, waterfront rail, details and surface checks.",
+      "openWeights": "no"
+    },
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Graded the final return under Pencas and checked both edges against the shop."
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/amadorpaseo": {
+      "before": null,
+      "after": "a4b62c6cc6da483fbd29b120ec3761a6ecbb678978e0a0ce735fa35c058f72e2"
+    }
+  }
+}
