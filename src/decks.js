@@ -9,6 +9,10 @@ export function roadDecks(data) {
     return {
       ...row,
       deckRef: {id:row.id,name:row.name,version:row.version,footway:row.highway==='footway'},
+      // The two Américas road halves share a double centre line. The
+      // narrow outer walkways have a much darker finish than city paths.
+      doubleYellow: row.id===863696429 || row.id===147612377,
+      walkTint: row.id===1294803418 || row.id===1294803421 ? 0x746f68 : undefined,
       bridge: true,
       piers: [],
       footway: row.highway === 'footway',

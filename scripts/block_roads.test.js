@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {compileFunction} from 'node:vm'
-import {blockRoads} from './block_roads.mjs'
+import {blockRoads,canalDeckOwner} from './block_roads.mjs'
 import {read} from './credit_inventory.mjs'
 import {engineViews,engineCameras} from './street_views.mjs'
 import {roadDecks} from '../src/decks.js'
@@ -88,11 +88,11 @@ test('Godot clips the Chagres and eastern road profiles without duplicating land
   const north=read('public/north.json'),east=read('public/east.json')
   const avenidas=read('public/avenidas.json'),west=read('public/west.json')
   const {ways:decks}=roadDecks(read('public/decks.json'))
-  const manifest={tiles:[{x:-6,z:-14},{x:-6,z:-13},{x:5,z:-6}]}
+  const manifest={tiles:[{x:-6,z:-14},{x:-6,z:-13},{x:5,z:-6},{x:-3,z:1},{x:-7,z:-4}]}
   const tiles=new Map(manifest.tiles.map(tile=>[tile,[]]))
   const models=[],size=2000
   const activeBlock=compileFunction(body,['x','z'],{
-    contextExtensions:[{manifest,tiles,avenidas,west,north,east,decks,models,size}]
+    contextExtensions:[{manifest,tiles,avenidas,west,north,east,decks,models,size,canalDeckOwner}]
   })
   function roadsAt(x,z){
     const block=activeBlock(x,z)
@@ -106,6 +106,12 @@ test('Godot clips the Chagres and eastern road profiles without duplicating land
   const donBosco=roadsAt(5,-6).filter(w=>w.id===387201931)
   assert.equal(donBosco.length,1)
   assert(donBosco[0].bridge&&donBosco[0].points.every(p=>p[1]===27.6))
+  for(const [x,z,expected] of [[-3,1,4],[-7,-4,2]]) {
+    const spans=roadsAt(x,z).filter(w=>canalDeckOwner(w,size))
+    assert.equal(spans.length,expected)
+    assert.equal(new Set(spans.map(w=>w.id)).size,expected)
+    assert.ok(spans.every(w=>decks.includes(w)))
+  }
   models.push({suppressedRoads:[177689218]})
   assert(!roadsAt(-6,-13).some(w=>w.id===177689218))
 })

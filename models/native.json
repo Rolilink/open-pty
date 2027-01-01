@@ -5343,5 +5343,55 @@
       "https://commons.wikimedia.org/wiki/File:Mule_on_incline_at_Miraflores_Locks.agr.jpg",
       "https://commons.wikimedia.org/wiki/File:Miraflores_visitor_center.agr.jpg"
     ]
+  },
+  {
+    "id": "americasarco",
+    "name": "Puente de las Américas · Arco y accesos",
+    "native": "models/skyline/americasarco.blend",
+    "export": "models/skyline/americasarco.glb",
+    "generator": "models/skyline/americasarco.py",
+    "exportOnlyInSource": [],
+    "lat": 8.94323152594,
+    "lon": -79.56491456528,
+    "x": -4939.12,
+    "z": 2960.62,
+    "groundM": -1.5,
+    "heightM": 118.1,
+    "heightBasis": "Model estimate",
+    "bridge": true,
+    "inspection": [
+      "Z2-americasarco",
+      "street-puentes-americasarco"
+    ],
+    "featureRef": "w745707421",
+    "modelNote": "Independent model of the trusses, main arch, approach spans, hangers, walk screens and 13 support pairs. Road grade, structural depths, deck fittings and foundations estimated. The four road and walk axes are shared with the mapped deck.",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/way/863696429/history/7",
+      "https://www.openstreetmap.org/way/147612377/history/23",
+      "https://www.openstreetmap.org/way/1294803418/history/1",
+      "https://www.openstreetmap.org/way/1294803421/history/1",
+      "https://www.openstreetmap.org/way/745707421/history/8",
+      "https://www.openstreetmap.org/way/673999820/history/3",
+      "https://www.openstreetmap.org/way/1115776193/history/1",
+      "https://www.openstreetmap.org/way/623106687/history/7",
+      "https://www.openstreetmap.org/way/1491022810/history/1",
+      "https://www.openstreetmap.org/way/180437267/history/1",
+      "https://commons.wikimedia.org/wiki/File:Puente_de_las_Am%C3%A9ricas3889.jpg",
+      "https://commons.wikimedia.org/wiki/File:El_Hermano_Sol_y_el_Puente.JPG",
+      "https://www.mapillary.com/app/?pKey=868781425268063",
+      "https://www.mapillary.com/app/?pKey=1885482898564761",
+      "https://www.mapillary.com/app/?pKey=1172957597222479",
+      "https://www.mapillary.com/app/?pKey=1104578664066147",
+      "https://www.mapillary.com/app/?pKey=330172050110494",
+      "https://www.mapillary.com/app/?pKey=319332834381753",
+      "https://www.mapillary.com/app/?pKey=1090363392059796",
+      "https://www.mapillary.com/app/?pKey=988123909650765",
+      "https://www.mapillary.com/app/?pKey=225703528893252",
+      "https://www.mapillary.com/app/?pKey=434749751850332"
+    ]
   }
 ]

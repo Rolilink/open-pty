@@ -8,6 +8,7 @@ import {buildWoodland} from './canopy.js'
 import {districtCover} from './district_cover.js'
 import {cutTerrain,tunnelRoofs,locate,driveHeight} from './centenario.js'
 import {roadDecks} from './decks.js'
+import {canalDeckOwner,canalStructure} from '../scripts/block_roads.mjs'
 import inspections from '../inspections.json'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -1544,6 +1545,23 @@ const fieldViews = [
   ['S3-line','Los Andes · Line 1',1232,-8760,470,-27,22],
   ['E2-pedregal','Pedregal · Line 2',9977,-9939,231,57,19],
   ['C3-line','12 de Octubre · Line 1',288,-5176,415,44,24],
+  ['Z2-americasarco','Américas · arco sobre el Canal',-4939.12,2960.62,964,39,19.5,48],
+  ['Z2-americasmapa','Américas · de orilla a orilla',-4830,2916,1590,23.2,53,40],
+  ['Z2-americastrama','Américas · vigas y celosía',-4939,2960,363,59,17,83],
+  ['Z2-americaspila','Américas · apoyo del vano',-5102,3028,133,-19,22,38],
+  ['Z2-americasluz','Américas · luz central',-4939,2960,530,-149,6,56],
+  ['Z2-americasacceso','Américas · acceso de Balboa',-4340,2705,751,103,21,28],
+  ['street-puentes-americasarco','Américas · en dirección a Balboa',-5091.638,3021.607,89.973,-67.183,-3.523,61.856],
+  ['street-puentes-americasarco-detail','Américas · bajo el arco',-4953.549,2963.954,99.962,-67.339,-3.657,67.301],
+  ['street-puentes-americasregreso','Américas · hacia Arraiján',-4929.268,2957.381,184.64,112.661,-1.779,65.059],
+  ['street-puentes-americasanden','Américas · malla y pasarela',-4803.62,2909.4,49.905,112.721,-1.551,65.201],
+  ['street-puentes-americasoeste','Américas · desde Veracruz',-5372.041,3139.899,244.858,-67.183,-3.248,38.453],
+  ['street-puentes-americaseste','Américas · desde Panamá',-4252.653,2674.891,184.754,112.661,-2.677,31.606],
+  ['street-puentes-americasportal','Américas · pórtico de acero',-4975.296,2976.598,65.067,112.661,-4.765,68.629],
+  ['street-puentes-americasagua','Américas · navegación',-4939,2960,249.206,-157.2,-10.345,4.25],
+  ['street-puentes-americaspie','Américas · al pie de la pila',-5102,3028,90.406,-152.835,-19.112,4.4],
+  ['street-puentes-americasbajo','Américas · desde el agua',-4939,2960,114.605,23.268,-18.229,4.15],
+  ['street-puentes-americaseje','Américas · torres del arco',-4939,2960,420.136,-83.206,-8.211,5],
   ['Z2-east','Américas · East',-4838,2918,1120,112.7,13],
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
   ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
@@ -1737,10 +1755,10 @@ export function activeBlock(x,z) {
   const owner=manifest.tiles.find(t=>t.x===x&&t.z===z)
   const meshes=tiles.get(owner)
   if(!meshes)throw Error('Load the requested block before exporting')
-  // Tile meshes already suppress these ways. Include the Chagres spans
-  // between the north approaches unless a released landmark owns them.
-  const northernDecks=decks.filter(w=>north.ends.some(([id])=>id===w.id))
-  const districtRoads=[...north.ways,...northernDecks,...east.ways]
+  // The base tiles suppress these ways. Export each entire Canal span
+  // with its model, plus the Chagres links between the north approaches.
+  const contextDecks=decks.filter(w=>canalDeckOwner(w,size)||north.ends.some(([id])=>id===w.id))
+  const districtRoads=[...north.ways,...contextDecks,...east.ways]
     .filter(w=>!models.some(m=>m.suppressedRoads?.includes(w.id)))
   return {meshes,roads:[...avenidas.ways,...west.ways,...districtRoads],size}
 }
@@ -1922,7 +1940,8 @@ canvas.addEventListener('pointermove',event=>{
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia)$/.test(id.replace(/-detail$/,''))
 const lockWalk=id=>id.startsWith('street-canal-')
-const localWalk=id=>lockWalk(id)||id.startsWith('street-centro-')||id.startsWith('street-amador-')
+const spanWalk=id=>id.startsWith('street-puentes-')
+const localWalk=id=>spanWalk(id)||lockWalk(id)||id.startsWith('street-centro-')||id.startsWith('street-amador-')
 const atPavement=id=>localWalk(id)||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -1947,7 +1966,7 @@ function inspect(id,immediate=true) {
     // processed land grid continues beneath the clipped sea surface.
     const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
     const onMuseumDeck=id.startsWith('street-amador-') && row[7]!=null
-    const eye=(lockWalk(id)||onMuseumDeck||afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    const eye=(spanWalk(id)||lockWalk(id)||onMuseumDeck||afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -1962,6 +1981,10 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
+  if(spanWalk(id)||/^Z[24]-(americas|centenario)/.test(id)) {
+    $('#coverage').hidden=false
+    $('#coverage').textContent='OpenStreetMap · estimated grades, spans and supports'
+  }
   if(id.startsWith('street-amador-')||/^Z1-(bio|amador)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent=/^(Z1-amadorpatio|street-amador-(galera|estacionar|jardin))/.test(id)
@@ -2019,6 +2042,7 @@ function inspect(id,immediate=true) {
     move(x,z,514,rad(b),rad(9),immediate)
   }
   else if(closeFront) move(x,z,d,rad(b),rad(pitch),immediate,portrait?93:78)
+  else if(portrait && /^Z[24]-(americas|centenario)/.test(id)) move(x,z,d*1.58,rad(b),rad(pitch),immediate,60)
   else if(localWalk(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(balboaStreet(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
@@ -2348,10 +2372,11 @@ canvas.addEventListener('click',e=>{
       m.replaces[0] || m.featureRef || m.name],m.sources,'scene/'+m.id,m.replaces)
   }
   const deck=item?.decks?.find(r=>r.first<=hit.faceIndex && r.end>hit.faceIndex)
+  const span=deck && models.find(m=>m.id===canalStructure(deck.id))
   if(deck)return details(deck.name || 'Mapped footway',[
     'Estimated '+(deck.footway?'footway':'road')+' surface · '+hit.point.y.toFixed(1)+' m ASL',
     'OSM alignment · w'+deck.id+' · estimated width and grade',
-    'Deck only. Piers, towers and cables are omitted.'
+    span?span.modelNote:'Deck only. Piers, towers and cables are omitted.'
   ],['https://www.openstreetmap.org/way/'+deck.id+'/history/'+deck.version])
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner

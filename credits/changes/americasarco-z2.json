@@ -1,0 +1,51 @@
+{
+  "key": "americasarco-z2",
+  "issue": 1580,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Bridge of the Americas • arch, trusses, 13 paired supports, roadway and walk fixtures, and shared deck export. Both shores need separate inspection.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Built the independent steelwork and pier model, its approach lighting, screens and bearing contacts.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Added twin yellow lines, mesh density, dark walks, open trusses, plates, and camera positions.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Checked deck ownership, clearance, support contact, and cell boundaries with automated tests.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/americasarco": {
+      "before": null,
+      "after": "340914ff61ef5d5442b5a6435471fe89e5c3e5cb70b512cc08e041c0346a2a33"
+    }
+  }
+}

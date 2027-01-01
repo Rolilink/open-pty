@@ -1,9 +1,30 @@
-// The browser holds the full special roads. An exported block needs
-// just its own spans, including interpolated height at the cut edge.
+// Anchor each crossing to its structural model's cell. Keep its ways
+// together so shared ends are mitered and lane markings keep their phase.
+const canalDeckAnchors=new Map([
+  ...[863696429,147612377,1294803418,1294803421].map(id=>[id,{origin:[-4939.12,2960.62],site:'americasarco'}]),
+  ...[147612784,147612785].map(id=>[id,{origin:[-12632,-6788],site:'centenariotorres'}])
+])
+
+export function canalStructure(id) {
+  return canalDeckAnchors.get(id)?.site
+}
+
+export function canalDeckOwner(way,size) {
+  const anchor=way.deckRef && canalDeckAnchors.get(way.id)
+  if(anchor)return anchor.origin.map(value=>Math.floor(value/size))
+}
+
+// Keep whole canal decks in the owner cell. Clip other roads to their
+// block, including interpolated height at the cut edge.
 export function blockRoads(ways,x,z,size) {
   const out=[]
   const bounds=[[0,x*size,(x+1)*size],[2,z*size,(z+1)*size]]
   for(const way of ways) {
+    const owner=canalDeckOwner(way,size)
+    if(owner) {
+      if(owner[0]===x && owner[1]===z)out.push(way)
+      continue
+    }
     let run,chainage=0,start,end,length,keepsStart
     function finish(keepsEnd=false) {
       if(!run)return

@@ -404,6 +404,16 @@ Check open arches with a ray through the full building and check blind
 recesses separately. Label modeled water stages and submerged shapes
 as estimates. See [the chamber checks](../../../scripts/miraflores.test.js).
 
+For a bridge, compare the side elevation and both driving directions
+separately. At wheel height count the lines and test the gaps between
+them, then check the screen mesh and the contrast of the walk. Look up
+from the deck and under it for open steel webs, recessed flanges, bearings
+and pier contacts. Include a view down the unobstructed main span. Use
+the same mapped road surface for browser and engine. Assign whole spans
+to a single export tile and test adjoining cells for duplicates. See the
+[deck checks](../../../scripts/canal_decks.test.js) and [clearance
+checks](../../../scripts/americasarco.test.js).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

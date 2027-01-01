@@ -127,7 +127,10 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const bytes=readFileSync(m.export)
     const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
     const names=doc.materials.map(m=>m.name.split(' ').at(-1)).sort()
-    const finishes=m.bridge
+    // The Canal models supply the structural span and lamp lenses.
+    // Its asphalt is in the shared roadway layer, outside the GLB.
+    const spanRadius={americasarco:1050,centenariotorres:770}[m.id]
+    const finishes=m.bridge&&!spanRadius
       ? ['Concrete','Metal','Paint',['chagres','pacora'].includes(m.id)?'Pavement':'Asphalt']
       : m.id==='ecuadoroeste'
         ? ['Concrete','Leaf','Trunk','Turf']
@@ -136,9 +139,15 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const primitives=doc.meshes.flatMap(m=>m.primitives)
     assert.equal(primitives.length,4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
-    assert.equal(levelFor(m,520,true,'near'),'near')
-    assert.equal(levelFor(m,520,true,'mid'),'mid')
-    assert.equal(levelFor(m,560,true,'near'),'mid')
+    const phoneRadius=spanRadius??510
+    assert.equal(levelFor(m,phoneRadius-1,true,'mid'),'near')
+    assert.equal(levelFor(m,phoneRadius+10,true,'near'),'near')
+    assert.equal(levelFor(m,phoneRadius+10,true,'mid'),'mid')
+    assert.equal(levelFor(m,Math.ceil(phoneRadius*1.08),true,'near'),'mid')
+    if(spanRadius) {
+      assert.equal(levelFor(m,560,true,'mid'),'near')
+      assert.equal(levelFor(m,spanRadius+10,false,'near'),'near')
+    }else assert.equal(levelFor(m,560,true,'near'),'mid')
     assert.equal(levelFor(m,2100,false,'mid'),'mid')
     assert.equal(levelFor(m,2250,false,'mid'),'far')
   }

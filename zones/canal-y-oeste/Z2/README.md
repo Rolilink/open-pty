@@ -18,6 +18,12 @@ Trace Puente de las Américas and both approaches. Check the arch, steelwork, su
 
 
 
+## Cross the Bridge of the Americas
+
+Start [above the Canal](https://rolilink.github.io/open-pty/map/#Z2-americasmapa). Follow the [west approach](https://rolilink.github.io/open-pty/map/#street-puentes-americasoeste) under the [steel arch](https://rolilink.github.io/open-pty/map/#street-puentes-americasarco-detail). Look back [towards Arraiján](https://rolilink.github.io/open-pty/map/#street-puentes-americasregreso) to compare the two directions.
+
+From the water, look up at a [pier and its bearings](https://rolilink.github.io/open-pty/map/#street-puentes-americaspie) and the [open span](https://rolilink.github.io/open-pty/map/#street-puentes-americasagua). Deck grades, supports and fixtures are estimates. [Model and evidence](../../../models/skyline/americasarco.md) · [Help check the shores and approaches](https://github.com/Rolilink/open-pty/issues/1580)
+
 ## One task to try
 
 Check a bridge approach or a short section of the road to Panamá Pacífico.
