@@ -1,0 +1,37 @@
+{
+  "key": "miraflores-camaras",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Modeled two lanes, twelve gate pairs, stepped static pools, island tracks and towing locomotives at Miraflores. Water stages are illustrative.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Waterway and gate geometry, low views, deck details and towing fixtures.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/miracanal": {
+      "before": null,
+      "after": "4dac8b07d472151dee8f864ced29a0df7fc029c479435d6e68933db713c7a392"
+    }
+  }
+}

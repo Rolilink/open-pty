@@ -1,0 +1,51 @@
+{
+  "key": "miraflores-paradas",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Connected eight approach roads, two stops, two parking areas, crossing refuges, trees, shade and vehicles to the visitor entrance.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Streets, cut-throughs, shade, tactile surface and road transitions.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Grade and apron joins, road contacts and clearance checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Regression checks for grade, thresholds and headroom in the assembled scene.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/miracalle": {
+      "before": null,
+      "after": "8447639bcdd8a6380e6bef30dee163227102f2d7e20b12e6f1b8313bd44d506a"
+    }
+  }
+}

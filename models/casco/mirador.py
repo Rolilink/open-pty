@@ -1,6 +1,10 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Modified 2027-01-01 for #1578. Rebuilt the northeast entrance at gallery level.
+# Original entrance artwork © Open PTY contributors, CC BY 4.0.
 """Build in Blender from the root with .venv-blender/bin/python -B models/casco/mirador.py."""
 from collections import Counter
-from math import radians
+from math import atan, cos, radians, sin
+from os import environ
 from pathlib import Path
 
 import bpy
@@ -16,7 +20,8 @@ HEIGHT = 32.0
 FINISHES = {
     "Concrete": (.85,0,{"Plinth":"847d6f","Limestone":"d6c2a0","Soffit":"b7ab96",
                          "Paving":"beb29e","Stone":"9e9583"}),
-    "Paint": (.72,0,{"Ivory":"eee4cc","Sand":"c6a276","Flint":"64666a"}),
+    "Paint": (.72,0,{"Ivory":"eee4cc","Sand":"c6a276","Flint":"64666a",
+                      "Porcelain":"f2f5f6","Ochre stone":"ceb498"}),
     "Glass": (.24,.19,{"Blue":"365568","Shade":"243c48","Rail":"709097"}),
     "Metal": (.43,.44,{"Steel":"939c9f","Iron":"464e50","Zinc":"596a71"}),
 }
@@ -39,7 +44,8 @@ def paint(name, rgba, batch):
 
 
 def check_active():
-    if (ROOT / ".cache/PAUSE").exists():
+    shared = environ.get("OPEN_PTY_PAUSE")
+    if (ROOT / ".cache/PAUSE").exists() or (shared and Path(shared).exists()):
         raise RuntimeError("Open PTY paused")
 
 
@@ -54,6 +60,7 @@ def setup():
     scene.unit_settings.scale_length = 1
     scene["origin_lat_lon"] = [8.997135280315572, -79.59106676152072]
     scene["survey"] = "OSM contributors, ODbL 1.0. See mirador.md for sources and estimates."
+    scene["entrance"] = "2027-01-01 • Open PTY contributors • CC BY 4.0 • estimated landing 20.21 m at base 7.86 m"
     scene["datum"] = "Ground at origin. X east, Y north, Z up. 32 m estimated height. Floor spacing and architectural details estimated."
     for batch, (_, _, palette) in FINISHES.items():
         for name, value in palette.items():
@@ -100,6 +107,9 @@ class Part:
     def floor(self, ring, low, high):
         self.solid(*[[local((x, s, y)) for x, s in ring] for y in (low, high)])
 
+    def elevation(self, outline, front, back):
+        self.solid(*[[local((x, s, h)) for x, h in outline] for s in (front, back)])
+
     def box(self, x0, x1, s0, s1, low, high):
         self.floor([(x0,s0), (x1,s0), (x1,s1), (x0,s1)], low, high)
 
@@ -140,6 +150,11 @@ def boxes(group, name, material, *bounds):
 PLAN = [(-3.8,-25.35),(8.26,-25.34),(8.24,-20.63),(19.46,-20.63),
         (19.23,19.35),(-20.98,19.35),(-20.77,-15.39),(-3.8,-15.39)]
 DECKS = (12.35,16.55,20.75,24.95)
+LANDING = DECKS[0]
+APRON = (-3.8, 8.24, -25.2, -18.5)
+DOORS = (-1.65, 4.15)
+DOOR_FACE = -19.56
+ARCH_X = 2.2
 
 
 def podium():
@@ -148,7 +163,10 @@ def podium():
     base.floor(PLAN,0,.48)
     base.finish()
     boxes(g,"Gallery base","Stone",(-20.39,18.95,-14.82,14.17,.4,12.11))
-    boxes(g,"Entry wing","Limestone",(-3.48,18.96,-20.23,-14.51,.39,12.14))
+    # Continuous solid under the future terrace. No doors at the lower datum.
+    boxes(g,"Entry wing","Stone",(-3.58,18.96,-20.23,-14.51,.39,12.12))
+    boxes(g,"Stair head plinth","Stone",(-3.8,8.24,-25.2,-20.23,.48,12.12))
+    boxes(g,"Landing at gallery level","Paving",(*APRON,12.12,LANDING))
     boxes(g,"Canal arcade","Shade",(-19.86,18.26,14.08,14.51,.43,12.17))
     boxes(g,"Structural bents","Soffit",
           *((x-.49,x+.49,15.91,18.31,.39,12.19) for x in range(-19,18,6)))
@@ -164,38 +182,132 @@ def podium():
           *((x-.075,x+.075,14.44,14.63,.5,12.06) for x in range(-19,19,2)))
 
 
+def arch_profile(half_span, spring, rise):
+    """Segmental arc from left jamb to right in the local x/height plane."""
+    radius = (half_span**2 + rise**2) / (2*rise)
+    angle = 2*atan(rise/half_span)
+    return [(ARCH_X + radius*sin(angle*i/6), spring+rise-radius*(1-cos(angle*i/6)))
+            for i in range(-6,7)]
+
+
+def portal(g):
+    # Estimates from Commons 69917228 and 36463935. The thin white hood
+    # projects out from the broad inner reveal. Carry both curves to Far.
+    foot = 16.46
+    def opening(*arc):
+        head = arch_profile(*arc)
+        return [(head[0][0],foot), *head, (head[-1][0],foot)]
+
+    outer = opening(5.08, 25.90, 3.62)
+    throat = opening(4.76, 25.85, 3.35)
+    window = opening(3.55, 25.18, 2.22)
+    wall = Part(g,"Entrance arch spandrel","Ochre stone")
+    wall.elevation([(-3.58,foot), *throat, (15.7,foot), (15.7,HEIGHT),
+                    (-3.58,HEIGHT)], -20.23,-18.6)
+    wall.finish()
+    hood = Part(g,"Projecting white archivolt","Porcelain")
+    hood.elevation(outer + throat[::-1], -21.82,-20.23)
+    hood.finish()
+    reveal = Part(g,"Inner arch and jamb returns","Porcelain")
+    reveal.elevation(throat + window[::-1], -20.23,-19.02)
+    reveal.finish()
+    boxes(g,"Recessed arch glazing","Blue",(-1.47,5.87,-19.12,-18.48,foot,27.52))
+    boxes(g,"White central pier","Porcelain",(1.86,2.54,-20.22,-19.09,foot,29.2))
+    nose = Part(g,"Mid Rounded pier face","Porcelain")
+    nose.floor([(ARCH_X+.34*sin(radians(t)), -20.22-.29*cos(radians(t)))
+                for t in range(-90,91,15)], foot,29.2)
+    nose.finish()
+    bands = (17.49,21.08,24.67)
+    boxes(g,"Stone transoms","Ochre stone",
+          *((-1.39,5.79,-19.49,-19.08,h,h+.51) for h in bands))
+    # Keep the stone exposed below the light horizontal arm of the cross.
+    boxes(g,"Mid White cross rail","Porcelain",(-1.37,5.77,-19.54,-19.11,21.5,21.62))
+    boxes(g,"Mid Transom shade lips","Iron",
+          *((-1.36,5.76,-19.45,-19.10,h-.075,h+.02) for h in bands))
+    boxes(g,"Mid Light window bars","Steel",
+          *((x-.035,x+.035,-19.215,-19.10,foot,top)
+            for dx,top in ((1.14,27.3),(2.61,26.5)) for x in (ARCH_X-dx,ARCH_X+dx)),
+          *((-1.37,5.77,-19.205,-19.09,h-.032,h+.032) for h in (19.55,23.14)),
+          (-.12,4.52,-19.205,-19.09,26.74,26.80))
+    gasket = Part(g,"Near Curved glazing bead","Iron")
+    gasket.elevation(window + opening(3.49,25.16,2.18)[::-1], -19.26,-19.09)
+    gasket.finish()
+    boxes(g,"Near Pier seals","Iron",
+          *((x-.035,x+.035,-19.23,-19.11,foot,27.4) for x in (1.85,2.55)))
+
+
 def lobby():
     g=collection("02 | Entrance")
-    boxes(g,"Entrance glazing","Blue",(-3.19,7.74,-22.08,-20.15,.42,10.69))
-    boxes(g,"Entrance lintel","Sand",(-3.4,7.98,-22.18,-20.02,10.61,12.49))
-    boxes(g,"Mid Vestibule","Shade",(-.47,5.04,-22.65,-21.95,.61,3.88))
-    boxes(g,"Mid Porte cochere","Ivory",(-3.64,8.08,-25.13,-21.84,3.78,4.21))
-    boxes(g,"Mid Entrance stair","Paving",
-          *((-2.85+.14*i,7.51-.14*i,-25.18+.34*i,-22.01,.46,.56+.125*i) for i in range(4)))
-    boxes(g,"Mid Entry supports","Steel",
-          *((x-.12,x+.12,-24.64,-24.41,.43,3.92) for x in (-3.15,7.73)))
-    boxes(g,"Near Entry mullions","Iron",
-          *((x-.067,x+.067,-22.23,-21.94,.51,10.69)
-            for x in (-3.15,-1.58,0,1.54,3.08,4.62,6.16,7.7)),
-          *((-3.18,7.75,-22.24,-22.01,h,h+.14) for h in (3.19,6.02,8.35)),
-          *((x-.052,x+.052,-22.72,-22.54,.74,3.79) for x in (-.4,.93,2.28,3.61,4.97)))
+    portal(g)
+    # Both mapped step axes stop outside the footprint. Allow the approach
+    # from x=-3.89 to turn in over the open leading edge before the posts.
+    boxes(g,"Entrance glazing","Blue",(-3.56,8.03,-19.31,-18.44,LANDING,16.47))
+    boxes(g,"Door pairs","Shade",
+          *((x-1.27,x+1.27,DOOR_FACE,-19.28,LANDING,14.91) for x in DOORS))
+    boxes(g,"Mid Vestibule sidelights","Blue",
+          *((a,b,-19.84,-19.30,LANDING,15.22)
+            for a,b in ((-3.29,-2.96),(-.34,2.84),(5.46,8.03))))
+    boxes(g,"Mid Door reveals","Zinc",
+          *((x+d-.043,x+d+.043,-19.88,-19.43,LANDING,14.99)
+            for x in DOORS for d in (-1.29,1.29)),
+          *((x-1.33,x+1.33,-19.87,-19.30,14.96,15.22) for x in DOORS))
+    boxes(g,"Mid Vestibule frames","Iron",
+          *((x+d-.047,x+d+.047,-19.62,-19.29,LANDING,14.93)
+            for x in DOORS for d in (-1.27,0,1.27)),
+          *((x-1.32,x+1.32,-19.63,-19.29,14.88,15.04) for x in DOORS),
+          *((x-.06,x+.06,-19.90,-19.29,LANDING,15.22) for x in (-3.22,1.25,6.51,7.95)),
+          *((x-.05,x+.05,-19.42,-19.29,15.6,16.4) for x in (-3.22,1.25,6.51,7.95)))
+    boxes(g,"Near Door rails","Steel",
+          *((x-1.24,x+1.24,-19.59,-19.55,h,h+.08)
+            for x in DOORS for h in (LANDING,14.78)))
+    pulls = Part(g,"Near Door pulls","Steel")
+    for x in DOORS:
+        for u in (x-.16,x+.16):
+            pulls.box(u-.023,u+.023,-19.725,-19.68,13.09,14.03)
+            for h in (13.15,13.97):
+                pulls.box(u-.02,u+.02,-19.69,-19.54,h-.02,h+.02)
+    pulls.finish()
+
+    # Low stone portal and separate oversailing dark awning, with daylight
+    # between the faces. Keep the horizontal stair head flush with the apron.
+    boxes(g,"Entrance lintel","Limestone",(-3.68,8.12,-23.65,-19.25,15.21,15.62))
+    boxes(g,"Entrance canopy","Iron",(-3.71,8.16,-24.94,-18.56,16.32,16.55))
+    boxes(g,"Entry support","Limestone",(1.125,1.375,-23.45,-23.19,LANDING,15.24))
+    boxes(g,"Mid Entry supports","Limestone",
+          *((x-.125,x+.125,-23.45,-23.19,LANDING,15.24) for x in (-3.51,7.94)))
+    boxes(g,"Mid Canopy beams","Zinc",
+          *((x-.13,x+.13,-24.79,-19.24,16.08,16.34) for x in (-3.38,2.2,7.78)))
+    boxes(g,"Mid Canopy cornice","Porcelain",(-3.49,7.91,-24.86,-24.74,16.15,16.31))
     boxes(g,"Near Ceiling battens","Zinc",
-          *((x,x+.097,-24.98,-22.24,3.64,3.81) for x in (-3.4+.39*i for i in range(29))))
-    boxes(g,"Near Door pulls","Steel",
-          *((x-.029,x+.029,-22.81,-22.58,1.52,2.61) for x in (2.12,2.44)))
+          *((x,x+.067,-24.82,-19.26,16.235,16.33) for x in (-3.02+.56*i for i in range(19))),
+          *((-3.58,8.04,s,s+.075,16.20,16.32) for s in (-24.25,-23.26,-22.27,-21.28,-20.29)))
+    boxes(g,"Near Recessed soffit panels","Soffit",
+          *((a,b,-23.18,-19.54,15.17,15.23) for a,b in ((-3.39,1.12),(1.38,7.79))))
 
 
 def museum():
     g=collection("03 | Museum and circulation")
     boxes(g,"Exhibition hall","Limestone",(-20.02,18.39,-14.65,6.42,12,26.48))
-    boxes(g,"North gallery","Sand",(-3.24,18.43,-19.97,-14.53,12.04,26.16))
-    boxes(g,"Lift core","Ivory",(-3.27,7.87,-21.93,-16.7,12.01,29.69))
-    boxes(g,"Rear ribbon windows","Blue",
-          *((-19.67,-3.15,-14.79,-14.56,y,y+2.16) for y in (13.37,17.57,21.77)),
-          *((7.83,17.61,-20.11,-19.85,y,y+2.16) for y in (13.37,17.57,21.77)))
-    boxes(g,"Mid Lift glazing","Shade",(-1.99,6.59,-22.06,-21.84,12.59,28.46))
-    boxes(g,"Mid Lift sunbreaks","Zinc",
-          *((-2.12,6.71,-22.46,-21.92,y,y+.14) for y in (13.35+i*.94 for i in range(16))))
+    boxes(g,"North gallery","Ochre stone",(-3.58,15.7,-18.6,-14.53,12.04,31.56))
+    # Retain the setback at the base in the mapped plan. Commons 69917228
+    # and 36463935 show the upper wall continuing past the arch in one
+    # plane. Model an estimated overhanging gallery above the setback.
+    boxes(g,"Upper gallery return","Ochre stone",
+          (-18.83,-3.58,-20.23,-13.54,13.61,HEIGHT))
+    boxes(g,"Mid Lower gallery screen","Ochre stone",
+          (-18.83,-3.58,-15.18,-13.54,12.11,13.61))
+    boxes(g,"Mid Recessed gallery soffit","Soffit",
+          (-18.82,-3.6,-20.16,-15.19,13.46,13.61))
+    boxes(g,"Road facade returns","Ochre stone",
+          (-3.58,-3.29,-20.23,-18.6,LANDING,16.46),
+          (8.03,15.7,-20.23,-18.6,12.12,16.46),
+          (16.79,18.91,-19.99,-14.76,12.12,31.44))
+    boxes(g,"Mid Recessed tower link","Shade",(15.62,16.84,-18.79,-17.53,12.15,30.65))
+    boxes(g,"Mid Apron fascia","Steel",(-18.92,-3.59,-20.44,-20.18,13.6,14.61),
+          (8.04,15.78,-20.44,-20.18,13.6,14.61))
+    boxes(g,"Near Wall coping","Stone",(-18.83,15.7,-20.29,-20.23,31.91,HEIGHT))
+    boxes(g,"Near Tower louvers","Zinc",
+          *((16.67,16.83,-19.31,-17.1,28.98+i*.19,29.06+i*.19) for i in range(11)))
     boxes(g,"Mid End screens","Sand",(-20.4,-19.85,-13.51,4.65,12.12,26.56),
           (18.26,18.85,-13.51,4.65,12.12,26.56))
     boxes(g,"Near End lights","Blue",
@@ -204,9 +316,6 @@ def museum():
     boxes(g,"Near End shades","Ivory",
           *((a,b,-13.24,4.13,h,h+.14) for a,b in [(-20.73,-20.26),(18.71,19.18)]
             for h in (15.88,20.08,24.28)))
-    boxes(g,"Near Rear frames","Steel",
-          *((x,x+.105,s-.19,s+.07,h,h+2.17) for s,x0,n in [(-14.79,-19.42,10),(-20.11,8.02,6)]
-            for x in (x0+i*1.77 for i in range(n)) for h in (13.37,17.57,21.77)))
 
 
 def terraces():
@@ -246,11 +355,10 @@ def terraces():
 
 def canopy():
     g=collection("05 | Roof and shade")
-    boxes(g,"Rear roof","Soffit",(-20.53,18.83,-15.12,6.59,26.4,26.84),
-          (-3.39,18.91,-20.22,-14.8,26.14,26.67))
+    boxes(g,"Rear roof","Soffit",(-20.53,18.83,-15.12,6.59,26.4,26.84))
     boxes(g,"Main sun roof","Zinc",(-20.69,19.12,4.63,19.38,28.62,29.17))
-    boxes(g,"Head house","Flint",(-3.43,8.02,-22.12,-15.53,29.56,31.56))
-    boxes(g,"Roof cap","Ivory",(-3.69,8.21,-22.49,-15.78,31.51,HEIGHT))
+    # The gallery encloses the former head house beneath the raised parapet.
+    boxes(g,"Mid Roof cap","Ivory",(-3.56,8.21,-18.6,-15.78,31.56,31.85))
     boxes(g,"Mid Clerestory","Shade",(-18.5,17.45,4.95,6.87,26.79,28.7))
     boxes(g,"Mid Edge channels","Ivory",(-20.73,19.17,19.24,19.46,28.38,29.23),
           (-20.73,-20.54,4.86,19.36,28.35,29.19),(18.99,19.2,4.86,19.36,28.35,29.19))
@@ -268,7 +376,7 @@ def canopy():
     boxes(g,"Near Roof seams","Steel",
           *((x-.034,x+.034,4.64,19.3,29.16,29.25) for x in range(-20,19)))
     boxes(g,"Near Vent blades","Iron",
-          *((-3.22,7.84,-22.23,-22.08,h,h+.082) for h in (29.76+.21*i for i in range(8))))
+          *((-3.22,7.84,-14.55,-14.41,h,h+.082) for h in (29.76+.21*i for i in range(8))))
 
 
 def triangles(objects):
@@ -393,10 +501,12 @@ def main():
     far = [o for o in objects if not o.name.startswith(("Near ","Mid "))]
     mid = [o for o in objects if not o.name.startswith("Near ")]
     far_count, _, far_box = signature(far)
-    print("Far / mid triangles",far_count,signature(mid)[0])
+    mid_count, _, mid_box = signature(mid)
+    print("Far / mid triangles",far_count,mid_count)
     assert far_count < 850 and abs(far_box[5]-HEIGHT)<.01
+    assert mid_count < 6000
     original = signature(objects)
-    assert original[0]<15000 and abs(signature(mid)[2][5]-HEIGHT)<.001
+    assert original[0]<15000 and abs(mid_box[5]-HEIGHT)<.001
     expected = triangles(objects)
     palette = [tuple(m.diffuse_color) for m in bpy.data.materials]
     print("Native objects", len(objects), "materials", len(bpy.data.materials), original)

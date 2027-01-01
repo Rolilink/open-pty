@@ -18,6 +18,14 @@ Check Miraflores, Pedro Miguel and Cocolí one reach at a time. Separate water l
 
 
 
+## Miraflores from the water to the visitor terrace
+
+Follow the [two lock lanes](https://rolilink.github.io/open-pty/map/#Z3-miraplanta). Inspect a [gate hinge](https://rolilink.github.io/open-pty/map/#street-canal-mirabisagra-detail), [locomotive](https://rolilink.github.io/open-pty/map/#street-canal-riel-detail) and the [control house](https://rolilink.github.io/open-pty/map/#street-canal-miraflores). The water levels illustrate one possible scene.
+
+From the [lower road](https://rolilink.github.io/open-pty/map/#street-canal-miracalle), cross the [median](https://rolilink.github.io/open-pty/map/#Z3-miraisla) and look under the [cinema canopy](https://rolilink.github.io/open-pty/map/#street-canal-miracine-detail). Take the [covered stairs](https://rolilink.github.io/open-pty/map/#street-canal-miraloma) to the [visitor doors](https://rolilink.github.io/open-pty/map/#street-canal-mirador-detail). The [eight service buildings](https://rolilink.github.io/open-pty/map/#Z3-miracresta) are provisional. [Help check the individual roofs and entrances](https://github.com/Rolilink/open-pty/issues/1579).
+
+[Chambers](../../../models/skyline/miracanal.md) · [Control house](../../../models/canal/miraflores.md) · [Visitor centre](../../../models/casco/mirador.md) · [Cinema](../../../models/skyline/miracine.md) · [Terrace](../../../models/skyline/miraloma.md) · [Stops and parking](../../../models/skyline/miracalle.md) · [Workshops](../../../models/skyline/mirataller.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1578)
+
 ## One task to try
 
 Verify a lock gate, chamber wall and the adjacent water level.

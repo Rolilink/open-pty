@@ -1,0 +1,51 @@
+{
+  "key": "miraflores-talud",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Terraced the bank, tied six upper roads and a stop into the scene, and modeled both covered approaches, planting, hillside stairs and an intermediate tank landing.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Bank, stepped roads, inclined cover, arches and continuous handrails.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Fitted approach geometry, terrain, shared survey and curb contact.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Regression checks for grade, thresholds and headroom in the assembled scene.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/miraloma": {
+      "before": null,
+      "after": "83ef2a1dedab84731d6743cd9006aacc49e1c01d86d2d22a760be103a394cb65"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "key": "miraflores-cine",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Modeled the inferred cinema on w854961024 with a bowed outer wall, projecting glass bay, sheltered lobby and a separate lower entry.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Cinema envelope, glass pattern, lobby and entrance.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Glass return, visible canopy, side reveals and lower route.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Regression checks for grade, thresholds and headroom in the assembled scene.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/miracine": {
+      "before": null,
+      "after": "55686c12156ffbb45297b91858134f311ee1add27730d01bbd37d90bf9f9500a"
+    }
+  }
+}
