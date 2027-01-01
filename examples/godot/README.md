@@ -6,11 +6,14 @@ with Godot 4.7 and press F5. A prepared copy already has a `scenes/`
 directory and needs no build, API key or online services.
 
 The eastern stops include Paseo del Mar, Town Center, the shopping streets
-and San Gerardo. The terrain and surrounding street blocks are compressed
-individually as `scenes/context/*.glb.gz`. Godot checks each packed file and
-the decoded GLB against `scenes/context.json`. Decompress a copy with gzip
-to inspect an individual block elsewhere. Other scene GLBs are unchanged.
-Keep the published filenames in the sample itself.
+and San Gerardo. Each terrain block, overview tile and near model has
+its own gzip file. Godot opens these when needed and checks both the
+packed and decoded bytes. Terrain records live in `scenes/context.json`.
+For buildings, read `near` and `far` in `scenes/catalog.json`. The field
+`glbSha256` matches the original GLB. The web catalogue is unchanged.
+
+To inspect an individual model elsewhere, decompress a copy of its
+`.glb.gz` with gzip. Keep the published filenames in the sample itself.
 
 Use the left and right arrow keys to visit the cameras. Drag with the left
 mouse button to orbit and the right button to pan. The wheel zooms. Space
@@ -112,5 +115,8 @@ and filtered canopy estimates where that source applies.
 
 Retain `scenes/credits.json` for the exact notices, source versions,
 individual photo credits, terms and changes. These licences cover their
-respective inputs. The owner has not selected a blanket licence for
-original code or models.
+respective inputs. The example code uses the MIT licence in `LICENSE`.
+Original cleared artwork © Open PTY contributors is available under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit
+[Open PTY](https://github.com/Rolilink/open-pty) and describe any changes.
+See the [terms by layer](https://github.com/Rolilink/open-pty/blob/main/LICENSING.md).

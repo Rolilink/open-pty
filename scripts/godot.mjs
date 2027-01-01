@@ -4,6 +4,7 @@ import {existsSync,lstatSync,mkdirSync,mkdtempSync,readdirSync,readFileSync,writ
 import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
+import {packScenes} from './godot_pack.mjs'
 import {scenes} from './scenes.mjs'
 import {gunzipSync} from 'node:zlib'
 
@@ -118,11 +119,14 @@ try {
 
 checkPause()
 mkdirSync('.cache',{recursive:true})
-const project=new Map([...files].map(([file,blob])=>['scenes/'+file,blob]))
+const archive=packScenes(files,checkPause)
+console.log(archive.count,'near and far GLBs',archive.original,'bytes to',archive.compressed,'gzip bytes')
+const project=new Map([...archive.files].map(([file,blob])=>['scenes/'+file,blob]))
 project.set('scenes/context.json',JSON.stringify(contexts))
 project.set('scenes/street_views.json',JSON.stringify(extra))
 // Avoid pre-import when opening the project in the editor.
 project.set('scenes/.gdignore','')
+project.set('LICENSE',readFileSync('LICENSE'))
 for(const file of ['project.godot','Main.tscn','map.gd','README.md'])
   project.set(file,readFileSync('examples/godot/'+file))
 
