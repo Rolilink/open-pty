@@ -1,5 +1,7 @@
 # Puente de las Américas · Arco y accesos
 
+This earlier study is preserved for comparison. The [active model by Gilberto Ramos](americas.md) supplies the steel and piers in the viewer and Godot export. The camera links below now show that model. For the original placement, levels of detail and build instructions, use [the earlier revision](https://github.com/Rolilink/open-pty/tree/6decd2cc4d75fa0c29d20e82be962b5cb5c89b7f).
+
 [Issue #1580](https://github.com/Rolilink/open-pty/issues/1580) · [Z2 walk](../../zones/canal-y-oeste/Z2/) · [Editable Blender scene](americasarco.blend) · [GLB](americasarco.glb) · [Generator](americasarco.py) · [Sources](americasarco.sources.json)
 
 The model follows the [four mapped road and walkway axes](../../public/decks.json). Follow the [west approach](https://rolilink.github.io/open-pty/map/#street-puentes-americasoeste), look at the [screen from beside the deck](https://rolilink.github.io/open-pty/map/#street-puentes-americasanden) and inspect a [pier from the water](https://rolilink.github.io/open-pty/map/#street-puentes-americaspie). Walkway cameras describe the model and imply no right of access.

@@ -46,6 +46,17 @@ test('every released model and base tile has a current contributor record',()=>{
   assert.equal(creditCamera('credit-an-unreleased-site',live),null)
 })
 
+test('the earlier bridge link selects the replacement at the same three tour stops',()=>{
+  const sites=read('models/native.json')
+  const project=(lon,lat)=>[(lon+79.52)*109967,(8.97-lat)*110601]
+  const camera=id=>creditCamera(id,sites,project,()=>0)
+  assert.equal(row('scene/americasarco'),undefined)
+  const bridge=row('scene/americas')
+  assert.deepEqual(bridge.views,['Z2-americasarco','street-puentes-americasarco','street-puentes-americasarco-detail'])
+  assert.equal(data.edits[bridge.edits[0]].by,'cpu-16')
+  assert.deepEqual(camera('credit-americasarco'),camera('credit-americas'))
+})
+
 test('district links work across city tiles without admitting arbitrary coordinates',()=>{
   const sites=read('models/blocks/saber.json').sites
   const place=data.places.find(p=>p.camera&&p.x< -6000&&p.id.startsWith('district/')&&sites[p.ref])

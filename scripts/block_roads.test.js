@@ -90,7 +90,9 @@ test('Godot clips the Chagres and eastern road profiles without duplicating land
   const {ways:decks}=roadDecks(read('public/decks.json'))
   const manifest={tiles:[{x:-6,z:-14},{x:-6,z:-13},{x:5,z:-6},{x:-3,z:1},{x:-7,z:-4}]}
   const tiles=new Map(manifest.tiles.map(tile=>[tile,[]]))
-  const models=[],size=2000
+  const models=read('models/native.json').filter(m=>m.id==='americas'),size=2000
+  assert.equal(models.length,1)
+  assert.equal(models[0].suppressedRoads.length,4)
   const activeBlock=compileFunction(body,['x','z'],{
     contextExtensions:[{manifest,tiles,avenidas,west,north,east,decks,models,size,canalDeckOwner}]
   })

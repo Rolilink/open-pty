@@ -127,10 +127,10 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const bytes=readFileSync(m.export)
     const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)))
     const names=doc.materials.map(m=>m.name.split(' ').at(-1)).sort()
-    // The Canal models supply the structural span and lamp lenses.
-    // Its asphalt is in the shared roadway layer, outside the GLB.
-    const spanRadius={americasarco:1050,centenariotorres:770}[m.id]
-    const finishes=m.bridge&&!spanRadius
+    // Both crossings keep their detail across the approach. Américas
+    // groups its kerbs and deck fittings under the Asphalt material.
+    const spanRadius={americas:1050,centenariotorres:770}[m.id]
+    const finishes=m.bridge&&m.id!=='centenariotorres'
       ? ['Concrete','Metal','Paint',['chagres','pacora'].includes(m.id)?'Pavement':'Asphalt']
       : m.id==='ecuadoroeste'
         ? ['Concrete','Leaf','Trunk','Turf']

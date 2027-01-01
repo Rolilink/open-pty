@@ -1,0 +1,23 @@
+{
+  "key": "z2-americas-integration",
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "issue": 1580,
+  "detail": "detailed",
+  "summary": "Retire the earlier Américas span from the active catalog in favor of Gilberto Ramos’s model in #532. Keep both road halves, both walks and the original tour stops.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Reconciled the bridge catalog, camera links and deck ownership across the map and Godot."
+    }
+  ],
+  "changes": {
+    "scene/americasarco": {
+      "before": "340914ff61ef5d5442b5a6435471fe89e5c3e5cb70b512cc08e041c0346a2a33",
+      "after": null
+    }
+  }
+}

@@ -14,6 +14,7 @@ function blockTile(x,z){
 // Links from the contributor map address only released models and the
 // district survey. Never interpolate an arbitrary URL into scene markup.
 export function creditCamera(id,models,project,ground){
+  if(id==='credit-americasarco')id='credit-americas'
   if(id.startsWith('credit-')){
     const m=models.find(v=>'credit-'+v.id===id)
     if(!m)return null

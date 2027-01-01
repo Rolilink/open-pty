@@ -212,8 +212,8 @@ for(const z of zones){
       ]:[]),
       ...(id==='Z2'?[
         '## Cross the Bridge of the Americas','',
-        'Start [above the Canal]('+view('Z2-americasmapa')+'). Follow the [west approach]('+view('street-puentes-americasoeste')+') under the [steel arch]('+view('street-puentes-americasarco-detail')+'). Look back [towards Arraiján]('+view('street-puentes-americasregreso')+') to compare the two directions.','',
-        'From the water, look up at a [pier and its bearings]('+view('street-puentes-americaspie')+') and the [open span]('+view('street-puentes-americasagua')+'). Deck grades, supports and fixtures are estimates. [Model and evidence](../../../models/skyline/americasarco.md) · [Help check the shores and approaches](https://github.com/Rolilink/open-pty/issues/1580)',''
+        'Start [above the Canal]('+view('Z2-americasmapa')+'). Follow the [west approach]('+view('street-puentes-americasoeste')+') through the [portal]('+view('street-americas-portal')+') and under the [steel arch]('+view('street-americas-arch')+'). Look back [towards Arraiján]('+view('street-puentes-americasregreso')+') to compare the two directions.','',
+        'From the water, look up at a [pier and its bearings]('+view('street-puentes-americaspie')+') and the [open span]('+view('street-puentes-americasagua')+'). Deck grades, supports and fixtures are estimates. [Arch and trusses]('+view('Z2-arch')+') · [Model and evidence by Gilberto Ramos (cpu-16)](../../../models/skyline/americas.md) · [Help check the shores and approaches](https://github.com/Rolilink/open-pty/issues/1580)',''
       ]:[]),
       ...(id==='Z4'?[
         '## Cross the Centenario bridge','',

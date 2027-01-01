@@ -39,7 +39,7 @@ export function silhouette([points,palette,faces]) {
 export function levelFor(m,distance,phone,current) {
   const large=m.id==='t1'
   // The view can be on the deck almost a kilometre from its origin.
-  const crossing=m.id==='americasarco'?1050:m.id==='centenariotorres'?770:0
+  const crossing=m.id==='americas'?1050:m.id==='centenariotorres'?770:0
   // Some scenes span several tiles between the origin and a street-level approach.
   const lockRadius={naoscalzada:905,naossendero:895,naosbosque:755,
       cocolicanal:910,cocolipresas:1120,cocolitaller:980,

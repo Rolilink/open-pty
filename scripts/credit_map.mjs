@@ -19,7 +19,7 @@ function publishEvent(event){
       '--format=%H%n%s','--',path],{encoding:'utf8',stdio:['ignore','pipe','ignore']}).trim().split('\n')
     if(commit && /^[a-f0-9]{40}$/.test(commit)){
       fields.commit=commit
-      const pr=title.match(/\(#(\d+)\)$/)
+      const pr=title.match(/\(#(\d+)\)$/)??title.match(/^Merge pull request #(\d+) from /)
       if(pr)fields.pr=Number(pr[1])
     }
   }catch{ /* exported source tree */ }

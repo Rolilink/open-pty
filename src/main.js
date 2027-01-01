@@ -1692,7 +1692,7 @@ const fieldViews = [
   ['street-puentes-americasarco','Américas · en dirección a Balboa',-5091.638,3021.607,89.973,-67.183,-3.523,61.856],
   ['street-puentes-americasarco-detail','Américas · bajo el arco',-4953.549,2963.954,99.962,-67.339,-3.657,67.301],
   ['street-puentes-americasregreso','Américas · hacia Arraiján',-4929.268,2957.381,184.64,112.661,-1.779,65.059],
-  ['street-puentes-americasanden','Américas · malla y pasarela',-4803.62,2909.4,49.905,112.721,-1.551,65.201],
+  ['street-puentes-americasanden','Américas · baranda y pasarela',-4803.62,2909.4,49.905,112.721,-1.551,65.201],
   ['street-puentes-americasoeste','Américas · desde Veracruz',-5372.041,3139.899,244.858,-67.183,-3.248,38.453],
   ['street-puentes-americaseste','Américas · desde Panamá',-4252.653,2674.891,184.754,112.661,-2.677,31.606],
   ['street-puentes-americasportal','Américas · pórtico de acero',-4975.296,2976.598,65.067,112.661,-4.765,68.629],
@@ -1704,6 +1704,9 @@ const fieldViews = [
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
   ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
   ['Z2-channel','Américas · Channel',-4933,2930,570,22.6,7],
+  ['Z2-arch','Américas · Arch',-4880,2935,430,152,7,70],
+  ['street-americas-portal','Puente de las Américas · Pórtico oeste',-5118.75,3039.05,52.53,-65.99,-8,62.17],
+  ['street-americas-arch','Puente de las Américas · Bajo el arco',-4922.71,2955.77,55.90,-64.81,-10,68.55],
   ['Z4-centenariotorres','Centenario · torres y tirantes',-12632,-6788,1060,51.2,15,115],
   ['Z4-centenariomapa','Centenario · orillas y carretera',-12669,-6739,1500,48.8,56,103],
   ['Z4-centenariored','Centenario · diagrama de los cables',-12669,-6739,696,-133,7,122],
@@ -2085,8 +2088,10 @@ export function activeBlock(x,z) {
   // The base tiles suppress these ways. Export each entire Canal span
   // with its model, plus the Chagres links between the north approaches.
   const contextDecks=decks.filter(w=>canalDeckOwner(w,size)||north.ends.some(([id])=>id===w.id))
+  // On the Canal, suppression applies to the base map only. The steel
+  // model has no driving surface, so export its mapped deck exactly once.
   const districtRoads=[...north.ways,...contextDecks,...east.ways]
-    .filter(w=>!models.some(m=>m.suppressedRoads?.includes(w.id)))
+    .filter(w=>canalDeckOwner(w,size)||!models.some(m=>m.suppressedRoads?.includes(w.id)))
   return {meshes,roads:[...avenidas.ways,...west.ways,...districtRoads],size}
 }
 
@@ -2318,7 +2323,7 @@ canvas.addEventListener('pointermove',event=>{
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia|bovedas|escalinata|jardinfrancia|palaciojusticia|embajadafrancia|casasfrancia)$/.test(id.replace(/-detail$/,''))
 const lockWalk=id=>id.startsWith('street-canal-')
-const spanWalk=id=>id.startsWith('street-puentes-')
+const spanWalk=id=>id.startsWith('street-puentes-')||id.startsWith('street-americas-')
 const localWalk=id=>spanWalk(id)||lockWalk(id)||id.startsWith('street-centro-')||id.startsWith('street-amador-')
 const atPavement=id=>localWalk(id)||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
@@ -2363,7 +2368,7 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
-  if(spanWalk(id)||/^Z[24]-(americas|centenario)/.test(id)) {
+  if(spanWalk(id)||id==='Z2-arch'||/^Z[24]-(americas|centenario)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='OpenStreetMap · estimated grades, spans and supports'
   }

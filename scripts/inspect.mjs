@@ -276,7 +276,8 @@ const cards={
   w383703904:[.5,/F&F Tower.*243 m.*OSM height tag.*w383703904/],
   w886544488:[.5,/JW Marriott Panama.*284 m.*Mapped outline.*OSM height tag.*w886544488/],
   w140348509:[.5,/Catedral Basílica.*34 m.*Model estimate.*Blender landmark.*w140348509/],
-  w147612377:[.5,/Puente de las Américas.*Estimated road surface.*w147612377/],
+  // The steelwork is at the centre. The narrow strip of road is just below it.
+  w147612377:[.502,/Puente de las Américas.*Estimated road surface.*w147612377/],
   w147612785:[.5,/Puente Centenario.*Estimated road surface.*w14761278[45]/],
   'C2-megapolis':[.5,/230 m.*Mapped outline.*OSM height tag.*w366748212/],
   'C3-dorado':[.5,/Mapped outline.*OSM levels.*w152179816/],
@@ -372,8 +373,9 @@ try {
         assert.ok(credit.height<=20 && bar.x+bar.width<=credit.x,id+' map credit overlaps the scale')
       }
       await page.screenshot({path,quality:86,type:'jpeg'})
-      if(cards[id]) {
-        const [ratio,expected,portrait=ratio]=cards[id]
+      const probes=cards[id]?[cards[id]]:[]
+      if(id==='w147612377')probes.push([.5,/Puente de las Américas.*119 m.*Blender landmark/])
+      for(const [ratio,expected,portrait=ratio] of probes) {
         const point=[viewport.width/2,viewport.height*(mobile?portrait:ratio)]
         if(mobile) await page.touchscreen.tap(...point)
         else {

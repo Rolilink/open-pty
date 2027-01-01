@@ -52,14 +52,17 @@ export function sceneViews(){
       assert(/^[A-Z][1-4]-[a-z0-9-]+$/.test(inspection[0])&&inspection[0].endsWith('-'+id))
       assert(/^street-[a-z0-9-]+$/.test(inspection[1]))
     }
-    const street=inspection?.[1]??'street-centro-'+id
-    const above=inspection?[inspection[0]]:['C1','C2','C3','C4','E1'].map(zone=>zone+'-'+id)
+    // The new Américas structure inherits the three existing engine stops.
+    // Keep their IDs and position in the tour for saved routes.
+    const stops=id==='americas'?['Z2-americasarco','street-puentes-americasarco']:inspection
+    const street=stops?.[1]??'street-centro-'+id
+    const above=stops?[stops[0]]:['C1','C2','C3','C4','E1'].map(zone=>zone+'-'+id)
       .filter(k=>source.includes("['"+k+"',"))
     if(!above.length)continue
     assert.equal(above.length,1,'Ambiguous native view for '+id)
     const cameras=[above[0],street,street+'-detail']
     // Earlier sites can have a different prefix or an entirely manual tour.
-    if(!inspection&&!cameras.every(k=>source.includes("['"+k+"',")))continue
+    if(!stops&&!cameras.every(k=>source.includes("['"+k+"',")))continue
     for(const k of cameras)assert.equal(source.split("['"+k+"',").length,2,'Expected one camera for '+k)
     result.set(id,{name,cameras,tile:Math.floor(x/2000)+'_'+Math.floor(z/2000)})
   }

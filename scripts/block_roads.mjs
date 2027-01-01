@@ -1,7 +1,7 @@
 // Anchor each crossing to its structural model's cell. Keep its ways
 // together so shared ends are mitered and lane markings keep their phase.
 const canalDeckAnchors=new Map([
-  ...[863696429,147612377,1294803418,1294803421].map(id=>[id,{origin:[-4939.12,2960.62],site:'americasarco'}]),
+  ...[863696429,147612377,1294803418,1294803421].map(id=>[id,{origin:[-4958.622,2968.618],site:'americas'}]),
   ...[147612784,147612785].map(id=>[id,{origin:[-12632,-6788],site:'centenariotorres'}])
 ])
 

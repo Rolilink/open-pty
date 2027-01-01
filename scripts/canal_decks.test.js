@@ -4,13 +4,13 @@ import {test} from 'node:test'
 import * as T from 'three'
 import {roadDecks} from '../src/decks.js'
 import {buildRoad} from '../src/roadway.js'
-import {blockRoads,canalDeckOwner} from './block_roads.mjs'
+import {blockRoads,canalDeckOwner,canalStructure} from './block_roads.mjs'
 
 const json=path=>JSON.parse(readFileSync(new URL('../'+path+'.json',import.meta.url)))
 const {ways:decks}=roadDecks(json('public/decks'))
 const {size,tiles,origin,scale}=json('public/city/manifest')
 const crossings=[
-  {zone:'Z2',anchor:[-4939.12,2960.62],tile:[-3,1],ways:[
+  {zone:'Z2',anchor:[-4958.622,2968.618],tile:[-3,1],ways:[
     [863696429,7,36,64.1347],[147612377,23,29,67],
     [1294803418,1,28.835,67.14],[1294803421,1,28.835,67.14]
   ]},
@@ -140,6 +140,16 @@ test('both model anchors and the overview and two road stops per bridge resolve 
       assert.deepEqual(cell([x+Math.sin(angle)*80,z-Math.cos(angle)*80],size),tile)
     }
   }
+})
+
+test('one Américas structure supplies the parapets and leaves all four mapped ways to the road layer',()=>{
+  const registry=json('models/native')
+  const [model]=registry.filter(m=>m.id==='americas')
+  assert.ok(model && !registry.some(m=>m.id==='americasarco'))
+  assert.deepEqual([model.x,model.z],crossings[0].anchor)
+  const ways=crossings[0].ways.map(([id])=>id)
+  assert.deepEqual(decks.filter(w=>w.openRail).map(w=>w.id).sort(),ways.slice().sort())
+  for(const id of ways)assert.equal(canalStructure(id),model.id)
 })
 
 test('Américas has paired continuous yellow stripes, dark walks and clear asphalt between stripes',()=>{
