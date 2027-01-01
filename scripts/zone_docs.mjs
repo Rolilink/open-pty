@@ -317,7 +317,7 @@ for(const z of zones){
       ...(id==='H1'?[
         '## Plaza de la Independencia','',
         'Start [above the cathedral]('+view('H1-cascocatedral')+'). Look up at [the doors]('+view('street-centro-cascoumbral')+') and walk back through [the square]('+view('street-centro-cascoplaza')+').','',
-        '[Cathedral model](../../../models/skyline/cascocatedral.md) · [Plaza and bandstand](../../../models/skyline/cascoplaza.md) · [438 provisional buildings]('+view('H1-felipebarrio')+') · [Review #1598](https://github.com/Rolilink/open-pty/issues/1598)',''
+        '[Cathedral model](../../../models/skyline/cascocatedral.md) · [Plaza and bandstand](../../../models/skyline/cascoplaza.md) · [431 provisional buildings]('+view('H1-felipebarrio')+') · [Review #1598](https://github.com/Rolilink/open-pty/issues/1598)',''
       ]:[]),
       ...(id==='H4'?[
         '## Santa Ana on foot','',

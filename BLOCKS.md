@@ -10,7 +10,7 @@ Start with a street corner. Walk past the entrance, look back along the pavement
 
 Study | Provisional buildings | New tiles in this layer | Area photos | Next review
 ---|---:|---:|---|---
-San Felipe | 438 | 4 | [12 frames](evidence/blocks/san-felipe.json) | [#1598](https://github.com/Rolilink/open-pty/issues/1598)
+San Felipe | 431 | 4 | [12 frames](evidence/blocks/san-felipe.json) | [#1598](https://github.com/Rolilink/open-pty/issues/1598)
 Santa Ana | 860 | 2 | [8 frames](evidence/blocks/santa-ana.json) | [#1599](https://github.com/Rolilink/open-pty/issues/1599)
 Ciudad del Saber | 253 | 2 | [10 frames](evidence/blocks/saber.json) | [#1600](https://github.com/Rolilink/open-pty/issues/1600)
 Santa María | 365 | 5 | [8 frames](evidence/blocks/santa-maria.json) | [#1601](https://github.com/Rolilink/open-pty/issues/1601)

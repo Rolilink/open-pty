@@ -12,7 +12,7 @@ Trace the sea wall and the upper and lower walks at Las Bóvedas. Keep stairs, p
 
 [Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#H3-plazafrancia) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#H3-bovedas) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147)
 
@@ -20,7 +20,7 @@ Trace the sea wall and the upper and lower walks at Las Bóvedas. Keep stairs, p
 
 ## One task to try
 
-Trace a short segment of Paseo Esteban Huertas and verify the drop to the sea wall.
+Photograph the drop from Paseo Esteban Huertas to the rocks, with something of known height beside the wall.
 
 Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 

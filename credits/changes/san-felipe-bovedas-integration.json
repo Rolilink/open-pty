@@ -1,0 +1,47 @@
+{
+  "key": "san-felipe-bovedas-integration",
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "issue": 184,
+  "detail": "detailed",
+  "summary": "Retire seven San Felipe block outlines replaced by cababa’s detailed Las Bóvedas scenes in #104. The original scene credits and historical block records remain intact.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Removed overlapping block geometry, reconciled camera presets and verified the original Blender exports."
+    }
+  ],
+  "changes": {
+    "district/r17973681": {
+      "before": "b28e9ddae2891960ff02985b7029816b724acf339e94e0f48a8dc8327bc08184",
+      "after": null
+    },
+    "district/w301268629": {
+      "before": "1de8d23ee38c64cd9b7576f474326945df1ffc4f16a8b69c7f4b8ef91a293763",
+      "after": null
+    },
+    "district/w301268700": {
+      "before": "b832a2080a4489f93e325e54e30b5419bc830078d15912a3514bb8688f35202c",
+      "after": null
+    },
+    "district/w301268927": {
+      "before": "8005cb8b3aeceb40a801aa36c49db23bdadbd8edfd408fe0920d306ed383a7e2",
+      "after": null
+    },
+    "district/w301268961": {
+      "before": "1da442e0386709ebcc4aa152fc70cf8cccd062755594a50076719b48a92888ec",
+      "after": null
+    },
+    "district/w301269010": {
+      "before": "73e59fa959f68cfc807fdfa29f19d8a7f3c76bc4755db969086a7381d03c8404",
+      "after": null
+    },
+    "district/w669450977": {
+      "before": "28b31d6555e5c0c0ad3ac5651cab3df1b6f5ee9052b23542b217a1876e2a01f4",
+      "after": null
+    }
+  }
+}

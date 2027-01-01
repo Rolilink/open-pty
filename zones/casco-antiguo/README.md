@@ -27,7 +27,7 @@ Each sample has two street views. Open the corresponding corregimiento and choos
 | --- | --- | --- |
 | [H1 · Plaza Mayor](H1/) | Compare the cathedral towers and the steps facing the plaza. | [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147) |
 | [H2 · San Francisco de Asís](H2/) | Check one courtyard or side wall on the approach to the theatre. | [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147) |
-| [H3 · Las Bóvedas](H3/) | Trace a short segment of Paseo Esteban Huertas and verify the drop to the sea wall. | [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147) |
+| [H3 · Las Bóvedas](H3/) | Photograph the drop from Paseo Esteban Huertas to the rocks, with something of known height beside the wall. | [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147) |
 | [H4 · Santa Ana and 5 de Mayo](H4/) | Check a junction where the compact historic blocks meet the wider avenues. | [El Chorrillo #148](https://github.com/Rolilink/open-pty/issues/148) · [Santa Ana #149](https://github.com/Rolilink/open-pty/issues/149) |
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../GUIDE.md#coverage-and-attribution).
