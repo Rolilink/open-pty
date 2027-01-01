@@ -2,6 +2,40 @@
 
 The [3D map](https://rolilink.github.io/open-pty/map/) loads these Blender meshes with the surrounding two-kilometre city tile. Pick a building to see the source of its height. Follow the contributor link to check its author, model, review stage and any matched photographs. Godot uses the same terrain, vertices and outlines.
 
+## Plaza Mayor and four neighborhood studies
+
+[Cathedral and doorways](models/skyline/cascocatedral.md) · [Square and bandstand](models/skyline/cascoplaza.md) · [Campus crossing](models/skyline/saberverde.md) · [Boulevard planting](models/skyline/mariaverde.md)
+
+Start with a street corner. Walk past the entrance, look back along the pavement and compare both returns with the dated photos. The colored blocks use neighborhood examples for architectural detail. A reference taken nearby establishes a local pattern. Confirm the exact doorway, orientation, height, roof and adjoining walls before changing a building from `quick` to `detailed`.
+
+Study | Provisional buildings | New tiles in this layer | Area photos | Next review
+---|---:|---:|---|---
+San Felipe | 438 | 4 | [12 frames](evidence/blocks/san-felipe.json) | [#1598](https://github.com/Rolilink/open-pty/issues/1598)
+Santa Ana | 860 | 2 | [8 frames](evidence/blocks/santa-ana.json) | [#1599](https://github.com/Rolilink/open-pty/issues/1599)
+Ciudad del Saber | 253 | 2 | [10 frames](evidence/blocks/saber.json) | [#1600](https://github.com/Rolilink/open-pty/issues/1600)
+Santa María | 365 | 5 | [8 frames](evidence/blocks/santa-maria.json) | [#1601](https://github.com/Rolilink/open-pty/issues/1601)
+
+The [inventory](scripts/coast_inventory.py) starts with the San Felipe and Santa Ana field tables. The last two rows cover bounded samples of Ancón and Juan Díaz. The sample windows use the project grid in metres. Counts exclude earlier owners, suppressed geometry, evidence holds and parts assigned to a parent. The cathedral and the octagonal bandstand have separate editable scenes. Counts measure selected OSM outlines. The tiles overlap other layers and the totals cannot measure city completion.
+
+The 35 street cameras start near the photo coordinates. To avoid walls, the inspection eye can move up to 23.4 m to a nearby street while retaining the viewing direction. Three views without a clear position within 35 m were left out. Photo locations and contributor links stay in the registers. Current access and traffic conditions are unknown.
+
+The [pavement register](src/coast-paving.json) separates OSM surface tags from estimated colors. The original local street geometry stays in place. Run `python3 -B scripts/coast_paving.py` after a source change and check the crossing paint against the asphalt from both approaches. Verify the plaza stones and the concrete sidewalk at the same time.
+
+### Rebuild one area
+
+Use the pinned extract and the [mapping environments](.agents/skills/map-open-pty/SKILL.md). Set `area` to `san-felipe`, `santa-ana`, `saber` or `santa-maria`. Keep the field tables and source registers alongside the scripts.
+
+```sh
+area=san-felipe
+python3 -B scripts/coast_inventory.py "$area" --write
+node scripts/centro_grade.mjs --blocks "$area"
+.venv-blender/bin/python -B scripts/coast_blender.py "$area" --write --save
+node --test scripts/blocks.test.js scripts/east.test.js
+npm run credits -- status
+```
+
+The saved Blender tiles are local working files. Check the reopened faces and vertices, public tile hashes, inspector cameras, contributor map and the relevant [zone walk](zones/). If a building receives its own model, reserve its outline in the inventory, regenerate the block, and verify there is exactly one live owner.
+
 ## Calidonia and Bella Vista
 
 [Calidonia from above](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Edificio Medallón](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Bella Vista](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen)

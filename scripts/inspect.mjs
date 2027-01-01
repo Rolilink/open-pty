@@ -266,7 +266,7 @@ const cards={
   'S4-lucre':[.5,/Mapped outline.*station roof.*w684868252/],
   w383703904:[.5,/F&F Tower.*243 m.*OSM height tag.*w383703904/],
   w886544488:[.5,/JW Marriott Panama.*284 m.*Mapped outline.*OSM height tag.*w886544488/],
-  w140348509:[.5,/Catedral Basílica.*6.4 m.*Mapped outline.*OSM levels.*w140348509/],
+  w140348509:[.5,/Catedral Basílica.*34 m.*Model estimate.*Blender landmark.*w140348509/],
   w147612377:[.5,/Puente de las Américas.*Estimated road surface.*w147612377/],
   w147612785:[.5,/Puente Centenario.*Estimated road surface.*w14761278[45]/],
   'C2-megapolis':[.5,/230 m.*Mapped outline.*OSM height tag.*w366748212/],

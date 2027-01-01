@@ -55,6 +55,11 @@ const canalLimits={
   naosparque:[-1191.88,-884.04,5988.81,6067.99,-1.92,9.15],
   naossendero:[-1769.8,-883.57,5495.63,6581.29,-0.46,5.2],
   naosbosque:[-1596.68,-909.25,5789.72,6555.48,-0.07,15.95],
+  // Measure the historic square and each landscape against its local display grade.
+  cascocatedral:[-1720.08,-1655.8,1897.53,1941.37,-1.88,34.15],
+  cascoplaza:[-1645.29,-1596.71,1904.23,1974.28,-0.14,13.3],
+  saberverde:[-7132.23,-6483.61,-3670.52,-2991.89,-0.22,12.76],
+  mariaverde:[6010.88,6767.02,-6664.28,-5987.02,-0.16,11.19],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
 }
 const read=f=>JSON.parse(readFileSync(f))

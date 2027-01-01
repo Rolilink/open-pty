@@ -1,0 +1,241 @@
+{
+  "area": "santa-ana",
+  "issue": 149,
+  "scope": "area",
+  "context": "Retail streets and shaded shopfronts. These observations guide the local building families. They do not identify a particular entrance, height or footprint. Mark each façade for individual confirmation before upgrading it.",
+  "sites": {},
+  "photos": [
+    {
+      "captureId": "480244074394620",
+      "url": "https://www.mapillary.com/app/?pKey=480244074394620",
+      "title": "Mapillary 480244074394620",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704553041000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "7b0232444e44fe6cb480038b23a362ca76bd2ba1f80954a2ce8fc8aa10c938ce",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 480244074394620 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2261.79,
+        1072.45,
+        349.3
+      ],
+      "reviewBearing": 248.55,
+      "rangeMeters": 20.64,
+      "observations": "An upper level projects above a shaded shop. Rain obscures the lower openings. Use only the broad silhouette.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "213678523899794",
+      "url": "https://www.mapillary.com/app/?pKey=213678523899794",
+      "title": "Mapillary 213678523899794",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1610462770568,
+      "date": "2021-01-12",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "5a7f8ca51929c29c94d915c4a94433a407686970c2f5f9ee59a37623dd4830f7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 213678523899794 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -2254.6,
+        1151.84,
+        340.1
+      ],
+      "reviewBearing": 339.82,
+      "rangeMeters": 76.54,
+      "observations": "Red wall, blue pilasters, steel shutters and a raised curb on the bend approaching a striped crossing.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "1507267656528268",
+      "url": "https://www.mapillary.com/app/?pKey=1507267656528268",
+      "title": "Mapillary 1507267656528268",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704553237000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "fd2420489ca2b599e42775b9538e613cae8102191f9338fc4b7be91e6b262019",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1507267656528268 by kaart_1 via Mapillary, CC BY-SA 4.0.",
+      "camera": [
+        -2233.68,
+        1361.28,
+        246.5
+      ],
+      "reviewBearing": 334.56,
+      "rangeMeters": 14.7,
+      "observations": "Pink plaster overhang above a darker ground floor. Water on the lens masks individual details.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "1702716276919465",
+      "url": "https://www.mapillary.com/app/?pKey=1702716276919465",
+      "title": "Mapillary 1702716276919465",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704596412600,
+      "date": "2024-01-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "443e27391711807695eca2a734284a812b902955198a6e2abc090a8b15f23994",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1702716276919465 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2219.9,
+        1345.24,
+        261
+      ],
+      "reviewBearing": 262.17,
+      "rangeMeters": 20.28,
+      "observations": "A continuous corner canopy shades several narrow shuttered bays. A solid corner column bounds the footway.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "466711552491896",
+      "url": "https://www.mapillary.com/app/?pKey=466711552491896",
+      "title": "Mapillary 466711552491896",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704570793000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "292ffe0c43b5ad9d49a6a489d6f4ce2f3c8b2df494cfc24d6be757358484abe8",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 466711552491896 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -2127.51,
+        1802.52,
+        87.1
+      ],
+      "reviewBearing": 358.68,
+      "rangeMeters": 107.54,
+      "observations": "Pale walls and a metal fence beside the street. The view is too wet to count windows or assign materials.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "210060607374927",
+      "url": "https://www.mapillary.com/app/?pKey=210060607374927",
+      "title": "Mapillary 210060607374927",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447423342000,
+      "date": "2015-11-13",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "5a024e6826717c23425f74bd5f49d28522c5609023e8ae31a5dc80e52933c76d",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 210060607374927 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -2243.48,
+        1739.25,
+        68.2
+      ],
+      "reviewBearing": 68.7,
+      "rangeMeters": 121.81,
+      "observations": "Shallow awnings and balconies project over a narrow lane. Street edges vary in shade and colour.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "429990979936108",
+      "url": "https://www.mapillary.com/app/?pKey=429990979936108",
+      "title": "Mapillary 429990979936108",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704550585000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "e337ac1f4d09b85dd95f529c69be05f64ff3bc044b62a6b8f508367e76997dad",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 429990979936108 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2441.27,
+        1225.49,
+        208
+      ],
+      "reviewBearing": 113.9,
+      "rangeMeters": 40.77,
+      "observations": "Wet, low-contrast view of a corner building. The street wall turns above a recessed ground floor.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    },
+    {
+      "captureId": "920173056182430",
+      "url": "https://www.mapillary.com/app/?pKey=920173056182430",
+      "title": "Mapillary 920173056182430",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704593781800,
+      "date": "2024-01-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "1a66d97d9a649c018dcd6880111badc0298b06c6fa497d4a3724a3b497729b86",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 920173056182430 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2450.5,
+        1219.27,
+        116
+      ],
+      "reviewBearing": 116.05,
+      "rangeMeters": 51.76,
+      "observations": "A pale masonry base, grille and short steps occupy the corner. The lane climbs behind the building.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-ana"
+      ]
+    }
+  ]
+}

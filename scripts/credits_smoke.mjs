@@ -195,8 +195,8 @@ try{
         await result('district/w734911312')
         await capture('cubikos')
 
-        // Use a real base-only roof outside the four completed study
-        // boundaries. Its tile attribution should stay distinct.
+        // The former freight house now has its own district mesh. Keep
+        // both its original street survey and its new credit link.
         await page.goto(base+'contributors/survey.html#r13584516')
         await result('r13584516')
         await page.getByRole('link',{name:'View surroundings'}).click()
@@ -204,13 +204,27 @@ try{
         assert.match(page.url(),/#block--2063_1392$/)
         await page.mouse.click(725,485)
         await page.waitForSelector('article:not([hidden]) #details')
-        assert.match(await basePanel.innerText(),/Base survey credits/)
-        assert.equal(await basePanel.locator('a[href$="#tile/-2_0"]').count(),1)
+        assert.match(await basePanel.innerText(),/Casa de Carga/)
         assert.equal(await basePanel.locator('a[href$="survey.html#r13584516"]').count(),1)
+        assert.equal(await basePanel.locator('a[href$="#district/r13584516"]').count(),1)
+        assert.equal(await basePanel.getByText('Base survey credits').count(),0)
+        await basePanel.getByText('Contributor and references').click()
+        await result('district/r13584516')
+        await capture('santa-ana')
+
+        // All current street-study parents have an owner. Exercise the
+        // separate base-tile path on a large unmapped roof in the east.
+        await page.goto(base+'map/#block-8808_-8404')
+        await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
+        await page.mouse.click(725,485)
+        await page.waitForSelector('article:not([hidden]) #details')
+        assert.match(await basePanel.innerText(),/Base survey credits/)
+        assert.equal(await basePanel.locator('a[href$="#tile/4_-5"]').count(),1)
+        assert.equal(await basePanel.locator('a[href$="/way/179177820"]').count(),1)
         assert.equal(await basePanel.getByText('Contributor and references').count(),0)
         await capture('basepick')
         await basePanel.getByText('Base survey credits').click()
-        await result('tile/-2_0')
+        await result('tile/4_-5')
       }
       // Door, credit history and floor status are deliberately separate.
       await page.goto(base+'contributors/survey.html#w1221217345')

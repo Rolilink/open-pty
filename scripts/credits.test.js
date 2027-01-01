@@ -46,6 +46,19 @@ test('every released model and base tile has a current contributor record',()=>{
   assert.equal(creditCamera('credit-an-unreleased-site',live),null)
 })
 
+test('district links work across city tiles without admitting arbitrary coordinates',()=>{
+  const sites=read('models/blocks/saber.json').sites
+  const place=data.places.find(p=>p.camera&&p.x< -6000&&p.id.startsWith('district/')&&sites[p.ref])
+  assert(place)
+  assert(creditCamera(place.camera,[],null,()=>0))
+  for(const invalid of ['block--18000_42001','block-51000_4000','block--6860_-3340?extra','block-118.5_7'])
+    assert.equal(creditCamera(invalid,[],null,()=>0),null)
+  const sample=data.places.find(p=>p.id==='district/r3913515')
+  assert.equal(sample.detail,'quick')
+  assert(sample.photoContext)
+  assert(sample.photos.every(id=>data.photos[id].captureId))
+})
+
 test('the remote Centenario banks use named inspection views outside the Centro block range',()=>{
   const item=row('district/w603141917')
   assert.equal(item.detail,'quick')

@@ -44,6 +44,10 @@ From the [lower road](https://rolilink.github.io/open-pty/map/#street-canal-mira
 
 [Chambers](../../../models/skyline/miracanal.md) · [Control house](../../../models/canal/miraflores.md) · [Visitor centre](../../../models/casco/mirador.md) · [Cinema](../../../models/skyline/miracine.md) · [Terrace](../../../models/skyline/miraloma.md) · [Stops and parking](../../../models/skyline/miracalle.md) · [Workshops](../../../models/skyline/mirataller.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1578)
 
+## Ciudad del Saber
+
+Follow the [campus approach](https://rolilink.github.io/open-pty/map/#street-centro-saberverde) to [the crossings](https://rolilink.github.io/open-pty/map/#street-centro-saberverde-detail). The [landscape sample](../../../models/skyline/saberverde.md) sits among [253 provisional buildings](https://rolilink.github.io/open-pty/map/#Z3-saberbarrio). [Check one entrance in #1600](https://github.com/Rolilink/open-pty/issues/1600).
+
 ## One task to try
 
 Verify a lock gate, chamber wall and the adjacent water level.

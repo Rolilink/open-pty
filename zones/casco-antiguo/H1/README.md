@@ -18,6 +18,12 @@ Walk the four sides of Plaza Mayor. Match church towers, corner doors and balcon
 
 
 
+## Plaza de la Independencia
+
+Start [above the cathedral](https://rolilink.github.io/open-pty/map/#H1-cascocatedral). Look up at [the doors](https://rolilink.github.io/open-pty/map/#street-centro-cascoumbral) and walk back through [the square](https://rolilink.github.io/open-pty/map/#street-centro-cascoplaza).
+
+[Cathedral model](../../../models/skyline/cascocatedral.md) · [Plaza and bandstand](../../../models/skyline/cascoplaza.md) · [438 provisional buildings](https://rolilink.github.io/open-pty/map/#H1-felipebarrio) · [Review #1598](https://github.com/Rolilink/open-pty/issues/1598)
+
 ## One task to try
 
 Compare the cathedral towers and the steps facing the plaza.

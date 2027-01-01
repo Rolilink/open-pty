@@ -1,0 +1,299 @@
+{
+  "area": "saber",
+  "issue": 150,
+  "scope": "area",
+  "context": "Campus wings and landscape. These observations guide the local building families. They do not identify a particular entrance, height or footprint. This sample covers the campus and adjoining streets, not the entire corregimiento.",
+  "sites": {},
+  "photos": [
+    {
+      "captureId": "475752658154345",
+      "url": "https://www.mapillary.com/app/?pKey=475752658154345",
+      "title": "Mapillary 475752658154345",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704881450000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "4448a3001ea4728ea8621093d47d9ff3f3f68d6f3b06dfc25e2d3b494044e8b9",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 475752658154345 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -6829.83,
+        -3220.15,
+        325.1
+      ],
+      "reviewBearing": 57.89,
+      "rangeMeters": 91.89,
+      "observations": "Broad shade crowns and lawn separate a pale low block from a narrow footpath.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "3631803680378913",
+      "url": "https://www.mapillary.com/app/?pKey=3631803680378913",
+      "title": "Mapillary 3631803680378913",
+      "creator": "sfmj23",
+      "profile": "https://www.mapillary.com/app/user/sfmj23",
+      "capturedAt": 1517266786691,
+      "date": "2018-01-29",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "302da8c27c25e0458fa904cbbd743d7078340c50af6f68ec6426a6f2b440820f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 3631803680378913 by sfmj23, CC BY-SA 4.0",
+      "camera": [
+        -6739.12,
+        -3156,
+        0
+      ],
+      "reviewBearing": 353.5,
+      "rangeMeters": 113.73,
+      "observations": "Palms and larger trees stand at a junction with a low white building behind a deep overhang.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "452822163793538",
+      "url": "https://www.mapillary.com/app/?pKey=452822163793538",
+      "title": "Mapillary 452822163793538",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704638444000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d4d884cafee6897e1fbdaa20300a0ac67d6b132bb2369f0a6ae1719f786803c1",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 452822163793538 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -6832.05,
+        -3569.54,
+        199.2
+      ],
+      "reviewBearing": 309.21,
+      "rangeMeters": 24.45,
+      "observations": "Broad eaves shade low galleries overlooking grass and a concrete path. The driveway edge is painted yellow.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "1121921345526840",
+      "url": "https://www.mapillary.com/app/?pKey=1121921345526840",
+      "title": "Mapillary 1121921345526840",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704656424000,
+      "date": "2024-01-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "bcc1cd9540d99c107dd709e358d3be76e5816dc4e12ef8c5680991d6bc83a5d3",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1121921345526840 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -6714.91,
+        -3694.07,
+        231
+      ],
+      "reviewBearing": 231.29,
+      "rangeMeters": 174.4,
+      "observations": "A single-storey building has a red roof, a shaded veranda and a light wall over a darker base.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "305263757765246",
+      "url": "https://www.mapillary.com/app/?pKey=305263757765246",
+      "title": "Mapillary 305263757765246",
+      "creator": "jorge12",
+      "profile": "https://www.mapillary.com/app/user/jorge12",
+      "capturedAt": 1560977756875,
+      "date": "2019-06-19",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "b85bca54906d40dcd82a30fa8e87985b7d9f976c1a7976047c212f78aa49e393",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 305263757765246 by jorge12, CC BY-SA 4.0",
+      "camera": [
+        -7087.19,
+        -3694.57,
+        216.1
+      ],
+      "reviewBearing": 230.35,
+      "rangeMeters": 123.13,
+      "observations": "Low pale wings with broad red eaves separate a paved forecourt from taller planted edges.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "509613940468167",
+      "url": "https://www.mapillary.com/app/?pKey=509613940468167",
+      "title": "Mapillary 509613940468167",
+      "creator": "jorge12",
+      "profile": "https://www.mapillary.com/app/user/jorge12",
+      "capturedAt": 1560977344722,
+      "date": "2019-06-19",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "6c4f818054f66be82eab33c11a317793968c537890c80cb83890de1c8ab6d035",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 509613940468167 by jorge12, CC BY-SA 4.0",
+      "camera": [
+        -7146.4,
+        -3734.47,
+        212.9
+      ],
+      "reviewBearing": 196.73,
+      "rangeMeters": 123.7,
+      "observations": "An open-sided gallery with repeated columns sits above a solid base and parking edge.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "1205268477589164",
+      "url": "https://www.mapillary.com/app/?pKey=1205268477589164",
+      "title": "Mapillary 1205268477589164",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704880410000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d4dcf999ff416c3c524d621f08f80b28be47eadca4a777a721798c7d7cdf644f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1205268477589164 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -7073.85,
+        -3183.65,
+        143.9
+      ],
+      "reviewBearing": 44.52,
+      "rangeMeters": 42.57,
+      "observations": "Red hipped eaves and long dark open corridors flank a taller white central entrance with several windows.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "1325113628169109",
+      "url": "https://www.mapillary.com/app/?pKey=1325113628169109",
+      "title": "Mapillary 1325113628169109",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704923601600,
+      "date": "2024-01-10",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "3fe92af1275bdf591d043acd24cdb80d481022d5a4c505b3ff02208f793e3988",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1325113628169109 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -7127.95,
+        -3262.73,
+        120
+      ],
+      "reviewBearing": 120.13,
+      "rangeMeters": 97.07,
+      "observations": "Regular palms border a path and a wide lawn opposite a low, light campus building.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "481690800977193",
+      "url": "https://www.mapillary.com/app/?pKey=481690800977193",
+      "title": "Mapillary 481690800977193",
+      "creator": "kaart_4",
+      "profile": "https://www.mapillary.com/app/user/kaart_4",
+      "capturedAt": 1704880446000,
+      "date": "2024-01-10",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "de0e2588f7299f9309b51ec3ff5b5de1ec27a42a838599e6738a647954427865",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 481690800977193 by kaart_4, CC BY-SA 4.0",
+      "camera": [
+        -6808.17,
+        -2814.24,
+        145.1
+      ],
+      "reviewBearing": 257.92,
+      "rangeMeters": 20.28,
+      "observations": "Dark window openings and shallow roof projections on pale low-rise offices behind accessible parking.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    },
+    {
+      "captureId": "469063604173286",
+      "url": "https://www.mapillary.com/app/?pKey=469063604173286",
+      "title": "Mapillary 469063604173286",
+      "creator": "kescalera84",
+      "profile": "https://www.mapillary.com/app/user/kescalera84",
+      "capturedAt": 1557329764542,
+      "date": "2019-05-08",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "996a0068805bf0d4f5a83eb60f879f6540607ce78e7c6954810caacf59993f5a",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 469063604173286 by kescalera84, CC BY-SA 4.0",
+      "camera": [
+        -6722.39,
+        -2844.1,
+        252
+      ],
+      "reviewBearing": 252.1,
+      "rangeMeters": 110.98,
+      "observations": "Raised yellow and white curbing, zebra stripes, lawn, palms and a single-storey wing at the junction.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/saber"
+      ]
+    }
+  ]
+}

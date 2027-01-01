@@ -54,8 +54,20 @@ test('every quick block layer belongs to one mapped area and one streaming tile'
       for(const field of ['tagged','context','height','observed','low','heightLow'])
         assert.equal(actual[field],book.counts[district][field],district+' '+field)
     for(const ref of Object.keys(evidence.sites))assert(book.sites[ref]?.observed,ref)
+    if(book.areaRegister){
+      assert.equal(book.areaRegister,'evidence/blocks/'+area+'.json')
+      assert.equal(evidence.scope,'area')
+      assert.equal(evidence.area,area)
+      assert.deepEqual(evidence.sites,{})
+      assert.ok(evidence.context.length>100)
+      assert.ok(evidence.photos.length>=2)
+      assert.equal(new Set(evidence.photos.map(p=>p.captureId)).size,evidence.photos.length)
+    }
     for(const p of evidence.photos){
-      assert(p.verified&&p.appliesTo.length&&p.appliesTo.every(ref=>evidence.sites[ref]))
+      if(book.areaRegister){
+        assert.ok(p.verified && p.captureId)
+        assert.deepEqual(p.appliesTo,['blocks/'+area])
+      }else assert(p.verified&&p.appliesTo.length&&p.appliesTo.every(ref=>evidence.sites[ref]))
       if(p.captureId)checkCapture(p)
       else{
         assert(p.url.startsWith('https://commons.wikimedia.org/')&&p.url.includes('&oldid='))

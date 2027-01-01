@@ -18,6 +18,10 @@ Walk the pedestrian sections of Avenida Central, La Peatonal. Check awnings, ser
 
 
 
+## Santa Ana on foot
+
+Compare [the street network](https://rolilink.github.io/open-pty/map/#H4-santabarrio) with [the blocks around Avenida Central](https://rolilink.github.io/open-pty/map/#H4-santacalles). The 860 provisional buildings use [neighborhood references](../../../evidence/blocks/santa-ana.json). [Pick a frontage in #1599](https://github.com/Rolilink/open-pty/issues/1599).
+
 ## Avenida Central and Balboa
 
 [Banco Nacional from above](https://rolilink.github.io/open-pty/map/#H4-bancocentral) · [Street view](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral) · [Doors and canopy](https://rolilink.github.io/open-pty/map/#street-centro-bancocentral-detail)

@@ -38,6 +38,10 @@ Compare [Town Center from above](https://rolilink.github.io/open-pty/map/#E1-tow
 
 [Scope and Blender files](../../../BLOCKS.md#costa-del-este) · [Photo register](../../../evidence/blocks/costa-este.json) · [Houses and gardens](https://rolilink.github.io/open-pty/map/#E1-jardines-este)
 
+## Santa María
+
+Compare [the district sample](https://rolilink.github.io/open-pty/map/#E1-mariabarrio) with [the boulevard](https://rolilink.github.io/open-pty/map/#street-centro-mariaverde). The [planting guide](../../../models/skyline/mariaverde.md) distinguishes estimated verges from the road geometry. [Review the 365 provisional buildings in #1601](https://github.com/Rolilink/open-pty/issues/1601).
+
 ## One task to try
 
 Check the steps in a waterfront podium or a Santa María tower.
