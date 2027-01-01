@@ -218,6 +218,10 @@ for(const z of zones){
         '[Blender, evidence and deck checks](../../../models/skyline/centenariotorres.md) · [Help verify both wooded banks](https://github.com/Rolilink/open-pty/issues/1588)',''
       ]:[]),
       ...(id==='Z3'?[
+        '## Pedro Miguel','',
+        'Compare the [upper and lower stages]('+view('Z3-pedrotren')+'). Inspect the [crane boom]('+view('street-canal-pedropluma')+'), [towing locomotive]('+view('street-canal-pedroequipos-detail')+') and [rail crossing]('+view('street-canal-pedroregreso')+'). The machines are static. Their poses and dimensions are estimates.','',
+        'Walk the [steps to the hillside workshop]('+view('street-canal-pedroumbral')+') and compare the [Bomberos shelter]('+view('street-canal-pedrobomberos')+') with the [Esclusas crossing]('+view('street-canal-pedroparadas')+'). The 15 workshop and storage outlines and the eight stop locations require further checks in [#1589](https://github.com/Rolilink/open-pty/issues/1589).','',
+        '[Equipment](../../../models/skyline/pedroequipos.md) · [Crossings](../../../models/skyline/pedrovia.md) · [Stops](../../../models/skyline/pedroparadas.md) · [Halls](../../../models/skyline/pedronaves.md) · [Yards](../../../models/skyline/pedropatio.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1584)','',
         '## Cocolí','',
         'See [three chambers and nine water-saving basins]('+view('Z3-cocolialcance')+'). Look down at the [gate pairs]('+view('Z3-cocolicierres')+'), then check both [the approach]('+view('street-canal-cocolipasarela')+') and [the return]('+view('street-canal-cocolisegunda')+'). The water stages illustrate a single estimated scene.','',
         'Follow [the bend]('+view('street-canal-cocolicurva')+') to [the service road]('+view('street-canal-cocolivias')+'). Look up from the [control room entrance]('+view('street-canal-cocolitorre-detail')+'). The [six halls]('+view('street-canal-cocolinaves')+') and [57 small workshops]('+view('street-canal-cocolitaller')+') need individual checks in [#1590](https://github.com/Rolilink/open-pty/issues/1590) and [#1586](https://github.com/Rolilink/open-pty/issues/1586).','',

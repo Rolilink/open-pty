@@ -18,6 +18,14 @@ Check Miraflores, Pedro Miguel and Cocolí one reach at a time. Separate water l
 
 
 
+## Pedro Miguel
+
+Compare the [upper and lower stages](https://rolilink.github.io/open-pty/map/#Z3-pedrotren). Inspect the [crane boom](https://rolilink.github.io/open-pty/map/#street-canal-pedropluma), [towing locomotive](https://rolilink.github.io/open-pty/map/#street-canal-pedroequipos-detail) and [rail crossing](https://rolilink.github.io/open-pty/map/#street-canal-pedroregreso). The machines are static. Their poses and dimensions are estimates.
+
+Walk the [steps to the hillside workshop](https://rolilink.github.io/open-pty/map/#street-canal-pedroumbral) and compare the [Bomberos shelter](https://rolilink.github.io/open-pty/map/#street-canal-pedrobomberos) with the [Esclusas crossing](https://rolilink.github.io/open-pty/map/#street-canal-pedroparadas). The 15 workshop and storage outlines and the eight stop locations require further checks in [#1589](https://github.com/Rolilink/open-pty/issues/1589).
+
+[Equipment](../../../models/skyline/pedroequipos.md) · [Crossings](../../../models/skyline/pedrovia.md) · [Stops](../../../models/skyline/pedroparadas.md) · [Halls](../../../models/skyline/pedronaves.md) · [Yards](../../../models/skyline/pedropatio.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1584)
+
 ## Cocolí
 
 See [three chambers and nine water-saving basins](https://rolilink.github.io/open-pty/map/#Z3-cocolialcance). Look down at the [gate pairs](https://rolilink.github.io/open-pty/map/#Z3-cocolicierres), then check both [the approach](https://rolilink.github.io/open-pty/map/#street-canal-cocolipasarela) and [the return](https://rolilink.github.io/open-pty/map/#street-canal-cocolisegunda). The water stages illustrate a single estimated scene.

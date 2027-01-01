@@ -118,6 +118,8 @@ export function inventory(){
       'models/skyline/cocoli_site.py','models/skyline/cocoli.plan.json')
     if(m.id==='cocoliborde')inputs.push('scripts/cocoli_borde.py',
       'models/skyline/cocolipresas.glb','models/skyline/cocolivias.glb')
+    if(['pedrovia','pedronaves','pedropatio','pedroparadas'].includes(m.id))
+      inputs.push('scripts/pedromiguel_plan.py','models/skyline/pedromiguel.plan.json')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
       'models/skyline/amadorlocal.py','scripts/amadorpaseo_plan.py')

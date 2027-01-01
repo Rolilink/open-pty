@@ -42,7 +42,7 @@ export function levelFor(m,distance,phone,current) {
   const crossing=m.id==='americasarco'?1050:m.id==='centenariotorres'?770:0
   // The lock precinct shares an origin across gates, terraces and crossings.
   const lockRadius={cocolicanal:910,cocolipresas:1120,cocolitaller:980,
-    cocolivias:940,cocoliborde:895,cocolinaves:960}[m.id]
+    cocolivias:940,cocoliborde:895,cocolinaves:960,pedroparadas:1210}[m.id]
   // Retain visible geometry for a short outward reversal at each boundary.
   const near=(crossing || lockRadius || (large?1650:phone?510:700))*(current==='near'?1.08:1)
   const mid=(large?3450:phone?1450:2050)*(current==='mid'?1.08:1)

@@ -38,6 +38,13 @@ const canalLimits={
   cocolitaller:[-8068.22,-6874.15,-2008.81,-531.5,10.96,35.7],
   cocolivias:[-8113.71,-6854.46,-1949.09,-518.21,-0.03,37.26],
   cocoliborde:[-7904.9,-7253.79,-1473.09,-670.96,4.84,20.97],
+  // The lock surface carries the rail equipment. Check the adjacent
+  // grades independently in pedromiguel_approach.test.js.
+  pedroequipos:[-10219.71,-9984.15,-5284.55,-5032.31,4.3,22.22],
+  pedronaves:[-10385.94,-10112.71,-5490.91,-5284.19,-1.82,14.89],
+  pedropatio:[-10084.88,-9761.58,-5289.7,-5010.74,-0.25,15.64],
+  pedrovia:[-10377.49,-9749.03,-5537.73,-5023.42,-0.28,11.37],
+  pedroparadas:[-10866.02,-9759.32,-6088.74,-5272.58,-0.52,11.55],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
 }
 const read=f=>JSON.parse(readFileSync(f))
@@ -397,7 +404,7 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
     const full=new T.Box3().setFromObject(m.object)
     const height=m.groundM+m.heightM
     // A city-scale ray grid spans more than a kilometre between sites.
-    // Use one window per detached footprint so none can disappear.
+    // Use one window per detached feature so none can disappear.
     const windows=[]
     if(m.id==='cocoliborde') {
       const plan=read('models/skyline/cocoliborde.plan.json')
@@ -408,6 +415,14 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
         windows.push([ref,box])
       }
       assert.equal(windows.length,5)
+    } else if(m.id==='pedroparadas') {
+      // Include both approaches to every bus stop and the crossing.
+      const plan=read('models/skyline/pedromiguel.plan.json')
+      for(const ref of plan.regions.pedroparadas.refs) {
+        const [[x,z]]=plan.features[ref].points
+        windows.push([ref,new T.Box3(new T.Vector3(x-7,0,z-7),new T.Vector3(x+7,height,z+7))])
+      }
+      assert.equal(windows.length,9)
     } else windows.push([m.id,full])
     const samples=windows.map(([id,box])=>({id,box,roof:roofMask(m.object,box,height+2)}))
     let previous=0

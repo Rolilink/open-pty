@@ -443,6 +443,12 @@ slab. Prove the bearing of every shell on the **assembled** surface,
 including the final metres beyond the terrace. See [Cocolí's measured
 probes](../../../scripts/cocoli.test.js).
 
+### Check equipment and street approaches together
+
+At a lock or rail crossing, check a low side view and an end view of each machine. Follow both edges of the boom to the winch. Check the rail under every wheel and look back across each pavement transition. If an edge seems to vanish, measure the exported triangles and compare a second viewpoint. A camera can clip the road under your feet.
+
+Walk uphill past both jambs, the landing and the foot of every entrance support. Follow the curb past both ends of the zebra crossing. Render the actual road colour with the paint in place. Check shade, grass and paths around the waiting area. A visible pad alone does not establish step-free access. Test each distant bus stop and isolated building with its own sampling window.
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
