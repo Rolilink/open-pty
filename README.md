@@ -8,6 +8,18 @@ Explore Panama City in 3D, from the waterfront towers to the streets of Casco An
 
 *Avenida Balboa from Panamá Bay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain and credits](TERRAIN.md#credits).*
 
+## Made with Open PTY
+
+[**Watch Puente de las Américas · 53 seconds**](https://rolilink.github.io/open-pty/#bridge-film)
+
+<a href="https://rolilink.github.io/open-pty/#bridge-film"><img src="https://rolilink.github.io/open-pty/media/americas-bridge.jpg" width="520" alt="Watch Puente de las Américas. The bridge spans the Panama Canal in this Open PTY preview."></a>
+
+[Gilberto Ramos (cpu-16)](https://github.com/cpu-16) turned his Open PTY bridge model into a short film. He added rust and rivets to the steel, traffic on the deck and ships passing beneath the arch.
+
+[Explore the bridge in 3D](https://rolilink.github.io/open-pty/map/#Z2-arch) · [Blender model and notes](models/skyline/americas.md#files-and-placement) · [Original film and credits on GitHub](https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715)
+
+*Preview rendered in Open PTY with [Gilberto Ramos’s model](models/skyline/americas.md#terms) (CC BY 4.0). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain credits](TERRAIN.md#credits).*
+
 ## What to model next
 
 Start with the [Panama Canal and Amador](zones/canal-y-oeste/). In priority areas, follow every building down to its entrance, pavement and planting. Elsewhere, model landmarks and Metro entrances individually and vary ordinary buildings using local references.
