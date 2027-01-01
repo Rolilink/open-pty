@@ -2,6 +2,7 @@
   {
     "slug": "panama-centro",
     "name": "Panamá Centro",
+    "epic": 133,
     "intro": "Follow the waterfront from Avenida Balboa to Paitilla. Check each high-rise against the podium, service alleys and street frontage beside it.",
     "places": [
       {
@@ -9,31 +10,45 @@
         "title": "Avenida Balboa",
         "camera": "sky-balboa",
         "task": "Check one tower entrance and the gap to the next podium from two street views.",
-        "issue": 18,
-        "preview": "Avenida Balboa"
+        "preview": "Avenida Balboa",
+        "districts": [
+          139,
+          140
+        ]
       },
       {
         "id": "C2",
         "title": "Calle 50 and Paitilla",
         "camera": "sky-point",
         "task": "Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline.",
-        "issue": 19,
-        "preview": "Punta Paitilla"
+        "preview": "Punta Paitilla",
+        "districts": [
+          140,
+          141
+        ]
       },
       {
         "id": "C3",
         "title": "Betania and Corredor Norte",
         "camera": "C3-rivera",
         "task": "Follow one ramp past the shopping district and check its height over the road.",
-        "issue": 20
+        "districts": [
+          142,
+          143,
+          144
+        ]
       },
       {
         "id": "C4",
         "title": "Panamá Viejo",
         "camera": "C4-torre",
         "task": "Check the tower silhouette against the shoreline and the arches next to it.",
-        "issue": 21,
-        "preview": "Panamá Viejo"
+        "preview": "Panamá Viejo",
+        "districts": [
+          141,
+          145,
+          146
+        ]
       }
     ],
     "cover": "C1",
@@ -63,6 +78,7 @@
   {
     "slug": "casco-antiguo",
     "name": "Casco Antiguo",
+    "epic": 134,
     "intro": "Walk the old city from Plaza Mayor to the sea wall. Narrow streets, inner courtyards and the silhouette of each church matter here.",
     "places": [
       {
@@ -70,29 +86,38 @@
         "title": "Plaza Mayor",
         "camera": "H1",
         "task": "Compare the cathedral towers and the steps facing the plaza.",
-        "issue": 30
+        "districts": [
+          147
+        ]
       },
       {
         "id": "H2",
         "title": "San Francisco de Asís",
         "camera": "H2-francisco",
         "task": "Check one courtyard or side wall on the approach to the theatre.",
-        "issue": 31,
-        "preview": "San Francisco de Asís"
+        "preview": "San Francisco de Asís",
+        "districts": [
+          147
+        ]
       },
       {
         "id": "H3",
         "title": "Las Bóvedas",
         "camera": "H3-plazafrancia",
         "task": "Trace a short segment of Paseo Esteban Huertas and verify the drop to the sea wall.",
-        "issue": 32
+        "districts": [
+          147
+        ]
       },
       {
         "id": "H4",
         "title": "Santa Ana and 5 de Mayo",
         "camera": "H4",
         "task": "Check a junction where the compact historic blocks meet the wider avenues.",
-        "issue": 33
+        "districts": [
+          148,
+          149
+        ]
       }
     ],
     "cover": "H2",
@@ -112,6 +137,7 @@
   {
     "slug": "canal-y-oeste",
     "name": "Canal and west bank",
+    "epic": 135,
     "intro": "Cross the Canal on both bridges. Follow the forested Centenario approach towards Arraiján, then compare the ports, locks and causeway.",
     "places": [
       {
@@ -119,28 +145,39 @@
         "title": "Amador",
         "camera": "Z1",
         "task": "Check the edge of the causeway or a Biomuseo roof plane.",
-        "issue": 26
+        "districts": [
+          150
+        ]
       },
       {
         "id": "Z2",
         "title": "Arraiján and Las Américas",
         "camera": "Z2-town",
         "task": "Check a bridge approach or a short section of the road to Panamá Pacífico.",
-        "issue": 27
+        "districts": [
+          151,
+          152
+        ]
       },
       {
         "id": "Z3",
         "title": "Miraflores and Pedro Miguel",
         "camera": "Z3-gates",
         "task": "Verify a lock gate, chamber wall and the adjacent water level.",
-        "issue": 28
+        "districts": [
+          150,
+          152
+        ]
       },
       {
         "id": "Z4",
         "title": "Gamboa and Centenario",
         "camera": "Z4-gamboa",
         "task": "Check the bridge profile or one forested road segment towards Arraiján.",
-        "issue": 29
+        "districts": [
+          150,
+          151
+        ]
       }
     ],
     "details": []
@@ -148,6 +185,7 @@
   {
     "slug": "panama-este",
     "name": "Panamá Este",
+    "epic": 136,
     "intro": "Compare the eastern skyline with the airport, Metro lines and foothills. Follow the change from urban blocks to river crossings.",
     "places": [
       {
@@ -155,29 +193,45 @@
         "title": "Costa del Este",
         "camera": "sky-costa",
         "task": "Check the steps in a waterfront podium or a Santa María tower.",
-        "issue": 14,
-        "preview": "Costa del Este"
+        "preview": "Costa del Este",
+        "districts": [
+          146,
+          153,
+          155
+        ]
       },
       {
         "id": "E2",
         "title": "Don Bosco and Pedregal",
         "camera": "E2-line",
         "task": "Compare a Metro track with the road beneath it and locate a station entrance.",
-        "issue": 15
+        "districts": [
+          154,
+          155,
+          156
+        ]
       },
       {
         "id": "E3",
         "title": "Tocumen and 24 de Diciembre",
         "camera": "E3-ramal",
         "task": "Review the terminal canopy or a station approach in 24 de Diciembre.",
-        "issue": 16
+        "districts": [
+          157,
+          158
+        ]
       },
       {
         "id": "E4",
         "title": "Pacora and Cerro Azul",
         "camera": "E4-pacora",
         "task": "Follow a river crossing or check the grade of a short road in the hills.",
-        "issue": 17
+        "districts": [
+          158,
+          159,
+          160,
+          161
+        ]
       }
     ],
     "cover": "E1",
@@ -205,6 +259,7 @@
   {
     "slug": "san-miguelito",
     "name": "San Miguelito",
+    "epic": 137,
     "intro": "Follow the Metro interchange, hillside steps and paths between neighborhoods. Look for stairs and roads that meet the terrain cleanly.",
     "places": [
       {
@@ -212,28 +267,41 @@
         "title": "San Miguelito interchange",
         "camera": "S1-transfer",
         "task": "Check the relationship between station levels at one transfer point.",
-        "issue": 22
+        "districts": [
+          162,
+          165,
+          166
+        ]
       },
       {
         "id": "S2",
         "title": "Samaria and Torrijos Carter",
         "camera": "S2-climb",
         "task": "Check the slope under a stair landing and its connection to the nearest path.",
-        "issue": 23
+        "districts": [
+          163,
+          168
+        ]
       },
       {
         "id": "S3",
         "title": "Los Andes",
         "camera": "S3-andes",
         "task": "Compare the station access with the adjacent bus stop.",
-        "issue": 24
+        "districts": [
+          167,
+          169
+        ]
       },
       {
         "id": "S4",
         "title": "Villa Lucre and Brisas del Golf",
         "camera": "S4-lucre",
         "task": "Verify the grade around one entrance or road crossing.",
-        "issue": 25
+        "districts": [
+          164,
+          170
+        ]
       }
     ],
     "details": []
@@ -241,6 +309,7 @@
   {
     "slug": "panama-norte",
     "name": "Panamá Norte",
+    "epic": 138,
     "intro": "Head north on the Transístmica. Compare shoreline, tree cover and bridge decks on the way to the Colón boundary.",
     "places": [
       {
@@ -248,28 +317,37 @@
         "title": "Villa Zaita",
         "camera": "N1-station",
         "task": "Check the terminal roof or a pedestrian route from the avenue.",
-        "issue": 10
+        "districts": [
+          171
+        ]
       },
       {
         "id": "N2",
         "title": "Gonzalillo",
         "camera": "N2-river",
         "task": "Confirm the bank and road embankment at a river crossing.",
-        "issue": 11
+        "districts": [
+          172
+        ]
       },
       {
         "id": "N3",
         "title": "Chilibre",
         "camera": "N3-viaduct",
         "task": "Compare the bridge deck with the terrain on the approach to Colón.",
-        "issue": 12
+        "districts": [
+          173,
+          174
+        ]
       },
       {
         "id": "N4",
         "title": "Caimitillo",
         "camera": "N4-shore",
         "task": "Check one reservoir shoreline against the modeled slope.",
-        "issue": 13
+        "districts": [
+          175
+        ]
       }
     ],
     "details": []

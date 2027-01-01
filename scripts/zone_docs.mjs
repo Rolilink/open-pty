@@ -18,7 +18,13 @@ const credits='Render from the public 3D model. Measurements and finishes may be
 const clock=s=>'0:'+String(s).padStart(2,'0')
 const shot=(p)=>'!['+p.title+' in Open PTY]('+media(p.id+'.jpg')+')'
 const zoom=p=>p.preview?'['+shot(p)+']('+view(p.camera)+')':''
-const issue=p=>'[#'+p.issue+']('+gh+'/issues/'+p.issue+')'
+const directory=JSON.parse(read('research/areas.json')).corregimientos
+const issue=p=>{
+  const found=directory.filter(d=>d.packages.includes(p.id))
+  assert.deepEqual(p.districts,found.map(d=>d.issue))
+  return found.map(d=>'['+d.name+' #'+d.issue+']('+gh+'/issues/'+d.issue+')').join(' · ')
+}
+const epic=z=>'[Zone epic #'+z.epic+']('+gh+'/issues/'+z.epic+')'
 const clip=z=>z.details.length?'[Play '+z.details.length*3+' s]('+tour(z)+')':'Detail work open'
 const ids=new Set()
 function page(name,lines){
@@ -44,7 +50,7 @@ for(const z of zones){
     page(root+id+'/README.md',[
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
-      '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · Issue '+issue(p),'',zoom(p),'',
+      '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · '+epic(z),'','**Corregimientos** · '+issue(p),'',zoom(p),'',
       ...(id==='C1'?[
         '## Calidonia','',
         'Start with [Jama from above]('+view('C1-jama-cal')+') and [the three entrance arches]('+view('street-centro-jama-cal')+'). Walk past [the museum stair tower]('+view('street-centro-museo-naturales')+') and [the Methodist entrance]('+view('street-centro-resurreccion-cal-detail')+').','',
@@ -261,14 +267,14 @@ for(const z of zones){
         '[P.H. Ocean 27 from above]('+view('C2-oceanveintisiete')+') · [Island street]('+view('street-centro-oceanveintisiete')+') · [Façade detail]('+view('street-centro-oceanveintisiete-detail')+') · [Sources and remaining work](../../../STREETS.md#ocean-reef)',''
       ]:[]),
       '## One task to try','',task,'',
-      'Read the discussion on '+issue(p)+' before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.','',
+      'Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.','',
       '**Also in scope** — '+focus+'.','',
       '## Inspect the sample','',
-      'The survey starts at ['+q.name+']('+view(id)+') ('+q.at.join(', ')+'). Its '+q.radius+' m sample can cover only part of this issue. The camera above may show another location in the same area.','',
+      'The survey starts at ['+q.name+']('+view(id)+') ('+q.at.join(', ')+'). Its '+q.radius+' m sample covers just one part of the package. The camera above may show another location in the same area.','',
       '| Street view | OSM road | Camera bearing |','| --- | --- | --- |',
       ...q.streets.map((s,i)=>'| [View '+(i+1)+']('+view(id+'-'+(i+1))+') | [Way '+s.way+'](https://www.openstreetmap.org/way/'+s.way+') | '+s.bearing+'° |'),'',
       'Sample tiles from [inspections.json](../../../inspections.json) — '+q.tiles.map(t=>'`'+t+'`').join(', ')+'.','',
-      'In your PR, use `Refs #'+p.issue+'`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.','',
+      'In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.','',
       credits+' [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).','',
       '[Next in this zone](../'+prev.id+'/)'])
   }
@@ -281,18 +287,18 @@ for(const z of zones){
       ...scenes.filter(p=>p!==cover).flatMap(p=>[zoom(p),''])]:
       ['The survey map is available while detailed views are in progress. Open a folder for its starting location and street checks.','']),
     '## Pick a neighborhood','',
-    'Each folder has a task, a sample location, two street views and the issue where contributors coordinate.','',
-    '| Folder | A place to start | Issue |','| --- | --- | --- |',...table,'',
+    epic(z)+' · [Find your barrio](../../research/)','','Each sample has two street views. Open the corresponding corregimiento and choose a barrio or locality under **Sub-issues**.','',
+    '| Folder | A place to start | Corregimientos |','| --- | --- | --- |',...table,'',
     credits+' [Attribution and reuse](../../GUIDE.md#coverage-and-attribution).'])
 }
 assert.equal(ids.size,24)
 assert.deepEqual([...ids].sort(),Object.keys(points).sort())
 page('zones/README.md',[
   '# Pick a neighborhood','',
-  'Detailed previews cover selected landmarks. All six zones are open to contributors. Choose a zone, open one folder and check its issue before starting. The links below lead to the current 3D model, short tours and work in progress.','',
+  'Detailed previews cover selected landmarks. All six zones are open to contributors. Choose a zone and select one barrio or locality in the [directory](../research/). The links below lead to the current 3D model, short tours and work in progress.','',
   '[Watch the project film]('+base+'#film) · [Full coverage plan](../NEIGHBORHOODS.md) · [Contribute](../CONTRIBUTING.md)','',
-  '| Zone | Neighborhood issues | Tour |','| --- | --- | --- |',
-  ...zones.map(z=>'| ['+z.name+']('+z.slug+'/) | '+z.places.map(p=>'['+p.id+']('+z.slug+'/'+p.id+'/) '+issue(p)).join(' · ')+' | '+clip(z)+' |'),'',
+  '| Zone | View packages | Tour |','| --- | --- | --- |',
+  ...zones.map(z=>'| ['+z.name+']('+z.slug+'/) · '+epic(z)+' | '+z.places.map(p=>'['+p.id+']('+z.slug+'/'+p.id+'/)').join(' · ')+' | '+clip(z)+' |'),'',
   'All building heights are in scope. The earlier Balboa, Calle 50, Paitilla and Ocean Reef studies kept a three-floor sample for comparison. Use the [district inventories](../BLOCKS.md) for current footprint coverage and mark unknown heights as estimates.','',
   '[Film transcript](FILM.md) · [How the public gallery is built](../site/)'])
 page('zones/FILM.md',[
@@ -310,4 +316,4 @@ for(const [path,content] of pages){
     writeFileSync(path,content)
   }else assert.equal(read(path),content,'Stale gallery page '+path)
 }
-console.log('Checked',pages.size,'pages and',ids.size,'issue links')
+console.log('Checked',pages.size,'pages and',ids.size,'view packages across',directory.length,'corregimientos')

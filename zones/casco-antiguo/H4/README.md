@@ -4,7 +4,9 @@
 
 Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#H4) · Issue [#33](https://github.com/Rolilink/open-pty/issues/33)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#H4) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
+
+**Corregimientos** · [El Chorrillo #148](https://github.com/Rolilink/open-pty/issues/148) · [Santa Ana #149](https://github.com/Rolilink/open-pty/issues/149)
 
 
 
@@ -26,13 +28,13 @@ Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
 Check a junction where the compact historic blocks meet the wider avenues.
 
-Read the discussion on [#33](https://github.com/Rolilink/open-pty/issues/33) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Historic-core transitions and connection to Cinta Costera III.
 
 ## Inspect the sample
 
-The survey starts at [5 de Mayo · Calidonia](https://rolilink.github.io/open-pty/map/#H4) (8.9627, -79.539403). Its 170 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [5 de Mayo · Calidonia](https://rolilink.github.io/open-pty/map/#H4) (8.9627, -79.539403). Its 170 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ The survey starts at [5 de Mayo · Calidonia](https://rolilink.github.io/open-pt
 
 Sample tiles from [inspections.json](../../../inspections.json) — `-1_0`, `-2_0`.
 
-In your PR, use `Refs #33`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

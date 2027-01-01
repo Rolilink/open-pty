@@ -4,7 +4,9 @@
 
 Corozal, Clayton, Ciudad del Saber, Miraflores, Pedro Miguel, Paraíso, Cocolí.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#Z3-gates) · Issue [#28](https://github.com/Rolilink/open-pty/issues/28)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#Z3-gates) · [Zone epic #135](https://github.com/Rolilink/open-pty/issues/135)
+
+**Corregimientos** · [Ancón #150](https://github.com/Rolilink/open-pty/issues/150) · [Veracruz #152](https://github.com/Rolilink/open-pty/issues/152)
 
 
 
@@ -12,13 +14,13 @@ Corozal, Clayton, Ciudad del Saber, Miraflores, Pedro Miguel, Paraíso, Cocolí.
 
 Verify a lock gate, chamber wall and the adjacent water level.
 
-Read the discussion on [#28](https://github.com/Rolilink/open-pty/issues/28) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — Locks, channel, shorelines, railway and elevation changes.
 
 ## Inspect the sample
 
-The survey starts at [Miraflores](https://rolilink.github.io/open-pty/map/#Z3) (8.9961, -79.5918). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [Miraflores](https://rolilink.github.io/open-pty/map/#Z3) (8.9961, -79.5918). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -27,7 +29,7 @@ The survey starts at [Miraflores](https://rolilink.github.io/open-pty/map/#Z3) (
 
 Sample tiles from [inspections.json](../../../inspections.json) — `-4_-2`, `-5_-2`.
 
-In your PR, use `Refs #28`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

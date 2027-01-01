@@ -1,14 +1,15 @@
 ## Area and issue
 
-Refs #<!-- Replace with the numeric zone issue ID. Keep partial work open. -->
+Refs #<!-- Replace with the numeric barrio or locality issue ID. Keep partial work open. -->
 
-<!-- Name the package, street limits, OSM IDs, tiles and any bordering issue. -->
+<!-- Name the survey key, package, street limits, OSM IDs, tiles and any bordering issue. -->
 
 ## Changes and evidence
 
 <!-- What changed? Link the record and exact open sources. Include author, date,
 revision, licence, credit, modifications and any share-alike obligations.
 Identify your own additions, rights holder, open licence, version and terms link.
+Use the scope in LICENSING.md and note any exceptions or existing grants.
 Separate measured or tagged values from estimates and remaining gaps. -->
 
 ## Contributor map

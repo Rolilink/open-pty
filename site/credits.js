@@ -47,7 +47,7 @@ function credit(e,m){
     field(dl,role(a),known+agentName(a)+status+(a.scope?' · '+a.scope:''))
   }
   field(dl,'Open weights',weight[use(e)])
-  if(e.issue)field(dl,'Zone issue',anchor(repo+'issues/'+e.issue,'#'+e.issue))
+  if(e.issue)field(dl,'Mapping issue',anchor(repo+'issues/'+e.issue,'#'+e.issue))
   return dl
 }
 function proof(e){

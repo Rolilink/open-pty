@@ -1,6 +1,6 @@
 # Tu barrio en 3D con un agente
 
-**[Ver el video en español · 2 min 13 s](https://github.com/user-attachments/assets/ba1eb15a-6f32-46e2-b7b1-063add13ae1f)** · [Elegir una tarea en GitHub](https://github.com/Rolilink/open-pty/issues) · [Guía completa](primer-aporte.md)
+**[Ver el video en español · 2 min 13 s](https://github.com/user-attachments/assets/ba1eb15a-6f32-46e2-b7b1-063add13ae1f)** · [Buscar mi barrio](../research/) · [Guía completa](primer-aporte.md)
 
 Tú eliges el lugar y decides qué se publica. El agente prepara las herramientas, modela y te muestra un recorrido. Cambia lo que está entre corchetes antes de copiar los mensajes.
 
@@ -33,7 +33,7 @@ Espera el aviso del programa. Pega tu clave y pulsa **Enter**. Es normal que no 
 
 ## 1:16 · Elige una tarea y pide un video
 
-En GitHub, abre **Issues**, elige una tarea pendiente y copia su enlace. Vuelve al agente. Describe algo que puedas reconocer a simple vista, como la entrada, los balcones o la acera de una esquina.
+En el [directorio](../research/), elige el corregimiento. Abre **Sub-issues** y copia el enlace de tu barrio. En Juan Díaz, entra primero en la localidad. Vuelve al agente. Describe algo que puedas reconocer a simple vista, como la entrada, los balcones o la acera de una esquina.
 
 ```text
 Quiero trabajar en [enlace de la tarea]. Mejora [lugar y detalles].
@@ -59,5 +59,7 @@ para abrir un pull request en Rolilink/open-pty. Relaciona la tarea,
 adjunta el recorrido e incluye las fuentes y las pruebas. Revisa que
 no haya claves ni archivos temporales. Pásame el enlace para seguirlo.
 ```
+
+Al enviar tu aporte, indica qué hiciste y quién lo creó. Consulta las [licencias del proyecto](../LICENSING.md). El código general usa MIT, los scripts que llaman a la API de Blender usan GPL-3.0-o-posterior y los modelos originales y las guías usan CC BY 4.0. Conserva las licencias previas y los créditos de los datos y las imágenes.
 
 Un pull request es una propuesta que el equipo puede revisar. El video muestra un ejemplo ya entregado, la [tarea de Río Abajo](https://github.com/Rolilink/open-pty/issues/21) y [Terrano Plaza en el PR 122](https://github.com/Rolilink/open-pty/pull/122). Elige una mejora pendiente para tu propio aporte.

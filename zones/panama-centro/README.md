@@ -21,13 +21,15 @@ Follow the waterfront from Avenida Balboa to Paitilla. Check each high-rise agai
 
 ## Pick a neighborhood
 
-Each folder has a task, a sample location, two street views and the issue where contributors coordinate.
+[Zone epic #133](https://github.com/Rolilink/open-pty/issues/133) · [Find your barrio](../../research/)
 
-| Folder | A place to start | Issue |
+Each sample has two street views. Open the corresponding corregimiento and choose a barrio or locality under **Sub-issues**.
+
+| Folder | A place to start | Corregimientos |
 | --- | --- | --- |
-| [C1 · Avenida Balboa](C1/) | Check one tower entrance and the gap to the next podium from two street views. | [#18](https://github.com/Rolilink/open-pty/issues/18) |
-| [C2 · Calle 50 and Paitilla](C2/) | Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline. | [#19](https://github.com/Rolilink/open-pty/issues/19) |
-| [C3 · Betania and Corredor Norte](C3/) | Follow one ramp past the shopping district and check its height over the road. | [#20](https://github.com/Rolilink/open-pty/issues/20) |
-| [C4 · Panamá Viejo](C4/) | Check the tower silhouette against the shoreline and the arches next to it. | [#21](https://github.com/Rolilink/open-pty/issues/21) |
+| [C1 · Avenida Balboa](C1/) | Check one tower entrance and the gap to the next podium from two street views. | [La Exposición o Calidonia #139](https://github.com/Rolilink/open-pty/issues/139) · [Bella Vista #140](https://github.com/Rolilink/open-pty/issues/140) |
+| [C2 · Calle 50 and Paitilla](C2/) | Match a Calle 50 tower to its footprint, or check a Paitilla or Ocean Reef roofline. | [Bella Vista #140](https://github.com/Rolilink/open-pty/issues/140) · [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141) |
+| [C3 · Betania and Corredor Norte](C3/) | Follow one ramp past the shopping district and check its height over the road. | [Curundú #142](https://github.com/Rolilink/open-pty/issues/142) · [Betania #143](https://github.com/Rolilink/open-pty/issues/143) · [Pueblo Nuevo #144](https://github.com/Rolilink/open-pty/issues/144) |
+| [C4 · Panamá Viejo](C4/) | Check the tower silhouette against the shoreline and the arches next to it. | [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141) · [Río Abajo #145](https://github.com/Rolilink/open-pty/issues/145) · [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146) |
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../GUIDE.md#coverage-and-attribution).

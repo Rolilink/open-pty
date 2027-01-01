@@ -1,6 +1,6 @@
 ---
 name: map-open-pty
-description: Map or review a Panamá neighborhood, street, landmark, terrain feature or evidence report in Rolilink/open-pty. Use when taking a zone issue, checking open data or imagery, building a Blender scene, correcting flat façades and balcony relief, or preparing a linked mapping PR with source records and visual checks.
+description: Map or review a Panamá neighborhood, street, landmark, terrain feature or evidence report in Rolilink/open-pty. Use when taking a barrio issue, checking open data or imagery, building a Blender scene, correcting flat façades and balcony relief, or preparing a linked mapping PR with source records and visual checks.
 ---
 
 # Map a piece of Open PTY
@@ -61,9 +61,10 @@ estimated height and separate asset coverage from visual fidelity.
 
 ## 1. Pick a small, verifiable change
 
-- Match the issue's package code to the [plan](../../../NEIGHBORHOODS.md).
+- Start in the [city directory](../../../research/). Follow zone → corregimiento → barrio or locality. Under Juan Díaz, choose a locality before a barrio. Keep the survey key and exact issue number. Check the package views in the [plan](../../../NEIGHBORHOODS.md).
   Read its comments and linked PRs. Claim one building, one path between
   named endpoints or one evidence check. Mention adjacent packages at seams.
+- Check the physical feature against the pinned boundary. Confirm independent evidence for a barrio name before assigning it. Record an unlocated name as unresolved. Use one record per shared feature across the seam.
 - Inspect `inspections.json` for the starting coordinates, tiles, ways and
   height counts. Open `/#C1`, `/#C1-1` and `/#C1-2` in the local viewer,
   replacing C1 with the selected ID. These are samples. Navigate to the
@@ -104,7 +105,8 @@ unresolved, record the gap and look for another input. Keep credentials,
 reference images, API payloads, caches and test captures out of commits. Never upload
 reference media as PR proof. Follow the [contribution terms](../../../CONTRIBUTING.md#your-own-work) for your
 original work. Record its open licence and scope separately.
-Do not assign a blanket licence to the project.
+Use the [project license table](../../../LICENSING.md) to select the default for each layer.
+Preserve existing grants, including CC0 dedications. Keep held material out of releases.
 
 ## 3. Write a reproducible evidence report
 
@@ -271,7 +273,7 @@ Inspect the local files in `.cache/inspection/`.
   and landmark detail. Record locations, bearings and blind spots. Attach
   credited renders or a short tour to the PR and verify signed-out access.
 - Use the [PR template](../../../.github/pull_request_template.md). Reference
-  the zone's **issue number**, record limits and leave the issue open for
+  the barrio or locality **issue number**, record limits and leave the issue open for
   remaining work. Report generated, modeled, reviewed and published stages
   separately. Maintainers handle final provenance and visual reviews.
 

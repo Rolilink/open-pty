@@ -4,7 +4,9 @@
 
 Amelia Denis de Icaza, Victoriano Lorenzo, Mateo Iturralde.
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#S1-transfer) · Issue [#22](https://github.com/Rolilink/open-pty/issues/22)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#S1-transfer) · [Zone epic #137](https://github.com/Rolilink/open-pty/issues/137)
+
+**Corregimientos** · [Amelia Denis de Icaza #162](https://github.com/Rolilink/open-pty/issues/162) · [Mateo Iturralde #165](https://github.com/Rolilink/open-pty/issues/165) · [Victoriano Lorenzo #166](https://github.com/Rolilink/open-pty/issues/166)
 
 
 
@@ -40,13 +42,13 @@ The approximately 61 m Aviñón height and the Plaza Verbo massing are visual es
 
 Check the relationship between station levels at one transfer point.
 
-Read the discussion on [#22](https://github.com/Rolilink/open-pty/issues/22) before starting. Comment with the feature ID or the street limits you will cover. A source check is a useful contribution on its own.
+Open the [directory](../../../research/) and choose a barrio or locality under the appropriate corregimiento above. Check the discussion and name one feature ID or stretch of street. You can also contribute an evidence check.
 
 **Also in scope** — San Miguelito interchange, Pan de Azúcar and hillside access.
 
 ## Inspect the sample
 
-The survey starts at [San Miguelito interchange](https://rolilink.github.io/open-pty/map/#S1) (9.030094, -79.50655). Its 850 m sample can cover only part of this issue. The camera above may show another location in the same area.
+The survey starts at [San Miguelito interchange](https://rolilink.github.io/open-pty/map/#S1) (9.030094, -79.50655). Its 850 m sample covers just one part of the package. The camera above may show another location in the same area.
 
 | Street view | OSM road | Camera bearing |
 | --- | --- | --- |
@@ -55,7 +57,7 @@ The survey starts at [San Miguelito interchange](https://rolilink.github.io/open
 
 Sample tiles from [inspections.json](../../../inspections.json) — `0_-3`, `0_-4`, `1_-3`, `1_-4`.
 
-In your PR, use `Refs #22`. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
+In your PR, write `Refs #` followed by the barrio issue number. Include the source revision, what changed, uncertainties and checks. Attach credited views for 3D work. Leave the issue open for anyone working on the next piece.
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../../GUIDE.md#coverage-and-attribution).
 

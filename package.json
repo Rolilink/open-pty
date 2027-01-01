@@ -1,6 +1,7 @@
 {
   "name": "open-pty",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "imports": {
     "#scene-list": {

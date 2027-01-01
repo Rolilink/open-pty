@@ -9,7 +9,7 @@ Each marker links to the underlying records and, for models, the 3D viewer. The 
 ## Include the record in the same PR
 
 1. Finish the geometry and source registers first. Run `npm run credits -- status` from the repository root. It lists changed feature IDs. Use `scene/<id>` for a Blender scene, `district/<OSM id>` for a generated building and `tile/<x>_<z>` for a survey cell.
-2. Save a short description in `.cache/entry.json`. Use your public contributor name, the actual date and the appropriate zone issue. The worked example below is fictional. Use `agents: []` if you used no agents. Keep personal emails, keys, account IDs, chat logs, local paths and private prompts out of the record.
+2. Save a short description in `.cache/entry.json`. Use your public contributor name, the actual date and the appropriate [barrio issue](../research/). The fictional example below uses a historical issue. For new work, use the number on the barrio or locality task. Use `agents: []` if you used no agents. Keep personal emails, keys, account IDs, chat logs, local paths and private prompts out of the record.
 
 ```json
 {

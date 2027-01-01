@@ -15,13 +15,15 @@ Compare the eastern skyline with the airport, Metro lines and foothills. Follow 
 
 ## Pick a neighborhood
 
-Each folder has a task, a sample location, two street views and the issue where contributors coordinate.
+[Zone epic #136](https://github.com/Rolilink/open-pty/issues/136) · [Find your barrio](../../research/)
 
-| Folder | A place to start | Issue |
+Each sample has two street views. Open the corresponding corregimiento and choose a barrio or locality under **Sub-issues**.
+
+| Folder | A place to start | Corregimientos |
 | --- | --- | --- |
-| [E1 · Costa del Este](E1/) | Check the steps in a waterfront podium or a Santa María tower. | [#14](https://github.com/Rolilink/open-pty/issues/14) |
-| [E2 · Don Bosco and Pedregal](E2/) | Compare a Metro track with the road beneath it and locate a station entrance. | [#15](https://github.com/Rolilink/open-pty/issues/15) |
-| [E3 · Tocumen and 24 de Diciembre](E3/) | Review the terminal canopy or a station approach in 24 de Diciembre. | [#16](https://github.com/Rolilink/open-pty/issues/16) |
-| [E4 · Pacora and Cerro Azul](E4/) | Follow a river crossing or check the grade of a short road in the hills. | [#17](https://github.com/Rolilink/open-pty/issues/17) |
+| [E1 · Costa del Este](E1/) | Check the steps in a waterfront podium or a Santa María tower. | [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146) · [Juan Díaz #153](https://github.com/Rolilink/open-pty/issues/153) · [Don Bosco #155](https://github.com/Rolilink/open-pty/issues/155) |
+| [E2 · Don Bosco and Pedregal](E2/) | Compare a Metro track with the road beneath it and locate a station entrance. | [Pedregal #154](https://github.com/Rolilink/open-pty/issues/154) · [Don Bosco #155](https://github.com/Rolilink/open-pty/issues/155) · [Las Mañanitas #156](https://github.com/Rolilink/open-pty/issues/156) |
+| [E3 · Tocumen and 24 de Diciembre](E3/) | Review the terminal canopy or a station approach in 24 de Diciembre. | [Tocumen #157](https://github.com/Rolilink/open-pty/issues/157) · [24 de Diciembre #158](https://github.com/Rolilink/open-pty/issues/158) |
+| [E4 · Pacora and Cerro Azul](E4/) | Follow a river crossing or check the grade of a short road in the hills. | [24 de Diciembre #158](https://github.com/Rolilink/open-pty/issues/158) · [Pacora #159](https://github.com/Rolilink/open-pty/issues/159) · [San Martín #160](https://github.com/Rolilink/open-pty/issues/160) · [Las Garzas #161](https://github.com/Rolilink/open-pty/issues/161) |
 
 Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0. [Attribution and reuse](../../GUIDE.md#coverage-and-attribution).

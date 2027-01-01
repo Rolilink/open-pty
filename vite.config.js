@@ -47,6 +47,15 @@ function publicFiles() {
     }
   }
   raw.set('THREE-LICENSE.txt','node_modules/three/LICENSE')
+  raw.set('OPEN-PTY-LICENSE.txt','LICENSE')
+  raw.set('OPEN-PTY-NOTICES.txt',Buffer.from(
+    'Open PTY · https://github.com/Rolilink/open-pty/blob/main/LICENSING.md\n\n'+
+    readFileSync('LICENSING.md','utf8').replace(/\]\((?!https?:|#)/g,'](https://github.com/Rolilink/open-pty/blob/main/')
+  ))
+  for(const license of ['CC-BY-4.0','CC0-1.0','GPL-3.0-or-later']){
+    const file='LICENSES/'+license+'.txt'
+    raw.set(file,file)
+  }
   return raw
 }
 

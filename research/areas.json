@@ -1,0 +1,571 @@
+{
+  "index": 132,
+  "corregimientos": [
+    {
+      "key": "cor-east-528",
+      "name": "La Exposición o Calidonia",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 139,
+      "packages": [
+        "C1"
+      ],
+      "osm": "r11381614",
+      "version": 10,
+      "barrios": 4,
+      "localities": 0,
+      "leads": 3
+    },
+    {
+      "key": "cor-east-546",
+      "name": "Bella Vista",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 140,
+      "packages": [
+        "C1",
+        "C2"
+      ],
+      "osm": "r11381324",
+      "version": 11,
+      "barrios": 11,
+      "localities": 0,
+      "leads": 5
+    },
+    {
+      "key": "cor-east-554",
+      "name": "San Francisco",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 141,
+      "packages": [
+        "C2",
+        "C4"
+      ],
+      "osm": "r11381034",
+      "version": 16,
+      "barrios": 25,
+      "localities": 0,
+      "leads": 9
+    },
+    {
+      "key": "cor-east-532",
+      "name": "Curundú",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 142,
+      "packages": [
+        "C3"
+      ],
+      "osm": "r11382004",
+      "version": 5,
+      "barrios": 9,
+      "localities": 0,
+      "leads": 3
+    },
+    {
+      "key": "cor-east-536",
+      "name": "Betania",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 143,
+      "packages": [
+        "C3"
+      ],
+      "osm": "r11385188",
+      "version": 19,
+      "barrios": 34,
+      "localities": 0,
+      "leads": 20
+    },
+    {
+      "key": "cor-east-550",
+      "name": "Pueblo Nuevo",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 144,
+      "packages": [
+        "C3"
+      ],
+      "osm": "r11385357",
+      "version": 15,
+      "barrios": 20,
+      "localities": 0,
+      "leads": 11
+    },
+    {
+      "key": "cor-east-564",
+      "name": "Río Abajo",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 145,
+      "packages": [
+        "C4"
+      ],
+      "osm": "r11385307",
+      "version": 13,
+      "barrios": 34,
+      "localities": 0,
+      "leads": 12
+    },
+    {
+      "key": "cor-east-560",
+      "name": "Parque Lefevre",
+      "district": "Panamá",
+      "epic": 133,
+      "issue": 146,
+      "packages": [
+        "C4",
+        "E1"
+      ],
+      "osm": "r11380922",
+      "version": 18,
+      "barrios": 24,
+      "localities": 0,
+      "leads": 8
+    },
+    {
+      "key": "cor-east-516",
+      "name": "San Felipe",
+      "district": "Panamá",
+      "epic": 134,
+      "issue": 147,
+      "packages": [
+        "H1",
+        "H2",
+        "H3"
+      ],
+      "osm": "r11381880",
+      "version": 5,
+      "barrios": 1,
+      "localities": 0,
+      "leads": 0
+    },
+    {
+      "key": "cor-east-520",
+      "name": "El Chorrillo",
+      "district": "Panamá",
+      "epic": 134,
+      "issue": 148,
+      "packages": [
+        "H4"
+      ],
+      "osm": "r11381891",
+      "version": 7,
+      "barrios": 2,
+      "localities": 0,
+      "leads": 1
+    },
+    {
+      "key": "cor-east-524",
+      "name": "Santa Ana",
+      "district": "Panamá",
+      "epic": 134,
+      "issue": 149,
+      "packages": [
+        "H4"
+      ],
+      "osm": "r11381981",
+      "version": 14,
+      "barrios": 4,
+      "localities": 0,
+      "leads": 4
+    },
+    {
+      "key": "cor-east-587",
+      "name": "Ancón",
+      "district": "Panamá",
+      "epic": 135,
+      "issue": 150,
+      "packages": [
+        "Z1",
+        "Z3",
+        "Z4"
+      ],
+      "osm": "r11382233",
+      "version": 20,
+      "barrios": 50,
+      "localities": 17,
+      "leads": 21
+    },
+    {
+      "key": "cor-west-13",
+      "name": "Arraiján Centro",
+      "district": "Arraiján",
+      "epic": 135,
+      "issue": 151,
+      "packages": [
+        "Z2",
+        "Z4"
+      ],
+      "osm": "r11491018",
+      "version": 19,
+      "barrios": 63,
+      "localities": 9,
+      "leads": 14
+    },
+    {
+      "key": "cor-west-65",
+      "name": "Veracruz",
+      "district": "Arraiján",
+      "epic": 135,
+      "issue": 152,
+      "packages": [
+        "Z2",
+        "Z3"
+      ],
+      "osm": "r11364567",
+      "version": 13,
+      "barrios": 36,
+      "localities": 6,
+      "leads": 6
+    },
+    {
+      "key": "cor-east-568",
+      "name": "Juan Díaz",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 153,
+      "packages": [
+        "E1"
+      ],
+      "osm": "r11378663",
+      "version": 10,
+      "barrios": 108,
+      "localities": 0,
+      "leads": 24
+    },
+    {
+      "key": "cor-east-574",
+      "name": "Pedregal",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 154,
+      "packages": [
+        "E2"
+      ],
+      "osm": "r11378457",
+      "version": 2,
+      "barrios": 70,
+      "localities": 3,
+      "leads": 10
+    },
+    {
+      "key": "cor-east-871",
+      "name": "Don Bosco",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 155,
+      "packages": [
+        "E2",
+        "E1"
+      ],
+      "osm": "r11378601",
+      "version": 6,
+      "barrios": 48,
+      "localities": 0,
+      "leads": 19
+    },
+    {
+      "key": "cor-east-725",
+      "name": "Las Mañanitas",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 156,
+      "packages": [
+        "E2"
+      ],
+      "osm": "r11378321",
+      "version": 5,
+      "barrios": 31,
+      "localities": 3,
+      "leads": 9
+    },
+    {
+      "key": "cor-east-715",
+      "name": "Tocumen",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 157,
+      "packages": [
+        "E3"
+      ],
+      "osm": "r11377914",
+      "version": 3,
+      "barrios": 45,
+      "localities": 5,
+      "leads": 12
+    },
+    {
+      "key": "cor-east-738",
+      "name": "24 de Diciembre",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 158,
+      "packages": [
+        "E3",
+        "E4"
+      ],
+      "osm": "r11377429",
+      "version": 8,
+      "barrios": 24,
+      "localities": 12,
+      "leads": 13
+    },
+    {
+      "key": "cor-east-637",
+      "name": "Pacora",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 159,
+      "packages": [
+        "E4"
+      ],
+      "osm": "r11375677",
+      "version": 7,
+      "barrios": 46,
+      "localities": 31,
+      "leads": 19
+    },
+    {
+      "key": "cor-east-688",
+      "name": "San Martín",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 160,
+      "packages": [
+        "E4"
+      ],
+      "osm": "r11375604",
+      "version": 3,
+      "barrios": 0,
+      "localities": 22,
+      "leads": 7
+    },
+    {
+      "key": "cor-east-846",
+      "name": "Las Garzas",
+      "district": "Panamá",
+      "epic": 136,
+      "issue": 161,
+      "packages": [
+        "E4"
+      ],
+      "osm": "r11378525",
+      "version": 5,
+      "barrios": 48,
+      "localities": 13,
+      "leads": 16
+    },
+    {
+      "key": "cor-east-883",
+      "name": "Amelia Denis de Icaza",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 162,
+      "packages": [
+        "S1"
+      ],
+      "osm": "r11482516",
+      "version": 10,
+      "barrios": 30,
+      "localities": 0,
+      "leads": 11
+    },
+    {
+      "key": "cor-east-893",
+      "name": "Belisario Porras",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 163,
+      "packages": [
+        "S2"
+      ],
+      "osm": "r11482888",
+      "version": 10,
+      "barrios": 24,
+      "localities": 0,
+      "leads": 2
+    },
+    {
+      "key": "cor-east-902",
+      "name": "José Domingo Espinar",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 164,
+      "packages": [
+        "S4"
+      ],
+      "osm": "r11482967",
+      "version": 6,
+      "barrios": 67,
+      "localities": 0,
+      "leads": 14
+    },
+    {
+      "key": "cor-east-911",
+      "name": "Mateo Iturralde",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 165,
+      "packages": [
+        "S1"
+      ],
+      "osm": "r8389284",
+      "version": 4,
+      "barrios": 6,
+      "localities": 0,
+      "leads": 0
+    },
+    {
+      "key": "cor-east-917",
+      "name": "Victoriano Lorenzo",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 166,
+      "packages": [
+        "S1"
+      ],
+      "osm": "r8389112",
+      "version": 22,
+      "barrios": 14,
+      "localities": 0,
+      "leads": 8
+    },
+    {
+      "key": "cor-east-923",
+      "name": "Arnulfo Arias",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 167,
+      "packages": [
+        "S3"
+      ],
+      "osm": "r11483078",
+      "version": 7,
+      "barrios": 25,
+      "localities": 0,
+      "leads": 2
+    },
+    {
+      "key": "cor-east-933",
+      "name": "Belisario Frías",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 168,
+      "packages": [
+        "S2"
+      ],
+      "osm": "r10583752",
+      "version": 13,
+      "barrios": 11,
+      "localities": 0,
+      "leads": 2
+    },
+    {
+      "key": "cor-east-941",
+      "name": "Omar Torrijos",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 169,
+      "packages": [
+        "S3"
+      ],
+      "osm": "r10583798",
+      "version": 18,
+      "barrios": 31,
+      "localities": 0,
+      "leads": 6
+    },
+    {
+      "key": "cor-east-950",
+      "name": "Rufina Alfaro",
+      "district": "San Miguelito",
+      "epic": 137,
+      "issue": 170,
+      "packages": [
+        "S4"
+      ],
+      "osm": "r11483091",
+      "version": 5,
+      "barrios": 32,
+      "localities": 0,
+      "leads": 4
+    },
+    {
+      "key": "cor-east-630",
+      "name": "Las Cumbres",
+      "district": "Panamá",
+      "epic": 138,
+      "issue": 171,
+      "packages": [
+        "N1"
+      ],
+      "osm": "r11480386",
+      "version": 10,
+      "barrios": 56,
+      "localities": 3,
+      "leads": 13
+    },
+    {
+      "key": "cor-east-773",
+      "name": "Ernesto Córdoba Campos",
+      "district": "Panamá",
+      "epic": 138,
+      "issue": 172,
+      "packages": [
+        "N2"
+      ],
+      "osm": "r11403433",
+      "version": 9,
+      "barrios": 78,
+      "localities": 1,
+      "leads": 8
+    },
+    {
+      "key": "cor-east-761",
+      "name": "Alcalde Díaz",
+      "district": "Panamá",
+      "epic": 138,
+      "issue": 173,
+      "packages": [
+        "N3"
+      ],
+      "osm": "r11479515",
+      "version": 8,
+      "barrios": 38,
+      "localities": 4,
+      "leads": 3
+    },
+    {
+      "key": "cor-east-611",
+      "name": "Chilibre",
+      "district": "Panamá",
+      "epic": 138,
+      "issue": 174,
+      "packages": [
+        "N3"
+      ],
+      "osm": "r11480533",
+      "version": 15,
+      "barrios": 35,
+      "localities": 11,
+      "leads": 7
+    },
+    {
+      "key": "cor-east-783",
+      "name": "Caimitillo",
+      "district": "Panamá",
+      "epic": 138,
+      "issue": 175,
+      "packages": [
+        "N4"
+      ],
+      "osm": "r11479836",
+      "version": 16,
+      "barrios": 17,
+      "localities": 53,
+      "leads": 8
+    }
+  ]
+}
