@@ -449,6 +449,12 @@ At a lock or rail crossing, check a low side view and an end view of each machin
 
 Walk uphill past both jambs, the landing and the foot of every entrance support. Follow the curb past both ends of the zebra crossing. Render the actual road colour with the paint in place. Check shade, grass and paths around the waiting area. A visible pad alone does not establish step-free access. Test each distant bus stop and isolated building with its own sampling window.
 
+### Review a waterfront entrance from both directions
+
+Pair the real approach with an oblique render that shows the path, the full landing and the door together. Inspect from below and from the deck. A crop at the near plane can hide a step or make a supported edge look detached. Check both jambs and sample the walking width against the retained mesh at every level of detail. Record measurements and any unresolved curb or access restriction.
+
+Keep water, shore, gangway and adjoining buildings under separate ownership. Trace a pale strip over water to its original way before adding supports. A camera near a gate does not identify the gate. Preserve uncertainty if the photograph faces the opposite shore.
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

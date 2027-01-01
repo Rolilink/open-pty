@@ -1789,6 +1789,64 @@ const fieldViews = [
   ['street-amador-pencas-bajo-detail','Amador · puerta a nivel',-2812.17,3865.436,5.023,69.633,4.453,6.632],
   ['street-amador-pencas-cerca','Amador · al pie de Pencas',-2808.2,3868.4,10.309,34.601,-2.986,6.063],
   ['Z1-amador-isla','Calzada · bandera y jardín',-2765,4013,54,172,68,4.2],
+  ['Z1-naosplayita','Naos · La Playita y los alquileres',-1092,6135,163.695,-138.434,30.062,4],
+  ['street-amador-naosplayita','Naos · Llegada al hotel',-1093.23,6160.4,20.115,-54.108,-7.915,3.42],
+  ['street-amador-naosplayita-detail','Naos · Umbral del vestíbulo',-1107.18,6154.13,5.163,41.781,-0.111,3.26],
+  ['street-amador-naosplayita-lateral','Naos · Parrilla junto al mar',-1127.65,6115.25,11.589,-53.984,4.851,5.81],
+  ['street-amador-naosplayita-retorno','Naos · Alquiler junto al parque',-1047.33,6096.34,8.432,-157.616,4.762,1.66],
+  ['Z1-naoslaboratorio','Naos · Pabellones del Smithsonian',-1365,5940,256.88,143.673,34.772,8.5],
+  ['street-amador-naoslaboratorio','Naos · Pabellón 359',-1335,5971.3,36.026,93.429,-14.086,3.732],
+  ['street-amador-naoslaboratorio-detail','Naos · Fachada del 356',-1390.038,5902,14.29,80.474,-5.985,4.22],
+  ['street-amador-naoslaboratorio-lateral','Naos · Entrada del 356',-1393.031,5899.104,7.863,95.686,-4.179,4.257],
+  ['Z1-naosmuelle','Naos · Muelle y anexos',-1548,5747,713.566,-50.896,40.35,3],
+  ['street-amador-naosmuelle','Naos · Pabellón de pesca',-1776,5535,35.511,122.347,-0.355,2.03],
+  ['street-amador-naosmuelle-detail','Naos · Descanso del pabellón',-1772,5535,18.963,127.716,-0.453,1.65],
+  ['street-amador-naosmuelle-lateral','Naos · Entrada a Mine Dock',-1612.546,5742.449,5.1,80.892,7.217,2.03],
+  ['street-amador-naosmuelle-retorno','Naos · Costa del Smithsonian',-1421,5809,27.624,-43.531,3.009,3.1],
+  ['Z1-naosculebra','Naos · Punta Culebra y la terminal',-975,6383,363.974,-63.966,37.345,4.21],
+  ['street-amador-naosculebra','Naos · Aproximación a la terminal',-959.1,6277.34,10.899,24.801,-1.525,1.66],
+  ['street-amador-naosculebra-detail','Naos · Acceso al acuario',-985.77,6561.61,6.858,177.743,-1.588,1.66],
+  ['street-amador-naosculebra-lateral','Naos · Pabellón de mariposas',-944.86,6492.218,5.1,-68.344,0.392,1.66],
+  ['Z1-naosharbour','Naos · Residencias de Naos',-1456,6118,161.719,-18.808,25.649,13],
+  ['street-amador-naosharbour','Naos · Residencias de Naos',-1465.45,6094.79,12.442,141.086,7.435,12.81],
+  ['street-amador-naosharbour-detail','Naos · Umbral residencial',-1466.21,6096.32,8.267,168.595,4.371,11.58],
+  ['street-amador-naosharbour-lateral','Naos · Terrazas de la ladera',-1455.73,6133.93,7.74,-6.076,-21.924,6.22],
+  ['Z1-naoscalzada','Naos · Avenida Amador',-1543,5720,477.194,-15.292,30.892,2],
+  ['street-amador-naoscalzada','Naos · Calzada de Amador',-1858.24,5399.86,28,-138.693,0.962,2.12],
+  ['street-amador-naoscalzada-detail','Naos · Cruce del parque',-915.3,6080.4,28.96,-84.746,2.018,2.12],
+  ['street-amador-naoscalzada-lateral','Naos · Entrada del instituto',-1305.91,5975.88,11.171,102.879,-0.308,4.54],
+  ['street-amador-naoscalzada-retorno','Naos · Parada frente al instituto',-1293.92,5984.66,8.254,154.677,-0.902,4.87],
+  ['Z1-naosparque','Naos · Parque de la Calzada',-1042,6031,285.712,0,37.391,1.5],
+  ['street-amador-naosparque','Naos · Retorno del parque',-916.6,6045.22,24.04,12.151,0.524,2.12],
+  ['street-amador-naosparque-detail','Naos · Ingreso al circuito',-916.6,6045.22,16.346,12.149,-0.238,2.032],
+  ['street-amador-naosparque-lateral','Naos · Mirador Amador',-1059.92,6029.76,13.286,-3.285,3.452,2.08],
+  ['Z1-naossendero','Naos · Senderos de la isla',-1085,6220,242.275,120.964,47.632,1],
+  ['street-amador-naossendero','Naos · Sendero de La Playita',-1115.08,6162.69,28.388,-154.196,5.01,5.867],
+  ['street-amador-naossendero-detail','Naos · Desvío de grava',-988.13,6334.21,18.311,-168.856,4.102,2.03],
+  ['street-amador-naossendero-lateral','Naos · Arranque de escalera',-940.726,6470.417,7.383,-87.839,-18.479,1.97],
+  ['Z1-naosbosque','Naos · Bosque de Naos',-1260,6125,678.612,-131.955,11.229,17.85],
+  ['street-amador-naosbosque','Naos · Ladera sobre la Calzada',-1438,5902,70.654,-172.947,-4.433,2.791],
+  ['street-amador-naosbosque-detail','Naos · Entrada de Punta Culebra',-1087.4,6204.67,15.323,-131.823,2.233,2.67],
+  ['street-amador-naosescalones','Punta Culebra · Retorno desde el mirador',-942.594,6470.34,6.316,92.881,25.307,5.78],
+  ['Z1-naosmirador','Naos · Punta Culebra desde el muelle',-947,6485,140.961,119.887,44.614,3],
+  ['street-amador-naospatio','La Playita · Desde el patio',-1095.44,6156.73,12.76,-25.983,-0.135,3.37],
+  ['street-amador-naosvestibulo','La Playita · Entrada al hotel',-1107.18,6154.13,6.111,26.061,3.471,3.67],
+  ['street-amador-naosacceso','Laboratorio · Pavimento y peldaños',-1393.031,5899.104,7.86,95.686,-3.779,4.312],
+  ['street-amador-naosbancas','Muelle · Paseo de acceso',-1765.13,5529.896,17.494,85.818,1.887,2.026],
+  ['street-amador-naosdomo','Punta Culebra · Umbral del domo',-946.951,6492.304,7.834,-71.833,6.45,2.03],
+  ['street-amador-naosgarita','Punta Culebra · Entrada y verja',-1090.54,6207.15,10.494,-158.352,6.017,2.95],
+  ['street-amador-naoscruce','Naos · Cruce del parque',-913,6074,24.775,59.931,27.605,12],
+  ['street-amador-naosisleta','Naos · Refugio junto a la rotonda',-1528,5747,25.642,79.695,29.303,13],
+  ['street-amador-naospie','Punta Culebra · Desde la vereda',-943.394,6470.308,9.194,-34.643,-4.242,1.97],
+  ['street-amador-naosdescanso','Punta Culebra · Descanso superior',-942.494,6470.345,6.219,87.662,36.854,6.75],
+  ['Z1-naospabellon','Muelle · Desde la costa',-1768,5534,81,44.397,29.624,1.8],
+  ['street-amador-naosacuario','Punta Culebra · Acuario',-984.969,6560.506,8.299,117.429,4.492,2.03],
+  ['street-amador-naoscontacto','Punta Culebra · Acceso lateral',-987.29,6546.987,7.885,105.956,6.189,2.03],
+  ['street-amador-naosterminal','Punta Culebra · Terminal',-957.478,6280.239,11.694,12.329,4.561,2.03],
+  ['street-amador-naosingreso','Punta Culebra · Llegada',-1088.15,6198.887,25.656,-102.99,-3.352,3.4],
+  ['street-amador-naosrefugionorte','Isleta · Desde el norte',-1532,5755,17.561,149.036,5.064,2.1],
+  ['street-amador-naosrefugiosur','Isleta · Desde el sur',-1524,5739,17.562,-30.964,5.096,2.11],
+  ['street-amador-naospeaton','Parque · A pie',-912.7,6058.8,10.57,-12.707,8.432,2.07],
   ['Z1-biomuseo','Biomuseo · pliegues y galerías',-2724,4211,145,73,36,8.2],
   ['Z1-biocosta','Biomuseo · ruta de la costa',-2723,4210,352,19,57,4.5],
   ['Z1-biojardin','Jardines del Biomuseo · recorridos',-2741,4200,223,-55,56,4.6],
@@ -2129,9 +2187,9 @@ function inspect(id,immediate=true) {
   if(id==='Z4-centenariobosque') {
     $('#coverage').textContent='Estimated woodland · ESA WorldCover 2021 and OpenStreetMap · #1588'
   }
-  if(id.startsWith('street-amador-')||/^Z1-(bio|amador)/.test(id)) {
+  if(id.startsWith('street-amador-')||/^Z1-(bio|amador|naos)/.test(id)) {
     $('#coverage').hidden=false
-    $('#coverage').textContent=/^(Z1-amadorpatio|street-amador-(galera|estacionar|jardin))/.test(id)
+    $('#coverage').textContent=/^(Z1-amadorpatio|street-amador-(galera|estacionar|jardin))/.test(id)||/naos(muelle|culebra|harbour|parque|sendero|bosque|escalones|mirador|domo|garita|pie|descanso|bancas|pabellon|acuario|contacto|terminal|ingreso)/.test(id)
       ?'Estudio provisional · volúmenes y accesos por confirmar'
       :'OpenStreetMap · alturas, jardines y acabados estimados'
   }
@@ -2179,7 +2237,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
-  else if(portrait && /^Z1-(bio|amador)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
+  else if(portrait && /^Z1-(bio|amador|naos)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
   else if(portrait && /^Z3-cocoli/.test(id)) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && /^Z3-pedro(equipos|vias?|patio|naves|paradas|ladera|darsena|casetas|tren|cocheras)/.test(id)) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id.startsWith('Z3-mira')) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)

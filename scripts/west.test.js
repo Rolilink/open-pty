@@ -134,12 +134,14 @@ test('native sites resist small zoom reversals and preserve named colour groups'
       ? ['Concrete','Metal','Paint',['chagres','pacora'].includes(m.id)?'Pavement':'Asphalt']
       : m.id==='ecuadoroeste'
         ? ['Concrete','Leaf','Trunk','Turf']
+        : m.id==='naosbosque' ? ['Bark','Blossoms','Ground','Vegetation']
         : ['Concrete','Glass','Metal','Paint']
     assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)
     assert.equal(primitives.length,4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
-    const lockRadius={cocolicanal:910,cocolipresas:1120,cocolitaller:980,
+    const lockRadius={naoscalzada:905,naossendero:895,naosbosque:755,
+      cocolicanal:910,cocolipresas:1120,cocolitaller:980,
       cocolivias:940,cocoliborde:895,cocolinaves:960,pedroparadas:1210}[m.id]
     const phoneRadius=spanRadius??lockRadius??510
     assert.equal(levelFor(m,phoneRadius-1,true,'mid'),'near')

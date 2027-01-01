@@ -1,0 +1,60 @@
+{
+  "key": "naos-costas-20270101",
+  "issue": 1592,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Punta Culebra, the pier and residential slopes. Preliminary buildings, lookout, park, cycle loop, paths and stairs. See #1593 and #1610.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Stepped massing, vegetation and street furniture, park edges, paving, connectors and stair flights.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Ground clearances and route continuity.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/naosmuelle": {
+      "before": null,
+      "after": "9b1a67ab03dcdc2576a9ab5c11cd20db6c59b638c5350e2c07e7938629740843"
+    },
+    "scene/naosculebra": {
+      "before": null,
+      "after": "919cab1a0c22d9773a6cc0124cc379480e9978c97a7989e2e2de9bfbc95ddfc1"
+    },
+    "scene/naosharbour": {
+      "before": null,
+      "after": "6b08e909f6fddc12d5f4d8253f3bc8c716dea5ef6cbcb625ca0b6f97536870b5"
+    },
+    "scene/naosparque": {
+      "before": null,
+      "after": "022f3d4c82e371b5567128e808542c746e0c37d5821af4dceea04d317dbd88aa"
+    },
+    "scene/naossendero": {
+      "before": null,
+      "after": "9ea4ea257018b344ebc602cb202d86eb9af1949a1961c3cbc005f758edcdb8a2"
+    }
+  }
+}
