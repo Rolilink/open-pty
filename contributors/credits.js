@@ -165,7 +165,7 @@ async function start(){
   const {places,edits}=data
   const current=m=>edits[m.edits[0]]
   const pickById=new Map(places.map(m=>[m.id,m]))
-  const fromHash=()=>pickById.get(location.hash.slice(1))
+  const fromHash=()=>pickById.get(location.hash==='#scene/americasarco'?'scene/americas':location.hash.slice(1))
   const first=fromHash()||pickById.get('scene/princesa')||places.find(m=>m.kind==='scene')
   const names=new Set(),agents=new Set()
   for(const m of places){

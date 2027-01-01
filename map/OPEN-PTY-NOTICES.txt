@@ -22,6 +22,13 @@ The [Blender FAQ](https://www.blender.org/support/faq/) explains the distinction
 
 For example, a credit for an adapted CC BY model could read “Open PTY, [author and model title], [permanent link], CC BY 4.0. Materials and level of detail changed.” Replace the brackets and link the license. Include separate map and terrain notices when used.
 
+### Las Bóvedas and Puente de las Américas
+
+- [cababa’s ten Plaza de Francia and Las Bóvedas scenes](https://github.com/Rolilink/open-pty/pull/104) use [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) for the original work. Each scene has its own reference register.
+- [Puente de las Américas](https://github.com/Rolilink/open-pty/blob/main/models/skyline/americas.md#terms) by Gilberto Ramos ([cpu-16](https://github.com/cpu-16)) uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the geometry and notes. The generator, test and contributed viewer changes carry his CC0 1.0 dedication. The viewer places the original model over the mapped road and walkways.
+
+Both contributions retain the separate OpenStreetMap and photo credits in their source registers.
+
 ## Data, images and dependencies
 
 - The [source register](https://github.com/Rolilink/open-pty/blob/main/SOURCES.md) and [research directory](https://github.com/Rolilink/open-pty/blob/main/research/) identify the applicable sources and modifications. Copernicus WorldDEM-30 requires its modified-product credit and disclaimer. ESA WorldCover, census tables and other independent data retain their stated terms.
