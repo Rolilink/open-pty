@@ -1,8 +1,9 @@
-"""Inventory pinned coastal survey outlines for the quick block builder.
+"""Inventory pinned city and Canal survey outlines for the quick block builder.
 
 Saber and Santa María are reproducible projected samples of Ancón and
 Juan Díaz. Their inclusive windows select public footprint interior points.
-San Felipe and Santa Ana use their entire pinned CSVs.
+San Felipe, Santa Ana and El Chorrillo use their full field tables.
+In Ancón, the separate work windows are not official neighborhood boundaries.
 """
 # SPDX-License-Identifier: CC0-1.0
 from argparse import ArgumentParser
@@ -24,6 +25,12 @@ from centro_inventory import REVIEW, levels, read_pbf
 from city import OUT, height, rings
 
 AREAS = {
+    "perico-flamenco": (150, 11382233, "Ancón", (-830, 5600, 650, 7430)),
+    "el-chorrillo": (148, 11381891, "El Chorrillo", None),
+    "balboa-puerto": (150, 11382233, "Ancón", (-6350, 120, -3280, 3180)),
+    "riberas": (150, 11382233, "Ancón", (-11200, -6750, -7461, -1530)),
+    "amador-sur": (150, 11382233, "Ancón", (-3460, 3150, -1990, 5200)),
+    "gamboa-sur": (150, 11382233, "Ancón", (-19600, -20200, -12000, -9000)),
     "san-felipe": (147, 11381880, "San Felipe", None),
     "santa-ana": (149, 11381981, "Santa Ana", None),
     "saber": (150, 11382233, "Ancón", (-7460, -4120, -6275, -2600)),
@@ -116,6 +123,11 @@ def select(area, rows, anchors, mapped, skipped):
         point = footprint.representative_point()
         if sample is not None and not sample.covers(point):
             skipped["outsideSample"].append(ref)
+            continue
+        # The mainland and port windows meet on a narrow strip. Resolve
+        # that strip identically even when rebuilding just one neighborhood.
+        if area == "amador-sur" and box(*AREAS["balboa-puerto"][3]).covers(point):
+            skipped["portWindow"].append(ref)
             continue
         if ref not in mapped:
             skipped["missingValidPinnedGeometry"].append(ref)
@@ -235,7 +247,7 @@ def main():
     rows = {area: candidates(area, surveys[area], excluded, skipped[area]) for area in areas}
     anchors, roads = anchors_and_roads(set().union(*(batch.keys() for batch in rows.values())))
     boundaries = {AREAS[a][1]: AREAS[a][2] for a in areas}
-    _, axis, buildings, parts = read_pbf(PBF, boundaries, window=(-14000, -14000, 14000, 3500))
+    _, axis, buildings, parts = read_pbf(PBF, boundaries, window=(-20500, -20800, 14000, 8000))
     mapped = buildings | parts
     selected = {area: dict(select(area, rows[area], anchors, mapped, skipped[area])) for area in areas}
     reserved = set().union(*excluded, *(batch.keys() for batch in selected.values()))

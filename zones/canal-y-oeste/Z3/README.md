@@ -44,6 +44,12 @@ From the [lower road](https://rolilink.github.io/open-pty/map/#street-canal-mira
 
 [Chambers](../../../models/skyline/miracanal.md) · [Control house](../../../models/canal/miraflores.md) · [Visitor centre](../../../models/casco/mirador.md) · [Cinema](../../../models/skyline/miracine.md) · [Terrace](../../../models/skyline/miraloma.md) · [Stops and parking](../../../models/skyline/miracalle.md) · [Workshops](../../../models/skyline/mirataller.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1578)
 
+## Canal banks
+
+[282 provisional outlines](https://rolilink.github.io/open-pty/map/#Z3-calriberas) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calriberas1) · [Area photos](../../../evidence/blocks/riberas.json) · [Review #1611](https://github.com/Rolilink/open-pty/issues/1611)
+
+Separate low service buildings from neighboring homes. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
 ## Ciudad del Saber
 
 Follow the [campus approach](https://rolilink.github.io/open-pty/map/#street-centro-saberverde) to [the crossings](https://rolilink.github.io/open-pty/map/#street-centro-saberverde-detail). The [landscape sample](../../../models/skyline/saberverde.md) sits among [253 provisional buildings](https://rolilink.github.io/open-pty/map/#Z3-saberbarrio). [Check one entrance in #1600](https://github.com/Rolilink/open-pty/issues/1600).

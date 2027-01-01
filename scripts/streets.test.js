@@ -49,7 +49,21 @@ test('survey covers both corridors, the peninsula and each artificial island',()
 })
 
 test('the base and street layers stream on demand with one owner per building',async()=>{
-  assert.equal(districtTile('-5_-2',()=>assert.fail('unrelated tile')),null)
+  // The former empty test tile now has a Canal-bank layer. Check that
+  // exact request and every remaining manifest cell without a district.
+  const paths=[]
+  await districtTile('-5_-2',path=>{paths.push(path);return read('public/'+path)})
+  assert.deepEqual(paths,['blocks/riberas/-5_-2.json'])
+  const active=new Set([...Object.keys(base.tiles),...Object.keys(book.tiles),
+    ...Object.values(read('src/block-tiles.json')).flat(),'1_-2'])
+  let empty=0
+  for(const {x,z} of read('public/city/manifest.json').tiles){
+    const key=x+'_'+z
+    if(active.has(key))continue
+    assert.equal(districtTile(key,()=>assert.fail('unrelated tile '+key)),null)
+    empty++
+  }
+  assert(empty>0)
   const checked=[]
   for(const [key,{buildings,triangles,sha256}] of Object.entries(book.tiles)){
     const source='public/streets/'+key+'.json',mesh=read(source)

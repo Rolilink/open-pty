@@ -350,6 +350,16 @@ lesson back into this skill before starting another group.
 
 ### Check the last metre of a walk
 
+For a sloped street, record three separate measurements. Follow the
+foundation across the terrain triangles, measure both sides of each
+threshold, then check the lowest projecting canopy, shutter or lintel
+along the approach. A buried foundation can still have a floating door.
+Frame the full curb, both jambs and the shelter from the front and on
+the diagonal. Keep a view facing a blank wall only when it explains
+an actual blind return or ruin. For curved waterfront rows, inspect
+both ends against the waterline as well as the street. Treat a quick
+model's apparent accessibility as unverified.
+
 Trace a route from the retained street surface through the crossing,
 curb cut, path and ramp to the actual door. Probe the exported triangles
 at the center and both edges at all three distances. A shared centerline

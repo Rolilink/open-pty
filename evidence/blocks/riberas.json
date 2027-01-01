@@ -1,0 +1,233 @@
+{
+  "area": "riberas",
+  "issue": 150,
+  "scope": "area",
+  "context": "Canal edge. Service shades, panelled windows, light walls and vent bands occur in the photographed approaches. Keep the unobserved residential elevations open. These frames inform the local family. No exact height, entrance or address is attributed to a photograph. Check individual roofs and approaches in #1611.",
+  "sites": {},
+  "photos": [
+    {
+      "captureId": "2400303753710757",
+      "url": "https://www.mapillary.com/app/?pKey=2400303753710757",
+      "title": "Mapillary 2400303753710757",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1790956239013,
+      "date": "2026-10-02",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "f25a874b59fbf358a2191d863653fa3661231a6f69e33caf091f61026e495544",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2400303753710757 by edward, CC BY-SA 4.0",
+      "camera": [
+        -10319.12,
+        -5544.62,
+        10
+      ],
+      "reviewBearing": 10,
+      "observations": "Only the yard edge, lighting towers and large working vehicles are visible beyond the road.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "147745954034562",
+      "url": "https://www.mapillary.com/app/?pKey=147745954034562",
+      "title": "Mapillary 147745954034562",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447783446000,
+      "date": "2015-11-17",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "8c53ded663789d9fa210fbdb35fad815435d49eb30a125d8ae9edc2c13e25e2e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 147745954034562 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -7488.61,
+        -4153.23,
+        293.4
+      ],
+      "reviewBearing": 293.4,
+      "observations": "An open horizontal ventilation strip runs along the building under a two-tier red metal roof.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "2925185927820670",
+      "url": "https://www.mapillary.com/app/?pKey=2925185927820670",
+      "title": "Mapillary 2925185927820670",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1790956354335,
+      "date": "2026-10-02",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "42868c5d98ddd8e4ff376cb0fc3391b7f8cad82a32ee50bdfa86644b9e30f340",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2925185927820670 by edward, CC BY-SA 4.0",
+      "camera": [
+        -11107.07,
+        -6365.07,
+        239
+      ],
+      "reviewBearing": 239,
+      "observations": "Mature forest and tall grass form separate bands around the approach.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "221968949732570",
+      "url": "https://www.mapillary.com/app/?pKey=221968949732570",
+      "title": "Mapillary 221968949732570",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447797805000,
+      "date": "2015-11-17",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "6fc0193145c112422cb851a63c0152997d7184113c4d75fa4cfffc783ca09196",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 221968949732570 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -9655.55,
+        -5609.19,
+        338.4
+      ],
+      "reviewBearing": 338.4,
+      "observations": "Low, detached roofs sit above a lawn. Raindrops obscure openings and entrance heights.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "137588498393173",
+      "url": "https://www.mapillary.com/app/?pKey=137588498393173",
+      "title": "Mapillary 137588498393173",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1611070055232,
+      "date": "2021-01-19",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "af79a570471dc085d8942ac4804f72eaa0cace69a86d6303d29160e6061c5222",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 137588498393173 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -7859.72,
+        -3477.71,
+        50
+      ],
+      "reviewBearing": 50,
+      "observations": "A pale multi-storey block with gridded upper bays and a screen wall sits opposite a low tiled service roof.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "1107809375513049",
+      "url": "https://www.mapillary.com/app/?pKey=1107809375513049",
+      "title": "Mapillary 1107809375513049",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1790956329343,
+      "date": "2026-10-02",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "106a4b6c8a9e91eee936c7c7d9aae6d03a4af65ee0dff3afeace21bd1bbc8c5f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1107809375513049 by edward, CC BY-SA 4.0",
+      "camera": [
+        -10869.67,
+        -6102.53,
+        236
+      ],
+      "reviewBearing": 236,
+      "observations": "A narrow two-lane road with double paint markings descends across a grass bank into heavy shade.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "2562768324028024",
+      "url": "https://www.mapillary.com/app/?pKey=2562768324028024",
+      "title": "Mapillary 2562768324028024",
+      "creator": "stephanieev",
+      "profile": "https://www.mapillary.com/app/user/stephanieev",
+      "capturedAt": 1540310436076,
+      "date": "2018-10-23",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "ccdbc62d98d1a0054ababe7eec4d687663aa6de0ae6418a07f7e89a12fd728aa",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2562768324028024 by stephanieev, CC BY-SA 4.0",
+      "camera": [
+        -7932.04,
+        -3321.36,
+        190.9
+      ],
+      "reviewBearing": 190.9,
+      "observations": "Long buildings above a grass bank show red pitched roofs, deep eaves, and repeated upper panels.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    },
+    {
+      "captureId": "166347075405613",
+      "url": "https://www.mapillary.com/app/?pKey=166347075405613",
+      "title": "Mapillary 166347075405613",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1611070008206,
+      "date": "2021-01-19",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "71743daa4efa92f861f0f4fbbab80c8fbcc115e58939135907e5e2532b3474a2",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 166347075405613 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -7867.75,
+        -3146.26,
+        317.1
+      ],
+      "reviewBearing": 317.1,
+      "observations": "Long raised buildings show deep eaves and repeated vent-like panels above exterior stairs.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/riberas"
+      ]
+    }
+  ]
+}

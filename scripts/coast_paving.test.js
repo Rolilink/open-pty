@@ -51,3 +51,24 @@ test('dedicated and out-of-window ways use the existing tint selection', () => {
     assert.equal(coastPavingTint(id), undefined, String(id))
   }
 })
+
+test('the six Canal studies use distinct ground ways with explicit surface tags', () => {
+  const expected = {
+    'perico-flamenco': 18, 'el-chorrillo': 65, 'balboa-puerto': 141,
+    riberas: 52, 'amador-sur': 51, 'gamboa-sur': 17,
+  }
+  const owners = new Set()
+  for(const [key, {osmSurfaces, estimatedTones}] of Object.entries(register.districts)) {
+    if(Object.hasOwn(expected, key)) assert.deepEqual(estimatedTones, {})
+    for(const id of new Set([...Object.keys(osmSurfaces), ...Object.keys(estimatedTones)])) {
+      assert(!owners.has(id), 'duplicate road owner '+id)
+      assert(Number.isInteger(coastPavingTint(Number(id))), id)
+      owners.add(id)
+    }
+  }
+  for(const [key, count] of Object.entries(expected)) {
+    assert.equal(Object.keys(register.districts[key].osmSurfaces).length, count, key)
+  }
+  assert.equal(coastPavingTint(36883764), 0x656763)
+  assert.equal(coastPavingTint(36883781), 0xa7a399)
+})

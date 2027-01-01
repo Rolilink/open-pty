@@ -18,6 +18,12 @@ Walk the pedestrian sections of Avenida Central, La Peatonal. Check awnings, ser
 
 
 
+## El Chorrillo
+
+[428 provisional outlines](https://rolilink.github.io/open-pty/map/#H4-calchorrillo) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calchorrillo1) · [Area photos](../../../evidence/blocks/el-chorrillo.json) · [Review #1609](https://github.com/Rolilink/open-pty/issues/1609)
+
+Painted apartment galleries, projecting bays and breeze blocks. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
 ## Santa Ana on foot
 
 Compare [the street network](https://rolilink.github.io/open-pty/map/#H4-santabarrio) with [the blocks around Avenida Central](https://rolilink.github.io/open-pty/map/#H4-santacalles). The 860 provisional buildings use [neighborhood references](../../../evidence/blocks/santa-ana.json). [Pick a frontage in #1599](https://github.com/Rolilink/open-pty/issues/1599).

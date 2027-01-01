@@ -1,0 +1,44 @@
+{
+  "key": "paving-saberverde-20270101",
+  "issue": 1600,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Shared street material lookup extended to the Canal districts. Retained the original site and its credits. No changes to this scene’s mesh or to earlier material entries.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Extended the shared source register, checked the retained road materials and linked the original scene history.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Landscape design, street approach, ground clearances and planting.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Surface material selection for the street approaches.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/saberverde": {
+      "before": "09b99691637ee2207c28fe54bc3f380ea4f84848877774deccfd578877f30ebb",
+      "after": "6759900cb1c7aa5d2cab1dcfbcdd31c4635585247770a9f9bb5d8144e0341634"
+    }
+  }
+}

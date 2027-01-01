@@ -1,0 +1,44 @@
+{
+  "key": "paving-plaza-mayor-20270101",
+  "issue": 184,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Shared street material lookup extended to the Canal districts. Retained the original site and its credits. No changes to this scene’s mesh or to earlier material entries.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Extended the shared source register, checked the retained road materials and linked the original scene history.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Relief, belfries, entrances and plaza. Garden beds, trees, furniture and circulation.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Street paving materials, approach and camera checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cascoplaza": {
+      "before": "2572c45c6a229289edcf251e27ef1dbd51eed1ff59e724144a8c392f93ba665e",
+      "after": "553abf252bc91feef13bbe0746a508438afaa32ce948683247ef87d19d2789bb"
+    }
+  }
+}
