@@ -247,8 +247,8 @@ func load_glb(record: Dictionary) -> Node3D:
     var doc := GLTFDocument.new()
     var state := GLTFState.new()
     var data := FileAccess.get_file_as_bytes(path)
-    # Only terrain and street blocks use gzip. Keep ordinary catalog GLBs
-    # directly importable and validate the decoded block before parsing.
+    # Check both the on-disk file and the GLB before parsing. Also accept
+    # unpacked meshes from previous offline catalogues.
     if path.ends_with(".glb.gz"):
         var expected := int(record.get("glbBytes", 0))
         if expected < 20 or expected > 512 * 1024 * 1024:
