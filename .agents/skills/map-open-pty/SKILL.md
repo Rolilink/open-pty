@@ -376,6 +376,34 @@ Recheck vehicle contact at every distance. If the body stays visible,
 keep a coarse tire or axle in contact with the parking surface. Trace a
 roundabout ring all the way around for terrain or median intrusions.
 
+### Follow a route across a change in level
+
+Take a frontal and an oblique photograph into the same review as the
+rendered roofline. A setback at ground level can carry a continuous
+upper wall. Check a projecting glass bay from its narrow side, looking
+up past the fascia, as well as straight on. Keep the footprint and the
+estimated upper projection separately identifiable.
+
+Inspect stairs from the toe, from the crest and from inside the cover.
+Measure overhead clearance through the whole run. Handrails and moving
+stair balustrades need smooth returns even when the mesh has individual
+risers. Follow each service flight to its own landing. One can stop at
+a tank while another reaches the crest. Leave step-free access unknown
+until there is evidence for a continuous route.
+
+Trace the entire crossing through both curb openings, the median and
+the parking apron. Check the wearing surface beyond the last stripe
+through the next junction. A retained tile road can share the right
+grade while its material still cuts across new asphalt. Test both the
+new triangles alone and the assembled surface at every distance. See
+[the Miraflores arrival tests](../../../scripts/miraflores_arrival.test.js).
+
+For a lock, look along the water at each pair of gate leaves. Move up
+to the apron and inspect the hinge seats, guide rails and wheel contacts.
+Check open arches with a ray through the full building and check blind
+recesses separately. Label modeled water stages and submerged shapes
+as estimates. See [the chamber checks](../../../scripts/miraflores.test.js).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

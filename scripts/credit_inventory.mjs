@@ -101,6 +101,8 @@ export function inventory(){
     const inputs=[m.native,m.export,m.generator,register]
     if(existsSync(root+'.plan.json'))inputs.push(root+'.plan.json')
     // Shared approach and footprint helpers also influence these exported scenes.
+    if(['miraloma','miracalle','mirataller'].includes(m.id))inputs.push('scripts/miraloma_plan.py')
+    if(['miracalle','mirataller'].includes(m.id))inputs.push('models/skyline/miraloma.plan.json')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
       'models/skyline/amadorlocal.py','scripts/amadorpaseo_plan.py')

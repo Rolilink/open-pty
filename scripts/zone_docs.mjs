@@ -206,6 +206,12 @@ for(const z of zones){
         'The [five buildings behind the trees]('+view('Z1-amadorpatio')+') are provisional. Help [verify each one](https://github.com/Rolilink/open-pty/issues/1577). The rest of the causeway and the islands remain open in [Amador](https://github.com/Rolilink/open-pty/issues/1238).','',
         '[Biomuseo](../../../models/canal/biomuseo.md) · [Gardens](../../../models/skyline/biojardin.md) · [Restaurants](../../../models/skyline/amadorlocal.md) · [Streets](../../../models/skyline/amadorpaseo.md) · [Parking and pavilion](../../../models/skyline/amadorpatio.md)',''
       ]:[]),
+      ...(id==='Z3'?[
+        '## Miraflores from the water to the visitor terrace','',
+        'Follow the [two lock lanes]('+view('Z3-miraplanta')+'). Inspect a [gate hinge]('+view('street-canal-mirabisagra-detail')+'), [locomotive]('+view('street-canal-riel-detail')+') and the [control house]('+view('street-canal-miraflores')+'). The water levels illustrate one possible scene.','',
+        'From the [lower road]('+view('street-canal-miracalle')+'), cross the [median]('+view('Z3-miraisla')+') and look under the [cinema canopy]('+view('street-canal-miracine-detail')+'). Take the [covered stairs]('+view('street-canal-miraloma')+') to the [visitor doors]('+view('street-canal-mirador-detail')+'). The [eight service buildings]('+view('Z3-miracresta')+') are provisional. [Help check the individual roofs and entrances](https://github.com/Rolilink/open-pty/issues/1579).','',
+        '[Chambers](../../../models/skyline/miracanal.md) · [Control house](../../../models/canal/miraflores.md) · [Visitor centre](../../../models/casco/mirador.md) · [Cinema](../../../models/skyline/miracine.md) · [Terrace](../../../models/skyline/miraloma.md) · [Stops and parking](../../../models/skyline/miracalle.md) · [Workshops](../../../models/skyline/mirataller.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1578)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

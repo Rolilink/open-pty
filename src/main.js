@@ -1565,7 +1565,86 @@ const fieldViews = [
   ['Z3-lake','Lago Miraflores · Both banks',-9040,-4080,3310,134,52,16.82],
   ['Z3-inlet','Lago Miraflores · Pedro Miguel',-9935,-4970,412,132,23,17],
   ['Z3-outlet','Lago Miraflores · Miraflores',-8121,-3198,442,-42,23,17],
-  ['Z3-gallery','Miraflores · Viewing decks',-7815,-3001,138,-50,11,26],
+  ['Z3-gallery','Miraflores · Viewing decks',-7815,-3001,132,-22,16,26],
+  ['Z3-miraflores','Miraflores · Casa de control',-7867.518,-2932.746,111,31,15,24],
+  ['Z3-miracanal','Miraflores · Las dos vías',-7868.915,-2934.178,902,136,55,13],
+  ['Z3-mirapanama','Miraflores · Desde el Pacífico',-7829.11,-2893.378,488,140,23,15],
+  ['Z3-miralago','Miraflores · Desde el lago',-7931.764,-2998.598,497,-45,22,18],
+  ['Z3-miratecho','Miraflores · Galería y remate',-7867.518,-2932.746,99,8,53,22],
+  ['Z3-miramuro','Miraflores · Muro central',-7851.334,-2926.182,192,142,16,21],
+  ['Z3-miracentro','Miraflores · Entre las compuertas',-7878.691,-2944.199,193,-135,42,17],
+  ['Z3-miraplanta','Miraflores · Cámaras en planta',-7867.518,-2932.746,847,136,78,14],
+  ['Z3-mirasur','Miraflores · Transición al mar',-7628.691,-2687.949,210,166,31,10],
+  ['Z3-miranorte','Miraflores · Entrada del lago',-8111.931,-3183.27,206,-9,37,17],
+  ['Z3-miravista','Miraflores · Mirador y vías',-7855.699,-2973.615,189,-123,24,20],
+  ['street-canal-miraflores','Miraflores · frente de la casa',-7867.518,-2932.746,49.312,134.293,-6.451,23.18],
+  ['street-canal-miraflores-detail','Miraflores · arcos y paso',-7875.461,-2945.184,10.724,115.259,-9.446,21.09],
+  ['street-canal-miracanal','Miraflores · compuertas',-7859.1,-2961.35,25.085,120.628,19.322,26.5],
+  ['street-canal-miracanal-detail','Miraflores · muelle superior',-7868.72,-2995.84,20.135,-142.265,-1.281,21.05],
+  ['street-canal-riel','Miraflores · riel junto a la cámara',-7864.69,-2989.991,28.443,-145.833,-0.222,21.09],
+  ['street-canal-riel-detail','Miraflores · locomotora',-7868.648,-2995.909,11.27,-170.95,-1.576,21.09],
+  ['street-canal-miravista','Miraflores · desde el mirador',-7878.656,-2947.027,56.261,129.191,2.129,26.64],
+  ['street-canal-miracruce','Miraflores · por el paso central',-7872.148,-2928.9,13.161,134.291,-2.351,21.09],
+  ['street-canal-mirapasillo','Miraflores · pared y vía',-7884.771,-2947.208,10.093,-106.875,-10.273,21.09],
+  ['street-canal-miralado','Miraflores · puertas desde la cubierta',-7856.415,-2972.917,29.73,-30.079,2.68,21.09],
+  ['street-canal-mirapar','Miraflores · bajo la galería',-7857.14,-2924.514,11.982,148.256,-10.872,21.09],
+  ['street-canal-miracarro','Miraflores · locomotora inferior',-7746.369,-2870.717,14.152,-167.711,-0.364,15.24],
+  ['street-canal-miragua','Miraflores · desde el agua',-7861.547,-2958.13,70.384,46.747,-5.462,13.8],
+  ['street-canal-mirakm','Miraflores · retorno sur',-7809.075,-2935.277,53.41,49.575,-4.769,15.24],
+  ['street-canal-mirabisagra','Miraflores · puerta y apoyo',-7845.87,-2967.837,15.228,23.929,-22.388,12.12],
+  ['street-canal-mirabisagra-detail','Miraflores · baranda y compuerta',-7847.302,-2966.44,10.667,75.258,10.26,21.1],
+  ['street-canal-miracierre','Miraflores · encuentro de las hojas',-7860.259,-2959.387,33.527,42.92,-4.791,12.8],
+  ['street-canal-mirapared','Miraflores · juntas de hormigón',-7880.432,-2957.868,43.952,-149.046,-5.051,13.83],
+  ['street-canal-miravia','Miraflores · riel y cubierta',-7864.532,-2991.29,22.904,-147.959,0.876,21.09],
+  ['Z3-mirador','Miraflores · Plaza y mirador',-7814,-3000,157,79,36,22.1],
+  ['Z3-miracine','Miraflores · Cine y marquesina',-7760,-3005,108,157,32,17],
+  ['Z3-miraportal','Miraflores · Acceso desde la avenida',-7802.172,-3013.263,139,130,24,18],
+  ['street-canal-mirador','Miraflores · llegada al mirador',-7798.686,-3011.965,60.693,137.336,-15.765,9.61],
+  ['street-canal-mirador-detail','Miraflores · arco y entrada principal',-7798.686,-3011.965,16.257,151.139,-22.152,20.87],
+  ['street-canal-mirador-lado','Miraflores · desde la isleta',-7796,-3016,57.328,158.935,-13.61,9.61],
+  ['street-canal-miracine','Miraflores · fachada del cine',-7774.37,-3025.58,40.96,-178.596,-9.471,9.56],
+  ['street-canal-miracine-detail','Miraflores · pórtico del cine',-7774.803,-3023.73,5.227,-143.185,-1.644,10.13],
+  ['street-canal-miracine-lado','Miraflores · vidrio y sombra',-7764.55,-3024.82,32.161,174.099,-13.742,9.96],
+  ['street-canal-miracine-frente','Miraflores · desde las paradas',-7776.596,-3022.847,40.055,-173.453,-11.828,9.98],
+  ['street-canal-miraentrada','Miraflores · puertas del mirador',-7802.46,-3016.3,6.342,149.241,-6.791,21.9],
+  ['Z3-miraloma','Miraflores · Talud y escalinata',-7881,-3081,363,129,44,15],
+  ['Z3-miracalle','Miraflores · Vial de acceso',-7785,-3052,193,117,48,10],
+  ['Z3-mirataller','Miraflores · Los talleres',-7904,-3095,323,-54,47,20],
+  ['Z3-miracresta','Miraflores · Edificios de la loma',-7960,-3167,123,113,31,22],
+  ['Z3-miraseccion','Miraflores · Desde la entrada',-7890.21,-3099.21,328,134,37,17],
+  ['street-canal-miraloma','Miraflores · avenida y escalinata',-7797.28,-3019.71,53.972,135.161,-10.904,10],
+  ['street-canal-miraloma-detail','Miraflores · pie de los peldaños',-7787.18,-3034,31.024,139.242,-13.914,10.24],
+  ['street-canal-miratalud','Miraflores · arboleda en pendiente',-7930.84,-3188.11,75.043,57.178,-3.721,10.13],
+  ['street-canal-mirallegada','Miraflores · umbral principal',-7798.327,-3012.229,5.662,140.561,0.304,21.89],
+  ['street-canal-miraregresa','Miraflores · hacia la plaza',-7769,-3055,47.223,-42.015,15.689,21.9],
+  ['street-canal-mirataller','Miraflores · pabellón junto al camino',-7958,-3175,39.454,42.915,-1.031,21.87],
+  ['street-canal-mirataller-detail','Miraflores · borde del taller',-7972.07,-3167.61,5.3,167.013,2.271,21.86],
+  ['street-canal-mirapabellon','Miraflores · pabellones escalonados',-7952.23,-3190.37,58.291,77.866,-14.353,9.2],
+  ['street-canal-mirapuesto','Miraflores · caseta y parada',-7832,-3028,15.033,-176.186,0.191,21.87],
+  ['street-canal-miracalle','Miraflores · calle de acceso',-7762.77,-3048.15,44.777,-129.855,0.077,10.16],
+  ['street-canal-miracalle-detail','Miraflores · junto a la parada',-7775.02,-3054.78,12.115,71.679,-0.624,10.048],
+  ['street-canal-mirapaso','Miraflores · andén del cine',-7774.37,-3025.58,14.043,149.22,-5.853,10.018],
+  ['street-canal-miraparking','Miraflores · estacionamientos',-7754,-3061,36.008,60.724,-1.214,9.517],
+  ['street-canal-mirapeaton','Miraflores · cruce sobre la mediana',-7768.2,-3053,15.097,146.846,-1.131,9.822],
+  ['street-canal-miracresta','Miraflores · aleros de la terraza',-7952.23,-3190.37,15.887,175.64,-6.469,21.86],
+  ['street-canal-miraarboles','Miraflores · sombra del estacionamiento',-7837,-3139,15.75,56.531,-5.502,9.29],
+  ['street-canal-miramediana','Miraflores · isleta y llegada',-7764.1,-3049,38.085,-132.684,-2.065,10.128],
+  ['street-canal-mirataquilla','Miraflores · acera de la entrada',-7775.428,-3023.512,7.192,179.01,-3.747,10.03],
+  ['street-canal-miravidrio','Miraflores · marquesina',-7774.693,-3025.193,9.537,158.792,-12.597,10.05],
+  ['street-canal-mirafachada','Miraflores · desde la acera',-7776.574,-3024.686,34.4,179.652,-11.333,10.08],
+  ['street-canal-mirapendiente','Miraflores · rampa desde abajo',-7870,-3136,67.859,-148.891,-3.362,9.42],
+  ['Z3-miraisla','Miraflores · Aceras y paradas',-7767,-3051,60,153,41,9.4],
+  ['street-canal-miracompleta','Miraflores · entrada y cubierta',-7779.95,-3037.74,36.559,135.878,-9.939,9.74],
+  ['street-canal-miracanaleta','Miraflores · escalones y guías',-7779.31,-3042.82,13.213,135.436,-10.377,10.22],
+  ['street-canal-mirajardin','Miraflores · talud por debajo del pabellón',-7935.73,-3193.12,31.269,85.296,-12.88,9.23],
+  ['street-canal-miradesnivel','Miraflores · por debajo del vial',-7918.16,-3183.71,35.266,64.274,-5.386,9.69],
+  ['street-canal-mirabajada','Miraflores · cubierta desde arriba',-7784.507,-3038.116,20.49,-43.821,19.115,21.88],
+  ['street-canal-miraancho','Miraflores · accesos y mirador',-7775.793,-3030.616,52.559,149.935,-8.921,11.17],
+  ['street-canal-mirarefugio','Miraflores · abertura del separador',-7775.365,-3054.521,18.046,134.293,4.099,9.93],
+  ['Z3-miratanque','Miraflores · descansos del talud',-7950.706,-3182.694,87,129,36,14],
+  ['street-canal-miraventanales','Miraflores · vidrio sobre la entrada',-7773.595,-3027.633,5.755,172.989,-31.743,10.092],
+  ['street-canal-mirabulevar','Miraflores · cine y vial de entrada',-7772.721,-3027.467,39.087,-176.083,-9.127,10.6],
+  ['street-canal-miracurva','Miraflores · fachada desde la curva',-7778.237,-3021.665,82.111,-149.116,-3.771,12.9],
   ['Z3-lock','Miraflores · Control',-7866,-2933,189,100,26],
   ['Z3-visitor','Miraflores · Visitor center',-7815,-3001,135,111,22,24],
   ['street-amador-galera-norte','Amador · galpón a dos aguas',-2900.736,3965.296,24.851,148.49,3.511,10.022],
@@ -1842,7 +1921,8 @@ canvas.addEventListener('pointermove',event=>{
 })
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia)$/.test(id.replace(/-detail$/,''))
-const localWalk=id=>id.startsWith('street-centro-')||id.startsWith('street-amador-')
+const lockWalk=id=>id.startsWith('street-canal-')
+const localWalk=id=>lockWalk(id)||id.startsWith('street-centro-')||id.startsWith('street-amador-')
 const atPavement=id=>localWalk(id)||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
@@ -1867,7 +1947,7 @@ function inspect(id,immediate=true) {
     // processed land grid continues beneath the clipped sea surface.
     const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
     const onMuseumDeck=id.startsWith('street-amador-') && row[7]!=null
-    const eye=(onMuseumDeck||afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    const eye=(lockWalk(id)||onMuseumDeck||afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -1888,9 +1968,13 @@ function inspect(id,immediate=true) {
       ?'Estudio provisional · volúmenes y accesos por confirmar'
       :'OpenStreetMap · alturas, jardines y acabados estimados'
   }
-  if(id.startsWith('Z3-')) {
+  if(id.startsWith('Z3-')||lockWalk(id)) {
     $('#coverage').hidden=false
-    $('#coverage').textContent='Static water · illustrative stages'
+    $('#coverage').textContent=/^(Z3-mira(taller|cresta)|street-canal-mira(taller|cresta|puesto|pabellon))/.test(id)
+      ? 'Provisional service buildings · review #1579'
+      : /^(Z3-mira(loma|calle|cine|dor|isla)|street-canal-mira(loma|calle|cine|dor|paso|entrada|llegada|peaton|completa|jardin|talud|pendiente|desnivel|regresa))/.test(id)
+        ? 'Visitor approach · estimated grades, entrances and planting'
+        : 'Static water · illustrative stages'
   }
   if(pacoraViews.includes(row) || northViews.includes(row) || /^C3-rivera|^S3-/.test(id) || /^N[234](?:-|$)/.test(id)) {
     $('#coverage').hidden=false
@@ -1919,6 +2003,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
   else if(portrait && /^Z1-(bio|amador)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
+  else if(portrait && id.startsWith('Z3-mira')) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id==='Z3-lake') move(x,z,4540,rad(46),rad(57),immediate)
   else if(portrait && (id==='Z3-visitor'||id==='Z3-gallery')) move(x,z,186,rad(b),rad(pitch),immediate)
   else if(portrait && id==='Z3-inlet') move(x,z,490,rad(57),rad(32),immediate)

@@ -34,7 +34,18 @@ export function streetViews(rows=read('models/street_views.json')){
 export function sceneViews(){
   const source=readFileSync('src/main.js','utf8'),held=read('models/held.json')
   const result=new Map()
-  for(const {id,name,x,z,native,generator,inspection} of read('models/native.json')){
+  // The visitor centre predates the numbered engine tour. Its first
+  // authored stops belong beside the chambers. Keep every earlier
+  // inspection index in place without reordering the model registry.
+  const sites=read('models/native.json')
+  const ordered=sites.filter(m=>m.id!=='mirador')
+  const visitor=sites.find(m=>m.id==='mirador')
+  if(visitor?.inspection){
+    const after=ordered.findIndex(m=>m.id==='miracanal')
+    assert(after>=0,'Group visitor stops with the Miraflores chambers')
+    ordered.splice(after+1,0,visitor)
+  }
+  for(const {id,name,x,z,native,generator,inspection} of ordered){
     if(native in held||generator in held)continue
     if(inspection){
       assert(Array.isArray(inspection)&&inspection.length===2,id+' needs an overview and a street view')

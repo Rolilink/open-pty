@@ -1,0 +1,51 @@
+{
+  "key": "miraflores-galeria",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Reworked the visitor entrance on w388289618 with continuous upper frontage, recessed arched glazing, two doors and a canopy where both routes arrive.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Arched returns, glazing, steps and upper landing.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Continuous upper frontage and placement against the two door probes.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Regression checks for grade, thresholds and headroom in the assembled scene.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/mirador": {
+      "before": "5535bda4a1677a18f619446cd4c4561db8ac12670ed241acf31807678fc3e531",
+      "after": "b40a47ad2af09a65fe00ecbcaa8e108bca8959708a406bd31428b08cba8badac"
+    }
+  }
+}

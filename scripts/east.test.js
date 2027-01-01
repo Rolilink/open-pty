@@ -19,9 +19,30 @@ const canalLimits={
   amadorlocal:[-2838,-2779,3766,3918,-2.1,11.66],
   biojardin:[-2887.2,-2571.5,3978,4447.3,-.44,13.94],
   amadorpaseo:[-2894.2,-2723.6,3567.2,4153.4,-.16,12.04],
+  // Control house stands on the lock island. Inspect the supported
+  // floor, water and passage arches in miraflores.test.js. The
+  // closed lower envelope extends below the estimated water surface.
+  miraflores:[-7888,-7847,-2954,-2912,12.65,34.7],
+  miracanal:[-8183,-7508,-3255,-2566,-14.8,33.67],
+  miracine:[-7788,-7733,-3031,-2977,-1.39,25.11],
+  // The terrace, not the coarse terrain grid, carries the service row.
+  // Walking and threshold contacts are checked on each released tier.
+  miraloma:[-8040,-7618,-3250,-2803,-6.63,21.5],
+  miracalle:[-7939,-7685,-3242,-3010,-.13,10.21],
+  mirataller:[-7999,-7818,-3206,-3013,6.98,17.90],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
 }
 const read=f=>JSON.parse(readFileSync(f))
+
+// Only the 4 m wearing course on the retained road extends south of
+// the parking junction. Its ribbon overlaps each end by 36 cm.
+const accessPlan=read('models/skyline/miraloma.plan.json').features.w263956805.points
+const accessEnd=new T.Line3(...accessPlan.slice(3,5).map(([x,z])=>new T.Vector3(x,0,z)))
+function onArrivalExit(v,dy) {
+  const p=new T.Vector3(v.x,0,v.z)
+  const nearest=accessEnd.closestPointToPoint(p,true,new T.Vector3())
+  return p.distanceTo(nearest)<=Math.hypot(2,.36)+.005&&Math.abs(dy-.388)<.008
+}
 const grid=read('public/relief/grid.json'),buffer=readFileSync('public/relief/heights.bin').buffer
 const raw=makeTerrain(grid,buffer)
 const meta=read('public/city/manifest.json')
@@ -172,7 +193,8 @@ test('Three.js loads actual GLBs at metre pads with unique replacements',()=>{
         if(Object.hasOwn(canalLimits,m.id)){
           const [west,east,north,south,base,top]=canalLimits[m.id]
           const dy=v.y-displayGrade(v.x,v.z)
-          assert.ok(m.terrainFollowing&&!m.pad&&v.x>=west&&v.x<=east&&v.z>=north&&v.z<=south,m.id+' '+v.toArray())
+          const exit=m.id==='miracalle'&&v.z>south&&onArrivalExit(v,dy)
+          assert.ok(m.terrainFollowing&&!m.pad&&v.x>=west&&v.x<=east&&v.z>=north&&(v.z<=south||exit),m.id+' '+v.toArray())
           assert.ok(dy>=base&&dy<=top,m.id+' '+v.toArray()+' height above terrain '+dy)
           continue
         }

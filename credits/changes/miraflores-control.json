@@ -1,0 +1,37 @@
+{
+  "key": "miraflores-control",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Rebuilt the historic control house on w516775942 with two open portals, a blind recess, external stairs and a raised roof lantern.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Control house, exterior reveals and gallery.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/miraflores": {
+      "before": null,
+      "after": "9d1f1b5f565966a43a407f9e28df198e81e19aa07f4e26404b9fbfb571643095"
+    }
+  }
+}

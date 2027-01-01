@@ -1,0 +1,44 @@
+{
+  "key": "miraflores-pabellones",
+  "issue": 1578,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Eight provisional terrace buildings. Doors, materials and roof details await individual checks in #1579.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Estimated service buildings, crest doors and vented pavilion.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Regression checks for grade, thresholds and headroom in the assembled scene.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/mirataller": {
+      "before": null,
+      "after": "61719492c1ad2c202db7105e5679847dc160d2f8b5ced706236c8b978d769b8d"
+    }
+  }
+}
