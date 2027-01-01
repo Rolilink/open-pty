@@ -1,0 +1,44 @@
+{
+  "key": "peatonal-santa-ana-20270101",
+  "issue": 1599,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Santa Ana · La Peatonal, ten connected pedestrian ways, six estimated furniture groups and the plaza approaches.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Fit the ten pedestrian segments to the terrain in Blender and add the plaza planting, benches and curbs.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Fit herringbone paving, transition pieces, planters, seating and lamps to the street and frame eight views.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared eight 3D views with six photos. Flagged paver scale, furniture, bend transitions and the obstructed camera.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/peatonal": {
+      "before": null,
+      "after": "48823733063ff9290dad673fe79eddd1d736337054c55631ae87a88d3cc84c4f"
+    }
+  }
+}

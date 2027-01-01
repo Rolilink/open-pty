@@ -321,6 +321,8 @@ for(const z of zones){
       ]:[]),
       ...(id==='H4'?[
         '## Santa Ana on foot','',
+        'Explore La Peatonal [from above]('+view('H4-peatonal')+'), [along Avenida Central]('+view('street-centro-peatonal')+') or [beside a planter]('+view('street-centro-peatonal-detail')+').',
+        'The [street study](../../../models/skyline/peatonal.md) covers ten pedestrian ways. The paving pattern and six furniture groups are estimates. [Check the missing sections in #1599](https://github.com/Rolilink/open-pty/issues/1599).','',
         'Compare [the street network]('+view('H4-santabarrio')+') with [the blocks around Avenida Central]('+view('H4-santacalles')+'). The 860 provisional buildings use [neighborhood references](../../../evidence/blocks/santa-ana.json). [Pick a frontage in #1599](https://github.com/Rolilink/open-pty/issues/1599).',''
       ]:[]),
       ...(id==='Z3'?[

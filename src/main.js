@@ -342,6 +342,14 @@ const skylineViews=[
   ['H4-pantera','Pantera',-2238,1354,48,52,31,14.8],
   ['street-centro-pantera','Pantera · Calle',-2239,1359,14,52,-13],
   ['street-centro-pantera-detail','Pantera · Fachada',-2242,1360,12,20,-8],
+  ['H4-peatonal','Santa Ana · La Peatonal',-2280,1340,278,35,58,17],
+  ['street-centro-peatonal','La Peatonal · Avenida Central',-2307.706,1311.356,9.2,12.9,5.3],
+  ['street-centro-peatonal-detail','La Peatonal · Jardinera y banca',-2237.46,1435.17,5.6,58.3,11],
+  ['street-centro-peatonalplaza','Santa Ana · Bancas de la plaza',-2307.5,1054.85,11.5,-139,7.2],
+  ['street-centro-peatonalpalma','La Peatonal · Isla de palmas',-2256,1404.28,15.02,-108.1,4.1],
+  ['street-centro-peatonalsur','La Peatonal · Adoquines',-2215.15,1464.6,7.42,22.4,10],
+  ['street-centro-peatonalnorte','La Peatonal · Parque de Santa Ana',-2326.24,1090.06,7.3,172,8],
+  ['H4-peatonaltramo','La Peatonal · Manzana comercial',-2238.6,1437.21,97,-131,49,16.3],
   ['H4-kodak','Edificio Kodak',-2229,1378,65,-123,40,13.6],
   ['street-centro-kodak','Edificio Kodak · Calle',-2228,1371,18,-111,-9],
   ['street-centro-kodak-detail','Edificio Kodak · Fachada',-2232,1374,12,-132,-6],
@@ -2312,7 +2320,7 @@ function inspect(id,immediate=true) {
   const [,label,x,z,d,b,pitch]=row
   // Some apartment fronts face a passage only five metres wide.
   // Keep the eye in the passage, even after OrbitControls updates.
-  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente))/.test(id)){
+  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|peatonal|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente))/.test(id)){
     $('#coverage').hidden=false
     $('#coverage').textContent='Provisional area models · building details estimated'
   }

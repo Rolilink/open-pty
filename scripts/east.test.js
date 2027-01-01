@@ -58,6 +58,7 @@ const canalLimits={
   // Measure the historic square and each landscape against its local display grade.
   cascocatedral:[-1720.08,-1655.8,1897.53,1941.37,-1.88,34.15],
   cascoplaza:[-1645.29,-1596.71,1904.23,1974.28,-0.14,13.3],
+  peatonal:[-2344,-2071,909,1715,-.24,8.55],
   saberverde:[-7132.23,-6483.61,-3670.52,-2991.89,-0.22,12.76],
   mariaverde:[6010.88,6767.02,-6664.28,-5987.02,-0.16,11.19],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
