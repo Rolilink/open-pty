@@ -1599,6 +1599,59 @@ const fieldViews = [
   ['H3-plazafrancia','Plaza de Francia · Obelisco',-1322.4,2276,85,150,27,6],
   ['street-plazafrancia','Plaza de Francia · Paseo',-1320.4,2276,21,172,-14],
   ['street-plazafrancia-detail','Plaza de Francia · Pedestales',-1320.9,2274.4,13.2,178,-5],
+  ['Z3-cocolicanal','Cocolí · Vuelo sobre las cámaras',-7518,-1203,1729,38,49,22],
+  ['street-canal-cocolicanal','Cocolí · Paso sobre el agua',-7976.279,-1761.567,25.029,-52.267,2.748,30.23],
+  ['street-canal-cocolicanal-detail','Cocolí · Frente a la compuerta',-7676.392,-1399.023,25.25,-139.452,-7.739,25.3],
+  ['Z3-cocolitorre','Cocolí · Puesto de control',-7748,-1423,102,137,15,41],
+  ['street-canal-cocolitorre','Cocolí · Cuerpo de control',-7748.19,-1423.01,48.769,172.231,-3.527,40.5],
+  ['street-canal-cocolitorre-detail','Cocolí · Escalinata de acceso',-7746.59,-1429.32,12.175,-150.542,-4.381,30.15],
+  ['Z3-cocolipresas','Cocolí · Nueve tinas',-7407,-1313,1695,-141,60,16],
+  ['street-canal-cocolipresas','Cocolí · Al borde de la tina',-7241,-1211,19.216,-105.524,13.543,24],
+  ['street-canal-cocolipresas-detail','Cocolí · Pretil de la cuenca',-7715.621,-1639.344,62.797,-109.447,3.195,30.3],
+  ['Z3-cocolinaves','Cocolí · Ventilación de las naves',-7578,-1461,134,11,26,31],
+  ['street-canal-cocolinaves','Cocolí · Galería de servicio',-7569.51,-1432.8,27.589,-3.701,-1.662,30.5],
+  ['street-canal-cocolinaves-detail','Cocolí · Umbral y escalones',-7587.21,-1458.48,8.887,-73.054,-0.838,30.2],
+  ['Z3-cocolitaller','Cocolí · Talleres del Pacífico',-7128,-689,158,144,32,15],
+  ['street-canal-cocolitaller','Cocolí · Cargadero del lago',-7966.248,-1866.083,11.018,-107.482,-5.051,30.2],
+  ['street-canal-cocolitaller-detail','Cocolí · Acceso del Pacífico',-7161.824,-655.702,11.645,110.605,-4.926,13.8],
+  ['Z3-cocolivias','Cocolí · Circuito de servicio',-7691,-1435,441,-51,37,25],
+  ['street-canal-cocolivias','Cocolí · Bajo los postes',-7854.28,-1549.14,23.008,38.22,1.445,30.23],
+  ['street-canal-cocolivias-detail','Cocolí · Pavimento de la esclusa',-7922.47,-1768.91,11.941,81.32,2.784,30.23],
+  ['Z3-cocolilago','Cocolí · Del lago a la primera esclusa',-7817,-1571,612,-144,38,27],
+  ['Z3-cocolidarsena','Cocolí · Hacia el Pacífico',-7224,-824,594,49,27,16],
+  ['Z3-cocolicierres','Cocolí · Compuertas rodantes',-7663,-1386,134,98,37,23],
+  ['Z3-cocolicentral','Cocolí · Vista desde las tinas',-7488,-1172,916,-43,49,21],
+  ['Z3-cocolialcance','Cocolí · Alineación completa',-7517,-1201,1994,133,68,28],
+  ['Z3-cocolicasetas','Cocolí · Casetas del lago',-7938,-1914,199,0,28,30],
+  ['Z3-cocolipabellones','Cocolí · Galerías y torre',-7749,-1404,182,119,26,36],
+  ['street-canal-cocolibaja','Cocolí · Al nivel del agua',-7093.734,-660.111,36.418,-141.743,-8.686,8],
+  ['street-canal-cocolisubida','Cocolí · Curva al pie de la pendiente',-7891.21,-1451.48,26.021,-52.173,-2.709,25.28],
+  ['street-canal-cocolivolado','Cocolí · Mirador en voladizo',-7749,-1423.273,25.07,-162.641,-20.062,30.4],
+  ['street-canal-cocoliescalera','Cocolí · Fondo de la galería',-7582.796,-1449.904,25.349,-70.178,-3.619,30.4],
+  ['street-canal-cocolitorresur','Cocolí · Paso junto a la torre',-7745.285,-1418.561,41.548,31.304,-6.218,30.3],
+  ['street-canal-cocolicanalalto','Cocolí · Desde la primera cámara',-7946.812,-1743.578,65.077,37.376,-2.642,25],
+  ['street-canal-cocolipasarela','Cocolí · Cruce desde la ribera',-7983.397,-1756.059,15.312,-71.216,4.045,30.18],
+  ['street-canal-cocolisegunda','Cocolí · Paso desde las tinas',-7929.62,-1765.381,15.218,106.492,3.919,30.18],
+  ['street-canal-cocolicurva','Cocolí · El borde de la calzada',-7955.85,-1434.08,33.384,81.984,2.73,24.24],
+  ['street-canal-cocolirampa','Cocolí · En la pendiente',-7864.72,-1472.79,27.083,-51.194,-4.511,27.52],
+  ['street-canal-cocolipendiente','Cocolí · Tramo intermedio',-7321.98,-867.44,31.189,-141.851,6.277,21.59],
+  ['Z3-cocolivertical','Cocolí · Bordes de las tinas',-7381,-1264,600,-122,46,19],
+  ['Z3-cocolipaso','Cocolí · Ambos cruces',-7953,-1756,105,-133,28,28],
+  ['street-canal-cocolipuertas','Cocolí · Acceso de maquinaria',-7577.65,-1442.67,10.906,-1.948,3.417,30.81],
+  ['street-canal-cocolipatio','Cocolí · Paso de servicio',-7607.11,-1479.95,16.379,-112.1,1.574,30.2],
+  ['Z3-cocolirampa','Cocolí · Patio compartido',-7884.53,-1932.26,36.891,-89.787,54.41,29.5],
+  ['street-canal-cocolipodio','Cocolí · Galería azul',-7745.47,-1427.66,20.651,175.039,7.653,34.5],
+  ['street-canal-cocoliparqueo','Cocolí · Llegada al edificio',-7750.15,-1430.36,15.232,-125.848,16.79,35],
+  ['street-canal-cocoliarmario','Cocolí · Acceso de servicio',-7171.375,-684.757,7.524,-100.045,2.59,13.84],
+  ['Z3-cocolientrada','Cocolí · Retorno del lago',-7958,-1931,596.467,-149.054,22.681,20],
+  ['Z3-cocolimar','Cocolí · Retorno del Pacífico',-6915,-609,569.752,31.564,23.26,10],
+  ['Z3-cocolipoza','Cocolí · Borde de la laguna',-7433,-1728,303.114,142.419,25.397,25],
+  ['street-canal-cocolitalud','Cocolí · Vegetación en el talud',-7140,-1357,60.11,135.674,-0.477,19.5],
+  ['street-canal-cocoliterraza','Cocolí · Terraza sobre el agua',-7741.16,-1428.49,13.429,179.742,6.199,32.45],
+  ['street-canal-cocolibaranda','Cocolí · Paseo de servicio',-7742.47,-1430.4,6.565,-157.758,6.296,30.81],
+  ['Z3-cocoliborde','Cocolí · Ladera y marquesina',-7881.25,-1457.096,81,-102.445,33.718,26.5],
+  ['street-canal-cocoliborde','Cocolí · Bajo la marquesina',-7878.949,-1459.021,15.311,-57.684,-8.746,27.072],
+  ['street-canal-cocoliborde-detail','Cocolí · Entrada del sur',-7257.275,-680.523,13.457,76.1,1.111,13.661],
   ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
   ['Z3-gates','Pedro Miguel · Pacific end',-10028,-5049,135,70,30,20],
   ['Z3-upper','Pedro Miguel · Upper approach',-10314,-5304,179,-113,24,28],
@@ -2047,6 +2100,11 @@ function inspect(id,immediate=true) {
         ? 'Visitor approach · estimated grades, entrances and planting'
         : 'Static water · illustrative stages'
   }
+  if(/^Z3-cocoli/.test(id)||id.startsWith('street-canal-cocoli')) {
+    $('#coverage').textContent=/cocoli(taller|naves|casetas|escalera|borde|armario|puertas|patio)/.test(id)
+      ? 'Provisional buildings · entries and roofs · #1586, #1590, #1595'
+      : 'Cocolí · estimated lock stages, wall heights and roads'
+  }
   if(pacoraViews.includes(row) || northViews.includes(row) || /^C3-rivera|^S3-/.test(id) || /^N[234](?:-|$)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Tree cover estimated · ESA WorldCover 2021 and OSM'
@@ -2074,6 +2132,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
   else if(portrait && /^Z1-(bio|amador)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
+  else if(portrait && /^Z3-cocoli/.test(id)) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id.startsWith('Z3-mira')) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id==='Z3-lake') move(x,z,4540,rad(46),rad(57),immediate)
   else if(portrait && (id==='Z3-visitor'||id==='Z3-gallery')) move(x,z,186,rad(b),rad(pitch),immediate)

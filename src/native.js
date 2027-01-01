@@ -40,8 +40,11 @@ export function levelFor(m,distance,phone,current) {
   const large=m.id==='t1'
   // The view can be on the deck almost a kilometre from its origin.
   const crossing=m.id==='americasarco'?1050:m.id==='centenariotorres'?770:0
+  // The lock precinct shares an origin across gates, terraces and crossings.
+  const lockRadius={cocolicanal:910,cocolipresas:1120,cocolitaller:980,
+    cocolivias:940,cocoliborde:895,cocolinaves:960}[m.id]
   // Retain visible geometry for a short outward reversal at each boundary.
-  const near=(crossing || (large?1650:phone?510:700))*(current==='near'?1.08:1)
+  const near=(crossing || lockRadius || (large?1650:phone?510:700))*(current==='near'?1.08:1)
   const mid=(large?3450:phone?1450:2050)*(current==='mid'?1.08:1)
   return distance<near?'near':distance<mid?'mid':'far'
 }

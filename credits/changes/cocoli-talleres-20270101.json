@@ -1,0 +1,44 @@
+{
+  "key": "cocoli-talleres-20270101",
+  "issue": 1583,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "57 provisional service structures. Review individual thresholds and profiles in #1586.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Seven local workshop families at the mapped footprints.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Second pass on shutters, facade relief, doors and contact with the terrace.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cocolitaller": {
+      "before": null,
+      "after": "92aafec46bff8c9a284932e171e7174ee9f3decd3e09dd6931950113fea3247f"
+    }
+  }
+}

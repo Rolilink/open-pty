@@ -422,6 +422,27 @@ Track estimated tree groups separately from the structure. Test both
 the stem exclusions and the packaged tile. An HTTP success code alone
 can conceal a missing JSON file if the server returns the landing page.
 
+### Review a lock or a large service yard
+
+Walk from a shutter to the next usable strip of pavement. Check the
+threshold, the curb on both sides, and the slope under the vehicle.
+A long tiled apron can hide grass or an uninterrupted lip across each
+loading bay. Compare an entrance obliquely and head on. A vent on a
+side wall tells a reviewer little about a door. Check the lower podium
+of a projecting control room separately from its cabin.
+
+Use landings on opposite banks to inspect the full rail. Test each
+post from kerb to rail in the exported mesh. Sample just inside an end
+cap as well as on the flat span. Check the water boundary and grade
+outside the last basin from above. A recognizable central channel
+can still end at a square edge in the hillside.
+
+Keep the named buildings in Blender. Group the GLB by finish and
+test each ring after batching. Keep a single owner for each shared
+slab. Prove the bearing of every shell on the **assembled** surface,
+including the final metres beyond the terrace. See [Cocolí's measured
+probes](../../../scripts/cocoli.test.js).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

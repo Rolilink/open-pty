@@ -18,6 +18,16 @@ Check Miraflores, Pedro Miguel and Cocolí one reach at a time. Separate water l
 
 
 
+## Cocolí
+
+See [three chambers and nine water-saving basins](https://rolilink.github.io/open-pty/map/#Z3-cocolialcance). Look down at the [gate pairs](https://rolilink.github.io/open-pty/map/#Z3-cocolicierres), then check both [the approach](https://rolilink.github.io/open-pty/map/#street-canal-cocolipasarela) and [the return](https://rolilink.github.io/open-pty/map/#street-canal-cocolisegunda). The water stages illustrate a single estimated scene.
+
+Follow [the bend](https://rolilink.github.io/open-pty/map/#street-canal-cocolicurva) to [the service road](https://rolilink.github.io/open-pty/map/#street-canal-cocolivias). Look up from the [control room entrance](https://rolilink.github.io/open-pty/map/#street-canal-cocolitorre-detail). The [six halls](https://rolilink.github.io/open-pty/map/#street-canal-cocolinaves) and [57 small workshops](https://rolilink.github.io/open-pty/map/#street-canal-cocolitaller) need individual checks in [#1590](https://github.com/Rolilink/open-pty/issues/1590) and [#1586](https://github.com/Rolilink/open-pty/issues/1586).
+
+Check the [six canopy piers](https://rolilink.github.io/open-pty/map/#street-canal-cocoliborde) and the [south entrance](https://rolilink.github.io/open-pty/map/#street-canal-cocoliborde-detail) against the slope. These five outer buildings are provisional in [#1595](https://github.com/Rolilink/open-pty/issues/1595).
+
+[Chambers](../../../models/skyline/cocolicanal.md) · [Tower](../../../models/skyline/cocolitorre.md) · [Basins](../../../models/skyline/cocolipresas.md) · [Roads](../../../models/skyline/cocolivias.md) · [Halls](../../../models/skyline/cocolinaves.md) · [Workshops](../../../models/skyline/cocolitaller.md) · [Slope and canopy](../../../models/skyline/cocoliborde.md) · [Open work](https://github.com/Rolilink/open-pty/issues/1583)
+
 ## Miraflores from the water to the visitor terrace
 
 Follow the [two lock lanes](https://rolilink.github.io/open-pty/map/#Z3-miraplanta). Inspect a [gate hinge](https://rolilink.github.io/open-pty/map/#street-canal-mirabisagra-detail), [locomotive](https://rolilink.github.io/open-pty/map/#street-canal-riel-detail) and the [control house](https://rolilink.github.io/open-pty/map/#street-canal-miraflores). The water levels illustrate one possible scene.

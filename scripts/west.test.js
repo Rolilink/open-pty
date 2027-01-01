@@ -139,14 +139,16 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const primitives=doc.meshes.flatMap(m=>m.primitives)
     assert.equal(primitives.length,4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
-    const phoneRadius=spanRadius??510
+    const lockRadius={cocolicanal:910,cocolipresas:1120,cocolitaller:980,
+      cocolivias:940,cocoliborde:895,cocolinaves:960}[m.id]
+    const phoneRadius=spanRadius??lockRadius??510
     assert.equal(levelFor(m,phoneRadius-1,true,'mid'),'near')
     assert.equal(levelFor(m,phoneRadius+10,true,'near'),'near')
     assert.equal(levelFor(m,phoneRadius+10,true,'mid'),'mid')
     assert.equal(levelFor(m,Math.ceil(phoneRadius*1.08),true,'near'),'mid')
-    if(spanRadius) {
+    if(spanRadius||lockRadius) {
       assert.equal(levelFor(m,560,true,'mid'),'near')
-      assert.equal(levelFor(m,spanRadius+10,false,'near'),'near')
+      assert.equal(levelFor(m,phoneRadius+10,false,'near'),'near')
     }else assert.equal(levelFor(m,560,true,'near'),'mid')
     assert.equal(levelFor(m,2100,false,'mid'),'mid')
     assert.equal(levelFor(m,2250,false,'mid'),'far')
