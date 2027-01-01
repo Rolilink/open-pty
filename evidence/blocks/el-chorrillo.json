@@ -1,0 +1,261 @@
+{
+  "area": "el-chorrillo",
+  "issue": 148,
+  "scope": "area",
+  "context": "El Chorrillo and edge streets. Vary balcony depth, breeze blocks, projecting bays, shutters and painted masonry. These frames inform the local family. No exact height, entrance or address is attributed to a photograph. Check individual roofs and approaches in #1609.",
+  "sites": {},
+  "photos": [
+    {
+      "captureId": "27363213703340783",
+      "url": "https://www.mapillary.com/app/?pKey=27363213703340783",
+      "title": "Mapillary 27363213703340783",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1783525484260,
+      "date": "2026-07-08",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "25413d0009da35e3190f968bb91bd4c72c298455f8422be76e93abbba7db8f4e",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 27363213703340783 by edward, CC BY-SA 4.0",
+      "camera": [
+        -2986.89,
+        2049.25,
+        226
+      ],
+      "reviewBearing": 226,
+      "observations": "Mid-rise apartment block with recessed window bays, breeze-block panels and shallow ground-floor awnings.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "213678523899794",
+      "url": "https://www.mapillary.com/app/?pKey=213678523899794",
+      "title": "Mapillary 213678523899794",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1610462770568,
+      "date": "2021-01-12",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "5a7f8ca51929c29c94d915c4a94433a407686970c2f5f9ee59a37623dd4830f7",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 213678523899794 by gondola, CC BY-SA 4.0",
+      "camera": [
+        -2254.6,
+        1151.84,
+        340.1
+      ],
+      "reviewBearing": 340.1,
+      "observations": "Commercial frontage mixes horizontal window bands, a pitched roof over an open balcony, and framed shop bays.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "232830588617260",
+      "url": "https://www.mapillary.com/app/?pKey=232830588617260",
+      "title": "Mapillary 232830588617260",
+      "creator": "kaartcam",
+      "profile": "https://www.mapillary.com/app/user/kaartcam",
+      "capturedAt": 1447422356000,
+      "date": "2015-11-13",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "29316ab06a438fb386c61634ca9253251c5df69a38e0e733c75b11e0eef11000",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 232830588617260 by kaartcam, CC BY-SA 4.0",
+      "camera": [
+        -2034.2,
+        2077.95,
+        23.2
+      ],
+      "reviewBearing": 23.2,
+      "observations": "Attached narrow fronts mix horizontal siding, deep eaves, metal-railed balconies, arched doors and masonry balustrades.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "1533912431772329",
+      "url": "https://www.mapillary.com/app/?pKey=1533912431772329",
+      "title": "Mapillary 1533912431772329",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1781102266273,
+      "date": "2026-06-10",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "214b242acb08cfdeda2e87cd9d763f46e0be230b74baf9f8ac3756bd11641a19",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1533912431772329 by edward, CC BY-SA 4.0",
+      "camera": [
+        -2270.46,
+        1655.7,
+        129
+      ],
+      "reviewBearing": 129,
+      "observations": "Mid-rise block has projecting window hoods, breeze-block vents and barred ground-floor openings.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "920173056182430",
+      "url": "https://www.mapillary.com/app/?pKey=920173056182430",
+      "title": "Mapillary 920173056182430",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704593781800,
+      "date": "2024-01-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "1a66d97d9a649c018dcd6880111badc0298b06c6fa497d4a3724a3b497729b86",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 920173056182430 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2450.5,
+        1219.27,
+        116
+      ],
+      "reviewBearing": 116,
+      "observations": "Corner shop has a stepped, recessed entrance beneath a projecting upper floor.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "8482663001761129",
+      "url": "https://www.mapillary.com/app/?pKey=8482663001761129",
+      "title": "Mapillary 8482663001761129",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704551685000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "97c37fcfa8c87e6bdaf8634b988ed16336c8cc5e7d0da9fe16c0bd34c4a31c66",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 8482663001761129 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2640.8,
+        2103.03,
+        89.7
+      ],
+      "reviewBearing": 89.7,
+      "observations": "Stacked corner balconies face low commercial bays with roller shutters under a broad canopy.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "1702716276919465",
+      "url": "https://www.mapillary.com/app/?pKey=1702716276919465",
+      "title": "Mapillary 1702716276919465",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704596412600,
+      "date": "2024-01-07",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "443e27391711807695eca2a734284a812b902955198a6e2abc090a8b15f23994",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1702716276919465 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        -2219.9,
+        1345.24,
+        261
+      ],
+      "reviewBearing": 261,
+      "observations": "Roller-shutter shop bays sit under a deep overhang. Vehicles obscure some thresholds.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "1018194536406022",
+      "url": "https://www.mapillary.com/app/?pKey=1018194536406022",
+      "title": "Mapillary 1018194536406022",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704551071000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "d8b76d58e8ba5f955f4d50b5eb72cbdef7d9d82c996e9811a13b80516751164f",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1018194536406022 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2333.05,
+        2109.66,
+        328.3
+      ],
+      "reviewBearing": 328.3,
+      "observations": "Low pitched and lean-to roofs line one side, with taller repetitive blocks in the distance.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    },
+    {
+      "captureId": "1009391730761582",
+      "url": "https://www.mapillary.com/app/?pKey=1009391730761582",
+      "title": "Mapillary 1009391730761582",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704551167000,
+      "date": "2024-01-06",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "b33180ff31cb184f0f9f0b8d5afad34f27000575dcc54b7c6de759c2aa689ac2",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1009391730761582 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        -2468.28,
+        1845.57,
+        347.2
+      ],
+      "reviewBearing": 347.2,
+      "observations": "Painted blocks show gabled ends, small vents and deep balcony bands. A wall hides several entrances.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/el-chorrillo"
+      ]
+    }
+  ]
+}

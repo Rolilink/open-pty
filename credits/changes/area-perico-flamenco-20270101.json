@@ -1,0 +1,180 @@
+{
+  "key": "area-perico-flamenco-20270101",
+  "issue": 1610,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Perico and Flamenco. Marina halls, commercial shades and open hipped shelters. Area-level references. Verify each frontage before promoting it.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Original Blender building families with relief, mapped parts and estimated finishes.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "research",
+      "model": "GPT-6.2 Sol",
+      "scope": "Open-photo evidence screening and survey interpretation.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w1135274816": {
+      "before": null,
+      "after": "c790ae8e43e3ddf97b5493db865ec79950029f266c2064ce22d68eea30f86cc2"
+    },
+    "district/w1247361215": {
+      "before": null,
+      "after": "a2d7b407c3dd6d7f2c0f0c2baf9dc88e8be2e0b374b507d84683826757cfe4fb"
+    },
+    "district/w1247361216": {
+      "before": null,
+      "after": "833e0360a5aea2b88774cc34cc2ebffee38e40086037a0458e2b93c6fddad589"
+    },
+    "district/w1251238577": {
+      "before": null,
+      "after": "6cf672ece53500094794f75e30ec74ddac8cb1c2a6a0b0b07d8f65cd5220dc9a"
+    },
+    "district/w1271227404": {
+      "before": null,
+      "after": "39b353b4b189b9187f5dcbf6a13e477f5633a11ec4e95999883669f12215624c"
+    },
+    "district/w1290465121": {
+      "before": null,
+      "after": "16c6320b88c2340b4720393830f99542245f6b19f791ce50701d1c3e1a32f6c0"
+    },
+    "district/w1290465122": {
+      "before": null,
+      "after": "f0597c6ce649228c2e8de80a580d8537713c2320db0b649f0b59cce0b3cf64c9"
+    },
+    "district/w1290465123": {
+      "before": null,
+      "after": "54fb38d6d4bf18df4a258b9f03c8821c77b6b4155f4c112c7d6303edc85e22d3"
+    },
+    "district/w1290465124": {
+      "before": null,
+      "after": "f29ac371842b718157f56ef8c1c976de87c031042be75c6687a4cc5f27d9f942"
+    },
+    "district/w1290465125": {
+      "before": null,
+      "after": "13ad1e9394cea97d28363f711dc72daf777e0db8eb82185372119a50d61a6d2b"
+    },
+    "district/w1313608142": {
+      "before": null,
+      "after": "3ee006fcb526d3ec642cd65041f00745509562babffb708722358297d84b40ef"
+    },
+    "district/w1487438384": {
+      "before": null,
+      "after": "c5b38edf10e36cc46a51aef75b9dc26e08df52958b09e130e9d71d1836657b9c"
+    },
+    "district/w1487438385": {
+      "before": null,
+      "after": "aa48a2bc1f06e039554ddb9c509a8ac1a2a1cda612ce38efc1e1e27e97dc004f"
+    },
+    "district/w1487438386": {
+      "before": null,
+      "after": "5f2937bd8f6b44cbbd185659d869470ffd9d0caaf9b866d51a88e33741d6b340"
+    },
+    "district/w179076785": {
+      "before": null,
+      "after": "b3cd40b4a9d33defd835f3b0640703d2bcb52705f98a31fcb6b2e085e2fcbf72"
+    },
+    "district/w179076822": {
+      "before": null,
+      "after": "e1f04dcf6e1bb66e952ff9a49a10cd2730ea0e9a11514b8c5eb51cb7db254447"
+    },
+    "district/w179076834": {
+      "before": null,
+      "after": "838e30f5f1be7a8fb4f61977c238d735bdf809e61ed5c71bf8b10f12e810dc41"
+    },
+    "district/w186580206": {
+      "before": null,
+      "after": "760183c6dcc89a8ca7d9aff33a31d129db25bfe3201c63b9d63fe278ebb5d553"
+    },
+    "district/w186580207": {
+      "before": null,
+      "after": "a8cad78f438947eeb08a5669e57076ed3e9e8a6f6b0c88778849c9c4c4ae8202"
+    },
+    "district/w186580211": {
+      "before": null,
+      "after": "aedc7d903bad0f415df06379a3fb218a74eef21b8f853c08b01e4307150dc77b"
+    },
+    "district/w186580220": {
+      "before": null,
+      "after": "c56cac710e073b695bca0c08ff97903431b74319cc31a521bdf2797d5caeec56"
+    },
+    "district/w186580221": {
+      "before": null,
+      "after": "c036f0cfed20111fc486f3246b6bc47fc44d49a2653cbd2cc9981f38cf374afc"
+    },
+    "district/w373567710": {
+      "before": null,
+      "after": "d4e733789f0e58928c5a83d7587da4ca61a0eef11c7972707359211281467019"
+    },
+    "district/w373567711": {
+      "before": null,
+      "after": "783e333b8d32253e9680376ea1e717fcc4b1d0fdd7efb7a7c4c617c8da616c23"
+    },
+    "district/w387009653": {
+      "before": null,
+      "after": "3b3592c270cae278b4850669323613fc4e06fb8dd4772e4104ab951cf76617e5"
+    },
+    "district/w580974563": {
+      "before": null,
+      "after": "39566efaa8512e71da6bac17e0140faa3f3dafdea49db07d181807e902f9b5cd"
+    },
+    "district/w580974592": {
+      "before": null,
+      "after": "b57bfcb9ca8a7cda789f2ea836ebf3cf6efceb4f87dbe791a68fe7beafdd1de0"
+    },
+    "district/w580974593": {
+      "before": null,
+      "after": "ef3ed6318f0e2039bc1c00d2e827986cbfd4dfeb06573c6ddfb9d670032b3e7f"
+    },
+    "district/w580974594": {
+      "before": null,
+      "after": "fa4f949a82f69459d0e6ec672ac1e358c901d3419eac5dc9b891838341864283"
+    },
+    "district/w660810372": {
+      "before": null,
+      "after": "9f0d0b7f7b73388527de7c1394b9910eebaeb7e239debab5ab5266f11dc0776e"
+    },
+    "district/w660811259": {
+      "before": null,
+      "after": "dc0f94815736a356d7b3e1f363c0948e093a6db2e5955a788e707961eaba3b7c"
+    },
+    "district/w660811260": {
+      "before": null,
+      "after": "808ba853ae088839b27157e2ad64be3f482b734a1cf639001801dbc7685b2e78"
+    },
+    "district/w669863638": {
+      "before": null,
+      "after": "3a6a739378753607b0047c4ccedca7be2564eccb4b559ec8612a2310ede40152"
+    },
+    "district/w681294194": {
+      "before": null,
+      "after": "0d31515e541acfab156f856ef29d5994878310c1e3784009eb0d55caab55c5dc"
+    },
+    "district/w74450850": {
+      "before": null,
+      "after": "cf59ed6474286263133e756dced1f7aa7321faaaa27d7b6a6d00ec2e3989a9d5"
+    }
+  }
+}

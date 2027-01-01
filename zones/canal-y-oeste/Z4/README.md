@@ -26,6 +26,12 @@ Compare the [west fan](https://rolilink.github.io/open-pty/map/#Z4-centenarioaba
 
 [Blender, evidence and deck checks](../../../models/skyline/centenariotorres.md) · [Help verify both wooded banks](https://github.com/Rolilink/open-pty/issues/1588)
 
+## Southern approach to Gamboa
+
+[86 provisional outlines](https://rolilink.github.io/open-pty/map/#Z4-calgamboa) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calgamboa1) · [Area photos](../../../evidence/blocks/gamboa-sur.json) · [Review #1613](https://github.com/Rolilink/open-pty/issues/1613)
+
+Low eaves, shade and setbacks. Building uses remain unknown. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
 ## One task to try
 
 Check the bridge profile or one forested road segment towards Arraiján.

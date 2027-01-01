@@ -33,11 +33,14 @@ def _neighbors(area):
 class Pacific(Block):
     """Provisional families only. Use the ordinary Block constructor and bake."""
 
+    areas = ("saber", "santa-maria")
+    campus_areas = ("saber",)
+
     def __init__(self, ref, row):
-        if row["neighborhood"] not in ("saber", "santa-maria"):
+        if row["neighborhood"] not in self.areas:
             raise ValueError((ref, "outside Pacific plans"))
         super().__init__(ref, row)
-        self.campus = row["neighborhood"] == "saber"
+        self.campus = row["neighborhood"] in self.campus_areas
         self.ids, self.neighbors = _neighbors(row["neighborhood"])
         self.outer = set_precision(make_poly(row["outline"]), 0)
         self.exterior = self.outer.exterior.buffer(.015)

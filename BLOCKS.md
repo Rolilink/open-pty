@@ -36,6 +36,31 @@ npm run credits -- status
 
 The saved Blender tiles are local working files. Check the reopened faces and vertices, public tile hashes, inspector cameras, contributor map and the relevant [zone walk](zones/). If a building receives its own model, reserve its outline in the inventory, regenerate the block, and verify there is exactly one live owner.
 
+## Canal approaches and El Chorrillo
+
+These six groups add 1,734 provisional footprints. Each has a versioned outline, an individual credit record and links to photographs of the area. Street cameras start near the modeled fronts. Compare their rhythms and setbacks before assigning a photograph to one building. An OSM roof outline can also represent a shelter, ruin, canopy or support building. Treat unconfirmed access and heights as estimates.
+
+| Study | Footprints | Reference set | Individual checks | What to inspect |
+| --- | ---: | --- | --- | --- |
+| [Perico and Flamenco](https://rolilink.github.io/open-pty/map/#Z1-calislas) | 35 | [7 frames](evidence/blocks/perico-flamenco.json) | [#1610](https://github.com/Rolilink/open-pty/issues/1610) | Corrugated halls, open shelters and marina awnings. |
+| [El Chorrillo](https://rolilink.github.io/open-pty/map/#H4-calchorrillo) | 428 | [9 frames](evidence/blocks/el-chorrillo.json) | [#1609](https://github.com/Rolilink/open-pty/issues/1609) | Painted apartment galleries, projecting bays and breeze blocks. |
+| [Balboa and the port](https://rolilink.github.io/open-pty/map/#Z1-calpuerto) | 863 | [8 frames](evidence/blocks/balboa-puerto.json) | [#1612](https://github.com/Rolilink/open-pty/issues/1612) | Civic arcades, porches, hangars and industrial sheds. |
+| [Canal banks](https://rolilink.github.io/open-pty/map/#Z3-calriberas) | 282 | [8 frames](evidence/blocks/riberas.json) | [#1611](https://github.com/Rolilink/open-pty/issues/1611) | Separate low service buildings from neighboring homes. |
+| [Amador mainland](https://rolilink.github.io/open-pty/map/#Z1-calamador) | 40 | [6 frames](evidence/blocks/amador-sur.json) | [#1610](https://github.com/Rolilink/open-pty/issues/1610) | Service bays, broad roofs and traces of former buildings. |
+| [Southern approach to Gamboa](https://rolilink.github.io/open-pty/map/#Z4-calgamboa) | 86 | [6 frames](evidence/blocks/gamboa-sur.json) | [#1613](https://github.com/Rolilink/open-pty/issues/1613) | Low eaves, shade and setbacks. Building uses remain unknown. |
+
+### Check the six Canal studies at street level
+
+The Blender pass reads its generated entrance edges before baking. [The grade calculation](scripts/canal_entries.mjs) samples the two jambs and center of each low opening. It keeps a level roof, limits uphill burial and lowers the shared sill vertices toward the downhill pavement. The [regression](scripts/canal_ground.test.js) follows base edges across the ground triangles. Its opening test checks generated jambs against the displayed elevation function. The threshold rule is a modeling check. It cannot certify real-world accessibility or describe every awning and approach.
+
+Run `node --test scripts/canal_ground.test.js scripts/blocks.test.js` after rebuilding. Keep the full set of study windows in the checks even if you regenerate one. Inspect the shaded waterfront returns on Perico, the civic arcades in Balboa and the uphill loading bays. The six ruins on the Amador mainland keep their mapped massing without an assumed tenant or active entrance.
+
+The pavement register also adds 344 distinct ground ways with explicit OSM surface tags across the six areas. Rebuild with `python3 -B scripts/coast_paving.py` and check `node --test scripts/coast_paving.test.js`. The selection omits bridges, tunnels, motorways, covered ways and untagged materials.
+
+The [selection windows](scripts/coast_inventory.py) clip the Ancón study to named samples. Balboa owns the 12 shared candidates at the Amador boundary. The [El Chorrillo survey](research/field/148/) supplies the full district table. Exclusions, prior owners and missing height evidence still apply. The Gamboa window covers the approach only.
+
+Use the [single-area rebuild](#rebuild-one-area) with `perico-flamenco`, `amador-sur`, `balboa-puerto`, `el-chorrillo`, `riberas` or `gamboa-sur`. Confirm that a shared area change does not alter unrelated districts. The [marina](scripts/port_fronts.py), [Balboa](scripts/balboa_fronts.py) and [El Chorrillo](scripts/chorrillo_fronts.py) builders inherit the same height and footprint rules. Keep the area-level photo note in the ledger until a specific match can replace it.
+
 ## Calidonia and Bella Vista
 
 [Calidonia from above](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Edificio Medallón](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Bella Vista](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen)

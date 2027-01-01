@@ -34,6 +34,24 @@ The [five buildings behind the trees](https://rolilink.github.io/open-pty/map/#Z
 
 [Biomuseo](../../../models/canal/biomuseo.md) · [Gardens](../../../models/skyline/biojardin.md) · [Restaurants](../../../models/skyline/amadorlocal.md) · [Streets](../../../models/skyline/amadorpaseo.md) · [Parking and pavilion](../../../models/skyline/amadorpatio.md)
 
+## Perico and Flamenco
+
+[35 provisional outlines](https://rolilink.github.io/open-pty/map/#Z1-calislas) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calislas1) · [Area photos](../../../evidence/blocks/perico-flamenco.json) · [Review #1610](https://github.com/Rolilink/open-pty/issues/1610)
+
+Corrugated halls, open shelters and marina awnings. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
+## Balboa and the port
+
+[863 provisional outlines](https://rolilink.github.io/open-pty/map/#Z1-calpuerto) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calpuerto1) · [Area photos](../../../evidence/blocks/balboa-puerto.json) · [Review #1612](https://github.com/Rolilink/open-pty/issues/1612)
+
+Civic arcades, porches, hangars and industrial sheds. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
+## Amador mainland
+
+[40 provisional outlines](https://rolilink.github.io/open-pty/map/#Z1-calamador) · [Look along the street](https://rolilink.github.io/open-pty/map/#street-centro-calamador1) · [Area photos](../../../evidence/blocks/amador-sur.json) · [Review #1610](https://github.com/Rolilink/open-pty/issues/1610)
+
+Service bays, broad roofs and traces of former buildings. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)
+
 ## One task to try
 
 Check the edge of the causeway or a Biomuseo roof plane.

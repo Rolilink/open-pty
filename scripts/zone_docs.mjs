@@ -284,6 +284,36 @@ for(const z of zones){
         '[PH Bahía Balboa]('+view('C1-bahiabalboa')+') · [From the viaduct]('+view('C1-bahia-elevado')+') · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
       ]:[]),
+      ...(id==='Z1'?[
+        '## Perico and Flamenco','',
+        '[35 provisional outlines]('+view('Z1-calislas')+') · [Look along the street]('+view('street-centro-calislas1')+') · [Area photos](../../../evidence/blocks/perico-flamenco.json) · [Review #1610](https://github.com/Rolilink/open-pty/issues/1610)','',
+        'Corrugated halls, open shelters and marina awnings. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
+      ...(id==='H4'?[
+        '## El Chorrillo','',
+        '[428 provisional outlines]('+view('H4-calchorrillo')+') · [Look along the street]('+view('street-centro-calchorrillo1')+') · [Area photos](../../../evidence/blocks/el-chorrillo.json) · [Review #1609](https://github.com/Rolilink/open-pty/issues/1609)','',
+        'Painted apartment galleries, projecting bays and breeze blocks. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
+      ...(id==='Z1'?[
+        '## Balboa and the port','',
+        '[863 provisional outlines]('+view('Z1-calpuerto')+') · [Look along the street]('+view('street-centro-calpuerto1')+') · [Area photos](../../../evidence/blocks/balboa-puerto.json) · [Review #1612](https://github.com/Rolilink/open-pty/issues/1612)','',
+        'Civic arcades, porches, hangars and industrial sheds. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
+      ...(id==='Z3'?[
+        '## Canal banks','',
+        '[282 provisional outlines]('+view('Z3-calriberas')+') · [Look along the street]('+view('street-centro-calriberas1')+') · [Area photos](../../../evidence/blocks/riberas.json) · [Review #1611](https://github.com/Rolilink/open-pty/issues/1611)','',
+        'Separate low service buildings from neighboring homes. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
+      ...(id==='Z1'?[
+        '## Amador mainland','',
+        '[40 provisional outlines]('+view('Z1-calamador')+') · [Look along the street]('+view('street-centro-calamador1')+') · [Area photos](../../../evidence/blocks/amador-sur.json) · [Review #1610](https://github.com/Rolilink/open-pty/issues/1610)','',
+        'Service bays, broad roofs and traces of former buildings. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
+      ...(id==='Z4'?[
+        '## Southern approach to Gamboa','',
+        '[86 provisional outlines]('+view('Z4-calgamboa')+') · [Look along the street]('+view('street-centro-calgamboa1')+') · [Area photos](../../../evidence/blocks/gamboa-sur.json) · [Review #1613](https://github.com/Rolilink/open-pty/issues/1613)','',
+        'Low eaves, shade and setbacks. Building uses remain unknown. [Modeling notes](../../../BLOCKS.md#canal-approaches-and-el-chorrillo)',''
+      ]:[]),
       ...(id==='H1'?[
         '## Plaza de la Independencia','',
         'Start [above the cathedral]('+view('H1-cascocatedral')+'). Look up at [the doors]('+view('street-centro-cascoumbral')+') and walk back through [the square]('+view('street-centro-cascoplaza')+').','',

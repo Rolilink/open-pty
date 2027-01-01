@@ -31,6 +31,16 @@ WINDOWS = {
     "150": ("Ciudad del Saber · saberverde", ("-4_-2",)),
     "153": ("Santa María · mariaverde", ("2_-4", "2_-3", "3_-4", "3_-3", "4_-4", "4_-3")),
 }
+# Same local windows as coast_inventory.py. El Chorrillo uses the full
+# district survey. A way is eligible only with a supported surface tag.
+CANAL = {
+    "perico-flamenco": ("Perico y Flamenco", (-830, 5600, 650, 7430)),
+    "el-chorrillo": ("El Chorrillo", None),
+    "balboa-puerto": ("Balboa y el puerto", (-6350, 120, -3280, 3180)),
+    "riberas": ("Riberas del canal", (-11200, -6750, -7461, -1530)),
+    "amador-sur": ("Amador continental", (-3460, 3150, -1990, 5200)),
+    "gamboa-sur": ("Accesos a Gamboa", (-19600, -20200, -12000, -9000)),
+}
 ESTIMATES = {
     "147": {"brick-tone": {380068735}},
     "153": {"warm-grey": {
@@ -81,6 +91,28 @@ def candidates(issue, tiles, plaza, saber, maria):
     return selected
 
 
+def canal_candidates(area, bounds):
+    """Restrict Ancón to whole ground segments in each study window."""
+    if bounds is None:
+        if area != "el-chorrillo":
+            raise ValueError(area)
+        return candidates("148", OLD_TOWN, set(), set(), set())
+    left, top, right, bottom = bounds
+    inside, outside = set(), set()
+    manifest = read_json("public/city/manifest.json")
+    for tile in manifest["tiles"]:
+        x, z = tile["x"] * 2000, tile["z"] * 2000
+        if x > right or x+2000 < left or z > bottom or z+2000 < top:
+            continue
+        for ref, _, bridge, points, *_ in read_json("public/city/" + tile["file"])["roads"]:
+            if not bridge and points and all(left <= u <= right and top <= v <= bottom
+                                              for u, v in points):
+                inside.add(ref)
+            else:
+                outside.add(ref)
+    return inside - outside
+
+
 def compile_register():
     check_pause()
     with PBF.open("rb") as source:
@@ -96,6 +128,11 @@ def compile_register():
     for issue, (_, tiles) in WINDOWS.items():
         for way_id in candidates(issue, tiles, plaza, saber, maria):
             owners.setdefault(way_id, issue)
+
+    for area, (name, bounds) in CANAL.items():
+        districts[area] = {"window": name, "osmSurfaces": {}, "estimatedTones": {}}
+        for way_id in canal_candidates(area, bounds):
+            owners.setdefault(way_id, area)
 
     eligible = {}
     # Way entities only. No location index, node cache or nationwide tag table.
