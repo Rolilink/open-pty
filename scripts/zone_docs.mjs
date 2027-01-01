@@ -200,6 +200,12 @@ for(const z of zones){
         'The approximately 61 m Aviñón height and the Plaza Verbo massing are visual estimates. The old station hold remains in force. Seven of eight candidate recreation surfaces were deferred where a level slab would cut too far into the ground.','',
         '[Blender](../../../models/studies/amelia.blend) · [GLB](../../../models/studies/amelia.glb) · [Building references](../../../evidence/blocks/amelia.json) · [Street references](../../../evidence/curbs/amelia.json) · [Modelers and review](../../../credits/changes/amelia-studies.json) · [Streets](../../../credits/changes/amelia-streets.json) · [Quick pass](../../../credits/changes/amelia-blocks.json)',''
       ]:[]),
+      ...(id==='Z1'?[
+        '## From the restaurants to the Biomuseo','',
+        'Start [above the Calzada]('+view('Z1-amadorcamino')+'). Compare the [restaurant veranda]('+view('street-amador-pabellon-detail')+'), [Pencas stairs]('+view('street-amador-pencas-detail')+') and [cycle shop]('+view('street-amador-moses')+'). Cross at the [roundabout]('+view('Z1-amadorcruce')+') and follow the [waterfront]('+view('street-amador-biotramo')+') to the [museum ramp]('+view('street-amador-biorampa')+'). Look up at the [steel trusses]('+view('street-amador-biomuseo-detail')+') and back at the [folded roofs]('+view('Z1-bioatrio')+').','',
+        'The [five buildings behind the trees]('+view('Z1-amadorpatio')+') are provisional. Help [verify each one](https://github.com/Rolilink/open-pty/issues/1577). The rest of the causeway and the islands remain open in [Amador](https://github.com/Rolilink/open-pty/issues/1238).','',
+        '[Biomuseo](../../../models/canal/biomuseo.md) · [Gardens](../../../models/skyline/biojardin.md) · [Restaurants](../../../models/skyline/amadorlocal.md) · [Streets](../../../models/skyline/amadorpaseo.md) · [Parking and pavilion](../../../models/skyline/amadorpatio.md)',''
+      ]:[]),
       ...(id==='E1'?[
         '## Paseo del Mar towers','',
         'At [Matisse]('+view('E1-matisse')+'), compare the [terraces]('+view('E1-matisse-terrazas')+') with the [wave screen]('+view('street-centro-matisse-sombra')+'). At [Regalia]('+view('E1-regalia')+'), look down at the [two roof heights]('+view('E1-regalia-remate')+') and up from the [entrance]('+view('street-centro-regalia-lado')+').','',

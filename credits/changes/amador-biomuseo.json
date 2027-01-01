@@ -1,0 +1,44 @@
+{
+  "key": "amador-biomuseo",
+  "issue": 1238,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Folded roof planes, galleries, grounded steel supports, entrances and a common landing for the three museum approaches.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Authored and exported Biomuseo geometry, steel members, entry openings and materials.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Reconciled the atrium supports and checked all three thresholds against the paths.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/biomuseo": {
+      "before": null,
+      "after": "25d35b8e4661ba4314681a43fea8a13344f8e5a8260ec000abfb026039b4368a"
+    }
+  }
+}

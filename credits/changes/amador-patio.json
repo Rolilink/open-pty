@@ -1,0 +1,37 @@
+{
+  "key": "amador-patio",
+  "issue": 1238,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Five provisional buildings near the museum. Work item #1577 tracks the missing views, parking approach and roof profiles.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Covered parking, three individual sheds, shaded pavilion, paths, vegetation and vehicle contacts.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/amadorpatio": {
+      "before": null,
+      "after": "a1aff9abe83f4488a8c86fa1702f40309b49230e0e25c1b17d5cf8bde33b66de"
+    }
+  }
+}

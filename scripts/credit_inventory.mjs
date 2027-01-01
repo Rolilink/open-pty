@@ -100,9 +100,15 @@ export function inventory(){
     const register=root+'.sources.json'
     const inputs=[m.native,m.export,m.generator,register]
     if(existsSync(root+'.plan.json'))inputs.push(root+'.plan.json')
+    // Shared approach and footprint helpers also influence these exported scenes.
+    if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
+    if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
+      'models/skyline/amadorlocal.py','scripts/amadorpaseo_plan.py')
+    if(m.id==='amadorpatio')inputs.push('models/skyline/amadorpaseo.plan.json','scripts/amadorpaseo_plan.py')
+    assert(m.detail==null||['quick','detailed'].includes(m.detail),m.id+' detail')
     const ref=m.featureRef||m.replaces.join(' · ')
     add('scene/'+m.id,{kind:'scene',name:m.name,x:m.x,z:m.z,ref,source:m.native,
-      detail:'detailed',register,note:m.modelNote,landscape:!!m.terrainFollowing},
+      detail:m.detail??'detailed',register,note:m.modelNote,landscape:!!m.terrainFollowing},
       [m,...inputs.map(s=>readFileSync(s))])
   }
   for(const [id,m] of items){

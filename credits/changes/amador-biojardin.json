@@ -1,0 +1,44 @@
+{
+  "key": "amador-biojardin",
+  "issue": 1238,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Garden walks, inclined entry, shoreline, avenue, cycle strip and transit. Tied the crossing grade to the surrounding paving.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Botanical garden, stair landings, crossing and verge adjustments, grade and clearance tests.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Divided avenue, waterfront walk, planting, curbs and crossing.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/biojardin": {
+      "before": null,
+      "after": "36bb2aedbad6dae23dbc1df265c39b56971226f2879a4f956efde6dadf0b47be"
+    }
+  }
+}

@@ -18,6 +18,14 @@ Walk the Calzada de Amador from the Biomuseo to Naos, Perico and Flamenco. Revie
 
 
 
+## From the restaurants to the Biomuseo
+
+Start [above the Calzada](https://rolilink.github.io/open-pty/map/#Z1-amadorcamino). Compare the [restaurant veranda](https://rolilink.github.io/open-pty/map/#street-amador-pabellon-detail), [Pencas stairs](https://rolilink.github.io/open-pty/map/#street-amador-pencas-detail) and [cycle shop](https://rolilink.github.io/open-pty/map/#street-amador-moses). Cross at the [roundabout](https://rolilink.github.io/open-pty/map/#Z1-amadorcruce) and follow the [waterfront](https://rolilink.github.io/open-pty/map/#street-amador-biotramo) to the [museum ramp](https://rolilink.github.io/open-pty/map/#street-amador-biorampa). Look up at the [steel trusses](https://rolilink.github.io/open-pty/map/#street-amador-biomuseo-detail) and back at the [folded roofs](https://rolilink.github.io/open-pty/map/#Z1-bioatrio).
+
+The [five buildings behind the trees](https://rolilink.github.io/open-pty/map/#Z1-amadorpatio) are provisional. Help [verify each one](https://github.com/Rolilink/open-pty/issues/1577). The rest of the causeway and the islands remain open in [Amador](https://github.com/Rolilink/open-pty/issues/1238).
+
+[Biomuseo](../../../models/canal/biomuseo.md) · [Gardens](../../../models/skyline/biojardin.md) · [Restaurants](../../../models/skyline/amadorlocal.md) · [Streets](../../../models/skyline/amadorpaseo.md) · [Parking and pavilion](../../../models/skyline/amadorpatio.md)
+
 ## One task to try
 
 Check the edge of the causeway or a Biomuseo roof plane.

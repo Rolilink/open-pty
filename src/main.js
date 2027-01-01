@@ -1568,6 +1568,66 @@ const fieldViews = [
   ['Z3-gallery','Miraflores · Viewing decks',-7815,-3001,138,-50,11,26],
   ['Z3-lock','Miraflores · Control',-7866,-2933,189,100,26],
   ['Z3-visitor','Miraflores · Visitor center',-7815,-3001,135,111,22,24],
+  ['street-amador-galera-norte','Amador · galpón a dos aguas',-2900.736,3965.296,24.851,148.49,3.511,10.022],
+  ['street-amador-jardin-entrada','Amador · llegada al pabellón',-2805.6,4165.88,7.786,84.953,6.853,3.417],
+  ['street-amador-pencas-bajo','Amador · acceso bajo la terraza',-2807.475,3867.179,7.904,34.394,4.542,6.126],
+  ['street-amador-pencas-bajo-detail','Amador · puerta a nivel',-2812.17,3865.436,5.023,69.633,4.453,6.632],
+  ['street-amador-pencas-cerca','Amador · al pie de Pencas',-2808.2,3868.4,10.309,34.601,-2.986,6.063],
+  ['Z1-amador-isla','Calzada · bandera y jardín',-2765,4013,54,172,68,4.2],
+  ['Z1-biomuseo','Biomuseo · pliegues y galerías',-2724,4211,145,73,36,8.2],
+  ['Z1-biocosta','Biomuseo · ruta de la costa',-2723,4210,352,19,57,4.5],
+  ['Z1-biojardin','Jardines del Biomuseo · recorridos',-2741,4200,223,-55,56,4.6],
+  ['Z1-amadorlocal','Amador · comercios y terrazas',-2807,3857,165,78,44,6.3],
+  ['Z1-amador-vial','Calzada de Amador · bahía',-2679,4172,376,144,26,4.1],
+  ['Z1-bioatrio','Biomuseo · techos',-2724,4211,175,15,82,9],
+  ['Z1-bioistmo','Amador · desde el Canal',-2726,4214,162,-101,23,8.8],
+  ['Z1-bioentrada','Biomuseo · acceso y verja',-2709,4213,103,40,14,8.5],
+  ['Z1-biotarde','Amador · entre dos bahías',-2711,4203,264,165,20,7.5],
+  ['Z1-amadorpaseo','Amador · playa y avenida',-2770,3860,284,148,40,4],
+  ['Z1-amadorpatio','Amador · arboleda y estacionamiento',-2834,4058,202,36,58,4.5],
+  ['Z1-amadorcruce','Amador · rotonda y pasos de cebra',-2764,4012,87,121,42,4.7],
+  ['Z1-amadorcomercio','Amador · terrazas y bahía',-2804,3858,159,54,23,5.9],
+  ['Z1-amadorcamino','Amador · recorrido completo',-2711,4030,765,71,53,3.2],
+  ['street-amador-biomuseo','Amador · frente del Biomuseo',-2710,4210,54.467,107.381,-9],
+  ['street-amador-biopico','Amador · galería roja',-2707,4222,52.384,82.358,-10],
+  ['street-amador-biotramo-detail','Amador · entrada peatonal',-2703.5,4202.44,31.197,81.334,-13],
+  ['street-amador-biomuseo-detail','Amador · acero y luz',-2710,4210,14.67,126.027,-22,4.83],
+  ['street-amador-biopatio','Amador · patio cubierto',-2720,4215,14.421,148.671,-21,4.83],
+  ['street-amador-bioparque','Amador · camino del jardín',-2756,4195,17.961,-56.842,-4],
+  ['street-amador-bionorte','Amador · gradas del museo',-2703,4181,16.414,141.783,-10],
+  ['street-amador-biocosta','Amador · paseo junto al mar',-2655,4276,119.784,23.136,-3],
+  ['street-amador-biocruce','Amador · cruce del Biomuseo',-2765,4041,19.214,51.34,-1.2],
+  ['street-amador-biovia','Amador · avenida y palmeras',-2657,4223,123.45,15.338,-1.7],
+  ['street-amador-bioparada','Amador · parada y rampa',-2770,4052,15.306,78.69,-2],
+  ['street-amador-bioplaza','Amador · plaza frente al mar',-2665,4389,40.167,94.289,-3],
+  ['street-amador-pencas','Amador · terrazas de Pencas',-2814,3865,31.135,88.152,-5],
+  ['street-amador-pencas-detail','Amador · entrada de Pencas',-2806.2,3874,27.94,46.753,-7],
+  ['street-amador-pabellon','Amador · galería abierta',-2796,3805,32.294,84.644,-5.6],
+  ['street-amador-pabellon-detail','Amador · piedra y columnas',-2792,3808,32.876,23.429,-6],
+  ['street-amador-moses','Amador · alquiler de bicicletas',-2803,3910,33.942,71.03,-4.5],
+  ['street-amador-moses-detail','Amador · acceso al taller',-2802.5,3910,15.866,79.046,-5.7],
+  ['street-amador-bioarbustos','Amador · jardín junto a la entrada',-2705.63,4216.25,26.831,87.818,-8.6],
+  ['street-amador-biomuro','Amador · borde de piedra',-2640.5,4236,111.144,15.414,-3],
+  ['street-amador-biovereda','Amador · sendero de la Calzada',-2638.78,4285,99.722,-164.579,-3],
+  ['street-amador-bioapoyo','Amador · soporte del atrio',-2728,4207,6.888,64.179,0,4.78],
+  ['street-amador-biotramo','Amador · paseo de las dos bahías',-2640,4186,172.219,-145.578,-1.7],
+  ['street-amador-bioestanque','Amador · jardines del sur',-2688,4306,60.911,27.408,-3],
+  ['street-amador-biorampa','Amador · comienzo de la rampa',-2690.2,4202.1,20.709,77.408,-6],
+  ['street-amador-biogaleria','Amador · desde la entrada',-2718,4207,13.356,98.746,-10,4.76],
+  ['street-amador-genesis','Amador · señales de la rotonda',-2765,4010,28.279,-153.735,-5.8],
+  ['street-amador-row','Amador · paseo frente a los restaurantes',-2771.85,3848,82.522,173.84,-1.9],
+  ['street-amador-row-detail','Amador · entrada y estacionamiento',-2810,3863,22.274,90,-9],
+  ['street-amador-playa','Amador · acceso al mar',-2738.91,3751,20.895,-155.422,-0.75],
+  ['street-amador-acera','Amador · acera de los comercios',-2783,3854,49.147,0.21,-3.6],
+  ['street-amador-costa','Amador · bahía desde la Calzada',-2754.83,3847.02,68.948,-2.138,-2.4],
+  ['street-amador-giro','Amador · entrada desde el norte',-2766,4011,59.916,-165.778,-3],
+  ['street-amador-estacionar','Amador · estacionamiento del museo',-2807,4091,40.466,140.013,-1],
+  ['street-amador-estacionar-detail','Amador · columnas y acceso',-2816,4092,26.93,164.932,-1],
+  ['street-amador-jardin','Amador · acceso al jardín',-2809,4164,14.633,74.055,-5.7],
+  ['street-amador-jardin-detail','Amador · pabellón del jardín',-2809,4164,16.394,-169.38,-6.8],
+  ['street-amador-galera','Amador · edificios en desuso',-2842.5,3996,18.005,-28.234,-3.7],
+  ['street-amador-galera-detail','Amador · ángulo de los galpones',-2878,3982,18.436,-18.07,-4.6],
+  ['street-amador-rompeolas','Amador · paseo entre las palmas',-2672.6,4132,109.71,14.847,-1.7],
   ['H1-control','Casco · Museo',-1536,2054,80,-95.9,1.6],
   ['Z2-town','Arraiján Centro',-14774,1830,210,-34,30],
   ['Z2-air','Howard',-8340,6100,1400,-70,34],
@@ -1782,7 +1842,8 @@ canvas.addEventListener('pointermove',event=>{
 })
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia)$/.test(id.replace(/-detail$/,''))
-const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
+const localWalk=id=>id.startsWith('street-centro-')||id.startsWith('street-amador-')
+const atPavement=id=>localWalk(id)||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
 const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
@@ -1793,7 +1854,7 @@ function inspect(id,immediate=true) {
   const [,label,x,z,d,b,pitch]=row
   // Some apartment fronts face a passage only five metres wide.
   // Keep the eye in the passage, even after OrbitControls updates.
-  const closeFront=id.startsWith('street-centro-')&&d<12
+  const closeFront=localWalk(id)&&d<12
   if(closeFront) controls.minDistance=5
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
   if(id.startsWith('street-')) {
@@ -1805,7 +1866,8 @@ function inspect(id,immediate=true) {
     // Harbor eye heights use the floating dock or water datum. The
     // processed land grid continues beneath the clipped sea surface.
     const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
-    const eye=(afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    const onMuseumDeck=id.startsWith('street-amador-') && row[7]!=null
+    const eye=(onMuseumDeck||afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -1820,6 +1882,12 @@ function inspect(id,immediate=true) {
   $('#coverage').textContent=sample ?
     'OSM building coverage varies · '+area.buildings+' footprints within '+area.radius+' m of anchor' :
     'OSM building coverage varies'
+  if(id.startsWith('street-amador-')||/^Z1-(bio|amador)/.test(id)) {
+    $('#coverage').hidden=false
+    $('#coverage').textContent=/^(Z1-amadorpatio|street-amador-(galera|estacionar|jardin))/.test(id)
+      ?'Estudio provisional · volúmenes y accesos por confirmar'
+      :'OpenStreetMap · alturas, jardines y acabados estimados'
+  }
   if(id.startsWith('Z3-')) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Static water · illustrative stages'
@@ -1850,6 +1918,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-doors') move(x+11,z-21,168,rad(b),rad(8),immediate)
   else if(portrait && id==='E3-t1') move(x,z,1570,rad(148),rad(48),immediate)
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
+  else if(portrait && /^Z1-(bio|amador)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
   else if(portrait && id==='Z3-lake') move(x,z,4540,rad(46),rad(57),immediate)
   else if(portrait && (id==='Z3-visitor'||id==='Z3-gallery')) move(x,z,186,rad(b),rad(pitch),immediate)
   else if(portrait && id==='Z3-inlet') move(x,z,490,rad(57),rad(32),immediate)
@@ -1865,7 +1934,7 @@ function inspect(id,immediate=true) {
     move(x,z,514,rad(b),rad(9),immediate)
   }
   else if(closeFront) move(x,z,d,rad(b),rad(pitch),immediate,portrait?93:78)
-  else if(id.startsWith('street-centro-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
+  else if(localWalk(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(portrait && skylineViews.includes(row)) move(x,z,d*(id.startsWith('sky-')?1.32:1),rad(b),rad(pitch),immediate)
   else if(balboaStreet(id)) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:62)
   else if(id.startsWith('street-cinta-')) move(x,z,d,rad(b),rad(pitch),immediate,portrait?78:59)

@@ -1,0 +1,44 @@
+{
+  "key": "amador-comercios",
+  "issue": 1238,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Three distinct shop façades and stairs. Checked canopy, gallery headroom, lower transom and solid gable against the street views.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Pavilion, Pencas and cycle shop. Matched the gable profile, recessed glazing, stairs and gallery details.",
+      "openWeights": "no"
+    },
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Adjusted the lower door and landing to clear the crossfall and overhead slab."
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/amadorlocal": {
+      "before": null,
+      "after": "96b3ac999efdd161e0d40e64403468ae41c5960035175ec37e151090d1f5423a"
+    }
+  }
+}

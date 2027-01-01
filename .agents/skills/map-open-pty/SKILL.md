@@ -348,9 +348,37 @@ before publication. Send the complete group to a fresh reviewer. Never
 substitute a screenshot of the 3D scene for a real view. Feed the verified
 lesson back into this skill before starting another group.
 
+### Check the last metre of a walk
+
+Trace a route from the retained street surface through the crossing,
+curb cut, path and ramp to the actual door. Probe the exported triangles
+at the center and both edges at all three distances. A shared centerline
+can hide a step at the edge. Where paths meet, blend their elevations on
+the same patch. Clip paint and curbs to the edge of the asphalt. Check
+the switchover to any paving that stays in the base tile.
+
+Look up under the canopy and across the entrance. A solid gable can cast
+a triangular shadow that looks like glass from one angle. Check the
+oblique photo, model its recess, then inspect a vertical cut through
+the transom and the slab above. Trace each inclined support to its
+bearing and each tread to the landing. Check door clearance after export.
+
+Exclude the whole paved area from trunk placement, including the cycle
+strip, shoulders and junctions. Inspect mature crowns and low planting
+against the finished ground from a pedestrian's eye height. Check the
+occluded side separately. Keep it provisional if all the photos stop at
+the tree line. See the [Amador checks](../../../scripts/amador_walk.test.js).
+
+A drive can be level with one jamb and cover the opposite half of the
+door. Check the full landing and the route around any parking column.
+Sample the exposed slab, then measure headroom to the lowest beam.
+Recheck vehicle contact at every distance. If the body stays visible,
+keep a coarse tire or axle in contact with the parking surface. Trace a
+roundabout ring all the way around for terrain or median intrusions.
+
 ### Matching Blender cameras
 
-For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
+For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
 
 ### Direct street imagery
 
