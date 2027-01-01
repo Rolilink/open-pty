@@ -94,6 +94,17 @@ export function inventory(){
     add('district/'+meta.ref,{...meta,kind:'district',detail:'quick',register,source},
       [meta,survey,...recipe,...inputs])
   }
+  {
+    const source='public/riberas/-7_-4.json', register='evidence/riberas.json'
+    const ref='w603141917', survey=read(register), trees=read(source)
+    assert.equal(trees.length,561)
+    assert(survey.photos.every(p=>p.verified&&p.appliesTo.includes(ref)))
+    add('district/'+ref,{kind:'district',name:'Centenario · Bosque en ambas riberas',
+      landscapeViews:['Z4-centenariobosque','street-puentes-centenariooeste','street-puentes-centenariocauce'],
+      district:'Canal',landscape:true,x:-13042,z:-6576,source,register,ref,detail:'quick',
+      note:'Projected woodland patches. Individual stems, density, colour and height estimated.'},
+      [trees,survey,...['scripts/centenario_riberas.py','scripts/woodland.py','src/canopy.js'].map(f=>readFileSync(f))])
+  }
   for(const m of read('models/native.json')){
     if(m.native in held || m.generator in held) continue
     const root=m.native.slice(0,-6)

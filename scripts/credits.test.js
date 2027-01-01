@@ -46,6 +46,16 @@ test('every released model and base tile has a current contributor record',()=>{
   assert.equal(creditCamera('credit-an-unreleased-site',live),null)
 })
 
+test('the remote Centenario banks use named inspection views outside the Centro block range',()=>{
+  const item=row('district/w603141917')
+  assert.equal(item.detail,'quick')
+  assert(item.landscape&&!item.camera)
+  assert.equal(new Set(item.photos).size,6)
+  assert.deepEqual(item.views,['Z4-centenariobosque','street-puentes-centenariooeste','street-puentes-centenariocauce'])
+  const source=readFileSync('src/main.js','utf8')
+  for(const view of item.views)assert(source.includes("['"+view+"',"),view)
+})
+
 test('unregistered changes are caught even for two buildings sharing a tile',()=>{
   for(const key of ['scene/yoo','district/r17586597','tile/-1_-1']){
     const items=new Map(ledger.items)

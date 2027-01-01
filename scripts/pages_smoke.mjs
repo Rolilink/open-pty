@@ -85,6 +85,31 @@ try{
     console.log(name,first,firstFiles.length,'initial files,',files.length-start,'on demand',
       files.filter(f=>f.endsWith('.glb.gz')).length,'compressed meshes')
     assert(files.length>start&&files.slice(start).some(p=>p.startsWith('map/city/')))
+    // Centenario woodland belongs to a remote tile. Confirm the packaged
+    // route, successful body and on-demand load in both layout sizes.
+    const bank='map/riberas/-7_-4.json'
+    assert(!firstFiles.includes(bank))
+    const response=page.waitForResponse(r=>r.url()===base+bank,{timeout:60000})
+    await page.goto(base+'map/#Z4-centenariotorres')
+    const trees=await response
+    assert.equal(trees.status(),200)
+    assert.deepEqual(await trees.json(),JSON.parse(readFileSync('public/riberas/-7_-4.json')))
+    await page.waitForSelector('#city[data-ready="true"]',{timeout:100000})
+    if(!mobile) {
+      const elevated=()=>Number(document.querySelector('#city').dataset.focusElevation)
+      await page.waitForFunction(()=>document.querySelector('#city').dataset.focusElevation==='115.000')
+      const drag=async(button,end)=>{
+        await page.mouse.move(720,480)
+        await page.mouse.down({button})
+        await page.mouse.move(end,480,{steps:8})
+        await page.mouse.up({button})
+        await page.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true)))))
+      }
+      await drag('right',799)
+      assert.equal(await page.evaluate(elevated),115,'rotation holds the elevated pivot')
+      await drag('left',662)
+      assert.notEqual(await page.evaluate(elevated),115,'pan resumes terrain following')
+    }
     assert.deepEqual(failures,[])
     await page.locator('.brand').click()
     await page.waitForURL(base)

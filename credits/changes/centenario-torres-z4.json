@@ -1,0 +1,51 @@
+{
+  "key": "centenario-torres-z4",
+  "issue": 1582,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Two median pylons, 128 stays, six lanes and span structure. Deck profile and dimensions remain estimates.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Modeled both shafts, separate stays, deck ribs, median railings and supports in Blender.",
+      "openWeights": "no"
+    },
+    {
+      "role": "modeling",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "openWeights": "no",
+      "scope": "Added the open outer fence screen and side viewing angles for both cable fans."
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Verified travel lanes, cable attachments, structural silhouette and supports with geometric probes.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/centenariotorres": {
+      "before": null,
+      "after": "b14fd0ae80099cafa9712a97867e4cb291233bb12e6e3e880e8f3f2e469a254c"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "key": "centenario-bosque-z4",
+  "issue": 1588,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Estimated bank woodland on the Centenario terrain tile. Individual crowns, slopes and edges remain provisional.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Sampled supported forest patches and tested separation from the roadway, utility corridor, water and existing trees.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6",
+      "scope": "Connected the bank layer to one local tile and registered the reference views.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/w603141917": {
+      "before": null,
+      "after": "c3ee35f7d7d01d10a104bb828c01a58ddd0b246108ac58b60b1c82c6f7ef5b6c"
+    }
+  }
+}

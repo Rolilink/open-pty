@@ -1566,6 +1566,28 @@ const fieldViews = [
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
   ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
   ['Z2-channel','Américas · Channel',-4933,2930,570,22.6,7],
+  ['Z4-centenariotorres','Centenario · torres y tirantes',-12632,-6788,1060,51.2,15,115],
+  ['Z4-centenariomapa','Centenario · orillas y carretera',-12669,-6739,1500,48.8,56,103],
+  ['Z4-centenariored','Centenario · diagrama de los cables',-12669,-6739,696,-133,7,122],
+  ['Z4-centenariolado','Centenario · tablero doble',-12632,-6788,706,79,21,111],
+  ['Z4-centenariovalle','Centenario · los dos accesos',-12669,-6739,1100,134,20,100],
+  ['Z4-centenariocima','Centenario · coronación',-12783,-6618,173,82,28,187],
+  ['street-puentes-centenariotorres','Centenario · hacia la capital',-12681.618,-6719.243,233.94,-41.726,-1.776,111.129],
+  ['street-puentes-centenariotorres-detail','Centenario · anclajes',-12750.455,-6647.311,65.789,-41.726,-10.555,111.679],
+  ['street-puentes-centenariocentro','Centenario · desde el vano',-12502.811,-6919.749,233.943,-41.726,-1.806,112.185],
+  ['street-puentes-centenarioregreso','Centenario · en dirección oeste',-12650.387,-6781.946,254.716,138.235,-0.49,111.323],
+  ['street-puentes-centenarioeste','Centenario · primera torre',-12519.937,-6933.283,259.856,138.235,-1.982,106.501],
+  ['street-puentes-centenariooeste','Centenario · borde del bosque',-12833.294,-6554.417,254.496,-40.254,-1.716,106.411],
+  ['street-puentes-centenariopie','Centenario · bajo el tablero',-12743,-6664,112.623,129.958,-30.997,48],
+  ['street-puentes-centenariobanco','Centenario · estribo occidental',-12790,-6612,21.889,-15.945,-3.824,111.54],
+  ['street-puentes-centenariocauce','Centenario · corte del Canal',-12658,-6748,293.052,-128.472,-12.494,32.6],
+  ['street-puentes-centenarioagua','Centenario · desde el Canal',-12670,-6737,316.443,53.796,-11.742,32.6],
+  ['street-puentes-centenarioperfil','Centenario · costillas y ménsulas',-12662,-6743,101.15,27.929,-21.761,40.5],
+  ['Z4-centenarioabanico','Centenario · abanico occidental',-12783,-6618,347,55,1.2,145],
+  ['Z4-centenariocable','Centenario · tirantes de la orilla este',-12467,-6970,261,-141,1.5,160],
+  ['Z4-centenarioancla','Centenario · silla del tirante',-12789,-6610,111,99,20,113],
+  ['Z4-centenariobosque','Centenario · ladera del acceso',-13026,-6425,392,-61,22,82],
+  ['Z4-centenarioguia','Centenario · sobre la vía',-12777,-6637,317,134,14,141],
   ['Z4-east','Centenario · East',-12669,-6739,1150,139,15],
   ['Z4-west','Centenario · West',-12669,-6739,1150,-41,15],
   ['Z4-deck','Centenario · Deck',-12591,-6821,110,-41.7,1.3],
@@ -1797,7 +1819,11 @@ function updateTiles() {
     pending.set(t,true)
     const key=t.x+'_'+t.z
     const folder=avenidas.wood.tiles[key]?'avenidas':pacora.wood.tiles[key]?'pacora':north.wood.tiles[key]?'north':route.forest.tiles[key]?'woodland':null
-    const wood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
+    const originalWood=folder ? fetch('./'+folder+'/'+t.file).then(r=>r.json()) : null
+    // Load the two Centenario banks only with their own terrain tile.
+    const wood=key==='-7_-4'
+      ? Promise.all([originalWood,resource('riberas/'+t.file)]).then(([base,bank])=>(base??[]).concat(bank))
+      : originalWood
     const hotel=key==='-1_-1'?resource('frontages/hilton.json'):null
     Promise.all([load(t.file),wood,districtTile(key,resource),hotel,streetTile(key,resource)]).then(([data,trees,centro,facade,streets])=>{
       if(streets)data.streetDetails=interchange(streets,data.roads)
@@ -1924,12 +1950,31 @@ controls.addEventListener('start',()=>{flight=null})
 // A tap must pick the view the user saw. Changing target elevation on
 // pointerdown can move the city between a touch and its synthesized click.
 let start
-canvas.addEventListener('pointerdown',event=>{start=[event.clientX,event.clientY]})
+const touchIds=new Set()
+canvas.addEventListener('pointerdown',event=>{
+  if(event.pointerType==='touch')touchIds.add(event.pointerId)
+  start=[event.clientX,event.clientY]
+})
+for(const type of ['pointerup','pointercancel','lostpointercapture']) {
+  canvas.addEventListener(type,event=>{
+    touchIds.delete(event.pointerId)
+    // One finger remaining after an orbit can start a new ground pan.
+    if(touchIds.size===1)start=[event.clientX,event.clientY]
+  })
+}
 canvas.addEventListener('pointermove',event=>{
   if(!start || !event.buttons || Math.hypot(event.clientX-start[0],event.clientY-start[1])<=6) return
   start=null
-  if(!document.body.classList.contains('travelling')) deckY=undefined
-  controls.maxPolarAngle=Math.PI*.465
+  // A rotation keeps the inspection height. Removing it would drop the
+  // pivot from a cable fan or raised deck to the water at the first drag.
+  // Match OrbitControls' modifier swap and two-finger DOLLY_ROTATE.
+  const modified=event.ctrlKey||event.metaKey||event.shiftKey
+  const rotating=event.pointerType==='touch'?touchIds.size>1:
+    event.buttons===2?!modified:event.buttons===1&&modified
+  if(!rotating){
+    if(!document.body.classList.contains('travelling')) deckY=undefined
+    controls.maxPolarAngle=Math.PI*.465
+  }
   $('#coverage').hidden=true
   inspectionName=null
   active = -1
@@ -1984,6 +2029,9 @@ function inspect(id,immediate=true) {
   if(spanWalk(id)||/^Z[24]-(americas|centenario)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='OpenStreetMap · estimated grades, spans and supports'
+  }
+  if(id==='Z4-centenariobosque') {
+    $('#coverage').textContent='Estimated woodland · ESA WorldCover 2021 and OpenStreetMap · #1588'
   }
   if(id.startsWith('street-amador-')||/^Z1-(bio|amador)/.test(id)) {
     $('#coverage').hidden=false
@@ -2250,6 +2298,7 @@ function draw(now) {
   camera.position.y=Math.max(camera.position.y,floor+minHeight)
   controls.update()
   canvas.dataset.eyeAboveGround=(camera.position.y-floor).toFixed(3)
+  canvas.dataset.focusElevation=target.y.toFixed(3)
   const d = controls.getDistance()
   scene.fog.density = .000245 - .000042*Math.min(1,d/2000)
   const lake=inspectionName==='Lago Miraflores · Both banks'

@@ -5393,5 +5393,53 @@
       "https://www.mapillary.com/app/?pKey=225703528893252",
       "https://www.mapillary.com/app/?pKey=434749751850332"
     ]
+  },
+  {
+    "id": "centenariotorres",
+    "name": "Puente Centenario · Torres y tirantes",
+    "native": "models/skyline/centenariotorres.blend",
+    "export": "models/skyline/centenariotorres.glb",
+    "generator": "models/skyline/centenariotorres.py",
+    "exportOnlyInSource": [],
+    "lat": 9.03137376696,
+    "lon": -79.63487082488,
+    "x": -12632,
+    "z": -6788,
+    "groundM": 31.6,
+    "heightM": 181.06239,
+    "heightBasis": "Model estimate",
+    "bridge": true,
+    "inspection": [
+      "Z4-centenariotorres",
+      "street-puentes-centenariotorres"
+    ],
+    "featureRef": "w974370432",
+    "modelNote": "Two tapered towers with four openings, stay fans, fittings, underside ribs, fences, lamps and seats alongside the two mapped carriageways. Height, stay count, underside, footing locations and deck grade estimated.",
+    "replaces": [],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/way/147612784/history/18",
+      "https://www.openstreetmap.org/way/147612785/history/18",
+      "https://www.openstreetmap.org/way/974370432/history/5",
+      "https://www.openstreetmap.org/way/147613374/history/8",
+      "https://www.openstreetmap.org/way/147612759/history/11",
+      "https://www.openstreetmap.org/way/160390032/history/11",
+      "https://www.openstreetmap.org/way/147613375/history/10",
+      "https://commons.wikimedia.org/wiki/File:Underneath_Centennial_Bridge.JPG",
+      "https://commons.wikimedia.org/wiki/File:Centenario_Arriba.JPG",
+      "https://www.mapillary.com/app/?pKey=370930295984938",
+      "https://www.mapillary.com/app/?pKey=1079223293145477",
+      "https://www.mapillary.com/app/?pKey=338856839012469",
+      "https://www.mapillary.com/app/?pKey=300341969791246",
+      "https://www.mapillary.com/app/?pKey=267400319710778",
+      "https://www.mapillary.com/app/?pKey=983783839772818",
+      "https://www.mapillary.com/app/?pKey=934079527381118",
+      "https://www.mapillary.com/app/?pKey=7189693581135064",
+      "https://www.mapillary.com/app/?pKey=379216096712615",
+      "https://www.mapillary.com/app/?pKey=1171020840695981",
+      "https://www.mapillary.com/app/?pKey=1527850417560536"
+    ]
   }
 ]

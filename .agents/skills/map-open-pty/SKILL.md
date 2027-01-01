@@ -414,6 +414,14 @@ to a single export tile and test adjoining cells for duplicates. See the
 [deck checks](../../../scripts/canal_decks.test.js) and [clearance
 checks](../../../scripts/americasarco.test.js).
 
+For cable-stayed crossings, inspect each fan from the side against sky
+and foliage. Compare the road directly under the sockets, the median
+rail and the section below the slab. Check tapers, anchor contact and
+clearance through [all three levels](../../../scripts/centenariotorres.test.js).
+Track estimated tree groups separately from the structure. Test both
+the stem exclusions and the packaged tile. An HTTP success code alone
+can conceal a missing JSON file if the server returns the landing page.
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
