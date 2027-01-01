@@ -47,7 +47,7 @@ function credit(e,m){
     field(dl,role(a),known+agentName(a)+status+(a.scope?' · '+a.scope:''))
   }
   field(dl,'Open weights',weight[use(e)])
-  if(e.issue)field(dl,'Zone issue',anchor(repo+'issues/'+e.issue,'#'+e.issue))
+  if(e.issue)field(dl,'Mapping issue',anchor(repo+'issues/'+e.issue,'#'+e.issue))
   return dl
 }
 function proof(e){
@@ -114,12 +114,14 @@ function inspect(m,{photos,edits}){
     return
   }
   const edit=edits[m.edits[0]]
-  const category=m.streetScene?'Street network':m.frontage?'Partial frontage':m.kind==='tile'?'Survey tile':m.kind==='district'?'District building':m.landscape?'Landscape':'Blender scene'
+  const category=m.streetScene?'Street network':m.frontage?'Partial frontage':m.kind==='tile'?'Survey tile':m.landscape?'Landscape':m.kind==='district'?'District building':'Blender scene'
   const tier=node('div','profile '+m.detail)
   tier.append(node('i'),(m.detail==='quick'?'Quick':'Detailed')+' · '+category)
   const actions=node('div','actions')
   if(m.views){
-    const labels=['From above','Street level',m.streetScene?'Street detail':'Façade detail']
+    const labels=m.landscape&&m.kind==='district'
+      ? ['From above','Approach','From the water']
+      : ['From above','Street level',m.streetScene?'Street detail':'Façade detail']
     m.views.forEach((id,index)=>actions.append(anchor('../map/#'+id,labels[index])))
   }else if(m.camera)actions.append(anchor('../map/#'+m.camera,'View in 3D'))
   if(m.frontage)actions.append(anchor('./survey.html#'+m.ref,'Street survey'),proof(edits[m.edits.at(-1)]))

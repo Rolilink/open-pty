@@ -1,0 +1,31 @@
+Open PTY · https://github.com/Rolilink/open-pty/blob/main/LICENSING.md
+
+# Using Open PTY
+
+Choose the row that describes the part you want to use. The defaults below cover original material that Open PTY has the right to license. A file header, a named contribution or a source record with its own grant takes precedence for that material. A single scene may contain several layers.
+
+| Material | Default terms | What travels with a copy |
+| --- | --- | --- |
+| Viewer, website, tooling, tests and examples | [MIT](https://github.com/Rolilink/open-pty/blob/main/LICENSE) | Copyright and permission notice |
+| Blender Python scripts that call its API, including generators using `bpy` or `bmesh` | [GPL-3.0-or-later](https://github.com/Rolilink/open-pty/blob/main/LICENSES/GPL-3.0-or-later.txt) | Source, notices and the GPL. Mark changes and dates. This applies to the script, independently of its output. |
+| Original artwork in cleared Blender scenes and exports, including GLB, original illustrations, documentation and research prose | [CC BY 4.0](https://github.com/Rolilink/open-pty/blob/main/LICENSES/CC-BY-4.0.txt) | Credit the author and Open PTY, link the source and [license](https://creativecommons.org/licenses/by/4.0/), keep notices and describe changes |
+| Material explicitly dedicated to the public domain | [CC0 1.0](https://github.com/Rolilink/open-pty/blob/main/LICENSES/CC0-1.0.txt) | Preserve the dedication and provenance in the project. Attribution is appreciated. |
+| OpenStreetMap features, Open PTY’s adapted map database and derived location records | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | Credit [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), link the license and provide the applicable adapted database or a qualifying set of changes under section 4.6 |
+
+The [Blender FAQ](https://www.blender.org/support/faq/) explains the distinction between scripts and models. Existing permissive grants on individual contributions remain available. When distributing a script that uses the Blender API, keep those notices and distribute the combined script under GPL version 3 or any later version. Ordinary viewers can load the exported GLB without including the Python generator in their code.
+
+## Reuse a scene
+
+1. Read the model note, its sibling `.sources.json` and the [contributor record](https://github.com/Rolilink/open-pty/blob/main/credits/). Identify the creator, version and source of each part. See the [Plaza de Francia grant](https://github.com/Rolilink/open-pty/blob/main/models/casco/plazafrancia.md#terms-for-this-contribution) for an example of CC0 geometry and ODbL locations in one scene.
+2. Use the released scene catalog from the build. The [hold list](https://github.com/Rolilink/open-pty/blob/main/models/held.json) and [evidence policy](https://github.com/Rolilink/open-pty/blob/main/SOURCES.md#evidence-held-out-of-new-work) identify inherited material pending review. The project makes no new grant over third-party rights or uncleared assets. Keep those assets out of redistributions.
+3. For a render, show the applicable map and terrain credits. When sharing an adapted database or a work made from one, offer recipients the corresponding machine-readable database or qualifying changes. See the [full notices](https://github.com/Rolilink/open-pty/blob/main/GUIDE.md#coverage-and-attribution) and [terrain terms](https://github.com/Rolilink/open-pty/blob/main/TERRAIN.md#credits).
+
+For example, a credit for an adapted CC BY model could read “Open PTY, [author and model title], [permanent link], CC BY 4.0. Materials and level of detail changed.” Replace the brackets and link the license. Include separate map and terrain notices when used.
+
+## Data, images and dependencies
+
+- The [source register](https://github.com/Rolilink/open-pty/blob/main/SOURCES.md) and [research directory](https://github.com/Rolilink/open-pty/blob/main/research/) identify the applicable sources and modifications. Copernicus WorldDEM-30 requires its modified-product credit and disclaimer. ESA WorldCover, census tables and other independent data retain their stated terms.
+- [Mapillary photographs](https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data) remain under CC BY-SA 4.0. Credit each original and creator, link the license and identify modifications. Keep adaptations under the applicable share-alike terms. Publish [derived geographic metadata](https://help.mapillary.com/hc/en-us/articles/115001777705-OpenStreetMap-compatibility) as publicly accessible ODbL data. Wikimedia Commons terms vary by file. Check each original before reuse.
+- Photographs, logos, music, recordings, linked media, third-party dependencies and data keep their own terms. An image license covers the photo. Check separate rights in depicted works. Three.js retains its MIT notice, which ships with the viewer.
+
+To submit work, follow the [contribution terms](https://github.com/Rolilink/open-pty/blob/main/CONTRIBUTING.md#your-own-work). Include the license and limits of your own contribution and the credits for material you used.
