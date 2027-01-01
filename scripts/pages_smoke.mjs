@@ -24,11 +24,32 @@ try{
       if(!res.url().startsWith(base)||res.status()>=400)failures.push([res.status(),res.url().slice(0,122)])
       files.push(res.url().slice(base.length))
     })
+    // Keep smoke tests offline and exercise the fallback for an unavailable attachment.
+    const film='https://github.com/user-attachments/assets/58aec13a-def5-4bd5-ba48-b9ed34eaa19c'
+    let filmRequests=0
+    await page.route(film,route=>{filmRequests++;return route.abort()})
     await page.goto(base,{waitUntil:'load',timeout:70000})
     await page.waitForFunction(()=>document.querySelector('#image')?.naturalWidth>300)
     await page.screenshot({path:'.cache/'+name+'.jpg',type:'jpeg',quality:91,fullPage:mobile})
     assert.deepEqual(failures,[])
     assert(!files.some(p=>p.startsWith('map/')||p.endsWith('.mp4')))
+    const bridge=page.locator('#bridge-watch')
+    await bridge.scrollIntoViewIfNeeded()
+    await bridge.locator('img').evaluate(img=>img.decode())
+    assert.equal(filmRequests,0)
+    assert.equal(await bridge.getAttribute('href'),'#bridge-film')
+    assert.equal(await bridge.getAttribute('data-film'),film)
+    await bridge.click()
+    await page.locator('dialog[open]').waitFor()
+    await page.locator('video').evaluate(v=>v.play().catch(()=>{}))
+    await page.locator('#film-error').waitFor({state:'visible'})
+    assert(filmRequests>0)
+    assert.equal(await page.locator('#download').getAttribute('href'),'https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715')
+    assert.equal(await page.locator('#download').getAttribute('download'),null)
+    assert.equal(await page.locator('#transcript').getAttribute('href'),base+'map/#Z2-arch')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('video').getAttribute('src'),null)
+    assert.equal(page.url(),base+'#bridge')
     assert.equal(await page.locator('.routes a').count(),cameras.length)
     for(const p of cameras){
       guard()
@@ -49,6 +70,8 @@ try{
       await page.goto(base+'#'+hash)
       const v=page.locator('video')
       await v.waitFor({state:'visible'})
+      assert(await page.locator('#film-error').isHidden())
+      assert.equal(await page.locator('#download').getAttribute('download'),'')
       const duration=await v.evaluate(async video=>{
         video.muted=true
         await video.play()

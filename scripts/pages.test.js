@@ -89,7 +89,7 @@ test('All local links from the contributor pages resolve inside the checkout',()
 })
 
 test('The front page uses only published film and image paths',()=>{
-  const media=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg']
+  const media=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
   for(const z of zones){
     if(z.details.length)media.push(z.slug+'.mp4')
     for(const p of z.places.filter(p=>p.preview))media.push(p.id+'.jpg')
@@ -98,10 +98,23 @@ test('The front page uses only published film and image paths',()=>{
   for(const file of files){
     const doc=read(file)
     assert(!/\.ts\.net|\/Users\/|\.cache\/|\.token\b/.test(doc),file)
-    for(const [,name]of doc.matchAll(/github\.io\/open-pty\/media\/([^)]+)/g))assert(media.includes(name),file+' '+name)
+    for(const [,name]of doc.matchAll(/github\.io\/open-pty\/media\/([^\s)"'<>]+)/g))assert(media.includes(name),file+' '+name)
   }
   const home=read('README.md')
   assert(home.includes('/open-pty/#film'))
   assert(home.includes('/media/balboa-skyline.jpg'))
   assert(!home.includes('film-cover.jpg'))
+})
+
+test('The featured bridge film links to the same model and original credits on both pages',()=>{
+  const home=read('README.md'),atlas=read('site/atlas.html')
+  const post='https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715'
+  for(const page of [home,atlas]){
+    assert(page.includes('/media/americas-bridge.jpg'))
+    assert(page.includes('#bridge-film'))
+    assert(page.includes(post))
+    assert(page.includes('/map/#Z2-arch'))
+  }
+  assert(available.has('Z2-arch'))
+  assert.match(atlas,/data-film="https:\/\/github\.com\/user-attachments\/assets\/[a-f0-9-]{36}"/)
 })

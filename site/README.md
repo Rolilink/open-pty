@@ -16,16 +16,23 @@ Use Node 24, Chrome, FFmpeg and ffprobe. Run commands from the repository root a
 
 ```sh
 node scripts/balboa_cover.mjs
+node scripts/balboa_cover.mjs --bridge
 node scripts/gallery.mjs posters
 node scripts/gallery.mjs tours
 node scripts/gallery.mjs draft
 ```
 
-The cover script renders a clean 2550 × 1010 view from the bay. Keep the attribution with the image in the README. The film has its own player and poster on Pages.
+The cover script renders a clean 2550 × 1010 view from the bay. Keep the attribution with the image in the README. The launch film has its own poster on Pages.
 
 For one zone, append its slug to `posters` and `tours`, for example `node scripts/gallery.mjs tours panama-centro`. Check each view visually. Reject blocked sightlines, unloaded details, duplicate buildings or an incorrect address. Verify the start and end frames as well as the middle. The cameras operate on the 3D scene directly.
 
 The 36-second launch film uses an original instrumental made for Open PTY with OpenAI Sound. It has no dialogue. Short tours have on-screen labels and no soundtrack. For an authorized film rebuild, supply the original private WAV using `PTY_SCORE` and run `node scripts/gallery.mjs launch`. Keep the score, source photographs, drafts, test media and credentials out of Git. A map-only release can reuse the approved media directory from the previous Pages release. Use `PTY_MEDIA_DIR` to select it, or place the published files in `.cache/share/media/`.
+
+## Community film
+
+[Puente de las Américas](https://rolilink.github.io/open-pty/#bridge-film) uses the same player. Gilberto Ramos (cpu-16) shared [the film and its credits in PR #532](https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715). The site streams his GitHub attachment when a visitor opens the film. Keep the original source link and film credits together. The model's license does not establish the terms for the separate film.
+
+The `--bridge` option renders `americas-bridge.jpg` from the full Open PTY bridge model at 1280 × 720. Keep that poster in the release media directory. The site and README use the same still. Do not add the film, a signed redirect URL or any film frames to the build.
 
 ## Contributor map
 

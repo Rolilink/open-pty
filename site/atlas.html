@@ -20,7 +20,7 @@
   <a class="logo" href="./" aria-label="Open PTY home"><img width="42" height="42" src="./mark.svg" alt=""> Open PTY</a>
   <span class="tag">Panama City in 3D</span>
   <nav aria-label="Project">
-    <a class="watch" href="#film"><span aria-hidden="true">▶</span> Watch the film</a>
+    <a class="watch" href="#film"><span aria-hidden="true">▶</span> City film</a>
     <a href="./contributors/" class="people">Contributor map</a>
     <a href="#neighborhoods" class="contribute">Contribute</a>
     <a class="git" href="https://github.com/Rolilink/open-pty">GitHub <span aria-hidden="true">↗</span></a>
@@ -48,6 +48,22 @@
     </nav>
   </div>
   <div class="note"><span>Open a 3D view, drag to move and zoom for detail. Nearby blocks load as you go.</span><a href="#credits">Sources &amp; credits</a></div>
+  <section class="example" id="bridge" aria-labelledby="bridge-title">
+    <a id="bridge-watch" href="#bridge-film" aria-haspopup="dialog" aria-label="Watch Puente de las Américas, 53 seconds"
+       data-film="https://github.com/user-attachments/assets/58aec13a-def5-4bd5-ba48-b9ed34eaa19c">
+      <img src="./media/americas-bridge.jpg" width="1280" height="720" loading="lazy" alt="The bridge model in Open PTY, seen across the Panama Canal">
+      <span class="play"><svg width="15" height="16" viewBox="0 0 15 16" aria-hidden="true"><path d="M2 1L14 8L2 15Z" fill="currentColor"/></svg>Watch film · 0:53</span>
+    </a>
+    <div class="example-copy">
+      <p class="series">Made with Open PTY</p>
+      <h2 id="bridge-title">Puente de las Américas</h2>
+      <p><a href="https://github.com/cpu-16">Gilberto Ramos (cpu-16)</a> turned his 3D model of the bridge into a short film. He added rust and rivets to the steel, traffic on the deck and ships passing beneath the arch.</p>
+      <div class="example-links">
+        <a id="bridge-map" href="./map/#Z2-arch">Explore the bridge in 3D</a>
+        <a id="bridge-credits" href="https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715">Film and credits on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
   <section id="neighborhoods" aria-labelledby="start">
     <div class="lead">
       <h2 id="start">Help map this area</h2>
@@ -71,12 +87,14 @@
 <footer id="credits">
   <p><b>Open PTY</b> is a work in progress. Heights, terrain and finishes include estimates. <a href="https://github.com/Rolilink/open-pty/blob/main/GUIDE.md#coverage-and-attribution">Data, licences and limitations</a></p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0. The map uses modified Copernicus data. <a href="https://github.com/Rolilink/open-pty/blob/main/TERRAIN.md#credits">Terrain credits and processing</a>. ESA WorldCover 2021, Zanaga et al., CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.</p>
+  <p>Bridge preview rendered in Open PTY with <a href="https://github.com/Rolilink/open-pty/blob/main/models/skyline/americas.md#terms">Gilberto Ramos’s model</a> (CC BY 4.0). The film is a separate work hosted on GitHub.</p>
   <p>%TERRAIN%</p>
   <p><a href="https://github.com/Rolilink/open-pty/tree/main/research/field">Neighborhood research</a> · <a href="./map/scenes/credits.json">Scene credits</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/LICENSING.md">Reuse and licenses</a> · <a href="./map/THREE-LICENSE.txt">Three.js licence</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/SOURCES.md">Source register</a></p>
 </footer>
 <dialog aria-labelledby="film-title">
   <div class="playerbar"><h2 id="film-title">Open PTY</h2><button type="button" id="close" aria-label="Close video">×</button></div>
   <video controls playsinline preload="none" aria-labelledby="film-title"></video>
+  <p id="film-error" role="status" hidden></p>
   <div class="meta"><a id="download" download>Download MP4</a><a id="transcript">Transcript</a></div>
 </dialog>
 </body>

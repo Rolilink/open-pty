@@ -58,7 +58,7 @@ put('map/index.html',read('dist/index.html')
 
 const source=process.env.PTY_MEDIA_DIR||'.cache/share/media'
 assert(!lstatSync(source).isSymbolicLink())
-const files=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg']
+const files=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
 const views=zones.flatMap(z=>z.places.filter(p=>p.preview))
 for(const z of zones){
   if(!z.details.length)continue
