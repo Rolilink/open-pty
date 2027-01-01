@@ -67,15 +67,46 @@ function focusView(id){
   tour.lastChild.textContent=' '+zone.details.length*3+'s tour'
   showTasks(zone)
 }
+const bridgeWatch=byId('bridge-watch')
+const filmError=byId('film-error')
 function watch(zone){
   const file=zone?zone.slug:'open-pty'
-  const title=zone?zone.name+' · '+zone.details.length*3+'s':'Panama City in 3D · 36s'
-  const url='./media/'+file+'.mp4'
+  playFilm({
+    title:zone?zone.name+' · '+zone.details.length*3+'s':'Panama City in 3D · 36s',
+    url:'./media/'+file+'.mp4',
+    poster:'./media/'+(zone?zone.cover:'film-cover')+'.jpg',
+    more:repo+(zone?'/tree/main/zones/'+zone.slug:'/blob/main/zones/FILM.md'),
+    label:zone?'Tour stops':'Transcript and music'
+  })
+}
+function watchBridge(){
+  playFilm({
+    title:'Puente de las Américas · Gilberto Ramos',
+    url:bridgeWatch.dataset.film,
+    poster:bridgeWatch.querySelector('img').src,
+    credits:byId('bridge-credits').href,
+    more:byId('bridge-map').href,
+    label:byId('bridge-map').textContent
+  })
+}
+function playFilm({title,url,poster,credits,more,label}){
   byId('film-title').textContent=title
-  byId('download').href=url
-  byId('transcript').href=repo+(zone?'/tree/main/zones/'+zone.slug:'/blob/main/zones/FILM.md')
-  byId('transcript').textContent=zone?'Tour stops':'Transcript and music'
-  video.poster='./media/'+(zone?zone.cover:'film-cover')+'.jpg'
+  const source=byId('download')
+  source.href=credits||url
+  source.textContent=credits?'Film and credits on GitHub ↗':'Download MP4'
+  source.toggleAttribute('download',!credits)
+  byId('transcript').href=more
+  byId('transcript').textContent=label
+  filmError.hidden=true
+  video.hidden=false
+  video.onerror=()=>{
+    video.hidden=true
+    filmError.textContent=credits
+      ? 'The film couldn’t play here. Open the original in Gilberto’s GitHub post below.'
+      : 'The video couldn’t play here. Try the MP4 link below.'
+    filmError.hidden=false
+  }
+  video.poster=poster
   video.src=url
   video.muted=false
   video.setAttribute('aria-label',title)
@@ -84,6 +115,7 @@ function watch(zone){
 }
 function dismiss(){
   if(dialog.open)dialog.close()
+  video.onerror=null
   video.pause()
   video.removeAttribute('src')
   video.load()
@@ -91,6 +123,7 @@ function dismiss(){
 function route(){
   const hash=location.hash.slice(1)
   if(hash==='film')return watch(null)
+  if(hash==='bridge-film')return watchBridge()
   const zone=zones.find(z=>z.details.length&&hash==='tour-'+z.slug)
   if(zone){
     if(!zone.places.some(p=>p.id===selected))focusView(zone.cover)
@@ -102,7 +135,9 @@ function route(){
 }
 function exit(){
   dismiss()
-  history.replaceState(null,'','#show-'+selected)
+  const bridge=location.hash==='#bridge-film'
+  history.replaceState(null,'',bridge?'#bridge':'#show-'+selected)
+  if(bridge)bridgeWatch.focus()
 }
 byId('close').onclick=exit
 dialog.oncancel=e=>{e.preventDefault();exit()}

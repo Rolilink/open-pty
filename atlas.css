@@ -103,6 +103,38 @@ dialog video { width:100%; max-height:72dvh; display:block; aspect-ratio:16 / 9;
 #close { background:transparent; border:0; color:white; height:44px; width:44px; cursor:pointer; font-size:2rem }
 .meta { min-height:54px }
 .meta a { font-size:.93rem; color:white }
+/* One cover for the community film. Keep its full arch visible at every width. */
+.example {
+  display:grid; grid-template-columns:1.14fr 1fr; align-items:center;
+  gap:clamp(32px,5vw,82px); padding:clamp(36px,4.5vw,68px) 0;
+  border-bottom:1px solid var(--edge); scroll-margin-top:20px;
+}
+#bridge-watch { position:relative; display:block; overflow:hidden; border-radius:16px; color:var(--ink) }
+#bridge-watch img { width:100%; height:auto; background:var(--foam) }
+.play {
+  display:flex; align-items:center; gap:9px; position:absolute; left:5%; bottom:8%;
+  background:var(--gold); padding:12px 21px; border-radius:30px; font-weight:750;
+}
+#bridge-watch:hover .play, #bridge-watch:focus-visible .play { background:#ffec98 }
+.example-copy { max-width:33rem; color:var(--muted); font-size:1.05rem }
+.series { color:var(--ocean); font-weight:700; font-size:.96rem }
+.example h2 {
+  font-size:clamp(2rem,3vw,3.2rem); line-height:1.08; letter-spacing:-.035em;
+  color:var(--ink); margin:8px 0 16px; text-wrap:balance;
+}
+.example-links { margin-top:20px; display:flex; flex-wrap:wrap; gap:10px 24px; font-size:.97rem }
+#film-error { padding:20px; background:#052536 }
+dialog video[hidden] { display:none }
+@media(max-width:800px){
+  .example { grid-template-columns:1fr; gap:20px; padding:32px 0 }
+  .example-copy { max-width:58ch; font-size:1rem }
+  .example-links { margin-top:15px }
+  .play { padding:10px 16px; font-size:.92rem }
+  .playerbar h2 { font-size:1rem }
+  .playerbar,.meta { padding:10px 14px; gap:10px }
+  .meta { flex-wrap:wrap }
+  #close { flex-shrink:0 }
+}
 @media(max-width:980px){
   header { min-height:74px }
   .tag { display:none }
