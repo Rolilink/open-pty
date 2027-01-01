@@ -489,6 +489,15 @@ at both jambs and the centre. Keep an older oblique as a second view.
 When a survey outline gains a model, test both the new credit link and the
 original survey link. Pick a different unmodeled roof for the tile test.
 
+On pedestrian streets, compare the number of pavers across a bench seat
+with a close photo. Inspect the full run from above and from both sides of
+each bend at eye height. Fit the ends to the actual street triangles, leave
+crossings clear and check for exposed strips of the old surface. Show both
+routes around a planter in one view. Move the camera when a light pole
+hides the seat. Record which furniture positions are estimates and keep
+modeled widths separate from any claim about real-world access. See the
+[Santa Ana example](../../../models/skyline/peatonal.md).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

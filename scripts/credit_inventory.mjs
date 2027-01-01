@@ -125,6 +125,7 @@ export function inventory(){
     if(m.id.startsWith('naos'))inputs.push('scripts/naos_plan.py','models/skyline/naos.plan.json')
     if(['cascoplaza','mariaverde','saberverde'].includes(m.id))inputs.push('scripts/'+m.id+'_plan.py',
       'scripts/coast_paving.py','src/coast_paving.js','src/coast-paving.json')
+    if(m.id==='peatonal')inputs.push('scripts/peatonal_plan.py')
     if(m.id==='cascocatedral')inputs.push('scripts/catedral_plan.py')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
