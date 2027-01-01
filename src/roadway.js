@@ -149,7 +149,7 @@ function pavement(w,{a,b},surface,structure,paint) {
   // The common centre edge follows the supplied polyline exactly.
   const start=offset(a,0),end=offset(b,0)
   const pedestrian=w.footway===true
-  const color=pedestrian?walkway:asphalt
+  const color=pedestrian?(w.walkTint??walkway):asphalt
   const depth=pedestrian ? .26 : w.bridge ? slab : 0
   surface(color,left,start,end,endLeft)
   surface(color,start,right,endRight,end)
@@ -170,7 +170,12 @@ function pavement(w,{a,b},surface,structure,paint) {
     const center=w.oneway===false && i*2===lanes
     const stripe=(p,d)=>offset(p,(2*i/lanes-1)*Math.min(p.half,lanes*1.75)+d,.018)
     function line(p,q) {
-      paint(center?yellow:white,stripe(p,-.07),stripe(p,.07),stripe(q,.07),stripe(q,-.07))
+      if(center&&w.doubleYellow) {
+        for(const side of [-1,1]) {
+          const lo=side*.13-.065,hi=side*.13+.065
+          paint(yellow,stripe(p,lo),stripe(p,hi),stripe(q,hi),stripe(q,lo))
+        }
+      } else paint(center?yellow:white,stripe(p,-.07),stripe(p,.07),stripe(q,.07),stripe(q,-.07))
     }
     if(center) line(a,b)
     else for(let s=Math.floor(a.s/10)*10;s<b.s;s+=10) {

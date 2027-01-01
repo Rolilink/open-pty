@@ -206,6 +206,11 @@ for(const z of zones){
         'The [five buildings behind the trees]('+view('Z1-amadorpatio')+') are provisional. Help [verify each one](https://github.com/Rolilink/open-pty/issues/1577). The rest of the causeway and the islands remain open in [Amador](https://github.com/Rolilink/open-pty/issues/1238).','',
         '[Biomuseo](../../../models/canal/biomuseo.md) · [Gardens](../../../models/skyline/biojardin.md) · [Restaurants](../../../models/skyline/amadorlocal.md) · [Streets](../../../models/skyline/amadorpaseo.md) · [Parking and pavilion](../../../models/skyline/amadorpatio.md)',''
       ]:[]),
+      ...(id==='Z2'?[
+        '## Cross the Bridge of the Americas','',
+        'Start [above the Canal]('+view('Z2-americasmapa')+'). Follow the [west approach]('+view('street-puentes-americasoeste')+') under the [steel arch]('+view('street-puentes-americasarco-detail')+'). Look back [towards Arraiján]('+view('street-puentes-americasregreso')+') to compare the two directions.','',
+        'From the water, look up at a [pier and its bearings]('+view('street-puentes-americaspie')+') and the [open span]('+view('street-puentes-americasagua')+'). Deck grades, supports and fixtures are estimates. [Model and evidence](../../../models/skyline/americasarco.md) · [Help check the shores and approaches](https://github.com/Rolilink/open-pty/issues/1580)',''
+      ]:[]),
       ...(id==='Z3'?[
         '## Miraflores from the water to the visitor terrace','',
         'Follow the [two lock lanes]('+view('Z3-miraplanta')+'). Inspect a [gate hinge]('+view('street-canal-mirabisagra-detail')+'), [locomotive]('+view('street-canal-riel-detail')+') and the [control house]('+view('street-canal-miraflores')+'). The water levels illustrate one possible scene.','',
