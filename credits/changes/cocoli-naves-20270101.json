@@ -1,0 +1,41 @@
+{
+  "key": "cocoli-naves-20270101",
+  "issue": 1583,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Six provisional service halls and five sloping outer footprints including the road canopy. Verify entrances in #1590 and #1595.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Hipped roofs, shutters, access courts, piers, canopy and sloped foundations.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cocolinaves": {
+      "before": null,
+      "after": "3844d25cfc8b67aae730c7db51b9d6bb6df07a809df38ee28d90c32200860177"
+    },
+    "scene/cocoliborde": {
+      "before": null,
+      "after": "7e4b87850fdb09f010c4760d9d8e2a2410bb767469a209950430037b323dd5dd"
+    }
+  }
+}

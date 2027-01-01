@@ -30,6 +30,14 @@ const canalLimits={
   miraloma:[-8040,-7618,-3250,-2803,-6.63,21.5],
   miracalle:[-7939,-7685,-3242,-3010,-.13,10.21],
   mirataller:[-7999,-7818,-3206,-3013,6.98,17.90],
+  // Bounds include the Canal apron, road crowns and all workshop bases.
+  cocolicanal:[-8043.16,-6995.93,-1856.19,-553.74,-11.33,46.45],
+  cocolitorre:[-7763.36,-7719.51,-1436.59,-1359.4,23.71,63.82],
+  cocolipresas:[-8228.97,-6665.4,-2170.66,-393.38,-1.5,28.73],
+  cocolinaves:[-7949.84,-6960.08,-1992.98,-674.89,-16.78,35.7],
+  cocolitaller:[-8068.22,-6874.15,-2008.81,-531.5,10.96,35.7],
+  cocolivias:[-8113.71,-6854.46,-1949.09,-518.21,-0.03,37.26],
+  cocoliborde:[-7904.9,-7253.79,-1473.09,-670.96,4.84,20.97],
   amadorpatio:[-2915.2,-2780.6,3961,4169.6,-.17,13.6]
 }
 const read=f=>JSON.parse(readFileSync(f))
@@ -388,8 +396,20 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
   for(const m of sites) {
     const full=new T.Box3().setFromObject(m.object)
     const height=m.groundM+m.heightM
-    const sample=mesh=>roofMask(mesh,full,height+2)
-    const roof=sample(m.object)
+    // A city-scale ray grid spans more than a kilometre between sites.
+    // Use one window per detached footprint so none can disappear.
+    const windows=[]
+    if(m.id==='cocoliborde') {
+      const plan=read('models/skyline/cocoliborde.plan.json')
+      for(const ref of plan.regions.cocoliborde.refs) {
+        const box=new T.Box3()
+        for(const [x,z] of plan.features[ref].points)box.expandByPoint(new T.Vector3(x,0,z))
+        box.max.y=height
+        windows.push([ref,box])
+      }
+      assert.equal(windows.length,5)
+    } else windows.push([m.id,full])
+    const samples=windows.map(([id,box])=>({id,box,roof:roofMask(m.object,box,height+2)}))
     let previous=0
     for(const data of [far[m.id],read('public/'+m.id+'-mid.json')]) {
       const model=silhouette(data)
@@ -398,9 +418,12 @@ test('each lighter Blender bake preserves the roof silhouette and stays inside n
       const box=new T.Box3().setFromObject(model)
       assert.ok(full.clone().expandByScalar(.02).containsBox(box))
       assert.ok(Math.abs(box.max.y-height)<1.1)
-      const footprint=sample(model)
-      const coverage=[...roof].filter(k=>footprint.has(k)).length/roof.size
-      assert.ok(coverage>.65,m.id+' '+coverage)
+      for(const {id,box:window,roof} of samples) {
+        assert.ok(roof.size>0,id+' empty reference silhouette')
+        const footprint=roofMask(model,window,height+2)
+        const coverage=[...roof].filter(k=>footprint.has(k)).length/roof.size
+        assert.ok(coverage>.65,id+' '+coverage)
+      }
       const triangles=model.geometry.attributes.position.count/3
       assert.ok(triangles>previous)
       previous=triangles

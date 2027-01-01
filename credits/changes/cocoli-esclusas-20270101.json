@@ -1,0 +1,56 @@
+{
+  "key": "cocoli-esclusas-20270101",
+  "issue": 1583,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Three lock chambers, eight gates, nine basins, the control tower group and 30 service ways. Water levels and access are illustrative.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Chambers, rolling gates, observed lookout tower, basin terraces and retaining bank. Graded streets and railings.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Independent geometric regression checks for the locks, water, service roads and neighboring structures.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cocolicanal": {
+      "before": null,
+      "after": "1626aa38b9cb42ac79a493984a3450aed56010a2855bb72f22590a984138c418"
+    },
+    "scene/cocolitorre": {
+      "before": null,
+      "after": "321fffa120c02fb9d3580513ac17c931eccec4900fc3ae1141dcb544d1746e77"
+    },
+    "scene/cocolipresas": {
+      "before": null,
+      "after": "47702251131238eaca6699d7f78153858ecb736ac1e7ad3584d1735ce446868d"
+    },
+    "scene/cocolivias": {
+      "before": null,
+      "after": "48e0401472a56d9f016139d441cada5f320fd3966152640036dd436024ac0838"
+    }
+  }
+}
