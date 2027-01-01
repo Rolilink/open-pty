@@ -1,3 +1,4 @@
+import {tileRange,nearTiles,obsolete,distanceSq,compactShading,retainFailures} from './tile_stream.js'
 import {channel} from './north.js'
 import {districtTile} from './centro.js'
 import {stairsByTile} from './hills.js'
@@ -2040,6 +2041,8 @@ const fieldViews = [
 ]
 const pending = new Map(), tiles = new Map(), failed = new Set()
 const target = controls.target
+const diagnostics={scans:0,built:0,discarded:0,bytesSaved:0}
+let scanDue=false
 const {bounds,size} = manifest
 let deckY
 let dirty = true, flight, active = 0, lastUpdate = -Infinity, inspectionName
@@ -2069,8 +2072,8 @@ export function activeBlock(x,z) {
 }
 
 function updateTiles() {
-  const range = Math.min(6400,2800+controls.getDistance())
-  const distance = t=>Math.hypot((t.x+.5)*size-target.x,(t.z+.5)*size-target.z)
+  diagnostics.scans++
+  const range = tileRange(controls.getDistance())
   // Keep the existing request grid and cached tiles. On narrow screens
   // cull distant detail by its full bounds, including long owner ways.
   const streetView=innerWidth<720?1-T.MathUtils.smoothstep(controls.getDistance(),600,1400):0
@@ -2078,13 +2081,17 @@ function updateTiles() {
   const native=updateSites(camera.position,innerWidth<720,inView(camera))
   canvas.dataset.levels=native.levels.join(',')
   canvas.dataset.swap=String(+native.changed)
-  const desired = manifest.tiles.filter(t=>distance(t)<range+size*.71).sort((a,b)=>distance(a)-distance(b))
+  diagnostics.residency=native.residency
+  const desired = nearTiles(manifest.tiles,target,size,range)
+  retainFailures(failed,desired)
   for (const [t,meshes] of tiles) {
-    if(meshes.canopy) meshes.canopy.visible=distance(t)<3300
+    const distance2=distanceSq(t,target,size)
+    if(meshes.canopy) meshes.canopy.visible=distance2<3300**2
     for(const m of meshes) if(m.userData.detailBounds) {
       m.visible=!streetView || m.userData.detailBounds.distanceToPoint(target)<1600/streetView
     }
-    if(distance(t)>range+size*1.25) {
+    if(distance2>(range+size*1.25)**2) {
+      diagnostics.bytesSaved-=meshes.bytesSaved
       for (const m of meshes) {
         scene.remove(m)
         m.geometry.dispose()
@@ -2096,7 +2103,7 @@ function updateTiles() {
       tiles.delete(t)
     }
   }
-  for (const t of desired) {
+  for (const {tile:t} of desired) {
     if(pending.size>=3) break
     if(tiles.has(t)||pending.has(t)||failed.has(t)) continue
     pending.set(t,true)
@@ -2109,10 +2116,15 @@ function updateTiles() {
       : originalWood
     const hotel=key==='-1_-1'?resource('frontages/hilton.json'):null
     Promise.all([load(t.file),wood,districtTile(key,resource),hotel,streetTile(key,resource)]).then(([data,trees,centro,facade,streets])=>{
+      // Re-check the current range after the fetch. A fast zoom or jump
+      // can make an old response unnecessary before any mesh work.
+      if(scrubbing || obsolete(t,target,size,controls.getDistance())) {
+        diagnostics.discarded++
+        return
+      }
       if(streets)data.streetDetails=interchange(streets,data.roads)
       if(facade)data.hotelFrontage=facade
       if(centro)data.centro=centro
-      if(scrubbing || distance(t)>range+size*1.25) return
       data.lakeOutlet=key==='-5_-2'
       data.channel=streams[key]
       if(data.lakeOutlet)data.lockBase=raw
@@ -2137,7 +2149,10 @@ function updateTiles() {
       data.corridors=(corridors[t.x+"_"+t.z] || []).filter(([,id])=>!flatIds.has(id))
       data.river=crossings.outlet.tiles[t.x+'_'+t.z]
       const meshes = tileMeshes(data,replaced,elevation,bridgeRoads)
+      diagnostics.built++
+      meshes.bytesSaved=0
       for(const m of meshes) {
+        meshes.bytesSaved+=compactShading(m.geometry)
         m.geometry.computeBoundingBox()
         if(m.userData.records?.length)m.userData.surveyTile='tile/'+key
         m.userData.detailBounds=m.geometry.boundingBox
@@ -2148,9 +2163,19 @@ function updateTiles() {
         meshes.canopy=buildWoodland(T,trees.map(([x,z,r,h])=>[x,z,r/10,h/10]),elevation)
         meshes.push(meshes.canopy)
       }
+      diagnostics.bytesSaved+=meshes.bytesSaved
       tiles.set(t,meshes)
       scene.add(...meshes)
-    }).catch(e=>{failed.add(t); console.error(e)}).finally(()=>{
+    }).catch(e=>{
+      // Failed work from the previous view must not latch the new view.
+      // Keep failures only until a tile leaves the current demand set.
+      if(scrubbing || obsolete(t,target,size,controls.getDistance())) {
+        diagnostics.discarded++
+        return
+      }
+      failed.add(t)
+      console.error(e)
+    }).finally(()=>{
       pending.delete(t)
       lastUpdate = -Infinity
       dirty = true
@@ -2171,6 +2196,7 @@ function move(x,z,d,bearing,pitch,immediate=false,fov=43) {
   const offset = new T.Vector3().setFromSphericalCoords(d,Math.PI/2-pitch,bearing)
   if(immediate || matchMedia('(prefers-reduced-motion: reduce)').matches) {
     flight = null
+    lastUpdate=-Infinity
     target.copy(to)
     camera.position.copy(to).add(offset)
     controls.update()
@@ -2229,7 +2255,12 @@ function resize() {
 }
 window.addEventListener('resize',resize)
 resize()
-controls.addEventListener('start',()=>{flight=null})
+controls.addEventListener('start',()=>{
+  if(!flight)return
+  flight=null
+  lastUpdate=-Infinity
+  dirty=true
+})
 // A tap must pick the view the user saw. Changing target elevation on
 // pointerdown can move the city between a touch and its synthesized click.
 let start
@@ -2579,7 +2610,9 @@ $('#areas').onchange=e=>{
 
 function draw(now) {
   requestAnimationFrame(draw)
-  if (!dirty && !flight) return
+  // Orbit and walking still render on every change. Guarantee a trailing
+  // demand scan even when the user stops between two streaming ticks.
+  if (!dirty && !flight && !(scanDue && now-lastUpdate>=67)) return
   if(flight) {
     const t = Math.min(1,(now-flight.start)/780)
     const k = t*t*(3-2*t)
@@ -2625,13 +2658,15 @@ function draw(now) {
   $('#scale').textContent = scale+' m'
   const started=performance.now()
   canvas.dataset.swap='0'
-  if (!scrubbing && (now-lastUpdate>150 || !flight)) {
+  scanDue=!scrubbing && now-lastUpdate<(flight?150:67)
+  if (!scrubbing && !scanDue) {
     updateTiles()
     lastUpdate=now
-  }
+  } else if(scanDue) canvas.dataset.ready='false'
   const updateMs=performance.now()-started
   renderer.render(scene,camera)
-  canvas.dataset.stats = JSON.stringify({updateMs:+updateMs.toFixed(2),submitMs:+(performance.now()-started).toFixed(2),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size})
+  canvas.dataset.stats = JSON.stringify({updateMs:+updateMs.toFixed(2),submitMs:+(performance.now()-started).toFixed(2),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,tiles:tiles.size,
+    ...renderer.info.memory,distanceM:+d.toFixed(2),...diagnostics})
   dirty = false
 }
 requestAnimationFrame(draw)
