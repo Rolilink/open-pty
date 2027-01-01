@@ -41,7 +41,7 @@ Link [Metro epic #1575](https://github.com/Rolilink/open-pty/issues/1575) for fu
 
 Use a light silhouette at a distance and stream closer geometry in small areas. Prefetch along the route, keep the previous level visible until its replacement is ready and release unused resources after leaving. Reuse shared meshes and materials. Keep the same coordinates, entrances and collision surfaces when detail changes.
 
-Compare the same route before and after a change on the same device. Start cold, climb a hill, turn back, cross a tile edge and pass beneath or over a bridge. Record time to first usable view, median and 95th-percentile frame time, stalls, peak memory and memory after returning. Include the device, viewport, quality and route. Check for missing ground, disappearing buildings, abrupt swaps and blocked paths. Say which engines you tested.
+Use the [local route profiler](PERFORMANCE.md) to measure memory, frame timing and recovery after a missing tile. Compare the same route before and after a change on the same device. Start cold, climb a hill, turn back, cross a tile edge and pass beneath or over a bridge. Record time to first usable view, median and 95th-percentile frame time, stalls, peak memory and memory after returning. Include the device, viewport, quality and route. Check for missing ground, disappearing buildings, abrupt swaps and blocked paths. Say which engines you tested.
 
 ## What qualifies as finished?
 

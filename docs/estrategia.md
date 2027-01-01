@@ -34,7 +34,7 @@ La tabla indica la meta. Consulta el atlas para ver lo que existe. Si una calle 
 
 Pide una toma desde arriba, un recorrido a pie y un acercamiento a la entrada o al hito. Compara el resultado con las fotos. Cada fuente debe tener autor, fecha, licencia abierta y enlace a la versión utilizada. Usa la [búsqueda automática](../MAPILLARY.md#automatic-discovery). Mantén los datos por confirmar separados de los comprobados.
 
-Comprueba la carga progresiva. Repite la misma ruta antes y después del cambio. Sube una cuesta, gira, cruza el límite entre dos sectores y regresa. Anota cuánto tarda en aparecer la escena, la fluidez y el consumo de memoria. Revisa que el cambio de distancia conserve el suelo, los accesos y la silueta.
+Usa la [prueba local de carga progresiva](../PERFORMANCE.md) para medir la memoria y el tiempo entre cuadros. Repite la misma ruta antes y después del cambio. Sube una cuesta, gira, cruza el límite entre dos sectores y regresa. Anota cuánto tarda en aparecer la escena, la fluidez y el consumo de memoria. Revisa que el cambio de distancia conserve el suelo, los accesos y la silueta.
 
 Marca como **detallado** lo que pasó la comparación individual. Marca como **rápido** el contexto provisional. Si falta evidencia, deja la parte dudosa **en espera** y explica qué vista hace falta.
 
