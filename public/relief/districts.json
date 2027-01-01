@@ -1,0 +1,44 @@
+{
+  "bounds": [
+    -16000,
+    -42000,
+    32000,
+    -6000
+  ],
+  "step": 25,
+  "columns": 1921,
+  "rows": 1441,
+  "format": "signed little-endian int16 decimetres added to SW-NE base triangles",
+  "baseSha256": "5f90b64baddbd9aaa1abb8e2cce21f91092c22d3f0b7d96c83f9ce3bff14377e",
+  "sha256": "e715ed41e20666520d333ddb78a3c04f2ea9497f21fea79339790d72012baa5d",
+  "bytes": 5536322,
+  "changedNodes": 1159828,
+  "input": {
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N09_00_W080_00_DEM/Copernicus_DSM_COG_10_N09_00_W080_00_DEM.tif",
+    "sha256": "3f680f7b6fdf15f10182c5d869024e74a2eeb3bb4981f50a792f59f884283215"
+  },
+  "osmSha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
+  "osm": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "relations": {
+    "8389112": "Victoriano Lorenzo",
+    "8389284": "Mateo Iturralde",
+    "11482516": "Amelia Denis de Icaza",
+    "11480386": "Las Cumbres",
+    "10583752": "Belisario Frías",
+    "11482888": "Belisario Porras",
+    "11403433": "Ernesto Córdoba Campos",
+    "10583798": "Omar Torrijos",
+    "11483078": "Arnulfo Arias",
+    "11479515": "Alcalde Díaz",
+    "11480533": "Chilibre",
+    "11482967": "José Domingo Espinar",
+    "11483091": "Rufina Alfaro",
+    "11479836": "Caimitillo"
+  },
+  "sourceSpacingArcSeconds": 1,
+  "vertical": "EGM2008, metres",
+  "processing": "Estimated surface before station pads and road cuts",
+  "credit": "Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
+  "disclaimer": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+  "license": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf"
+}

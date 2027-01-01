@@ -835,3 +835,25 @@ intervals of at most 25 cm. No terrain pads were added. BICSA has a
 3.44 m range along its perimeter. Both Los Delfines scenes stay in their
 original western tile, with continuous terrain underneath their east
 corners. The height basis in each plan is separate from the surface model.
+
+## San Miguelito and Panamá Norte
+
+The original 50 m surface uses broad local filtering. It loses narrow ridges in the northern hills. The district layer reuses the pinned Copernicus GLO-30 tile N09 and the same EGM2008 vertical datum. It blends the smaller neighbourhood estimate toward the existing surface near the outer boundary. It limits the effect of rooftops near mapped housing. All three axes use metres at the same scale.
+
+The original sample spacing is one arc second, about 31 m here. The 25 m display grid stores signed decimetre differences from the original triangles. It adds no independent measurements. Airborne surface heights can include trees or roofs. A wall, retaining step or kerb often falls between samples. The model cannot establish surveyed access grades or flood levels.
+
+The viewer adds these differences before station pads, reservoir levels and the road and stream cuts. The Blender sampler uses the same code. Godot receives the resulting terrain triangles. Adjacent cells use a common diagonal. The new layer tapers out at the edge of the study area.
+
+| San Miguelito check | OSM elevation | Previous ground | Updated ground |
+| --- | ---: | ---: | ---: |
+| [Ventana](https://www.openstreetmap.org/node/7804855345) | 261 m | 227.9 m | 261.7 m |
+| [Sonsonate](https://www.openstreetmap.org/node/13227444412) | 222 m | 203.1 m | 217.4 m |
+| [Oscuro](https://www.openstreetmap.org/node/14454381453) | 232 m | 199.5 m | 222.1 m |
+| [Yanaso](https://www.openstreetmap.org/node/14454381454) | 209 m | 158.4 m | 211.5 m |
+| [La Santa Cruz Los Andes](https://www.openstreetmap.org/node/13206468871) | 111 m | 107.5 m | 135.0 m |
+
+The four summit tags give a mean absolute difference of 4.4 m, previously 33.8 m. None was used to fit the model. The cross is a separate structure tag. Its 24 m difference remains unresolved. None of these checks establishes absolute accuracy in Panamá Norte.
+
+With the pinned local files and geospatial dependencies available, run `python scripts/district_terrain.py` to verify the bytes and metadata. Use `--write` only when rebuilding. Then regenerate affected building grades and recheck station contacts, stair treads and horizons with `node --test scripts/district_relief.test.js scripts/district_streets.test.js scripts/metro.test.js`.
+
+The [district manifest](public/relief/districts.json) includes the raw input record, hashes, source terms, credit and disclaimer. The [land-cover source](NORTH.md) is ESA WorldCover 2021 v200. A 20 m class cell colors the ground and can seed a representative crown in wooded areas. A class cell cannot locate an individual house or tree.

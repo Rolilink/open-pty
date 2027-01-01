@@ -383,6 +383,15 @@ class Block(Builder):
                     build_front(self,poly,h)
                 self.groups.append([key,h,basis,base,floors,len(self.faces)])
                 continue
+            if self.observed.get("relief"):
+                if len(polys) != 1 or base or (key != self.ref and key not in self.observed.get("wings", {})):
+                    raise ValueError((self.ref, "Review the mapped building parts"))
+                from district_facades import relief
+                if len(self.palette) == 8:
+                    self.palette.extend((0x527046, 0x95554b))
+                relief(self, polys[0], h, floors, tags, walls, key)
+                self.groups.append([key, h, basis, base, floors, len(self.faces)])
+                continue
             if self.observed.get("front"):
                 if key != self.ref or method != "outline" or len(polys) != 1 or base:
                     raise ValueError((self.ref, "Separate the mapped parts before cutting the frontage"))

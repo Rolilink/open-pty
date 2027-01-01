@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {paintCover,hillTint} from './district_cover.js'
 
 export function makeTerrain(info, buffer, anchors=[]) {
   const {bounds:[west,north],columns,rows,step} = info
@@ -50,6 +51,7 @@ export function terrainMesh(data,tile,size,elevation) {
     }
   }
   fill(data.land,'#c6caba')
+  paintCover(ctx,data.classColors,x,z,size)
   if(data.verges) fill(data.verges,'#a4bb80')
   fill(data.green,'#83b58b')
   if(data.trees) {
@@ -135,13 +137,14 @@ export function terrainMesh(data,tile,size,elevation) {
   const geometry=groundGeometry(x,z,size,elevation)
   // Reinforce relief around Samaria without inventing roofs. Evaluate
   // the same world-space slope on both sides of every 2 km tile edge.
-  if(tile.x>=0 && tile.x<=1 && tile.z>=-6 && tile.z<=-4) {
+  if(data.classColors || (tile.x>=0 && tile.x<=1 && tile.z>=-6 && tile.z<=-4)) {
     const p=geometry.attributes.position,tints=[]
     for(let j=0;j<p.count;j++) {
       const u=p.getX(j),v=p.getZ(j)
       const fade=1-T.MathUtils.smoothstep(Math.hypot(u-2827,v+8969),720,1100)
       const slope=(elevation(u-25,v-25)-elevation(u+25,v+25))/50
-      const shade=T.MathUtils.clamp(.24+slope*1.45,.02,.62)*fade
+      const local=hillTint(u,v,elevation)
+      const shade=local*(1-fade)+T.MathUtils.clamp(.24+slope*1.45,.02,.62)*fade
       tints.push(1-shade,1-shade*.82,1-shade*.88)
     }
     geometry.setAttribute('color',new T.Float32BufferAttribute(tints,3))

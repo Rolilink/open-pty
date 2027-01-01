@@ -1,0 +1,44 @@
+{
+  "key": "amelia-streets",
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "issue": 22,
+  "summary": "Amelia Denis de Icaza · San Miguelito · Streets and terrain, including height-aware pedestrian details. Separately recorded estimates for untagged furniture and vegetation.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "scope": "Street ownership, grade and material integration, source checks and local render review",
+      "model": "GPT-6",
+      "agent": "Codex",
+      "openWeights": "no"
+    },
+    {
+      "role": "modeling",
+      "scope": "Shared pedestrian steps, plants, public transport furniture and recreation meshes",
+      "model": "GPT-6.2 Sol",
+      "agent": "Codex",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "scope": "Grade and engine integration checks on the shared district code",
+      "model": "GPT-6.2 Sol",
+      "agent": "Codex",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "scope": "Visual review of selected street views alongside reference photos",
+      "model": "GPT-6.3 Astra",
+      "agent": "Codex",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/streets-amelia": {
+      "before": null,
+      "after": "0bd2f520eec8e96809424e635533e8b86943a79e7dd2225ca4a63abc8c7b16c8"
+    }
+  }
+}

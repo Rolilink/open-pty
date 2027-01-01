@@ -16,8 +16,8 @@ SETTING=("name","highway","lit","service","layer","incline","oneway","bridge","c
          "sidewalk:left","sidewalk:right","parking:both","parking:left","parking:right","cycleway","foot","tunnel")
 
 
-def tile_inputs():
-    wide=MASK.buffer(35)
+def tile_inputs(mask=MASK):
+    wide=mask.buffer(35)
     x0,z0,x1,z1=wide.bounds
     for row in json.loads((ROOT/'manifest.json').read_text())["tiles"]:
         x,z=row["x"]*2000,row["z"]*2000
@@ -26,23 +26,23 @@ def tile_inputs():
         yield row['file'][:-5],json.loads((ROOT/row['file']).read_text())
 
 
-def inventory():
+def inventory(mask=MASK):
     lines={}
-    for key,tile in tile_inputs():
+    for key,tile in tile_inputs(mask):
         for i,width,bridge,points in tile['roads']:
             if len(points)<2:
                 continue
-            if sh.LineString(points).intersects(MASK):
+            if sh.LineString(points).intersects(mask):
                 lines.setdefault(i,[]).append([key,width,bridge,points])
     return lines
 
 
-def survey(source):
+def survey(source,mask=MASK,*,road_index=None):
     with source.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=SHA256:
             raise ValueError('Wrong Panama extract')
-    roads,ways,nodes = inventory(),{},{}
-    x0,z0,x1,z1=MASK.bounds
+    roads,ways,nodes = (inventory(mask) if road_index is None else road_index),{},{}
+    x0,z0,x1,z1=mask.bounds
     for e in osmium.FileProcessor(source):
         if e.is_way() and e.id in roads:
             tags={k:v for k,v in e.tags if k in SETTING}
@@ -60,7 +60,7 @@ def survey(source):
                         tag="tree"
                     else:
                         continue
-            if sh.contains_xy(MASK,x,z):
+            if sh.contains_xy(mask,x,z):
                 tags={k:v for k,v in t if k in ('crossing','crossing:markings','crossing:signals','highway',
                                                 'traffic_signals','shelter','shelter_type','leaf_type','bench','height','layer')}
                 nodes[e.id]=[e.version,tag,round(x,2),round(z,2),tags]
@@ -129,24 +129,31 @@ def seed(n):
     return (n*16807+3719)%2147483647
 
 
-def compile_districts(source,group):
+def compile_districts(source,group,*,mask=MASK,extension=None):
+    """Original Centro window or one disjoint set of district ownership rules."""
     tile=defaultdict(lambda:defaultdict(package))
     report=defaultdict(Counter)
     hidden=suppressed()
+    if extension:
+        hidden.update(extension.protected)
     mapids={int(i):record for i,record in source["ways"].items()}
     row_index={}
     ownership={}
     centers,labels=[],[]
-    obstacles=[]
+    obstacles=list(extension.barriers) if extension else []
     axes=[]
     ribbons=[]
     candidates=[]
     by_id={}
-    for key,block in tile_inputs():
+    for key,block in tile_inputs(mask):
+        if extension:
+            extension.check()
         for rid,h,_,rings in block["buildings"]:
             shape=sh.Polygon(rings[0],rings[1:]).buffer(0)
             if shape.is_empty:
                 continue
+            if extension:
+                extension.houses.append(shape)
             if rid in group:
                 centers.append(shape.representative_point())
                 labels.append(group[rid])
@@ -167,14 +174,16 @@ def compile_districts(source,group):
             if i not in mapids:
                 continue
             version,t=mapids[i]
-            if not axis.intersects(MASK):
+            if not axis.intersects(mask):
                 continue
-            cut=axis.intersection(MASK)
+            cut=axis if extension and mask.covers(axis) else axis.intersection(mask)
             if cut.length<.03:
                 continue
             by_id[k]=(i,width,bridge,version,t,key,cut)
             candidates.append(k)
             row_index[k]=index
+    if extension:
+        extension.housing=STRtree(extension.houses)
     centers=STRtree(centers)
     blocks=STRtree(obstacles)
     roads=STRtree(ribbons)
@@ -182,7 +191,7 @@ def compile_districts(source,group):
     by_owner={}
     slots=defaultdict(list)
     def owner(p):
-        return labels[int(centers.nearest(p))]
+        return extension.owner(p) if extension else labels[int(centers.nearest(p))]
 
     # A fixture carries either a positive source node ID and its version or
     # zeroes for a procedural estimate. All items inherit a class and parent.
@@ -192,7 +201,7 @@ def compile_districts(source,group):
         # model. Avoid seeding decorative foliage on the ramp or apron.
         if not node and 1601<x<1635 and 0<(x-1603.14)*.385+(z+5069.62)*.923<8.4:
             return False
-        if not MASK.covers(p):
+        if not mask.covers(p):
             return False
         if len(blocks.query(p,predicate="dwithin",distance=rad+.15)):
             return False
@@ -213,7 +222,9 @@ def compile_districts(source,group):
     for k in candidates:
         i,w,bridge,v,t,key,cut=by_id[k]
         first=i not in ownership
-        code=ownership.setdefault(i,owner(cut.interpolate(.5,normalized=True)))
+        if first:
+            ownership[i]=extension.assigned[i] if extension else owner(cut.interpolate(.5,normalized=True))
+        code=ownership[i]
         by_owner[k]=code
         if i in hidden:
             report[code]["preserved"]+=int(first)
@@ -225,7 +236,7 @@ def compile_districts(source,group):
         report[code]["length"]+=cut.length
         # The renderer uses the original base geometry for complete ways.
         # Split a boundary way into its original outside and tinted inside.
-        outside=encode(axes[k].difference(MASK)) if not MASK.covers(axes[k]) else []
+        outside=encode(axes[k].difference(mask)) if not mask.covers(axes[k]) else []
         inside=encode(cut) if outside else []
         entry["ways"][row_index[k]]=[v,kind,t.get("surface",""),w,int(bridge),inside,outside,i]
         if bridge:
@@ -335,7 +346,7 @@ def compile_districts(source,group):
             shared=landing[p]
             if len(shared)>1:
                 ends.append(5.93 if any(under[j] for j in shared) else .88)
-            elif not sh.contains_xy(MASK,*p):
+            elif not sh.contains_xy(mask,*p):
                 ends.append(4.)
             else:
                 ends.append(.32+w*.015)
@@ -373,6 +384,8 @@ def compile_districts(source,group):
     # Use one tangent for the corridor associated with each survey tile.
     # The painted lane spans and curb walks are clipped independently.
     for k in candidates:
+        if extension and k%100==0:
+            extension.check()
         i,w,b,v,t,key,cut=by_id[k]
         if i in hidden:
             continue
@@ -455,7 +468,10 @@ def compile_districts(source,group):
             offsetLine=sh.offset_curve(g,sign*(w/2+.74),quad_segs=2,join_style="bevel")
             if offsetLine.is_empty:
                 continue
-            clear=intersections(offsetLine.intersection(MASK),.79,True,True)
+            walking=offsetLine if extension and mask.covers(offsetLine) else offsetLine.intersection(mask)
+            if extension and not extension.walkable(t,side):
+                walking=extension.settled(walking,code,typ)
+            clear=intersections(walking,.79,True,True)
             for ix,s in enumerate(lines(clear)):
                 if s.length<4.5:
                     continue
@@ -483,21 +499,23 @@ def compile_districts(source,group):
                         if not reserve(code,key,i,variant,x,z,yaw,radius,clear=.64):
                             x,z=offset(p,a,1.22*sign)
                             reserve(code,key,i,"grass",x,z,yaw,.43)
-                    d+=(13 if typ in MAJOR else 16)+(value%132)*.081
+                    step=(13 if typ in MAJOR else 16)+(value%132)*.081
+                    d+=step*(extension.spacing(key,code) if extension else 1)
     return tile,report
 
 
-def publish(layers,totals,keys,write):
+def publish(layers,totals,keys,write,*,allowed=None):
     index=Path("src/curb-tiles.json")
     legend=read(index) if index.exists() else {}
     stored={a for groups in legend.values() for a in groups}
-    for area in sorted(set(keys)|stored):
+    scope=set(AREAS.values()) if allowed is None else set(allowed)
+    for area in sorted(set(keys)|(stored & scope)):
         out=BASE/"curbs"/area
         destinations=set()
         for key,entry in sorted(layers[area].items()):
             name=out/(key+".json")
             destinations.add(name)
-            if not entry["ways"] and not entry["items"]:
+            if not any(entry.get(k) for k in ("ways","extensions","items","stairs","courts","cover")):
                 raise ValueError(("Empty tile",area,key))
             codes=legend.setdefault(key,[])
             if area not in codes:

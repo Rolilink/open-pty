@@ -1,0 +1,712 @@
+[
+  {
+    "title": "Plaza Norte · r17956382 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/relation/17956382/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Plaza Norte part · w1309925006 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1309925006/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Plaza Norte part · w1309925007 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1309925007/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Sky Plaza · w388920296 v3",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/388920296/history/3",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Study w600892474 · w600892474 v3",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/600892474/history/3",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Midtown Plaza · w1282926105 v1",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1282926105/history/1",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "PH AVIÑON TOWERS, PANAMA · w1319322228 v1",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/1319322228/history/1",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Rincón de Lo Nuestro · w613458433 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/613458433/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Cochez y Cia · w701179227 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/701179227/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "title": "Plaza Verbo de Dios · w387218859 v2",
+    "creator": "OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/way/387218859/history/2",
+    "date": "2026-12-26",
+    "dateBasis": "Pinned Panama extract",
+    "license": "ODbL-1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "attribution": "© OpenStreetMap contributors · https://www.openstreetmap.org/copyright",
+    "modifications": "Local projection and centimeter rounding. Footprints, parts and tags inform an estimated 3D study.",
+    "shareAlike": "Retain ODbL 1.0 on the derived database, offer that database and credit the source on produced works.",
+    "verified": true
+  },
+  {
+    "captureId": "1135867694457642",
+    "url": "https://www.mapillary.com/app/?pKey=1135867694457642",
+    "title": "Mapillary 1135867694457642",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704558327000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "f52b654fdd66be66cd5614c19194bb6d39373ac4c63fc75059c5729ac0f2886d",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1135867694457642 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      -847.09,
+      -7861.65,
+      226.4
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "r17956382"
+    ],
+    "observations": "Two wings meet above recessed shop windows behind the trees and forecourt.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "3717086005195142",
+    "url": "https://www.mapillary.com/app/?pKey=3717086005195142",
+    "title": "Mapillary 3717086005195142",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704558323000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "bdef2377a5cb83e6d7ce0c9683e4f69f403e03c7107940b39d143faac023e6de",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 3717086005195142 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      -818.67,
+      -7888.74,
+      225.8
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "r17956382"
+    ],
+    "observations": "A wide limestone-coloured fascia and an open upper walkway turn at the corner.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "932166241635403",
+    "url": "https://www.mapillary.com/app/?pKey=932166241635403",
+    "title": "Mapillary 932166241635403",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704576318000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "69089bbd1736c99dcd977e4aeb17275e61e7d618ae5a244ebbb0892eacc78712",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 932166241635403 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      -772.34,
+      -7932.25,
+      227.6
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "r17956382"
+    ],
+    "observations": "The highway side is mostly solid with a band of small openings. No sign artwork was copied.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1867887366996280",
+    "url": "https://www.mapillary.com/app/?pKey=1867887366996280",
+    "title": "Mapillary 1867887366996280",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704576334000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "f48f932582aab3d59a7cfc160bdf85a75b82707a547c24540467606d5631b5df",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1867887366996280 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      -882.76,
+      -7825.49,
+      217.2
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w388920296"
+    ],
+    "observations": "White piers break the dark blue horizontal glazing into panes above an open ground row.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "371350675938776",
+    "url": "https://www.mapillary.com/app/?pKey=371350675938776",
+    "title": "Mapillary 371350675938776",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704558337000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "cdab57e8d6c1e80e75b9c66de89ddc5dd2e6d4381d02d66856ed52efbf0b6ebd",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 371350675938776 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      -903.63,
+      -7801.57,
+      226.4
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w388920296"
+    ],
+    "observations": "Repeated square columns and the inset darker ground shopfront run along the curb.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "764546879141479",
+    "url": "https://www.mapillary.com/app/?pKey=764546879141479",
+    "title": "Mapillary 764546879141479",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704635978000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "5bbd248c6ac751ed0230e2cf19f3627c7c6abed82e4345db484b29f8b8cf3be8",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 764546879141479 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      779.67,
+      -6878.95,
+      272.7
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w1282926105"
+    ],
+    "observations": "The green vertical screen and dark gridded extension sit above glass, steps and a covered bus waiting area.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1752871281943414",
+    "url": "https://www.mapillary.com/app/?pKey=1752871281943414",
+    "title": "Mapillary 1752871281943414",
+    "creator": "macarrizo05",
+    "profile": "https://www.mapillary.com/app/user/macarrizo05",
+    "capturedAt": 1739977181394,
+    "date": "2025-02-19",
+    "panorama": false,
+    "reviewWidth": 2048,
+    "sha256": "c1821ee0ac363bf1a393405a6b004bf17d02f85d9cca07cd161d99fd823f789b",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1752871281943414 by macarrizo05, CC BY-SA 4.0",
+    "camera": [
+      812.29,
+      -6884.83,
+      0
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w1282926105"
+    ],
+    "observations": "The roadside view shows the change from dark grid to glazed shops at the bend, with an apartment slab behind.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "968390678253576",
+    "url": "https://www.mapillary.com/app/?pKey=968390678253576",
+    "title": "Mapillary 968390678253576",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704635970000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "d15549ef0717bfe80c4cc85d14b4e64f9ca8319818ef34cad3158b8160dfe853",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 968390678253576 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      877.42,
+      -6860.5,
+      282.2
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w1319322228"
+    ],
+    "observations": "The lateral elevation shows a light outer frame with a deep setback in its long side.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "841737218000938",
+    "url": "https://www.mapillary.com/app/?pKey=841737218000938",
+    "title": "Mapillary 841737218000938",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704635972000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "c9fcfb07133fd150171f0045e6cead0de00c8b30e33486c065bf12dd78391e78",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 841737218000938 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      852.95,
+      -6865.78,
+      282.5
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w1319322228"
+    ],
+    "observations": "The end wall remains nearly blank above the uphill service street.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "437192472241025",
+    "url": "https://www.mapillary.com/app/?pKey=437192472241025",
+    "title": "Mapillary 437192472241025",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704559015000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "ed070f1302f51267af0ccd2e91d1e422c68202f560cd249765378423861dcdf9",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 437192472241025 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      893.72,
+      -6841.61,
+      102.2
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w1319322228"
+    ],
+    "observations": "Oblique angle across the avenue separates the tan slab from a tower under construction west of it.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1091945198687925",
+    "url": "https://www.mapillary.com/app/?pKey=1091945198687925",
+    "title": "Mapillary 1091945198687925",
+    "creator": "kaart_2",
+    "profile": "https://www.mapillary.com/app/user/kaart_2",
+    "capturedAt": 1704576040000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "95c3ccfb4768aba08c5e44626ae5cd59e3a27ccd4fde18695198a9b02a9352ba",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1091945198687925 by kaart_2, CC BY-SA 4.0",
+    "camera": [
+      -116.46,
+      -7879.56,
+      313.3
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w600892474"
+    ],
+    "observations": "The end has rust panels beside off-white infill and a deeply shaded entrance under the main block.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "466535555775392",
+    "url": "https://www.mapillary.com/app/?pKey=466535555775392",
+    "title": "Mapillary 466535555775392",
+    "creator": "kaart5",
+    "profile": "https://www.mapillary.com/app/user/kaart5",
+    "capturedAt": 1704558035000,
+    "date": "2024-01-06",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "0710c7e1a572f37a702c2c67c45bcea8af713f81e8fe1729562b653bb0cca263",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 466535555775392 by kaart5, CC BY-SA 4.0",
+    "camera": [
+      -94.11,
+      -7859.76,
+      310.8
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w600892474"
+    ],
+    "observations": "The long side is set back uphill behind the service strip, with the same rust frame at the corner.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1680669346008402",
+    "url": "https://www.mapillary.com/app/?pKey=1680669346008402",
+    "title": "Mapillary 1680669346008402",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704471891000,
+    "date": "2024-01-05",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "04c895140a3cf858d40e9a102854def4009037c537d73ea1c9e9fe1709fe0e6d",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1680669346008402 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      3070.1,
+      -6681.23,
+      234.9
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w387218859"
+    ],
+    "observations": "The road-facing frontage has an open bottom edge and multiple rectangular green window rows within cream frames.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "485748930459076",
+    "url": "https://www.mapillary.com/app/?pKey=485748930459076",
+    "title": "Mapillary 485748930459076",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704635800000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "68d6d713b6386f13cf0dc9e0ff1b5685c63734cc5458c071310515ac006aa571",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 485748930459076 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      3118.41,
+      -6697.2,
+      235.2
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w387218859"
+    ],
+    "observations": "The end rises beyond the retaining wall and turns toward the covered crossing.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "387472834316418",
+    "url": "https://www.mapillary.com/app/?pKey=387472834316418",
+    "title": "Mapillary 387472834316418",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704626913000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "ee8bf299d7171a0cb6338aee2b605ffd8a403f1affb25bb3574a8d7dbf10c75c",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 387472834316418 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1263.33,
+      -7784.35,
+      174.4
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w613458433"
+    ],
+    "observations": "A continuous corrugated upper fascia shades open dark bays facing the narrow street.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "395159366691381",
+    "url": "https://www.mapillary.com/app/?pKey=395159366691381",
+    "title": "Mapillary 395159366691381",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704470876000,
+    "date": "2024-01-05",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "ca4f90ca0b6928b58a35f996c3043dccb1d2a0fe04d6746afb488b3a3645756b",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 395159366691381 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1260.2,
+      -7825.71,
+      180.8
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w613458433"
+    ],
+    "observations": "The deep eave angles past the covered loading and retail edge. Glare obscures the interior.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1593408588166446",
+    "url": "https://www.mapillary.com/app/?pKey=1593408588166446",
+    "title": "Mapillary 1593408588166446",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704470880000,
+    "date": "2024-01-05",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "c60e566d7bbe3c547460ceb983cd0ec1cc24fb8d694615743cf6be49ba5f3a3f",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1593408588166446 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1260.97,
+      -7775.62,
+      173.3
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w613458433"
+    ],
+    "observations": "The projecting metal rim returns around the corner above a solid low perimeter wall.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "2809127842559235",
+    "url": "https://www.mapillary.com/app/?pKey=2809127842559235",
+    "title": "Mapillary 2809127842559235",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704470892000,
+    "date": "2024-01-05",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "3b7fc50c0d72cf44f73650250f454cd36cd6557d21ef98bba32507c96baa0455",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 2809127842559235 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1287.77,
+      -7643.17,
+      161
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w701179227"
+    ],
+    "observations": "White cladding is interrupted by a bright yellow end strip, sparse doors and the curbside entrance.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1434543950632812",
+    "url": "https://www.mapillary.com/app/?pKey=1434543950632812",
+    "title": "Mapillary 1434543950632812",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704470884000,
+    "date": "2024-01-05",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "b58242a8d8d1ba13ab3cdf43378867a13992c67b4bf9cf444809734cb3264f72",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1434543950632812 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1267.58,
+      -7726.09,
+      168.7
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w701179227"
+    ],
+    "observations": "Side view confirms the largely solid service wall beside the shaded approach.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  },
+  {
+    "captureId": "1175516576828077",
+    "url": "https://www.mapillary.com/app/?pKey=1175516576828077",
+    "title": "Mapillary 1175516576828077",
+    "creator": "kaart_1",
+    "profile": "https://www.mapillary.com/app/user/kaart_1",
+    "capturedAt": 1704640633000,
+    "date": "2024-01-07",
+    "panorama": true,
+    "reviewWidth": 2048,
+    "sha256": "1e8502f7ae655f3332a6f0bd6596c1f4d0a4addce4abbf5d3f98ce9625f3fc6a",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+    "attribution": "Mapillary 1175516576828077 by kaart_1, CC BY-SA 4.0",
+    "camera": [
+      1284.39,
+      -7672.27,
+      163.7
+    ],
+    "reviewed": "2027-01-01",
+    "verified": true,
+    "appliesTo": [
+      "w701179227"
+    ],
+    "observations": "The light industrial corner and yellow strip are visible beside the adjoining pitched warehouse.",
+    "modifications": "Factual observations only. No pixels copied, adapted or distributed.",
+    "shareAlike": "Credit the author. Any image adaptation needs the source's share-alike licence when applicable."
+  }
+]

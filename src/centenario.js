@@ -91,7 +91,8 @@ export function cutTerrain(source,ways) {
     return a+b<1 ? sample(u,v)*(1-a-b)+ne*a+sw*b :
       sample(u+5,v+5)*(a+b-1)+ne*(1-b)+sw*(1-a)
   }
-  elevation.step=(x,z)=>refined(x,z)?5:shoreline(x,z)?10:50
+  elevation.step=(x,z)=>refined(x,z)?5:shoreline(x,z)?10:source.districtCell?.(x,z)?25:50
+  elevation.districtCell=source.districtCell
   elevation.refined=(x,z)=>elevation.step(x,z)<50
   elevation.vertex=sample
   return elevation

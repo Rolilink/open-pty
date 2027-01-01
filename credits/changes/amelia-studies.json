@@ -1,0 +1,58 @@
+{
+  "key": "amelia-studies",
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "issue": 22,
+  "summary": "Amelia Denis de Icaza · San Miguelito · Individual façade studies using multiple approved images at each location.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "scope": "Image selection, footprint checks, individual Blender profiles and revisions",
+      "model": "GPT-6",
+      "agent": "Codex",
+      "openWeights": "no"
+    },
+    {
+      "role": "review",
+      "scope": "Independent comparison of the reference photographs and matching model views",
+      "model": "GPT-6.3 Astra",
+      "agent": "Codex",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "district/r17956382": {
+      "before": null,
+      "after": "5efd36ed759509cd37e75f8687b88f1a182c7c0dd602047d94dc3a57db4be202"
+    },
+    "district/w388920296": {
+      "before": null,
+      "after": "c4fceea9b9cc97d9a649f9c192387a4f3302ea95f90b67a0847f090b24a716aa"
+    },
+    "district/w1282926105": {
+      "before": null,
+      "after": "8880969a92af4a948b66e4c4b4ca5ee9a06bfb5bfb962ba924455204d460bd5f"
+    },
+    "district/w1319322228": {
+      "before": null,
+      "after": "04d964952aa4f794170095c89fdd5a82e18ccda6e769dc790b5cc9e9acfc7945"
+    },
+    "district/w600892474": {
+      "before": null,
+      "after": "fac74b746d8e16be86942ce6fde7d4129e6c2eeb2ee3ce05bb8b56a50ff5a392"
+    },
+    "district/w387218859": {
+      "before": null,
+      "after": "dcc82a8d6f0724ab55bfe857fd38fddbb004af827fa571a58ab694de029074b4"
+    },
+    "district/w613458433": {
+      "before": null,
+      "after": "815b4c5bb1019ef630601b6c05c882850a9b0a884e242424b4ee95cffd3ccfe1"
+    },
+    "district/w701179227": {
+      "before": null,
+      "after": "eca2c05ce3f5f7923a3e35ffe82086c0d34299f7ac757338ab5b8ef81966a2eb"
+    }
+  }
+}

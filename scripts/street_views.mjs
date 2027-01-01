@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Keep the view-to-feature lookup in the build. It is not loaded at startup.
 import assert from 'node:assert/strict'
-import {readFileSync} from 'node:fs'
+import {readdirSync,readFileSync} from 'node:fs'
 import {read} from './credit_inventory.mjs'
 
 export function streetViews(rows=read('models/street_views.json')){
@@ -70,9 +70,44 @@ export function blockViews(){
   return out
 }
 
-export function engineViews(){
+function roadGroups(){
+  const dir='models/curbs'
+  return readdirSync(dir,{withFileTypes:true})
+    .filter(file=>file.isFile()&&file.name.endsWith('.json'))
+    .map(file=>file.name).sort().map(file=>read(dir+'/'+file))
+}
+
+export function engineViews(groups=roadGroups()){
   const rows=[...streetViews().values(),...sceneViews().values(),...blockViews().values()]
+  const source=readFileSync('src/main.js','utf8')
+  for(const {districtPass,zone,ref,name=ref,roadViews,x,z} of groups){
+    if(districtPass!==true||!/^[SN][1-4]$/.test(zone))continue
+    assert(Number.isFinite(x)&&Number.isFinite(z),ref+' needs a road stop position')
+    assert(Array.isArray(roadViews)&&roadViews.length===3,ref+' needs three road cameras')
+    const [above,street,detail]=roadViews
+    assert(typeof above==='string'&&above.startsWith(zone+'-')&&
+      typeof street==='string'&&street.startsWith('street-')&&detail===street+'-detail',ref+' invalid road cameras')
+    for(const id of roadViews)assert.equal(source.split("['"+id+"',").length,2,'Expected one camera for '+id)
+    const tile=Math.floor(x/2000)+'_'+Math.floor(z/2000)
+    rows.push({name,cameras:roadViews,tile})
+  }
   const cameras=rows.flatMap(v=>v.cameras)
   assert.equal(new Set(cameras).size,cameras.length,'Duplicate exported camera')
   return rows
+}
+
+// A street walk can cross several 2 km tiles. Export every camera against
+// its own target tile while keeping the original order of the tour.
+export function engineCameras(groups=roadGroups()){
+  const tiles=new Map()
+  for(const {districtPass,roadViews,cameraTiles,tiles:available}of groups){
+    if(!districtPass||!cameraTiles)continue
+    assert(Array.isArray(cameraTiles)&&cameraTiles.length===roadViews.length)
+    for(const [i,key]of cameraTiles.entries()){
+      assert(available.includes(key),'Unmapped street tile '+key)
+      tiles.set(roadViews[i],key)
+    }
+  }
+  return engineViews(groups).flatMap(({name,cameras,tile})=>
+    cameras.map(camera=>({name,camera,tile:tiles.get(camera)??tile})))
 }

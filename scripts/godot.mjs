@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto'
 import {join} from 'node:path'
 import assert from 'node:assert/strict'
 import {scenes} from './scenes.mjs'
-import {gzipSync,gunzipSync} from 'node:zlib'
+import {gunzipSync} from 'node:zlib'
 
 function checkPause() {
   if(existsSync('.cache/PAUSE')||existsSync(process.env.OPEN_PTY_PAUSE||'.cache/PAUSE'))
@@ -21,8 +21,8 @@ const notice=[
   cover.credit,cover.creator,cover.doi,cover.terms,cover.changes
 ].join(' ')
 // Context blocks contain terrain even when they have no detailed buildings.
-const {engineViews}=await import('./street_views.mjs')
-const visits=engineViews()
+const {engineCameras}=await import('./street_views.mjs')
+const visits=engineCameras()
 const keys=[...new Set(['-1_-1','-1_0','-2_-1','-2_0',...visits.map(v=>v.tile)])]
 const extra=[]
 const map=JSON.parse(readFileSync('public/city/manifest.json'))
@@ -57,14 +57,31 @@ try {
       await page.evaluate(async id=>{
         const {inspectionPose}=await import('/src/main.js')
         inspectionPose(id)
-      },visit.cameras[0])
+      },visit.camera)
       await page.waitForSelector('canvas[data-ready=true]',{timeout:90000})
     }
-    const src=await page.evaluate(async({key,notice})=>{
+    const chunks=await page.evaluateHandle(async({key,notice})=>{
       const {contextFile}=await import('/scripts/godot_context.js')
       return contextFile(...key.split('_').map(Number),notice)
     },{key,notice})
-    const bytes=Buffer.from(src,'base64')
+    // Transfer and store one compressed tile at a time. Passing a 180 MB
+    // uncompressed GLB as one base64 string briefly needs several copies.
+    const size=await chunks.evaluate(file=>file.size)
+    assert(Number.isSafeInteger(size)&&size>0&&size<512*1024**2)
+    const packed=Buffer.alloc(size),step=3*1024*1024
+    try{
+      for(let start=0;start<size;start+=step){
+        checkPause()
+        const part=await chunks.evaluate((file,{start,step})=>new Promise((done,fail)=>{
+          const reader=new FileReader()
+          reader.onload=()=>done(reader.result.split(',')[1])
+          reader.onerror=()=>fail(reader.error)
+          reader.readAsDataURL(file.slice(start,start+step))
+        }),{start,step})
+        assert.equal(packed.write(part,start,'base64'),Math.min(size-start,step))
+      }
+    }finally{await chunks.dispose()}
+    const bytes=gunzipSync(packed,{maxOutputLength:512*1024**2})
     assert.equal(bytes.toString('ascii',0,4),'glTF')
     assert.equal(bytes.readUInt32LE(8),bytes.length)
     const meta=JSON.parse(bytes.toString('utf8',20,20+bytes.readUInt32LE(12)))
@@ -73,21 +90,19 @@ try {
     // Repeated street triangles and terrain compress well. Preserve every
     // byte of the stand-alone GLB, including the required source notice.
     const path='context/'+key+'.glb.gz'
-    const packed=gzipSync(bytes,{level:5})
-    assert(gunzipSync(packed).equals(bytes))
     contexts.push({key,path,sha256:sha(packed),bytes:packed.length,
       glbBytes:bytes.length,glbSha256:sha(bytes)})
     files.set(path,packed)
     console.log(key,bytes.length,'GLB bytes,',packed.length,'gzip bytes')
   }
-  const cameras=visits.flatMap(v=>v.cameras)
+  const cameras=visits.map(v=>v.camera)
   const poses=await page.evaluate(async ids=>{
     const {inspectionPose}=await import('/src/main.js')
     return ids.map(inspectionPose)
   },cameras)
   assert.equal(poses.length,cameras.length)
   for(const [i,[name,eye,at,fov]]of poses.entries()){
-    const owner=visits[Math.floor(i/3)]
+    const owner=visits[i]
     assert(keys.includes(owner.tile))
     assert.equal(eye.length,3)
     assert.equal(at.length,3)

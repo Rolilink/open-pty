@@ -1,3 +1,4 @@
+import {VertexPages} from './vertex_pages.js'
 import {northRoad} from './north_streets.js'
 import {westernBanks,roadSurface,westernDetails} from './west_approaches.js'
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
@@ -14,8 +15,12 @@ import {viaduct,platform,platformIds,roadClearance} from './metro.js'
 // Batch by material, keeping the feature at the end of each triangle range
 // for picking. Points are [east, south] throughout.
 class Batch {
-  position = []
-  color = []
+  // The street batch only appends positions. Retain full-precision
+  // positions for building course and abutment calculations.
+  constructor(paged=false){
+    this.position=paged?new VertexPages():[]
+    this.color=new VertexPages()
+  }
   records = []
   bases = []
   courses = []
@@ -29,7 +34,7 @@ class Batch {
     this.triangle(a,b,c)
     this.triangle(a,c,d)
   }
-  polygon(rings,y,base,roof) {
+  polygon(rings,y,base,roof,soffit) {
     const paths = rings.map(r => r.map(([x,z]) => new T.Vector2(x,z)))
     const triangles = T.ShapeUtils.triangulateShape(paths[0],paths.slice(1))
     const verts = paths.flat().map(p=>[p.x,y,p.y])
@@ -38,6 +43,14 @@ class Batch {
     for (const [a,b,c] of triangles) this.triangle(verts[c],verts[b],verts[a])
     this.rgb = wall
     if (base == null) return
+    // Elevated slabs have a visible underside from street level. Keep
+    // ordinary building floors open where they intersect the terrain.
+    if (soffit!==undefined) {
+      this.tint(soffit)
+      const lower=paths.flat().map(p=>[p.x,base,p.y])
+      for(const [a,b,c] of triangles)this.triangle(lower[a],lower[b],lower[c])
+      this.rgb=wall
+    }
     paths.forEach((path,i) => {
       if (T.ShapeUtils.isClockWise(path) === (i===0)) path.reverse()
       let prev = path.at(-1)
@@ -70,8 +83,9 @@ class Batch {
   }
   mesh(material) {
     const geometry = new T.BufferGeometry()
-    geometry.setAttribute('position',new T.Float32BufferAttribute(this.position,3))
-    geometry.setAttribute('color',new T.Float32BufferAttribute(this.color,3))
+    const pos=this.position instanceof VertexPages?this.position.finish():new Float32Array(this.position)
+    geometry.setAttribute('position',new T.BufferAttribute(pos,3))
+    geometry.setAttribute('color',new T.BufferAttribute(this.color.finish(),3))
     // Only tiles with measured storeys need the second component. WebGL
     // supplies zero for the missing y of a scalar vertex attribute.
     if (this.courses.length || this.plain.length) {
@@ -124,7 +138,7 @@ export const coveredOutlines=parts.omit
 const palette = [0xfaf5e6,0xe1e9e4,0xf7ead6,0xe6d9cb,0xf5f3ed,0xd5e2e4]
 
 export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
-  const site = new Batch(), blocks = new Batch()
+  const site = new Batch(true), blocks = new Batch()
   if(data.lakeOutlet)lakeOutlet(site)
   if(data.lockSite) {
     if(data.lockSite==='west')lockBanks(site,data.lockBase)

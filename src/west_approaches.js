@@ -170,7 +170,7 @@ export function westernDetails(batch,scene,ground,profiles){
   }
   const fields={paint:0,walk:0,junctions:2,items:4}
   const layers=scene.layers.map(layer=>{
-    const base={}
+    const base={districtPass:layer.districtPass,stairs:layer.stairs,courts:layer.courts}
     for(const [field,column] of Object.entries(fields)){
       base[field]=layer[field].filter(row=>{
         const group=extra.get(row[column])

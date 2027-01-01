@@ -292,11 +292,11 @@ export function platform(batch,rings,ground,height,basis,clear,offTrack) {
   const top=basis==='height' ? base+height : highest+height+2.1
   const deck=lowest-1.6
   batch.tint(0xaeb2ad)
-  batch.polygon(rings,deck+.75,deck-.5,0xbbbcb3)
+  batch.polygon(rings,deck+.75,deck-.5,0xbbbcb3,0x807d75)
   batch.tint(0x637e85)
   batch.polygon(rings,top,top-.68,0xb7c8ca)
   batch.tint(0x4d838d)
-  batch.polygon(rings,top-.72,top-1.31,0x86bfc0)
+  batch.polygon(rings,top-.72,top-1.31,0x86bfc0,0x708b90)
   let next=6
   for(let i=0;i<outline.length;i++) {
     const [x,z]=outline[i],[u,v]=outline[(i+1)%outline.length]

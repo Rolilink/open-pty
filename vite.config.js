@@ -17,7 +17,7 @@ function publicFiles() {
   }
   for(const name of ['avenidas','centenario','corridors','crossings','decks','east','north','pacora','west'])
     add(name+'.json')
-  for(const file of ['relief/heights.bin','relief/grid.json','city/manifest.json'])add(file)
+  for(const file of ['relief/heights.bin','relief/grid.json','relief/districts.bin','relief/districts.json','city/manifest.json'])add(file)
   add('frontages/hilton.json')
   add('frontages/1_-2.json')
   for(const dir of ['avenidas','city','north','pacora','woodland'])
@@ -63,7 +63,7 @@ function release() {
     // also use the corresponding lossless, static-host-friendly streams.
     const out=new Map([...raw,...assets])
     for(const [path,file] of out) {
-      if(path.endsWith('.glb')||path==='relief/heights.bin')
+      if(path.endsWith('.glb')||path==='relief/heights.bin'||path==='relief/districts.bin')
         out.set(path+'.gz',gzipSync(contents(file),{level:6}))
     }
     return out

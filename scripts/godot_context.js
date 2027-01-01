@@ -67,10 +67,8 @@ export async function contextFile(x,z,notice) {
     mesh.geometry.dispose()
     mesh.material.dispose()
   }
-  return await new Promise((done,fail)=>{
-    const reader=new FileReader()
-    reader.onload=()=>done(reader.result.split(',')[1])
-    reader.onerror=()=>fail(reader.error)
-    reader.readAsDataURL(new Blob([buffer]))
-  })
+  // This private export stays binary until a small compressed chunk
+  // crosses the browser boundary. No copies of the full base64 string.
+  const stream=new Blob([buffer]).stream().pipeThrough(new CompressionStream('gzip'))
+  return new Response(stream).blob()
 }
