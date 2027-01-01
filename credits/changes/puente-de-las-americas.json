@@ -1,0 +1,37 @@
+{
+  "key": "puente-de-las-americas",
+  "day": "2026-12-31",
+  "by": "cpu-16",
+  "issue": 27,
+  "summary": "Model the steel, piers, parapets and fittings of Puente de las Américas around the mapped deck, with node heights fitted to three open photographs.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Blender generator, detail levels, viewer cameras, deck markings and tests"
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Licensed photo selection, panel counts and camera fit"
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Independent comparison with the photographs, code and source register"
+    }
+  ],
+  "changes": {
+    "scene/americas": {
+      "before": null,
+      "after": "f60301a191946dfea6757cd8cf662ee0c7dc73442a6294dc155e35397eda2c53"
+    }
+  }
+}

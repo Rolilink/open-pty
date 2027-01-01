@@ -73,6 +73,9 @@ const updateSkyline=skyline(skylineTiles,models,wake)
 const project=(lon,lat)=>[(lon-manifest.origin[0])*manifest.scale[0],(manifest.origin[1]-lat)*manifest.scale[1]]
 const bridgeRoads=new Set(models.flatMap(m=>m.suppressedRoads))
 const {ways:decks,ties}=roadDecks(bridges)
+// Américas brings its own parapets. Photographs show a double yellow line.
+const americas=new Set(models.find(m=>m.id==='americas').suppressedRoads)
+for(const w of decks) w.openRail=w.doubleCenter=americas.has(w.id)
 const raw=makeTerrain(grid,samples)
 const platforms=[...nativePads(),...stationPads(raw),...stadiumPads(raw)]
 const roadwayY=driveHeight(route)
@@ -1548,6 +1551,9 @@ const fieldViews = [
   ['Z2-west','Américas · West',-4838,2918,1140,-67.3,13],
   ['Z2-deck','Américas · Deck',-4914,2949,96,-67.4,1.1],
   ['Z2-channel','Américas · Channel',-4933,2930,570,22.6,7],
+  ['Z2-arch','Américas · Arch',-4880,2935,430,152,7,70],
+  ['street-americas-portal','Puente de las Américas · Pórtico oeste',-5118.75,3039.05,52.53,-65.99,-8,62.17],
+  ['street-americas-arch','Puente de las Américas · Bajo el arco',-4922.71,2955.77,55.90,-64.81,-10,68.55],
   ['Z4-east','Centenario · East',-12669,-6739,1150,139,15],
   ['Z4-west','Centenario · West',-12669,-6739,1150,-41,15],
   ['Z4-deck','Centenario · Deck',-12591,-6821,110,-41.7,1.3],
@@ -1782,7 +1788,7 @@ canvas.addEventListener('pointermove',event=>{
 })
 controls.addEventListener('change',()=>{dirty = true})
 const balboaStreet=id=>/^street-(acera|skyres|balboapoint|yacht|torremar|ensenada|destiny|boulevard|element|atalaya|ecuador|balboasur|officecenter|sands|balboaoeste|bayview|plazapacifico|zonapaga|h2o|daniela|paseotreinta|balboa32|casas32|paseo32|parqueobalboa|crucebalboa|espana|gobernacion|artes|porras|glorieta|marina|nuovo|aquazul|vista|southbeach|balboabay|alexa|bonanza|habana|tarraco|americana|hatillo|gorgas|latino|cristorey|escuela|referencia|esquina|mundial|supreme|anayansi|bellavista|carmana|connie|clinicabv|integral|nacional|maternidad|nino|escuelapanama|innfiniti|dunas|cancun|mexico|ecuadoroeste|basilica|central34|granja|saloon|bac|rocamar|colores|green43|belle43|vista42|meridien|vistamarina|bicsa68|princesa|villamar|contraloria|davivienda|delfinesmar|gusromares|waters|delfinesnorte|parqueurraca|yoo|plazafrancia)$/.test(id.replace(/-detail$/,''))
-const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')
+const atPavement=id=>id.startsWith('street-centro-')||balboaStreet(id)||id==='street-loteria'||id==='street-archivo'||id.startsWith('street-cinta-')||id.startsWith('street-americas-')
 const pavementViews=new Set(fieldViews.filter(([id])=>atPavement(id)).map(([,label])=>label))
 const pavementEye=2.04
 function inspect(id,immediate=true) {
@@ -1805,7 +1811,7 @@ function inspect(id,immediate=true) {
     // Harbor eye heights use the floating dock or water datum. The
     // processed land grid continues beneath the clipped sea surface.
     const afloat=id.startsWith('street-cinta-yates')||id==='street-cinta-puerto'
-    const eye=(afloat||id==='street-cinta-marbella-detail') ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
+    const eye=(afloat||id==='street-cinta-marbella-detail'||id.startsWith('street-americas-')) ? row[7] : id==='street-cinta-puente-sur' ? 10.589+1.69 :
       elevation(x+radius*Math.sin(rad(b)),z+radius*Math.cos(rad(b)))+offset
     deckY=eye-d*Math.sin(rad(pitch))
   }
@@ -2197,7 +2203,8 @@ canvas.addEventListener('click',e=>{
   if(deck)return details(deck.name || 'Mapped footway',[
     'Estimated '+(deck.footway?'footway':'road')+' surface · '+hit.point.y.toFixed(1)+' m ASL',
     'OSM alignment · w'+deck.id+' · estimated width and grade',
-    'Deck only. Piers, towers and cables are omitted.'
+    americas.has(deck.id) ? 'The bridge around it is a separate Blender model.' :
+      'Deck only. Piers, towers and cables are omitted.'
   ],['https://www.openstreetmap.org/way/'+deck.id+'/history/'+deck.version])
   const owner = item?.records?.find(r=>r.end>hit.faceIndex)
   const b = owner?.children?.find(r=>r.end>hit.faceIndex) ?? owner

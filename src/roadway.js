@@ -169,10 +169,10 @@ function pavement(w,{a,b},surface,structure,paint) {
   for(let i=1;i<lanes;i++) {
     const center=w.oneway===false && i*2===lanes
     const stripe=(p,d)=>offset(p,(2*i/lanes-1)*Math.min(p.half,lanes*1.75)+d,.018)
-    function line(p,q) {
-      paint(center?yellow:white,stripe(p,-.07),stripe(p,.07),stripe(q,.07),stripe(q,-.07))
+    function line(p,q,d=0) {
+      paint(center?yellow:white,stripe(p,d-.07),stripe(p,d+.07),stripe(q,d+.07),stripe(q,d-.07))
     }
-    if(center) line(a,b)
+    if(center) for(const d of w.doubleCenter?[-.13,.13]:[0]) line(a,b,d)
     else for(let s=Math.floor(a.s/10)*10;s<b.s;s+=10) {
       if(s+3<=a.s) continue
       line(interpolate(a,b,Math.max(0,(s-a.s)/(b.s-a.s))),

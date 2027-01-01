@@ -4486,5 +4486,46 @@
       "https://www.mapillary.com/app/?pKey=422336147262809",
       "https://www.mapillary.com/app/?pKey=1103774187591931"
     ]
+  },
+  {
+    "id": "americas",
+    "name": "Puente de las Américas",
+    "native": "models/skyline/americas.blend",
+    "export": "models/skyline/americas.glb",
+    "generator": "models/skyline/americas.py",
+    "exportOnlyInSource": [],
+    "lat": 8.943159216285892,
+    "lon": -79.56509190730097,
+    "x": -4958.622,
+    "z": 2968.618,
+    "groundM": -2,
+    "heightM": 119,
+    "heightBasis": "From below the waterline, crown 117 m above the sea · Wikipedia",
+    "modelNote": "Panel counts from open photographs. Node heights fitted to three of them, about 1.5 m on the main span and 2.8 m on the west arm. The six short east spans, foundations, floor framing and member sizes are estimates. The road grade is the released estimate.",
+    "bridge": true,
+    "replaces": [],
+    "suppressedRoads": [
+      863696429,
+      147612377,
+      1294803418,
+      1294803421
+    ],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://www.openstreetmap.org/way/147612377/history/23",
+      "https://www.openstreetmap.org/way/863696429/history/7",
+      "https://www.openstreetmap.org/way/1294803418/history/1",
+      "https://www.openstreetmap.org/way/1294803421/history/1",
+      "https://commons.wikimedia.org/w/index.php?title=File:Bridge_of_the_Americas,_view_from_Ancon_Hill.jpg&oldid=952462816",
+      "https://commons.wikimedia.org/w/index.php?title=File:From_Ship_-_Part_Of_Bridge_-_panoramio.jpg&oldid=1262029956",
+      "https://commons.wikimedia.org/w/index.php?title=File:Puente_de_las_Am%C3%A9ricas3889.jpg&oldid=1155715641",
+      "https://commons.wikimedia.org/w/index.php?title=File:Transit_Panama_Canal_-_Pacific_to_Atlantic_-_Panama_-_panoramio_(17).jpg&oldid=952261997",
+      "https://commons.wikimedia.org/w/index.php?title=File:Transit_Panama_Canal_-_Pacific_to_Atlantic_-_Panama_-_panoramio_(18).jpg&oldid=952261999",
+      "https://en.wikipedia.org/w/index.php?title=Bridge_of_the_Americas&oldid=1386170769",
+      "https://www.mapillary.com/app/?pKey=2577794255847680",
+      "https://www.mapillary.com/app/?pKey=480291447785757",
+      "https://www.mapillary.com/app/?pKey=856220053003284",
+      "https://www.mapillary.com/app/?pKey=3642105342714462"
+    ]
   }
 ]

@@ -376,8 +376,10 @@ The organisations in charge of the Copernicus programme by law or by delegation 
 
 The [deck compiler](scripts/verified_decks.py) derives road continuations
 from OSM and the terrain grid for Las Américas and Centenario. The viewer
-includes two mapped Las Américas walkways. Towers, cables and trusses
-remain unmodelled in this release. The water is fixed. Deck heights are
+includes two mapped Las Américas walkways. The steel, piers and parapets
+of [Puente de las Américas](models/skyline/americas.md) are a Blender scene
+around that deck. The Centenario towers and cables remain unmodelled in
+this release. The water is fixed. Deck heights are
 display estimates and cannot establish clearance, tides or safe routes.
 [Connectivity checks](routes.json) use OSM nodes, directions and access
 tags. They check static turn restrictions and exclude gated or restricted
