@@ -290,6 +290,8 @@ const skylineViews=[
   ['H4-kodak','Edificio Kodak',-2229,1378,65,-123,40,13.6],
   ['street-centro-kodak','Edificio Kodak · Calle',-2228,1371,18,-111,-9],
   ['street-centro-kodak-detail','Edificio Kodak · Fachada',-2232,1374,12,-132,-6],
+  ['street-centro-kodak-umbral1','Edificio Kodak · Umbral 1',-2246.0663,1388.251,12.8,-156.538,1.5],
+  ['street-centro-kodak-umbral2','Edificio Kodak · Umbral 2',-2236.5811,1384.1343,12.8,-156.538,1.5],
   ['H4-centralapart','Avenida Balboa · Apartamentos',-2219,1343,53,48,33,16.7],
   ['street-centro-centralapart','Avenida Balboa · Apartamentos · Calle',-2215,1349,21,65,-17],
   ['street-centro-centralapart-detail','Avenida Balboa · Apartamentos · Fachada',-2218,1349,12,19,-7],
