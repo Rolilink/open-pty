@@ -1652,6 +1652,49 @@ const fieldViews = [
   ['Z3-cocoliborde','Cocolí · Ladera y marquesina',-7881.25,-1457.096,81,-102.445,33.718,26.5],
   ['street-canal-cocoliborde','Cocolí · Bajo la marquesina',-7878.949,-1459.021,15.311,-57.684,-8.746,27.072],
   ['street-canal-cocoliborde-detail','Cocolí · Entrada del sur',-7257.275,-680.523,13.457,76.1,1.111,13.661],
+  ['Z3-pedroequipos','Pedro Miguel · Grúa sobre rieles',-10214,-5279,81,-39.369,38.411,32],
+  ['street-canal-pedroequipos','Pedro Miguel · Brazo de la grúa',-10213.62,-5278.91,20.768,-20.446,6.358,35.2],
+  ['street-canal-pedroequipos-detail','Pedro Miguel · Máquina de remolque',-10210.32,-5215.99,6.358,-8.959,0.36,30.2],
+  ['street-canal-pedrotren','Pedro Miguel · Tramo inferior',-10014.56,-5041.65,10.569,16.668,-1.789,21.02],
+  ['Z3-pedrotren','Pedro Miguel · Entre dos cámaras',-10160,-5178,117.903,108.094,25.684,24.9],
+  ['Z3-pedroladera','Pedro Miguel · De la avenida al Canal',-10137,-5212,912.893,-61.878,42.352,23.999],
+  ['Z3-pedrodarsena','Pedro Miguel · Acceso por el lago',-10153,-5178,710.322,44.297,13.183,22.003],
+  ['Z3-pedrovia','Pedro Miguel · Vías de servicio',-10065,-5280,742.34,137.925,49.206,23.001],
+  ['street-canal-pedrovia','Pedro Miguel · Camino del mirador',-10371.11,-5501.18,19.694,-4.81,2.183,26.95],
+  ['street-canal-pedrovia-detail','Pedro Miguel · Curva en la ladera',-10276.94,-5361.23,40.994,-158.487,-1.202,26.44],
+  ['Z3-pedronaves','Pedro Miguel · Talleres del Canal',-10246,-5391,296.629,-42.227,33.102,29.002],
+  ['street-canal-pedronaves','Pedro Miguel · Lado norte',-10329.37,-5482.64,20.806,-99.357,-7.984,27.46],
+  ['street-canal-pedronaves-detail','Pedro Miguel · Portones del taller',-10230.16,-5380.86,22.646,-44.569,-4.66,25.46],
+  ['street-canal-pedrococheras','Pedro Miguel · Galería sur',-10151.17,-5324.78,18.545,-17.885,-12.045,25.33],
+  ['Z3-pedropatio','Pedro Miguel · Patios y depósitos',-9926,-5152,212.005,141.34,40.969,22.999],
+  ['street-canal-pedropatio','Pedro Miguel · Al pie del talud',-9999.9,-5110.63,41.652,-123.414,5.787,30.9],
+  ['street-canal-pedropatio-detail','Pedro Miguel · Entrada junto al patio',-10001,-5100,13.345,-77.005,1.288,24],
+  ['Z3-pedroparadas','Pedro Miguel · Paradas de Esclusas',-10836,-6059,96.482,139.399,40.142,33.8],
+  ['street-canal-pedroparadas','Pedro Miguel · Paso de cebra',-10836.9,-6051.04,11.165,42.201,2.978,34.88],
+  ['street-canal-pedroparadas-detail','Pedro Miguel · Espera en Esclusas',-10836.34,-6065.1,9.886,-80.862,0.58,35.15],
+  ['street-canal-pedrobomberos','Pedro Miguel · Marquesina de Bomberos',-10057.11,-5460.19,9.836,-51.741,3.381,24.55],
+  ['street-canal-pedroparadasmirador','Pedro Miguel · Parada del mirador',-10370.52,-5554.92,10.109,121.608,4.71,29.33],
+  ['Z3-pedroparadasavenida','Pedro Miguel · Avenida Omar Torrijos',-10419,-5514,419.715,165.5,44.465,29.001],
+  ['Z3-pedrocasetas','Pedro Miguel · Talleres de la ribera',-10087,-5176,213.244,-29.993,36.219,23],
+  ['Z3-pedrococheras','Pedro Miguel · Fila de portones',-10230,-5380,81,11.535,36.496,27],
+  ['street-canal-pedropluma','Pedro Miguel · Pluma de la grúa',-10213.82,-5279.44,15.931,103.003,-11.698,28.99],
+  ['street-canal-pedrotambor','Pedro Miguel · Cabrestantes',-10214.22,-5280.25,7.244,98.484,23.512,33.91],
+  ['street-canal-pedroruedas','Pedro Miguel · Ruedas sobre la guía',-10211.47,-5215.99,8.254,-21.402,2.083,30.18],
+  ['street-canal-pedrotraccion','Pedro Miguel · Tren de la ribera',-10182.35,-5245.61,7.86,-56.128,4.013,30.13],
+  ['street-canal-pedroanden','Pedro Miguel · Riel inferior',-10015.06,-5041.09,8.425,-60.382,4.697,21.14],
+  ['street-canal-pedrogable','Pedro Miguel · Vista del testero',-10007.857,-5125.019,19.125,-138.739,-2.667,25.71],
+  ['street-canal-pedroretorno','Pedro Miguel · Detrás del almacén',-10004.125,-5129.059,22.589,-176.822,-9.546,21.754],
+  ['street-canal-pedroumbral','Pedro Miguel · Escalera del patio',-10000.457,-5100.903,6.732,-38.533,5.122,24.181],
+  ['street-canal-pedroterrazas','Pedro Miguel · La ladera en tres niveles',-9997.335,-5129.05,21.526,84.872,-7.155,21.019],
+  ['street-canal-pedroriel','Pedro Miguel · Cruce y malla',-10365.839,-5504.672,14.164,-28.573,5.437,27.111],
+  ['street-canal-pedroregreso','Pedro Miguel · Regreso de los rieles',-10369.711,-5505.18,16.326,48.24,5.476,27.322],
+  ['street-canal-pedrosenda','Pedro Miguel · Cebra entre paradas',-10839.869,-6055.67,10.621,-50.268,5.023,34.57],
+  ['street-canal-pedrollegada','Pedro Miguel · Hacia Esclusas',-10836.9,-6051.04,24.1,-148.52,5.071,35.88],
+  ['street-canal-pedrosombra','Pedro Miguel · Sombra junto al Canal',-10366.5,-5578.5,11.573,145.62,5.952,29.6],
+  ['street-canal-pedropuerta','Pedro Miguel · Patio del taller',-10151.17,-5324.78,8.411,127.17,1.499,25.54],
+  ['street-canal-pedrocurso','Pedro Miguel · Taller del dique',-10238.02,-5378.94,29.025,45.182,-3.022,25.8],
+  ['street-canal-pedroporton','Pedro Miguel · Patio junto a la cerca',-10329.31,-5481.88,16.304,-135.946,-3.094,27.51],
+  ['street-canal-pedroescalera','Pedro Miguel · Descanso de la escalera',-10000.44,-5100.33,7.574,-16.874,4.999,24.58],
   ['Z3-pedro','Pedro Miguel · Twin locks',-10173,-5178,568,137,41,24],
   ['Z3-gates','Pedro Miguel · Pacific end',-10028,-5049,135,70,30,20],
   ['Z3-upper','Pedro Miguel · Upper approach',-10314,-5304,179,-113,24,28],
@@ -2105,6 +2148,11 @@ function inspect(id,immediate=true) {
       ? 'Provisional buildings · entries and roofs · #1586, #1590, #1595'
       : 'Cocolí · estimated lock stages, wall heights and roads'
   }
+  if(/^Z3-pedro(equipos|vias?|patio|naves|paradas|ladera|darsena|casetas|tren|cocheras)/.test(id)||id.startsWith('street-canal-pedro')) {
+    $('#coverage').textContent=/pedro(taller|patio|naves|paradas|bus|bomberos|casetas|cocheras|gable|retorno|umbral|terrazas|senda|llegada|sombra|puerta|porton|curso|escalera)/.test(id)
+      ? 'Provisional entries and bus shelters · #1589'
+      : 'Pedro Miguel · estimated exterior detail and grades'
+  }
   if(pacoraViews.includes(row) || northViews.includes(row) || /^C3-rivera|^S3-/.test(id) || /^N[234](?:-|$)/.test(id)) {
     $('#coverage').hidden=false
     $('#coverage').textContent='Tree cover estimated · ESA WorldCover 2021 and OSM'
@@ -2133,6 +2181,7 @@ function inspect(id,immediate=true) {
   else if(portrait && id==='E3-campus') move(14427,-10563,2400,rad(150),rad(55),immediate)
   else if(portrait && /^Z1-(bio|amador)/.test(id)) move(x,z,d*1.46,rad(b),rad(pitch),immediate,59)
   else if(portrait && /^Z3-cocoli/.test(id)) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
+  else if(portrait && /^Z3-pedro(equipos|vias?|patio|naves|paradas|ladera|darsena|casetas|tren|cocheras)/.test(id)) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id.startsWith('Z3-mira')) move(x,z,1.58*d,rad(b),rad(pitch),immediate,58)
   else if(portrait && id==='Z3-lake') move(x,z,4540,rad(46),rad(57),immediate)
   else if(portrait && (id==='Z3-visitor'||id==='Z3-gallery')) move(x,z,186,rad(b),rad(pitch),immediate)
@@ -2363,7 +2412,11 @@ function draw(now) {
   const lake=inspectionName==='Lago Miraflores · Both banks'
   if(lake)scene.fog.density*=.65
   const horizon=lake?24000:15500
-  if(camera.far!==horizon) {
+  // At the low walking eye the asphalt can be closer than 2 m in the
+  // lower corners. Retain depth precision for the long aerial views.
+  const foreground=pavementViews.has(inspectionName)&&d<130 ? .65 : 2
+  if(camera.far!==horizon||camera.near!==foreground) {
+    camera.near=foreground
     camera.far=horizon
     camera.updateProjectionMatrix()
   }

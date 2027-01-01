@@ -1,0 +1,48 @@
+{
+  "key": "pedro-maquinas-20270101",
+  "issue": 1584,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Pedro Miguel lock machinery, crossings and fitted service network. Crane and locomotive poses are illustrative.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Crane hoist, braced lattice, trolleys, wheel contacts, shelters, 24 graded service ways, retaining edges and rail pavement.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Independent regression checks for pavement contacts and safe clearances.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/pedroequipos": {
+      "before": null,
+      "after": "178a4461641a9a7dfab34977b3f1687369869b8c40cb07d844d850ea9b0d3895"
+    },
+    "scene/pedrovia": {
+      "before": null,
+      "after": "bc8d11c61d19dc4c0c5dd16bb9fe844377d3a41e305865f460901a4d0341c50a"
+    }
+  }
+}

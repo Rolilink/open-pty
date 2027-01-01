@@ -303,7 +303,8 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.tint(0xabaea6)
       site.street(points,width+2,y-.08,roadGround,.09,dense)
     }
-    site.tint(width>=9 ? 0xfff6da : 0xf4efe2)
+    const avenue=id===620917934 || id===1256119013
+    site.tint(avenue ? 0x646863 : width>=9 ? 0xfff6da : 0xf4efe2)
     site.street(points,width,y,roadGround,.09,dense)
   }
   westernDetails(site,data.streetDetails,elevation,westProfiles)

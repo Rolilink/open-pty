@@ -140,7 +140,7 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     assert.equal(primitives.length,4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
     const lockRadius={cocolicanal:910,cocolipresas:1120,cocolitaller:980,
-      cocolivias:940,cocoliborde:895,cocolinaves:960}[m.id]
+      cocolivias:940,cocoliborde:895,cocolinaves:960,pedroparadas:1210}[m.id]
     const phoneRadius=spanRadius??lockRadius??510
     assert.equal(levelFor(m,phoneRadius-1,true,'mid'),'near')
     assert.equal(levelFor(m,phoneRadius+10,true,'near'),'near')

@@ -1,0 +1,44 @@
+{
+  "key": "pedro-patio-20270101",
+  "issue": 1584,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Eleven service buildings with five treatments and terraced foundations. Footprint interpretation and elevations remain provisional under #1589.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Generated service buildings from the surveyed outlines with five roof and facade treatments.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Reviewed the slope and refined terraced support, door landing and ground contact.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/pedropatio": {
+      "before": null,
+      "after": "f15b80c70a4cd922a69885af5f16db6da8e5e3a50d832c7a4e8c9c790c48cf53"
+    }
+  }
+}

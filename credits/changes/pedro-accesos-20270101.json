@@ -1,0 +1,48 @@
+{
+  "key": "pedro-accesos-20270101",
+  "issue": 1584,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Four workshop shells and eight stops. Building identities, clearances, planting and street furniture remain provisional under #1589.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Workshops, roof vents, gates, shelters, crossing, fitted pads, shade trees, approach paint and grass verges.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.2 Sol",
+      "scope": "Road and bus stop contacts against the retained pavement.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/pedroparadas": {
+      "before": null,
+      "after": "ca920b6539322d2da18fb83ba680d1924b468e93173f385d74ec6a920673f8b8"
+    },
+    "scene/pedronaves": {
+      "before": null,
+      "after": "94ea62a3411759168e9a98549530dd6c5af7ffcf6ec58700f185951c82ffd48a"
+    }
+  }
+}
