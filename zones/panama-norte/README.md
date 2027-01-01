@@ -4,6 +4,10 @@
 
 Head north on the Transístmica. Compare shoreline, tree cover and bridge decks on the way to the Colón boundary.
 
+Build local families of hillside homes and shops while preserving distinctive landmarks, bridges, parks and Metro entrances. Follow terrain and drainage across each boundary.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/138.png)
+
 The survey map is available while detailed views are in progress. Open a folder for its starting location and street checks.
 
 ## Pick a neighborhood

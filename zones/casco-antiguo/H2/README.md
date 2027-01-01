@@ -4,6 +4,14 @@
 
 Plaza Bolívar, Teatro Nacional, San Francisco de Asís, Palacio de las Garzas.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Connect Plaza Bolívar to the theater approaches. Resolve arcades, balcony projections, courtyard openings and the step between pavement and door.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#H2-francisco) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-casco-antiguo) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147)

@@ -4,6 +4,14 @@
 
 Corozal, Clayton, Ciudad del Saber, Miraflores, Pedro Miguel, Paraíso, Cocolí.
 
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+Check Miraflores, Pedro Miguel and Cocolí one reach at a time. Separate water levels, chamber edges, gates and grades. In Ciudad del Saber, connect each campus entrance to its paths and tree cover.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#Z3-gates) · [Zone epic #135](https://github.com/Rolilink/open-pty/issues/135)
 
 **Corregimientos** · [Ancón #150](https://github.com/Rolilink/open-pty/issues/150) · [Veracruz #152](https://github.com/Rolilink/open-pty/issues/152)

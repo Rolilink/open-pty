@@ -4,6 +4,14 @@
 
 Río Abajo, Parque Lefevre, Chanis, Panamá Viejo, Coco del Mar, Boca la Caja.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Follow Avenida Cincuentenario through Coco del Mar toward ATLAPA. Match each tower to its footprint and capture date. Check setbacks, construction status and the transition down to the coast.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#C4-torre) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
 
 **Corregimientos** · [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141) · [Río Abajo #145](https://github.com/Rolilink/open-pty/issues/145) · [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146)

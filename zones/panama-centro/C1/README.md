@@ -4,6 +4,14 @@
 
 Calidonia, La Exposición, Bella Vista, La Cresta, Marbella, Avenida Balboa.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Start on Avenida Balboa. Resolve the podiums and tower order, then trace each lobby and driveway to the Cinta Costera crossings. In Calidonia, check the arcades, curb ramps and shop thresholds.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#sky-balboa) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
 
 **Corregimientos** · [La Exposición o Calidonia #139](https://github.com/Rolilink/open-pty/issues/139) · [Bella Vista #140](https://github.com/Rolilink/open-pty/issues/140)

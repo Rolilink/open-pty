@@ -4,6 +4,14 @@
 
 Puente de las Américas, Farfán, Veracruz access, Panamá Pacífico (Howard), Arraiján Centro.
 
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+Trace Puente de las Américas and both approaches. Check the arch, steelwork, supports, road markings and lower crossings. Use neighborhood references for ordinary blocks in Arraiján and Panamá Pacífico.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#Z2-town) · [Zone epic #135](https://github.com/Rolilink/open-pty/issues/135)
 
 **Corregimientos** · [Arraiján Centro #151](https://github.com/Rolilink/open-pty/issues/151) · [Veracruz #152](https://github.com/Rolilink/open-pty/issues/152)

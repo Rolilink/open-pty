@@ -4,6 +4,14 @@
 
 Costa del Este, Santa María, Juan Díaz, Costa Sur.
 
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+In Costa del Este and Santa María, work entrance by entrance. Match high-rise bases, workplace drop-offs and shaded walks. Trace the tidal channels, park edges and elevated Corredor Sur approaches.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#sky-costa) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-panama-este) · [Zone epic #136](https://github.com/Rolilink/open-pty/issues/136)
 
 **Corregimientos** · [Parque Lefevre #146](https://github.com/Rolilink/open-pty/issues/146) · [Juan Díaz #153](https://github.com/Rolilink/open-pty/issues/153) · [Don Bosco #155](https://github.com/Rolilink/open-pty/issues/155)

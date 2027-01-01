@@ -4,6 +4,14 @@
 
 Santa Ana, Avenida Central, Salsipuedes, El Chorrillo, Plaza 5 de Mayo.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Walk the pedestrian sections of Avenida Central, La Peatonal. Check awnings, service access, changes in paving, cross streets and the step-free route toward 5 de Mayo.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#H4) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [El Chorrillo #148](https://github.com/Rolilink/open-pty/issues/148) · [Santa Ana #149](https://github.com/Rolilink/open-pty/issues/149)

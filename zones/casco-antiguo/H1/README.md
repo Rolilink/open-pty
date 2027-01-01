@@ -4,6 +4,14 @@
 
 San Felipe, Plaza Mayor, Catedral and surrounding blocks.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Walk the four sides of Plaza Mayor. Match church towers, corner doors and balcony recesses. Check the paving joints, trees and shaded seating from the opposite curb.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#H1) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147)

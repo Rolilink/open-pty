@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig676,Centro de Salud Valle de Urracá,Arnulfo Arias,health,9.069077,-79.48387,31,-88,w835146700 n7795527333 w825216021,2022-09-16
+aig,aig677,Escuela el Valle de Urraca,Arnulfo Arias,education,9.067549,-79.48713,28,-87,w825216021 n7795527333 w835146700,2022-09-16
+aig,aig678,Escuela Martin Luther King,Belisario Frías,education,9.060546,-79.489415,26,-81,w824634293,2022-09-16
+aig,aig679,Escuela Primaria Arnulfo Arias,Belisario Frías,education,9.063939,-79.485988,29,-84,,2022-09-16
+aig,aig680,Junta Comunal Arnulfo Arias Madrid,Arnulfo Arias,community,9.067575,-79.488009,28,-87,n7795527310,2022-09-16

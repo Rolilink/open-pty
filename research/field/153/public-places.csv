@@ -1,0 +1,18 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig550,Escuela Elena Chávez De Piñate,Juan Díaz,education,9.039655,-79.444237,66,-62,w833685579,2022-09-16
+aig,aig551,Escuela Elena Chávez de Piñate 2,Juan Díaz,education,9.039172,-79.445205,65,-62,w833685579,2022-09-16
+aig,aig552,Escuela Gaspar O. Hernandez,Juan Díaz,education,9.041702,-79.467939,45,-64,w833699675,2022-09-16
+aig,aig553,Escuela Jose Ma. Torrijos en Concepción,Juan Díaz,education,9.043679,-79.427356,81,-66,w833685585,2022-09-16
+aig,aig555,Escuela Republica de Guatemala,Juan Díaz,education,9.049526,-79.43228,77,-71,w833685581,2022-09-16
+aig,aig556,Escuela Toribio Berrios Sosa,Juan Díaz,education,9.040195,-79.442303,68,-63,w833685580,2022-09-16
+aig,aig559,IPT Juan Díaz,Juan Díaz,other-public-place,9.037191,-79.443352,67,-60,w1280028271 w1280028269,2022-09-16
+aig,aig560,Parque de Las Madres Juan Díaz,Juan Díaz,park,9.0453,-79.445117,65,-67,n3120567229 w682097363 n3086497594 n7782307733,2022-09-16
+aig,aig561,Policlinica J.J. Vallarino,Juan Díaz,health,9.055493,-79.434591,75,-76,w564160192,2022-09-16
+aig,aig1048,Parroquia Santa María del Camino,Juan Díaz,other-public-place,9.046873,-79.434742,75,-69,,2022-09-16
+aig,aig1049,Escuela de la Concepción,Juan Díaz,education,9.048828,-79.428902,80,-70,w833685582 n7782338696,2022-09-16
+aig,aig1166,Escuela Carmen Sole Bosch #2,Juan Díaz,education,9.045158,-79.464227,49,-67,w833699672,2022-09-16
+aig,aig1167,ULAPS Juan Diaz,Juan Díaz,other-public-place,9.037218,-79.466975,46,-60,w686680426,2022-09-16
+aig,aig1271,Cancha de Football en Ciudad Radial,Juan Díaz,park,9.043463,-79.425119,83,-66,w1280081791,2022-09-16
+aig,aig1273,Parque Heliodoro Patiño,Juan Díaz,park,9.045747,-79.444939,66,-68,w307017291,2022-09-16
+css,css11,ULAPS Máximo Herrera / ULAPS del Hipodromo,,health,9.036982,-79.467214,46,-60,,2020-01-08
+css,css12,Policlínica Especializada Dr. J.J. Vallarino / Policlínica Especializada de Juan Díaz,,health,9.055207,-79.434789,74,-76,,2020-01-08

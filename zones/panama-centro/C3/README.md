@@ -4,6 +4,14 @@
 
 Curundú, Betania, El Dorado, La Alameda, Los Ángeles, La Locería, Pueblo Nuevo, Hato Pintado.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+At El Dorado and Betania, compare the shopping center with its parking entrances and loading edges. Follow the ramp, bridge and sidewalk through each change of level.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#C3-rivera) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
 
 **Corregimientos** · [Curundú #142](https://github.com/Rolilink/open-pty/issues/142) · [Betania #143](https://github.com/Rolilink/open-pty/issues/143) · [Pueblo Nuevo #144](https://github.com/Rolilink/open-pty/issues/144)

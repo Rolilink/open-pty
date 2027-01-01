@@ -4,6 +4,14 @@
 
 Ernesto Córdoba Campos, Villa María, Gonzalillo.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Compare adjacent blocks above and below the valley road in Gonzalillo. Follow drainage, a road crossing and the sidewalk to the turn toward San Miguelito.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#N2-river) · [Zone epic #138](https://github.com/Rolilink/open-pty/issues/138)
 
 **Corregimientos** · [Ernesto Córdoba Campos #172](https://github.com/Rolilink/open-pty/issues/172)

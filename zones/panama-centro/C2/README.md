@@ -4,6 +4,14 @@
 
 El Cangrejo, Obarrio, Campo Alegre, El Carmen, San Francisco, Punta Paitilla, Punta Pacífica.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Walk from Calle 50 through San Francisco and Paitilla. Check shared podiums, side gaps, service entrances, garage screens and individual balcony depth. Trace the public entrances to Parque Omar.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#sky-point) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Zone epic #133](https://github.com/Rolilink/open-pty/issues/133)
 
 **Corregimientos** · [Bella Vista #140](https://github.com/Rolilink/open-pty/issues/140) · [San Francisco #141](https://github.com/Rolilink/open-pty/issues/141)

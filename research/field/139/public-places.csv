@@ -1,0 +1,16 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig473,Hospital del Niño,Bella Vista,health,8.968748,-79.532901,-12,1,w146800479 w146800484 n2708397134 w1283072523,2022-09-16
+aig,aig563,Escuela Pedro José Sosa,Calidonia,education,8.970247,-79.538806,-17,-1,w305739274 n14458898924,2022-09-16
+aig,aig564,Escuela Republica de Chile,Calidonia,education,8.968948,-79.536941,-15,0,r22394579,2022-09-16
+aig,aig565,Escuela Republica Federativa de Brasil,Calidonia,education,8.968605,-79.53984,-18,1,r20320754,2022-09-16
+aig,aig566,Parque Porras,Calidonia,park,8.969853,-79.536242,-15,0,w304803492 n12290861992 w1283072522 w698721737,2022-09-16
+aig,aig567,Plaza Víctor Julio Gutiérrez,Calidonia,park,8.968302,-79.537787,-16,1,,2022-09-16
+aig,aig1054,Mercado El Cruce,Calidonia,other-public-place,8.962896,-79.540663,-19,6,w698750019,2022-09-16
+aig,aig1157,Cuartel de Bomberos Ricardo Arango,Calidonia,other-public-place,8.965726,-79.537732,-16,3,w1348034080,2022-09-16
+aig,aig1243,Kiosko #1/Cinta Costera 1,El Chorrillo,other-public-place,8.966375,-79.53238,-11,3,w495813259,2022-09-16
+aig,aig1244,Kiosko #2/Cinta Costera 1,El Chorrillo,other-public-place,8.966634,-79.532435,-11,2,w495813259,2022-09-16
+aig,aig1245,Kiosko #3/Cinta Costera 1,El Chorrillo,other-public-place,8.967305,-79.532227,-11,2,w495813259,2022-09-16
+aig,aig1246,Kiosko #4/Cinta Costera 1,El Chorrillo,other-public-place,8.973523,-79.52867,-8,-4,w146642283 w495813257 w495813258,2022-09-16
+aig,aig1259,Instituto Comercial Bolivar,Calidonia,education,8.963944,-79.537053,-16,5,n14430658903,2022-09-16
+aig,aig1267,Area al frente del Municipio de Panama,Ancón,civic,8.970524,-79.533949,-13,-1,,2022-09-16
+css,css4,Policlínica Especializada Manuel Ferrer Valdez / Policlínica Especializada de Calidonia,,health,8.962381,-79.539256,-17,6,,2020-01-08

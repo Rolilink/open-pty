@@ -72,10 +72,12 @@ Each bridge needs a dedicated model, verified deck profile and bank connections.
 
 ## Delivery order
 
-1. **Audit existing work.** Match tile and model IDs to C1–C2, H1–H4 and E1. Record missing blocks and rerender only affected views. Inspect the unverified west edge. Validate the metro candidate before promoting it.
-2. **Connect both banks.** Prioritize Z1–Z4. Establish terrain and water levels, then model both bridges in parallel. Check Panamá Pacífico and Arraiján Centro from each approach.
-3. **Close the urban gaps.** Complete C3–C4, E1–E3 and S1–S4. Follow Metro lines and both Corredores through tile boundaries.
-4. **Finish outer coverage.** Complete N1–N4 and E4, including the Colón boundary and Cerro Azul. Review steep grades, rural density and shorelines. Recheck the entire metropolitan network.
+1. **Start on the Panama Canal.** Work along the locks, both banks, the two bridges and their approaches. Check the water, bank and deck separately. Walk the Amador Causeway to the islands and follow the entrances and paths at Ciudad del Saber.
+2. **Complete priority streets building by building.** Cover Panamá Centro, including Calidonia, Paitilla, San Francisco and Coco del Mar. Include Casco Antiguo and La Peatonal, Costa del Este and Santa María. Check every structure, park, workplace entrance, street material and change of grade.
+3. **Use local patterns elsewhere.** Keep landmarks, high-rises, malls and distinctive public places individual. Compare several blocks before varying ordinary homes and shops. Detail [Metro entrances](https://github.com/Rolilink/open-pty/issues/1575) and their pedestrian links in every area.
+4. **Retest the connections.** Check terrain and loading across tile boundaries, uphill and on the way back. Keep provisional blocks open with a linked issue, IDs, evidence gaps and a test route.
+
+See the [modeling strategy](STRATEGY.md) and [24 starting routes](zones/). A sample camera covers only part of a route.
 
 ## Completion rule for every package
 

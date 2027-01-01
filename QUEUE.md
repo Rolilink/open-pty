@@ -1,5 +1,7 @@
 # Open PTY coverage and work queue
 
+Start with the [current priorities](STRATEGY.md) and [location directory](research/). The [Canal and Amador](zones/canal-y-oeste/) come first. Each of the [24 area guides](zones/) suggests a first route. The checkpoints below describe earlier work. Check open sub-issues for remaining tasks.
+
 **Always use verified open licences.** See [contributor rules](AGENTS.md) and [source clearance](SOURCES.md). Historical observations and published measurements remain historical claims until individually cleared.
 
 Each checkpoint uses the December 26, 2026 Geofabrik Panama extract.

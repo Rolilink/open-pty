@@ -1,0 +1,8 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig633,ULAPS San Cristobal,Río Abajo,other-public-place,9.029247,-79.493757,23,-53,w476778287 n13189841463,2022-09-16
+aig,aig681,Area frente al Ministerio de Desarrollo Social Belisario Frías,Belisario Frías,civic,9.031112,-79.501913,15,-55,,2022-09-16
+aig,aig705,Escuela Republica de Colombia,Mateo Iturralde,education,9.03647,-79.499168,18,-59,w824630081,2022-09-16
+aig,aig706,Escuela Severino Hernandez (IPT),Mateo Iturralde,education,9.029818,-79.497279,19,-53,w477023301,2022-09-16
+aig,aig707,Instituto Dr. Alfredo Cantón,Mateo Iturralde,education,9.034943,-79.49492,22,-58,w824630082,2022-09-16
+aig,aig708,Instituto Dr. Alfredo Cantón 2,Mateo Iturralde,education,9.034552,-79.495032,21,-58,w824630082,2022-09-16
+aig,aig1174,Consejo Provincial de San Miguelito,Mateo Iturralde,other-public-place,9.03689,-79.498059,19,-60,,2022-09-16

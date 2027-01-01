@@ -1,0 +1,18 @@
+block,lat,lon,i,j,area_m2,perimeter_roads,assigned_objects,assigned_buildings,possible_roofs,perimeter_m,strip_check,first_task,perimeter_names,reviewed_features
+B13e7a269c110,8.9668096,-79.5427142,-20,2,1141.3,w146990454 w223218404 w346392882 w382753932,0,0,0,241.27,1,survey_perimeter,Avenida Nacional / Calle Doctor José M. Vázquez / Calle P,
+B188b1d7572b6,8.9680211,-79.5442353,-22,1,36628.5,w113896856 w223218401 w372723807 w382753935 w382753938,47,28,1,767.595,0,check_roofs,Avenida 4A Norte / Avenida Luis Clement / Calle Doctor José M. Vázquez / Calle Santa Cruz,
+B1b199d53a3e9,8.969995,-79.5449124,-22,0,41436.0,w180592979 w180592983 w370324777 w372723807 w600390413 w602195094,84,38,6,801.921,0,check_roofs,Avenida 4A Norte / Calle Q / Calle Santa Cruz,
+B1e87f7cb3f59,8.97154,-79.541385,-19,-2,34057.5,w223218413 w370324776 w82106779,30,11,3,816.839,0,check_roofs,Avenida 4A Norte / Avenida Luis Clement / Calle T,w82106779
+B2745fbc459dc,8.9753055,-79.5385941,-17,-5,6210.8,w1423785814 w265048835 w265048838 w384086050,5,2,0,564.741,0,review_frontage,Avenida Luis Clement / Avenida Simón Bolívar / Calle Juan Antonio Guisado / Calle Ruben Dario,
+B2d1a704d1fe8,8.9713062,-79.5432413,-21,-2,28593.5,w180592997 w180593008 w223218414 w370324776,37,19,2,691.829,0,check_roofs,Avenida 4A Norte / Calle María Reina / Calle R,
+B4a9f391646f5,8.9690003,-79.540606,-19,0,3374.5,w146990454 w605025240 w619827509 w619827510,0,0,0,741.723,1,survey_perimeter,Avenida Nacional / Calle Q,w605025240
+B5ff43642d490,8.9688598,-79.5457288,-23,1,14655.3,w372723807 w600390413 w602195094,38,13,0,505.179,0,review_frontage,Avenida 4A Norte / Calle Santa Cruz,
+B71071e931a29,8.9700681,-79.5420273,-20,-1,46499.0,w223218413 w370324776 w382753925 w82106779 w82586678,6,1,2,838.951,0,check_roofs,Avenida 4A Norte / Avenida Luis Clement / Calle Q / Calle T,w82106779
+B816aac059c2c,8.9679601,-79.5423144,-20,1,10741.2,w346392882 w382753924 w382753932 w619827510,12,12,0,414.256,0,review_frontage,Avenida Luis Clement / Avenida Nacional / Calle Doctor José M. Vázquez / Calle Q,
+B87d6c2a0804a,8.970677,-79.5445056,-22,-1,2078.2,w180592979 w180592983 w180592994 w370324777,3,0,0,435.474,1,verify_land_use,Calle Q,
+B8f2309063b85,8.9689954,-79.5433974,-21,0,21982.5,w223218401 w370324777 w372723807 w382753924 w382753925,16,14,0,626.619,0,review_frontage,Avenida 4A Norte / Avenida Luis Clement / Calle Doctor José M. Vázquez / Calle Q,
+Ba3cc6fd6d587,8.9672825,-79.5429842,-21,2,11343.7,w223218404 w346392882 w382753932 w382753935,8,5,0,426.235,0,review_frontage,Avenida Luis Clement / Avenida Nacional / Calle Doctor José M. Vázquez / Calle P,
+Bbf55ee2fdf84,8.9690368,-79.5412577,-19,0,21178.8,w223218412 w619827509 w619827510 w82106779,15,15,0,634.868,0,review_frontage,Avenida Luis Clement / Avenida Nacional / Calle Q / Calle T,w82106779
+Bc54487831875,8.9676103,-79.5419407,-20,2,959.3,w146990454 w346392882 w382753932 w619827510,0,0,0,223.655,1,survey_perimeter,Avenida Nacional / Calle Doctor José M. Vázquez / Calle Q,
+Bdbf6dc49a2dd,8.9708434,-79.5441373,-22,-1,18071.3,w180592979 w180592994 w180593008 w223218414 w370324776 w370324777,32,16,0,604.207,0,review_frontage,Avenida 4A Norte / Calle María Reina / Calle Q / Calle R,
+Bf23dc7c45640,8.9699823,-79.5433356,-21,0,3993.1,w370324776 w370324777 w382753925 w82586678,2,1,1,309.188,0,check_roofs,Avenida 4A Norte / Calle Q,

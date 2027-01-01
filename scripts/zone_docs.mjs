@@ -26,6 +26,14 @@ const issue=p=>{
 }
 const epic=z=>'[Zone epic #'+z.epic+']('+gh+'/issues/'+z.epic+')'
 const clip=z=>z.details.length?'[Play '+z.details.length*3+' s]('+tour(z)+')':'Detail work open'
+const priorities=JSON.parse(read('zones/priorities.json'))
+const modes={
+  full:'Review every structure and its street entrance.',
+  mixed:'Check the priority locations individually. Use local building families for ordinary blocks elsewhere.',
+  local:'Model landmarks individually. Use varied local building families for ordinary blocks.'
+}
+assert.deepEqual(Object.keys(priorities).sort(),zones.map(z=>z.slug).sort())
+const routes=new Set()
 const ids=new Set()
 function page(name,lines){
   const body=lines.join('\n').trim()+'\n'
@@ -37,6 +45,9 @@ for(const z of zones){
   const root='zones/'+z.slug+'/'
   const cover=z.places.find(p=>p.id===z.cover)
   const scenes=z.places.filter(p=>p.preview)
+  const priority=priorities[z.slug]
+  assert(priority.summary?.length>30)
+  assert.deepEqual(Object.keys(priority.areas).sort(),z.places.map(p=>p.id).sort())
   const table=[]
   for(const p of z.places){
     const {id,camera,title,task}=p
@@ -44,12 +55,19 @@ for(const z of zones){
     ids.add(id)
     const {area,focus,url}=plan.get(id)
     assert.equal(url,issue(p))
+    const {mode,firstCheck}=priority.areas[id]
+    assert(Object.hasOwn(modes,mode)&&firstCheck?.length>50&&!routes.has(firstCheck),id)
+    routes.add(firstCheck)
     const q=points[id]
     const prev=z.places[(z.places.indexOf(p)+1)%4]
     table.push('| ['+id+' · '+title+']('+id+'/) | '+task+' | '+issue(p)+' |')
     page(root+id+'/README.md',[
       '['+z.name+'](../) · [All zones](../../) · [Contributor guide](../../../CONTRIBUTING.md)','',
       '# '+id+' · '+title,'',area+'.','',
+      '## Where to start','',
+      modes[mode]+' Check Metro entrances individually wherever present.','',
+      firstCheck,'',
+      '[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)','',
       '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · '+epic(z),'','**Corregimientos** · '+issue(p),'',zoom(p),'',
       ...(id==='C1'?[
         '## Calidonia','',
@@ -281,6 +299,8 @@ for(const z of zones){
   page(root+'README.md',[
     '[All zones](../) · [Project](../../) · [How to contribute](../../CONTRIBUTING.md)','',
     '# '+z.name,'',z.intro,'',
+    priority.summary,'',
+    '[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/'+z.epic+'.png)','',
     ...(cover?['[Explore in 3D]('+view(cover.camera)+') · '+clip(z)+' · [Download the MP4]('+media(z.slug+'.mp4')+')','',
       '['+shot(cover)+']('+tour(z)+')','',
       '## Featured views','',...z.details.map((d,i)=>'- '+clock(i*3)+' · ['+d.title+']('+view(d.camera)+') · [Work on '+d.id+']('+d.id+'/)'),'',
@@ -295,6 +315,7 @@ assert.equal(ids.size,24)
 assert.deepEqual([...ids].sort(),Object.keys(points).sort())
 page('zones/README.md',[
   '# Pick a neighborhood','',
+  '**Start with the [Canal and Amador](canal-y-oeste/).** Each area guide suggests a first walk. Use the [modeling strategy](../STRATEGY.md) or [estrategia en español](../docs/estrategia.md) to choose the level of detail. Check Metro entrances everywhere.','',
   'Detailed previews cover selected landmarks. All six zones are open to contributors. Choose a zone and select one barrio or locality in the [directory](../research/). The links below lead to the current 3D model, short tours and work in progress.','',
   '[Watch the project film]('+base+'#film) · [Full coverage plan](../NEIGHBORHOODS.md) · [Contribute](../CONTRIBUTING.md)','',
   '| Zone | View packages | Tour |','| --- | --- | --- |',

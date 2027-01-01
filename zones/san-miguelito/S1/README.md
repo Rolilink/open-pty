@@ -4,6 +4,14 @@
 
 Amelia Denis de Icaza, Victoriano Lorenzo, Mateo Iturralde.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+At Pan de Azúcar or the San Miguelito interchange, follow each entrance to a public crossing. Check the bus-to-Metro transfer, underside of the viaduct and nearby hillside paths.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#S1-transfer) · [Zone epic #137](https://github.com/Rolilink/open-pty/issues/137)
 
 **Corregimientos** · [Amelia Denis de Icaza #162](https://github.com/Rolilink/open-pty/issues/162) · [Mateo Iturralde #165](https://github.com/Rolilink/open-pty/issues/165) · [Victoriano Lorenzo #166](https://github.com/Rolilink/open-pty/issues/166)

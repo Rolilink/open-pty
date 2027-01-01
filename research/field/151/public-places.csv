@@ -1,0 +1,13 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig964,Alcaldía de Arraiján,Arraiján,civic,8.953626,-79.654202,-119,14,w486692785 w486692784 n12198881095 n12201309688,2022-09-16
+aig,aig965,C.E. Las Colinas de Cáceres,Arraiján,other-public-place,8.941358,-79.663267,-127,25,w835876650 n4410785309,2022-09-16
+aig,aig966,C.E. Valle del Sol,Arraiján,other-public-place,8.927304,-79.63386,-101,37,w835879813 n4410737109,2022-09-16
+aig,aig968,Centro de Salud Arraiján,Arraiján,health,8.953333,-79.655868,-120,14,w604103616 w604103613 n4927446821 w486692785,2022-09-16
+aig,aig969,Cristóbal Adan de Urriola,Arraiján,other-public-place,8.945118,-79.654069,-118,22,w835876648,2022-09-16
+aig,aig972,Escuela Estela María Sierra,Arraiján,education,8.941403,-79.639912,-106,25,,2022-09-16
+aig,aig973,Escuela primaria Guillermo Andreve,Arraiján,education,8.948162,-79.655167,-119,19,w835876641,2022-09-16
+aig,aig975,La Polvareda,Arraiján,other-public-place,8.942222,-79.644164,-110,24,w835879821 n4410707962,2022-09-16
+aig,aig978,Roberto F. Chiari,Arraiján,other-public-place,8.945118,-79.654069,-118,22,,2022-09-16
+aig,aig990,Escuela Hogar San José de Malambo,Cerro Silvestre,education,8.946519,-79.676916,-139,20,w1469510877,2022-09-16
+aig,aig1131,Policlínica Dr. Blas Gómez Chetro,Arraiján,health,8.953544,-79.656153,-120,14,w604103614,2022-09-16
+aig,aig1299,Escuela Estado de Minnesota,Arraiján,education,8.947837,-79.634163,-101,19,w835879822,2022-09-16

@@ -4,6 +4,14 @@
 
 Las Cumbres, Villa Zaita, El Lago.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Trace the Villa Zaíta station entrance, covered crossing, bus handoff and hillside approach. Keep the station and locality records separate until their locations are independently resolved.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#N1-station) · [Zone epic #138](https://github.com/Rolilink/open-pty/issues/138)
 
 **Corregimientos** · [Las Cumbres #171](https://github.com/Rolilink/open-pty/issues/171)

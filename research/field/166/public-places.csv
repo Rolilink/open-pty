@@ -1,0 +1,5 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig672,Escuela Gerónimo de la Ossa,Amelia Denis de Icaza,education,9.036012,-79.50501,13,-59,,2022-09-16
+aig,aig724,Escuela República de Alemania,Victoriano Lorenzo,education,9.026127,-79.503649,14,-50,w835116149,2022-09-16
+aig,aig725,Escuela San Antonio,Victoriano Lorenzo,education,9.031065,-79.505243,12,-55,w1454674457 w835093659,2022-09-16
+aig,aig726,Instituto Rubiano,Victoriano Lorenzo,education,9.036036,-79.504791,13,-59,w824630080,2022-09-16

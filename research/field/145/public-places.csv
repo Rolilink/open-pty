@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig629,Biblioteca Municipal Juaquin H. Torrijos,Río Abajo,community,9.014939,-79.501572,16,-40,,2022-09-16
+aig,aig630,Escuela Arabe de Libia,Río Abajo,education,9.024143,-79.499319,18,-48,,2022-09-16
+aig,aig631,Escuela Mateo Iturralde,Río Abajo,education,9.026079,-79.492899,23,-50,w477023300,2022-09-16
+aig,aig632,Parque San Cristobal,Río Abajo,park,9.025483,-79.494036,22,-50,w835116187 n13189841463 w1443221124 w476778287,2022-09-16
+css,css9,ULAPS de San Cristobal,,health,9.028056,-79.492178,24,-52,w476778287 n13189841463 w476796714 w835116187,2020-01-08

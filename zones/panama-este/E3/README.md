@@ -4,6 +4,14 @@
 
 Tocumen, airport, 24 de Diciembre, Nuevo Tocumen.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Treat both airport terminals and station approaches as landmarks. Distinguish passenger entrances, elevated roads and service access. Compare ordinary frontage in Tocumen and 24 de Diciembre separately.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#E3-ramal) · [Zone epic #136](https://github.com/Rolilink/open-pty/issues/136)
 
 **Corregimientos** · [Tocumen #157](https://github.com/Rolilink/open-pty/issues/157) · [24 de Diciembre #158](https://github.com/Rolilink/open-pty/issues/158)

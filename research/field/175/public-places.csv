@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig484,C.E.B.G. MARIA LA TORRE,Chilibre,education,9.174286,-79.562273,-38,-181,w834824154,2022-09-16
+aig,aig485,C.E.B.G. NUEVO CAIMITILLO,Chilibre,education,9.2038,-79.537365,-16,-207,n6281079599,2022-09-16
+aig,aig487,ESC. DOMINGO ROMERO,Chilibre,education,9.167774,-79.53183,-11,-175,w834825024,2022-09-16
+aig,aig1070,Centro de Salud San Martin,San Martín,health,9.388906,-79.253586,234,-371,,2022-09-16
+aig,aig1113,Escuela Peñas Blancas,Chilibre,education,9.279246,-79.570249,-45,-274,,2022-09-16

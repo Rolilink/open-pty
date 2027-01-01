@@ -1,0 +1,128 @@
+{
+  "panama-centro": {
+    "summary": "Work building by building across Panamá Centro, including Calidonia, San Francisco, Coco del Mar and Paitilla. Walk the full frontage. Check what actually separates each pair of towers.",
+    "areas": {
+      "C1": {
+        "mode": "full",
+        "firstCheck": "Start on Avenida Balboa. Resolve the podiums and tower order, then trace each lobby and driveway to the Cinta Costera crossings. In Calidonia, check the arcades, curb ramps and shop thresholds."
+      },
+      "C2": {
+        "mode": "full",
+        "firstCheck": "Walk from Calle 50 through San Francisco and Paitilla. Check shared podiums, side gaps, service entrances, garage screens and individual balcony depth. Trace the public entrances to Parque Omar."
+      },
+      "C3": {
+        "mode": "full",
+        "firstCheck": "At El Dorado and Betania, compare the shopping center with its parking entrances and loading edges. Follow the ramp, bridge and sidewalk through each change of level."
+      },
+      "C4": {
+        "mode": "full",
+        "firstCheck": "Follow Avenida Cincuentenario through Coco del Mar toward ATLAPA. Match each tower to its footprint and capture date. Check setbacks, construction status and the transition down to the coast."
+      }
+    }
+  },
+  "casco-antiguo": {
+    "summary": "Check every building, courtyard edge and narrow street in Casco Antiguo. Keep flush façades, public passages and changes of level legible on foot.",
+    "areas": {
+      "H1": {
+        "mode": "full",
+        "firstCheck": "Walk the four sides of Plaza Mayor. Match church towers, corner doors and balcony recesses. Check the paving joints, trees and shaded seating from the opposite curb."
+      },
+      "H2": {
+        "mode": "full",
+        "firstCheck": "Connect Plaza Bolívar to the theater approaches. Resolve arcades, balcony projections, courtyard openings and the step between pavement and door."
+      },
+      "H3": {
+        "mode": "full",
+        "firstCheck": "Trace the sea wall and the upper and lower walks at Las Bóvedas. Keep stairs, parapets and landings separate from the water surface."
+      },
+      "H4": {
+        "mode": "full",
+        "firstCheck": "Walk the pedestrian sections of Avenida Central, La Peatonal. Check awnings, service access, changes in paving, cross streets and the step-free route toward 5 de Mayo."
+      }
+    }
+  },
+  "canal-y-oeste": {
+    "summary": "Start with the Panama Canal and Amador Causeway. Model each structure along the Canal, both crossings and their approaches, the islands and Ciudad del Saber. Use local building families away from those priority areas.",
+    "areas": {
+      "Z1": {
+        "mode": "mixed",
+        "firstCheck": "Walk the Calzada de Amador from the Biomuseo to Naos, Perico and Flamenco. Review each structure, public entrance, dock approach, palm strip, path and change of shoreline material. Keep the port and airport distinct."
+      },
+      "Z2": {
+        "mode": "mixed",
+        "firstCheck": "Trace Puente de las Américas and both approaches. Check the arch, steelwork, supports, road markings and lower crossings. Use neighborhood references for ordinary blocks in Arraiján and Panamá Pacífico."
+      },
+      "Z3": {
+        "mode": "mixed",
+        "firstCheck": "Check Miraflores, Pedro Miguel and Cocolí one reach at a time. Separate water levels, chamber edges, gates and grades. In Ciudad del Saber, connect each campus entrance to its paths and tree cover."
+      },
+      "Z4": {
+        "mode": "mixed",
+        "firstCheck": "Follow both sides of Puente Centenario across the Canal. Test both driving directions to Arraiján, including the wooded approaches. Check the separate Gamboa route, bridge clearance and terrain seams."
+      }
+    }
+  },
+  "panama-este": {
+    "summary": "Check every building in Costa del Este and Santa María. Elsewhere, establish the local building patterns from several street references and model distinctive sites and station access individually.",
+    "areas": {
+      "E1": {
+        "mode": "mixed",
+        "firstCheck": "In Costa del Este and Santa María, work entrance by entrance. Match high-rise bases, workplace drop-offs and shaded walks. Trace the tidal channels, park edges and elevated Corredor Sur approaches."
+      },
+      "E2": {
+        "mode": "local",
+        "firstCheck": "Choose a Line 2 entrance. Follow the bus transfer, first crossing, stairs and accessible path. Compare nearby roof types and drainage along streets on both sides of the main road."
+      },
+      "E3": {
+        "mode": "local",
+        "firstCheck": "Treat both airport terminals and station approaches as landmarks. Distinguish passenger entrances, elevated roads and service access. Compare ordinary frontage in Tocumen and 24 de Diciembre separately."
+      },
+      "E4": {
+        "mode": "local",
+        "firstCheck": "Start at a river crossing or a foothill road. Match slope, retaining edges, tree cover and house spacing to local evidence. Leave missing terrain or camera coverage explicit."
+      }
+    }
+  },
+  "san-miguelito": {
+    "summary": "Model the interchange, stations, malls, parks and recognizable landmarks individually. Vary ordinary homes from local references and check access on steep streets at walking height.",
+    "areas": {
+      "S1": {
+        "mode": "local",
+        "firstCheck": "At Pan de Azúcar or the San Miguelito interchange, follow each entrance to a public crossing. Check the bus-to-Metro transfer, underside of the viaduct and nearby hillside paths."
+      },
+      "S2": {
+        "mode": "local",
+        "firstCheck": "Take one hillside stair and both landings in Samaria or Torrijos Carter. Trace drainage and retaining walls. Compare nearby homes at different grades before varying the roof and street edges."
+      },
+      "S3": {
+        "mode": "local",
+        "firstCheck": "Review Los Andes, Line 1 and the Corredor Norte approaches. Separate mall entrances, paid bus areas, ramps and pedestrian links under the viaduct."
+      },
+      "S4": {
+        "mode": "local",
+        "firstCheck": "Check a Line 2 entrance at Villa Lucre or El Crisol from both sides of the road. Use separate reference sets for shopfronts and residential streets toward Brisas del Golf."
+      }
+    }
+  },
+  "panama-norte": {
+    "summary": "Build local families of hillside homes and shops while preserving distinctive landmarks, bridges, parks and Metro entrances. Follow terrain and drainage across each boundary.",
+    "areas": {
+      "N1": {
+        "mode": "local",
+        "firstCheck": "Trace the Villa Zaíta station entrance, covered crossing, bus handoff and hillside approach. Keep the station and locality records separate until their locations are independently resolved."
+      },
+      "N2": {
+        "mode": "local",
+        "firstCheck": "Compare adjacent blocks above and below the valley road in Gonzalillo. Follow drainage, a road crossing and the sidewalk to the turn toward San Miguelito."
+      },
+      "N3": {
+        "mode": "local",
+        "firstCheck": "Follow a hillside footpath from the main road to the first landing. Check the Chagres bridge approaches, keeping bank grades separate from the deck."
+      },
+      "N4": {
+        "mode": "local",
+        "firstCheck": "Compare Nuevo Caimitillo and the Puerto Corotú landing. Date the shoreline view and keep surface estimates separate from missing terrain along the northern edge."
+      }
+    }
+  }
+}

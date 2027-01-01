@@ -4,6 +4,10 @@
 
 Compare the eastern skyline with the airport, Metro lines and foothills. Follow the change from urban blocks to river crossings.
 
+Check every building in Costa del Este and Santa María. Elsewhere, establish the local building patterns from several street references and model distinctive sites and station access individually.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/136.png)
+
 [Explore in 3D](https://rolilink.github.io/open-pty/map/#sky-costa) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-panama-este) · [Download the MP4](https://rolilink.github.io/open-pty/media/panama-este.mp4)
 
 [![Costa del Este in Open PTY](https://rolilink.github.io/open-pty/media/E1.jpg)](https://rolilink.github.io/open-pty/#tour-panama-este)

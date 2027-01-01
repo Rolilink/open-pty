@@ -1,0 +1,11 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig549,Escuela Carmen Sole Bosch,Juan Díaz,education,9.0472,-79.464818,48,-69,w833699672,2022-09-16
+aig,aig699,Escuela Estado de Israel,José Domingo Espinar,education,9.038332,-79.492842,23,-61,w476809748,2022-09-16
+aig,aig700,Escuela Estado de Israel 2,José Domingo Espinar,education,9.038332,-79.492842,23,-61,w476809748,2022-09-16
+aig,aig701,Escuela Jose D. Espinar,José Domingo Espinar,education,9.045103,-79.473684,40,-67,,2022-09-16
+aig,aig702,IPT Angel Rubio,José Domingo Espinar,other-public-place,9.052655,-79.463672,49,-74,w835153679,2022-09-16
+aig,aig703,Junta Comunal Jose D. Espinar,José Domingo Espinar,community,9.03419,-79.490909,25,-57,n7795442005,2022-09-16
+aig,aig704,Policlinica Dra. Susana Jones Cano (Hospital San Judas Tadeo),José Domingo Espinar,health,9.037665,-79.483281,32,-60,w835140429,2022-09-16
+aig,aig710,Biblioteca Pública Omar Torrijos Herrera,Omar Torrijos,community,9.041607,-79.49271,24,-64,,2022-09-16
+css,css10,Policlínica Especializada Dr. Manuel María Valdez / Policlínica de San Miguelito,,health,9.037875,-79.495753,21,-61,w476809756,2020-01-08
+css,css19,Hospital Dra. Susana Jones Cano / Hospital San Judas Tadeo,,health,9.03863,-79.482013,33,-61,w835140429,2020-01-08

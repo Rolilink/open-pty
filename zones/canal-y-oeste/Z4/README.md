@@ -4,6 +4,14 @@
 
 Puente Centenario, both Vía Centenario approaches, Summit, Gamboa.
 
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+Follow both sides of Puente Centenario across the Canal. Test both driving directions to Arraiján, including the wooded approaches. Check the separate Gamboa route, bridge clearance and terrain seams.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#Z4-gamboa) · [Zone epic #135](https://github.com/Rolilink/open-pty/issues/135)
 
 **Corregimientos** · [Ancón #150](https://github.com/Rolilink/open-pty/issues/150) · [Arraiján Centro #151](https://github.com/Rolilink/open-pty/issues/151)

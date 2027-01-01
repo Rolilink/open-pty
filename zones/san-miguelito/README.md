@@ -4,6 +4,10 @@
 
 Follow the Metro interchange, hillside steps and paths between neighborhoods. Look for stairs and roads that meet the terrain cleanly.
 
+Model the interchange, stations, malls, parks and recognizable landmarks individually. Vary ordinary homes from local references and check access on steep streets at walking height.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/137.png)
+
 The survey map is available while detailed views are in progress. Open a folder for its starting location and street checks.
 
 ## Pick a neighborhood

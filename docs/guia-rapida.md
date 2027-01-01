@@ -4,6 +4,8 @@
 
 Tú eliges el lugar y decides qué se publica. El agente prepara las herramientas, modela y te muestra un recorrido. Cambia lo que está entre corchetes antes de copiar los mensajes.
 
+[Elige el nivel de detalle de tu zona](estrategia.md). Si no tienes un barrio en mente, empieza por el Canal o la Calzada de Amador.
+
 ## 0:05 · Instala un agente y prepara el proyecto
 
 Instala [Codex](https://developers.openai.com/codex/app/) o [Claude Code](https://code.claude.com/docs/es/quickstart), inicia sesión y abre una carpeta vacía. Necesitas una cuenta de GitHub. Pega este primer mensaje en el chat.
@@ -38,6 +40,8 @@ En el [directorio](../research/), elige el corregimiento. Abre **Sub-issues** y 
 ```text
 Quiero trabajar en [enlace de la tarea]. Mejora [lugar y detalles].
 Verifica que siga pendiente. Trabaja en una rama nueva de mi copia.
+Sigue docs/estrategia.md. Recorre la acera desde el cruce hasta la entrada.
+Comprueba escalones, rampas, árboles, materiales y cambios de altura.
 Revisa OpenStreetMap y varias fotos de Mapillary. Respeta las licencias
 y las reglas de Open PTY. Registra fuentes, créditos, agente y modelo.
 Actualiza el mapa de aportes y ejecuta las pruebas del proyecto.
@@ -47,7 +51,7 @@ Espera mi aprobación antes de publicar la rama y abrir el pull request.
 
 **¿Quieres encargar una zona completa?** Añade esta frase al mensaje anterior.
 
-> Trabaja en [zona y límites], cuadra por cuadra, durante un máximo de [60 minutos] o hasta [mi límite de uso], lo que ocurra primero. Al terminar, dame un solo video de toda la zona y una lista de lo que falta. Espera mi aprobación.
+> Trabaja en [zona y límites], cuadra por cuadra, durante un máximo de [60 minutos] o hasta [mi límite de uso], lo que ocurra primero. En [punto de revisión], evalúa cuánto falta. Si queda poco tiempo, marca como preliminar lo que tenga detalles aproximados. Prepara una tarea de seguimiento con los edificios y tramos pendientes. Al terminar, dame un solo video de toda la zona y la lista de lo que falta. Espera mi aprobación.
 
 ## 1:52 · Revisa y aprueba
 
@@ -59,6 +63,8 @@ para abrir un pull request en Rolilink/open-pty. Relaciona la tarea,
 adjunta el recorrido e incluye las fuentes y las pruebas. Revisa que
 no haya claves ni archivos temporales. Pásame el enlace para seguirlo.
 ```
+
+Para preparar una tarea, [descarga el atlas de barrios](https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research-atlas.html) o abre el [directorio por corregimiento](../research/field/). Busca el número de la tarea y pídele a tu agente que compruebe los puntos, las fotos y las dudas del lugar antes de crear el modelo.
 
 Al enviar tu aporte, indica qué hiciste y quién lo creó. Consulta las [licencias del proyecto](../LICENSING.md). El código general usa MIT, los scripts que llaman a la API de Blender usan GPL-3.0-o-posterior y los modelos originales y las guías usan CC BY 4.0. Conserva las licencias previas y los créditos de los datos y las imágenes.
 

@@ -1,0 +1,6 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig995,C.E Cosecha Amistad,Veracruz,other-public-place,8.889467,-79.640608,-107,71,,2022-09-16
+aig,aig996,C.E. Veracruz,Veracruz,other-public-place,8.899756,-79.612028,-81,62,w832692622,2022-09-16
+aig,aig997,C.E.B.G. Veracruz,Veracruz,education,8.890548,-79.62635,-94,70,w832692632 n4413934109,2022-09-16
+aig,aig998,Centro de Salud Veracruz,Veracruz,health,8.887553,-79.633623,-100,72,w759932876 w832760469,2022-09-16
+aig,aig999,ESC. KOSKUNA,Veracruz,education,8.897453,-79.615029,-84,64,w832692623,2022-09-16

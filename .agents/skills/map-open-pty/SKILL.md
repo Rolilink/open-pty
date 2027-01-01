@@ -11,6 +11,70 @@ Start at the repository root. Read [AGENTS.md](../../../AGENTS.md),
 Respect pause markers, worktree ownership, open-licence requirements and the
 existing review process. Only publish or post a claim with authorization.
 
+Read [the project strategy](../../../STRATEGY.md) and the task in the [area guide](../../../zones/). Use [priorities.json](../../../zones/priorities.json) to select a starting route by package ID. `full` calls for individual buildings, `mixed` follows the priority boundary described in the guide and `local` uses verified neighborhood patterns for ordinary buildings. These are goals. Check the actual pass in the contributor register.
+
+## Read the neighborhood research
+
+Use [the location list](../../../research/field/locations.csv) and the [district plans](../../../research/field/) to find the issue and the source IDs. Open the district's visual review, affected objects, neighboring blocks, crossing checks and height profiles. Keep unlocated rows unplaced. A second spelling or a nearby camera is a request for review. Check image dates, attribution, clearance and independent viewpoints before making a geometry claim. Review the [evidence workflow](../../../research/field/WORKFLOW.md). Distinguish street-level findings, map tags, estimates and unknown details in the handoff.
+
+## Choose the amount of detail
+
+**Canal first.** The Panama Canal, both approaches to Puente de las Américas
+and Puente Centenario, Ciudad del Saber and Amador (Calzada de Amador,
+Causeway or Cosway) have the highest priority. Apply the same building-by-building
+standard to Panamá Centro, Casco Antiguo, San Francisco, Coco del Mar,
+Costa del Este, Santa María, Paitilla and Calidonia. The priority follows the
+physical place across administrative lines. Check both sides at a seam.
+These are targets for new work. An existing quick pass still counts as quick.
+
+- **Account for every structure.** Match each footprint and part to a model or
+  a specific unresolved question. Check for missing roofs against independent
+  evidence. Include work sites, kiosks, offices, workshops, service buildings,
+  parking, annexes and homes. Resolve the silhouette, podium, shared walls,
+  recesses, roof equipment, shading and street-facing entrances individually.
+  Check the threshold, setback, lobby or storefront, canopy, garage, ramp,
+  steps, handrails, service access and the uninterrupted path past the door.
+- **Walk both sides of each block.** Check street and sidewalk materials,
+  curbs, drainage, crossings, signs, bus stops, lane edges and pedestrian
+  signals. Keep the pedestrian sections of Avenida Central (La Peatonal)
+  walkable. Use the mapped access rules, retain storefronts, service windows
+  and intersections, and keep through traffic off pedestrian-only segments.
+  Check parks and waterfronts for grass edges, planted beds, tree form,
+  furniture, lighting, path materials, slopes and edges against water.
+- **Read water and terrain separately.** Use public geometry to trace channels,
+  islands, causeways, lock walls, gate outlines, bridge decks and public edges.
+  Keep each water reach separate from the bank, road and deck. Use the local
+  height profile to find discontinuities. A sampled surface cannot establish
+  the water level, pier depth, headroom or exact foundation height.
+- **For other areas**, identify the local landmarks and model them individually.
+  Characterize each ordinary building group with several dated views from
+  different blocks. Record recurring setbacks, proportions, shade, drainage,
+  fencing, materials, vegetation and roof types. Build a small interchangeable
+  set per area, with stable variation and a check for repeated neighbors.
+  Keep malls, high-rises, distinctive public spaces and infrastructure individual.
+- **Every Metro entrance is a detailed task** anywhere in the city.
+  Follow [the Metro epic](https://github.com/Rolilink/open-pty/issues/1575).
+  Preserve a stable entrance ID through the sidewalk, crossing, stairs,
+  step-free route, concourse and platform. Keep uncertain gaps open.
+- **If the remaining budget cannot cover an area**, use its observed local
+  patterns for a provisional pass. Respect all holds. Mark approximate
+  assets quick, separate visual estimates from evidence and file a linked
+  follow-up with block and feature IDs, missing views and acceptance checks.
+  Do not mark an entire locality complete after a partial pass.
+
+### Test a continuous route
+
+Keep a lightweight distant silhouette while the closer mesh loads. Stream
+bounded cells around the camera, prefetch upcoming cells and give a loaded
+cell time to remain visible when the camera turns. Keep shared materials
+and instances reusable. Preserve detailed geometry at walking distance.
+Check exports in the target viewer. Measure the same route before and after
+a change, including a cold start, an uphill walk, a rapid turn, a return trip
+and a bridge or waterfront crossing. Report median and slow-frame times,
+peak retained memory, load stalls, missing tiles, sudden detail changes
+and visible seams. Document hardware and settings. A speedup that hides
+landmarks, drops the ground or removes entrances fails the visual check.
+
 ## Choose a handoff
 
 Use the [zone folders](../../../zones/) for the current images, film,
@@ -54,7 +118,7 @@ estimated height and separate asset coverage from visual fidelity.
    paths to the terrain and preserve water edges. Only add a fountain where a
    cleared source establishes one. A drinking-water tap is a different feature.
    Use original or separately cleared surfaces for grass, pavement and details.
-5. Check a street view and an aerial view for each treatment. Compare the
+5. Check a street-level view and an aerial view for each treatment. Compare the
    difficult cases with the exact source views, obtain the independent group
    review and add the resulting lesson to the guide. Record quick and detailed
    passes separately on the contributor map.

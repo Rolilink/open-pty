@@ -4,6 +4,10 @@
 
 Walk the old city from Plaza Mayor to the sea wall. Narrow streets, inner courtyards and the silhouette of each church matter here.
 
+Check every building, courtyard edge and narrow street in Casco Antiguo. Keep flush façades, public passages and changes of level legible on foot.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/134.png)
+
 [Explore in 3D](https://rolilink.github.io/open-pty/map/#H2-francisco) · [Play 6 s](https://rolilink.github.io/open-pty/#tour-casco-antiguo) · [Download the MP4](https://rolilink.github.io/open-pty/media/casco-antiguo.mp4)
 
 [![San Francisco de Asís in Open PTY](https://rolilink.github.io/open-pty/media/H2.jpg)](https://rolilink.github.io/open-pty/#tour-casco-antiguo)

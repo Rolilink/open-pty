@@ -1,0 +1,13 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig470,Escuela Kuna Nega,Ancón,education,9.059178,-79.558975,-35,-79,w834244249,2022-09-16
+aig,aig471,Instituto Bolivar,Ancón,education,8.964375,-79.554198,-31,4,,2022-09-16
+aig,aig472,Mi Pueblito,Ancón,other-public-place,8.954362,-79.546488,-24,13,w670148804 w306148482 n2627344938,2022-09-16
+aig,aig656,Instituto Nacional 2,Santa Ana,education,8.959632,-79.542957,-21,9,,2022-09-16
+aig,aig1149,Campus Harmodio Arias Madrid,Bella Vista,other-public-place,8.979833,-79.545772,-23,-9,r22551950 n14442900431,2022-09-16
+aig,aig1152,Instituto Nacional de Musica,Ancón,education,8.974623,-79.559267,-35,-5,,2022-09-16
+aig,aig1153,IPHE Sede Principal - Ancon,Ancón,other-public-place,8.959792,-79.543121,-21,9,,2022-09-16
+aig,aig1154,Oficinas administrativas de la Asociación Kuna Nega,Ancón,other-public-place,8.961177,-79.546144,-23,7,,2022-09-16
+aig,aig1155,Parque Isla Perico Amador,Ancón,park,8.915148,-79.528891,-8,48,,2022-09-16
+aig,aig1274,Area frente al Museo de la Libertad,Ancón,other-public-place,8.94659,-79.554717,-31,20,n9325037817,2022-09-16
+aig,aig1280,Parque Mango,Ancón,park,8.94804,-79.553231,-30,19,,2022-09-16
+css,css21,Ciudad de la Salud,,health,9.02386,-79.578578,-52,-48,r15345603 w225906178,2020-01-08

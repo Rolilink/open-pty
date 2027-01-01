@@ -4,6 +4,14 @@
 
 Caimitillo, Chilibre reservoir edge and surrounding communities.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Compare Nuevo Caimitillo and the Puerto Corotú landing. Date the shoreline view and keep surface estimates separate from missing terrain along the northern edge.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#N4-shore) · [Zone epic #138](https://github.com/Rolilink/open-pty/issues/138)
 
 **Corregimientos** · [Caimitillo #175](https://github.com/Rolilink/open-pty/issues/175)

@@ -30,7 +30,7 @@
       "version": 11,
       "barrios": 11,
       "localities": 0,
-      "leads": 5
+      "leads": 8
     },
     {
       "key": "cor-east-554",
@@ -46,7 +46,7 @@
       "version": 16,
       "barrios": 25,
       "localities": 0,
-      "leads": 9
+      "leads": 14
     },
     {
       "key": "cor-east-532",
@@ -76,7 +76,7 @@
       "version": 19,
       "barrios": 34,
       "localities": 0,
-      "leads": 20
+      "leads": 24
     },
     {
       "key": "cor-east-550",
@@ -106,7 +106,7 @@
       "version": 13,
       "barrios": 34,
       "localities": 0,
-      "leads": 12
+      "leads": 14
     },
     {
       "key": "cor-east-560",
@@ -122,7 +122,7 @@
       "version": 18,
       "barrios": 24,
       "localities": 0,
-      "leads": 8
+      "leads": 9
     },
     {
       "key": "cor-east-516",
@@ -139,7 +139,7 @@
       "version": 5,
       "barrios": 1,
       "localities": 0,
-      "leads": 0
+      "leads": 1
     },
     {
       "key": "cor-east-520",
@@ -186,7 +186,7 @@
       "version": 20,
       "barrios": 50,
       "localities": 17,
-      "leads": 21
+      "leads": 26
     },
     {
       "key": "cor-west-13",
@@ -202,7 +202,7 @@
       "version": 19,
       "barrios": 63,
       "localities": 9,
-      "leads": 14
+      "leads": 24
     },
     {
       "key": "cor-west-65",
@@ -218,7 +218,7 @@
       "version": 13,
       "barrios": 36,
       "localities": 6,
-      "leads": 6
+      "leads": 16
     },
     {
       "key": "cor-east-568",
@@ -233,7 +233,7 @@
       "version": 10,
       "barrios": 108,
       "localities": 0,
-      "leads": 24
+      "leads": 34
     },
     {
       "key": "cor-east-574",
@@ -248,7 +248,7 @@
       "version": 2,
       "barrios": 70,
       "localities": 3,
-      "leads": 10
+      "leads": 25
     },
     {
       "key": "cor-east-871",
@@ -279,7 +279,7 @@
       "version": 5,
       "barrios": 31,
       "localities": 3,
-      "leads": 9
+      "leads": 19
     },
     {
       "key": "cor-east-715",
@@ -294,7 +294,7 @@
       "version": 3,
       "barrios": 45,
       "localities": 5,
-      "leads": 12
+      "leads": 23
     },
     {
       "key": "cor-east-738",
@@ -310,7 +310,7 @@
       "version": 8,
       "barrios": 24,
       "localities": 12,
-      "leads": 13
+      "leads": 20
     },
     {
       "key": "cor-east-637",
@@ -325,7 +325,7 @@
       "version": 7,
       "barrios": 46,
       "localities": 31,
-      "leads": 19
+      "leads": 35
     },
     {
       "key": "cor-east-688",
@@ -340,7 +340,7 @@
       "version": 3,
       "barrios": 0,
       "localities": 22,
-      "leads": 7
+      "leads": 16
     },
     {
       "key": "cor-east-846",
@@ -355,7 +355,7 @@
       "version": 5,
       "barrios": 48,
       "localities": 13,
-      "leads": 16
+      "leads": 23
     },
     {
       "key": "cor-east-883",
@@ -385,7 +385,7 @@
       "version": 10,
       "barrios": 24,
       "localities": 0,
-      "leads": 2
+      "leads": 8
     },
     {
       "key": "cor-east-902",
@@ -400,7 +400,7 @@
       "version": 6,
       "barrios": 67,
       "localities": 0,
-      "leads": 14
+      "leads": 13
     },
     {
       "key": "cor-east-911",
@@ -415,7 +415,7 @@
       "version": 4,
       "barrios": 6,
       "localities": 0,
-      "leads": 0
+      "leads": 2
     },
     {
       "key": "cor-east-917",
@@ -430,7 +430,7 @@
       "version": 22,
       "barrios": 14,
       "localities": 0,
-      "leads": 8
+      "leads": 7
     },
     {
       "key": "cor-east-923",
@@ -445,7 +445,7 @@
       "version": 7,
       "barrios": 25,
       "localities": 0,
-      "leads": 2
+      "leads": 4
     },
     {
       "key": "cor-east-933",
@@ -460,7 +460,7 @@
       "version": 13,
       "barrios": 11,
       "localities": 0,
-      "leads": 2
+      "leads": 3
     },
     {
       "key": "cor-east-941",
@@ -475,7 +475,7 @@
       "version": 18,
       "barrios": 31,
       "localities": 0,
-      "leads": 6
+      "leads": 14
     },
     {
       "key": "cor-east-950",
@@ -490,7 +490,7 @@
       "version": 5,
       "barrios": 32,
       "localities": 0,
-      "leads": 4
+      "leads": 5
     },
     {
       "key": "cor-east-630",
@@ -505,7 +505,7 @@
       "version": 10,
       "barrios": 56,
       "localities": 3,
-      "leads": 13
+      "leads": 33
     },
     {
       "key": "cor-east-773",
@@ -520,7 +520,7 @@
       "version": 9,
       "barrios": 78,
       "localities": 1,
-      "leads": 8
+      "leads": 32
     },
     {
       "key": "cor-east-761",
@@ -535,7 +535,7 @@
       "version": 8,
       "barrios": 38,
       "localities": 4,
-      "leads": 3
+      "leads": 18
     },
     {
       "key": "cor-east-611",
@@ -550,7 +550,7 @@
       "version": 15,
       "barrios": 35,
       "localities": 11,
-      "leads": 7
+      "leads": 27
     },
     {
       "key": "cor-east-783",
@@ -565,7 +565,7 @@
       "version": 16,
       "barrios": 17,
       "localities": 53,
-      "leads": 8
+      "leads": 33
     }
   ]
 }

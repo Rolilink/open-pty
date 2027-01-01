@@ -1,0 +1,12 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig474,P.C. Panamá,Bella Vista,other-public-place,8.975243,-79.533527,-12,-5,,2022-09-16
+aig,aig625,Escuela Ricardo Miró,Pueblo Nuevo,education,8.99882,-79.523345,-3,-26,w833959175,2022-09-16
+aig,aig1107,Autoridad Nacional para la Innovación Gubernamental,Bella Vista,civic,8.987219,-79.515535,3,-16,,2022-09-16
+aig,aig1108,Instituto Fermín Naudeau,Bella Vista,education,8.98017,-79.527942,-7,-9,,2022-09-16
+aig,aig1151,Paraninfo Campus Dr. Octavio Mendez UP,Bella Vista,other-public-place,8.983942,-79.535147,-14,-13,n2355048619,2022-09-16
+aig,aig1156,Cuarto de Urgencias CSS Transitmica,Bella Vista,other-public-place,8.980207,-79.536228,-15,-10,,2022-09-16
+aig,aig1247,Kiosko #5/Cinta Costera 1,El Chorrillo,other-public-place,8.973571,-79.528193,-8,-4,w146642283 w352060991 w495813257 w495813258,2022-09-16
+aig,aig1288,Parque Andres Bello,Bella Vista,park,8.989795,-79.526084,-6,-18,w73814953,2022-09-16
+aig,aig1289,Parque Urraca,Bella Vista,park,8.975286,-79.528068,-8,-5,w73319743 w146826465 n3626016336 w1355564917,2022-09-16
+css,css5,Complejo Hospitalario Metropolitano Dr. Arnulfo Arias Madrid / Hospital general,,health,8.980846,-79.535691,-14,-10,w383814377,2020-01-08
+css,css6,Complejo Hospitalario Metropolitano Dr. Arnulfo Arias Madrid / Consulta Externa Especializada,,health,8.980662,-79.534698,-13,-10,w383814377,2020-01-08

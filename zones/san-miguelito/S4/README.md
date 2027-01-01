@@ -4,6 +4,14 @@
 
 José Domingo Espinar, Rufina Alfaro.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Check a Line 2 entrance at Villa Lucre or El Crisol from both sides of the road. Use separate reference sets for shopfronts and residential streets toward Brisas del Golf.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#S4-lucre) · [Zone epic #137](https://github.com/Rolilink/open-pty/issues/137)
 
 **Corregimientos** · [José Domingo Espinar #164](https://github.com/Rolilink/open-pty/issues/164) · [Rufina Alfaro #170](https://github.com/Rolilink/open-pty/issues/170)

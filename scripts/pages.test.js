@@ -44,13 +44,32 @@ test('Each zone and view links to the current city issue tree',()=>{
     assert(rows.some(r=>p.districts.includes(r.issue)&&r.epic===z.epic))
     assert.deepEqual(p.districts,rows.filter(r=>r.packages.includes(p.id)).map(r=>r.issue))
   }
-  for(const [key,n] of [['barrios',1201],['localities',193],['leads',334]])
+  for(const [key,n] of [['barrios',1201],['localities',193],['leads',582]])
     assert.equal(rows.reduce((sum,r)=>sum+r[key],0),n)
+})
+
+test('Every area has a distinct starting route and a target independent of current coverage',()=>{
+  const plans=JSON.parse(read('zones/priorities.json'))
+  const walks=new Set()
+  for(const zone of zones)for(const {id} of zone.places){
+    const {mode,firstCheck}=plans[zone.slug].areas[id]
+    const page=read('zones/'+zone.slug+'/'+id+'/README.md')
+    assert.equal(mode,/^[CH]/.test(id)?'full':/^Z|^E1$/.test(id)?'mixed':'local',id)
+    assert(page.includes(firstCheck)&&page.includes('STRATEGY.md')&&page.includes('docs/estrategia.md'),id)
+    walks.add(firstCheck)
+  }
+  assert.equal(walks.size,24)
+  for(const file of ['STRATEGY.md','docs/estrategia.md']){
+    const page=read(file)
+    for(const term of ['Canal','Ciudad del Saber','Calidonia','San Francisco','Coco del Mar','Paitilla','Costa del Este','Santa María','Casco Antiguo','La Peatonal','Amador','issues/1575'])
+      assert(page.includes(term),file+' needs '+term)
+  }
 })
 
 test('All local links from the contributor pages resolve inside the checkout',()=>{
   const skill='.agents/skills/map-open-pty'
   const names=['README.md','AGENTS.md','GUIDE.md','CONTRIBUTING.md','NEIGHBORHOODS.md',
+    'STRATEGY.md','docs/estrategia.md','docs/guia-rapida.md','docs/primer-aporte.md',
     'site/README.md','research/README.md',skill+'/SKILL.md',skill+'/references/workers.md',
     ...readdirSync('zones',{recursive:true}).filter(f=>f.endsWith('.md')).map(f=>'zones/'+f)]
   for(const name of names){

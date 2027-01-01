@@ -1,0 +1,5 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig592,ESC. PRESIDENTE VALDES,Pacora,education,9.114786,-79.270419,219,-129,,2022-09-16
+aig,aig593,ESC. VIRGEN DE GUADALUPE,Pacora,education,9.127336,-79.254655,233,-140,w833385715,2022-09-16
+aig,aig596,Escuela Paso Blanco,Pacora,education,9.128969,-79.24636,240,-141,w833385716,2022-09-16
+aig,aig599,Escuela San Diego,Pacora,education,9.099195,-79.251428,236,-115,n13578292768,2022-09-16

@@ -4,6 +4,14 @@
 
 Ancón, Cerro Ancón, Balboa, La Boca, Albrook, Amador, Naos, Perico, Flamenco.
 
+## Where to start
+
+Check the priority locations individually. Use local building families for ordinary blocks elsewhere. Check Metro entrances individually wherever present.
+
+Walk the Calzada de Amador from the Biomuseo to Naos, Perico and Flamenco. Review each structure, public entrance, dock approach, palm strip, path and change of shoreline material. Keep the port and airport distinct.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#Z1) · [Zone epic #135](https://github.com/Rolilink/open-pty/issues/135)
 
 **Corregimientos** · [Ancón #150](https://github.com/Rolilink/open-pty/issues/150)

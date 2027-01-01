@@ -4,6 +4,10 @@
 
 Follow the waterfront from Avenida Balboa to Paitilla. Check each high-rise against the podium, service alleys and street frontage beside it.
 
+Work building by building across Panamá Centro, including Calidonia, San Francisco, Coco del Mar and Paitilla. Walk the full frontage. Check what actually separates each pair of towers.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/133.png)
+
 [Explore in 3D](https://rolilink.github.io/open-pty/map/#sky-balboa) · [Play 12 s](https://rolilink.github.io/open-pty/#tour-panama-centro) · [Download the MP4](https://rolilink.github.io/open-pty/media/panama-centro.mp4)
 
 [![Avenida Balboa in Open PTY](https://rolilink.github.io/open-pty/media/C1.jpg)](https://rolilink.github.io/open-pty/#tour-panama-centro)

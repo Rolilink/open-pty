@@ -4,6 +4,14 @@
 
 Alcalde Díaz, La Cabima, Chilibre, San Vicente.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Follow a hillside footpath from the main road to the first landing. Check the Chagres bridge approaches, keeping bank grades separate from the deck.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#N3-viaduct) · [Zone epic #138](https://github.com/Rolilink/open-pty/issues/138)
 
 **Corregimientos** · [Alcalde Díaz #173](https://github.com/Rolilink/open-pty/issues/173) · [Chilibre #174](https://github.com/Rolilink/open-pty/issues/174)

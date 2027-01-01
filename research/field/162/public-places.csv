@@ -1,0 +1,10 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig669,Centro de Salud Amelia Denis de Icaza,Amelia Denis de Icaza,health,9.038716,-79.506197,12,-61,w435747101 w694531712,2022-09-16
+aig,aig670,Escuela 9 de Enero,Amelia Denis de Icaza,education,9.039067,-79.515478,3,-62,,2022-09-16
+aig,aig671,Escuela Amelia Denis De Icaza,Amelia Denis de Icaza,education,9.045089,-79.50422,13,-67,,2022-09-16
+aig,aig673,Primer Ciclo Leon A. Soto 1,Amelia Denis de Icaza,other-public-place,9.04055,-79.509542,9,-63,w824632056 w613464582,2022-09-16
+aig,aig674,Primer ciclo Leon A. Soto 2,Amelia Denis de Icaza,other-public-place,9.04055,-79.509542,9,-63,w824632056 w613464582,2022-09-16
+aig,aig675,Primer Ciclo Louis Martin,Amelia Denis de Icaza,other-public-place,9.0429,-79.500662,17,-65,w824627845,2022-09-16
+aig,aig1051,Iglesia Cristo Redentor,Amelia Denis de Icaza,community,9.03825,-79.49892,18,-61,n5591474876 w585029814,2022-09-16
+aig,aig1110,Primer Ciclo Louis Martin,Amelia Denis de Icaza,other-public-place,9.0429,-79.500662,17,-65,w824627845,2022-09-16
+aig,aig1281,Policia Nacional Area B Rolando Martinez,Amelia Denis de Icaza,other-public-place,9.043572,-79.5018,16,-66,,2022-09-16

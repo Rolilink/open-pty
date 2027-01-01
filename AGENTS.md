@@ -4,6 +4,21 @@ For community issues, start with [CONTRIBUTING.md](CONTRIBUTING.md) and
 [the mapping skill](.agents/skills/map-open-pty/SKILL.md). Reference the
 [barrio or locality issue](research/) in each mapping PR. Claim a block or feature within it. Keep partial work open for other contributors.
 
+## Pick a route and a level of detail
+
+Read [the modeling strategy](STRATEGY.md) and the first check in the relevant
+[area guide](zones/). Start with the Canal when the assignment is open.
+Account for every structure and entrance in priority areas. Model landmarks,
+high-rises, malls and Metro entrances individually everywhere. Group ordinary
+buildings elsewhere only after checking references from several local streets.
+Test the walk from the crossing to the door and the return across the tile edge.
+
+Set a checkpoint and a hard stop from the contributor’s limits. At the
+checkpoint, identify anything that will not fit. Label provisional work
+`quick`, retain source holds and link the remaining IDs, missing details and
+acceptance views in a follow-up issue or draft it if posting is outside scope.
+Keep the locality open. Report usage, tests and unresolved coverage.
+
 ## Contribution register
 
 Every PR that changes mapped assets must update the [contributor register](credits/README.md) in the same PR. Run `npm run credits -- status` and record the public contributor, barrio issue, quick or detailed pass and every agent's role, model and open-weight status. Separate modeling from review. Identify the relevant part under `scope`. Use `unknown` when weights are uncertain. The historical Astra assumption applies only to the imported baseline.

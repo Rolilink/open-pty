@@ -1,0 +1,764 @@
+osm,revision,name,other_names,way_type,direction,start_node,end_node,deck,full_m,inside_m,cuts
+w1011795013,1,,,residential,unspecified,9334774731,9334774730,no grade assertion,109.954,109.954,2
+w1029375734,3,,,unclassified,forward,5402222089,5402142142,no grade assertion,224.848,224.848,4
+w1029375737,3,,,primary_link,forward,11251632344,324291858,no grade assertion,65.82,65.82,5
+w1030231019,1,,,residential,unspecified,9496886782,9496886789,no grade assertion,289.086,289.086,4
+w1030239434,4,,,service,forward,9496964879,13768341391,no grade assertion,82.647,82.647,1
+w1089309120,2,,,primary_link,forward,5949685531,1908667587,no grade assertion,57.609,57.609,2
+w1089331727,4,,,primary_link,forward,9978596668,9978596675,bridge,42.848,42.848,2
+w1194857111,3,,,primary_link,forward,1908667584,324292245,no grade assertion,83.023,83.023,4
+w1207533654,1,,,residential,unspecified,11188753547,11188753548,no grade assertion,37.955,37.955,3
+w1207533658,4,,,residential,unspecified,3697652936,11188753568,no grade assertion,188.966,188.966,6
+w1207533659,1,,,residential,unspecified,11188753569,11188753571,no grade assertion,105.131,105.131,2
+w1207533660,1,,,residential,unspecified,11188753572,11188753574,no grade assertion,134.162,134.162,4
+w1207533661,1,,,residential,unspecified,11188753575,11188753576,no grade assertion,105.063,105.063,1
+w1207533662,2,,,track,unspecified,6852205950,11188753599,no grade assertion,468.914,468.914,6
+w1207533663,1,,,residential,unspecified,11188753601,11188753606,no grade assertion,48.478,48.478,1
+w1207533664,1,,,residential,unspecified,11188753607,11188753609,no grade assertion,42.905,42.905,1
+w1207533665,2,,,service,unspecified,11188753610,11188753613,no grade assertion,46.109,46.109,1
+w1207533666,2,,,service,unspecified,11188753614,11188753615,no grade assertion,22.193,22.193,1
+w1207533667,1,,,track,unspecified,11188753616,11188753618,no grade assertion,17.811,17.811,1
+w1207533668,1,,,track,unspecified,11188753620,11188753628,no grade assertion,71.063,71.063,1
+w1207533669,1,,,residential,unspecified,11188753629,11188753635,no grade assertion,81.825,81.825,3
+w1207533670,1,,,track,unspecified,11188753636,11188753639,no grade assertion,22.715,22.715,1
+w1207533671,1,,,residential,unspecified,6852205942,11188753640,no grade assertion,10.538,10.538,1
+w1207533672,2,,,service,unspecified,11188753641,11188753645,no grade assertion,50.788,50.788,3
+w1207533673,2,,,service,unspecified,11188753646,11188753648,no grade assertion,21.834,21.834,2
+w1207533674,2,,,service,unspecified,11188753649,11188753642,no grade assertion,103.807,103.807,3
+w1241833996,1,,,service,unspecified,11539049690,11539049686,no grade assertion,60.623,60.623,3
+w1241833997,1,,,service,unspecified,11539049694,11539049691,no grade assertion,44.48,44.48,2
+w1241833998,1,,,service,unspecified,11539049696,11539049695,no grade assertion,30.904,30.904,1
+w1241833999,1,,,residential,unspecified,11539049709,11539049697,no grade assertion,144.634,144.634,3
+w1241834000,1,,,residential,unspecified,1908675293,11539049711,no grade assertion,181.266,181.266,2
+w1241834001,1,,,residential,unspecified,11539049719,6813093115,no grade assertion,79.739,79.739,2
+w1241834002,1,,,residential,unspecified,11539049721,11539049720,no grade assertion,46.6,46.6,1
+w1241834003,1,,,residential,unspecified,11539049727,11539049722,no grade assertion,57.599,57.599,2
+w1241834004,1,,,residential,unspecified,11539049731,960539852,no grade assertion,93.282,93.282,4
+w1241974726,1,,,residential,unspecified,6366277019,11540255230,no grade assertion,139.054,139.054,3
+w1241974727,1,,,residential,unspecified,6366277033,11540255246,no grade assertion,91.93,91.93,2
+w1241974728,1,,,residential,unspecified,876744191,11540255248,no grade assertion,84.104,84.104,1
+w1242584155,1,,,service,unspecified,11547129767,11547129753,no grade assertion,81.379,81.379,2
+w1242584156,1,,,service,unspecified,11547129768,11547129761,no grade assertion,31.562,31.562,2
+w1242584157,1,,,service,unspecified,6519032419,11547129750,no grade assertion,163.261,163.261,5
+w1242584403,1,,,service,unspecified,11547156425,11547156424,no grade assertion,108.6,108.6,2
+w1245153391,1,,,service,unspecified,11575653781,11575653775,no grade assertion,104.044,104.044,3
+w1245153392,1,,,service,unspecified,11575653782,11575653781,no grade assertion,10.46,10.46,1
+w1245153393,1,,,service,unspecified,11575653776,11575653774,no grade assertion,28.732,28.732,1
+w1245153394,1,,,service,unspecified,11575653793,11575653782,no grade assertion,114.426,114.426,5
+w1245153395,1,,,service,unspecified,5402620243,11575653797,no grade assertion,81.574,81.574,4
+w1245394697,1,,,residential,unspecified,11577656147,11577656134,no grade assertion,219.239,219.239,4
+w1245399818,2,,,service,unspecified,11698850072,11577641626,no grade assertion,69.712,69.712,2
+w1245399819,3,,,service,unspecified,14189581207,11577641630,no grade assertion,172.804,172.804,4
+w1245752794,1,,,residential,unspecified,11581246304,11581246276,no grade assertion,325.084,325.084,3
+w1245754655,1,,,residential,unspecified,11581239721,11581239715,no grade assertion,103.953,103.953,3
+w1245754656,2,,,service,unspecified,11581239728,11581239724,no grade assertion,129.882,129.882,4
+w1245754657,1,,,service,unspecified,876744160,11581239751,no grade assertion,154.55,154.55,3
+w1245754658,1,,,service,unspecified,11581239745,11581239732,no grade assertion,67.724,67.724,1
+w1245754659,2,,,service,implied forward,11581239751,11581239751,no grade assertion,68.17,68.17,3
+w1246449932,3,,,service,forward,324292235,11654787807,no grade assertion,48.578,48.578,3
+w1246732026,1,,,residential,unspecified,11590340151,11590340090,no grade assertion,126.064,126.064,3
+w1246732027,1,,,residential,unspecified,11590340101,11590340098,no grade assertion,42.442,42.442,1
+w1246732028,1,,,residential,unspecified,2036204623,11590340100,no grade assertion,95.645,95.645,2
+w1246732029,1,,,residential,unspecified,11590340115,11590340104,no grade assertion,60.548,60.548,1
+w1246732030,2,,,residential,unspecified,11590340111,12218978614,no grade assertion,132.876,132.876,3
+w1246732031,1,,,residential,unspecified,11590340130,11590340126,no grade assertion,74.168,74.168,2
+w1246732033,1,,,residential,unspecified,11590340164,11590340161,no grade assertion,138.409,138.409,4
+w1246732034,1,,,residential,unspecified,11590365194,11590340165,no grade assertion,224.72,224.72,4
+w1250023806,1,,,residential,unspecified,11619610072,6366277023,no grade assertion,175.871,175.871,4
+w1250023807,1,,,residential,unspecified,3701976605,11619610073,no grade assertion,93.186,93.186,3
+w1250512974,1,,,service,unspecified,11581239739,11581239722,no grade assertion,11.603,11.603,1
+w1250550800,1,,,service,unspecified,11624435703,11581239714,no grade assertion,60.401,60.401,1
+w1256138866,2,,,footway,'-,11677555216,5804707317,no grade assertion,12.005,12.005,1
+w1256145006,2,,,residential,forward,324292233,11654787803,no grade assertion,18.523,18.523,1
+w1256145007,3,,,footway,'-,13768390214,13768390212,no grade assertion,3.841,3.841,1
+w1256145008,2,,,footway,'-,11677697912,11677697911,bridge,44.047,44.047,4
+w1256159333,1,,,service,unspecified,11677804566,5804707359,no grade assertion,488.112,488.112,8
+w1256159334,1,,,residential,unspecified,11677804568,11677804567,no grade assertion,49.93,49.93,1
+w1256716417,2,,,footway,'-,11682802634,11682802633,no grade assertion,12.708,12.708,4
+w1256716418,2,,,footway,'-,11682802639,11682802638,bridge,28.617,28.617,2
+w1256716419,3,,,steps,'-,11682802638,11682802637,no grade assertion,24.021,24.021,1
+w1258410196,3,,,residential,unspecified,7792650931,7792650918,no grade assertion,321.74,321.74,8
+w1258421107,2,,,steps,'-,11748400982,11698846760,no grade assertion,23.203,23.203,1
+w1258421111,3,,,service,unspecified,14189575970,11698850072,no grade assertion,8.345,8.345,1
+w1258421114,2,,,footway,'-,11698825816,11698825817,no grade assertion,9.856,9.856,1
+w1258797317,3,,,service,forward,14189581204,11748400992,no grade assertion,106.517,106.517,1
+w1258817493,1,,,residential,forward,11702031278,11702031279,no grade assertion,47.49,47.49,2
+w1258817494,1,,,residential,unspecified,7792669962,7792669963,no grade assertion,55.39,55.39,1
+w1260641521,2,,,residential,unspecified,11716991896,11716991895,no grade assertion,87.324,87.324,2
+w1260641522,1,,,service,unspecified,11716991898,11716991897,no grade assertion,72.689,72.689,1
+w1260641523,1,,,service,unspecified,11577656137,11716991899,no grade assertion,159.243,159.243,3
+w1260645875,3,,,service,unspecified,11717021016,11717021013,no grade assertion,122.406,122.406,5
+w1260645876,1,,,residential,unspecified,11717021018,11717021017,no grade assertion,98.625,98.625,2
+w1260645877,1,,,residential,unspecified,11717021022,11717021021,no grade assertion,128.825,128.825,3
+w1260645878,1,,,residential,unspecified,11717021019,11717021023,no grade assertion,101.262,101.262,4
+w1260645879,1,,,residential,unspecified,2036204664,11717021025,no grade assertion,82.739,82.739,1
+w1261933222,1,,,living_street,unspecified,11725203434,11725203433,no grade assertion,90.669,90.669,2
+w1262283934,1,,,residential,unspecified,2036204617,11728218408,no grade assertion,74.461,74.461,2
+w1262283936,1,,,residential,unspecified,7792650943,6363607305,no grade assertion,68.724,68.724,1
+w1262285052,1,,,service,unspecified,2036204636,11728239497,no grade assertion,72.177,72.177,1
+w1262547625,2,,,primary_link,forward,11730616026,1908667621,no grade assertion,41.664,41.664,4
+w1262547629,1,,,footway,'-,11730616047,11730616046,no grade assertion,14.653,14.653,1
+w1262547631,1,,,footway,'-,11730616049,11730616048,bridge,34.466,34.466,3
+w1262547632,2,,,footway,'-,11730616048,11748675275,bridge,22.876,22.876,1
+w1262547636,1,,,footway,'-,11730617170,11730617169,bridge,31.332,31.332,2
+w1262547637,1,,,footway,'-,5949685521,11730616062,no grade assertion,14.119,14.119,1
+w1262547640,1,,,steps,'-,11730616062,11730617170,no grade assertion,21.494,21.494,1
+w1262555039,3,,,primary_link,forward,324291836,11730645032,no grade assertion,86.04,86.04,1
+w1262555040,1,,,footway,'-,11730645055,11730645060,bridge,30.451,30.451,4
+w1262555041,1,,,footway,'-,11730645052,11730645051,no grade assertion,14.576,14.576,3
+w1262555042,1,,,steps,'-,11730645060,11730645052,no grade assertion,19.635,19.635,3
+w1264555300,1,,,residential,unspecified,11577656133,3697652956,no grade assertion,331.144,331.144,4
+w1264555301,2,,,residential,unspecified,14189581210,11577656137,no grade assertion,212.429,212.429,3
+w1264555302,1,,,residential,unspecified,11748400971,7792670030,no grade assertion,44.043,44.043,2
+w1264555307,1,,,footway,'-,11698846755,11748400982,no grade assertion,13.531,13.531,1
+w1264557215,1,,,residential,unspecified,11748408813,11748408812,no grade assertion,54.956,54.956,1
+w1264557216,1,,,residential,unspecified,11748408817,11748408814,no grade assertion,49.266,49.266,1
+w1264557217,1,,,residential,unspecified,11748408822,11748408817,no grade assertion,49.66,49.66,1
+w1264557592,2,,,residential,unspecified,683345458,11788010486,no grade assertion,59.147,59.147,2
+w1264559894,1,,,steps,'-,11698825817,11698825820,no grade assertion,17.909,17.909,1
+w1264559896,1,,,service,unspecified,11748422999,11748422998,no grade assertion,28.9,28.9,1
+w1264571867,1,,,footway,'-,11748531949,11748531948,no grade assertion,11.561,11.561,2
+w1264574386,1,,,footway,'-,11682802637,11682802635,no grade assertion,12.587,12.587,1
+w1264574387,1,,,residential,unspecified,11748541726,11748541723,no grade assertion,98.284,98.284,2
+w1264574388,1,,,service,unspecified,11748541732,11748541727,no grade assertion,109.306,109.306,3
+w1264574389,1,,,unclassified,unspecified,11748541747,11748541730,no grade assertion,402.948,402.948,5
+w1264574390,2,,,service,unspecified,11748541757,11748541748,no grade assertion,387.024,387.024,7
+w1264574394,1,,,primary_link,unspecified,11748541759,11748541758,no grade assertion,13.217,13.217,2
+w1264576986,1,,,footway,'-,324291865,11748556146,no grade assertion,7.969,7.969,1
+w1264576990,1,,,steps,'-,11748556146,11748556143,no grade assertion,17.325,17.325,1
+w1264577874,1,,,service,forward,11748583477,11748583470,no grade assertion,54.964,54.964,1
+w1264577875,2,,,service,unspecified,13634314569,9490381537,no grade assertion,69.938,69.938,3
+w1264579468,1,,,residential,unspecified,2036204896,11748601491,no grade assertion,126.817,126.817,2
+w1264579469,1,,,residential,unspecified,11748601493,2036204765,no grade assertion,29.275,29.275,1
+w1264579470,1,,,residential,unspecified,11748601495,11748601494,no grade assertion,43.332,43.332,1
+w1264579471,1,,,residential,unspecified,11748601497,2036204778,no grade assertion,61.65,61.65,1
+w1264579479,1,,,residential,unspecified,11748601501,11748601499,no grade assertion,81.872,81.872,3
+w1264579480,2,,,residential,unspecified,11748601507,11748601503,no grade assertion,28.597,28.597,1
+w1264579481,1,,,residential,unspecified,11748601511,11748601508,no grade assertion,58.498,58.498,1
+w1264579482,1,,,residential,unspecified,11748601529,11748601532,no grade assertion,183.309,183.309,3
+w1264579483,1,,,residential,unspecified,11748601530,11748601531,no grade assertion,41.326,41.326,2
+w1264579484,1,,,residential,unspecified,11748601531,2036204789,no grade assertion,35.003,35.003,2
+w1264580639,1,,,residential,unspecified,2036204737,2036204768,no grade assertion,117.665,117.665,3
+w1264580642,1,,,residential,unspecified,11748609828,11748609825,no grade assertion,37.469,37.469,1
+w1264580643,1,,,residential,unspecified,11748609830,11748609829,no grade assertion,39.38,39.38,1
+w1264580647,1,,,residential,unspecified,6363547231,11748609851,no grade assertion,78.876,78.876,1
+w1264580648,1,,,residential,unspecified,11748609851,6363547220,no grade assertion,310.802,310.802,6
+w1264584566,1,,,service,forward,11748637676,11748637675,no grade assertion,12.502,12.502,2
+w1264584567,1,,,service,forward,11748637675,5402142139,no grade assertion,41.455,41.455,1
+w1264584568,1,,,service,forward,11251632342,11748637676,no grade assertion,34.525,34.525,2
+w1264586575,1,,,service,unspecified,11748639581,11575653795,no grade assertion,40.215,40.215,1
+w1264586576,1,,,service,forward,324291843,324291839,no grade assertion,136.871,136.871,3
+w1264586577,1,,,service,forward,11748639588,11748639587,no grade assertion,12.588,12.588,2
+w1264586580,1,,,footway,'-,11748639605,11748639604,no grade assertion,12.937,12.937,2
+w1264586581,1,,,footway,'-,11748639601,11748639600,bridge,30.625,30.625,3
+w1264586583,1,,,steps,'-,11748639604,11748639601,no grade assertion,21.873,21.873,3
+w1264586584,1,,,primary_link,forward,11748639613,11748639609,no grade assertion,44.769,44.769,4
+w1264590495,1,,,steps,'-,11748675275,11730616047,no grade assertion,8.077,8.077,1
+w1264590496,2,,,primary_link,forward,11748675280,1908667603,no grade assertion,67.537,67.537,2
+w1264593405,2,,,steps,'-,11677697909,11677697911,bridge,33.765,33.765,2
+w1264593408,1,,,residential,forward,11748676428,11748676426,no grade assertion,37.382,37.382,2
+w1264593409,1,,,residential,forward,11748676426,11748676425,no grade assertion,18.379,18.379,1
+w1264593410,1,,,residential,forward,11654787803,11748676428,no grade assertion,38.168,38.168,2
+w1264593411,1,,,service,forward,11654787807,11654787808,no grade assertion,11.276,11.276,1
+w1264593412,1,,,service,forward,11654787808,11654787814,no grade assertion,43.957,43.957,2
+w1264593414,1,,,residential,unspecified,960539798,11748676430,no grade assertion,164.748,164.748,3
+w1264593415,1,,,service,unspecified,11748676439,11748676435,no grade assertion,70.169,70.169,1
+w1264596134,1,,,residential,unspecified,1910328220,1910328194,no grade assertion,90.888,90.888,2
+w1264596135,1,,,residential,unspecified,1910328237,11748705457,no grade assertion,32.479,32.479,1
+w1264598284,2,,,service,unspecified,11748729795,14001632336,no grade assertion,106.738,106.738,3
+w1264598285,1,,,service,unspecified,11748729797,11748729795,no grade assertion,29.839,29.839,2
+w1264598286,1,,,service,unspecified,11748729801,11748729797,no grade assertion,76.321,76.321,1
+w1264598288,1,,,footway,'-,5804707318,5804707319,bridge,33.539,33.539,3
+w1264600803,1,,,service,forward,11748742203,11748742202,no grade assertion,12.516,12.516,1
+w1264600804,2,,,service,forward,11748742206,11748742203,no grade assertion,14.079,14.079,1
+w1264600805,1,,,service,forward,11748742202,11748742198,no grade assertion,19.651,19.651,1
+w1264621772,2,,,service,unspecified,11748777594,11748777584,no grade assertion,153.499,153.499,7
+w1264645219,1,,,service,unspecified,11749009338,5416913313,no grade assertion,67.781,67.781,2
+w1264663523,1,,,steps,'-,11749211443,11749211440,no grade assertion,27.513,27.513,1
+w1264663524,2,,,footway,'-,11749211440,13854762533,no grade assertion,12.9,12.9,1
+w1264666400,1,,,residential,forward,5402142142,11251632340,no grade assertion,12.941,12.941,1
+w1265330052,1,,,residential,forward,11754154484,11754154483,no grade assertion,20.642,20.642,1
+w1265330053,1,,,residential,forward,11754154485,11754154486,no grade assertion,17.67,17.67,1
+w1265330054,1,,,residential,forward,11754154486,11754154484,no grade assertion,18.351,18.351,1
+w1265330055,1,,,residential,forward,876677091,11754154485,no grade assertion,20.907,20.907,1
+w1269165085,1,,,residential,unspecified,11788010486,11788010485,below,12.37,12.37,2
+w1293478868,1,,,residential,unspecified,6363642760,6914312899,no grade assertion,380.298,380.298,6
+w1320416421,1,,,residential,unspecified,2036204621,12218978623,no grade assertion,67.042,67.042,1
+w1320417488,1,,,residential,unspecified,12218953971,6363607369,no grade assertion,68.633,68.633,2
+w1320772113,1,,,residential,forward,11677799694,11748729801,no grade assertion,21.843,21.843,1
+w1320772114,1,,,residential,forward,11677799693,11677799694,no grade assertion,25.928,25.928,1
+w1359090846,1,,,residential,unspecified,2036204692,12579276566,no grade assertion,74.301,74.301,2
+w1359090847,1,,,residential,unspecified,11590365185,12579276567,no grade assertion,46.07,46.07,1
+w1359090848,1,,,residential,unspecified,12579276573,12579276571,no grade assertion,40.549,40.549,1
+w1359090849,1,,,residential,unspecified,11590365206,12579276572,no grade assertion,67.921,67.921,4
+w1359090850,1,,,residential,unspecified,2036204732,12579276574,no grade assertion,46.727,46.727,1
+w1362892431,1,,,residential,unspecified,12618584676,12618584675,no grade assertion,47.526,47.526,1
+w1362892432,1,,,residential,unspecified,12618584678,12618584677,no grade assertion,35.629,35.629,1
+w1362892433,1,,,residential,unspecified,6852205926,12618584679,no grade assertion,50.292,50.292,3
+w1362892434,1,,,residential,unspecified,12618584681,12618584680,no grade assertion,56.29,56.29,2
+w1362892435,1,,,residential,unspecified,12618584683,12618584682,no grade assertion,44.168,44.168,2
+w1362892436,1,,,residential,unspecified,12618584685,12618584684,no grade assertion,39.861,39.861,2
+w1362892437,1,,,residential,unspecified,12618584687,12618584686,no grade assertion,51.929,51.929,2
+w1362892438,1,,,residential,unspecified,12618584689,12618584688,no grade assertion,47.883,47.883,2
+w1363051485,1,,,service,unspecified,12620287946,12620287945,no grade assertion,71.327,71.327,2
+w1363051486,1,,,service,unspecified,12620287951,11619610070,no grade assertion,110.119,110.119,2
+w1363051487,1,,,residential,unspecified,12620287961,12620287960,no grade assertion,53.259,53.259,1
+w1363051488,1,,,residential,unspecified,12620287966,12620287962,no grade assertion,52.146,52.146,3
+w1417158394,1,,,residential,unspecified,13022390586,13022390583,no grade assertion,69.041,69.041,1
+w1417158395,1,,,residential,unspecified,13022390591,13022390588,no grade assertion,62.214,62.214,2
+w1417158396,1,,,path,'-,13022390600,7792669908,no grade assertion,120.415,120.415,2
+w1417158398,1,,,residential,unspecified,3697653130,13022423803,no grade assertion,99.281,99.281,2
+w1417158399,1,,,residential,unspecified,7792651054,7792651055,no grade assertion,40.023,40.023,1
+w1417159322,1,,,residential,unspecified,7792669756,13022440701,no grade assertion,112.391,112.391,1
+w1421682967,1,,,residential,unspecified,876677105,876677109,no grade assertion,133.167,133.167,2
+w1423426956,1,,,residential,unspecified,7792669650,7792669651,no grade assertion,121.663,121.663,3
+w1468636306,1,,,primary_link,forward,13469779505,13469779508,no grade assertion,39.675,39.675,2
+w1482162195,1,,,path,'-,5881891734,7792669862,no grade assertion,99.465,99.465,2
+w1482162196,1,,,path,'-,7792669757,7792669759,no grade assertion,204.287,204.287,3
+w1487261903,1,,,primary_link,forward,13634314597,13634314569,no grade assertion,33.986,33.986,1
+w1487261908,1,,,primary_link,forward,3342283807,13634314597,bridge,294.19,294.19,4
+w1493380948,1,,,service,unspecified,11748541756,13684396733,no grade assertion,122.183,122.183,2
+w1493402751,2,,,service,unspecified,6577701128,6363611554,no grade assertion,95.576,95.576,3
+w1493479411,1,,,service,unspecified,13685264202,13685264209,no grade assertion,95.897,95.897,2
+w1493479412,1,,,service,unspecified,13685264201,13685264202,no grade assertion,28.913,28.913,1
+w1493479413,1,,,service,unspecified,13685264206,13685264205,no grade assertion,20.747,20.747,1
+w1493479414,1,,,service,unspecified,13685264208,13685264207,no grade assertion,44.4,44.4,4
+w1493479415,1,,,service,unspecified,13685264210,13685264201,no grade assertion,19.212,19.212,3
+w1504672439,1,,,service,forward,13768341390,13768390213,no grade assertion,9.881,9.881,1
+w1504672440,1,,,service,forward,13768341389,13768341390,no grade assertion,21.126,21.126,2
+w1504672441,1,,,service,forward,13768390213,9496964871,no grade assertion,65.749,65.749,2
+w1504672442,1,,,service,forward,13768341391,13768341389,no grade assertion,20.53,20.53,1
+w1504672446,1,,,footway,'-,13768390212,11677697909,no grade assertion,5.491,5.491,1
+w1537954053,1,,,residential,unspecified,14008390453,14008390450,no grade assertion,86.892,86.892,2
+w1537954054,1,,,service,unspecified,14008390468,14008390460,no grade assertion,94.409,94.409,2
+w1538963990,1,,,residential,unspecified,14013846277,6582549974,no grade assertion,142.501,142.501,3
+w1538963992,1,,,residential,unspecified,14013846295,14013846278,no grade assertion,78.988,78.988,2
+w1538963993,1,,,residential,unspecified,14013846292,14013846279,no grade assertion,117.461,117.461,2
+w1538963994,1,,,residential,unspecified,14013846291,14013846280,no grade assertion,106.807,106.807,2
+w1538963995,1,,,residential,unspecified,14013846282,14013846281,no grade assertion,103.912,103.912,2
+w1538963996,1,,,residential,unspecified,14013846284,14013846283,no grade assertion,100.454,100.454,2
+w1538963997,1,,,residential,unspecified,14013846298,14013846285,no grade assertion,387.736,387.736,9
+w1559938887,1,,,primary_link,forward,14189575970,14189581217,no grade assertion,77.783,77.783,4
+w180052879,5,,,residential,unspecified,1904837101,1904837088,no grade assertion,225.771,225.771,6
+w180425248,3,,,residential,unspecified,6813093114,960539715,no grade assertion,102.028,102.028,3
+w180425250,2,,,residential,unspecified,1908675283,638597590,no grade assertion,502.184,502.184,7
+w180425420,1,,,residential,unspecified,1908676285,1908676287,no grade assertion,28.137,28.137,1
+w180425423,2,,,residential,unspecified,1908676281,1908676290,no grade assertion,89.322,89.322,4
+w180425425,3,,,residential,unspecified,1908676286,1908676271,no grade assertion,181.724,181.724,4
+w180599875,3,,,residential,unspecified,6077553816,6077553811,no grade assertion,152.642,152.642,3
+w180605065,2,,,residential,unspecified,1910328309,1910328320,no grade assertion,286.659,286.659,6
+w180605068,2,,,residential,unspecified,1910328624,1910328536,no grade assertion,372.62,372.62,6
+w180605091,3,,,residential,unspecified,1910328278,1910328258,no grade assertion,86.478,86.478,1
+w180605095,3,,,residential,unspecified,1910328234,1910328258,no grade assertion,109.496,109.496,4
+w180605113,3,,,residential,unspecified,876744189,1910328190,no grade assertion,60.453,60.453,2
+w180605115,2,,,residential,unspecified,1910328194,1910328239,no grade assertion,128.258,128.258,2
+w180605116,2,,,residential,unspecified,1910328189,1910328190,no grade assertion,333.378,333.378,6
+w193101494,1,,,residential,unspecified,2036204695,2036204709,no grade assertion,244.204,244.204,4
+w193101495,3,,,residential,unspecified,11748601491,2036204809,no grade assertion,95.559,95.559,3
+w193101499,2,,,residential,unspecified,2036204802,2036204726,no grade assertion,539.925,539.925,8
+w193101500,3,,,residential,unspecified,2036204610,2036204629,no grade assertion,292.748,292.748,5
+w193101501,3,,,residential,unspecified,2036204767,2036204747,no grade assertion,189.299,189.299,3
+w193101504,3,,,residential,unspecified,2036204797,2036204740,no grade assertion,374.559,374.559,7
+w193101505,1,,,residential,unspecified,2036204779,2036204781,no grade assertion,68.636,68.636,1
+w193101507,1,,,residential,unspecified,2036204822,2036204845,no grade assertion,77.325,77.325,2
+w193101508,1,,,residential,unspecified,2036204742,2036204722,no grade assertion,68.916,68.916,1
+w193101509,1,,,residential,unspecified,2036204758,2036204764,no grade assertion,47.137,47.137,1
+w193101510,1,,,residential,unspecified,2036204793,2036204800,no grade assertion,53.119,53.119,2
+w193101511,1,,,residential,unspecified,2036204911,2036204849,no grade assertion,179.919,179.919,2
+w193101513,1,,,residential,unspecified,2036205108,2036205104,no grade assertion,78.726,78.726,2
+w193101514,1,,,residential,unspecified,2036204672,2036204671,no grade assertion,51.405,51.405,1
+w193101517,2,,,residential,unspecified,2036204888,2036204846,no grade assertion,261.332,261.332,3
+w193101520,1,,,residential,unspecified,2036204656,2036204649,no grade assertion,97.942,97.942,3
+w193101521,2,,,residential,unspecified,2036204770,2036204788,no grade assertion,159.744,159.744,3
+w193101522,1,,,residential,unspecified,2036204684,2036204662,no grade assertion,217.072,217.072,4
+w193101523,2,,,residential,unspecified,2036204738,2036204710,no grade assertion,70.905,70.905,1
+w193101524,1,,,residential,unspecified,2036204687,2036204669,no grade assertion,141.675,141.675,3
+w193101526,2,,,residential,unspecified,2036205106,2036205098,no grade assertion,32.109,32.109,1
+w193101528,3,,,residential,unspecified,2036204673,2036204676,no grade assertion,97.825,97.825,2
+w193101529,4,,,residential,unspecified,2036204704,2036204710,no grade assertion,147.263,147.263,6
+w193101532,3,,,residential,unspecified,2036204862,2036204846,no grade assertion,77.582,77.582,3
+w193101536,2,,,residential,unspecified,11590365196,2036204696,no grade assertion,246.601,246.601,5
+w193101537,2,,,residential,unspecified,2036204778,2036204804,no grade assertion,95.004,95.004,2
+w193101538,2,,,residential,unspecified,2036204647,2036204676,no grade assertion,372.76,372.76,7
+w193101541,3,,,residential,unspecified,2036204789,11698520722,no grade assertion,84.939,84.939,3
+w193101542,1,,,residential,unspecified,2036204831,2036204765,no grade assertion,253.26,253.26,6
+w193101543,3,,,residential,unspecified,2036204788,2036204770,no grade assertion,160.039,160.039,3
+w193101545,2,,,residential,unspecified,2036205098,2036205089,no grade assertion,131.075,131.075,2
+w193101546,4,,,residential,unspecified,2036204735,2036204738,no grade assertion,146.487,146.487,5
+w193101548,5,,,residential,unspecified,2036204618,2036204642,no grade assertion,315.172,315.172,8
+w193101550,3,,,residential,unspecified,11748601532,11748601531,no grade assertion,107.641,107.641,3
+w193101551,2,,,residential,unspecified,2036204768,2036204774,no grade assertion,91.126,91.126,1
+w193101554,2,,,residential,unspecified,2036204740,2036204726,no grade assertion,104.535,104.535,2
+w353680299,1,,,residential,unspecified,3594981285,3594981253,no grade assertion,719.166,719.166,10
+w353680300,15,,,unclassified,unspecified,3697652887,9155969245,no grade assertion,3870.69,3870.69,50
+w353680301,1,,,unclassified,unspecified,3594981284,3594981291,no grade assertion,486.559,486.559,6
+w353680302,1,,,residential,unspecified,3594981268,3594981282,no grade assertion,409.735,409.735,8
+w365762151,6,,,residential,unspecified,3697652931,11698850073,no grade assertion,920.093,920.093,20
+w365762157,4,,,residential,unspecified,683344070,2036205090,no grade assertion,446.371,446.371,9
+w365762179,5,,,residential,unspecified,3697652887,5402142142,no grade assertion,806.97,806.97,8
+w365762215,1,,,residential,unspecified,3697653183,3697653014,no grade assertion,298.927,298.927,4
+w365762217,3,,,residential,unspecified,11577656137,11577656133,no grade assertion,122.827,122.827,3
+w365762220,2,,,residential,unspecified,3697653141,3697653014,no grade assertion,156.481,156.481,2
+w366208541,1,,,residential,unspecified,876744151,3701929992,no grade assertion,142.393,142.393,3
+w366208543,2,,,residential,unspecified,1908676289,3701929994,no grade assertion,69.953,69.953,3
+w366208544,1,,,residential,unspecified,3701930004,3701930001,no grade assertion,84.927,84.927,2
+w366208556,2,,,residential,unspecified,324292232,3701928621,no grade assertion,381.9,381.9,6
+w366208557,4,,,residential,unspecified,3701929989,5949685525,no grade assertion,29.004,29.004,1
+w366213784,9,,,unclassified,unspecified,3701976585,3701976640,no grade assertion,2444.017,2444.017,29
+w531274746,7,,,,'-,5157341667,8044707695,no grade assertion,2252.669,2252.669,24
+w54174025,5,,,residential,unspecified,683345409,3697653251,no grade assertion,156.997,156.997,4
+w54174045,3,,,residential,unspecified,683346665,683346785,no grade assertion,461.402,461.402,10
+w54174248,3,,,residential,unspecified,683347261,683345409,no grade assertion,196.233,196.233,2
+w54174570,4,,,residential,unspecified,3697653251,6363454672,no grade assertion,436.173,436.173,9
+w54174692,3,,,residential,unspecified,2036205089,2036205104,no grade assertion,45.457,45.457,1
+w554031075,5,,,residential,unspecified,1904837093,638597876,no grade assertion,349.215,349.215,9
+w554031083,2,,,residential,unspecified,5427625836,1904837094,no grade assertion,241.307,241.307,8
+w563133591,2,,,footway,'-,1904837101,5427625837,no grade assertion,58.164,58.164,3
+w563133592,3,,,residential,unspecified,5427625838,6519032425,no grade assertion,42.256,42.256,1
+w613052336,2,,,residential,unspecified,965009623,5801697278,no grade assertion,153.847,153.847,3
+w613052345,3,,,residential,unspecified,1910233806,5801697323,no grade assertion,199.426,199.426,3
+w613492875,3,,,service,unspecified,1908667556,5804707313,no grade assertion,145.4,145.4,3
+w613492876,1,,,service,unspecified,5804707313,5804707316,no grade assertion,71.746,71.746,2
+w613492877,3,,,steps,'-,5804707317,5804707318,no grade assertion,23.086,23.086,3
+w613492880,3,,,service,unspecified,324292230,5804707336,no grade assertion,189.876,189.876,2
+w613492881,1,,,steps,'-,5804707340,5804707345,no grade assertion,25.918,25.918,2
+w613492885,3,,,track,unspecified,638597876,5804707365,no grade assertion,299.383,299.383,5
+w620696410,2,,,residential,unspecified,876677064,876677101,no grade assertion,335.931,335.931,9
+w620698868,1,,,service,unspecified,5804707313,5804707312,no grade assertion,111.728,111.728,1
+w622412902,6,,,residential,unspecified,11677799694,5804707354,no grade assertion,258.707,258.707,8
+w622412904,2,,,residential,unspecified,5804707354,5804707355,no grade assertion,67.095,67.095,2
+w622412914,2,,,residential,unspecified,960539715,960539957,no grade assertion,87.847,87.847,2
+w622412916,1,,,residential,unspecified,960539957,960539695,no grade assertion,94.689,94.689,2
+w622412917,3,,,residential,unspecified,960539833,960539728,no grade assertion,212.061,212.061,5
+w622412919,1,,,residential,unspecified,960539695,960539867,no grade assertion,20.648,20.648,2
+w622412920,3,,,residential,unspecified,960539867,960539788,no grade assertion,45.115,45.115,2
+w622412922,3,,,residential,unspecified,960539788,6818094142,no grade assertion,267.086,267.086,5
+w622412923,2,,,residential,unspecified,960539859,960539833,no grade assertion,233.013,233.013,3
+w622412925,3,,,residential,unspecified,6813093164,6813093154,no grade assertion,218.942,218.942,4
+w622412926,2,,,residential,unspecified,960539700,960539859,no grade assertion,149.829,149.829,2
+w622412928,4,,,residential,unspecified,960539954,960539606,no grade assertion,442.016,442.016,9
+w622412935,2,,,residential,unspecified,960539864,8044724535,no grade assertion,152.156,152.156,4
+w622412937,2,,,residential,unspecified,960539687,960539971,no grade assertion,168.175,168.175,4
+w622412938,1,,,residential,unspecified,960539971,960539623,no grade assertion,110.898,110.898,3
+w622412940,1,,,residential,unspecified,960539971,960539711,no grade assertion,55.848,55.848,2
+w622412943,1,,,residential,unspecified,960539711,960539743,no grade assertion,123.6,123.6,2
+w622412946,1,,,residential,unspecified,1910328190,1910328189,no grade assertion,93.053,93.053,2
+w622412947,3,,,residential,unspecified,1910328189,1910328188,no grade assertion,54.16,54.16,2
+w622412950,3,,,residential,unspecified,1910328258,1910328195,no grade assertion,1284.886,1284.886,15
+w622741937,2,,,residential,unspecified,11698520722,2036204875,no grade assertion,132.227,132.227,2
+w622741940,2,,,residential,unspecified,2036204789,2036204805,no grade assertion,135.598,135.598,2
+w622742042,3,,,residential,unspecified,5881891461,5881891464,no grade assertion,176.18,176.18,4
+w622742045,1,,,residential,unspecified,5881891464,5881891465,no grade assertion,78.422,78.422,2
+w622742047,1,,,residential,unspecified,5881891466,5881891467,no grade assertion,77.966,77.966,2
+w622742049,1,,,residential,unspecified,5881891468,5881891469,no grade assertion,76.661,76.661,2
+w622742051,1,,,residential,unspecified,5881891470,5881891471,no grade assertion,77.07,77.07,2
+w622742053,1,,,residential,unspecified,2036204831,2036204907,no grade assertion,203.861,203.861,3
+w622742055,1,,,residential,unspecified,2036204822,2036204831,no grade assertion,15.4,15.4,1
+w622742058,2,,,residential,unspecified,2036204747,2036204822,no grade assertion,314.109,314.109,10
+w622742063,1,,,residential,unspecified,2036204804,2036204791,no grade assertion,111.848,111.848,2
+w622742066,2,,,residential,unspecified,2036204846,2036204804,no grade assertion,113.116,113.116,3
+w622742079,6,,,primary_link,forward,5881891475,2036204907,no grade assertion,22.025,22.025,2
+w622742091,1,,,residential,unspecified,5881891464,5881891466,no grade assertion,57.379,57.379,1
+w622742092,1,,,residential,unspecified,5881891466,5881891468,no grade assertion,56.612,56.612,2
+w622742094,1,,,residential,unspecified,5881891468,5881891470,no grade assertion,56.688,56.688,1
+w622742096,1,,,residential,unspecified,5881891470,5881891463,no grade assertion,69.344,69.344,2
+w622742098,9,,,tertiary,unspecified,5881891472,3701976640,no grade assertion,1756.539,1756.539,38
+w622742109,2,,,residential,unspecified,2036204684,2036204686,no grade assertion,44.153,44.153,2
+w622742112,2,,,residential,unspecified,2036204687,2036204684,no grade assertion,53.657,53.657,2
+w622742115,1,,,residential,unspecified,2036204688,2036204687,no grade assertion,50.594,50.594,1
+w622742116,1,,,residential,unspecified,2036204710,2036204688,no grade assertion,101.958,101.958,2
+w622742119,1,,,residential,unspecified,2036204710,2036204722,no grade assertion,142.143,142.143,2
+w622742121,1,,,residential,unspecified,2036204738,2036204739,no grade assertion,46.462,46.462,2
+w622742123,2,,,residential,unspecified,2036204739,2036204742,no grade assertion,96.591,96.591,3
+w622742126,3,,,residential,unspecified,2036204742,2036204759,no grade assertion,240.314,240.314,7
+w622742129,1,,,residential,unspecified,2036204722,2036204725,no grade assertion,51.067,51.067,2
+w622742131,2,,,residential,unspecified,2036204770,2036204739,no grade assertion,292.408,292.408,3
+w622742136,3,,,residential,unspecified,2036204642,2036204649,no grade assertion,96.269,96.269,2
+w622742139,2,,,residential,unspecified,2036204649,2036204680,no grade assertion,330.504,330.504,5
+w622742144,1,,,residential,unspecified,2036204680,2036204691,no grade assertion,30.536,30.536,1
+w622742146,5,,,residential,unspecified,2036204691,2036204688,no grade assertion,278.063,278.063,5
+w622742149,6,,,residential,unspecified,2036204691,12579276575,no grade assertion,359.944,359.944,7
+w622742151,3,,,residential,unspecified,2036204696,2036204691,no grade assertion,248.702,248.702,5
+w622742154,2,,,residential,unspecified,2036204709,2036204696,no grade assertion,193.105,193.105,4
+w622742156,2,,,residential,unspecified,2036204740,2036204709,no grade assertion,154.836,154.836,2
+w622742159,1,,,residential,unspecified,2036204726,2036204827,no grade assertion,503.572,503.572,7
+w622742162,3,,,residential,unspecified,2036204676,2036204694,no grade assertion,138.022,138.022,3
+w622742165,3,,,residential,unspecified,5881891477,5881891481,no grade assertion,439.866,439.866,7
+w622742167,2,,,residential,unspecified,5881891482,5881891693,no grade assertion,314.632,314.632,8
+w622742169,4,,,residential,unspecified,11716991895,5881891694,no grade assertion,379.199,379.199,10
+w622742173,2,,,residential,unspecified,5881891713,5881891727,no grade assertion,431.575,431.575,7
+w622742176,2,,,residential,unspecified,5881891728,5881891729,no grade assertion,246.792,246.792,4
+w622742177,2,,,residential,unspecified,5881891730,5881891734,no grade assertion,255.336,255.336,5
+w622742180,2,,,residential,unspecified,5881891713,5881891719,no grade assertion,182.35,182.35,3
+w622742189,4,,,residential,unspecified,3697653014,3697653000,no grade assertion,159.178,159.178,4
+w622742191,3,,,residential,unspecified,3697653183,683344095,no grade assertion,309.596,309.596,7
+w622742200,2,,,residential,forward,2036205094,2036205090,no grade assertion,47.461,47.461,2
+w622742203,2,,,residential,unspecified,2036205098,2036205090,no grade assertion,22.299,22.299,2
+w622742206,2,,,residential,unspecified,2036205089,2036205104,no grade assertion,243.622,243.622,7
+w622742208,3,,,residential,unspecified,2036205104,683351178,no grade assertion,623.69,623.69,12
+w622742211,3,,,residential,unspecified,683346785,3697653183,no grade assertion,188.459,188.459,5
+w622742213,2,,,residential,unspecified,3697653251,683346785,no grade assertion,203.677,203.677,4
+w623172323,3,,,service,unspecified,5885440642,5885440645,no grade assertion,77.449,77.449,3
+w630020815,2,,,residential,unspecified,5949685571,5949685570,no grade assertion,53.103,53.103,2
+w647037792,1,,,residential,unspecified,6077553800,6077551575,no grade assertion,181.177,181.177,3
+w647037793,1,,,residential,unspecified,6077553812,6077553801,no grade assertion,253.696,253.696,3
+w679584647,2,,,residential,unspecified,6363454653,6363454638,no grade assertion,186.253,186.253,4
+w679584648,2,,,residential,unspecified,6363454653,6363454645,no grade assertion,377.22,377.22,6
+w679584649,2,,,residential,unspecified,6363454656,6363454653,no grade assertion,201.606,201.606,4
+w679584650,2,,,residential,unspecified,683344114,683351122,no grade assertion,159.94,159.94,3
+w679584651,3,,,residential,unspecified,683346721,6363454659,no grade assertion,326.392,326.392,6
+w679584652,2,,,residential,unspecified,683348781,6363454675,no grade assertion,122.669,122.669,4
+w679584653,2,,,residential,unspecified,6363454688,6363454678,no grade assertion,185.369,185.369,6
+w679595827,4,,,residential,unspecified,6363547237,6363547231,no grade assertion,285.283,285.283,4
+w679597332,1,,,residential,unspecified,2036204714,6363559056,no grade assertion,88.145,88.145,3
+w679602468,1,,,residential,unspecified,6363606575,6363606572,no grade assertion,16.656,16.656,1
+w679602469,5,,,residential,unspecified,6363607291,6363606573,no grade assertion,254.907,254.907,8
+w679602471,6,,,tertiary,unspecified,6577701128,6363607291,no grade assertion,111.248,111.248,2
+w679602473,1,,,residential,unspecified,6363607298,6363607297,no grade assertion,236.045,236.045,4
+w679602475,3,,,residential,unspecified,6363611531,6363607299,no grade assertion,413.508,413.508,6
+w679602476,5,,,residential,unspecified,6363607339,7792650943,no grade assertion,381.685,381.685,11
+w679602484,4,,,tertiary,forward,6363607367,6577701133,no grade assertion,23.223,23.223,1
+w679602486,4,,,tertiary,forward,6363607366,6363607367,no grade assertion,21.204,21.204,1
+w679602488,3,,,tertiary,unspecified,3701976640,6363607367,no grade assertion,20.802,20.802,1
+w679603083,2,,,residential,unspecified,2036204765,2036204762,no grade assertion,102.828,102.828,2
+w679603084,1,,,residential,unspecified,2036204719,6363611508,no grade assertion,157.386,157.386,3
+w679603085,6,,,residential,unspecified,6363607291,6363611512,no grade assertion,135.059,135.059,4
+w679603086,5,,,tertiary,unspecified,6363607291,7792650931,no grade assertion,599.585,599.585,15
+w679603088,1,,,residential,unspecified,6363607298,6363611530,no grade assertion,163.087,163.087,3
+w679603089,1,,,residential,unspecified,6363611535,6363611532,no grade assertion,167.51,167.51,3
+w679603091,1,,,residential,unspecified,6363611537,6363611533,no grade assertion,178.514,178.514,3
+w679603092,1,,,residential,unspecified,6363611535,6363611534,no grade assertion,177.374,177.374,3
+w679603093,1,,,residential,unspecified,6363611537,6363611536,no grade assertion,201.597,201.597,4
+w679921470,2,,,residential,unspecified,6366277043,6366277029,no grade assertion,188.555,188.555,4
+w679921472,1,,,residential,unspecified,6366277051,6366277044,no grade assertion,77.548,77.548,2
+w679921473,2,,,residential,unspecified,876744177,11581239713,no grade assertion,288.501,288.501,5
+w679921474,2,,,residential,unspecified,1910328257,6366277072,no grade assertion,254.979,254.979,4
+w692009170,1,,,service,unspecified,6495629661,6495629669,no grade assertion,171.549,171.549,2
+w694821697,2,,,residential,unspecified,6525525227,6525525245,no grade assertion,375.026,375.026,5
+w694821699,2,,,residential,unspecified,965009677,6525525257,no grade assertion,223.215,223.215,3
+w694821701,2,,,residential,unspecified,6525525262,7787623993,no grade assertion,244.999,244.999,3
+w694821702,3,,,residential,unspecified,965008840,7787624014,no grade assertion,251.305,251.305,5
+w700433202,4,,,tertiary,forward,6577701128,6577701143,no grade assertion,19.65,19.65,2
+w700433203,3,,,tertiary,forward,6577701146,6577701128,no grade assertion,22.763,22.763,2
+w700433204,2,,,residential,forward,6577701136,6577701134,no grade assertion,14.043,14.043,1
+w700433205,2,,,residential,forward,6577701134,6577701147,no grade assertion,18.432,18.432,1
+w700433206,2,,,tertiary,forward,6577701148,6577701148,no grade assertion,87.524,87.524,7
+w700932916,1,,,residential,unspecified,6582538696,6582538695,no grade assertion,89.068,89.068,1
+w700934862,1,,,residential,unspecified,6363607286,6582561794,no grade assertion,101.902,101.902,1
+w700934863,1,,,residential,unspecified,6363606579,6582561795,no grade assertion,74.694,74.694,1
+w726970861,3,,,residential,unspecified,960539807,6813093114,no grade assertion,108.024,108.024,2
+w726970862,2,,,residential,unspecified,6813093116,960539807,no grade assertion,147.607,147.607,3
+w726970863,1,,,residential,unspecified,6813093129,6813093127,no grade assertion,39.958,39.958,2
+w726970864,1,,,residential,unspecified,6813093136,6813093130,no grade assertion,21.599,21.599,1
+w726970865,1,,,residential,unspecified,6813093134,6813093131,no grade assertion,51.667,51.667,3
+w726970866,1,,,residential,unspecified,6813093144,6813093137,no grade assertion,202.966,202.966,7
+w726970867,1,,,residential,unspecified,6813093146,6813093145,no grade assertion,174.037,174.037,4
+w726970868,1,,,residential,unspecified,6813093153,6813093147,no grade assertion,130.645,130.645,2
+w726971111,1,,,residential,unspecified,6813068561,6813068560,no grade assertion,90.737,90.737,2
+w726971112,1,,,residential,unspecified,6813068565,6813068562,no grade assertion,110.298,110.298,2
+w727558567,1,,,residential,unspecified,6818083879,6818083878,no grade assertion,68.69,68.69,1
+w731720843,1,,,residential,unspecified,6852207901,6852207897,no grade assertion,70.829,70.829,3
+w731720844,3,,,residential,implied forward,6852207913,6852207913,no grade assertion,42.334,42.334,3
+w731720845,1,,,residential,unspecified,6852207935,6852207903,no grade assertion,146.31,146.31,2
+w731720846,1,,,residential,unspecified,6852207936,2036204687,no grade assertion,100.136,100.136,2
+w731720847,1,,,residential,unspecified,6852207938,6852207937,no grade assertion,57.317,57.317,2
+w731720848,1,,,residential,unspecified,3697652935,6852207939,no grade assertion,51.907,51.907,2
+w731720849,1,,,residential,unspecified,3697652934,6852207940,no grade assertion,109.412,109.412,2
+w731720850,3,,,residential,unspecified,6852207943,11188753619,no grade assertion,221.117,221.117,8
+w738395919,1,,,residential,unspecified,965008235,6914284881,no grade assertion,427.533,427.533,4
+w738397506,1,,,residential,unspecified,6914312898,6914229581,no grade assertion,844.671,844.671,11
+w738397507,2,,,residential,unspecified,6914312908,6914312899,no grade assertion,328.517,328.517,5
+w738397508,2,,,residential,unspecified,6914312914,6363642760,no grade assertion,271.843,271.843,5
+w738397509,2,,,residential,unspecified,6914312929,6914312915,no grade assertion,748.302,748.302,9
+w738397510,2,,,residential,unspecified,6914312940,6914312930,no grade assertion,549.766,549.766,7
+w74112907,3,,,residential,unspecified,876677061,876677062,no grade assertion,110.758,110.758,2
+w74112908,3,,,residential,unspecified,876677063,876677064,no grade assertion,89.698,89.698,3
+w74112912,5,,,residential,unspecified,11754154486,876677064,no grade assertion,143.865,143.865,2
+w74112913,3,,,residential,unspecified,876677102,876677100,no grade assertion,58.897,58.897,2
+w74112914,3,,,residential,unspecified,876677103,876677099,no grade assertion,112.003,112.003,1
+w74112915,3,,,residential,unspecified,876677098,876677104,no grade assertion,115.638,115.638,2
+w74112916,4,,,track,unspecified,876677109,876677116,no grade assertion,163.601,163.601,2
+w74112921,3,,,track,unspecified,876677126,876677154,no grade assertion,155.759,155.759,3
+w74112922,4,,,residential,unspecified,876677123,876677173,no grade assertion,392.322,392.322,6
+w74112924,6,,,residential,unspecified,638597876,876677137,no grade assertion,1074.966,1074.966,23
+w74112925,4,,,residential,unspecified,876677117,876677186,no grade assertion,562.618,562.618,8
+w74112926,5,,,track,unspecified,876677199,876677127,no grade assertion,59.842,59.842,1
+w74116705,3,,,residential,unspecified,876743986,876743987,no grade assertion,49.139,49.139,3
+w74116706,3,,,residential,unspecified,876743991,876743992,no grade assertion,59.262,59.262,2
+w74116707,3,,,residential,unspecified,876743993,876743994,no grade assertion,63.965,63.965,2
+w74116708,3,,,residential,unspecified,876743997,876743998,no grade assertion,47.444,47.444,3
+w74116709,3,,,residential,unspecified,876744006,876744008,no grade assertion,54.812,54.812,2
+w74116711,7,,,residential,unspecified,11748676428,876744027,no grade assertion,559.435,559.435,14
+w74116712,4,,,residential,unspecified,876744036,876744042,no grade assertion,292.295,292.295,7
+w74116713,4,,,residential,unspecified,876744039,876744040,no grade assertion,229.133,229.133,4
+w74116714,3,,,residential,unspecified,876744065,876744067,no grade assertion,63.022,63.022,1
+w74116716,3,,,residential,unspecified,876744091,876744094,no grade assertion,204.486,204.486,3
+w752826480,7,,,steps,'-,7034405919,7034405918,no grade assertion,21.511,21.511,1
+w752826481,3,,,footway,'-,7034405920,7034405919,no grade assertion,13.987,13.987,1
+w752826482,1,,,footway,'-,7034405922,7034405921,no grade assertion,12.278,12.278,2
+w818619860,5,,,primary_link,forward,9496963253,9978596668,no grade assertion,288.607,288.607,4
+w82535089,2,,,residential,unspecified,960539687,960539813,no grade assertion,161.61,161.61,3
+w82535090,5,,,residential,unspecified,960539788,960539700,no grade assertion,1057.641,1057.641,13
+w82535095,3,,,residential,unspecified,960539957,960539833,no grade assertion,99.929,99.929,3
+w82535096,4,,,residential,unspecified,960539700,960539954,no grade assertion,208.739,208.739,4
+w82535099,2,,,residential,unspecified,960539936,960539711,no grade assertion,48.035,48.035,1
+w82535101,2,,,residential,unspecified,324292243,11581213159,no grade assertion,454.242,454.242,8
+w82535104,2,,,residential,unspecified,960539864,960539687,no grade assertion,24.081,24.081,1
+w82535105,3,,,residential,unspecified,960539942,960539864,no grade assertion,66.523,66.523,2
+w82535107,3,,,residential,unspecified,960539647,6519032427,no grade assertion,57.365,57.365,1
+w82535108,1,,,residential,unspecified,960539954,960539657,no grade assertion,107.173,107.173,2
+w82535109,11,,,unclassified,unspecified,876744149,6491718624,no grade assertion,4271.517,4271.517,56
+w82535111,2,,,residential,unspecified,960539807,960539776,no grade assertion,202.933,202.933,3
+w82535117,3,,,residential,unspecified,960539859,6813093164,no grade assertion,56.462,56.462,1
+w82535121,1,,,residential,unspecified,876677109,960539987,no grade assertion,180.968,180.968,3
+w82535123,1,,,residential,unspecified,960539867,960539723,no grade assertion,99.541,99.541,3
+w82535124,2,,,residential,unspecified,960539869,960539971,no grade assertion,58.979,58.979,1
+w82535129,2,,,residential,unspecified,6813093164,960539673,no grade assertion,162.127,162.127,3
+w82535130,5,,,residential,unspecified,960539977,6366288560,no grade assertion,44.143,44.143,1
+w82535143,3,,,residential,unspecified,638597623,6519032426,no grade assertion,52.31,52.31,1
+w82930504,2,,,residential,unspecified,965008565,965009018,no grade assertion,301.503,301.503,5
+w82930510,5,,,unclassified,unspecified,11719453951,965009108,no grade assertion,1962.061,1962.061,29
+w82930575,3,,,residential,unspecified,965009239,965009280,no grade assertion,287.057,287.057,3
+w82930606,4,,,residential,unspecified,965008327,1910233798,no grade assertion,957.981,957.981,16
+w82930705,4,,,residential,unspecified,960539636,965008235,no grade assertion,1007.644,1007.644,13
+w832781159,1,,,unclassified,unspecified,2036204661,7774550502,no grade assertion,480.28,480.28,7
+w832781160,1,,,footway,'-,7774550503,7774550517,no grade assertion,132.958,132.958,2
+w832781161,1,,,footway,'-,7774550489,7774550525,no grade assertion,133.791,133.791,3
+w832781162,3,,,residential,unspecified,2036204676,7774550532,no grade assertion,220.172,220.172,2
+w832781163,3,,,residential,unspecified,2036204658,7774550498,no grade assertion,261.476,261.476,4
+w832781164,1,,,footway,'-,7774550539,7774550550,no grade assertion,254.536,254.536,3
+w832781165,1,,,unclassified,unspecified,7774550551,2036204647,no grade assertion,462.633,462.633,5
+w834244251,2,,,residential,unspecified,7787624003,7787624013,no grade assertion,223.453,223.453,2
+w834244252,2,,,residential,unspecified,6525525274,7787624026,no grade assertion,137.324,137.324,4
+w834244253,2,,,residential,unspecified,7787624028,965008778,no grade assertion,251.058,251.058,4
+w834244254,2,,,residential,unspecified,7787624039,7787624044,no grade assertion,102.924,102.924,2
+w834244255,3,,,residential,unspecified,965008648,7787624055,no grade assertion,310.605,310.605,5
+w834244256,2,,,path,'-,7787624059,7787624075,no grade assertion,295.881,295.881,4
+w834244764,2,,,path,'-,7787624050,7787624070,no grade assertion,323.863,323.863,4
+w834246286,2,,,residential,unspecified,965008367,7787636839,no grade assertion,221.123,221.123,5
+w834246287,2,,,residential,unspecified,7787636838,7787636846,no grade assertion,158.537,158.537,2
+w834246288,2,,,residential,unspecified,5801697322,7787636876,no grade assertion,463.006,463.006,6
+w834246289,2,,,residential,unspecified,7787636877,7787636878,no grade assertion,76.145,76.145,2
+w834246291,3,,,residential,unspecified,7787636881,7787638589,no grade assertion,305.579,305.579,4
+w834246292,2,,,residential,unspecified,7787638589,7787638612,no grade assertion,686.225,686.225,8
+w834434059,1,,,residential,unspecified,3701929994,7789279814,no grade assertion,150.603,150.603,1
+w834434061,1,,,residential,unspecified,960539695,7789279859,no grade assertion,26.447,26.447,1
+w834706971,2,,,residential,unspecified,2036204862,7791899460,no grade assertion,187.08,187.08,2
+w834706972,2,,,residential,unspecified,7791899462,7791899466,no grade assertion,208.272,208.272,3
+w834706973,2,,,residential,unspecified,7791899467,7791899469,no grade assertion,230.326,230.326,3
+w834814349,3,,,track,unspecified,2036204683,11728239495,no grade assertion,299.802,299.802,5
+w834814350,2,,,residential,unspecified,7792650862,6577701134,no grade assertion,808.723,808.723,21
+w834814351,1,,,residential,unspecified,7792650876,7792650877,no grade assertion,82.82,82.82,2
+w834814352,1,,,residential,unspecified,7792650878,7792650879,no grade assertion,108.314,108.314,2
+w834814353,1,,,residential,unspecified,7792650880,7792650881,no grade assertion,97.302,97.302,3
+w834814354,1,,,residential,unspecified,6363607339,7792650882,no grade assertion,81.909,81.909,3
+w834814355,1,,,residential,unspecified,7792650883,7792650884,no grade assertion,87.689,87.689,2
+w834814356,1,,,residential,unspecified,7792650885,7792650886,no grade assertion,115.556,115.556,2
+w834814357,1,,,residential,unspecified,7792650887,7792650888,no grade assertion,111.766,111.766,3
+w834814358,1,,,residential,unspecified,7792650889,7792650890,no grade assertion,68.866,68.866,1
+w834814359,1,,,residential,unspecified,7792650891,7792650892,no grade assertion,68.342,68.342,1
+w834814360,1,,,residential,unspecified,7792650893,7792650894,no grade assertion,43.866,43.866,2
+w834814361,1,,,residential,unspecified,7792650895,7792650896,no grade assertion,37.069,37.069,1
+w834814362,1,,,residential,unspecified,7792650897,7792650898,no grade assertion,44.125,44.125,1
+w834814363,2,,,residential,unspecified,6363611515,7792650899,no grade assertion,80.145,80.145,2
+w834814364,1,,,residential,unspecified,6363607314,7792650901,no grade assertion,88.973,88.973,2
+w834814365,1,,,residential,unspecified,7792650902,7792650903,no grade assertion,80.579,80.579,3
+w834814366,1,,,residential,unspecified,7792650900,7792650904,no grade assertion,94.081,94.081,2
+w834814367,1,,,residential,unspecified,7792650905,7792650906,no grade assertion,102.174,102.174,3
+w834814368,1,,,residential,unspecified,7792650907,7792650908,no grade assertion,86.383,86.383,3
+w834814369,2,,,residential,unspecified,7792650909,7792650912,no grade assertion,198.052,198.052,4
+w834814370,1,,,residential,unspecified,7792650913,7792650917,no grade assertion,251.878,251.878,5
+w834814372,1,,,residential,unspecified,7792650925,7792650926,no grade assertion,131.025,131.025,2
+w834814373,1,,,residential,unspecified,7792650927,6363611518,no grade assertion,119.71,119.71,2
+w834814374,1,,,residential,unspecified,7792650928,7792650929,no grade assertion,101.668,101.668,1
+w834814376,1,,,residential,unspecified,7792650936,7792650938,no grade assertion,306.432,306.432,6
+w834814377,1,,,residential,unspecified,7792650939,7792650941,no grade assertion,271.655,271.655,5
+w834814378,1,,,residential,unspecified,7792650942,7792650944,no grade assertion,248.018,248.018,4
+w834814396,2,,,unclassified,unspecified,6914312929,7792651031,no grade assertion,1763.232,1763.232,22
+w834816003,2,,,residential,unspecified,7792651044,7792651048,no grade assertion,205.995,205.995,4
+w834816004,1,,,residential,unspecified,7792651048,3697653183,no grade assertion,52.949,52.949,1
+w834816005,2,,,residential,unspecified,7792651046,13022423807,no grade assertion,147.716,147.716,6
+w834816006,2,,,residential,unspecified,7792651054,7792651056,no grade assertion,45.482,45.482,2
+w834816007,1,,,residential,unspecified,683345526,683346748,no grade assertion,296.377,296.377,4
+w834816008,2,,,residential,unspecified,7792651071,7792651072,no grade assertion,45.251,45.251,2
+w834816009,1,,,residential,unspecified,7792651081,7792669591,no grade assertion,236.714,236.714,4
+w834816010,1,,,residential,unspecified,7792669592,7792669595,no grade assertion,116.646,116.646,3
+w834816011,2,,,residential,unspecified,683348841,7792669597,no grade assertion,97.23,97.23,2
+w834816012,1,,,residential,unspecified,5881891479,7792669607,no grade assertion,148.443,148.443,2
+w834816013,1,,,residential,unspecified,7792669608,7792669611,no grade assertion,163.219,163.219,2
+w834816014,1,,,residential,unspecified,7792669614,7792669616,no grade assertion,134.718,134.718,3
+w834816015,1,,,residential,unspecified,7792669618,5881891479,no grade assertion,96.524,96.524,2
+w834816016,1,,,residential,unspecified,7792669629,683351156,no grade assertion,180.11,180.11,2
+w834816017,1,,,residential,unspecified,5881891694,7792669636,no grade assertion,235.812,235.812,2
+w834816018,1,,,residential,unspecified,5881891691,7792669641,no grade assertion,205.286,205.286,2
+w834816019,2,,,residential,unspecified,7792669642,7792669644,no grade assertion,153.703,153.703,5
+w834816020,2,,,residential,unspecified,7792669643,7792669649,no grade assertion,90.618,90.618,1
+w834816021,3,,,residential,unspecified,13082863570,7792669664,no grade assertion,229.457,229.457,5
+w834816022,2,,,residential,unspecified,2036205099,7792669709,no grade assertion,1107.047,1107.047,17
+w834816023,1,,,residential,unspecified,7792669701,7792669724,no grade assertion,547.2,547.2,9
+w834816024,1,,,residential,unspecified,6363454645,7792669733,no grade assertion,195.493,195.493,3
+w834816025,1,,,residential,unspecified,6363454645,7792669753,no grade assertion,353.44,353.44,4
+w834816026,3,,,residential,unspecified,5881891702,7792669757,no grade assertion,268.806,268.806,5
+w834816027,1,,,residential,unspecified,5881891729,7792669766,no grade assertion,227.72,227.72,3
+w834816028,2,,,residential,unspecified,3697653005,7792669772,no grade assertion,234.035,234.035,4
+w834816030,1,,,residential,unspecified,5881891707,5881891720,no grade assertion,128.557,128.557,3
+w834816031,1,,,residential,unspecified,5881891719,7792669789,no grade assertion,397.519,397.519,8
+w834816032,1,,,residential,unspecified,5881891719,7792669802,no grade assertion,355.69,355.69,5
+w834816033,1,,,residential,unspecified,7792669803,7792669798,no grade assertion,145.259,145.259,2
+w834816034,1,,,residential,unspecified,7792669788,7792669813,no grade assertion,94.853,94.853,1
+w834816035,1,,,residential,unspecified,7792669814,2036204802,no grade assertion,684.259,684.259,8
+w834816036,1,,,residential,unspecified,7792669846,7792669852,no grade assertion,202.802,202.802,5
+w834816037,2,,,residential,unspecified,7792669862,7792669871,no grade assertion,258.276,258.276,5
+w834816038,1,,,residential,unspecified,7792669863,5881891734,no grade assertion,195.808,195.808,3
+w834816039,1,,,residential,unspecified,7792669886,7792669893,no grade assertion,92.489,92.489,2
+w834816040,2,,,residential,unspecified,7792669894,7792669902,no grade assertion,316.93,316.93,9
+w834816041,3,,,residential,unspecified,7792669903,13592368620,no grade assertion,113.174,113.174,2
+w834816042,1,,,residential,unspecified,7792669905,7792669908,no grade assertion,92.27,92.27,4
+w834816043,1,,,residential,unspecified,7792669909,7792669910,no grade assertion,61.341,61.341,3
+w834816044,2,,,residential,unspecified,7792669906,7792669912,no grade assertion,81.785,81.785,1
+w834816045,1,,,residential,unspecified,3697653147,7792669917,no grade assertion,137.97,137.97,3
+w834816046,2,,,residential,unspecified,2036205089,13592368623,no grade assertion,100.96,100.96,2
+w834816047,1,,,residential,unspecified,7792669919,7792669668,no grade assertion,394.752,394.752,6
+w834816048,1,,,residential,unspecified,683351106,7792669943,no grade assertion,192.705,192.705,2
+w834816049,1,,,residential,unspecified,7792669932,7792669951,no grade assertion,225.138,225.138,3
+w834816050,2,,,residential,unspecified,7792669952,7792669962,no grade assertion,231.387,231.387,3
+w834816051,1,,,residential,unspecified,2036205086,7792669964,no grade assertion,46.532,46.532,1
+w834816053,1,,,residential,unspecified,7792669970,7792669973,no grade assertion,206.425,206.425,6
+w834816054,1,,,residential,unspecified,7792669972,7792669980,no grade assertion,97.509,97.509,2
+w834816058,2,,,residential,unspecified,14189581211,7792670008,no grade assertion,225.764,225.764,3
+w834816059,2,,,residential,unspecified,7792669971,7792670022,no grade assertion,292.981,292.981,6
+w834816060,1,,,residential,unspecified,7792669971,7792670027,no grade assertion,65.073,65.073,1
+w834816061,2,,,residential,unspecified,7792670028,11748400971,no grade assertion,77.316,77.316,1
+w834820697,1,,,residential,unspecified,7792710485,2036204744,no grade assertion,99.557,99.557,2
+w834820698,1,,,residential,unspecified,2036204746,2036204752,no grade assertion,63.017,63.017,3
+w834820699,1,,,residential,unspecified,2036204743,7792710506,no grade assertion,581.264,581.264,9
+w834820700,1,,,residential,unspecified,7792710507,7792710512,no grade assertion,182.759,182.759,3
+w842025607,1,,,residential,unspecified,7855553971,7855553967,no grade assertion,28.546,28.546,1
+w842025608,1,,,residential,unspecified,7855553980,7855553977,no grade assertion,28.36,28.36,2
+w842025609,1,,,residential,unspecified,7855553983,7855561643,no grade assertion,16.13,16.13,1
+w842025610,1,,,residential,unspecified,7855561592,5881891700,no grade assertion,69.077,69.077,3
+w842025611,1,,,residential,unspecified,7855561628,7855561617,no grade assertion,33.043,33.043,1
+w842025612,1,,,residential,unspecified,7855561628,7855561624,no grade assertion,90.36,90.36,4
+w842025613,1,,,residential,unspecified,7855561644,7855561643,no grade assertion,29.881,29.881,1
+w842025614,1,,,residential,unspecified,5881891699,7855561648,no grade assertion,35.315,35.315,1
+w842451743,1,,,residential,unspecified,5881891709,5881891713,no grade assertion,98.094,98.094,2
+w863581492,3,,,residential,unspecified,3701976597,11581239708,no grade assertion,672.414,672.414,8
+w863581493,3,,,residential,unspecified,8044724497,3701976613,no grade assertion,547.841,547.841,9
+w863581494,1,,,residential,unspecified,1910328188,8044724497,bridge,27.368,27.368,1
+w863581495,2,,,residential,unspecified,8044724498,12620287953,no grade assertion,277.252,277.252,4
+w863581496,1,,,residential,forward,8044724500,8044724504,no grade assertion,26.8,26.8,2
+w863581497,1,,,residential,forward,8044724504,8044724503,no grade assertion,27.995,27.995,2
+w863581502,1,,,residential,unspecified,8044724515,8044724516,no grade assertion,127.974,127.974,3
+w863581503,1,,,residential,unspecified,8044724517,8044724519,no grade assertion,68.23,68.23,1
+w863581510,1,,,residential,unspecified,8044724531,3701929980,no grade assertion,314.201,314.201,3
+w863581511,1,,,residential,unspecified,5949685525,8044724531,bridge,8.519,8.519,1
+w863581512,1,,,residential,unspecified,8044724532,960539715,no grade assertion,35.049,35.049,1
+w863581513,1,,,residential,unspecified,6366288560,8044724532,bridge,14.746,14.746,1
+w863581516,1,,,residential,unspecified,8044724535,3701929996,bridge,20.665,20.665,1
+w863581517,1,,,residential,unspecified,3701929996,876744195,no grade assertion,35.2,35.2,1
+w863581518,1,,,residential,unspecified,8044724536,8044724537,no grade assertion,139.629,139.629,3
+w863581519,1,,,residential,unspecified,8044724538,960539778,no grade assertion,75.675,75.675,2
+w863582324,2,,,,'-,8044707693,8044707692,below,13.032,13.032,1
+w863582325,2,,,,'-,8044707694,8044707693,no grade assertion,541.435,541.435,6
+w863582326,2,,,,'-,8044707695,8044707694,below,11.574,11.574,1
+w863582330,4,,,unclassified,forward,13854762531,8044707700,no grade assertion,229.645,229.645,5
+w863588969,1,,,unclassified,unspecified,8044833766,3701976586,bridge,13.017,13.017,2
+w863589709,3,,,residential,unspecified,3701976629,12238934896,no grade assertion,157.062,157.062,3
+w863589710,1,,,residential,unspecified,8044795855,7792650931,no grade assertion,114.516,114.516,2
+w863591192,3,,,residential,unspecified,8044847691,7792669780,bridge,20.628,20.628,2
+w863591193,3,,,residential,unspecified,7792669780,5881891709,no grade assertion,45.224,45.224,3
+w863591194,2,,,residential,unspecified,8044847692,683345409,no grade assertion,135.733,135.733,2
+w863612233,2,,,residential,unspecified,965008235,960539773,no grade assertion,1184.79,1184.79,12
+w863612234,1,,,residential,unspecified,7787638589,7787638590,no grade assertion,54.445,54.445,2
+w876266223,3,,,primary_link,forward,8155518711,324291880,no grade assertion,50.894,50.894,4
+w990937217,2,,,unclassified,unspecified,9155969225,9155904015,no grade assertion,317.52,317.52,5
+w990972423,1,,,unclassified,unspecified,9155969245,9155969226,no grade assertion,298.214,298.214,3
+w991221672,1,,,path,'-,9158508210,9158508209,bridge,14.613,14.613,1
+w991221673,1,,,path,'-,9158508215,9158508210,no grade assertion,58.852,58.852,2
+w991221674,1,,,path,'-,9158508209,9158508207,no grade assertion,45.254,45.254,2
+w991221675,1,,,path,'-,9158598160,9158598144,no grade assertion,241.012,241.012,5
+w991221676,1,,,path,'-,9158598158,9158598130,no grade assertion,258.403,258.403,3
+w991221677,1,,,path,'-,9158598157,9158598138,no grade assertion,61.383,61.383,2
+w991221678,1,,,path,'-,9158598144,9158598140,no grade assertion,214.958,214.958,3
+w991221679,1,,,path,'-,9158598149,9158598145,no grade assertion,138.209,138.209,2
+w991221680,1,,,residential,unspecified,7787624045,9158598152,no grade assertion,1039.901,1039.901,16
+w999675929,3,,,primary_link,forward,1908667572,9228285607,no grade assertion,66.507,66.507,4
+w366208542,3,Calle A,,residential,unspecified,3701928611,5960497393,no grade assertion,242.52,242.52,5
+w834816056,5,Calle Alto Milagro - hacia galera,,residential,unspecified,7792669994,7792669997,no grade assertion,185.775,185.775,4
+w554031071,6,Calle B,,residential,unspecified,5960497387,5879195139,no grade assertion,370.615,370.615,8
+w631171711,4,Calle B,,residential,forward,5960497385,5960497387,no grade assertion,32.728,32.728,2
+w631171712,4,Calle B,,residential,forward,5960497387,5960497389,no grade assertion,28.894,28.894,1
+w634471235,6,Calle Barreduela,,residential,unspecified,324291857,5987465508,no grade assertion,332.461,332.461,5
+w180052872,5,Calle C,,residential,unspecified,1904837100,638597579,no grade assertion,355.093,355.093,7
+w722302925,9,Calle Central Alcalde Díaz,,tertiary,forward,6775309315,6775309317,no grade assertion,69.582,69.582,3
+w620707370,4,Calle El Peñón,,unclassified,unspecified,3697652887,3594982400,no grade assertion,144.819,144.819,2
+w193101547,4,Calle El Progreso,,residential,unspecified,2036204680,2036204656,no grade assertion,304.377,304.377,5
+w622742141,2,Calle El Progreso,,residential,unspecified,2036204656,2036204644,no grade assertion,149.323,149.323,3
+w863581498,3,Calle Este,,residential,unspecified,8044724504,8044724514,no grade assertion,240.639,240.639,5
+w622412941,2,Calle Florida,,residential,unspecified,960539711,960539690,no grade assertion,112.218,112.218,2
+w622412905,2,Calle H,,residential,unspecified,5427625834,5427625835,no grade assertion,95.392,95.392,3
+w863581499,3,Calle Oeste,,residential,unspecified,8044724507,8044724513,no grade assertion,407.212,407.212,5
+w694352507,8,Calle Pedro Pablo Bazán,,residential,forward,6519032431,6519032428,no grade assertion,20.787,20.787,1
+w700189452,7,Calle Pedro Pablo Bazán,,residential,forward,6519032428,6519032423,no grade assertion,23.904,23.904,1
+w74112919,10,Calle Pedro Pablo Bazán,,residential,unspecified,638597590,6519032428,no grade assertion,487.818,487.818,9
+w1536078223,2,Calle Principal Chivo Chivo,,tertiary,forward,13994140845,8044707700,no grade assertion,32.235,32.235,1
+w834064944,19,Calle Principal Chivo Chivo,,tertiary,unspecified,5697996940,5416913313,no grade assertion,4429.956,4429.956,61
+w623172327,2,Calle Punta del Este,,living_street,unspecified,5885440679,1910328550,no grade assertion,222.332,222.332,3
+w554034818,5,Calle Sergio González Ruiz,,residential,unspecified,1910328191,3701929997,no grade assertion,873.08,873.08,13
+w1246732032,3,Calle Tres Piedas,,residential,unspecified,2036204645,11590340129,no grade assertion,121.745,121.745,3
+w180605084,6,Calle del Lago,,residential,unspecified,11748625967,1910328515,no grade assertion,618.142,618.142,9
+w180605105,3,Calle del Lago,,residential,unspecified,1910328352,1910328515,no grade assertion,925.102,925.102,12
+w1068015174,17,Carretera Transístmica,,primary,forward,324291858,324292245,no grade assertion,2354.592,2354.592,48
+w1264574391,3,Carretera Transístmica,,primary,forward,11748541758,1908667708,no grade assertion,430.118,430.118,10
+w1264577876,2,Carretera Transístmica,,primary,forward,5949200333,1908667700,no grade assertion,173.652,173.652,4
+w1264590492,5,Carretera Transístmica,,primary,forward,324292245,5804707330,no grade assertion,981.717,981.717,24
+w1336656646,1,Carretera Transístmica,,primary,forward,5402222089,324291858,no grade assertion,244.928,244.928,4
+w1336656647,3,Carretera Transístmica,,primary,forward,1908667700,5402222089,no grade assertion,110.796,110.796,3
+w1559938898,2,Carretera Transístmica,,primary,forward,14189581219,14189581213,no grade assertion,396.22,396.22,12
+w193101525,12,Carretera Transístmica,,primary,forward,14189581213,2036204953,no grade assertion,862.576,862.576,18
+w29424705,40,Carretera Transístmica,,primary,forward,1908667708,5949200333,no grade assertion,527.896,527.896,7
+w622412908,4,Carretera Transístmica,,primary,forward,5804707330,1908667556,no grade assertion,123.59,123.59,4
+w622742075,11,Carretera Transístmica,,primary,forward,2036204953,11748541758,no grade assertion,2006.814,2006.814,34
+w855057192,2,Carretera Transístmica,,primary,both,7973974967,7973974965,bridge,37.864,37.864,2
+w868401229,10,Carretera Transístmica,Avenida Boyd Roosevelt,primary,forward,1908667556,876677080,no grade assertion,666.282,666.282,23
+w622742182,6,La Cantera,,residential,unspecified,3697653000,5881891709,no grade assertion,234.58,234.58,5
+w863591196,8,La Cantera,,tertiary,unspecified,8044847695,3697653000,no grade assertion,1149.045,1149.045,24
+w863591197,4,La Cantera,,tertiary,unspecified,8044847694,8044847695,bridge,25.685,25.685,3
+w1434579466,3,Línea 1,,,'-,13185797470,13185797475,bridge,229.509,229.509,5
+w1434579467,3,Línea 1,,,'-,13185797477,11933442333,bridge,230.655,230.655,5
+w1434579468,3,Línea 1,,,'-,11933442333,11933442331,bridge,51.401,51.401,1
+w1434579469,3,Línea 1,,,'-,11933442334,13185797470,bridge,69.478,69.478,3
+w1434579470,3,Línea 1,,,'-,11933442333,13185797471,bridge,69.305,69.305,3
+w1434579471,3,Línea 1,,,'-,13185797476,13185797470,bridge,49.601,49.601,1
+w1434639547,2,Línea 1,,,'-,13186285251,11933442329,bridge,70.931,70.931,3
+w1434639548,2,Línea 1,,,'-,13186285250,13186285247,bridge,71.701,71.701,3
+w834806992,2,Quebrada Manteca,,,'-,7792587221,7792587236,no grade assertion,628.45,628.45,7
+w834806994,1,Quebrada Manteca,,,'-,7785975426,7792607149,no grade assertion,3081.067,3081.067,36
+w863588971,1,Quebrada Manteca,,,'-,8044833767,8044833769,no grade assertion,1299.784,1299.784,16
+w863588972,1,Quebrada Manteca,,,'-,7792587236,8044833767,below,21.097,21.097,1
+w831270004,4,Quebrada Tesorera,,,'-,7761624648,7761624663,no grade assertion,528.644,528.644,6
+w863613181,2,Quebrada Tesorera,,,'-,7761624663,7761624664,below,24.176,24.176,2
+w863582322,3,Río Abajo,,,'-,5157341629,8044707691,below,20.992,20.992,2
+w863582323,3,Río Abajo,,,'-,8044707692,5157341629,no grade assertion,634.068,634.068,8
+w834806996,2,Río Chilibre,,,'-,7792607397,7859250907,no grade assertion,38.713,38.713,1
+w842451360,1,Río Chilibre,,,'-,7859250906,7859250909,no grade assertion,330.598,330.598,5
+w842451361,1,Río Chilibre,,,'-,7859250907,7859250906,below,11.185,11.185,1
+w842451362,1,Río Chilibre,,,'-,7859250908,7859250911,no grade assertion,1190.773,1190.773,14
+w842451363,1,Río Chilibre,,,'-,7859250909,7859250908,below,11.076,11.076,1
+w842451364,1,Río Chilibre,,,'-,7859250910,7792607149,no grade assertion,537.879,537.879,6
+w842451365,1,Río Chilibre,,,'-,7859250911,7859250910,below,11.488,11.488,1
+w842451741,3,Río Chilibre,,,'-,7792607149,7792607293,no grade assertion,3302.212,3302.212,34
+w831074744,3,Río Las Lajas,,,'-,7759866265,7759866230,no grade assertion,2131.902,2131.902,20
+w863581514,1,Río Las Lajas,,,'-,8044724534,8044724530,no grade assertion,1180.636,1180.636,11
+w863581515,1,Río Las Lajas,,,'-,7759866230,8044724534,below,10.87,10.87,2
+w622412934,1,Via Las Lajas,,residential,unspecified,876744195,876744146,no grade assertion,111.808,111.808,1
+w622412944,3,Via Las Lajas,,residential,unspecified,876744189,876744195,no grade assertion,451.208,451.208,8
+w622412948,1,Via Las Lajas,,residential,unspecified,1910328234,876744189,no grade assertion,136.88,136.88,3
+w679921465,3,Via Las Lajas,,residential,forward,6366277011,6366277015,no grade assertion,29.974,29.974,1
+w679921468,3,Via Las Lajas,,residential,forward,6366277015,324292251,no grade assertion,23.737,23.737,1
+w74116726,10,Via Las Lajas,,residential,unspecified,876744146,6366277015,no grade assertion,792.982,792.982,17
+w74116727,7,Via Las Lajas,,residential,unspecified,3594983143,1910328234,no grade assertion,1222.645,1222.645,15
+w1554354369,1,Villa Zaita,,residential,unspecified,14141046642,14141046642,no grade assertion,34.831,34.831,3
+w74112923,4,Villa Zaita,,residential,unspecified,5804707337,1904837146,no grade assertion,480.813,480.813,6
+w834816055,4,calle Alto Milagro,,residential,unspecified,7792669981,7792669995,no grade assertion,248.395,248.395,6
+w834816057,4,calle Alto Milagro,,residential,unspecified,7792669987,7792670000,no grade assertion,142.919,142.919,2

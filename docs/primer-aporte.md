@@ -20,9 +20,11 @@ El tutorial detallado dura 5 min 28 s. Busca el paso que necesites en la barra d
 | 4:20 | Pedirle al agente que abra el pull request |
 | 4:56 | Abrir el enlace y seguir la revisión |
 
+Consulta [qué modelar en tu zona](estrategia.md). Puedes empezar por una sola entrada, recorrer la acera hasta el cruce y comprobar si la pendiente y los materiales coinciden con las fotos.
+
 ## 1. Elige un lugar pequeño
 
-En el [directorio de Open PTY](../research/), elige una zona y un corregimiento. Abre **Sub-issues** y selecciona tu barrio o localidad. Lee los comentarios y las propuestas relacionadas para no duplicar el trabajo. En el video usamos la [tarea 21 de Río Abajo](https://github.com/Rolilink/open-pty/issues/21) como ejemplo. El [PR 122](https://github.com/Rolilink/open-pty/pull/122) ya incluye Terrano Plaza. Elige otro cambio pendiente para tu aporte.
+En el [directorio de Open PTY](../research/), elige una zona y un corregimiento. Abre **Sub-issues** y selecciona tu barrio o localidad. Lee los comentarios y las propuestas relacionadas para no duplicar el trabajo. En el video usamos la [tarea 21 de Río Abajo](https://github.com/Rolilink/open-pty/issues/21) como ejemplo histórico. Esa tarea está cerrada. Usa el enlace de tu barrio en el directorio actual. El [PR 122](https://github.com/Rolilink/open-pty/pull/122) ya incluye Terrano Plaza. Elige otro cambio pendiente para tu aporte.
 
 Puedes dejar un comentario como este.
 

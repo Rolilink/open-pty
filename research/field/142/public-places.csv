@@ -1,0 +1,55 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig496,Area frente a Sinaproc - Base Curundú,Curundú,other-public-place,8.969998,-79.543967,-22,0,n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig497,Biblioteca del Fe y Alegria,Curundú,community,8.970739,-79.543089,-21,-1,w834020460,2022-09-16
+aig,aig498,Centro de salud Curundu,Curundú,health,8.970208,-79.543331,-21,-1,w609250032 n7785817918 w1316837248 w1311137343,2022-09-16
+aig,aig500,Escuela Artes y Oficios (Melchor Lasso de la Vega) 2,Curundú,education,8.986772,-79.53536,-14,-15,w677694927,2022-09-16
+aig,aig501,Escuela Republica de Jamaica,Curundú,education,8.984607,-79.537029,-15,-13,w834361632,2022-09-16
+aig,aig502,Proyecto Curundú Torre 1 Edificio A,Curundú,other-public-place,8.970222,-79.543705,-21,-1,n12177738575 w609250032 n7785817918 n12187421074,2022-09-16
+aig,aig503,Proyecto Curundú Torre 1 Edificio B,Curundú,other-public-place,8.970222,-79.543705,-21,-1,n12177738575 w609250032 n7785817918 n12187421074,2022-09-16
+aig,aig504,Proyecto Curundú Torre 10 Edificio A,Curundú,other-public-place,8.970461,-79.545573,-23,-1,n12177787507 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig505,Proyecto Curundú Torre 10 Edificio B,Curundú,other-public-place,8.970461,-79.545573,-23,-1,n12177787507 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig506,Proyecto Curundú Torre 10 Edificio C,Curundú,other-public-place,8.970461,-79.545573,-23,-1,n12177787507 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig507,Proyecto Curundú Torre 12 Edificio A,Curundú,other-public-place,8.970108,-79.545532,-23,-1,n12177787509 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig508,Proyecto Curundú Torre 12 Edificio B,Curundú,other-public-place,8.970108,-79.545532,-23,-1,n12177787509 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig509,Proyecto Curundú Torre 13 Edificio A,Curundú,other-public-place,8.969581,-79.545777,-23,0,n12177787511 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig510,Proyecto Curundú Torre 13 Edificio B,Curundú,other-public-place,8.969581,-79.545777,-23,0,n12177787511 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig511,Proyecto Curundú Torre 17 Edificio A,Curundú,other-public-place,8.968788,-79.545164,-23,1,n12177787517 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig512,Proyecto Curundú Torre 17 Edificio B,Curundú,other-public-place,8.969407,-79.545998,-23,0,n12177787517 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig513,Proyecto Curundú Torre 18 Edificio A,Curundú,other-public-place,8.96851,-79.544559,-22,1,n12177787518 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig514,Proyecto Curundú Torre 18 Edificio B,Curundú,other-public-place,8.96851,-79.544559,-22,1,n12177787518 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig515,Proyecto Curundú Torre 18 Edificio C,Curundú,other-public-place,8.96851,-79.544559,-22,1,n12177787518 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig516,Proyecto Curundú Torre 19 Edificio A,Curundú,other-public-place,8.968052,-79.544708,-22,1,n12177787519 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig517,Proyecto Curundú Torre 19 Edificio B,Curundú,other-public-place,8.968052,-79.544708,-22,1,n12177787519 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig518,Proyecto Curundú Torre 19 Edificio C,Curundú,other-public-place,8.968052,-79.544708,-22,1,n12177787519 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig519,Proyecto Curundú Torre 2 Edificio A,Curundú,other-public-place,8.970458,-79.543995,-22,-1,n12177738574 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig520,Proyecto Curundú Torre 2 Edificio B,Curundú,other-public-place,8.970458,-79.543995,-22,-1,n12177738574 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig521,Proyecto Curundú Torre 2 Edificio C,Curundú,other-public-place,8.970458,-79.543995,-22,-1,n12177738574 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig522,Proyecto Curundú Torre 20 Edificio A,Curundú,other-public-place,8.968019,-79.545192,-23,1,n12177787520 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig523,Proyecto Curundú Torre 20 Edificio B,Curundú,other-public-place,8.968019,-79.545192,-23,1,n12177787520 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig524,Proyecto Curundú Torre 21 Edificio A,Curundú,other-public-place,8.968489,-79.545716,-23,1,n12177787514 n7785817918 n12187421074 w609250032,2022-09-16
+aig,aig525,Proyecto Curundú Torre 21 Edificio B,Curundú,other-public-place,8.968489,-79.545716,-23,1,n12177787514 n7785817918 n12187421074 w609250032,2022-09-16
+aig,aig526,Proyecto Curundú Torre 21 Edificio C,Curundú,other-public-place,8.968489,-79.545716,-23,1,n12177787514 n7785817918 n12187421074 w609250032,2022-09-16
+aig,aig527,Proyecto Curundú Torre 25 Edificio A,Curundú,other-public-place,8.967926,-79.5461,-23,1,n12177787523 n7785817918,2022-09-16
+aig,aig528,Proyecto Curundú Torre 25 Edificio B,Curundú,other-public-place,8.967926,-79.5461,-23,1,n12177787523 n7785817918,2022-09-16
+aig,aig529,Proyecto Curundú Torre 26 Edificio A,Curundú,other-public-place,8.968547,-79.546845,-24,1,n12177787524 n12187421074,2022-09-16
+aig,aig530,Proyecto Curundú Torre 26 Edificio B,Curundú,other-public-place,8.968547,-79.546845,-24,1,n12177787524 n12187421074,2022-09-16
+aig,aig531,Proyecto Curundú Torre 26 Edificio C,Curundú,other-public-place,8.968547,-79.546845,-24,1,n12177787524 n12187421074,2022-09-16
+aig,aig532,Proyecto Curundú Torre 3 Edificio A,Curundú,other-public-place,8.970685,-79.544271,-22,-1,n12177738573 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig533,Proyecto Curundú Torre 3 Edificio B,Curundú,other-public-place,8.970685,-79.544271,-22,-1,n12177738573 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig534,Proyecto Curundú Torre 4 Edificio A,Curundú,other-public-place,8.970591,-79.544307,-22,-1,n12177738572 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig535,Proyecto Curundú Torre 4 Edificio B,Curundú,other-public-place,8.970591,-79.544307,-22,-1,n12177738572 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig536,Proyecto Curundú Torre 4 Edificio C,Curundú,other-public-place,8.970591,-79.544307,-22,-1,n12177738572 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig537,Proyecto Curundú Torre 6 Edificio A,Curundú,other-public-place,8.970175,-79.543838,-21,-1,n12177738571 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig538,Proyecto Curundú Torre 6 Edificio B,Curundú,other-public-place,8.970175,-79.543838,-21,-1,n12177738571 n7785817918 w609250032 n12187421074,2022-09-16
+aig,aig539,Proyecto Curundú Torre 7 Edificio A,Curundú,other-public-place,8.970403,-79.543887,-22,-1,n12187421065 w609250032 n7785817918 n12187421074,2022-09-16
+aig,aig540,Proyecto Curundú Torre 7 Edificio B,Curundú,other-public-place,8.970403,-79.543887,-22,-1,n12187421065 w609250032 n7785817918 n12187421074,2022-09-16
+aig,aig541,Proyecto Curundú Torre 8 Edificio A,Curundú,other-public-place,8.970566,-79.545126,-23,-1,n12177787506 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig542,Proyecto Curundú Torre 8 Edificio B,Curundú,other-public-place,8.970566,-79.545126,-23,-1,n12177787506 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig543,Proyecto Curundú Torre 9 Edificio A,Curundú,other-public-place,8.970778,-79.54564,-23,-1,n12177787508 n12187421074 n7785817918 w609250032,2022-09-16
+aig,aig1150,Gimnasio Universidad de Panama Transismica,Bella Vista,education,8.981906,-79.53668,-15,-11,,2022-09-16
+aig,aig1161,Instituto Geografico Tommy Guardia,Curundú,education,8.984523,-79.535793,-14,-13,w593264628,2022-09-16
+aig,aig1239,Escuela Bilingüe Juntos Podemos,Curundú,education,8.969212,-79.543112,-21,0,,2022-09-16
+aig,aig1250,Junta Comunal de Curundú,Curundú,community,8.970407,-79.544889,-22,-1,w1311137343 n12187421074 n12187421075 n7785817918,2022-09-16
+aig,aig1256,Centro Educativo Poussepin,Curundú,education,8.971944,-79.541667,-20,-2,w609250102,2022-09-16
+aig,aig1257,Area frente al Comedor Infantil de Curundú,Curundú,other-public-place,8.971769,-79.542203,-20,-2,w609250048 w1282272067 w609250032 n7785817918,2022-09-16
+aig,aig1260,Casa de Justicia Comunitaria de Paz Curundú,Curundú,other-public-place,8.969444,-79.544167,-22,0,n7785817918 w609250032 n12187421074,2022-09-16

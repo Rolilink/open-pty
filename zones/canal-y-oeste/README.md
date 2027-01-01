@@ -4,6 +4,10 @@
 
 Cross the Canal on both bridges. Follow the forested Centenario approach towards Arraiján, then compare the ports, locks and causeway.
 
+Start with the Panama Canal and Amador Causeway. Model each structure along the Canal, both crossings and their approaches, the islands and Ciudad del Saber. Use local building families away from those priority areas.
+
+[Modeling strategy](../../STRATEGY.md) · [Estrategia en español](../../docs/estrategia.md) · [Research map](../../research/field/maps/zones/135.png)
+
 The survey map is available while detailed views are in progress. Open a folder for its starting location and street checks.
 
 ## Pick a neighborhood

@@ -1,0 +1,4 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig697,Escuela Padre Xavier Villanueva,Rufina Alfaro,education,9.059882,-79.457901,54,-80,w835132826,2022-09-16
+aig,aig722,Escuela Cerro Viento Rural,Rufina Alfaro,education,9.076075,-79.460148,52,-94,w1280948502,2022-09-16
+aig,aig723,Escuela Pedro J. Ameglio,Rufina Alfaro,education,9.059461,-79.445996,65,-80,w1367807371,2022-09-16

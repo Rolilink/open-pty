@@ -1,0 +1,9 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig569,C.E.B.G. Santa Librada Rural,Las Cumbres,education,9.072328,-79.53481,-14,-91,,2022-09-16
+aig,aig570,Escuela Grecia,Las Cumbres,education,9.105222,-79.562464,-38,-120,w832075947 n7792597002,2022-09-16
+aig,aig571,Escuela Guillermo Patterson,Las Cumbres,education,9.079017,-79.569047,-44,-97,w834247273,2022-09-16
+aig,aig572,Escuela República Árabe de Egipto,Las Cumbres,education,9.087964,-79.533253,-12,-105,w834434060,2022-09-16
+aig,aig574,Escuela República. de la India,Las Cumbres,education,9.076106,-79.526841,-7,-94,w476772575,2022-09-16
+aig,aig575,Escuela San Pablo y Villa Nueva,Las Cumbres,education,9.118642,-79.585618,-58,-132,,2022-09-16
+aig,aig576,Escuela Villa Cárdenas,Las Cumbres,education,9.061804,-79.548964,-26,-82,w834244257 n7792596996,2022-09-16
+css,css18,ULAPS Dr. Edilberto Culiolis / ULAPS de Las Cumbres,,health,9.079699,-79.527307,-7,-98,,2020-01-08

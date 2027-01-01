@@ -1,0 +1,61 @@
+{
+  "datasetTag": "research-2027-01-01",
+  "modelBase": "a78aaf4fbb7cf6b579494de2191ee3d80622af67",
+  "issueTree": {
+    "root": 132,
+    "checkedAt": "2027-01-01T07:38:01.920065+00:00",
+    "links": 1440,
+    "localityIssues": 1394,
+    "zones": 6,
+    "corregimientos": 37,
+    "groupingIssues": 3
+  },
+  "atlasBuiltAt": "2027-01-01T07:51:55+00:00",
+  "osmSnapshot": "2026-12-26",
+  "kitManifestSha256": "e944d09330032b81912ea885d9daecb8b126639ca1e95be6bad6c28ca75cab0a",
+  "extractedFiles": 13333,
+  "extractedBytes": 705916127,
+  "guide": "README.md",
+  "sourceNotices": "field/SOURCES.md",
+  "inventory": "field/inventory.json",
+  "locationEvidence": {
+    "OSM place outline": 35,
+    "OSM place point": 187,
+    "competing name matches": 26,
+    "competing place matches": 4,
+    "gazetteer lead": 216,
+    "generic name": 2,
+    "name review": 177,
+    "same-name feature": 144,
+    "unlocated": 603
+  },
+  "visualReview": {
+    "references": 1131,
+    "previousCitations": 1462,
+    "uniqueReferenceUrls": 2385,
+    "referenceHosts": {
+      "commons.wikimedia.org": 239,
+      "www.mapillary.com": 2146
+    },
+    "reviewGroups": {
+      "hold": 184,
+      "limited": 372
+    },
+    "imagesByGroupVerdict": {
+      "hold": 310,
+      "limited": 821
+    }
+  },
+  "files": {
+    "open-pty-research.zip": {
+      "url": "https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research.zip",
+      "bytes": 338024010,
+      "sha256": "cbd026dd9ba52b178ddb1b21217a582d042e5cee61907181771e2bae5f673eca"
+    },
+    "open-pty-research-atlas.html": {
+      "url": "https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research-atlas.html",
+      "bytes": 39219382,
+      "sha256": "8bda19ac48fc1fbd5b68ce0a51ed0ea201363b6d10170ea96a6cf5bad583bfe9"
+    }
+  }
+}

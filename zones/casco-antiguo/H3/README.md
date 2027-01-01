@@ -4,6 +4,14 @@
 
 Plaza de Francia, Las Bóvedas, Paseo Esteban Huertas, waterfront.
 
+## Where to start
+
+Review every structure and its street entrance. Check Metro entrances individually wherever present.
+
+Trace the sea wall and the upper and lower walks at Las Bóvedas. Keep stairs, parapets and landings separate from the water surface.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#H3-plazafrancia) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147)

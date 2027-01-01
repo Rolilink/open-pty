@@ -4,6 +4,14 @@
 
 Don Bosco, Versalles, Pedregal, Las Mañanitas.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Choose a Line 2 entrance. Follow the bus transfer, first crossing, stairs and accessible path. Compare nearby roof types and drainage along streets on both sides of the main road.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#E2-line) · [Zone epic #136](https://github.com/Rolilink/open-pty/issues/136)
 
 **Corregimientos** · [Pedregal #154](https://github.com/Rolilink/open-pty/issues/154) · [Don Bosco #155](https://github.com/Rolilink/open-pty/issues/155) · [Las Mañanitas #156](https://github.com/Rolilink/open-pty/issues/156)

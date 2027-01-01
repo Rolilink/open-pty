@@ -4,6 +4,14 @@
 
 Arnulfo Arias, Omar Torrijos.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Review Los Andes, Line 1 and the Corredor Norte approaches. Separate mall entrances, paid bus areas, ramps and pedestrian links under the viaduct.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#S3-andes) · [Zone epic #137](https://github.com/Rolilink/open-pty/issues/137)
 
 **Corregimientos** · [Arnulfo Arias #167](https://github.com/Rolilink/open-pty/issues/167) · [Omar Torrijos #169](https://github.com/Rolilink/open-pty/issues/169)

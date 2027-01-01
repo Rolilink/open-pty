@@ -8,6 +8,16 @@ Explore Panama City in 3D, from the waterfront towers to the streets of Casco An
 
 *Avenida Balboa from Panamá Bay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain and credits](TERRAIN.md#credits).*
 
+## What to model next
+
+Start with the [Panama Canal and Amador](zones/canal-y-oeste/). In priority areas, follow every building down to its entrance, pavement and planting. Elsewhere, model landmarks and Metro entrances individually and vary ordinary buildings using local references.
+
+[Modeling priorities and examples](STRATEGY.md) · [Estrategia en español](docs/estrategia.md)
+
+## Pick a block to research
+
+[Download the neighborhood atlas](https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research-atlas.html) or [browse the 37 district plans](research/field/). Search for a barrio, a GitHub issue or an OpenStreetMap ID. Try `w581765112` to see the evidence for Pan de Azúcar station. The atlas distinguishes mapped features, estimates and gaps.
+
 ## Explore the six zones
 
 [Find your barrio](research/) in one of six zone epics. Each zone folder has four starting views and tasks. Featured areas also have images and short tours of detailed models. On the [interactive map](https://rolilink.github.io/open-pty/), nearby blocks load first. Zoom in to see individual buildings. On a phone, drag with one finger and pinch with two.

@@ -4,6 +4,14 @@
 
 Pacora, Las Garzas, San Martín, Cerro Azul and Altos de Cerro Azul.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Start at a river crossing or a foothill road. Match slope, retaining edges, tree cover and house spacing to local evidence. Leave missing terrain or camera coverage explicit.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#E4-pacora) · [Zone epic #136](https://github.com/Rolilink/open-pty/issues/136)
 
 **Corregimientos** · [24 de Diciembre #158](https://github.com/Rolilink/open-pty/issues/158) · [Pacora #159](https://github.com/Rolilink/open-pty/issues/159) · [San Martín #160](https://github.com/Rolilink/open-pty/issues/160) · [Las Garzas #161](https://github.com/Rolilink/open-pty/issues/161)

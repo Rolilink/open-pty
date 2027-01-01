@@ -4,6 +4,14 @@
 
 Belisario Porras, Belisario Frías.
 
+## Where to start
+
+Model landmarks individually. Use varied local building families for ordinary blocks. Check Metro entrances individually wherever present.
+
+Take one hillside stair and both landings in Samaria or Torrijos Carter. Trace drainage and retaining walls. Compare nearby homes at different grades before varying the roof and street edges.
+
+[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
+
 [Open in 3D](https://rolilink.github.io/open-pty/map/#S2-climb) · [Zone epic #137](https://github.com/Rolilink/open-pty/issues/137)
 
 **Corregimientos** · [Belisario Porras #163](https://github.com/Rolilink/open-pty/issues/163) · [Belisario Frías #168](https://github.com/Rolilink/open-pty/issues/168)

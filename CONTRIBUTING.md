@@ -2,6 +2,8 @@
 
 [Pick a zone](zones/) · [Find a barrio issue](research/) · [Mapping skill and source rules](.agents/skills/map-open-pty/SKILL.md)
 
+Read the [modeling strategy](STRATEGY.md) or [la estrategia en español](docs/estrategia.md). Each [area guide](zones/) has a starting route. You can contribute a single verified entrance, sidewalk or patch of planting along that route.
+
 ## Your first contribution
 
 1. Choose a [corregimiento](research/), then open the barrio or locality under **Sub-issues**. Check its comments, linked PRs and the
@@ -11,6 +13,8 @@
    at the west end of this block and report missing curb ramps.” Leave the
    rest available. Update the thread if you pause or hand off.
 3. Choose the path below. A source report can be useful on its own.
+
+Start with the [research atlas](research/atlas/) and the [corregimiento plans](research/field/). Match the issue to its census row and check the source date. For a crossing, compare the ends, shared nodes and elevations. A same-name place or a nearby camera is a lead. Confirm the actual location before changing geometry. [Download the offline kit](https://github.com/Rolilink/open-pty/releases/download/research-2027-01-01/open-pty-research.zip) for full feature records and block briefs.
 
 ### Check a feature without Blender
 
@@ -115,6 +119,12 @@ Describe any exception or share-alike requirement in the PR. Only grant rights y
 Use the [contributor map](https://rolilink.github.io/open-pty/contributors/) to find existing work. Follow [the recording guide](credits/README.md) when you change a released model, generated building or survey tile. Record your public name, the issue, the quick or detailed pass, each agent's task and actual model, and its open-weight status. Use an empty list for human work. Include the verified picture records and check the gallery links.
 
 Run `npm run credits -- status`, add the corresponding change file in the same PR and run `npm run credits`. The record is checked by the test suite and the Pages build. Documentation-only changes do not need an artificial entry.
+
+## Handoff for an unfinished block
+
+Use the locality issue as the parent. Name the two ends of your walk, the object IDs, what you verified and which parts you approximated. Link the evidence and list the next camera angles or measurements to check. For a provisional pass, open a linked follow-up and keep the locality open. When your agent lacks permission to post, ask it to draft the issue for you.
+
+For a change to geometry or loading, rerun the [same route](STRATEGY.md#keep-the-journey-smooth) and include any missing tiles, visible changes in detail or stalls.
 
 ## Send a small PR
 

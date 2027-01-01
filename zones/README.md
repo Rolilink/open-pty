@@ -1,5 +1,7 @@
 # Pick a neighborhood
 
+**Start with the [Canal and Amador](canal-y-oeste/).** Each area guide suggests a first walk. Use the [modeling strategy](../STRATEGY.md) or [estrategia en español](../docs/estrategia.md) to choose the level of detail. Check Metro entrances everywhere.
+
 Detailed previews cover selected landmarks. All six zones are open to contributors. Choose a zone and select one barrio or locality in the [directory](../research/). The links below lead to the current 3D model, short tours and work in progress.
 
 [Watch the project film](https://rolilink.github.io/open-pty/#film) · [Full coverage plan](../NEIGHBORHOODS.md) · [Contribute](../CONTRIBUTING.md)

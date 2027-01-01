@@ -1,0 +1,15 @@
+directory,row_id,place,source_area,kind,lat,lon,i,j,possible_matches,revision
+aig,aig451,Area frente a la Autoridad de los Servicios Publicos - 24 de Diciembre,24 de Diciembre,other-public-place,9.104736,-79.370502,131,-120,w684868238 n6416942385 n6416942386 n10856704223,2022-09-16
+aig,aig452,Area frente a la Autoridad Nacional de Aduanas (departamento Fiscalización),24 de Diciembre,other-public-place,9.078109,-79.370261,131,-96,,2022-09-16
+aig,aig453,C.E.B.G. La Siesta,24 de Diciembre,education,9.079175,-79.356808,143,-97,w1355005370 w833631365 w1575622225 w343340290,2022-09-16
+aig,aig659,Area frente al INADEH Tocumen,Tocumen,other-public-place,9.071477,-79.399056,106,-90,w1053821941,2022-09-16
+aig,aig660,Centro de Salud 24 de Diciembre(Tocumen),Tocumen,health,9.092118,-79.37936,123,-109,w609344271 n5427146844,2022-09-16
+aig,aig661,Escuela Nuevo Belen,Tocumen,education,9.089956,-79.394029,110,-107,w833631366 n7781937250,2022-09-16
+aig,aig662,Escuela Primaria Emperatriz Taboada,Tocumen,education,9.08228,-79.363936,137,-100,w555008855,2022-09-16
+aig,aig663,Escuela Ricardo J. Alfaro,Tocumen,education,9.092201,-79.378892,124,-109,,2022-09-16
+aig,aig664,Escuela Sector Sur,Tocumen,education,9.081026,-79.388042,116,-99,,2022-09-16
+aig,aig666,Junta Comunal de Tocumen,Tocumen,community,9.097102,-79.375638,127,-113,w307886715 n5322896640 w229426818 w551161960,2022-09-16
+aig,aig667,Parque infantil,Tocumen,park,9.083203,-79.384763,118,-101,,2022-09-16
+aig,aig668,Primer Ciclo Básico de Tocumen,Tocumen,other-public-place,9.073384,-79.399282,106,-92,w1053821942,2022-09-16
+aig,aig1173,Estación Cuerpo de Bomberos Tocumen (Luis Endara Paniza),Tocumen,transit,9.080539,-79.385359,118,-98,w1348034085,2022-09-16
+css,css22,Hospital Docente de la 24 de diciembre,,health,9.094374,-79.392794,111,-111,w551161970 w1328880506,2020-01-08
