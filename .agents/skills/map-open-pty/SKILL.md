@@ -455,6 +455,30 @@ Pair the real approach with an oblique render that shows the path, the full land
 
 Keep water, shore, gangway and adjoining buildings under separate ownership. Trace a pale strip over water to its original way before adding supports. A camera near a gate does not identify the gate. Preserve uncertainty if the photograph faces the opposite shore.
 
+### Historic streets and shaded plazas
+
+Check each bell tower against the sky and from a side street. A dark panel
+cannot reproduce a through-opening. Keep the arch, bell, recess and trim
+separate, then check how much of the recess is still legible from the
+opposite sidewalk. Inspect the far side of the building as well as the
+doorstep. Distinguish the two street returns from shared walls. Keep party
+walls closed and use the actual exposed span for wrapping a balcony.
+
+Use photo positions as a starting point. When a position falls in a roof
+or directly behind a wall, step back to mapped pavement, verify the new
+sightline and describe the result as an approximate view. Preserve the
+original camera record in the evidence register. On sloping parks, keep
+the highest uphill crowns and the outlines of grass and hedges through
+distance changes. Never adjust a clearance or coverage threshold to hide
+missing geometry.
+
+Before closing a street review, compare the garden wall and side door
+against the most recent dated pass. Cars often hide the base. Check
+foundation contact along the whole return, using actual street triangles
+at both jambs and the centre. Keep an older oblique as a second view.
+When a survey outline gains a model, test both the new credit link and the
+original survey link. Pick a different unmodeled roof for the tile test.
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

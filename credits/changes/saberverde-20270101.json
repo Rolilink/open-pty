@@ -1,0 +1,44 @@
+{
+  "key": "saberverde-20270101",
+  "issue": 1600,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Ciudad del Saber tree cover, crossings, lighting, curb and rest areas. Estimated furniture, paths and curb openings.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Landscape design, street approach, ground clearances and planting.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Surface material selection for the street approaches.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/saberverde": {
+      "before": null,
+      "after": "09b99691637ee2207c28fe54bc3f380ea4f84848877774deccfd578877f30ebb"
+    }
+  }
+}

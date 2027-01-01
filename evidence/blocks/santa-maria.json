@@ -1,0 +1,241 @@
+{
+  "area": "santa-maria",
+  "issue": 153,
+  "scope": "area",
+  "context": "Perimeter roads and distant façades. These observations guide the local building families. They do not identify a particular entrance, height or footprint. The available views show the edges of the district. Interior façades and individual towers still require separate evidence.",
+  "sites": {},
+  "photos": [
+    {
+      "captureId": "1427689557876984",
+      "url": "https://www.mapillary.com/app/?pKey=1427689557876984",
+      "title": "Mapillary 1427689557876984",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704620467000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "2cfc3c2ab4775c85771854e9c74a60b70afe9c26886498071fe70a3c9aeb1dbf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 1427689557876984 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        6160.43,
+        -5986.15,
+        309.7
+      ],
+      "reviewBearing": 40.27,
+      "rangeMeters": 113.82,
+      "observations": "Wide verge with shade trees and planted boundaries. Hidden buildings cannot be identified.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "2998597913610188",
+      "url": "https://www.mapillary.com/app/?pKey=2998597913610188",
+      "title": "Mapillary 2998597913610188",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704690815600,
+      "date": "2024-01-08",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "e543cc1a9bf46e55dcdfe7b60672f8920591c483471acd3cccd57ca561313bf0",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2998597913610188 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        6251.51,
+        -5899.57,
+        335
+      ],
+      "reviewBearing": 354.23,
+      "rangeMeters": 174.31,
+      "observations": "Deep planted screening and a broad dry shoulder. Only a fragment of the roofline is visible.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "2146341495737250",
+      "url": "https://www.mapillary.com/app/?pKey=2146341495737250",
+      "title": "Mapillary 2146341495737250",
+      "creator": "kaart_1",
+      "profile": "https://www.mapillary.com/app/user/kaart_1",
+      "capturedAt": 1704620489000,
+      "date": "2024-01-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "c5ef7a9d1a8aa46fb1a30f8de67cceb5109381ed06f1cd6dff0644dcc337fc58",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 2146341495737250 by kaart_1, CC BY-SA 4.0",
+      "camera": [
+        6017.28,
+        -6064.08,
+        300.1
+      ],
+      "reviewBearing": 45.62,
+      "rangeMeters": 117.13,
+      "observations": "Palms and layered planting behind a low hedge and path. A plain tower rises beyond a high wall.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "567712370875143",
+      "url": "https://www.mapillary.com/app/?pKey=567712370875143",
+      "title": "Mapillary 567712370875143",
+      "creator": "danbjoseph",
+      "profile": "https://www.mapillary.com/app/user/danbjoseph",
+      "capturedAt": 1490389157837,
+      "date": "2017-03-24",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "83553ef7022f02ae8a9fd94fa339c41ce8b5626f75b1b714a79f7cc6a7c16c1c",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 567712370875143 by danbjoseph, CC BY-SA 4.0",
+      "camera": [
+        6026.84,
+        -6251.79,
+        128.5
+      ],
+      "reviewBearing": 144.97,
+      "rangeMeters": 129.2,
+      "observations": "Open highway verge, light poles and a low tree line. The neighbourhood interior is not visible.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "464126896189240",
+      "url": "https://www.mapillary.com/app/?pKey=464126896189240",
+      "title": "Mapillary 464126896189240",
+      "creator": "kaart_3",
+      "profile": "https://www.mapillary.com/app/user/kaart_3",
+      "capturedAt": 1704455676000,
+      "date": "2024-01-05",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "27562214c4dfdae64519ad6790d5a160ac3e33f33c121c6c3898f0b0a5c284bf",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 464126896189240 by kaart_3, CC BY-SA 4.0",
+      "camera": [
+        7108.9,
+        -6443.59,
+        282
+      ],
+      "reviewBearing": 174.87,
+      "rangeMeters": 124.09,
+      "observations": "Tall narrow towers and white stepped balcony bands rise above a continuous hedge beside the highway.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "752807626762396",
+      "url": "https://www.mapillary.com/app/?pKey=752807626762396",
+      "title": "Mapillary 752807626762396",
+      "creator": "kaart_2",
+      "profile": "https://www.mapillary.com/app/user/kaart_2",
+      "capturedAt": 1704498872600,
+      "date": "2024-01-05",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "cb472961da260b721699ddbd24ee8e7fab80ca7dfb14d33dd9a6a5f7e304d193",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 752807626762396 by kaart_2, CC BY-SA 4.0",
+      "camera": [
+        7165.89,
+        -6469.16,
+        197
+      ],
+      "reviewBearing": 197.1,
+      "rangeMeters": 156.06,
+      "observations": "Palms and the sound barrier interrupt the lower view. Slender towers and staggered light balconies behind.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "267626448403805",
+      "url": "https://www.mapillary.com/app/?pKey=267626448403805",
+      "title": "Mapillary 267626448403805",
+      "creator": "edward",
+      "profile": "https://www.mapillary.com/app/user/edward",
+      "capturedAt": 1541619772870,
+      "date": "2018-11-07",
+      "panorama": true,
+      "reviewWidth": 2048,
+      "sha256": "ab36867ad2c0cb4b394df1e104b2664ac9962babf3315ad0c2be0b5f975c42e6",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 267626448403805 by edward, CC BY-SA 4.0",
+      "camera": [
+        6470.95,
+        -6630.7,
+        52.1
+      ],
+      "reviewBearing": 63.98,
+      "rangeMeters": 21.2,
+      "observations": "Rows of palms and narrow lawns along a broad drive. Light building edges and parked cars recede at right.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    },
+    {
+      "captureId": "322961252533976",
+      "url": "https://www.mapillary.com/app/?pKey=322961252533976",
+      "title": "Mapillary 322961252533976",
+      "creator": "gondola",
+      "profile": "https://www.mapillary.com/app/user/gondola",
+      "capturedAt": 1578064841271,
+      "date": "2020-01-03",
+      "panorama": false,
+      "reviewWidth": 2048,
+      "sha256": "e37a6c1b5e852fff780f16a109f6d1669f97859392cdad7b815c379af360cdc0",
+      "license": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+      "attribution": "Mapillary 322961252533976 by gondola, CC BY-SA 4.0",
+      "camera": [
+        6377.54,
+        -6546.79,
+        50.4
+      ],
+      "reviewBearing": 50.35,
+      "rangeMeters": 146.06,
+      "observations": "A low hedge, grass strips, a fenced plot and palms border the drive. The distant building mass is indistinct.",
+      "verified": true,
+      "reviewed": "2027-01-01",
+      "appliesTo": [
+        "blocks/santa-maria"
+      ]
+    }
+  ]
+}

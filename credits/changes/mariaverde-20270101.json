@@ -1,0 +1,44 @@
+{
+  "key": "mariaverde-20270101",
+  "issue": 1601,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Palm rows, screens, clipped hedges and open verges at Santa María. Estimated plant positions and entrance gaps.",
+  "detail": "quick",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Landscape design, street approach, ground clearances and planting.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Surface material selection for the street approaches.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/mariaverde": {
+      "before": null,
+      "after": "a614cb27a0eb6939a5e0f414b6628c74e6267f8b6feb70e64759a4c06bf8b329"
+    }
+  }
+}

@@ -193,6 +193,79 @@ const skylineViews=[
   ['C1-abeja','Edificio La Abeja',-1332,133,76,88,24,9],
   ['street-centro-abeja','Edificio La Abeja · Calle',-1322,134,44,101,-8.6],
   ['street-centro-abeja-detail','Edificio La Abeja · Fachada',-1329.7,155.6,21.2,14,-10.5],
+  ['H1-cascocatedral','La Catedral y la plaza',-1683,1922,88.549,122.784,37.577,23],
+  ['street-centro-cascocatedral','Catedral · Desde la plaza',-1660.11,1924.15,44.12,82.648,-17.64,14.63],
+  ['street-centro-cascocatedral-detail','Catedral · Tres portadas',-1660.11,1924.15,24.963,83.146,-16.932,14.63],
+  ['street-centro-cascosuroeste','Catedral · Torre sur',-1660.35,1927.14,27.539,41.917,-18.175,14.41],
+  ['street-centro-casconorte','Catedral · Torre norte',-1659.87,1921.16,26.646,130.379,-17.202,15.12],
+  ['street-centro-cascoumbral','Catedral · Puertas',-1660.11,1924.15,10.779,103.814,-21.783,14.9],
+  ['street-centro-cascoreloj','Catedral · Campanarios',-1660,1923,36.311,95.194,-24.14,14.9],
+  ['street-centro-cascoarcosur','Catedral · Arco lateral · Sur',-1668.948,1940.329,8.8766,26.3395,-9.8],
+  ['street-centro-cascoarconorte','Catedral · Arco lateral · Norte',-1666.294,1906.453,8.8761,144.4128,-9.8],
+  ['H1-cascotecho','Catedral · Desde el tejado',-1686,1922,95.005,111.161,69.519,23],
+  ['H1-felipebarrio','San Felipe · Conjunto provisional',-1640,1950,962,22,55],
+  ['H1-felipecalles','San Felipe · Cubiertas',-1640,1950,277,-48,41],
+  ['H4-santabarrio','Santa Ana · Conjunto provisional',-2296,1470,1030,22,55],
+  ['H4-santacalles','Santa Ana · Cubiertas',-2296,1470,297,-48,41],
+  ['Z3-saberbarrio','Ciudad del Saber · Conjunto provisional',-6860,-3360,1350,22,55],
+  ['Z3-sabercalles','Ciudad del Saber · Cubiertas',-6860,-3360,389,-48,41],
+  ['E1-mariabarrio','Santa María · Conjunto provisional',6968,-6430,2110,22,55],
+  ['E1-mariacalles','Santa María · Cubiertas',6968,-6430,608,-48,41],
+  ['street-centro-felipeplazavis0','San Felipe · Plaza 1',-1668.815,1858.7095,18.177,84.8,-8],
+  ['street-centro-felipeplazavis1','San Felipe · Plaza 2',-1623.2054,1924.8187,18.177,86.7,-8],
+  ['street-centro-felipemoradavis0','San Felipe · Viviendas 1',-1480.5839,2056.7194,18.177,-83.1,-8],
+  ['street-centro-felipemoradavis1','San Felipe · Viviendas 2',-1520.1272,1957.1517,18.177,178.4,-8],
+  ['street-centro-felipeartesvis0','San Felipe · Talleres 1',-1890.7867,1909.9783,18.177,66.7,-8],
+  ['street-centro-felipeartesvis1','San Felipe · Talleres 2',-1819.8477,1932.895,18.177,108,-8],
+  ['street-centro-felipemarvis0','San Felipe · Frente al mar 1',-1331.6918,2205.9753,18.177,-143.7,-8],
+  ['street-centro-felipemarvis1','San Felipe · Frente al mar 2',-1316.5342,2277.3675,18.177,-39.5,-8],
+  ['street-centro-felipeoestevis0','San Felipe · Oeste 1',-1988.4425,2001.726,18.177,-95.4,-8],
+  ['street-centro-felipeoestevis1','San Felipe · Oeste 2',-2023.803,2061.2513,18.177,-23.2,-8],
+  ['street-centro-felipenortevis0','San Felipe · Norte 1',-1609.5814,1865.3247,18.177,90.6,-8],
+  ['street-centro-felipenortevis1','San Felipe · Norte 2',-1519.3027,1827.4437,18.177,63.2,-8],
+  ['street-centro-santacentralvis0','Santa Ana · Avenida Central 1',-2267.045,1049.2411,22.216,10.7,-8],
+  ['street-centro-santacentralvis1','Santa Ana · Avenida Central 2',-2265.8647,1114.355,22.216,19.9,-8],
+  ['street-centro-santapaseovis0','Santa Ana · Paseo 1',-2252.2561,1373.8243,22.216,113.5,-8],
+  ['street-centro-santapaseovis1','Santa Ana · Paseo 2',-2236.3657,1361.0996,22.216,99,-8],
+  ['street-centro-santashopvis0','Santa Ana · Comercios 1',-2098.9509,1795.0693,22.216,-87.1,-8],
+  ['street-centro-santashopvis1','Santa Ana · Comercios 2',-2223.1039,1739.8004,22.216,-68.2,-8],
+  ['street-centro-santabarriosvis0','Santa Ana · Manzanas 1',-2450.9895,1245.517,22.216,152,-8],
+  ['street-centro-santabarriosvis1','Santa Ana · Manzanas 2',-2430.3358,1227.159,22.216,-116,-8],
+  ['street-centro-sabercentrovis0','Ciudad del Saber · Centro 1',-6855.9674,-3254.2752,43.423,34.9,-8],
+  ['street-centro-sabercentrovis1','Ciudad del Saber · Centro 2',-6741.3502,-3205.5408,43.423,0,-8],
+  ['street-centro-saberplazavis0','Ciudad del Saber · Plaza 1',-6840.7942,-3526.6388,43.423,160.8,-8],
+  ['street-centro-saberplazavis1','Ciudad del Saber · Plaza 2',-6750.5994,-3670.1309,43.423,129,-8],
+  ['street-centro-sabermuseovis0','Ciudad del Saber · Museo 1',-7111.1854,-3658.9125,43.423,143.9,-8],
+  ['street-centro-sabermuseovis1','Ciudad del Saber · Museo 2',-7170.8919,-3699.1366,43.423,147.1,-8],
+  ['street-centro-saberaccesovis0','Ciudad del Saber · Acceso 1',-7048.515,-3148.906,43.423,-143.9,-8],
+  ['street-centro-saberaccesovis1','Ciudad del Saber · Acceso 2',-7092.6595,-3239.8365,43.423,-120,-8],
+  ['street-centro-saberoficinavis0','Ciudad del Saber · Oficinas 1',-6783.0015,-2779.3798,43.423,-145.1,-8],
+  ['street-centro-saberoficinavis1','Ciudad del Saber · Oficinas 2',-6761.2717,-2824.9201,43.423,108,-8],
+  ['street-centro-mariagolfvis0','Santa María · Entorno del campo 1',6126.899,-6013.106,43.423,50.3,-8],
+  ['street-centro-mariagolfvis1','Santa María · Entorno del campo 2',6212.024,-5928.8913,43.423,25,-8],
+  ['street-centro-mariagreenvis0','Santa María · Área verde 1',5981.743,-6087.5271,43.423,59.9,-8],
+  ['street-centro-marianortevis0','Santa María · Norte 1',6505.5108,-6656.3386,43.423,-52.1,-8],
+  ['street-centro-marianortevis1','Santa María · Norte 2',6407.3676,-6578.2673,43.423,-50.4,-8],
+  ['street-centro-cascolasur','Catedral · Balcón sur',-1659.12,1924.23,42.713,47.375,-18.058,14.36],
+  ['street-centro-cascolanorte','Catedral · Balcón norte',-1659.12,1924.23,42.505,123.369,-17.145,15.07],
+  ['H1-cascoplaza','Plaza de la Independencia',-1621,1939,89.073,41.035,36.514,15],
+  ['street-centro-cascoplaza','Plaza · Desde el cruce',-1621,1939,30.193,59.831,-2.411,14.73],
+  ['street-centro-cascoplaza-detail','Plaza · Acceso al quiosco',-1621,1939,9.23,167.471,-2.732,14.96],
+  ['street-centro-cascobancas','Plaza · Bancos y faroles',-1619,1940,26.71,-134.165,-1.845,15.14],
+  ['street-centro-cascoplinto','Plaza · Jardines y monumentos',-1610.13,1947.23,12.52,-77.218,0,13.65],
+  ['street-centro-cascocruce','Plaza · Desde la esquina',-1630,1932,26.916,136.566,-8.116,14.4],
+  ['street-centro-cascocalles','Plaza · Calle 7a Oeste',-1651.37,1951,21.326,171.363,-5.112,15.3],
+  ['street-centro-cascoretorno','Plaza · Hacia la fachada',-1659.25,1925,32.254,51.775,-16.851,14.65],
+  ['Z3-saberverde','Ciudad del Saber · Jardines',-6900,-3340,467.521,-133.025,28.628,23],
+  ['street-centro-saberverde','Ciudad del Saber · Alberto Oriol Tejada',-7102,-3297,41.744,-60.977,-4.493,19.83],
+  ['street-centro-saberverde-detail','Ciudad del Saber · Jardín',-6944.57,-3368.56,28.19,-54.224,0.447,24.12],
+  ['street-centro-saberregreso','Ciudad del Saber · Camino de vuelta',-6944.57,-3368.56,21.824,125.672,1.812,24.59],
+  ['street-centro-saberbancas','Ciudad del Saber · Área de descanso',-6866.43,-3578.53,5.338,-109.596,6.13,23.91],
+  ['E1-mariaverde','Santa María · Jardines',6350,-6330,813.265,-6.054,35.304,8],
+  ['street-centro-mariaverde','Santa María · Bulevar',6393,-6581,100.769,129.361,-0.933,8.68],
+  ['street-centro-mariaverde-detail','Santa María · Jardines',6400,-6311,40.622,-82.788,-0.381,7.88],
+  ['street-centro-mariaponiente','Santa María · Hacia el oeste',6440.16,-6165.74,42.239,106.307,0.081,8.49],
+  ['street-centro-mariaoriente','Santa María · Hacia el este',6440.16,-6165.74,32.779,-73.08,-0.07,8.39],
   ['H4-bancocentral','Banco Nacional · Avenida Central',-2273,1421,45,-149,29,23.9],
   ['street-centro-bancocentral','Banco Nacional · Avenida Central · Calle',-2276,1416,26,171,-13.8],
   ['street-centro-bancocentral-detail','Banco Nacional · Avenida Central · Fachada',-2277,1413,13.8,-160,-11.4],
@@ -2152,6 +2225,10 @@ function inspect(id,immediate=true) {
   const [,label,x,z,d,b,pitch]=row
   // Some apartment fronts face a passage only five metres wide.
   // Keep the eye in the passage, even after OrbitControls updates.
+  if(/^(?:[A-Z][0-9]-|street-centro-)(?:felipe|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente))/.test(id)){
+    $('#coverage').hidden=false
+    $('#coverage').textContent='Provisional area models · building details estimated'
+  }
   const closeFront=localWalk(id)&&d<12
   if(closeFront) controls.minDistance=5
   deckY=row[7] ?? ({'E2-steps':39,'E2-below':23,'E3-doors':22,'E3-t1':23,'E3-dec':36,'E2-close':43,'E3-stairs':33,'E1-gate':elevation(x,z)+10,'E1-bowl':elevation(x,z)+7,'C4-road':12.3,'C4-bay':11.5,'C3-deck':59.5,'E1-access':15.8,'Z2-deck':66.4,'Z4-deck':110.3,'H1-control':elevation(x,z)+1.1})[id]
@@ -2223,7 +2300,7 @@ function inspect(id,immediate=true) {
     $('#coverage').hidden=false
     const span=id.startsWith('Z')||bridgeRoads.has(Number(id.slice(1)))
     $('#coverage').textContent=span?'Mapped deck · estimated road grade':'Mapped outline · OpenStreetMap'
-    if(id==='w140348509')deckY=elevation(x,z)+3.2
+    if(id==='w140348509')deckY=25
   }
   active=-1
   $('article').hidden=true

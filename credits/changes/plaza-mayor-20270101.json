@@ -1,0 +1,48 @@
+{
+  "key": "plaza-mayor-20270101",
+  "issue": 184,
+  "day": "2027-01-01",
+  "by": "Rolilink",
+  "summary": "Catedral Basílica and Plaza de la Independencia. Recessed and carved masonry, twin towers, street thresholds, gardens and the octagonal bandstand.",
+  "detail": "detailed",
+  "agents": [
+    {
+      "agent": "Codex",
+      "role": "coordination",
+      "model": "GPT-6",
+      "scope": "Source review, contributor records, placement, local viewer and engine checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.3 Astra",
+      "scope": "Relief, belfries, entrances and plaza. Garden beds, trees, furniture and circulation.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "modeling",
+      "model": "GPT-6.2 Sol",
+      "scope": "Street paving materials, approach and camera checks.",
+      "openWeights": "no"
+    },
+    {
+      "agent": "Codex",
+      "role": "review",
+      "model": "GPT-6.3 Astra",
+      "scope": "Compared the rendered group with the original open photographs and checked corrections.",
+      "openWeights": "no"
+    }
+  ],
+  "changes": {
+    "scene/cascocatedral": {
+      "before": null,
+      "after": "5c0fdebba566588117524e62115f9678fb859d67b1ba36cc8cf2ac9837ba7991"
+    },
+    "scene/cascoplaza": {
+      "before": null,
+      "after": "2572c45c6a229289edcf251e27ef1dbd51eed1ff59e724144a8c392f93ba665e"
+    }
+  }
+}

@@ -39,15 +39,17 @@ export function inventory(){
         assert.equal(meta.tile,tile)
         assert(!meta.model)
         const register=layer==='streets'?read('models/street_blocks.json')[meta.district].evidence:
-          meta.study?.register??meta.observed?.register??null
+          meta.study?.register??meta.observed?.register??ledger.areaRegister??null
         let evidence=register?read(register):null
         if(evidence&&(meta.study||layer.startsWith('blocks/'))){
           if(meta.study)evidence={...evidence,sites:{[id]:evidence.sites[id]}}
-          evidence={...evidence,photos:evidence.photos.filter(p=>p.appliesTo.includes(id))}
+          // Area photos inform a local family, without identifying this building.
+          const applies=evidence.scope==='area'?layer:id
+          evidence={...evidence,photos:evidence.photos.filter(p=>p.appliesTo.includes(applies))}
           assert(evidence.photos.length,'No matched photos for '+id)
         }
         add('district/'+id,{kind:'district',name:meta.name||'Building '+id,source,x,z,ref:id,
-          district:meta.district,detail:meta.study?.detail??meta.observed?.detail??'quick',register,levels:meta.levels,note:meta.study?.reason??meta.observed?.reason},
+          district:meta.district,detail:meta.study?.detail??meta.observed?.detail??'quick',register,levels:meta.levels,note:meta.study?.reason??meta.observed?.reason??evidence?.context},
           [ledger.pin,meta,mesh,evidence])
       }
     }
@@ -121,6 +123,9 @@ export function inventory(){
     if(['pedrovia','pedronaves','pedropatio','pedroparadas'].includes(m.id))
       inputs.push('scripts/pedromiguel_plan.py','models/skyline/pedromiguel.plan.json')
     if(m.id.startsWith('naos'))inputs.push('scripts/naos_plan.py','models/skyline/naos.plan.json')
+    if(['cascoplaza','mariaverde','saberverde'].includes(m.id))inputs.push('scripts/'+m.id+'_plan.py',
+      'scripts/coast_paving.py','src/coast_paving.js','src/coast-paving.json')
+    if(m.id==='cascocatedral')inputs.push('scripts/catedral_plan.py')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
       'models/skyline/amadorlocal.py','scripts/amadorpaseo_plan.py')

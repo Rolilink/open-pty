@@ -1,5 +1,6 @@
 import {VertexPages} from './vertex_pages.js'
 import {northRoad} from './north_streets.js'
+import {coastPavingTint} from './coast_paving.js'
 import {westernBanks,roadSurface,westernDetails} from './west_approaches.js'
 import {lakeOutlet,approaches as lockBanks,bankGround,bankRail} from './banks.js'
 import {addCentro} from './centro.js'
@@ -114,6 +115,10 @@ class Batch {
 }
 
 // Approach way IDs adjoining the mapped bridge endpoints.
+// Keep the original single draped surface. The square register identifies
+// the tagged pavers. Their red and pale finishes are visual estimates.
+const plazaRoads=new Set([45788517,45788520,49703438,147097594,387438771,1229705347])
+const plazaWalks=new Set([600782158,600782160,696169822,696169823,696169825,696169826])
 // Retain the draped roadway, including the curves beneath the painted crossings.
 const naosAsphalt=new Set([168306100,661285146,661298075,661298076,661298078,661298079,700669425])
 const naosConcrete=new Set([661298074,661298077,700669421,700669422,700669423,700669424,700671802,700671803])
@@ -413,7 +418,8 @@ export function tileMeshes(data,replaced,elevation=()=>0,bridges=new Set()) {
       site.street(points,width+2,y-.08,roadGround,.09,dense)
     }
     const avenue=id===620917934 || id===1256119013
-    site.tint(avenue || naosAsphalt.has(id) ? 0x646863 : naosConcrete.has(id) ? 0x999991 : width>=9 ? 0xfff6da : 0xf4efe2)
+    site.tint(avenue || naosAsphalt.has(id) ? 0x646863 : naosConcrete.has(id) ? 0x999991 : plazaRoads.has(id) ? 0x9f5d4b : plazaWalks.has(id) ? 0xd0b598 :
+      (bridge ? undefined : coastPavingTint(id)) ?? (width>=9 ? 0xfff6da : 0xf4efe2))
     let triangle
     if (naosRingWays.has(id)) {
       const cutters=[]

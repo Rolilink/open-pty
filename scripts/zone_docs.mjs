@@ -284,6 +284,23 @@ for(const z of zones){
         '[PH Bahía Balboa]('+view('C1-bahiabalboa')+') · [From the viaduct]('+view('C1-bahia-elevado')+') · [Frontage](https://rolilink.github.io/open-pty/map/#street-centro-bahiabalboa-detail) · [Model and estimates](../../../models/skyline/bahiabalboa.md)','',
         '[Park guide and Blender files](../../../models/skyline/cinta_east.md) · [Contributors and reference photos](https://rolilink.github.io/open-pty/contributors/#scene/cintacanchas)',''
       ]:[]),
+      ...(id==='H1'?[
+        '## Plaza de la Independencia','',
+        'Start [above the cathedral]('+view('H1-cascocatedral')+'). Look up at [the doors]('+view('street-centro-cascoumbral')+') and walk back through [the square]('+view('street-centro-cascoplaza')+').','',
+        '[Cathedral model](../../../models/skyline/cascocatedral.md) · [Plaza and bandstand](../../../models/skyline/cascoplaza.md) · [438 provisional buildings]('+view('H1-felipebarrio')+') · [Review #1598](https://github.com/Rolilink/open-pty/issues/1598)',''
+      ]:[]),
+      ...(id==='H4'?[
+        '## Santa Ana on foot','',
+        'Compare [the street network]('+view('H4-santabarrio')+') with [the blocks around Avenida Central]('+view('H4-santacalles')+'). The 860 provisional buildings use [neighborhood references](../../../evidence/blocks/santa-ana.json). [Pick a frontage in #1599](https://github.com/Rolilink/open-pty/issues/1599).',''
+      ]:[]),
+      ...(id==='Z3'?[
+        '## Ciudad del Saber','',
+        'Follow the [campus approach]('+view('street-centro-saberverde')+') to [the crossings]('+view('street-centro-saberverde-detail')+'). The [landscape sample](../../../models/skyline/saberverde.md) sits among [253 provisional buildings]('+view('Z3-saberbarrio')+'). [Check one entrance in #1600](https://github.com/Rolilink/open-pty/issues/1600).',''
+      ]:[]),
+      ...(id==='E1'?[
+        '## Santa María','',
+        'Compare [the district sample]('+view('E1-mariabarrio')+') with [the boulevard]('+view('street-centro-mariaverde')+'). The [planting guide](../../../models/skyline/mariaverde.md) distinguishes estimated verges from the road geometry. [Review the 365 provisional buildings in #1601](https://github.com/Rolilink/open-pty/issues/1601).',''
+      ]:[]),
       ...(id==='H4'?[
         '## Avenida Central and Balboa','',
         '[Banco Nacional from above]('+view('H4-bancocentral')+') · [Street view]('+view('street-centro-bancocentral')+') · [Doors and canopy]('+view('street-centro-bancocentral-detail')+')','',
