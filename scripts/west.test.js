@@ -143,7 +143,8 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste','cincuentaoeste','cincuentalocales','cincuentatorres','calidonialocales',
           'uruguaylocales','obarriolocales','argentinalocales','uruguaytorres',
           'bellavistatorres','aquilinotorres',
-          'calidoniafrentes','balboaaltas','paitillaaltas','cangrejooeste'].includes(m.id)
+          'calidoniafrentes','balboaaltas','paitillaaltas','cangrejooeste',
+          'bellavistaaltas','cangrejoaltas','paitillasur'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
     assert.deepEqual(names,finishes.sort())

@@ -1,0 +1,57 @@
+{
+  "key": "cangrejo-mas-torres",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Five high-rises in El Cangrejo: Marquis, Cranc, Aurora, Sky Swiss and Mirador del Cangrejo. Heights and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the five towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviews of the five towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/cangrejoaltas": {
+      "before": null,
+      "after": "3a9bd172cc0a1d4e5d43e0a033c971ba0e357bb0240b5589f06880093a2b9df7"
+    },
+    "district/w383829625": {
+      "before": "54d659e9eace9556540ea9586f4b9b306766db1b5281221e776beea3b32f530c",
+      "after": null
+    },
+    "district/w1349030401": {
+      "before": "b96d8eda00bf2b164abaa44de0d0feb2ce28213851a1f21c22404ad8dda7ad28",
+      "after": null
+    },
+    "district/w1349030395": {
+      "before": "613e7bc9a81695c34aa71c94fdc7afb72a44bba82a6cc38c5de5a433ebbcaa36",
+      "after": null
+    },
+    "district/w1349030404": {
+      "before": "d5eb5bfd4ba5841f2fa728e03d4558b0684914e79cda726b39e79e0ea3dcb975",
+      "after": null
+    },
+    "district/w769983083": {
+      "before": "d7fa8e0b32c47d2c211189c5eb0e5af1f2e424f861ed1292d269d0ef4eb94c55",
+      "after": null
+    }
+  }
+}
