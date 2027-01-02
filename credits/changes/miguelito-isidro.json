@@ -1,0 +1,48 @@
+{
+  "key": "miguelito-isidro",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 169,
+  "summary": "San Isidro station on Metro Line 1 and the street floor of Carretera Transístmica around it. Dimensions are estimates.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Ranked the zone, planned the scenes, checked paired views, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Collected open map data and photos, fitted cameras and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Built each scene in Blender and applied the review corrections."
+    },
+    {
+      "role": "review",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Independent reviewers in fresh sessions compared photos and renders. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/smisidro": {
+      "before": null,
+      "after": "74d59b0b6c59391ff18ac925365d7231d2c029056f8e180ad099ee918fa9d9ef"
+    },
+    "scene/smisidrovia": {
+      "before": null,
+      "after": "844a35ede7d9a8cd6acb7c20efe2bafe583f475d651c4c5427f5649dfbbc1b94"
+    }
+  }
+}

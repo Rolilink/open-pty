@@ -7,6 +7,7 @@ const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
 // each footprint without flattening the terrain or adding a scene pad.
 const restoredStops=[
   ['metro1',1268,-8759,12],   // Los Andes
+  ['metro1',650,-10502,14],   // San Isidro, raised toward the height read from street photos
   ['metro2',2334,-6631,15],   // Paraíso, raised toward the height read from street photos
   ['metro2',4245,-7426,12],   // Villa Lucre
   ['metro2',10955,-10298,12], // Don Bosco
@@ -15,7 +16,7 @@ const restoredStops=[
 // Keep Pedregal's existing piers and lower lift beneath its tagged 15 m roof.
 const levelStops=[...restoredStops,['metro2',9977,-9939,8.2]]
 // Stretches where a street scene draws the viaduct piers itself: west, east, north, south.
-const ownedPiers=[[2200,2615,-6700,-6500]]
+const ownedPiers=[[2200,2615,-6700,-6500],[525,800,-10570,-10430]]
 
 export function nativePads(active=sites) {
   return [[14230,-10250,10.65,385,500],...active.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]

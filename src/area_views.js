@@ -53,5 +53,21 @@ export const areaViews=[
   ['S1-smcalle16casas','Monte Oscuro · Casas de Calle 16',1905,-6160,460,25,42],
   ['street-centro-smcalle16casas','Calle 16 hacia el este',1938.78,-6144.47,14,-60,-5],
   ['street-centro-smcalle16casas-detail','Frente de la iglesia',1735.61,-6142.58,14,10,-10],
-  ['street-centro-smcalle16casasa','Taller y casas del este',2014.17,-6149.83,14,45,-7]
+  ['street-centro-smcalle16casasa','Taller y casas del este',2014.17,-6149.83,14,45,-7],
+  ['S3-smisidro','San Miguelito · Estación San Isidro',638,-10518,190,25,42],
+  ['street-centro-smisidro','Estación San Isidro desde el este',709.57,-10489.74,14,75.0,-12],
+  ['street-centro-smisidro-detail','Ascensor y puente sur',615.54,-10492.22,14,69.2,-8],
+  ['street-centro-smisidroa','Escaleras de la isleta',585.22,-10512.54,14,-85.3,-8],
+  ['S3-smisidrovia','San Miguelito · Transístmica en San Isidro',660,-10500,379,25,42],
+  ['street-centro-smisidrovia','Transístmica hacia San Isidro',771.94,-10464.14,14,68,-3],
+  ['street-centro-smisidrovia-detail','Entrada del retorno',744.5,-10471.62,14,72,3],
+  ['street-centro-smisidroviaa','Acera sur de la estación',573.45,-10508.01,14,-110,-2],
+  ['S3-smcuarta','San Miguelito · Avenida 4ta',4305,-11078,201,25,42],
+  ['street-centro-smcuarta','Avenida 4ta hacia el noroeste',4344.78,-11033.4,14,50,0],
+  ['street-centro-smcuarta-detail','Cuneta y drenaje',4311.07,-11069.31,14,30,8],
+  ['street-centro-smcuartaa','Boca de la calle lateral',4262.53,-11132.6,14,42,0],
+  ['S3-smcuartacasas','San Miguelito · Casas de Avenida 4ta',4310,-11080,218,25,42],
+  ['street-centro-smcuartacasas','Avenida 4ta hacia el noroeste',4309.07,-11081.98,14,10,-2],
+  ['street-centro-smcuartacasas-detail','Casa con tejas',4317.48,-11076.64,14,-102.2,0],
+  ['street-centro-smcuartacasasa','Casa escalonada',4307.11,-11054.16,14,98.0,6]
 ]
