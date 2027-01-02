@@ -41,5 +41,9 @@ export const areaViews=[
   ['H1-cf03','San Felipe · Av. B y Calle 8 Este',-1688,1872,121,25,42],
   ['street-centro-cf03','Av. B y Calle 8 Este',-1663.35,1886.24,14,-20.0,-14.0],
   ['street-centro-cf03-detail','Av. B y Calle 8 Este · detalle',-1718.51,1858.3,14,-130.0,-12.0],
-  ['street-centro-cf03a','Av. B y Calle 8 Este · esquina',-1719.06,1882.11,14,-60.0,-10.0]
+  ['street-centro-cf03a','Av. B y Calle 8 Este · esquina',-1719.06,1882.11,14,-60.0,-10.0],
+  ['H2-cf05','San Felipe · Calle 4a Este y Calle 3a Este',-1530,1918,161,25,42],
+  ['street-centro-cf05','Calle 4a Este y Calle 3a Este',-1477.23,1961.54,14,38.2,-18.0],
+  ['street-centro-cf05-detail','Calle 4a Este y Calle 3a Este · detalle',-1512.39,1923.07,14,-147.3,-20.0],
+  ['street-centro-cf05a','Calle 4a Este y Calle 3a Este · esquina',-1584.59,1902.33,14,-28.8,-18.0]
 ]

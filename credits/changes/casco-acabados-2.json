@@ -1,0 +1,47 @@
+{
+  "key": "casco-acabados-2",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "Shared street finishes gain herringbone brick, clay tile, corrugated sheet and rubble. These scenes keep their geometry and colours.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Shared ground shader and finish codes"
+    }
+  ],
+  "changes": {
+    "scene/andresbello": {
+      "before": "eb7e3eb8e5b4e12cc9acfb98f824fd82ddaf8379147e8f2587a18000d2825c7f",
+      "after": "2d711476f2437a7a52aec0138ec2b4bd2ba00bd528cacb4d3c4aa5cfc29c4981"
+    },
+    "scene/argentina": {
+      "before": "645578519dc68a98aa036d4db0c9dabd697375dac7f4bb27a1513c0f976b884b",
+      "after": "c961c3412f2cddca1924129b5a8276ccfc6725f89ffead2f449563ca2ee90c00"
+    },
+    "scene/argentinaeste": {
+      "before": "a199c03b96fa2cdcff4e898f3526f0200c3a6a315bde9155b46fb095e92bc6af",
+      "after": "1c52d59e692d0ee72bb1aa661699f07a440f002dd4bfd6ef1f8ef032704a4c33"
+    },
+    "scene/argentinafrentes": {
+      "before": "c38cf1886c75c478a473e4b910d46fbbd4a4cade406c4668e235bce07b66aee0",
+      "after": "d1280b6513a47619b172d9c42b52a0454bfeb4ab3de58a9e6465f6e54389ed79"
+    },
+    "scene/uruguay": {
+      "before": "97bbff8f76d942ecefff9210184fa91ac20a9f6fa6c3d61fd7d0c5d0147d951d",
+      "after": "f6b73e201da0455f26a2d3f2e5df8c3b062fcdf226d9bd046636c5fcc8c6641c"
+    },
+    "scene/uruguayeste": {
+      "before": "aa360559e19219edf7f04d9d4fd4689aefd6eab84afdece152d81c7c511b7535",
+      "after": "6e477b0d01d55107096982b58162ef204f329080f88fb5321beeda166bc707a7"
+    },
+    "scene/uruguayfrentes": {
+      "before": "1d66d7efcdd29301cefc5ded02798be6014fc48d63de11118b04db2bd09badfa",
+      "after": "534737b1819efc2ee94d2d715d1be24da2a24a8b6463f9169b16fd9c414ea98f"
+    }
+  }
+}

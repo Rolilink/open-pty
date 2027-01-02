@@ -294,9 +294,24 @@ class Scene:
                 count += len(part.faces)
         return count
 
+    def _merge_shades(self, near=6):
+        """Fold rare colours into a common one of the same finish within `near` of 255 per channel."""
+        uses = Counter(face[0] for part in self.parts for face in part.faces)
+        kept, fold = defaultdict(list), {}
+        for color, _ in sorted(uses.items(), key=lambda row: (-row[1], row[0])):
+            rgb = tuple(int(color[1][i:i+2], 16) for i in (0, 2, 4))
+            group = kept[color[0], color[2:]]
+            same = next((c for v, c in group if max(abs(a-b) for a, b in zip(v, rgb)) <= near), None)
+            fold[color] = same or color
+            if not same:
+                group.append((rgb, color))
+        for part in self.parts:
+            part.faces = [(fold[face[0]], *face[1:]) for face in part.faces]
+
     def build(self, scope, limit=90000, far_limit=6000, distant=0):
         """Save the scene. distant: how many of the tallest middle parts also stay in the far mesh."""
         guard()
+        self._merge_shades()
         # The shared street base comes on top of the scene's own budget.
         far_limit += self._distant_ground()
         tops = {p.name: max(q[2] for f in p.faces for q in f[1]) for p in self.parts if p.faces}

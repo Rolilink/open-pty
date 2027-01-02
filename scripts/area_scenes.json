@@ -1022,7 +1022,41 @@
    "w301269022",
    "w387441875"
   ],
-  "zone": "H2"
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1469.0,
+    "z": 1972.0,
+    "bearing": 321.8,
+    "pitch": 18.0,
+    "label": "Calle 4a Este y Calle 3a Este",
+    "caption": "Casa Arze on the corner of Calle 3a Este and Avenida Central, with its wrap-round balconies and the teal galleries of Casa Rosada beyond"
+   },
+   {
+    "x": -1519.5,
+    "z": 1912.0,
+    "bearing": 147.3,
+    "pitch": 20.0,
+    "label": "Calle 4a Este y Calle 3a Este · detalle",
+    "caption": "Calle 4a Este looking south: wood doors under taupe arches, the peach house with its green timber gallery, and the white pair with olive joinery"
+   },
+   {
+    "x": -1591.0,
+    "z": 1914.0,
+    "bearing": 28.8,
+    "pitch": 18.0,
+    "label": "Calle 4a Este y Calle 3a Este · esquina",
+    "caption": "The propped ruins of Calle 5a Oeste, with the wavy balcony, the fan-patterned red rail and the sheet screens above"
+   }
+  ],
+  "limits": [
+   -1588.84,
+   -1471.44,
+   1865.42,
+   1964.78,
+   -2.7,
+   16.24
+  ]
  },
  "cf06": {
   "area": "casco",

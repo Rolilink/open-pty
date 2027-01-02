@@ -24,6 +24,7 @@ Each link opens at eye level. Parts that no open photo shows are inferred from t
 
 - [Casco Antiguo · Palacio Nacional y Teatro Nacional](https://rolilink.github.io/open-pty/map/#street-centro-cfpalacionacional) · [from above](https://rolilink.github.io/open-pty/map/#H2-cfpalacionacional) · [notes](../../../models/skyline/cfpalacionacional.md)
 - [Casco Antiguo · Palacio Bolívar](https://rolilink.github.io/open-pty/map/#street-centro-cfpalaciobolivar) · [from above](https://rolilink.github.io/open-pty/map/#H2-cfpalaciobolivar) · [notes](../../../models/skyline/cfpalaciobolivar.md)
+- [San Felipe · Calle 4a Este y Calle 3a Este](https://rolilink.github.io/open-pty/map/#street-centro-cf05) · [from above](https://rolilink.github.io/open-pty/map/#H2-cf05) · [notes](../../../models/skyline/cf05.md)
 
 ## One task to try
 

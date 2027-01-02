@@ -36,12 +36,48 @@
     }
   ],
   "changes": {
+    "district/r18208304": {
+      "before": "ab4d4bb95ac8bf3bceaa443254491cc7484db7181be80b337ed9c9fcdf874754",
+      "after": "37ac6d3712d6b06e3210da53b5ec553d3c3c44056515b9d73d35c1e8b42b1274"
+    },
     "district/r19098990": {
       "before": "fc43cb986887e6fb16af0c6c1c12176a757d3c2680614101ef0abd2f5fb36862",
       "after": null
     },
+    "district/w1174762550": {
+      "before": "dec955f5dc199ba2e26df5744bf68796abda09e095395a99787b5b9fccd23b59",
+      "after": null
+    },
     "district/w1272583931": {
       "before": "19b2c0dffa2ccbe18dade0a712e4891019334b52a8abf19327659d467d9d5f75",
+      "after": null
+    },
+    "district/w1272613850": {
+      "before": "3e77b42a6c111688ec876550c148d4f65a192530413443e84869527238e1f50a",
+      "after": null
+    },
+    "district/w1272613851": {
+      "before": "a0ba9c9af088e0fca6e0fb8dbbc04666ebd7c66ab28990988aaf9a3c8a6e915c",
+      "after": null
+    },
+    "district/w1272613857": {
+      "before": "7bda0ebcbf6075e00097f4f4ccd852bbe73bed8f79d8240fd688b0ca2c78087a",
+      "after": null
+    },
+    "district/w1272613858": {
+      "before": "152e371cf2aa52466708eb097680a6e0a775579ece733706b50bacb66e9c0b91",
+      "after": null
+    },
+    "district/w1272613859": {
+      "before": "145f33d101af099051d729e946f5cd6d4ae5c34ca458831cb427ec2f33a95334",
+      "after": null
+    },
+    "district/w1272613860": {
+      "before": "723abf61e3687e8a8460cecdbb5ad6308ca45964e2ce2d0d568dcf0f2168589f",
+      "after": null
+    },
+    "district/w1272613861": {
+      "before": "0a7b358f540468969946e1edf1df7b87797ddd025013874ab23e5c4bc8a875ec",
       "after": null
     },
     "district/w1273550658": {
@@ -68,8 +104,20 @@
       "before": "1d9d93cd91ec69d0457d0f44ba72452cfd8692380318533f29d1636a938bbb42",
       "after": null
     },
+    "district/w301268659": {
+      "before": "43f68bd27b1efc2a78af7df7c740a88dfa56e0979cae3dc8d12f18592efe76b1",
+      "after": null
+    },
+    "district/w301268770": {
+      "before": "426bde4c5841b62dfaf313f40225e42e0ce7663555d8585c8c8dacda9cc9f817",
+      "after": null
+    },
     "district/w301268795": {
       "before": "bd74588b28604cff5851386126b533de68cb3d8cd34e198051ad8a84e5c44c3e",
+      "after": null
+    },
+    "district/w301268829": {
+      "before": "06edfb9b3ca7ea301aea0df476b59a57fae99410f4a7a7f49c76199df6174f60",
       "after": null
     },
     "district/w301268840": {
@@ -88,9 +136,25 @@
       "before": "0782a734680f2dd64a0ca314c91b40a1527eb5125b033867f927a84643465598",
       "after": null
     },
+    "district/w301269013": {
+      "before": "99ef84784a283c9c167b13514b65f0122e31735a15b180218d0304a47eb3cfbc",
+      "after": null
+    },
     "district/w301269016": {
       "before": "07ad00699bdb4930df1a01dd5b64234f622dc7bad539150d34fa73d10ba6f2b3",
       "after": "5a24f0dd05214f6a75ef38cf1bc57e27c504462353fcec4d038f5f03a470691f"
+    },
+    "district/w301269022": {
+      "before": "e483d4c551971a862061aa0bcf8523acc508e511e197e119deca986addb9564c",
+      "after": null
+    },
+    "district/w301269026": {
+      "before": "03b7cafcc0e5fa86ebbc9c14f741bf1acfb3a1761e72c7dbebfbfcbab2f350f1",
+      "after": null
+    },
+    "district/w387441875": {
+      "before": "ad8867feece352ca2a9ec2e12ffbf9da8ff2cd11ab2b454cb27a1904881a5af3",
+      "after": null
     },
     "district/w666335620": {
       "before": "b83b28b4b68ad0c3c89acf095c887bbeb1d53e40569d5095d18eeb767ff9756c",
@@ -98,15 +162,47 @@
     },
     "scene/cf01": {
       "before": null,
-      "after": "dcb62a4a753410c2c9ffd1557b6edcf2becc8c643f6c509500434e4522db9be5"
+      "after": "8459d6d89d29ddf436c3d70134c855b50d4d8aed638a8afa9dab098e6c1c114b"
+    },
+    "scene/cf02": {
+      "before": "981d9f033ed951d70327d916c3e0391ccffdaebad808ffd31e8532beb6e432ac",
+      "after": "e7f0f163664601fd5806180b2da972b00bb3767cb751eab4042898ef794d58d2"
+    },
+    "scene/cf03": {
+      "before": "2c1938e745607cdb7f0a7fa050a94284323a8987296416afb5ed053fbda7e0e3",
+      "after": "cf0905599c0e9c3bf400be74e271849316f22af04eeb788a022e6cf0c5a13bae"
+    },
+    "scene/cf05": {
+      "before": null,
+      "after": "2a838a8d540c218f74f7d88b622c98a92da78c26d3379d4ba7494ab0ba86e7e0"
     },
     "scene/cfcompania": {
       "before": null,
-      "after": "9a44f7d7b37fe72ba6dbd080f58249f4124816723d652987ab97bb6fb595e4a0"
+      "after": "f9154bb9903e53f9aa69f07d3dbe7fc8e103dac31652116e4c2260a76d36aa5a"
+    },
+    "scene/cfgarzas": {
+      "before": "1f4482474dfecedc2cf04cc0d890341e44787c2b448b338270beb64a9a470edf",
+      "after": "df0c2e7ba7d8a8b1f98cee4d8c43cdabef18b0ce1ecd0757a56d54bebab2df80"
+    },
+    "scene/cfpalaciobolivar": {
+      "before": "755a358455d76c8df729db996ae1986dacd562a1c4f699403932ef75f98b7b32",
+      "after": "da5eddfe71394170a8ca4ddcacec68c28ac8790601bc2ef13a8198060ebf3204"
+    },
+    "scene/cfpalacionacional": {
+      "before": "0b539b5862cc592cf9e53323b59e6cbb16ed27aa0cd3f837f5a6b020e3ff5b94",
+      "after": "f961a4451475b62ac2176cf2ff00043542f859e5b3f2e49565eb2cd3da8952ec"
+    },
+    "scene/cfplazamayor": {
+      "before": "dee3fb72a925303b19339483e8e2e7acbcd66cd27e6f4c33aee76ef3fceca76b",
+      "after": "df6e599efe326ebf7ae1bd40005cddaab98283cd85ba548e172bf83ef87d72b4"
     },
     "scene/csava": {
       "before": null,
-      "after": "e5d52bafdae3c93428caf759ec53a13cd355da1f01fc6aff9473f6c0a4bec712"
+      "after": "af6acbd3e72078018eecaf0d46ae56ab7cc09bf62a7766b1d6be23d5c7fcd44f"
+    },
+    "scene/cspmayor": {
+      "before": "dd27a26c85a490b8c60fa6cec6276693f750500cbedaebc91b80eb11621cb9de",
+      "after": "b9b5dfd154045a3b8a79aeb8986517023897e726513ffc3b8d8af4e9b197e92c"
     }
   }
 }
