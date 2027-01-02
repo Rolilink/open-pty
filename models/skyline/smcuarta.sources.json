@@ -22,7 +22,7 @@
   "title": "OpenStreetMap way 179981183 · Avenida 4ta",
   "date": "2024-05-24",
   "url": "https://www.openstreetmap.org/way/179981183/history/12",
-  "modifications": "Mapped geometry projected to scene metres. Observed: Full 193 m stretch and both verges from 1212087906614616, 829351858693859, 3747768015540933, 382183034845798, 1735401350330061, 1509995173230010, 2186610058350994, 697291209189654. Left plain or unseen: Ground behind the houses and beyond the visible verges. Estimates: Carriageway 6.2 m ±0.5, gutter 0.7 m ±0.15, kerb 0.14 m ±0.05, drain depth 0.24 m ±0.1, poles 10.5 m ±1.5, trees 5.5 to 11 m ±2."
+  "modifications": "Mapped geometry projected to scene metres. Observed: Full 193 m stretch and both verges from 1212087906614616, 829351858693859, 3747768015540933, 382183034845798, 1735401350330061, 1509995173230010, 2186610058350994, 697291209189654. Left plain or unseen: Ground behind the houses and beyond the visible verges. Estimates: Carriageway 6.2 m ±0.5, gutter 0.7 m ±0.15 wide and 0.15 m ±0.05 deep, kerb 0.14 m ±0.05, drain depth 0.24 m ±0.1, poles 10.5 m ±1.5, trees 5.5 to 11 m ±2."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -179,7 +179,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 3747768015540933 by kaart_1, CC BY-SA 4.0",
-  "observations": "Raised lawn behind a low kerb, sloped gutter with an open drain pocket, concrete and timber poles, transformer pole on the northeast side.",
+  "observations": "Raised lawn behind a low kerb, dark recessed sloped gutter with an open drain pocket, concrete and timber poles, transformer pole on the northeast side.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -387,7 +387,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 2186610058350994 by kaart_1, CC BY-SA 4.0",
-  "observations": "Grass and dirt verges, concrete path down to a house, trees on both sides, pole on the southwest side.",
+  "observations": "Grass verges with shrubs, a narrow concrete path down to a house, trees on both sides, pole on the southwest side.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",

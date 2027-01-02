@@ -479,7 +479,7 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, back=0, **st):
     eave = min(rf[3] if len(rf) > 3 else .4, max(.12, gap*.6))
     depth = max(-local(f0, p)[1] for p in h.shape.exterior.coords)
     yard = biggest(h.shape.intersection(rect(f0, -30, W+30, -back, 30))) if back else Polygon()
-    shape = biggest(h.shape.difference(yard)) if back else h.shape
+    shape = biggest(h.shape.intersection(rect(f0, -30, W+30, -200, -back))) if back else h.shape
     f = plane(f0, -back)
     # Floor inside the outline only: the street scene leaves the outline open.
     if back:
@@ -500,6 +500,12 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, back=0, **st):
         body = biggest(body.intersection(rect(f, -30, W+30, -split, 30)))
         rshape = biggest(rshape.intersection(rect(f, -30, W+30, -split, 30)))
         block(h, f, rear, dy, wc[1] if len(wc) > 1 else top, wrf, C(wc[0]) if wc else h.wall, min(eave, .3))
+    # roofs: rectangles (u0, u1, d0, d1) that replace the single roof, leaving recesses open to the sky.
+    extra_roofs = []
+    if 'roofs' in st:
+        rshape, *extra_roofs = [biggest(rshape.intersection(rect(f, *r))) for r in st['roofs']]
+    assert max(local(f, q)[1] for q in rshape.exterior.coords) < .05 or not back, key
+    assert max(local(f, q)[1] for q in body.exterior.coords) < .05 or not back, key
     sides = st.get('sides', {})
     for e in ring(f, body):
         facing = e.n[0]*f.n[0]+e.n[1]*f.n[1]
@@ -538,6 +544,8 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, back=0, **st):
     if kind != 'n':
         cap(h.core, C('8e8a82'), body, h.floor+top-.01)
         h.top = cover(h.core, rshape, f, h.floor+top, kind, rcol, rise, eave, gable, st.get('under', '6f6a60'))
+        for r in extra_roofs:
+            cover(h.core, r, f, h.floor+top, kind, rcol, rise*.6, min(eave, .15), gable, st.get('under', '6f6a60'))
         if 'stripes' in st:
             stripes(h, rshape, f, h.floor+top, rise, st['stripes'], eave)
     if 'screen' in st:
@@ -594,23 +602,20 @@ house('38911', 'Casa crema con portal cerrado', [2.7], 'dcc4a8', ('g', '8a6e62',
       screen=('dcc4a8', 'O .4 1.8 1.1 1.2; O 2.55 1.1 0 2.3; O 4.0 1.7 1.1 1.2; O 6.0 1.7 1.1 1.2'),
       cage='4a3a30', pitch=.2, steps=[(3.1, 1.3)], bars='4a3a30')
 
-house('38910', 'Casa verde claro con cochera', [2.8], 'a8c46a', ('g', '8a5a4a', .8, .4),
-      'w .6 1.6; d 2.8 1.0; w 5.6 1.8', inset=4.0, back=1.0, inner='7e9452', ceil='5a5a50', gable='b4cc7a',
-      cols=([.02, .42, .98], 'ecebe4', .22), par=[('bal', .2, 3.8, 'ecebe4')], plinth='a8c46a', bars='eeeeea', floor='a8a090')
+house('38910', 'Casa verde claro con cochera', [2.8], 'a8b47e', ('g', '8a5a4a', .8, .4),
+      'w .6 1.6; d 2.8 1.0; w 5.6 1.8', inset=4.0, back=1.0, inner='8a9468', ceil='5a5a50', gable='b0ba8a',
+      cols=([.02, .42, .98], 'ecebe4', .22), par=[('bal', .2, 3.8, 'ecebe4')], plinth='a8b47e', bars='eeeeea', floor='a8a090')
 
 
 def green(h):
-    # 38909: ramped entry between green piers and a dense white grille.
-    f = h.f
-    for u in (0, 2.3, 3.7, h.W-.35):
-        f.box(C('2fae3a'), u, u+.35, h.base, h.height, -.05, .12, h.mid)
-    f.box(C('2fae3a'), 0, h.W, h.height-.3, h.height, -.05, .1, h.mid)
-    steps(f, 3.15, 1.1, h.mid, 'b0aca2')
+    # 38909: steps up to the recessed entry beside the projecting bay.
+    steps(h.f, 2.6, 1.1, h.mid, 'b0aca2')
 
 
-house('38909', 'Casa verde con verjas blancas', [2.9], '2fae3a', ('s', 'a0a4a2', .5, .4),
-      'w .45 1.7 .9 1.4; D 2.7 .95 0 2.3; w 4.2 3.2 .9 1.4', lift=.35, back=1.6, bars='f0f0ec', frame='f0f0ec', door='d8d8d2',
-      glass='8a9090', sides={'L': ('2fae3a', 'w 3 1.2; w 8 1.2')}, extra=green)
+house('38909', 'Casa verde con verjas blancas', [2.9], '5c9a5e', ('s', 'a0a4a2', .5, .4),
+      'w .4 1.3 .9 1.4; D 2.1 1.0 0 2.3; w 3.5 1.5 .9 1.4; w 5.9 1.6 .9 1.4', notch=[(-1, 5.4, -1.5, 5)],
+      lift=.35, back=1.6, bars='f0f0ec', frame='f0f0ec', door='d8d8d2',
+      glass='8a9090', sides={'L': ('5c9a5e', 'w 3 1.2; w 8 1.2')}, extra=green)
 
 # Southwest side ---------------------------------------------------------------------
 house('36988', 'Casa baja entre árboles', [2.7], 'b8b4aa', ('x', '8e908c', .7, .4),
@@ -637,15 +642,15 @@ def stepped(h):
 
 
 house('36992', 'Casa escalonada con cochera alta', [3.0], '9a5a52', ('S', '8a8c8e', .8, .3),
-      'w 1.0 1.6 1.4 1.1; w 3.6 1.4 1.4 1.1; d 6.0 1.0; w 8.4 1.6 1.4 1.1', back=0, inset=5.5, lift=-1.0, nocap=True,
+      'w 1.0 1.6 1.4 1.1; w 3.6 1.4 1.4 1.1; d 6.0 1.0; w 8.4 1.6 1.4 1.1', back=0, inset=5.5, lift=-1.0, nocap=True, roofs=[(-30, 40, -200, -5.5)],
       wings=[(15, -1.6, ('x', '8e4a40', 1.0), '8a5a4c'), (24, -3.2, ('s', '7e8284', .7), '9a9488')],
       dado=('8e8a82', 1.0), bars='3a3430', sides={'L': ('9a5a52', 'w 2 1.4 1.4 1.1; w 6 1.4 1.4 1.1')}, extra=stepped)
 
 # Middle stretch, northeast side -------------------------------------------------------
 house('61240', 'Casa melocotón de esquina', [2.9], 'd8b48e', ('S', '8a847a', .5, .5),
-      'k 1.2 1.0 0 2.2; w 3.0 1.4 1.0 1.1', notch=[(0, 5.5, -5.5, 5)], back=1.4, nocap=True, under='5a544c',
+      'k 1.2 1.0 0 2.2; w 3.0 1.4 1.0 1.1', notch=[(-1, 5.5, -5.5, 5)], roofs=[(5.5, 40, -200, 5), (-30, 5.5, -200, -5.5)], back=1.4, nocap=True, under='5a544c',
       fence=(5.3, 'G .3 3.6 1.6; s 3.8 7.5 .9; m 7.5 12.5 1.5', 'b5b0a5', '9a9e9c'),
-      extra=lambda h: [h.f.box(C('6a645c'), u, u+.12, h.height-.1, h.height+.05, -.2, .45, h.near) for u in (6, 7.5, 9, 10.5, 12)])
+      extra=lambda h: [h.f.box(C('6a645c'), u, u+.12, h.height-.1, h.height+.05, -.2, .45, h.near) for u in (6.5, 8, 9.5, 11, 12.3)])
 
 
 def yellow(h):
@@ -659,8 +664,8 @@ def yellow(h):
         wall(bars_near, [p, q], lambda x, z: scene.walk_y(x, z)+.5, .4, C(c), .24, sink=0)
 
 
-house('38905', 'Casa amarilla con muro pintado', [2.8], 'dcb43c', ('g', '9a9a94', .6, .5),
-      'g .8 1.6; k 3.2 1.0 0 2.2; g 4.6 1.4; d 7.6 1.0', notch=[(6.4, 12, -6, 5)], back=4.0, nocap=True,
+house('38905', 'Casa amarilla con muro pintado', [2.8], 'd2b45e', ('g', '9a9a94', .6, .5),
+      'g .8 1.6; k 3.2 1.0 0 2.2; g 4.6 1.4; d 7.6 1.0', notch=[(6.4, 12, -6, 5)], roofs=[(-30, 6.4, -200, 5), (6.4, 40, -200, -6)], back=4.0, nocap=True,
       grid='2e2e2c', trim='ece6d0', door='7a4a30', fence=(5.3, 'w 6.6 10 1.4', 'a8c4bc'), extra=yellow)
 
 
@@ -721,9 +726,9 @@ house('29318', 'Casa blanca con bloques naranja', [2.7], 'e4e2da', ('s', '9a9c9a
       block='c8784a', bars='6a4a3a', door='4a3a30', steps=[(2.75, 1.4)],
       extra=lambda h: h.f.box(C('c8c6c0'), h.W-1.2, h.W, -.6, .45, 0, .5, h.mid))
 
-house('81955', 'Casa naranja', [2.7], 'd88a50', ('s', '7e6a60', .5, .4),
+house('81955', 'Casa naranja', [2.7], 'cc9468', ('s', '7e6a60', .5, .4),
       'w .8 1.5; w 3.4 1.6; D 5.8 1.0', back=3.5, bars='f0f0ea', frame='f0f0ea', door='6a4a3a', trim='f0ece4',
-      sides={'L': ('d88a50', 'w 2 1.3')},
+      sides={'L': ('cc9468', 'w 2 1.3')},
       extra=lambda h: shed(h, 5.4, 8.0, -1.5, .0, 2.95, 2.8, '6e5a50', '4a4a48', 2, h.mid))
 
 
@@ -746,31 +751,31 @@ def carport(h):
     run('p', [f.at(W, 0, 3.4)[:2], f.at(W, 0, .5)[:2]], 1.6, 'b5b0a5', '5a4a40')
 
 
-house('81956', 'Casa azul con cochera alta', [2.8], '3a9ac8', ('s', '9a9c9c', .5, .4),
+house('81956', 'Casa azul con cochera alta', [2.8], '5c94b0', ('s', '9a9c9c', .5, .4),
       'g .8 1.5; d 3.0 1.0; g 4.6 1.4', back=1.0, lift=.3, grid='f0f0ea', door='e8e8e4', frame='f0f0ea', extra=carport)
 
 
 def pink(h):
     # 29319: white canvas awning on the left, rust sheet lean-to and gate on the right.
     f, W = h.f, h.W
-    f.wedge(C('e8e6e0'), .1, 3.0, 2.6, 2.2, 0, 1.3, .04, h.mid)
-    f.box(C('e8e6e0'), .1, 3.0, 1.95, 2.2, 1.27, 1.3, h.mid, True)
-    for u in (.2, 2.9):
+    f.wedge(C('e8e6e0'), .1, 2.0, 2.6, 2.2, 0, 1.3, .04, h.mid)
+    f.box(C('e8e6e0'), .1, 2.0, 1.95, 2.2, 1.27, 1.3, h.mid, True)
+    for u in (.2, 1.9):
         f.box(M('6a6a68'), u-.03, u+.03, h.base, 2.2, 1.2, 1.26, h.mid, True)
     shed(h, 7.6, W, -1.5, 1.2, 3.0, 2.6, '6e4a40', '6a3a30', 2)
     f.box(M('9a9a96'), 8.4, W-.1, h.base, 2.0, .9, .95, h.mid, True)
     for y in (.3, 1.1, 1.9):
         f.box(M('8a3a2e'), 8.4, W-.1, y, y+.06, .95, 1.0, h.near)
-    f.box(C('d8d4cc'), 4.6, 7.4, h.base, .35, .3, .6, h.mid, True)
+    f.box(C('d8d4cc'), 5.0, 7.4, h.base, .35, .3, .6, h.mid, True)
 
 
-house('29319', 'Casa rosada con arco', [2.9], 'dca0c0', ('g', '8a4a48', .9, .5),
-      'w .6 2.0; a 3.2 1.0 0 2.4; w 4.8 2.4', back=.6, lift=.2, bars='5a4a50', glass='2e2a2c', gable='e0b0c8',
-      steps=[(3.7, 1.3)], extra=pink)
+house('29319', 'Casa rosada con arco', [2.9], 'd2a6bc', ('g', '8a4a48', .9, .5),
+      'w .4 1.4; a 3.6 1.0 0 2.4; w 5.0 2.3', back=.6, lift=.2, bars='5a4a50', glass='2e2a2c', gable='d8b2c4',
+      steps=[(4.1, 1.3)], extra=pink)
 
-house('29321', 'Casa verde limón', [2.8], '9ccc4a', ('x', '7a7c78', .7, .5),
+house('29321', 'Casa verde limón', [2.8], 'a0b46c', ('x', '7a7c78', .7, .5),
       'b 1.0 1.3 1.1 1.1; k 3.3 1.0 0 2.2; b 5.2 1.3 1.1 1.1; v 7.0 .9 2.1 .35', lift=.5, block='e8e8e0',
-      steps=[(3.8, 1.3)], stepc='8ab84a', fence=(5.5, 'm 0 2.8 1.6; G 2.8 5.0 1.6', 'a8a498', '6e6a60', [('L', 'm', 1.6)]))
+      steps=[(3.8, 1.3)], stepc='8ea062', fence=(5.5, 'm 0 2.8 1.6; G 2.8 5.0 1.6', 'a8a498', '6e6a60', [('L', 'm', 1.6)]))
 
 house('29322', 'Casa blanca con techo rojo', [2.8], 'e2ded6', ('x', 'a8504a', 1.0, .6),
       'D .5 1.1 0 2.2; l 5.6 1.4 1.2 1.1', back=.6, bars='d8d8d4', door='5a5a58', slat='8a8e8e', dado=('8e8a84', .3),
@@ -787,9 +792,9 @@ def blue(h):
          Z('6e6c66', 'block'), .2, sink=1.0)
 
 
-house('29325', 'Casa azul con techo a franjas', [2.7], '2e78c0', ('s', 'a4a6a6', .8, .4),
+house('29325', 'Casa azul con techo a franjas', [2.7], '4c7aa6', ('s', 'a4a6a6', .8, .4),
       'd 6.2 1.0; w 8.6 1.6; w 2.0 1.5', notch=[(0, 5.5, -3, 5)], back=1.0, nocap=True, stripes='7a3a34',
-      bars='c8b890', door='6a4a3a', sides={'L': ('2e78c0', 'w 2 1.2')}, extra=blue)
+      bars='c8b890', door='6a4a3a', sides={'L': ('4c7aa6', 'w 2 1.2')}, extra=blue)
 
 house('17508', 'Casa oculta tras la vegetación', [2.7], 'c4bca8', ('g', '8a8a84', .8, .3),
       'w 1.2 1.3; d 3.6 1.0', lift=-.5, bars='4a4a48', door='6a5a4a')
@@ -814,11 +819,11 @@ def stand(h):
         yy = y+.3+j*.27
         f.box(M('6a6c6e'), a+.47, b-.47, yy, yy+.03, -2.03, -.87, h.near, True)
     shed(h, 0, 3.2, -4, .3, 2.8, 2.6, 'b8b8b4', '8a8c8a', 2)
-    f.box(M('e8e8e4'), 3.2, a-.2, h.height-.15, h.height+.05, .3, .36, h.mid, True)
+    f.box(M('e8e8e4'), 3.2, 9.3, h.height-.15, h.height+.05, .3, .36, h.mid, True)
 
 
 house('27497', 'Casa blanca con tanque', [2.8], 'e8e6e0', ('s', 'b8b8b4', .4, .35),
-      'g 4.2 1.4 1.1 1.1; v 6.4 .5 1.9 .35; v 7.6 .3 1.9 .35; d 1.2 1.0', notch=[(0, 3.2, -4, 5), (9.3, 14, -3.2, 5)],
+      'g 4.2 1.4 1.1 1.1; v 6.4 .5 1.9 .35; v 7.6 .3 1.9 .35; d 1.2 1.0', notch=[(0, 3.2, -4, 5), (9.3, 14, -20, 5)], roofs=[(-30, 9.3, -200, 5)],
       back=.5, nocap=True, grid='3a3c3e', glass='6a7074', extra=stand)
 
 assert {p.name.split(' · ')[-1] for p in scene.parts if p.collection == 'Edificios'} == set(scene.plan['refs'])

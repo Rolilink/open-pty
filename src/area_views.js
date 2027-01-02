@@ -57,7 +57,7 @@ export const areaViews=[
   ['S3-smisidro','San Miguelito · Estación San Isidro',638,-10518,190,25,42],
   ['street-centro-smisidro','Estación San Isidro desde el este',709.57,-10489.74,14,75.0,-12],
   ['street-centro-smisidro-detail','Ascensor y puente sur',615.54,-10492.22,14,69.2,-8],
-  ['street-centro-smisidroa','Escaleras de la isleta',581.38,-10536.1,14,-120.5,-10],
+  ['street-centro-smisidroa','Escaleras de la isleta',585.22,-10512.54,14,-85.3,-8],
   ['S3-smisidrovia','San Miguelito · Transístmica en San Isidro',660,-10500,379,25,42],
   ['street-centro-smisidrovia','Transístmica hacia San Isidro',771.94,-10464.14,14,68,-3],
   ['street-centro-smisidrovia-detail','Entrada del retorno',744.5,-10471.62,14,72,3],

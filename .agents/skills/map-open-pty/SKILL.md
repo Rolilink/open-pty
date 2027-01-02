@@ -584,6 +584,14 @@ long avenue.
 * Mapped stair lines are schematic. Fit the flights to the photo and leave
   2 m of open sidewalk between a stair foot and the bus shelter.
 * Widen a narrowed carriageway back to the base road over its last 10 m.
+* When a house front moves back inside its outline, clip the body and the
+  roof to everything behind the new front line. Subtracting a narrow strip
+  leaves wall fins and roof overhangs on irregular outlines. Leave driveways
+  that are open to the sky out of the main roof.
+* Check each end of a station or barrier separately. At San Isidro,
+  most corrections concerned one end: a crossbeam, a platform cabin or the
+  colour of one barrier nose. Do not mirror a lift tower to the other access
+  unless a photo shows it there.
 
 See the [Paraíso example](../../../models/skyline/smparaisovia.md).
 

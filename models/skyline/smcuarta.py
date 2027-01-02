@@ -210,7 +210,7 @@ RIGHT = [
     (97, 99.3, 'patchy', 'k'), (99.3, 100.3, 'worn', 'o'), (100.3, 109, 'worn', 'f'), (109, 115.6, 'court', 'f'),
     (115.6, 118.5, 'grass', 'v'), (118.5, 134.6, 'slab', 'f'), (134.6, 136.2, 'patchy', 'o'),
     (136.2, 141, 'grass', 'v'), (141, 147, 'gravel', 'f'), (147, 148.8, 'patchy', 'o'), (148.8, 156, 'gravel', 'f'),
-    (156, 160.5, 'worn', 'f'), (160.5, 166, 'worn', 'f'), (166, 168.6, 'dirt', 'f'), (168.6, 170.8, 'worn', 'f'),
+    (156, 160.5, 'worn', 'f'), (160.5, 166, 'worn', 'f'), (166, 169.6, 'grass', 'f'), (169.6, 170.8, 'worn', 'f'),
     (170.8, 183.5, 'grass', 'f'), (183.5, 186.5, 'patchy', 'f'), (186.5, 201, 'court', 'f')]
 LEFT = [
     (-8, 9, 'patchy', 'f'), (9, 14, 'grass', 'f'), (14, 21, 'earth', 'f'), (21, 27.3, 'dirt', 'f'), (27.3, 29.1, 'worn', 'f'),
@@ -222,12 +222,12 @@ LEFT = [
 # Concrete shoulders and walks along the edge: (from, to, side, depth, finish)
 WALKS = [(86, 97, 1, 1.6, 'slab'), (141, 147, 1, 1.2, 'worn'), (141, 160, -1, 1.6, 'walk'),
          (160, 201, -1, 1.5, 'walk'), (126, 131, -1, 2.5, 'worn'),
-         (108, 119.5, -1, 1.3, 'tar'), (166, 168.6, 1, 1.1, 'dirt')]
+         (108, 119.5, -1, 1.3, 'tar')]
 
 # Edge profiles: (metres out from the asphalt, rise over the road)
 PROFILE = dict(
     f=[(0, 0), (.35, RISE*.5), (EDGE, RISE)],
-    v=[(0, 0), (.25, -.05), (EDGE, RISE)],
+    v=[(0, 0), (.25, -.15), (EDGE, RISE)],
     k=[(0, 0), (.5, -.03), (.5, RISE), (EDGE, RISE)],
     o=[(0, 0), (.08, 0), (.08, -.24), (.6, -.24), (.6, RISE), (EDGE, RISE)],
     K=[(0, 0), (.5, -.03), (.5, RISE+BANK), (EDGE, RISE+BANK)],
@@ -281,7 +281,7 @@ for side, table in ((1, RIGHT), (-1, LEFT)):
                     elif kind in 'kK':
                         target, col = (gutter_part, FINISH['gutter']) if j <= 0 else (kerb_part, fin if kind == 'K' and j >= 2 else KERB)
                     else:
-                        target, col = gutter_part, FINISH['wet'] if j <= 0 else FINISH['gutter']
+                        target, col = gutter_part, FINISH['wet']
                     if flat:
                         up(target, col, *q)
                     else:
@@ -627,6 +627,10 @@ for s, side, d in ((20.5, 1, 1.1), (39.5, 1, 1.3), (138, 1, 1.3), (182.5, 1, 1.8
     q = spot(s, side, d, 1.0, 1.6, 3)
     if q and green.contains(Point(q)):
         flora.heliconia(scene, plants, *q, floor_y(*q), 1.4)
+for s, d, size in ((167.2, 2.0, 1.2), (168.6, 3.6, 1.4)):
+    q = spot(s, 1, d, 1.2, 1.0+size*.6, 1.5)
+    if q and green.contains(Point(q)):
+        flora.shrub(scene, plants, *q, floor_y(*q), size)
 meadow = merge(*[g for (k, _), g in shapes.items() if k in GREEN]).intersection(band(0, L, -11, 11)).difference(FENCES)
 flora.tufts(scene, plants, meadow.buffer(-.2), floor_y, .3, .22)
 flora.tufts(scene, plants, merge(verge(108, 119.5, -1, 1, 6), verge(178, 186, -1, 1.8, 6)).intersection(meadow).buffer(-.2),

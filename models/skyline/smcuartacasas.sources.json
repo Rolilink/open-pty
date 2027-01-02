@@ -82,7 +82,7 @@
   "title": "OpenStreetMap way 874438909 · Green house with white grilles",
   "date": "2020-11-18",
   "url": "https://www.openstreetmap.org/way/874438909/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: SW (street front): 1007574840758900, 829351858693859. Left plain or unseen: N, NE, E, SE, NW. Estimates: one storey, eave 2.9 m ±0.4; floor raised 0.35 m ±0.2."
+  "modifications": "Mapped geometry projected to scene metres. Observed: SW (street front): 1007574840758900, 829351858693859. Left plain or unseen: N, NE, E, SE, NW. Estimates: one storey, eave 2.9 m ±0.4; floor raised 0.35 m ±0.2; entry recessed 1.5 m ±0.5."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -94,7 +94,7 @@
   "title": "OpenStreetMap way 883061240 · Peach corner house",
   "date": "2020-12-10",
   "url": "https://www.openstreetmap.org/way/883061240/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: SW (street front): 3747768015540933, 1007574840758900. Left plain or unseen: N, NE, E, SE, W, NW. Estimates: one storey, eave 2.9 m ±0.4; driveway recess 5.5 m ±1.5."
+  "modifications": "Mapped geometry projected to scene metres. Observed: SW (street front): 3747768015540933, 1007574840758900. Left plain or unseen: N, NE, E, SE, W, NW. Estimates: one storey, eave 2.9 m ±0.4; open driveway recess 5.5 m ±1.5."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -274,7 +274,7 @@
   "title": "OpenStreetMap way 874427497 · White house with water tank",
   "date": "2020-11-18",
   "url": "https://www.openstreetmap.org/way/874427497/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: S (street front): 1431057828288679, 697291209189654. Left plain or unseen: N, NE, E, NW. Estimates: one storey, eave 2.8 m ±0.4; tank stand 3.1 m ±0.4."
+  "modifications": "Mapped geometry projected to scene metres. Observed: S (street front): 1431057828288679, 697291209189654. Left plain or unseen: N, NE, E, NW. Estimates: one storey, eave 2.8 m ±0.4; tank stand 3.1 m ±0.4; house ends 2.8 m inside the outline ±0.7."
  },
  {
   "captureId": "1212087906614616",

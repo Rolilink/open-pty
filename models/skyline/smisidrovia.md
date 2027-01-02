@@ -4,7 +4,7 @@
 
 About 300 m of the Carretera Transístmica around San Isidro Metro station, with two concrete carriageways, a wide median holding bus lanes behind concrete barriers with green posts, and a U-turn east of the station. Sidewalks, shop forecourts, viaduct piers, utility poles and rows of palms complete the corridor.
 
-January 2024 street photos show both carriageways as two lanes of jointed concrete, although OpenStreetMap tags parts of them as asphalt. Low concrete barriers topped with green posts and rails line both inner edges from the west end to the U-turn. Behind them run paved bus lanes around a raised concrete island under the station. The U-turn leaves the westbound lanes beside a yellow-nosed barrier, and east of it the median is bare soil and grass. Zebra crossings span the two northern driveways, with a yellow kerb at the mapped crossing. The northern side is concrete forecourt in front of unmapped shops and turns to soil and grass at the foot of the hill. The southern side has a sidewalk, a fence and dense palms and shrubs. All widths, heights, the barrier and pier spacing and the positions of palms and poles are estimates. The long canopies over the median west of the station, temporary sheeting, portable crowd barriers, street stalls, painted lettering and vehicles are left out.
+January 2024 street photos show both carriageways as two lanes of jointed concrete, although OpenStreetMap tags parts of them as asphalt. Low concrete barriers topped with green posts and rails line both inner edges from the west end to the U-turn. Behind them run paved bus lanes around a raised concrete island under the station. The U-turn leaves the westbound lanes beside a yellow-nosed barrier and rejoins the eastbound lanes past a plain concrete one, and east of it the median is bare soil and grass. Zebra crossings span the two northern driveways, with a yellow kerb running from beside the north stair to the mapped crossing. The northern side is concrete forecourt in front of unmapped shops and turns to soil and grass at the foot of the hill. The southern side has a sidewalk, a fence and dense palms and shrubs. All widths, heights, the barrier and pier spacing and the positions of palms and poles are estimates. Temporary sheeting, portable crowd barriers, street stalls, painted lettering and vehicles are left out.
 
 This is a quick pass. Every height, width and depth not tagged in OpenStreetMap is an estimate read by eye from open photos. Sides that no photo shows stay plain. Vehicles, people, lettering and logos are left out. Report corrections in [#169](https://github.com/Rolilink/open-pty/issues/169).
 
@@ -17,7 +17,7 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 | w1088632425 | North bus lane in the median | — | Seen across the barrier in 1461857927803727, 1015223287052324, 481649567714182, 436247212662950 | Stretch west of the station partly hidden by sheeting | width 4.6 to 6 m ±1.5 |
 | w1088632426 | South bus lane in the median | — | Seen across the barrier in 755217329849352, 439448728972549, 341630588782281, 423420534013223 | Stretch west of the station partly hidden by sheeting | width about 6.5 m ±1.5 |
 | n12256290513 | Crossing over the northern driveway | — | 481649567714182, 1015223287052324 | — | zebra 8.4 m long and 3.0 m wide ±0.8 |
-| w1324489181 | Walk from the north entrance to the crossing | — | 3624871131061271, 481649567714182, 1492927301314246 | — | walk 3.0 m ±0.8 at sidewalk level |
+| w1324489181 | Walk from the north entrance to the crossing | — | 3624871131061271, 481649567714182, 1492927301314246 | — | walk 3.0 m ±0.8 at sidewalk level, with a yellow kerb |
 | w1324489182 | Walk to the south entrance | — | 439448728972549, 755217329849352 | — | paved apron about 9 m deep ±1 |
 | w1324835885 | Walk to the north median stair | — | Seen at a distance in 2819169241576318, 436247212662950 | Mostly hidden by sheeting; left as plain paving | walk 3.0 m ±1 |
 | w1324835888 | Walk to the south median stair | — | Seen at a distance in 439448728972549, 755217329849352 | Mostly hidden by sheeting; left as plain paving | walk 3.0 m ±1 |
@@ -37,12 +37,11 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 ## Open points
 
 - The south sidewalk beside the station has a kerb about 0.5 m high in the photos; it is kept at the standard sidewalk level to meet the entrance.
-- The long canopies over the median west of the station are not modelled, and the ground under them is guessed.
+- The ground under the canopy over the median west of the station is guessed. The station scene draws the first 44 m of that canopy.
 - The barrier beside the U-turn exit ends sooner than in the photos so that it stays off the mapped centre line.
 - No opening in the barriers was seen for the two walks from the median stairs.
-- Old map ribbons still show through by up to 3 cm in the last metre at the west clip end (25 m2).
 - Pier positions are evenly spaced estimates and may be several metres off the real piers.
-- The calibrated eastbound cameras sit on the outer kerb; the paired renders move them about 2.7 m into the lane.
+- Eastbound photo positions fall on the outer kerb, about 2.7 m outside the lane.
 
 ## Evidence and placement
 

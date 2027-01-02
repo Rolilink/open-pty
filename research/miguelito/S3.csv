@@ -1,7 +1,7 @@
 rank,score,id,issue,group,name,block,owner,state
-1,100,n13185756253,169,metro,San Isidro,,no ID match,open
-2,100,n13186232700,169,metro,San Isidro,,no ID match,open
-3,100,n3529301118,169,metro,San Isidro,,no ID match,open
+1,100,n13185756253,169,metro,San Isidro,,no ID match,modelled in smisidro
+2,100,n13186232700,169,metro,San Isidro,,no ID match,modelled in smisidro
+3,100,n3529301118,169,metro,San Isidro,,no ID match,modelled in smisidro
 4,100,n6417126124,169,metro,,,no ID match,modelled in smisidro
 5,100,n6417126127,169,metro,,,no ID match,modelled in smisidro
 6,100,w684889030,169,metro,,,no ID match,modelled in smisidro

@@ -15,11 +15,13 @@ sides and carry pairs of round columns up to side galleries. A barrel-vaulted
 steel truss canopy with a central skylight and two lower translucent bands
 covers the side platforms, which have louvred side screens and small cabins
 near their ends. Both footbridges have louvred sides and a curved roof; the
-access stairs climb under curved canopies beside a braced glazed lift tower.
+access stairs climb under curved canopies; a braced glazed lift tower stands
+beside the south one and the north bridge head rests on a single column. A
+long curved canopy on slender posts continues west over the median.
 Estimated: every height, width and depth, the number and spacing of the
-crossbeams, the extent of the side galleries and the place of the north lift.
-The long canopy that continues west along the viaduct and the temporary
-sheeting around the median stairs are left out.
+crossbeams, the extent of the side galleries and the unmapped median canopy,
+which is cut off at the west edge of the scene. The temporary sheeting around
+the median stairs is left out.
 """
 from math import ceil, cos, hypot, pi, sin
 from pathlib import Path
@@ -333,8 +335,10 @@ def flights(part, u0, u1, v0, v1, y0, y1, n=2, land=1.4, slab=None):
 # Supports -------------------------------------------------------------------------
 for i, u in enumerate(XS):
     top = SOFFIT-.3
-    e = BOX if i == 0 else OUT+.5
-    st = [(-e, 1.5), (-3.0, 1.8), (3.0, 1.8), (e, 1.5)]
+    e, tip = (BOX, 1.5) if i == 0 else (OUT+.5, 1.5)
+    if i == 7:          # tapered beam flush with the east face
+        u, e, tip = U1-1.5, BOX, .5
+    st = [(-e, tip), (-3.0, 1.8), (3.0, 1.8), (e, tip)]
     for (a, da), (b, db) in zip(st, st[1:]):
         lo = [(u-1.2, a, top-da), (u+1.2, a, top-da), (u+1.2, b, top-db), (u-1.2, b, top-db)]
         hexa(supports, CONC, lo, [(p, q, top) for p, q, _ in lo])
@@ -347,7 +351,7 @@ for i, u in enumerate(XS):
             if y < top-2:
                 post(fine, CONC_D, u, v, y, y+.03, .812, 16)
     for s in (-1, 1):
-        if i == 0:      # the footbridges pass here
+        if i in (0, 7):     # footbridges at the west end, plain beam at the east end
             continue
         for v in (9.0, 10.7):
             post(supports, CONC, u, s*v, top, PLAT-.4, .42, 8)
@@ -462,7 +466,7 @@ for s in (-1, 1):
             u = g0+(g1-g0)*i/10
             box(fine, RIB, u-.1, u+.1, s*BOX, s*(OUT-.15), PLAT-.75, PLAT-.4)
     # open balconies over the remaining crossbeam ends
-    for u in XS[1:]:
+    for u in XS[1:7]:
         if any(g0-1.3 < u < g1+1.3 for g0, g1 in GAL[s]):
             continue
         box(core, CONC, u-1.2, u+1.2, s*BOX, s*(OUT+.4), PLAT-1.3, PLAT, top=PLAT_C)
@@ -470,7 +474,7 @@ for s in (-1, 1):
 
 
 # Platform cabins and side screens --------------------------------------------------
-CAB = {-1: [(U1-9.5, U1-.6), (U0+8.5, U0+15)], 1: [(U1-15, U1-7), (U0+8.5, U0+15)]}
+CAB = {-1: [(U1-9.5, U1-.6), (U0+8.5, U0+15)], 1: [(U1-8.6, U1-.6), (U0+8.5, U0+15)]}
 for s in (-1, 1):
     for c0, c1 in CAB[s]:
         v0, v1 = s*5.6, s*(BOX-.05)
@@ -614,7 +618,17 @@ def bridge(ref, name, s, v1, pier_v):
         box(mid, RIB, u0+.3, u1-.3, v-.08, v+.08, SOFFIT-.35, SOFFIT)
     for u, o in ((u0+.1, -1), (u1-.1, 1)):
         box(part, STEEL, u-.1, u+.1, a, b, FLOOR, FLOOR+.3)
-        louvres(mid, near, (u, a), (u, b), FLOOR+.3, FLOOR+.3, BH-.3, (o, 0), back=False, step=.15, frame=2.2)
+        louvres(mid, near, (u, a), (u, b), FLOOR+.3, FLOOR+.3, 1.2, (o, 0), back=False, step=.15, frame=2.2)
+        # open upper band: slats cover 45% and leave a clear gap for daylight
+        for z0, z1, m in ((FLOOR+1.5, FLOOR+1.7, 1), (FLOOR+2.1, FLOOR+BH, 3)):
+            for j in range(m):
+                z, dz = z0+(z1-z0)*j/m, (z1-z0)/m*.45
+                sheet2(mid, LOUVRE, [(u+o*.1, a, z), (u+o*.1, b, z), (u+o*.01, b, z+dz), (u+o*.01, a, z+dz)], (o, 0, .6), t=.01)
+            box(mid, FRAME, u-.04, u+.04, a, b, z1-.04, z1+.04)
+        nf = max(1, round((b-a)/2.2))
+        for j in range(nf+1):
+            v = a+(b-a)*j/nf
+            bar(near if j % 3 else mid, FRAME, (u+o*.06, v, FLOOR+1.5), (u+o*.06, v, FLOOR+BH), .07)
         box(part, LOUVRE_FAR, u-o*.12, u-o*.08, a, b, FLOOR+.3, FLOOR+1.5)
         for i in range(0, k, 2):
             v = a+(b-a)*i/k
@@ -625,6 +639,11 @@ def bridge(ref, name, s, v1, pier_v):
     # pier at the outer kerb
     pv = s*pier_v
     assert Point(G(um, pv)).distance(lanes) > 1.3
+    if s < 0:           # one slender column with a tapered head
+        post(part, CONC, um, pv, foot(um, pv), SOFFIT-1.6, .55, 14)
+        ring = lambda d, w, y: [(um-d, pv-w, y), (um+d, pv-w, y), (um+d, pv+w, y), (um-d, pv+w, y)]
+        hexa(part, CONC, ring(.6, .6, SOFFIT-1.9), ring(2.6, .7, SOFFIT-.7))
+        return part, mid, near
     post(part, CONC, um, pv, foot(um, pv), SOFFIT-1.4, .65, 14)
     box(part, CONC, u0, u1, pv-.7, pv+.7, SOFFIT-1.5, SOFFIT-.7)
     return part, mid, near
@@ -637,11 +656,11 @@ def lift(part, mid, near, u0, u1, v0, v1, door, over=1.5):
     ring = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
     g = max(walk(*p) for p in ring)
     low = min(foot(*p) for p in ring)
-    top = FLOOR+BH+over
+    top = FLOOR+BH+over-1.0     # solid cap over the glazing
+    box(part, CLAD, u0-.15, u1+.15, v0-.15, v1+.15, top, top+1.3, top=CANOPY)
     pale = M('c4c8c6')
     box(part, CONC_D, u0-.15, u1+.15, v0-.15, v1+.15, low, g+.05, top=STEP_C, under=False)
     box(part, SCREEN, u0+.25, u1-.25, v0+.25, v1-.25, g, top, top=CANOPY)
-    box(part, pale, u0-.15, u1+.15, v0-.15, v1+.15, top, top+.3, top=CANOPY)
     for p in ring:
         box(part, pale, p[0]-.12, p[0]+.12, p[1]-.12, p[1]+.12, g, top)
     n = round((top-g)/2.4)
@@ -698,7 +717,7 @@ def access(ref, name, ent, head, s, front, back, flights_n):
     H = 2.8
     path = [(eu-d*.4, vm, g+H), (k0, vm, g+H), (k1, vm, FLOOR+H), (head, vm, FLOOR+H)]
     half = (vb-va)/2+.35
-    vault(part, WARM if s > 0 else CANOPY, CANOPY_IN, path, half, .8, 8, mid, every=3.5)
+    vault(part, WARM if s > 0 else M('c4b48a'), CANOPY_IN if s > 0 else M('8f8468'), path, half, .8, 8, mid, every=3.5)
     for v, o in ((va-.05, -1), (vb+.05, 1)):
         seen = o == -s
         line = [(k0, g), (k1, FLOOR), (head, FLOOR)]
@@ -734,17 +753,14 @@ def head_room(part, mid, near, s, front, back, side):
     box(part, CLAD_D, u0, u1, back-s*.2, back, FLOOR, FLOOR+BH)
     pts = [(um+(-1+2*j/8)*3.1, back, FLOOR+BH+1.28*(1-(-1+2*j/8)**2)**.7) for j in range(9)]
     sheet2(part, CLAD_D, pts, (0, s, 0))
-    for u in (u0+.6, u1-.6):
+    for u in (u0+.6, u1-.6) if s > 0 else ():
         post(part, CONC, u, back-s*.6, foot(u, back-s*.6), SOFFIT-.3, .4, 12)
 
 
-# North side: the stair climbs west; the lift stands in the mapped tail of the bridge.
+# North side: the stair climbs west to a bridge head on one column.
 p, m, n_ = bridge('w684889036', 'Puente norte', -1, 22.5, 26.0)
 head_room(p, m, n_, -1, -22.5, -28.3, 1)
 ap, am, an = access('w1324835892', 'Acceso norte', 'n6417126127', BR[1], -1, -22.7, -28.3, 3)
-lift(ap, am, an, -49.6, -46.6, -28.6, -31.6, 1, .3)
-box(p, SOFF, -49.2, -47.0, -28.9, -28.2, SOFFIT, FLOOR, top=FLOOR_C)
-box(p, CLAD_D, -49.2, -47.0, -28.9, -28.2, FLOOR, FLOOR+2.5)
 
 # South side: the stair climbs east; the lift stands east of the bridge head.
 p, m, n_ = bridge('w684889037', 'Puente sur', 1, 22.9, 23.3)
@@ -775,8 +791,9 @@ for s, ref, name in ((-1, 'w1324835884', 'Escalera norte de la isleta'), (1, 'w1
     for u, y in (prof[1], prof[2], (k1+.3, FLOOR)):
         post(part, CONC, u, vm, foot(u, vm), y-.5, .3, 10)
     H = 2.9
-    path = [(k0-2.0, vm, g+H), (k0-.5, vm, g+H), (k0+.8, vm, g+H+.3), (k1-.8, vm, FLOOR+H-.2), (k1+.4, vm, FLOOR+H), (U0, vm, FLOOR+H)]
-    vault(part, M('cfd2d2'), CANOPY_IN, path, 1.6, .35, 6, mid, WHITE, every=2.4)
+    vc = s*6.8          # broad canopy overhanging toward the road
+    path = [(k0-2.0, vc, g+H), (k0-.5, vc, g+H), (k0+.8, vc, g+H+.3), (k1-.8, vc, FLOOR+H-.2), (k1+.4, vc, FLOOR+H), (U0, vc, FLOOR+H)]
+    vault(part, M('cfd2d2'), CANOPY_IN, path, 2.3, .35, 6, mid, WHITE, every=2.4)
     for (a, _, ya), (b, _, yb) in zip(path, path[1:]):
         k = max(1, round((b-a)/4.5)) if b-a > 1.4 else 0
         for i in range(k):
@@ -784,11 +801,43 @@ for s, ref, name in ((-1, 'w1324835884', 'Escalera norte de la isleta'), (1, 'w1
             for v in (va-.15, vb+.15):
                 base = foot(u, v) if u < k0+4 else y-H-.6
                 bar(mid, WHITE, (u, v, base), (u, v, y-1.0), .14)
-                bar(mid, WHITE, (u, v, y-1.0), (u, v, y+.05), .12)
-                bar(near, WHITE, (u, v, y-1.0), (u+1.0, v, y+(yb-ya)/(b-a)+.02), .09)
-                bar(near, WHITE, (u, v, y-1.0), (u, vm, y+.3), .09)
+                bar(mid, WHITE, (u, v, y-1.0), (u, v, y+.12), .12)
+                bar(near, WHITE, (u, v, y-1.0), (u+1.0, v, y+(yb-ya)/(b-a)+.1), .09)
+                bar(near, WHITE, (u, v, y-1.0), (u, vc, y+.25), .09)
+            bar(near, WHITE, (u, s*7.45, y-1.0), (u, s*8.8, y), .09)
         for v in (va-.15, vb+.15):
-            bar(mid, WHITE, (a, v, ya), (b, v, yb), .12, .16)
+            bar(mid, WHITE, (a, v, ya+.1), (b, v, yb+.1), .12, .16)
+
+
+# Unmapped canopy over the median west of the stairs, cut off at the scene edge ------
+def spine(u):
+    # Midpoint of the two outer tracks and the lowest rail there.
+    hits = [(L(c)[1], c[2]) for d, c, _ in rail_at(scene, *G(u, 0)) if d < 5]
+    return (min(hits)[0]+max(hits)[0])/2, min(h[1] for h in hits)
+
+
+cover = scene.part('Accesos', 'Cubierta de la isleta')
+frame = scene.part('Accesos', 'Mid Postes de la cubierta de la isleta')
+brace = scene.part('Accesos', 'Near Riostras de la cubierta de la isleta')
+CW, RISE = 7.2, 1.3
+us = [-113.5, -106, -98.5, -91, -83.5, -77.5, -73.5, -69.8]
+hs = [4.4, 4.4, 4.4, 4.4, 4.4, 4.0, 3.4, 3.0]
+path = [(u, spine(u)[0], walk(u, 0)+h) for u, h in zip(us, hs)]
+assert all(y+RISE < spine(u)[1]-4.2 for u, _, y in path)
+vault(cover, M('cfd2d2'), CANOPY_IN, path, CW, RISE, 10, frame, WHITE, every=4)
+lift_at = lambda d: RISE*(1-(d/CW)**2)**.7
+for i, (u, c, y) in enumerate(path):
+    u = max(u, us[0]+.6) if i else u+4.5       # clear of the viaduct pier near the west end
+    for d in (-6.4, -2.8, 2.8, 6.4):
+        if i == len(path)-1 and abs(d) > 6:
+            continue
+        v, top = c+d, y+lift_at(d)-.1
+        bar(frame, WHITE, (u, v, foot(u, v)), (u, v, top), .16)
+        for du, dv in ((1.2, 0), (-1.2, 0), (0, .7), (0, -.7)):
+            bar(brace, WHITE, (u, v, top-1.2), (u+du, v+dv, y+lift_at(d+dv)-.15), .08)
+for (a, ca, ya), (b, cb, yb) in zip(path, path[1:]):
+    for d in (-6.4, -2.8, 2.8, 6.4):
+        bar(frame, WHITE, (a, ca+d, ya+lift_at(d)-.15), (b, cb+d, yb+lift_at(d)-.15), .12, .16)
 
 
 # Clearances -----------------------------------------------------------------------
@@ -833,5 +882,5 @@ if __name__ == '__main__':
     check()
     scene.build('Elevated San Isidro station of Metro Line 1 in San Miguelito: barrel-vaulted steel truss canopy, '
                 'side screens, clad concourse box on a ribbed deck over paired round columns, two covered footbridges, '
-                'two access stairs with curved canopies and glazed lift towers, and two stairs into the median. '
+                'two access stairs with curved canopies, a glazed lift tower, two stairs into the median and a canopy over the median. '
                 'Heights and widths are estimates.')

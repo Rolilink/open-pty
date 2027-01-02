@@ -26,16 +26,23 @@
       "model": "Grok 5",
       "openWeights": "unknown",
       "scope": "Built each scene in Blender and applied the review corrections."
+    },
+    {
+      "role": "review",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Independent reviewers in fresh sessions compared photos and renders. Feedback only."
     }
   ],
   "changes": {
     "scene/smisidro": {
       "before": null,
-      "after": "5d287c90014c1274e91c9300da7b4ba829092b9d820f671c0fbfa33de1456379"
+      "after": "74d59b0b6c59391ff18ac925365d7231d2c029056f8e180ad099ee918fa9d9ef"
     },
     "scene/smisidrovia": {
       "before": null,
-      "after": "2d894acb679523753cba645ab62662efdb1736e49f501a88ec4e1846ffb93c6d"
+      "after": "844a35ede7d9a8cd6acb7c20efe2bafe583f475d651c4c5427f5649dfbbc1b94"
     }
   }
 }

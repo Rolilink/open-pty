@@ -10,7 +10,7 @@ dashed centre lines, yellow edge lines and a few arrows; low concrete barriers t
 posts and rails along both inner edges up to the U-turn; paved bus lanes behind the barriers and
 a raised concrete island under the station; a yellow-nosed barrier where the U-turn leaves the
 westbound lanes; grass and bare soil in the median east of the U-turn; zebra crossings over the
-two northern driveways and a yellow kerb at the crossing; concrete forecourts in front of the
+two northern driveways and a yellow kerb from the north stair to the crossing; concrete forecourts in front of the
 northern shops; a sidewalk, fence, palms and shrubs along the industrial frontage to the south;
 grass and soil at the foot of the hill north-east of the shops.
 Estimated: the shared kerb offsets of plan['section'], the blend back to the mapped lines, the
@@ -250,7 +250,7 @@ for r in scene.plan['runs']:
     print(r, 'off road', round(scene.run(r).intersection(land).length, 2))
 
 # The old ribbons beyond both clip ends overlap the floor by about a metre: lift it to meet them.
-ends = [LineString([clip.exterior.coords[-2], clip.exterior.coords[-1]]), LineString(clip.exterior.coords[4:6])]
+ends = [LineString(clip.exterior.coords[-3:-1]), LineString(clip.exterior.coords[4:6])]
 bump = Point(808.3, -10450.3)
 end_zone = merge(*[e.buffer(9, 2) for e in ends])
 prepare(end_zone)
@@ -309,7 +309,7 @@ kerb_edge = road_all.boundary.intersection(land.buffer(.05)).difference(clip.ext
 seps = merge(sepN, sepS).buffer(.1)
 kerb_edge = kerb_edge.difference(seps)
 cross = scene.spot('n12256290513')
-yellow = merge(A.cut(plus(wN, -8), plus(wN, 1), 112, 142), A.cut(plus(wN, -8), plus(wN, 1), 34, 40),
+yellow = merge(A.cut(plus(wN, -8), plus(wN, 1), 62, 142), A.cut(plus(wN, -8), plus(wN, 1), 34, 40),
                A.cut(-1, 9, -12, -4))
 low = lambda x, z: scene.road_y(x, z)-.04
 
@@ -450,7 +450,7 @@ prepare(runs_keep)
 marks = []
 
 
-def barrier(v, s0, s1, h=.7, posts=(None, None), nose=0):
+def barrier(v, s0, s1, h=.7, posts=(None, None), nose=0, tip=C('cfa02c')):
     """Low tapered concrete barrier along an offset, with green posts and two rails."""
     prof = ((-.3, -.2), (-.22, .25), (-.12, h), (.12, h), (.22, .25), (.3, -.2))
     st = A.stops(s0, s1, 4)
@@ -463,11 +463,11 @@ def barrier(v, s0, s1, h=.7, posts=(None, None), nose=0):
         return [(*A.p(s, v(s)+o), y+(z*k if z > 0 else z)) for o, z in prof]
     rings = [ring(s) for s in st]
     for s, e, P, Q in zip(st, st[1:], rings, rings[1:]):
-        col = C('cfa02c') if nose and s >= s1-nose-.01 else C('7f7c75')
+        col = tip if nose and s >= s1-nose-.01 else C('7f7c75')
         for j in range(5):
             barrera.face(col if j != 2 or col[1] != '7f7c75' else C('96938b'), P[j], Q[j], Q[j+1], P[j+1])
     barrera.face(C('7f7c75'), *rings[0])
-    barrera.face(C('cfa02c') if nose else C('7f7c75'), *reversed(rings[-1]))
+    barrera.face(tip if nose else C('7f7c75'), *reversed(rings[-1]))
     marks.append(LineString(A.run(v, s0, s1)))
     a, b = posts[0] or s0, posts[1] or s1
     if b-a < 2:
@@ -496,7 +496,7 @@ vN, vS = plus(wS, SEP/2), plus(eN, -SEP/2)
 endN, endS = safe_end(vN, 170, NOSE_N), safe_end(vS, 170, NOSE_S)
 print('barrier ends', endN, endS)
 barrier(vN, SEP0+.5, endN, posts=(SEP0+1, 188), nose=5)
-barrier(vS, SEP0+.5, endS, posts=(SEP0+1, endS-3), nose=2.5)
+barrier(vS, SEP0+.5, endS, posts=(SEP0+1, endS-3), nose=2.5, tip=C('7f7c75'))
 
 # Viaduct piers ----------------------------------------------------------------
 pilas = scene.part('Viaducto', 'Pilas del viaducto')

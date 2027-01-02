@@ -2448,7 +2448,10 @@
    "w1324835884",
    "w1324835886",
    "w1324835887",
-   "w1324835889"
+   "w1324835889",
+   "n13185756253",
+   "n13186232700",
+   "n3529301118"
   ],
   "suppressed": [
    684889033,
@@ -2486,18 +2489,18 @@
     "caption": "Glazed lift tower and south footbridge at the west end of the station."
    },
    {
-    "x": 569.5,
-    "z": -10543.1,
-    "bearing": 120.5,
-    "pitch": 10,
+    "x": 571.4,
+    "z": -10511.4,
+    "bearing": 85.3,
+    "pitch": 8,
     "label": "Escaleras de la isleta",
     "caption": "Covered stairs descending from the west end of the station into the median."
    }
   ],
   "limits": [
-   572.33,
+   542.16,
    701.82,
-   -10550.7,
+   -10552.09,
    -10472.62,
    -1.86,
    27.12
@@ -2849,7 +2852,7 @@
   ],
   "suppressed": [],
   "limits": [
-   4231.73,
+   4231.83,
    4386.01,
    -11152.54,
    -11006.51,

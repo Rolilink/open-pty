@@ -10,7 +10,7 @@
   "date": "2026-12-26",
   "url": "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
   "sha256": "1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55",
-  "modifications": "Plan and versioned feature coordinates projected to scene metres. Elevated San Isidro station of Metro Line 1 over the Transístmica, with a barrel-vaulted steel truss canopy above a clad concourse box on paired round columns. Two covered footbridges at the west end lead to stairs with curved canopies and glazed lift towers, and two more stairs descend into the median. See #169."
+  "modifications": "Plan and versioned feature coordinates projected to scene metres. Elevated San Isidro station of Metro Line 1 over the Transístmica, with a barrel-vaulted steel truss canopy above a clad concourse box on paired round columns. Two covered footbridges at the west end lead to stairs with curved canopies, one with a glazed lift tower, and two more stairs descend into the median under a long curved canopy. See #169."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -118,7 +118,7 @@
   "title": "OpenStreetMap way 1324835884 · North median stair",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324835884/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: N: 2819169241576318; NW: 436247212662950. Left plain or unseen: foot hidden by temporary sheeting. Estimates: 2.4 m wide ±0.5; canopy 2.9 m above the stair ±0.4."
+  "modifications": "Mapped geometry projected to scene metres. Observed: N: 2819169241576318; NW: 436247212662950. Left plain or unseen: foot hidden by temporary sheeting. Estimates: 2.4 m wide ±0.5; canopy 4.6 m wide ±0.8 and 2.9 m above the stair ±0.4."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -142,7 +142,7 @@
   "title": "OpenStreetMap way 1324835887 · South median stair",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324835887/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: W: 439448728972549; SE: 1250843469215532. Left plain or unseen: foot hidden by temporary sheeting. Estimates: 2.4 m wide ±0.5; canopy 2.9 m above the stair ±0.4."
+  "modifications": "Mapped geometry projected to scene metres. Observed: W: 439448728972549; SE: 1250843469215532; W: 755217329849352. Left plain or unseen: foot hidden by temporary sheeting. Estimates: 2.4 m wide ±0.5; canopy 4.6 m wide ±0.8 and 2.9 m above the stair ±0.4."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -155,6 +155,42 @@
   "date": "2025-10-01",
   "url": "https://www.openstreetmap.org/way/1324835889/history/2",
   "modifications": "Mapped geometry projected to scene metres. Observed: W: 439448728972549. Left plain or unseen: interior. Estimates: landing at concourse level, 2.4 m wide ±0.5."
+ },
+ {
+  "creator": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+  "verified": true,
+  "title": "OpenStreetMap node 13185756253 · San Isidro station node",
+  "date": "2025-10-01",
+  "url": "https://www.openstreetmap.org/node/13185756253/history/3",
+  "modifications": "Mapped geometry projected to scene metres. Observed: same station as w684889038. Left plain or unseen: concourse interior. Estimates: see w684889038."
+ },
+ {
+  "creator": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+  "verified": true,
+  "title": "OpenStreetMap node 13186232700 · San Isidro stop position",
+  "date": "2025-10-01",
+  "url": "https://www.openstreetmap.org/node/13186232700/history/1",
+  "modifications": "Mapped geometry projected to scene metres. Observed: platform and track beside w684889030. Left plain or unseen: none noted. Estimates: rail level estimated, see below."
+ },
+ {
+  "creator": "OpenStreetMap contributors",
+  "license": "ODbL-1.0",
+  "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
+  "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
+  "verified": true,
+  "title": "OpenStreetMap node 3529301118 · San Isidro stop position",
+  "date": "2025-10-01",
+  "url": "https://www.openstreetmap.org/node/3529301118/history/8",
+  "modifications": "Mapped geometry projected to scene metres. Observed: platform and track beside w684889031. Left plain or unseen: none noted. Estimates: rail level estimated, see below."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -199,10 +235,10 @@
   "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
   "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
   "verified": true,
-  "title": "OpenStreetMap way 1324835892 · North access stair and lift",
+  "title": "OpenStreetMap way 1324835892 · North access stair",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324835892/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: S: 1492927301314246; SE: 3624871131061271; W: 2819169241576318. Left plain or unseen: N. Estimates: canopy eave 2.8 m above the stair ±0.4; lift 3 m square, about 11 m tall ±1."
+  "modifications": "Mapped geometry projected to scene metres. Observed: S: 1492927301314246; SE: 3624871131061271; W: 2819169241576318; canopy colour: Commons 168367570. Left plain or unseen: N. Estimates: canopy eave 2.8 m above the stair ±0.4."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -231,7 +267,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1014091383635320 by kaart_1, CC BY-SA 4.0",
-  "observations": "East face of the concourse box, paired columns and the north platform cabin",
+  "observations": "East face of the concourse box, the tapered crossbeam flush with it, paired columns and the north platform cabin",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -283,7 +319,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 835298625188495 by kaart_1, CC BY-SA 4.0",
-  "observations": "Canopy silhouette and the cabin and gallery on the south side",
+  "observations": "Canopy silhouette, the cabin flush with the east end of the south platform and the gallery on the south side",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -361,7 +397,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 3624871131061271 by kaart_1, CC BY-SA 4.0",
-  "observations": "East side of the north footbridge and the curved canopy of the north stair",
+  "observations": "East side of the north footbridge and the pale yellow curved canopy of the north stair",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -413,7 +449,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 2819169241576318 by kaart_1, CC BY-SA 4.0",
-  "observations": "Louvred north footbridge with its pier and the covered north median stair",
+  "observations": "Open louvre band of the north footbridge, its single column with open space beneath, and the broad canopy over the median",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -465,7 +501,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 439448728972549 by kaart_1, CC BY-SA 4.0",
-  "observations": "West end, south footbridge, south stair canopy and south median stair",
+  "observations": "West end, open louvres of the south footbridge, south stair canopy and the broad canopy over the median",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -491,7 +527,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1250843469215532 by kaart_1, CC BY-SA 4.0",
-  "observations": "Flights and railings of the south median stair",
+  "observations": "Flights and railings of the south median stair and the canopy continuing west",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -517,7 +553,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 994813202056072 by kaart_1, CC BY-SA 4.0",
-  "observations": "Braced glazed lift tower east of the south bridge head",
+  "observations": "Braced glazed lift tower with a solid pale cap east of the south bridge head",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -569,7 +605,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 755217329849352 by kaart_1, CC BY-SA 4.0",
-  "observations": "Silhouette of the canopy and the south stair from the west",
+  "observations": "Silhouette of the canopy, the south stair and the long canopy over the median from the west",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -591,8 +627,8 @@
   "license": "CC-BY-4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
   "attribution": "Estación San Isidro L1 - 2025.jpg by José Chuito, Wikimedia Commons, CC BY 4.0.",
-  "observations": "Banded cladding, two louvres on the east face, platform cabin, side gallery and canopy truss",
-  "modifications": "Consulted for factual visual observations. Banded cladding, two louvres on the east face, platform cabin, side gallery and canopy truss No tracing, textures or embedded pixels.",
+  "observations": "Banded cladding, two louvres on the east face, platform cabin, side gallery and canopy truss; pale yellow canopy of the north stair",
+  "modifications": "Consulted for factual visual observations. Banded cladding, two louvres on the east face, platform cabin, side gallery and canopy truss; pale yellow canopy of the north stair No tracing, textures or embedded pixels.",
   "shareAlike": "Retain credit, notices and licence links where the licence requires them.",
   "verified": true,
   "dateBasis": "Commons upload of this file version. Taken 2025-06-23."

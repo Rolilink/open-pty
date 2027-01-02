@@ -4,7 +4,7 @@
 
 Twenty-two individually modelled houses on both sides of Avenida 4ta in Arnulfo Arias, San Miguelito. Most are single-storey homes with sheet roofs, painted walls, grilles, porches or carports.
 
-Each front follows Mapillary panoramas of 7 January 2024, matched to footprints with overlays and checked against the side-street mouths. Storeys, roof form and colour, wall paint, openings, grilles, porches, carports, fences and the one visible water tank were recorded per house. All heights, floor levels, setbacks and fence positions are estimates. The terrain model is smoother than the real hillside, so floor offsets on the downhill side are modest. Several fronts sit back inside their mapped outlines where photos show forecourts; only that strip inside the outline is filled. Three houses (w874436988, w883917508, w874427504) are largely hidden by trees and carry plain estimated fronts. Rear wings and unseen sides are plain. Signs and the painted wall are blank colour panels; satellite dishes, vehicles and loose objects are omitted.
+Each front follows Mapillary panoramas of 7 January 2024, matched to footprints with overlays and checked against the side-street mouths. Storeys, roof form and colour, wall paint, openings, grilles, porches, carports, fences and the one visible water tank were recorded per house. All heights, floor levels, setbacks and fence positions are estimates. The terrain model is smoother than the real hillside, so floor offsets on the downhill side are modest. Several fronts sit back inside their mapped outlines where photos show forecourts; only that strip inside the outline is filled. Three houses (w874436988, w883917508, w874427504) are largely hidden by trees and carry plain estimated fronts. Rear wings and unseen sides are plain. Set-back bodies and roofs were clipped to the front line, roofs were trimmed off open recesses, and the most saturated wall colours were muted. Signs and the painted wall are blank colour panels; satellite dishes, vehicles and loose objects are omitted.
 
 This is a quick pass. Every height, width and depth not tagged in OpenStreetMap is an estimate read by eye from open photos. Sides that no photo shows stay plain. Vehicles, people, lettering and logos are left out. Report corrections in [#167](https://github.com/Rolilink/open-pty/issues/167).
 
@@ -15,8 +15,8 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 | w874438911 | Cream house with enclosed porch | — | SW (street front): 829351858693859, 450705327704222 | N, NE, E, SE, NW | one storey, eave 2.7 m ±0.4; gable rise 0.9 m ±0.3 |
 | w874436988 | Low house among trees | — | NE (street front): 829351858693859, 450705327704222 | SE, S, SW, W | one storey, eave 2.7 m ±0.4; floor 0.6 m below grade ±0.5; front mostly hidden |
 | w874438910 | Light green house with carport | — | SW (street front): 829351858693859, 450705327704222 | N, NE, E, SE, W, NW | one storey, eave 2.8 m ±0.4; carport 4 m deep ±1 |
-| w874438909 | Green house with white grilles | — | SW (street front): 1007574840758900, 829351858693859 | N, NE, E, SE, NW | one storey, eave 2.9 m ±0.4; floor raised 0.35 m ±0.2 |
-| w883061240 | Peach corner house | — | SW (street front): 3747768015540933, 1007574840758900 | N, NE, E, SE, W, NW | one storey, eave 2.9 m ±0.4; driveway recess 5.5 m ±1.5 |
+| w874438909 | Green house with white grilles | — | SW (street front): 1007574840758900, 829351858693859 | N, NE, E, SE, NW | one storey, eave 2.9 m ±0.4; floor raised 0.35 m ±0.2; entry recessed 1.5 m ±0.5 |
+| w883061240 | Peach corner house | — | SW (street front): 3747768015540933, 1007574840758900 | N, NE, E, SE, W, NW | one storey, eave 2.9 m ±0.4; open driveway recess 5.5 m ±1.5 |
 | w874436992 | Stepped house with high carport | — | NE (street front): 3747768015540933, 819262213500597 | SE, S, SW, W, NW | one storey, eave 3.0 m ±0.4; carport 2.9 m ±0.4; three wings stepping 3.2 m down ±1 |
 | w874438905 | Yellow house with painted wall | — | SW (street front): 819262213500597, 3747768015540933 | N, NE, E, SE, NW | one storey, eave 2.8 m ±0.4; front wall 1.4 m ±0.2 |
 | w874429724 | Tiled house with shop | — | SW (street front): 382183034845798, 819262213500597 | N, NE, E, SE, NW | one storey, eave 2.9 m ±0.4; upper block room 2.4 m ±0.5; garage gate 3.4 m wide ±0.5 |
@@ -31,7 +31,7 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 | w874429325 | Blue house with striped roof | — | S (street front): 1144358979949845, 2186610058350994 | N, NE, E, NW | one storey, eave 2.7 m ±0.4; lean-to 5.5 m wide ±1 |
 | w883917508 | House hidden by vegetation | — | NE (street front): 1144358979949845, 2186610058350994 | E, SE, S, SW, W | one storey, eave 2.7 m ±0.4; front hidden; floor 0.5 m below grade ±0.5 |
 | w874427504 | Small house among plants | — | S (street front): 2186610058350994, 697291209189654 | N, NE, E, SE, W, NW | one storey, eave 2.6 m ±0.4; front hidden by vegetation |
-| w874427497 | White house with water tank | — | S (street front): 1431057828288679, 697291209189654 | N, NE, E, NW | one storey, eave 2.8 m ±0.4; tank stand 3.1 m ±0.4 |
+| w874427497 | White house with water tank | — | S (street front): 1431057828288679, 697291209189654 | N, NE, E, NW | one storey, eave 2.8 m ±0.4; tank stand 3.1 m ±0.4; house ends 2.8 m inside the outline ±0.7 |
 
 ## Departures from the map
 
@@ -53,6 +53,8 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 - w874429325: front set 1.0 m back inside the mapped outline, whose edge is 9.2 m from the centre line; the photos show a forecourt or verge there. The strip stays inside the outline as yard.
 - w874427497: front set 0.5 m back inside the mapped outline, whose edge is 4.7 m from the centre line; the photos show a forecourt or verge there. The strip stays inside the outline as yard.
 - w877281956: carport roof projects 3.6 m in front of the mapped outline, as the photos show a deep carport before the house.
+- w883061240: a 5.5 by 5.5 m corner of the mapped outline is left unroofed because the photo shows a driveway open to the sky.
+- w874427497: the house and its roof end 2.8 m inside the right end of the mapped outline, where the photo shows a freestanding tank stand.
 
 ## Open points
 
@@ -61,10 +63,11 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 - The reddish gabled house southeast of w874436992 may be the unmodelled w874436991.
 - Camera positions can be 3 to 5 m off, so setbacks and the matching near w874429319 and w877281956 are uncertain.
 - The real drop on the southwest side looks larger than the terrain model allows.
-- The final sheets are 14 wide pairs grouping neighbouring houses. w874429724 is hidden behind the overhanging roof of w874438905 in its only view, and w883917508 is mostly out of frame.
-- w874438905: the rectangular roof overhangs the notched outline and hides w874429724 from the southeast; the painted front wall is outside the rendered view.
-- w874429319: the white awning covers the arched entrance. w874438909: the recessed entry is missing. w874427497: the tank is partly hidden by the roof.
-- Several houses look larger or closer than in the photos (w874438910, w883061240, w877281955, w874427504). No refinement round was rendered after the first build.
+- Camera yaw on 3747768015540933, 1007574840758900 and 1509995173230010 looks off, so renders and photos do not line up exactly in those views.
+- w883061240 and w877281955 still look larger or closer than in their photos.
+- w874438905: the rendered front and painted wall sit to the right of their place in photo 819262213500597, and the thin lean-to roof beside the house is hard to see from eye level.
+- w874438909: the mapped front is 8 m wide, so the openings in the recess are narrower than in the photo and the second door on the side of the bay is omitted.
+- w874427497: the carport sheet sits a little below the main roof, leaving a small gap between them.
 
 ## Photo coverage by side
 
