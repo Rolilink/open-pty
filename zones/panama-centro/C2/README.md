@@ -116,6 +116,10 @@ On Vía España, see [Metropolis and Centrum](https://rolilink.github.io/open-pt
 
 Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)
 
+In Marbella, look up at [Ultramar Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas) and its two balcony bays, then see [Royal Center](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas-detail), [Solimar](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltassolimar), [Alfil](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasalfil) and [Vista Bella Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasvista). The parking podium of Vista Bella Plaza has no outline in the map, so its plan is an estimate.
+
+Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

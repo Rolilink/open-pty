@@ -11006,5 +11006,68 @@
       "https://www.mapillary.com/app/?pKey=268644008321011",
       "https://www.mapillary.com/app/?pKey=2261169570882414"
     ]
+  },
+  {
+    "id": "marbellaaltas",
+    "name": "Marbella · Ultramar, Solimar, Alfil, Royal Center y Vista Bella",
+    "native": "models/skyline/marbellaaltas.blend",
+    "export": "models/skyline/marbellaaltas.glb",
+    "generator": "models/skyline/marbellaaltas.py",
+    "exportOnlyInSource": [],
+    "lat": 8.97777569823,
+    "lon": -79.52,
+    "x": 0,
+    "z": -860,
+    "groundM": 3.8554599999999986,
+    "heightM": 66.04454,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "inspection": [
+      "C2-marbellaaltas",
+      "street-centro-marbellaaltas"
+    ],
+    "featureRef": "w146827880",
+    "detail": "quick",
+    "modelNote": "Ultramar Plaza, Solimar, Alfil, the two towers of Royal Center and Vista Bella Plaza in Marbella. Outlines are mapped, except the parking podium of Vista Bella, which is estimated from street photos. Heights, balconies and ground floors are estimates from open photos. Faces that no photo shows are plain. See #1604.",
+    "replaces": [
+      "w146827880",
+      "w383697949",
+      "w660911127",
+      "w1282265766",
+      "w1212654377"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/way/146827880/history/3",
+      "https://www.openstreetmap.org/way/383697949/history/3",
+      "https://www.openstreetmap.org/way/660911127/history/5",
+      "https://www.openstreetmap.org/way/1282265766/history/2",
+      "https://www.openstreetmap.org/way/1212654377/history/2",
+      "https://www.mapillary.com/app/?pKey=418295967679973",
+      "https://www.mapillary.com/app/?pKey=1633083337525744",
+      "https://www.mapillary.com/app/?pKey=226059800601958",
+      "https://www.mapillary.com/app/?pKey=1487299852171355",
+      "https://www.mapillary.com/app/?pKey=1509587999993564",
+      "https://www.mapillary.com/app/?pKey=3772514806335740",
+      "https://www.mapillary.com/app/?pKey=1091455871920482",
+      "https://www.mapillary.com/app/?pKey=1183551552653743",
+      "https://www.mapillary.com/app/?pKey=1001766181574478",
+      "https://www.mapillary.com/app/?pKey=781715229141969",
+      "https://www.mapillary.com/app/?pKey=1029818885369311",
+      "https://www.mapillary.com/app/?pKey=3735687389981483",
+      "https://www.mapillary.com/app/?pKey=1177596886762685",
+      "https://www.mapillary.com/app/?pKey=1174354367082456",
+      "https://www.mapillary.com/app/?pKey=331619199752476",
+      "https://www.mapillary.com/app/?pKey=1025598948906824",
+      "https://www.mapillary.com/app/?pKey=1146613293040403",
+      "https://www.mapillary.com/app/?pKey=1408855246387746",
+      "https://www.mapillary.com/app/?pKey=1161317127719690",
+      "https://www.mapillary.com/app/?pKey=4613495008666607",
+      "https://www.mapillary.com/app/?pKey=1138509833318871",
+      "https://www.mapillary.com/app/?pKey=3999124176792448",
+      "https://commons.wikimedia.org/w/index.php?title=File:Panama_city_20182325.jpg&oldid=1161513484"
+    ]
   }
 ]

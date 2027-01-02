@@ -311,7 +311,9 @@ for(const z of zones){
         'In Punta Paitilla, walk [the round entrance on Calle Winston Churchill]('+view('street-centro-paitillacalles')+'), then [the palms of the loop]('+view('street-centro-paitillacalles-detail')+'), [the white planter and its sidewalks]('+view('street-centro-paitillacallesjardinera')+') and [the climb of Calle Roberto Lewis]('+view('street-centro-paitillacalleslewis')+'). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.','',
         'Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)','',
         'On Vía España, see [Metropolis and Centrum]('+view('street-centro-viaespanaaltas')+'), [the glass front of Centrum and the ribbed deck]('+view('street-centro-viaespanaaltas-detail')+'), [Hilton Garden Inn]('+view('street-centro-viaespanaaltashotel')+') with [its porch and garden]('+view('street-centro-viaespanaaltasporche')+'), and [Molon Tower]('+view('street-centro-viaespanaaltasmolon')+').','',
-        'Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)',''
+        'Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)','',
+        'In Marbella, look up at [Ultramar Plaza]('+view('street-centro-marbellaaltas')+') and its two balcony bays, then see [Royal Center]('+view('street-centro-marbellaaltas-detail')+'), [Solimar]('+view('street-centro-marbellaaltassolimar')+'), [Alfil]('+view('street-centro-marbellaaltasalfil')+') and [Vista Bella Plaza]('+view('street-centro-marbellaaltasvista')+'). The parking podium of Vista Bella Plaza has no outline in the map, so its plan is an estimate.','',
+        'Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',
