@@ -152,7 +152,9 @@ test('native sites resist small zoom reversals and preserve named colour groups'
           'bellavistaaltas','cangrejoaltas','paitillasur','crestaaltas','obarrioaltas','viaespanaaltas','marbellaaltas'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
-    assert.deepEqual(names,finishes.sort())
+    // A ruin has no glass. Area scenes may leave out a group but never add one.
+    if(areaScenes[m.id])assert.ok(names.length>=2&&new Set(names).size===names.length&&names.every(n=>finishes.includes(n)),m.id+' '+names)
+    else assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)
     assert.equal(primitives.length,names.length)
     assert.ok(primitives.length<=4)

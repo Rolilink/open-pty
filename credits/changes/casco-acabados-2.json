@@ -1,0 +1,47 @@
+{
+  "key": "casco-acabados-2",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "The shared street kit now folds near-identical shades into one material. These published scenes were not rebuilt and keep their geometry and colours.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Shared street kit"
+    }
+  ],
+  "changes": {
+    "scene/andresbello": {
+      "before": "2869b1a236dd95725ddda0fca6e987d1cb024ade2f21afa82f6119942578c12e",
+      "after": "d3e55bbd5d64698248acd17bf80060aa60741fb7437f7f6449b73c886c564e7e"
+    },
+    "scene/argentina": {
+      "before": "a12e3fbc9b5c70cc7ef673bf6a6d122626e94ffe749748c5e09ad1ce44481010",
+      "after": "7670a986872c526ab1622f812d5b2ff2de05465cb242ad0897f1fb876e465bbf"
+    },
+    "scene/argentinaeste": {
+      "before": "a24baf2e3a5b5cdd8b49525c8bce63148fe0a8bb06cbddbfd9837db537de4278",
+      "after": "dd82f2626804b4dd6a39bd65bc0f70b893be4b8a6a02658212a26f7b41024529"
+    },
+    "scene/argentinafrentes": {
+      "before": "ba18bb2911f7ad30a2e59554f4ff4a939d2d76791d271721b6bab454d4cdd5c8",
+      "after": "e7d64e51f94ee31694430baa1432e39568caa491ef0419e9d9a60799511b78ff"
+    },
+    "scene/uruguay": {
+      "before": "b5444deeb9adae83d85f79a4c7ea5781f84a97ad0185cde21e59e002726c5a16",
+      "after": "07c79282cc0f2db9b6a91a48364bf612a3b7e4099322468923ca86d62f31ed25"
+    },
+    "scene/uruguayeste": {
+      "before": "7314105babe4dd1f9eeef33ea0732738e503aaff925185ae7d3d389b4bfb5ff0",
+      "after": "f045de84993aa83624a93f04523080e4bdb961471ea0422745e15b72667546cd"
+    },
+    "scene/uruguayfrentes": {
+      "before": "5b02e128bf1b382d45c11e02ae2b0190e10a9422078d1d00fab1568add90d9c0",
+      "after": "95efefec1ec023d66cfe2b7251e2c15af7e5c198ee0d6f66147d55738bf3ed14"
+    }
+  }
+}

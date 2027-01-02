@@ -1,0 +1,284 @@
+{
+  "key": "casco-san-felipe-2",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "San Felipe streets, plazas and building fronts from open photographs. Sizes are estimates and unseen sides are inferred from the block.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the order, prepared the open photos, checked every paired view, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Read the open photographs of each building and street and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built each scene, its street floor or its façades, and applied the review notes."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviewers compared photographs and renders in rounds. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/r18208304": {
+      "before": "ab4d4bb95ac8bf3bceaa443254491cc7484db7181be80b337ed9c9fcdf874754",
+      "after": "37ac6d3712d6b06e3210da53b5ec553d3c3c44056515b9d73d35c1e8b42b1274"
+    },
+    "district/r19098990": {
+      "before": "fc43cb986887e6fb16af0c6c1c12176a757d3c2680614101ef0abd2f5fb36862",
+      "after": null
+    },
+    "district/w1174762550": {
+      "before": "dec955f5dc199ba2e26df5744bf68796abda09e095395a99787b5b9fccd23b59",
+      "after": null
+    },
+    "district/w1272583931": {
+      "before": "19b2c0dffa2ccbe18dade0a712e4891019334b52a8abf19327659d467d9d5f75",
+      "after": null
+    },
+    "district/w1272613850": {
+      "before": "3e77b42a6c111688ec876550c148d4f65a192530413443e84869527238e1f50a",
+      "after": null
+    },
+    "district/w1272613851": {
+      "before": "a0ba9c9af088e0fca6e0fb8dbbc04666ebd7c66ab28990988aaf9a3c8a6e915c",
+      "after": null
+    },
+    "district/w1272613857": {
+      "before": "7bda0ebcbf6075e00097f4f4ccd852bbe73bed8f79d8240fd688b0ca2c78087a",
+      "after": null
+    },
+    "district/w1272613858": {
+      "before": "152e371cf2aa52466708eb097680a6e0a775579ece733706b50bacb66e9c0b91",
+      "after": null
+    },
+    "district/w1272613859": {
+      "before": "145f33d101af099051d729e946f5cd6d4ae5c34ca458831cb427ec2f33a95334",
+      "after": null
+    },
+    "district/w1272613860": {
+      "before": "723abf61e3687e8a8460cecdbb5ad6308ca45964e2ce2d0d568dcf0f2168589f",
+      "after": null
+    },
+    "district/w1272613861": {
+      "before": "0a7b358f540468969946e1edf1df7b87797ddd025013874ab23e5c4bc8a875ec",
+      "after": null
+    },
+    "district/w1273550658": {
+      "before": "a47cde00de9ba3a6c0eba554be0c4d729c641010cc3b7fbe2fd54d602a9475b2",
+      "after": "a716afa4e1a49a4f379cfdda5484e234b20efa4bc285cdb8d434627133ece92f"
+    },
+    "district/w1590509523": {
+      "before": "2ce31acb5b296299cb5c222056718a0227e0b76231dd936abc49ab45e7dec3f9",
+      "after": null
+    },
+    "district/w1590509524": {
+      "before": "a092ccca99adc31c603b436c1ec3724e2cadbc0d1ccff55521ad8b8cda223359",
+      "after": null
+    },
+    "district/w1591810824": {
+      "before": "3eaccafef6b5e9497d60a82add4d66813bd3a160c5d02e7ecf9990384c1c49d2",
+      "after": null
+    },
+    "district/w1592932986": {
+      "before": "d09213e41afa1b89a1ed1eea46e3e8b1856743bb7aa872b67ddb9b0dc337c765",
+      "after": null
+    },
+    "district/w301268554": {
+      "before": "1d9d93cd91ec69d0457d0f44ba72452cfd8692380318533f29d1636a938bbb42",
+      "after": null
+    },
+    "district/w301268659": {
+      "before": "43f68bd27b1efc2a78af7df7c740a88dfa56e0979cae3dc8d12f18592efe76b1",
+      "after": null
+    },
+    "district/w301268770": {
+      "before": "426bde4c5841b62dfaf313f40225e42e0ce7663555d8585c8c8dacda9cc9f817",
+      "after": null
+    },
+    "district/w301268795": {
+      "before": "bd74588b28604cff5851386126b533de68cb3d8cd34e198051ad8a84e5c44c3e",
+      "after": null
+    },
+    "district/w301268829": {
+      "before": "06edfb9b3ca7ea301aea0df476b59a57fae99410f4a7a7f49c76199df6174f60",
+      "after": null
+    },
+    "district/w301268840": {
+      "before": "2b0a7b956a59811fe0666525d1d0b57349dbc716b70b1422eaf45edf4908584e",
+      "after": null
+    },
+    "district/w301268866": {
+      "before": "e29c253590814c8acb18c46e740d607389b0ab68355df00446ba1f33af6c5a73",
+      "after": null
+    },
+    "district/w301268913": {
+      "before": "ca7e0b29b67dd5455cf8ee2d68442f821157584c86898ac4622220cf4034572f",
+      "after": null
+    },
+    "district/w301268921": {
+      "before": "0782a734680f2dd64a0ca314c91b40a1527eb5125b033867f927a84643465598",
+      "after": null
+    },
+    "district/w301269013": {
+      "before": "99ef84784a283c9c167b13514b65f0122e31735a15b180218d0304a47eb3cfbc",
+      "after": null
+    },
+    "district/w301269016": {
+      "before": "07ad00699bdb4930df1a01dd5b64234f622dc7bad539150d34fa73d10ba6f2b3",
+      "after": "5a24f0dd05214f6a75ef38cf1bc57e27c504462353fcec4d038f5f03a470691f"
+    },
+    "district/w301269022": {
+      "before": "e483d4c551971a862061aa0bcf8523acc508e511e197e119deca986addb9564c",
+      "after": null
+    },
+    "district/w301269026": {
+      "before": "03b7cafcc0e5fa86ebbc9c14f741bf1acfb3a1761e72c7dbebfbfcbab2f350f1",
+      "after": null
+    },
+    "district/w387441875": {
+      "before": "ad8867feece352ca2a9ec2e12ffbf9da8ff2cd11ab2b454cb27a1904881a5af3",
+      "after": null
+    },
+    "district/w666335620": {
+      "before": "b83b28b4b68ad0c3c89acf095c887bbeb1d53e40569d5095d18eeb767ff9756c",
+      "after": null
+    },
+    "scene/aquilino": {
+      "before": "3e554508b45a2ef69e6b7c6a164534f15c446d69bd0f93dec52322eb61513849",
+      "after": "c915ab45aec05dae450fec7c254c5ff1fe420ccfff7c8f73f67d8b9ce554662e"
+    },
+    "scene/aquilinotorres": {
+      "before": "1a624dba7b4927fa4c4cc1c55a133519d3f3687b6eb09425b8e4998303e841bd",
+      "after": "dcb483387ff89fd59ffbdd2ce612367a402b9cb59d0293f31286b8c8fde28261"
+    },
+    "scene/argentinalocales": {
+      "before": "78e49196c2fe9bd7be96b3a8262c889cd70eb31d58d80b19fcd10c5f3b6b8bc5",
+      "after": "1b360951b773023bc56897bcb83b97683654d5d16c0ed03f5ec0616b10066e43"
+    },
+    "scene/bellavistatorres": {
+      "before": "b40a90a80a20ae27c5c6c7c100c5c7e7369e9d7504a2b2682cadd44987a5ed7c",
+      "after": "b8f243e8d98c6adbc0b57ea8ea0ac0cdd0168bad22f1bd3121b983b3a1c8c3ee"
+    },
+    "scene/calidoniacentral": {
+      "before": "b4c82fac8ab8f523f63e305ae53f3fba8bb79bd6d3fabcb00b292b4f0be4182d",
+      "after": "88bcc652fc87cf3f3e5a3ab3c91da70f653155c5b230173952a2ef698db34182"
+    },
+    "scene/calidoniafrentes": {
+      "before": "454b3d77570e3b4a5a1570da80928a9bfd370c2eea987657a2ebc5d1b04044d6",
+      "after": "8bc74ad85150f7ead76a9ca885342b676528541da1f1b2d0289de0cbc8d0c0e0"
+    },
+    "scene/calidonialocales": {
+      "before": "f0059e98a6956b2938796a4f32e86d5fe246855225426ffffe3ff4dcdac8b8d4",
+      "after": "1f0418fda21abcca1f5c131bc0de2d249bf016b34bbf8592442776d5aecdb7a1"
+    },
+    "scene/callecincuenta": {
+      "before": "0f0d8131fd1ad9144ced65dd2eb079fda528e3e4302f20f869a070e2ff71ede9",
+      "after": "4297e965a558d6baba203a83f2e16cb3eaaa65bc16cf3557e73470b81bf6ff86"
+    },
+    "scene/cangrejotorres": {
+      "before": "71fd224ac9e1a551bf7f8cdf7072967e6c5b10fb3ca0a89d4aa841af832b6c5c",
+      "after": "7a30d14cfb18bca3ad50532450ba3347942c16a9c355b11f0ff2c9edd27e8cd7"
+    },
+    "scene/cf01": {
+      "before": null,
+      "after": "0ba6a8033c237a3aba397ccbf91f1baca98a5d03414f9a08a7d122860a2d6d42"
+    },
+    "scene/cf02": {
+      "before": "13067dadf585052e86101b2e6a34af22e577a970b2ee674e99e5cb87916d2fe3",
+      "after": "a1866837958cb357dcff525481c66cd8f6ea439ea57c5637d5c2e60f4feab514"
+    },
+    "scene/cf03": {
+      "before": "6855944620f0c7bb32c06ce69641ce5432f2bb2933d6fdfa3aa15e4398b06b82",
+      "after": "395b2cbfec258de976f12764c3a1d059c5718ef405b3e70a353dee6fc1ad9841"
+    },
+    "scene/cf05": {
+      "before": null,
+      "after": "6c337a08a8e363a939fca8d0b54b6687c3aa99a475821880aa1e709d73f6b489"
+    },
+    "scene/cfcompania": {
+      "before": null,
+      "after": "89dad92d07c87198738127f567b16597087829a4f179802718baa6ede8cd9cb9"
+    },
+    "scene/cfgarzas": {
+      "before": "3bcdad9ec4180174d6b74046960fc6a9cd5dadbadc55e4b3e809bd50f9066050",
+      "after": "186f6b1d08e341e50fa1ab6127a9251a42e5b8e80123e1b7195b98a5a29d5fb1"
+    },
+    "scene/cfpalaciobolivar": {
+      "before": "dd7aed1d7b522309d3a1a2eae55bb50a49778dbde8545d808264696a2cc711a7",
+      "after": "3726d907bf5c08902de3cebb0ceba9a76b48d72e9539ff374ccc94ba7eaccd13"
+    },
+    "scene/cfpalacionacional": {
+      "before": "2e715463306c48e2e80bcb9580840e5dfc9d3b9b9f850444f392be0960276c23",
+      "after": "1a178ee7c0ba26c458c2e8a46431f10408f712e8b7596d4889f9ba15f327e868"
+    },
+    "scene/cfplazamayor": {
+      "before": "1e5072758d273f43c6ac51f5c4bfa6433570b5c96acfbffd1c376b1b73cad640",
+      "after": "c1bb6337d57ed2343c1f31b0434cb86abff0622ffcc2dbf1a465da62113aa2d4"
+    },
+    "scene/cincodemayo": {
+      "before": "7079ecc88c617e7b66943964ddfbf40379f91312ac6c95dace5c55e53b5ee0ff",
+      "after": "9a27d2734f8a7d3c60a4f2beb0d1d2b6d7e300cf9bd00dd480b41d9fa7443452"
+    },
+    "scene/cincodemayofrentes": {
+      "before": "acc91e30a98b3fde5bda1a683117947a61a57493f17765323ea9cd24dd8b4fc2",
+      "after": "8ff22b44042d84f2032980428ab66b5ee799ef06d0f0e030efdf64d41f9054e0"
+    },
+    "scene/cincuentaeste": {
+      "before": "de6afe90701d04a85fce9af9d2635d3918db934245cba7a4bfa787bbb0593236",
+      "after": "ed3179fbdefc000401219f9fc685ade87882f530be5261bbbc607b99ac5fb8c1"
+    },
+    "scene/cincuentalocales": {
+      "before": "e6b1ebef3210a3820659206e554859c1c5254dcafb36f97a9caaa612a05deebd",
+      "after": "764ce5d0f4e269bfd1b98b17a9b37ad34503ed4ba8f6ae32d6f27966e34e3dfe"
+    },
+    "scene/cincuentaoeste": {
+      "before": "c95f3ce9f778f3ea301e47b21acf95fb6df77956c87ddbe2a1a750b17fa7e8f9",
+      "after": "7252eb89316fc44392cc4413977a6ad4d2653223123eb3774df71043a8fc6759"
+    },
+    "scene/cincuentatorres": {
+      "before": "77a8457372ac149eb1ec06dab6b302c11059a6066131785b2980d735e6a56191",
+      "after": "a4c21dcf89f0efefc11ce852732580a3d5096069fb0dd464912d9bfdabe71459"
+    },
+    "scene/csava": {
+      "before": null,
+      "after": "265d59123870494766d0a15293420773332fb89d847750f28db223167d7b6138"
+    },
+    "scene/cspmayor": {
+      "before": "5e644e0ce6b6ab06baeb93f16d2dff7f56f5ac3b003be1f863953f946e6d8312",
+      "after": "709ee3f4c62e957b0f8d8ce9338f87ccabb2267cebf6af8d5552c5749ea540ec"
+    },
+    "scene/obarriolocales": {
+      "before": "e76966c49d70b93f7a80b5088ce10e8e93a5aa8780716b1f6950a199f4863a05",
+      "after": "6207c18715dc77ee0659425466d29b9dbb74f59b32432dd6f9d7c30304923e44"
+    },
+    "scene/uruguaylocales": {
+      "before": "b1823c6e3378247e8e91dab2004d5e9ccf4f90cf6213809fc090945d8c3adffd",
+      "after": "4fe1b8cd6c97b4c8af0a14598022ea1d6027bedc408df2ed61196fe8140be5da"
+    },
+    "scene/uruguaytorres": {
+      "before": "52876f6c9d3469b7688d7b61cfecab7c4bb3c26ab8f9a4b602aa9d7748186ca3",
+      "after": "398bf6b8cf097b7ef1ccdb5010aff5cc257aa5541da6d957d3135b8b8406f29b"
+    },
+    "scene/viaductocinco": {
+      "before": "96035abe24c0662226c38ab3e066b624b5002d9fe914f81ff1d79bec2c328a06",
+      "after": "ef9b76ae8d3fcd16c6212bd2a6378ea31025364cd5d47b6078395d846a69b749"
+    }
+  }
+}

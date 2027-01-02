@@ -243,7 +243,52 @@
    2055
   ],
   "feature": "w147098938",
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1653.6,
+    "z": 1968.5,
+    "bearing": 193.0,
+    "pitch": 0.0,
+    "label": "Avenida A y Demetrio Brid",
+    "caption": "Calle 7a Oeste from Plaza Mayor: the yellow kerbs narrow into the street beside the palace corner and its white bowl planter"
+   },
+   {
+    "x": -1628.8,
+    "z": 2011.3,
+    "bearing": 6.0,
+    "pitch": 0.0,
+    "label": "Avenida A y Demetrio Brid · detalle",
+    "caption": "Calle 6a Oeste beside the Canal Museum: red pavers and a chipped yellow kerb climb to the bandstand in Plaza Mayor"
+   },
+   {
+    "x": -1655.0,
+    "z": 2105.5,
+    "bearing": 275.0,
+    "pitch": -4.0,
+    "label": "Avenida A y Demetrio Brid · esquina",
+    "caption": "Avenida Demetrio H. Brid looking west: potted palms and shrubs on the walk, the car park wall with its chain link gate, and the old house front at Calle 7a"
+   }
+  ],
+  "suppressed": [
+   140461891,
+   140631646,
+   140631648,
+   140631649,
+   147098938,
+   45788335,
+   1272607831,
+   696718546,
+   696718547
+  ],
+  "limits": [
+   -1755.59,
+   -1598.64,
+   1962.88,
+   2157.66,
+   -1.39,
+   9.64
+  ]
  },
  "csfrancia": {
   "area": "casco",
@@ -652,7 +697,41 @@
    "w301268840",
    "w301268554"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1492.0,
+    "z": 2063.0,
+    "bearing": 48.0,
+    "pitch": 13.0,
+    "label": "Compañía de Jesús y Arco Chato",
+    "caption": "Santo Domingo from the corner of Avenida A and Calle 3a: the lime-washed brick front with its free-standing ring, and the white chapel of the museum of religious art beside it"
+   },
+   {
+    "x": -1470.5,
+    "z": 2022.0,
+    "bearing": 184.0,
+    "pitch": 11.0,
+    "label": "Compañía de Jesús y Arco Chato · detalle",
+    "caption": "Inside the roofless nave of Santo Domingo: the Arco Chato, a very low brick arch, spans the nave below the three open windows of the front"
+   },
+   {
+    "x": -1680.0,
+    "z": 2041.5,
+    "bearing": 30.0,
+    "pitch": 20.0,
+    "label": "Compañía de Jesús y Arco Chato · esquina",
+    "caption": "La Compañía de Jesús on Avenida A: paired columns on two levels, shell niches, the curved gable with its round opening, and the stout corner tower.\"\nAll three were rendered and checked with the floor scenes csava and cssur loaded. For view 3 do not move west to x -1681, z 2042, because a lamp post then blocks the front"
+   }
+  ],
+  "limits": [
+   -1684.91,
+   -1441.76,
+   1996.96,
+   2062.45,
+   -2.31,
+   17.83
+  ]
  },
  "cfamericantrade": {
   "area": "casco",
@@ -707,7 +786,41 @@
    "w301268913",
    "w301268921"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1650.0,
+    "z": 1940.0,
+    "bearing": 228.0,
+    "pitch": 13.0,
+    "label": "Calle 7a Oeste y Av. Central",
+    "caption": "Av. Central at Calle 7a: the chamfered corner of Casa Preciado, with the arches and dark balconies of Casa Dawson behind it"
+   },
+   {
+    "x": -1684.0,
+    "z": 2038.7,
+    "bearing": 312.0,
+    "pitch": 14.0,
+    "label": "Calle 7a Oeste y Av. Central · detalle",
+    "caption": "Avenida A: the long Miles de Arias front, with slate door frames, white lattice doors and two levels of planted iron balconies"
+   },
+   {
+    "x": -1628.0,
+    "z": 2046.5,
+    "bearing": 305.0,
+    "pitch": 13.0,
+    "label": "Calle 7a Oeste y Av. Central · esquina",
+    "caption": "Casa Testa at Avenida A and Calle 6a: a white balustrade turns the corner under a tiled canopy and roof dormers.\" All three are shown in /Users/m1/open-pty/.cache/work/cf01/review4_sheet14.jpg as b1, b2 and b3"
+   }
+  ],
+  "limits": [
+   -1742.37,
+   -1628.56,
+   1948.02,
+   2037.84,
+   -5.57,
+   21.13
+  ]
  },
  "cf02": {
   "area": "casco",
@@ -909,7 +1022,41 @@
    "w301269022",
    "w387441875"
   ],
-  "zone": "H2"
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1469.0,
+    "z": 1972.0,
+    "bearing": 321.8,
+    "pitch": 18.0,
+    "label": "Calle 4a Este y Calle 3a Este",
+    "caption": "Casa Arze on the corner of Calle 3a Este and Avenida Central, with its wrap-round balconies and the teal galleries of Casa Rosada beyond"
+   },
+   {
+    "x": -1519.5,
+    "z": 1912.0,
+    "bearing": 147.3,
+    "pitch": 20.0,
+    "label": "Calle 4a Este y Calle 3a Este · detalle",
+    "caption": "Calle 4a Este looking south: wood doors under taupe arches, the peach house with its green timber gallery, and the white pair with olive joinery"
+   },
+   {
+    "x": -1591.0,
+    "z": 1914.0,
+    "bearing": 28.8,
+    "pitch": 18.0,
+    "label": "Calle 4a Este y Calle 3a Este · esquina",
+    "caption": "The propped ruins of Calle 5a Oeste, with the wavy balcony, the fan-patterned red rail and the sheet screens above"
+   }
+  ],
+  "limits": [
+   -1588.84,
+   -1471.44,
+   1865.42,
+   1964.78,
+   -2.7,
+   16.24
+  ]
  },
  "cf06": {
   "area": "casco",
