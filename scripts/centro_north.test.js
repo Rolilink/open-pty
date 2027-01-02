@@ -26,8 +26,11 @@ for (const [area,[added,prior]] of Object.entries(totals)) {
   test(area+' · northern selection, photo provenance and editable study',()=>{
     const ledger = read('models/blocks/'+area+'.json')
     const group = ledger.sites
-    assert.equal(Object.keys(group).length,added)
-    assert.equal(Object.values(ledger.counts).reduce((n,r)=>n+(r.priorTagged||0)+(r.priorOther||0),0),prior)
+    // Outlines later handed to a registered street scene count as prior.
+    const moved=Object.entries(ledger.handedOver??{})
+    for(const [ref,id] of moved)assert(!group[ref]&&read('models/native.json').find(m=>m.id===id)?.replaces.includes(ref),ref)
+    assert.equal(Object.keys(group).length+moved.length,added)
+    assert.equal(Object.values(ledger.counts).reduce((n,r)=>n+(r.priorTagged||0)+(r.priorOther||0),0)-moved.length,prior)
     assert.equal(ledger.windowRing.length,42)
     assert.deepEqual(ledger.windowRing[0],[-3104,-1366])
     assert(ledger.windowRing.every(p=>p.length===2&&p.every(Number.isSafeInteger)))

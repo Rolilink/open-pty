@@ -167,6 +167,8 @@ def main():
             require(key not in seen, f'{key} belongs to {seen.get(key)} and {name}')
             seen[key] = name
     for area in sorted({r['area'] for r in everything.values()}):
+        if area.startswith('miguelito'):
+            continue  # scripts/miguelito_plan.py
         rows = {k: r for k, r in everything.items() if r['area'] == area}
         picked = [k for k in rows if not args.only or k in args.only or area in args.only]
         if not picked:

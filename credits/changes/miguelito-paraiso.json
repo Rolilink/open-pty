@@ -1,0 +1,132 @@
+{
+  "key": "miguelito-paraiso",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 166,
+  "summary": "Paraíso station on Metro Line 2, the street floor of Avenida Domingo Díaz around it and the buildings on its south side. Dimensions are estimates.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Ranked the zone, planned the scenes, checked paired views, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Collected open map data and photos, fitted cameras and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Built each scene in Blender and applied the review corrections."
+    },
+    {
+      "role": "review",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Independent reviewers in fresh sessions compared photos and renders. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/w1324840696": {
+      "before": "9f1d3b68deb509ddc67d227a52e19aece24fc55922f4f011c294e1a55647faf2",
+      "after": null
+    },
+    "district/w1324840697": {
+      "before": "4d3955857460614293bc266778c61d8302e00f5f14a792759b41073a0c4f38ce",
+      "after": null
+    },
+    "district/w1324840698": {
+      "before": "17a8bd72140317422203bb6d2b181e68c9acbee62a5e50de84d8324711811dce",
+      "after": null
+    },
+    "district/w1324840699": {
+      "before": "4b42fc496f0b8b1a4ad0d8ce3ec66cdb78e4f7108d620b8fcd135bf3a7c87c21",
+      "after": null
+    },
+    "district/w1383387847": {
+      "before": "80b8144cff18b6f592b939ca84fd8a3308af6845d6e567c7b041527bd21f04e5",
+      "after": null
+    },
+    "district/w1384082123": {
+      "before": "0ac50492a3981de5fb30582937f3ce3b726fab71ca058c10dacefc92235e6c0d",
+      "after": null
+    },
+    "district/w1384082124": {
+      "before": "f6c07f1e267edcdea96baff72dfdaf03413bb160234ce002d6795acf9bfddb4b",
+      "after": null
+    },
+    "district/w1384082126": {
+      "before": "65b50978005d6a62e32ca13c8f3f107f3dce2f403dfe4d83fc762a83124388cb",
+      "after": null
+    },
+    "district/w1384082127": {
+      "before": "a2025d24552541b23e3991af3f9cd43b294753e9ce1c2df416fe2e931db54d16",
+      "after": null
+    },
+    "district/w1384082128": {
+      "before": "4fc470182972c7ad55707d817efa74d01dc45b3c958704d5e5e22a88b5e67fae",
+      "after": null
+    },
+    "district/w1384082138": {
+      "before": "e90c160741a23a97ab57586705fc71a9bb4212b1dfc9a374df1fd3780681b2ea",
+      "after": null
+    },
+    "district/w1426554050": {
+      "before": "b5334737ff54e806ab3d57660e163a2b4b818d4e5ab33f4317e4c76aaf565dad",
+      "after": null
+    },
+    "district/w1426554053": {
+      "before": "057603395911f93c9ae52b68b3f6f7d04f22658dc933d0b048f3906fe3afe918",
+      "after": null
+    },
+    "district/w1426558465": {
+      "before": "91d8a33ff0fbfe2421049abcaca96fa6a73fefab2d0aa1970343ffe522011686",
+      "after": null
+    },
+    "district/w1426558466": {
+      "before": "d5a1f47486221e5e73e3a12268e0b4dadce308900b45788e7639ef2c96a01fcd",
+      "after": null
+    },
+    "district/w1426558475": {
+      "before": "401659fbc19817ea37008527d0868997b68e984568ed83ab10c521db135adf90",
+      "after": null
+    },
+    "district/w1426558476": {
+      "before": "51e516c890f5c33a8af69e937274a793432a6ed169f47aac1023a12cbf39985f",
+      "after": null
+    },
+    "district/w1426683807": {
+      "before": "b71c34c5e64febc534fb6ae6a998c6a4c21b4a1fc0b45a864fa85eb1fbf2f4a0",
+      "after": null
+    },
+    "district/w1426683814": {
+      "before": "6c679338db0c20f121ce15fef1baca42bee4b407a37958a4a8706f7b64871c3a",
+      "after": null
+    },
+    "district/w387179933": {
+      "before": "370ab3fef9e2b6a1a7b657b5b7dd029af73b5eaf7df1713b5c14a63ecbba204c",
+      "after": null
+    },
+    "scene/smparaiso": {
+      "before": null,
+      "after": "3e7a46b9f73fa7ab5d26a29d55853ac9c6bef978cff52ccaecf6808863d42737"
+    },
+    "scene/smparaisosur": {
+      "before": null,
+      "after": "c440dab1c77e0b42c123c93978faecb1b3c168334a6f109c22114d7567469ba4"
+    },
+    "scene/smparaisovia": {
+      "before": null,
+      "after": "a5caef5254b28f23a558c6967ea786d01c162bf85a8c969f53ce761897cef44f"
+    }
+  }
+}

@@ -16,6 +16,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {makeTerrain,terrainMesh} from './relief.js'
 import {districtTerrain,districtBytes} from './district_relief.js'
 import {interchange} from './miguelito.js'
+import {clearTile,clearTrees} from './scene_clear.js'
 import {streetTile} from './north_streets.js'
 import {tileMeshes,ocean,coveredOutlines} from './geometry.js'
 import {nativeSites,controller} from './native.js'
@@ -2369,8 +2370,9 @@ function updateTiles() {
       if(extra) trees=trees?trees.concat(extra):extra
       const cover=districtCover(data.streetDetails,t.x*size,t.z*size,trees)
       data.classColors=cover.colors
-      data.trees=trees=cover.trees
+      data.trees=trees=clearTrees(cover.trees)
       data.stairs=stairsByTile.get(t.x+'_'+t.z)
+      clearTile(data)
       data.offTrack=offTrack
       data.bridgeRoads=bridgeRoads
       data.corridors=(corridors[t.x+"_"+t.z] || []).filter(([,id])=>!flatIds.has(id))

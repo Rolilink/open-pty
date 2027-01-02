@@ -1,0 +1,140 @@
+{
+  "key": "miguelito-calle16",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 166,
+  "summary": "Street floor of Calle 16 in Monte Oscuro and the church, workshop and houses on its north side. Dimensions are estimates.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Ranked the zone, planned the scenes, checked paired views, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Collected open map data and photos, fitted cameras and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Built each scene in Blender and applied the review corrections."
+    },
+    {
+      "role": "review",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Independent reviewers in fresh sessions compared photos and renders. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/w1349655762": {
+      "before": "d38e0b397220eabe83c34ffdd95ff57a2703d4a23f03ce91b201acd170694043",
+      "after": null
+    },
+    "district/w1349655763": {
+      "before": "5ce6f97113cccedad8570cc53cc59c47d3be8b709fa96c4404774c72ff101d4a",
+      "after": null
+    },
+    "district/w1349655764": {
+      "before": "cec67c18b703e70c44314a873c30f160e9f7ed5abcde274b751f9614cfc696f5",
+      "after": null
+    },
+    "district/w1349655765": {
+      "before": "165e8d9d825bcaeb544fd39a1804ba4a23ff218390004ff1ba37bcc2487f686b",
+      "after": null
+    },
+    "district/w1349655766": {
+      "before": "492096a12bdc6917218b4a1d988e4318c5dae41103ff905bf7f3cfdda86be3ce",
+      "after": null
+    },
+    "district/w1349655767": {
+      "before": "a67c633196a8c11bf82f50e06c2e0bebaa051ce6769ed9eff49b7a87d8c87819",
+      "after": null
+    },
+    "district/w1349655768": {
+      "before": "1584a9aad58b38fe01e9202532bc89f2775580de03ebf13d42e095cf3b966ae4",
+      "after": null
+    },
+    "district/w1349655769": {
+      "before": "4ee16ad3bd7fe1c88d6afcaa65622bb51de71e978a9f7ca7f51b0c7cbb8622f0",
+      "after": null
+    },
+    "district/w1349655770": {
+      "before": "543679453d1f5f07d3f51289c2bd34be3ffe07761f496cd8330a5f6bd123793d",
+      "after": null
+    },
+    "district/w1351207502": {
+      "before": "b1d95c6e884f1106f7307a34206ac19c0a4e8dabcf61f8faaae1fd72dbaff00d",
+      "after": null
+    },
+    "district/w1351207503": {
+      "before": "1254be51200edd89597a4b6ee2d1aa280173c3032efc9c7e659e3d1f76e49209",
+      "after": null
+    },
+    "district/w1351207505": {
+      "before": "2d52f3e66321e010927cf808fb1398d27f10864e3d233c8460476620eeeeb74d",
+      "after": null
+    },
+    "district/w1351207506": {
+      "before": "95c584afaed414db7f8d36f99ccf7f16815c6a46d0aa32a7ad7a0a976a4aa85e",
+      "after": null
+    },
+    "district/w1351207507": {
+      "before": "708a1bc219c27a56c3b11971135dfee5577a306c1936a22b742aff8feda4a9b3",
+      "after": null
+    },
+    "district/w1351207508": {
+      "before": "fd3c9a492696f89be26beb676ed6b4255c575d963d115bd7c3a7fe8cbc7160d3",
+      "after": null
+    },
+    "district/w1351207509": {
+      "before": "d287798e3bbb8ad342466304077618f46725cd864c3eb5620304d92455340f73",
+      "after": null
+    },
+    "district/w1351207510": {
+      "before": "d54434e1986da93937a75df637d8441d40de523ed19983763fd40ea740ab289a",
+      "after": null
+    },
+    "district/w1351207511": {
+      "before": "98799f04880e9a37161678f9964b5b50b84faf912070ce4643e5386395a5fc0b",
+      "after": null
+    },
+    "district/w1351207512": {
+      "before": "4b9bf04a1f98f59bb4bb6873ef956437c711e86c8099acdd6129b83f21d438cd",
+      "after": null
+    },
+    "district/w1351207513": {
+      "before": "8906226414059e669e0a453398b1977b2841155f9634b6cdede77c9a445a9ae4",
+      "after": null
+    },
+    "district/w1351207514": {
+      "before": "adf720e27daee5437e42c3babb05ff6d6a1f718fed8f1f48bd6b55b86627ace3",
+      "after": null
+    },
+    "district/w1390207906": {
+      "before": "499c18c2a79b2c005863e269cb3a8c6c7728221ceabac65e213992266b6d6f11",
+      "after": null
+    },
+    "district/w1390207912": {
+      "before": "efe1b564424ae55c0f8378e776b8874bf3658954fc6274eef0406cd9702309bf",
+      "after": null
+    },
+    "scene/smcalle16": {
+      "before": null,
+      "after": "083496edf0d8d2d6540aead13f35dce175c9cee2cc5703c9aa7e4290248b332a"
+    },
+    "scene/smcalle16casas": {
+      "before": null,
+      "after": "83460a1c19aee685f832040b247e93317178e8dbaa6f45ff016c83c4a30fc9ec"
+    }
+  }
+}
