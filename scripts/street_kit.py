@@ -26,7 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = '1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55'
 # Tenths survive every export format. Keep in step with src/street_finish.js.
 GROUND = dict(plain=1, asphalt=.9, slab=.8, paver=.7, block=.6, broom=.5,
-              grass=.4, soil=.3, tactile=.2, grate=.1, lane=0)
+              grass=.4, soil=.3, tactile=.2, grate=.1, lane=0,
+              # Half steps: herringbone brick, clay tiles, corrugated sheet and rubble masonry.
+              brick=.65, teja=.55, zinc=.45, stone=.35)
 FOLIAGE = dict(plain=1, leaf=.9, feather=.8, palm=.7, blade=.6, bark=.5)
 # Above the viewer's street ribbons, which sit .35 to .43 m over the grade.
 ROAD, WALK = .47, .61

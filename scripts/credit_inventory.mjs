@@ -107,6 +107,7 @@ export function inventory(){
       note:'Projected woodland patches. Individual stems, density, colour and height estimated.'},
       [trees,survey,...['scripts/centenario_riberas.py','scripts/woodland.py','src/canopy.js'].map(f=>readFileSync(f))])
   }
+  const areas=read('scripts/area_scenes.json')
   for(const m of read('models/native.json')){
     if(m.native in held || m.generator in held) continue
     const root=m.native.slice(0,-6)
@@ -130,6 +131,10 @@ export function inventory(){
       inputs.push('scripts/centro_calles_plan.py','scripts/street_kit.py','src/street_finish.js',
         ...(/frentes$|este$/.test(m.id)?['scripts/street_fronts.py']
           :['scripts/street_section.py','scripts/street_flora.py','scripts/street_furniture.py']))
+    const area=areas[m.id]
+    if(area)inputs.push('scripts/street_kit.py','src/street_finish.js',
+      ...(area.streets.length?['scripts/street_section.py','scripts/street_flora.py','scripts/street_furniture.py']
+        :['scripts/street_fronts.py',...(/casco_kit/.test(readFileSync(m.generator,'utf8'))?['scripts/casco_kit.py']:[])]))
     if(m.id==='cascocatedral')inputs.push('scripts/catedral_plan.py')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',

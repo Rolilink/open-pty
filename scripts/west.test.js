@@ -122,6 +122,8 @@ test('the two toll roofs and hotel link leave room for the lower streets',()=>{
 
 import {levelFor,nativeSites} from '../src/native.js'
 
+const areaScenes=JSON.parse(readFileSync('scripts/area_scenes.json'))
+
 test('native sites resist small zoom reversals and preserve named colour groups',()=>{
   for(const m of nativeSites().slice(3)) {
     const bytes=readFileSync(m.export)
@@ -137,6 +139,9 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         : m.id==='naosbosque' ? ['Bark','Blossoms','Ground','Vegetation']
         // Street scenes group floors and planting for src/street_finish.js.
         : ['argentina','andresbello','uruguay'].includes(m.id) ? ['Concrete','Foliage','Ground','Metal']
+        // Area scenes: floors carry planting, fronts carry glass and tiled roofs.
+        : areaScenes[m.id] ? areaScenes[m.id].streets.length||areaScenes[m.id].planted
+          ? ['Concrete','Foliage','Ground','Metal'] : ['Concrete','Glass','Ground','Metal']
         : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
@@ -147,12 +152,15 @@ test('native sites resist small zoom reversals and preserve named colour groups'
     const lockRadius={naoscalzada:905,naossendero:895,naosbosque:755,
       cocolicanal:910,cocolipresas:1120,cocolitaller:980,
       cocolivias:940,cocoliborde:895,cocolinaves:960,pedroparadas:1210}[m.id]
-    const phoneRadius=spanRadius??lockRadius??510
+    const phoneRadius=spanRadius??lockRadius??m.nearRadius??510
     assert.equal(levelFor(m,phoneRadius-1,true,'mid'),'near')
     assert.equal(levelFor(m,phoneRadius+10,true,'near'),'near')
     assert.equal(levelFor(m,phoneRadius+10,true,'mid'),'mid')
     assert.equal(levelFor(m,Math.ceil(phoneRadius*1.08),true,'near'),'mid')
-    if(spanRadius||lockRadius) {
+    if(m.nearRadius) {
+      assert.ok(m.nearRadius>=150&&m.nearRadius<=420,m.id)
+      assert.equal(levelFor(m,phoneRadius+10,false,'near'),'near')
+    }else if(spanRadius||lockRadius) {
       assert.equal(levelFor(m,560,true,'mid'),'near')
       assert.equal(levelFor(m,phoneRadius+10,false,'near'),'near')
     }else assert.equal(levelFor(m,560,true,'near'),'mid')

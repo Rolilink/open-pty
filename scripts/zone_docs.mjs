@@ -39,6 +39,15 @@ const modes={
   local:'Model landmarks individually. Use varied local building families for ordinary blocks.'
 }
 assert.deepEqual(Object.keys(priorities).sort(),zones.map(z=>z.slug).sort())
+// Street scenes registered from scripts/area_scenes.json. Rows without bounds are still plans.
+const areaScenes=Object.entries(JSON.parse(read('scripts/area_scenes.json'))).filter(([,r])=>r.limits)
+const areaSection=zone=>{
+  const rows=areaScenes.filter(([,r])=>r.zone===zone)
+  if(!rows.length)return []
+  return ['## Street scenes','',
+    'Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.','',
+    ...rows.map(([id,r])=>'- ['+r.title+']('+view('street-centro-'+id)+') · [from above]('+view(zone+'-'+id)+') · [notes](../../../models/skyline/'+id+'.md)'),'']
+}
 const routes=new Set()
 const ids=new Set()
 function page(name,lines){
@@ -75,6 +84,7 @@ for(const z of zones){
       firstCheck,'',
       '[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)','',
       '[Open in 3D]('+view(camera)+')'+(p.id===film.id?' · [Las Bóvedas]('+view('H3-bovedas')+')':p.preview?' · '+clip(z):'')+' · '+epic(z),'','**Corregimientos** · '+issue(p),'',zoom(p),'',
+      ...areaSection(id),
       ...(id==='C1'?[
         '## Calidonia','',
         'Start with [Jama from above]('+view('C1-jama-cal')+') and [the three entrance arches]('+view('street-centro-jama-cal')+'). Walk past [the museum stair tower]('+view('street-centro-museo-naturales')+') and [the Methodist entrance]('+view('street-centro-resurreccion-cal-detail')+').','',

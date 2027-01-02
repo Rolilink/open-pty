@@ -9,7 +9,7 @@ const zones=JSON.parse(read('zones/areas.json'))
 const launch=JSON.parse(read('site/film.json'))
 const film=JSON.parse(read('site/city-film.json'))
 const anchors=JSON.parse(read('inspections.json'))
-const views=read('src/main.js')+read('src/tour.js')
+const views=read('src/main.js')+read('src/area_views.js')+read('src/tour.js')
 const available=new Set([...Object.keys(anchors),...Array.from(views.matchAll(/\['([\w-]+)','/g),m=>m[1])])
 
 test('The film and featured views reference real camera IDs',()=>{

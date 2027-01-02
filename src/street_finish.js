@@ -28,7 +28,7 @@ vec2 litter(vec2 p,float unit,float share,float px){
 const ground=`
 float bump=0.;
 {
-  float code=floor(vFinish*10.+.5);
+  float code=floor(vFinish*20.+.5)*.5;
   vec2 p=vSpot;
   float px=max(length(dFdx(p)),length(dFdy(p)));
   float wear=grain(p,2.7,px)*.10+grain(p+31.,.62,px)*.07;
@@ -38,7 +38,50 @@ float bump=0.;
   float spots=-.16*smoothstep(.66,.84,value(p*1.35+17.))*(1.-smoothstep(.25,.8,px))
     -.15*smoothstep(.74,.95,value(p*9.+3.))*(1.-smoothstep(.03,.10,px));
   vec3 tint=diffuseColor.rgb;
-  if(code>5.5&&code<7.5) {
+  if(code>6.2&&code<6.8) {
+    // Herringbone brick, two to one, turned 45 degrees to the street.
+    const float B=.105;
+    vec2 q=mat2(.70711,-.70711,.70711,.70711)*p/B;
+    vec2 c=floor(q);float k=mod(c.x-c.y,4.);
+    // Cells 0 and 1 share a brick along x, cells 2 and 3 one along y.
+    vec2 brick_=k<.5?c:k<1.5?c-vec2(1,0):k<2.5?c-vec2(0,1):c;
+    vec2 size=k<1.5?vec2(2,1):vec2(1,2),e=q-brick_;
+    vec2 gap=min(e,size-e)*B;
+    float d=min(gap.x,gap.y),soft=1.-smoothstep(.025,.10,px);
+    float line=(1.-smoothstep(.003,.003+max(px,.003),d))*soft;
+    tint*=1.+(hash21(brick_+(k<1.5?0.:53.))-.5)*.34*soft+wear+damp+spots+fine*.8;
+    tint*=mix(1.,.55,line*min(1.,.03/max(px,.001)));
+    bump=-line*.006+fine*.004;
+  } else if(code>5.2&&code<5.8) {
+    // Clay barrel tiles. Rows of channels run down the slope, v uphill.
+    float s=p.x/.21,round_=abs(sin(s*3.14159)),course=fract(p.y/.34+.5*hash21(vec2(floor(s),3.)));
+    float soft=1.-smoothstep(.05,.17,px);
+    tint*=1.+(hash21(vec2(floor(s),floor(p.y/.34+.5*hash21(vec2(floor(s),3.)))))-.5)*.36*soft+wear*1.4+damp*1.3+spots*1.4;
+    tint*=mix(1.,.45+.62*round_,soft);
+    tint*=1.-.38*(1.-smoothstep(0.,.10+px,course))*soft;
+    bump=round_*.05*soft;
+  } else if(code>4.2&&code<4.8) {
+    // Corrugated sheet with lapped ends, screws and rust bleeding from laps.
+    float soft=1.-smoothstep(.02,.07,px),rib=.5+.5*sin(p.x*78.54);
+    float lap=fract(p.y/2.4);
+    float rust=smoothstep(.56,.84,value(p*vec2(1.7,.5)+3.)*.7+value(p*7.)*.3+.14*(1.-smoothstep(0.,.25,lap)));
+    tint=mix(tint,vec3(.17,.075,.035),rust*.42);
+    tint*=1.+wear+damp+(rib-.5)*.34*soft+(hash21(vec2(floor(p.x/.8),floor(p.y/2.4)))-.5)*.14;
+    tint*=1.-.3*(1.-smoothstep(0.,.02+px,lap))*(1.-smoothstep(.1,.5,px));
+    bump=rib*.014*soft;
+  } else if(code>3.2&&code<3.8) {
+    // Coral and river stone rubble in lime mortar, with brick courses.
+    vec2 q=p/vec2(.34,.24);q.x+=.4*value(vec2(floor(q.y)*3.1,1.));
+    vec2 cell=floor(q);float near1=9.,near2=9.,id=0.;
+    for(int i=-1;i<2;i++)for(int j=-1;j<2;j++){
+      vec2 c=cell+vec2(i,j);float l=length(q-c-.18-hash22(c)*.64);
+      if(l<near1){near2=near1;near1=l;id=hash21(c+5.);}else near2=min(near2,l);
+    }
+    float soft=1.-smoothstep(.05,.2,px),joint=(1.-smoothstep(.03,.13,near2-near1))*soft;
+    vec3 rock=id<.22?vec3(.25,.115,.07):id<.5?tint*.66:id<.8?tint:tint*1.22;
+    tint=mix(tint,mix(rock,tint*vec3(1.05,1.02,.95),joint),soft)*(1.+wear*1.5+damp+spots+fine);
+    bump=-joint*.03+fine*.01;
+  } else if(code>5.5&&code<7.5) {
     // Grey pavers or small blocks in running bond, along the street.
     vec2 size=code>6.5?vec2(.40,.20):vec2(.20,.10);
     float row=floor(p.y/size.y);

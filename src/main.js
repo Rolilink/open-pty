@@ -24,6 +24,7 @@ import {tiles as skylineTiles,terrainBytes} from '#scene-list'
 import {skyline,screenDemand} from './skyline.js'
 import {binary} from './binary.js'
 import {tour} from './tour.js'
+import {areaViews} from './area_views.js'
 import {stationPads,nativePads,prepareMetro} from './metro.js'
 
 const $ = selector => document.querySelector(selector)
@@ -579,7 +580,8 @@ const skylineViews=[
   ['sky-lefevre','Lefevre 75',2667,-5098,263,74,22,69],
   ['sky-alba','Torres de Alba',-983,-1632,288,14,27,68],
   ['sky-vivendi','Vivendi Green',-1203,-2840,316,-39,24,85],
-  ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70]
+  ['sky-sabana','Sabana Tower',1193,-4210,261,94,32,70],
+  ...areaViews
 ]
 const avenueViews=[
   ['C1-cinta-calidonia','Cinta Costera · Calidonia',-1241,224,548,54,61,4],
@@ -2371,7 +2373,7 @@ function inspect(id,immediate=true) {
   const [,label,x,z,d,b,pitch]=row
   // Some apartment fronts face a passage only five metres wide.
   // Keep the eye in the passage, even after OrbitControls updates.
-  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|peatonal|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente)|argentina|andresbello|uruguay)/.test(id)){
+  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|peatonal|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente)|argentina|andresbello|uruguay)/.test(id)||areaViews.some(v=>v[0]===id)){
     $('#coverage').hidden=false
     $('#coverage').textContent='Provisional area models · building details estimated'
   }

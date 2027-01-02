@@ -46,7 +46,8 @@ export function levelFor(m,distance,phone,current) {
       cocolicanal:910,cocolipresas:1120,cocolitaller:980,
     cocolivias:940,cocoliborde:895,cocolinaves:960,pedroparadas:1210}[m.id]
   // Retain visible geometry for a short outward reversal at each boundary.
-  const near=(crossing || lockRadius || (large?1650:phone?510:700))*(current==='near'?1.08:1)
+  // Dense street blocks carry one scene per block. Load close detail only around the walker.
+  const near=(crossing || lockRadius || m.nearRadius || (large?1650:phone?510:700))*(current==='near'?1.08:1)
   const mid=(large?3450:phone?1450:2050)*(current==='mid'?1.08:1)
   return distance<near?'near':distance<mid?'mid':'far'
 }
