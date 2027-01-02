@@ -76,6 +76,9 @@ SCENES = {
         window=[-1360, -2140, -900, -1870], feature='w1348382998', streets=[],
         replaces=['w1348382998', 'w1348383003', 'w1282249309', 'w835344383', 'w383872370',
                   'w1348768379']),
+    'samuellewis': dict(
+        title='Obarrio · Avenida Samuel Lewis', issue=1604, base=[-260, -1650],
+        window=[-490, -1810, -20, -1470], feature='w37959103', streets=['w37959103']),
     'viaespanaaltas': dict(
         title='Vía España · Torres altas', issue=657, base=[-950, -1420],
         window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],
