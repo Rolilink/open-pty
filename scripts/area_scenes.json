@@ -2467,6 +2467,40 @@
   "base": [
    638,
    -10518
+  ],
+  "views": [
+   {
+    "x": 722.8,
+    "z": -10486.2,
+    "bearing": 285.0,
+    "pitch": 12,
+    "label": "Estación San Isidro desde el este",
+    "caption": "East end of San Isidro station with its arched canopy and concourse box on paired columns."
+   },
+   {
+    "x": 628.5,
+    "z": -10487.3,
+    "bearing": 290.8,
+    "pitch": 8,
+    "label": "Ascensor y puente sur",
+    "caption": "Glazed lift tower and south footbridge at the west end of the station."
+   },
+   {
+    "x": 569.5,
+    "z": -10543.1,
+    "bearing": 120.5,
+    "pitch": 10,
+    "label": "Escaleras de la isleta",
+    "caption": "Covered stairs descending from the west end of the station into the median."
+   }
+  ],
+  "limits": [
+   572.33,
+   701.82,
+   -10550.7,
+   -10472.62,
+   -1.86,
+   27.12
   ]
  },
  "smisidrovia": {
@@ -2596,6 +2630,40 @@
    1324489182,
    1324835885,
    1324835888
+  ],
+  "views": [
+   {
+    "x": 784.9,
+    "z": -10458.9,
+    "bearing": 292,
+    "pitch": 3,
+    "label": "Transístmica hacia San Isidro",
+    "caption": "Westbound on the Transístmica toward San Isidro station, with the median and viaduct piers on the left."
+   },
+   {
+    "x": 757.8,
+    "z": -10467.3,
+    "bearing": 288,
+    "pitch": -3,
+    "label": "Entrada del retorno",
+    "caption": "Yellow-nosed barrier where the U-turn leaves the westbound lanes."
+   },
+   {
+    "x": 560.3,
+    "z": -10512.8,
+    "bearing": 110,
+    "pitch": 2,
+    "label": "Acera sur de la estación",
+    "caption": "South sidewalk approaching the station entrance, with the median barrier on the left."
+   }
+  ],
+  "limits": [
+   509.05,
+   814.35,
+   -10583.55,
+   -10418.15,
+   -0.68,
+   14.01
   ]
  },
  "smcuarta": {
@@ -2676,7 +2744,41 @@
    4305,
    -11078
   ],
-  "suppressed": []
+  "suppressed": [],
+  "views": [
+   {
+    "x": 4355.5,
+    "z": -11024.4,
+    "bearing": 310,
+    "pitch": 0,
+    "label": "Avenida 4ta hacia el noroeste",
+    "caption": "Avenida 4ta climbing northwest past grass verges and shade trees. Widths are estimates."
+   },
+   {
+    "x": 4318.0,
+    "z": -11057.3,
+    "bearing": 330,
+    "pitch": -8,
+    "label": "Cuneta y drenaje",
+    "caption": "Sloped concrete gutter, open drain pocket and slab bridge on the northeast side. Depths are estimates."
+   },
+   {
+    "x": 4271.9,
+    "z": -11122.2,
+    "bearing": 318,
+    "pitch": 0,
+    "label": "Boca de la calle lateral",
+    "caption": "Concrete shoulder and the mouth of the side lane beside the transformer pole. Widths are estimates."
+   }
+  ],
+  "limits": [
+   4231.15,
+   4379.55,
+   -11151.99,
+   -11000.35,
+   -0.59,
+   12.01
+  ]
  },
  "smcuartacasas": {
   "area": "miguelito-cuarta",
@@ -2718,6 +2820,41 @@
   "base": [
    4310,
    -11080
+  ],
+  "views": [
+   {
+    "x": 4311.5,
+    "z": -11068.2,
+    "bearing": 350,
+    "pitch": 2,
+    "label": "Avenida 4ta hacia el noroeste",
+    "caption": "Houses along the northeast side of Avenida 4ta, looking northwest past the yellow house."
+   },
+   {
+    "x": 4303.8,
+    "z": -11079.6,
+    "bearing": 102.2,
+    "pitch": 0,
+    "label": "Casa con tejas",
+    "caption": "Tiled canopy and barred garage gate of the house with a small shop."
+   },
+   {
+    "x": 4320.9,
+    "z": -11056.1,
+    "bearing": 262.0,
+    "pitch": -6,
+    "label": "Casa escalonada",
+    "caption": "Stepped house below the street with a carport at road level."
+   }
+  ],
+  "suppressed": [],
+  "limits": [
+   4231.73,
+   4386.01,
+   -11152.54,
+   -11006.51,
+   -6.92,
+   6.53
   ]
  }
 }

@@ -1,0 +1,41 @@
+{
+  "key": "miguelito-cuarta",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 167,
+  "summary": "Street floor of Avenida 4ta in Arnulfo Arias and the houses on both sides. Dimensions are estimates.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Ranked the zone, planned the scenes, checked paired views, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Collected open map data and photos, fitted cameras and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Built each scene in Blender and applied the review corrections."
+    }
+  ],
+  "changes": {
+    "scene/smcuarta": {
+      "before": null,
+      "after": "07fc1fc12b3adc6d6ebef47b3fde0b58883fb4fe7231b0c1693a1deae3a05505"
+    },
+    "scene/smcuartacasas": {
+      "before": null,
+      "after": "578423f61478713a3c0a9bb600c1d007190d499abfb07c27bc439547d155d8d6"
+    }
+  }
+}

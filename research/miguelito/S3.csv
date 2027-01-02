@@ -2,21 +2,21 @@ rank,score,id,issue,group,name,block,owner,state
 1,100,n13185756253,169,metro,San Isidro,,no ID match,open
 2,100,n13186232700,169,metro,San Isidro,,no ID match,open
 3,100,n3529301118,169,metro,San Isidro,,no ID match,open
-4,100,n6417126124,169,metro,,,no ID match,open
-5,100,n6417126127,169,metro,,,no ID match,open
-6,100,w684889030,169,metro,,,no ID match,open
-7,100,w684889031,169,metro,,,no ID match,open
-8,100,w684889038,169,metro,San Isidro,,base outline,open
+4,100,n6417126124,169,metro,,,no ID match,modelled in smisidro
+5,100,n6417126127,169,metro,,,no ID match,modelled in smisidro
+6,100,w684889030,169,metro,,,no ID match,modelled in smisidro
+7,100,w684889031,169,metro,,,no ID match,modelled in smisidro
+8,100,w684889038,169,metro,San Isidro,,scene smisidro,modelled in smisidro
 9,90.7,w179147537,169,landmark,,,base outline,open
 10,89.7,w179147539,169,landmark,Tubotec Metales S.A.,,base outline,open
-11,89.4,w1324835886,169,stairs,,,base road,open
-12,89.4,w684889032,169,stairs,,,no ID match,open
-13,89.3,w1324835889,169,stairs,,,base road,open
-14,89.2,w684889033,169,stairs,,,base road,open
-15,89.2,w684889035,169,stairs,,,no ID match,open
-16,89.0,w1324835884,169,stairs,,,no ID match,open
-17,89.0,w1324835887,169,stairs,,,no ID match,open
-18,89.0,w684889034,169,stairs,,,base road,open
+11,89.4,w1324835886,169,stairs,,,base road,modelled in smisidro
+12,89.4,w684889032,169,stairs,,,no ID match,modelled in smisidro
+13,89.3,w1324835889,169,stairs,,,base road,modelled in smisidro
+14,89.2,w684889033,169,stairs,,,base road,modelled in smisidro
+15,89.2,w684889035,169,stairs,,,no ID match,modelled in smisidro
+16,89.0,w1324835884,169,stairs,,,no ID match,modelled in smisidro
+17,89.0,w1324835887,169,stairs,,,no ID match,modelled in smisidro
+18,89.0,w684889034,169,stairs,,,base road,modelled in smisidro
 19,87.2,w179147569,169,landmark,,,base outline,open
 20,87.1,w179147543,169,landmark,,,base outline,open
 21,85.7,w179147559,169,landmark,,,base outline,open
@@ -27,8 +27,8 @@ rank,score,id,issue,group,name,block,owner,state
 26,82.3,w179147562,169,landmark,,,base outline,open
 27,80.4,w179147564,169,landmark,,,base outline,open
 28,79.7,w1319862911,169,landmark,Centro de Salud de San Isidro,,no ID match,open
-29,78.9,w622376477,169,street,Carretera Transístmica,,base road,open
-30,78.2,w346387797,169,street,,,base road,open
+29,78.9,w622376477,169,street,Carretera Transístmica,,base road,modelled in smisidrovia
+30,78.2,w346387797,169,street,,,base road,modelled in smisidrovia
 31,78.1,B080c87cae348,169,block,Calle Principal / Carretera Transístmica,,,open
 32,78.1,w1262609231,169,stairs,,B080c87cae348,base road,open
 33,78.1,w1262609232,169,stairs,,,base road,open
@@ -113,7 +113,7 @@ rank,score,id,issue,group,name,block,owner,state
 112,75,w927160746,169,landmark,,,base outline,open
 113,75,w927160747,169,landmark,,,base outline,open
 114,75,w980144189,169,landmark,,,base outline,open
-115,71.9,w620697035,169,street,Carretera Transístmica,,base road,open
+115,71.9,w620697035,169,street,Carretera Transístmica,,base road,modelled in smisidrovia
 116,70,B51bf008391a2,167,block,Calle Martin Luther King,,,open
 117,70,Bb389b61a7518,167,block,Calle Martin Luther King,,,open
 118,70,Bdf88340ca55b,169,block,Calle Juan Meloni,,,open
@@ -159,7 +159,7 @@ rank,score,id,issue,group,name,block,owner,state
 158,60,w29425053,169,street,Carretera Transístmica,,base road,open
 159,60,w29425218,169,street,Carretera Transístmica,,base road,open
 160,60,w554029775,169,street,,,base road,open
-161,60,w622376476,169,street,Carretera Transístmica,,base road,open
+161,60,w622376476,169,street,Carretera Transístmica,,base road,modelled in smisidrovia
 162,60,w692009174,169,street,,,base road,open
 163,60,w999702624,169,street,,,base road,open
 164,58.2,w1319862910,169,commerce,,,base outline,open
@@ -214,10 +214,10 @@ rank,score,id,issue,group,name,block,owner,state
 213,50,n7794983567,169,landmark,Policía Nacional de Tránsito,,no ID match,open
 214,50,n7795527310,167,landmark,Junta Comunal Arnulfo Arias Madrid,,no ID match,open
 215,50,n876677059,169,landmark,Centro Comercial Milla 8,,no ID match,open
-216,49.9,w1324489182,169,street,,,base road,open
-217,49.1,w1324835888,169,street,,,base road,open
-218,49.0,w1324489181,169,street,,,base road,open
-219,48.7,w1324835885,169,street,,,base road,open
+216,49.9,w1324489182,169,street,,,base road,modelled in smisidrovia
+217,49.1,w1324835888,169,street,,,base road,modelled in smisidrovia
+218,49.0,w1324489181,169,street,,,base road,modelled in smisidrovia
+219,48.7,w1324835885,169,street,,,base road,modelled in smisidrovia
 220,45.6,w692009191,169,park,,,no ID match,open
 221,45,B01c1215c01ea,167,block,,,,open
 222,45,B14dd5b41972f,169,block,Calle de Circunvalación,,,open
@@ -259,7 +259,7 @@ rank,score,id,issue,group,name,block,owner,state
 258,45,w179875749,169,street,,,base road,open
 259,45,w179978266,167,street,Calle Principal Cerro Batea,,base road,open
 260,45,w179981169,167,street,,,base road,open
-261,45,w179981183,167,street,Avenida 4ta,,base road,open
+261,45,w179981183,167,street,Avenida 4ta,,base road,modelled in smcuarta
 262,45,w179981194,167,street,Avenida 4ta,,base road,open
 263,45,w180049516,169,street,,,base road,open
 264,45,w198763809,169,park,,,no ID match,open
@@ -318,16 +318,16 @@ rank,score,id,issue,group,name,block,owner,state
 317,45,w926408910,169,park,,,no ID match,open
 318,45,w926408911,169,park,,,no ID match,open
 319,45,w926408913,169,park,,,no ID match,open
-320,43.6,n12256290513,169,street,,,no ID match,open
+320,43.6,n12256290513,169,street,,,no ID match,modelled in smisidrovia
 321,42.3,w692009186,169,street,,,base road,open
 322,41.9,w179147545,169,building,,,base outline,open
 323,41.5,w179147554,169,building,,,base outline,open
-324,41.0,w684889036,169,building,,,base outline,open
-325,40.9,w1324835892,169,building,,,base outline,open
+324,41.0,w684889036,169,building,,,scene smisidro,modelled in smisidro
+325,40.9,w1324835892,169,building,,,scene smisidro,modelled in smisidro
 326,40.8,w1264663532,169,street,,,base road,open
-327,40.7,w684889037,169,building,,,base outline,open
+327,40.7,w684889037,169,building,,,scene smisidro,modelled in smisidro
 328,40.6,w1264663529,169,street,,,base road,open
-329,40.5,w1324835893,169,building,,,base outline,open
+329,40.5,w1324835893,169,building,,,scene smisidro,modelled in smisidro
 330,40.3,w1264663530,169,street,,,base road,open
 331,40.2,w1264663531,169,street,,,base road,open
 332,39.8,w222358125,169,building,,,base outline,open
@@ -492,7 +492,7 @@ rank,score,id,issue,group,name,block,owner,state
 491,30,w878047808,167,street,,,base road,open
 492,30,w878047809,167,street,,,base road,open
 493,30,w878048801,167,street,,,base road,open
-494,30,w878235711,167,street,,,base road,open
+494,30,w878235711,167,street,,,base road,modelled in smcuarta
 495,30,w913963164,167,street,,B66f3f109a2ee,base road,open
 496,30,w913963165,167,street,,B66f3f109a2ee,base road,open
 497,30,w913963166,167,street,,,base road,open
@@ -590,7 +590,7 @@ rank,score,id,issue,group,name,block,owner,state
 589,27.2,w1272870753,169,home,,,base outline,open
 590,27.2,w1426515798,169,building,,,base outline,open
 591,27.2,w325314738,167,home,,,base outline,open
-592,27.1,w1088632426,169,street,,,base road,open
+592,27.1,w1088632426,169,street,,,base road,modelled in smisidrovia
 593,27.1,w1426515797,169,building,,,base outline,open
 594,27.1,w1426515799,169,building,,,base outline,open
 595,27.1,w1426515801,169,building,,,base outline,open
@@ -609,7 +609,7 @@ rank,score,id,issue,group,name,block,owner,state
 608,26.8,w692009195,169,home,,,base outline,open
 609,26.7,w1124435161,169,building,,,base outline,open
 610,26.7,w1273237044,169,home,,,base outline,open
-611,26.6,B44f339c54502,167,block,Avenida 4ta,,,open
+611,26.6,B44f339c54502,167,block,Avenida 4ta,,,partly modelled in smcuartacasas
 612,26.6,w1272870737,169,home,,,base outline,open
 613,26.6,w1273237046,169,home,,,base outline,open
 614,26.6,w1273237050,169,home,,,base outline,open
@@ -666,7 +666,7 @@ rank,score,id,issue,group,name,block,owner,state
 665,26.2,w1273237047,169,home,,,base outline,open
 666,26.2,w1288988786,169,building,,,base outline,open
 667,26.2,w325314735,167,home,,,base outline,open
-668,26.1,w1088632425,169,street,,,base road,open
+668,26.1,w1088632425,169,street,,,base road,modelled in smisidrovia
 669,26.1,w1273237029,169,home,,,base outline,open
 670,26.1,w1273237059,169,home,,,base outline,open
 671,26.1,w1273237069,169,home,,,base outline,open
@@ -1353,7 +1353,7 @@ rank,score,id,issue,group,name,block,owner,state
 1352,25,w180608007,167,street,,,base road,open
 1353,25,w180608008,167,street,,,base road,open
 1354,25,w180608010,167,street,,,base road,open
-1355,25,w180608023,167,street,,,base road,open
+1355,25,w180608023,167,street,,,base road,modelled in smcuarta
 1356,25,w180608024,167,street,,,base road,open
 1357,25,w180608029,167,street,,,base road,open
 1358,25,w180608032,167,street,,,base road,open
@@ -1616,7 +1616,7 @@ rank,score,id,issue,group,name,block,owner,state
 1615,25,w875929399,167,street,,,base road,open
 1616,25,w875929402,167,street,,,base road,open
 1617,25,w875934468,167,street,,,base road,open
-1618,25,w877281970,167,street,,,base road,open
+1618,25,w877281970,167,street,,,base road,modelled in smcuarta
 1619,25,w878047810,167,street,,,base road,open
 1620,25,w878061108,167,street,,,base road,open
 1621,25,w878227484,167,street,,,base road,open
@@ -1718,7 +1718,7 @@ rank,score,id,issue,group,name,block,owner,state
 1717,23.6,w317744177,167,home,,Bbf6d638e67e9,base outline,open
 1718,23.6,w318199052,167,home,,Bc28b8afe1c06,base outline,open
 1719,23.6,w874428374,167,home,,B7a9f7c3f5815,base outline,open
-1720,23.6,w874436992,167,building,,,base outline,open
+1720,23.6,w874436992,167,building,,,scene smcuartacasas,modelled in smcuartacasas
 1721,23.6,w980144191,169,building,,,base outline,open
 1722,23.5,w1307272557,169,building,,,base outline,open
 1723,23.5,w1496794851,169,building,,,base outline,open
@@ -1803,7 +1803,7 @@ rank,score,id,issue,group,name,block,owner,state
 1802,22.6,w882013240,167,building,,B66f3f109a2ee,base outline,open
 1803,22.6,w882019134,167,building,,B66f3f109a2ee,base outline,open
 1804,22.6,w980144198,169,building,,,base outline,open
-1805,22.5,Bca6174fc6609,167,block,Avenida 4ta,,,open
+1805,22.5,Bca6174fc6609,167,block,Avenida 4ta,,,partly modelled in smcuartacasas
 1806,22.5,w1288988788,169,building,,,base outline,open
 1807,22.5,w1426510342,169,building,,,base outline,open
 1808,22.5,w317461320,167,home,,,base outline,open
@@ -1869,7 +1869,7 @@ rank,score,id,issue,group,name,block,owner,state
 1868,22.1,B26f93752f96f,167,block,,,,open
 1869,22.1,B3a507da1429e,167,block,,,,open
 1870,22.1,B57f5fc3d1184,167,block,Calle Martin Luther King,,,open
-1871,22.1,Bad4f051ffa80,167,block,Avenida 4ta,,,open
+1871,22.1,Bad4f051ffa80,167,block,Avenida 4ta,,,partly modelled in smcuartacasas
 1872,22.1,w1016379368,167,building,,,base outline,open
 1873,22.1,w1124445335,169,building,,,base outline,open
 1874,22.1,w1319643082,169,home,,B99f68934934a,base outline,open
@@ -1891,7 +1891,7 @@ rank,score,id,issue,group,name,block,owner,state
 1890,22.1,w325314747,167,home,,,base outline,open
 1891,22.1,w874425277,167,home,,B26f93752f96f,base outline,open
 1892,22.1,w874428784,167,building,,,base outline,open
-1893,22.1,w874429317,167,home,,Bad4f051ffa80,base outline,open
+1893,22.1,w874429317,167,home,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 1894,22.1,w874429632,167,home,,B44f339c54502,base outline,open
 1895,22.1,w874431348,167,building,,B3a507da1429e,base outline,open
 1896,22.1,w874433294,167,building,,,base outline,open
@@ -1920,7 +1920,7 @@ rank,score,id,issue,group,name,block,owner,state
 1919,22.0,w874427848,167,home,,,base outline,open
 1920,22.0,w874428266,167,home,,,base outline,open
 1921,22.0,w874428375,167,home,,Bca6174fc6609,base outline,open
-1922,22.0,w874429724,167,home,,Bad4f051ffa80,base outline,open
+1922,22.0,w874429724,167,home,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 1923,22.0,w874432307,167,home,,B0579bd232163,base outline,open
 1924,22.0,w874432318,167,home,,,base outline,open
 1925,22.0,w878252095,167,building,,Bb389b61a7518,base outline,open
@@ -1951,7 +1951,7 @@ rank,score,id,issue,group,name,block,owner,state
 1950,21.9,w874434138,167,home,,B4f3d1dc05b9e,base outline,open
 1951,21.9,w874434821,167,building,,,base outline,open
 1952,21.9,w874436991,167,building,,,base outline,open
-1953,21.9,w877281955,167,building,,Bad4f051ffa80,base outline,open
+1953,21.9,w877281955,167,building,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 1954,21.9,w877281958,167,building,,B5d64414bb4d1,base outline,open
 1955,21.9,w878252080,167,building,,B0e47585d3a5a,base outline,open
 1956,21.9,w878252083,167,building,,B0e47585d3a5a,base outline,open
@@ -1989,7 +1989,7 @@ rank,score,id,issue,group,name,block,owner,state
 1988,21.8,w874433828,167,home,,B44f339c54502,base outline,open
 1989,21.8,w874436983,167,home,,,base outline,open
 1990,21.8,w874436986,167,building,,,base outline,open
-1991,21.8,w874438905,167,building,,Bad4f051ffa80,base outline,open
+1991,21.8,w874438905,167,building,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 1992,21.8,w875934453,167,building,,,base outline,open
 1993,21.8,w876393367,167,building,,Beeb1deb6236c,base outline,open
 1994,21.8,w877579400,167,building,,,base outline,open
@@ -2003,7 +2003,7 @@ rank,score,id,issue,group,name,block,owner,state
 2002,21.8,w882016908,167,building,,B05a1749b93fa,base outline,open
 2003,21.8,w882019143,167,building,,B66f3f109a2ee,base outline,open
 2004,21.8,w882023088,167,building,,B05a1749b93fa,base outline,open
-2005,21.8,w883061240,167,building,,Bad4f051ffa80,base outline,open
+2005,21.8,w883061240,167,building,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 2006,21.8,w883901881,167,building,,,base outline,open
 2007,21.8,w913963139,167,building,,B66f3f109a2ee,base outline,open
 2008,21.7,B3bd5836bc812,167,block,Avenida 4ta / Calle Martin Luther King,,,open
@@ -2096,8 +2096,8 @@ rank,score,id,issue,group,name,block,owner,state
 2095,21.6,w874432853,167,home,,,base outline,open
 2096,21.6,w874432861,167,home,,,base outline,open
 2097,21.6,w874434822,167,building,,,base outline,open
-2098,21.6,w874436988,167,home,,,base outline,open
-2099,21.6,w874438909,167,building,,Bca6174fc6609,base outline,open
+2098,21.6,w874436988,167,home,,,scene smcuartacasas,modelled in smcuartacasas
+2099,21.6,w874438909,167,building,,Bca6174fc6609,scene smcuartacasas,modelled in smcuartacasas
 2100,21.6,w874898002,167,building,,B29dc04ee2e69,base outline,open
 2101,21.6,w876393371,167,building,,,base outline,open
 2102,21.6,w877281962,167,building,,B5d64414bb4d1,base outline,open
@@ -2198,7 +2198,7 @@ rank,score,id,issue,group,name,block,owner,state
 2197,21.5,w876396470,167,building,,B5f0ca1c22821,base outline,open
 2198,21.5,w877281954,167,building,,Bad4f051ffa80,base outline,open
 2199,21.5,w877281965,167,building,,B838981053546,base outline,open
-2200,21.5,w877281972,167,building,,Bca6174fc6609,base outline,open
+2200,21.5,w877281972,167,building,,Bca6174fc6609,scene smcuartacasas,modelled in smcuartacasas
 2201,21.5,w878002119,167,building,,Bbf6d638e67e9,base outline,open
 2202,21.5,w878002148,167,building,,B3bd5836bc812,base outline,open
 2203,21.5,w878240792,167,building,,B26f93752f96f,base outline,open
@@ -2282,7 +2282,7 @@ rank,score,id,issue,group,name,block,owner,state
 2281,21.4,w874428675,167,home,,B29dc04ee2e69,base outline,open
 2282,21.4,w874428785,167,home,,B838981053546,base outline,open
 2283,21.4,w874428854,167,building,,,base outline,open
-2284,21.4,w874429318,167,home,,Bad4f051ffa80,base outline,open
+2284,21.4,w874429318,167,home,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 2285,21.4,w874429363,167,building,,B5f0ca1c22821,base outline,open
 2286,21.4,w874429821,167,building,,B5f0ca1c22821,base outline,open
 2287,21.4,w874430432,167,home,,,base outline,open
@@ -2302,7 +2302,7 @@ rank,score,id,issue,group,name,block,owner,state
 2301,21.4,w874434417,167,building,,,base outline,open
 2302,21.4,w874436452,167,building,,,base outline,open
 2303,21.4,w874438906,167,building,,Bad4f051ffa80,base outline,open
-2304,21.4,w874438910,167,home,,Bca6174fc6609,base outline,open
+2304,21.4,w874438910,167,home,,Bca6174fc6609,scene smcuartacasas,modelled in smcuartacasas
 2305,21.4,w874438914,167,building,,Bca6174fc6609,base outline,open
 2306,21.4,w874438919,167,building,,Bca6174fc6609,base outline,open
 2307,21.4,w874812090,167,home,,,base outline,open
@@ -2422,7 +2422,7 @@ rank,score,id,issue,group,name,block,owner,state
 2421,21.3,w874428386,167,building,,B5f0ca1c22821,base outline,open
 2422,21.3,w874428672,167,home,,Be1bc2ea1c9fe,base outline,open
 2423,21.3,w874428786,167,home,,B838981053546,base outline,open
-2424,21.3,w874429325,167,home,,B44f339c54502,base outline,open
+2424,21.3,w874429325,167,home,,B44f339c54502,scene smcuartacasas,modelled in smcuartacasas
 2425,21.3,w874429376,167,building,,B5f0ca1c22821,base outline,open
 2426,21.3,w874429382,167,building,,B5f0ca1c22821,base outline,open
 2427,21.3,w874431336,167,home,,B44f339c54502,base outline,open
@@ -2710,7 +2710,7 @@ rank,score,id,issue,group,name,block,owner,state
 2709,21.1,w874428778,167,home,,,base outline,open
 2710,21.1,w874428780,167,home,,B838981053546,base outline,open
 2711,21.1,w874429320,167,home,,Bad4f051ffa80,base outline,open
-2712,21.1,w874429322,167,home,,,base outline,open
+2712,21.1,w874429322,167,home,,,scene smcuartacasas,modelled in smcuartacasas
 2713,21.1,w874429323,167,home,,Bad4f051ffa80,base outline,open
 2714,21.1,w874429366,167,building,,B5f0ca1c22821,base outline,open
 2715,21.1,w874430429,167,home,,,base outline,open
@@ -2735,7 +2735,7 @@ rank,score,id,issue,group,name,block,owner,state
 2734,21.1,w874898007,167,building,,B29dc04ee2e69,base outline,open
 2735,21.1,w876393370,167,building,,Beeb1deb6236c,base outline,open
 2736,21.1,w876396469,167,building,,B5f0ca1c22821,base outline,open
-2737,21.1,w877281956,167,building,,Bad4f051ffa80,base outline,open
+2737,21.1,w877281956,167,building,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 2738,21.1,w877281961,167,building,,B5d64414bb4d1,base outline,open
 2739,21.1,w877579399,167,building,,,base outline,open
 2740,21.1,w878002135,167,building,,Be1bc2ea1c9fe,base outline,open
@@ -2888,7 +2888,7 @@ rank,score,id,issue,group,name,block,owner,state
 2887,21.0,w874427852,167,building,,,base outline,open
 2888,21.0,w874428271,167,home,,,base outline,open
 2889,21.0,w874429316,167,home,,B44f339c54502,base outline,open
-2890,21.0,w874429321,167,home,,Bad4f051ffa80,base outline,open
+2890,21.0,w874429321,167,home,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 2891,21.0,w874429362,167,building,,B5f0ca1c22821,base outline,open
 2892,21.0,w874429364,167,building,,B5f0ca1c22821,base outline,open
 2893,21.0,w874429367,167,building,,B5f0ca1c22821,base outline,open
@@ -2910,7 +2910,7 @@ rank,score,id,issue,group,name,block,owner,state
 2909,21.0,w874434141,167,home,,,base outline,open
 2910,21.0,w874434412,167,building,,,base outline,open
 2911,21.0,w874436979,167,building,,,base outline,open
-2912,21.0,w874438911,167,home,,Bca6174fc6609,base outline,open
+2912,21.0,w874438911,167,home,,Bca6174fc6609,scene smcuartacasas,modelled in smcuartacasas
 2913,21.0,w874886314,167,building,,,base outline,open
 2914,21.0,w874886318,167,building,,,base outline,open
 2915,21.0,w874898004,167,building,,B3d65f29ef260,base outline,open
@@ -3095,10 +3095,10 @@ rank,score,id,issue,group,name,block,owner,state
 3094,20.9,w874434133,167,home,,B4f3d1dc05b9e,base outline,open
 3095,20.9,w874434140,167,home,,,base outline,open
 3096,20.9,w874434408,167,building,,,base outline,open
-3097,20.9,w874436993,167,home,,,base outline,open
+3097,20.9,w874436993,167,home,,,scene smcuartacasas,modelled in smcuartacasas
 3098,20.9,w874438077,167,building,,Bca6174fc6609,base outline,open
 3099,20.9,w874438912,167,home,,Bca6174fc6609,base outline,open
-3100,20.9,w874438917,167,home,,Bca6174fc6609,base outline,open
+3100,20.9,w874438917,167,home,,Bca6174fc6609,scene smcuartacasas,modelled in smcuartacasas
 3101,20.9,w874812087,167,building,,B26f93752f96f,base outline,open
 3102,20.9,w874891083,167,building,,,base outline,open
 3103,20.9,w875934454,167,building,,,base outline,open
@@ -3146,7 +3146,7 @@ rank,score,id,issue,group,name,block,owner,state
 3145,20.9,w883412664,167,building,,Bca6174fc6609,base outline,open
 3146,20.9,w883412666,167,building,,B838981053546,base outline,open
 3147,20.9,w883898058,167,building,,,base outline,open
-3148,20.9,w883917508,167,building,,,base outline,open
+3148,20.9,w883917508,167,building,,,scene smcuartacasas,modelled in smcuartacasas
 3149,20.9,w890871470,167,building,,,base outline,open
 3150,20.9,w913963111,167,building,,B66f3f109a2ee,base outline,open
 3151,20.9,w913963117,167,building,,B66f3f109a2ee,base outline,open
@@ -3519,7 +3519,7 @@ rank,score,id,issue,group,name,block,owner,state
 3518,20.7,w874424996,167,home,,,base outline,open
 3519,20.7,w874425222,167,home,,,base outline,open
 3520,20.7,w874426725,167,home,,,base outline,open
-3521,20.7,w874427497,167,home,,B44f339c54502,base outline,open
+3521,20.7,w874427497,167,home,,B44f339c54502,scene smcuartacasas,modelled in smcuartacasas
 3522,20.7,w874427499,167,home,,,base outline,open
 3523,20.7,w874427788,167,building,,B5d64414bb4d1,base outline,open
 3524,20.7,w874428257,167,home,,,base outline,open
@@ -3965,7 +3965,7 @@ rank,score,id,issue,group,name,block,owner,state
 3964,20.5,w874428264,167,building,,,base outline,open
 3965,20.5,w874428396,167,home,,B5f0ca1c22821,base outline,open
 3966,20.5,w874428774,167,home,,B838981053546,base outline,open
-3967,20.5,w874429319,167,home,,Bad4f051ffa80,base outline,open
+3967,20.5,w874429319,167,home,,Bad4f051ffa80,scene smcuartacasas,modelled in smcuartacasas
 3968,20.5,w874429375,167,building,,B5f0ca1c22821,base outline,open
 3969,20.5,w874429377,167,building,,B5f0ca1c22821,base outline,open
 3970,20.5,w874429678,167,home,,,base outline,open
@@ -4149,7 +4149,7 @@ rank,score,id,issue,group,name,block,owner,state
 4148,20.4,w874425844,167,building,,,base outline,open
 4149,20.4,w874427496,167,home,,B44f339c54502,base outline,open
 4150,20.4,w874427498,167,home,,B44f339c54502,base outline,open
-4151,20.4,w874427504,167,home,,B44f339c54502,base outline,open
+4151,20.4,w874427504,167,home,,B44f339c54502,scene smcuartacasas,modelled in smcuartacasas
 4152,20.4,w874427853,167,building,,,base outline,open
 4153,20.4,w874428253,167,home,,,base outline,open
 4154,20.4,w874428256,167,home,,,base outline,open

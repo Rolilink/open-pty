@@ -18,6 +18,15 @@ Review Los Andes, Line 1 and the Corredor Norte approaches. Separate mall entran
 
 
 
+## Street scenes
+
+Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
+
+- [San Miguelito · Estación San Isidro](https://rolilink.github.io/open-pty/map/#street-centro-smisidro) · [from above](https://rolilink.github.io/open-pty/map/#S3-smisidro) · [notes](../../../models/skyline/smisidro.md)
+- [San Miguelito · Transístmica en San Isidro](https://rolilink.github.io/open-pty/map/#street-centro-smisidrovia) · [from above](https://rolilink.github.io/open-pty/map/#S3-smisidrovia) · [notes](../../../models/skyline/smisidrovia.md)
+- [San Miguelito · Avenida 4ta](https://rolilink.github.io/open-pty/map/#street-centro-smcuarta) · [from above](https://rolilink.github.io/open-pty/map/#S3-smcuarta) · [notes](../../../models/skyline/smcuarta.md)
+- [San Miguelito · Casas de Avenida 4ta](https://rolilink.github.io/open-pty/map/#street-centro-smcuartacasas) · [from above](https://rolilink.github.io/open-pty/map/#S3-smcuartacasas) · [notes](../../../models/skyline/smcuartacasas.md)
+
 ## One task to try
 
 Compare the station access with the adjacent bus stop.
