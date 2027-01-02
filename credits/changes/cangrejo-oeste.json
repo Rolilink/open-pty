@@ -1,0 +1,69 @@
+{
+  "key": "cangrejo-oeste",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Eight high-rises in western El Cangrejo, from Van Gogh to San Marino. Heights, balconies and podium fronts are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the eight towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviews of the eight towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/cangrejooeste": {
+      "before": null,
+      "after": "f8f02fa477aed009cb1069f97916dd86043405e32053622e3b338c8a0b12d175"
+    },
+    "district/w1348830918": {
+      "before": "c1953c1d9b08c6e5b649a93a43d4f82ebf6d600aeb0e78137e6fb23100f7d6bf",
+      "after": null
+    },
+    "district/w499545869": {
+      "before": "e01533df8be759fdd437831df1726f883cfa02d6fab4f3f3311dd41b943a1c59",
+      "after": null
+    },
+    "district/w1348853110": {
+      "before": "21097f8e7d314e403a1435d6a989d81c079205e1d7765000b07a2f9bb2c3f6f5",
+      "after": null
+    },
+    "district/w383889969": {
+      "before": "52ac3e7b2261b5353cdd4335540d0462f4059e0594293d74c73650113cb95e31",
+      "after": null
+    },
+    "district/w1072762581": {
+      "before": "ddccc4e28e6d7a92225bc141869d23aec204515604af049c5e3090c2963188ed",
+      "after": null
+    },
+    "district/w1349030394": {
+      "before": "5e9540c647ee5aefe1bebf3d89e8b38cecb78912d9eaeb022011be8351f0b5bb",
+      "after": null
+    },
+    "district/w383895744": {
+      "before": "f980cc49894b35a7f5afa51dfa0dca714a8d370cd92177f5ad03bb893e6e288a",
+      "after": null
+    },
+    "district/w1348788288": {
+      "before": "35e48baf9eaed16b2ea68dec341e2873f581cd949b4e751fe3bb0e9b98649be5",
+      "after": null
+    }
+  }
+}
