@@ -71,6 +71,10 @@ SCENES = {
         title='El Cangrejo · Avenida Argentina, tramo oeste', issue=657, base=[-1110, -1990],
         window=[-1360, -2160, -840, -1800], feature='w383884524',
         streets=['w383884524', 'w1256626414', 'w179864690', 'w179864698']),
+    'argentinaaltas': dict(
+        title='El Cangrejo · Torres de Avenida Argentina', issue=657, base=[-1130, -2010],
+        window=[-1360, -2140, -900, -1870], feature='w1348382998', streets=[],
+        replaces=['w1348382998', 'w1348383003', 'w1282249309', 'w835344383', 'w383872370']),
     'viaespanaaltas': dict(
         title='Vía España · Torres altas', issue=657, base=[-950, -1420],
         window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],
