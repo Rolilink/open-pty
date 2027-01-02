@@ -1,0 +1,73 @@
+{
+  "key": "balboa-calle52",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Eight high-rises near Avenida Balboa, and Calle 52, Calle Ricardo Arias and Avenida 3 A Sur with sidewalks and planting. Heights, podium depths, street widths and planting are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the towers and the street section with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the towers and the street section. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/balboaaltas": {
+      "before": null,
+      "after": "8c388a1cd7910f3ae8a1ed3ec006d3b8a236a9b97030a6f0853fd4e69a939a02"
+    },
+    "scene/calledos": {
+      "before": null,
+      "after": "98252f71f4f645f5d33e2e467f92e4f4362d6ccd5f4fdf50209a6d3c4777e6b2"
+    },
+    "district/w1237090400": {
+      "before": "3e834b4ec739b1d0bbda5fc0b50f449a2dfc8414f534ecf25c3372b3827b785b",
+      "after": null
+    },
+    "district/w995758296": {
+      "before": "bb9841e560dfaa717e7e411fd8948ce8937bc4669d239e071b303ed711af9150",
+      "after": null
+    },
+    "district/w146826463": {
+      "before": "b4e576235c91b266826d9a8b5f95bbd50756b60aa3e390c6bece83451835938a",
+      "after": null
+    },
+    "district/w1361498445": {
+      "before": "b639b85c8bb82a763257cc702d96c7321e057e2c5733190b3a21531933de660c",
+      "after": null
+    },
+    "district/w146826464": {
+      "before": "4afe2e22016c92bcddab944cf8e55ce15468e383b380257434003845c05b1041",
+      "after": null
+    },
+    "district/w383662608": {
+      "before": "2d163cb661bf43d13e607af28f5dc1eadd3faa25447c576f6811d3fa8087a85f",
+      "after": null
+    },
+    "district/w1237315213": {
+      "before": "a6389446c17ad0936ce1cf81f81387b901dc81addf1d936a040158973b390a1e",
+      "after": null
+    },
+    "district/w383645004": {
+      "before": "75ceae5ec55dcf84e14db61946734d920550a4ca7bc1f2fd66c2ff3ba0f966c2",
+      "after": null
+    }
+  }
+}

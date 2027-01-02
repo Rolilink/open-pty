@@ -1,0 +1,89 @@
+{
+  "key": "paitilla-torres",
+  "issue": 1607,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Ten high-rises in Punta Paitilla, from Bayshore to Winston Churchill. Heights, balconies, crowns and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the ten towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the ten towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/paitillaaltas": {
+      "before": null,
+      "after": "21cdaba452935cb879686f926eaf33ea75449b633bb288ba3b437186bc5df4eb"
+    },
+    "district/w342631475": {
+      "before": "ccfc0d717f8a6047302c919cdd2ed5b837e28b43fc6d493b13f86356a18f21b4",
+      "after": null
+    },
+    "district/w342631436": {
+      "before": "77d5ff7373fc1667cffd3533781de69b27f5aad3c0aa881d4d1e9dfc36235b49",
+      "after": null
+    },
+    "district/w385056903": {
+      "before": "bd5884c37ae07165836e34296f753475cd2762124249a50e9a5eeef2a678c45a",
+      "after": null
+    },
+    "district/w336197252": {
+      "before": "601483245c8f345619020bcd9c8906e5a82b75bcf7c48703c150194d7878e785",
+      "after": null
+    },
+    "district/w342631455": {
+      "before": "27d673999b626a849bb4605ee495f3b784407ec1d2f6b1748e71e11c93e97da5",
+      "after": null
+    },
+    "district/w297756012": {
+      "before": "2f6df510ea19e390bc21c083faad8b829aac55aeb0bd4d507b4d325edbabbce9",
+      "after": null
+    },
+    "district/w342631441": {
+      "before": "47b3db00f778a42cca534ae90da6c0b3a8a67887425321bd31156bbfc7ea4798",
+      "after": null
+    },
+    "district/w342631434": {
+      "before": "548d61b4307c55de65ea2402821346f9d67edbe840b11c2e4cc765b780a27d1b",
+      "after": null
+    },
+    "district/w342631457": {
+      "before": "4bfdf9e5bc6905b1885737c462d16f350606a3f786f9b9e09ed355f4f9df8425",
+      "after": null
+    },
+    "district/w385055675": {
+      "before": "245c4ed97b2adb2defdbe960b4fe746782b5fae70404342c63c70851e2abc7a7",
+      "after": null
+    },
+    "district/r18211475": {
+      "before": "1ac64f2f2ffac971d1398b44781d4432b667da668dc59ffd24c51cfc271080d8",
+      "after": "e13bb6c0b6539768736bef63148da9ee7395fbc5091723b3f557b1f29d225982"
+    },
+    "district/w1315963721": {
+      "before": "6ead5aef982c4da100530c8b0479a5c91d39110e5fbffc1c31f081d4d8c559fe",
+      "after": "1361386c927a032badd107eaa5dea2fcad2f87918a5648fc968922a4c0f371ba"
+    },
+    "district/w146689569": {
+      "before": "421ed54efa32aea112b57dff9dd87b69649ec335a057c314f1a8fc099736f61d",
+      "after": "89f990f9cfd5d0fe93a96a2994ed782e76740de63072090a663326d5064f4bcb"
+    }
+  }
+}
