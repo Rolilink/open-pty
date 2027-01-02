@@ -1752,7 +1752,7 @@ def plano(part, color, shape, h, centre=None):
 
 def piso(ge, este):
     """Patio floor in rings of tan tile, pale margin one step up and the compass medallion."""
-    part, near = parte('Mid Piso del patio', 'Patio'), parte('Near Piso del patio', 'Patio')
+    part, near = parte('Piso del patio', 'Patio'), parte('Near Piso del patio', 'Patio')
     low, high = 4.1, G
     margin = 2.3
     field = HOLE.buffer(-margin, join_style='mitre')
