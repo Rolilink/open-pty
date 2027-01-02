@@ -8,7 +8,7 @@ No photo shows Calle 54 Este between about 408 and 512 m along its mapped line, 
 
 ## Evidence and placement
 
-The [register](sohocalles.sources.json) lists 4 OpenStreetMap features and 55 Mapillary photos with dates, creators, links, terms and what each one shows. Street axes are mapped. Beside the mall, the real lanes of Avenida Ricardo Arango lie 4 to 6 m north of the mapped line, and the roadway covers both. The photos informed original geometry. The export contains no source photos.
+The [register](sohocalles.sources.json) lists 4 OpenStreetMap features and 59 Mapillary photos with dates, creators, links, terms and what each one shows. Street axes are mapped. Beside the mall, the real lanes of Avenida Ricardo Arango lie 4 to 6 m north of the mapped line, and the roadway covers both. The photos informed original geometry. The export contains no source photos.
 
 Local origin is 10 m east, -1460 m south in project coordinates. Its vertical offset is 8.800 m. The highest vertex is 31.41 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 

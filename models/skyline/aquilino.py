@@ -2,7 +2,8 @@
 """Bella Vista · Calle 47 and Calle Aquilino de la Guardia. Roadways, aceras, planting and street furniture.
 
 Centre lines, side streets, building outlines and the three crossings at Calle 52
-are mapped (OpenStreetMap). Kerb lines, lanes, paving, drains, planting, lamps and
+are mapped (OpenStreetMap). The kerbs of Calle 52 on both sides of its crossing
+were measured on three panoramas and run on into the scene calledos. Kerb lines, lanes, paving, drains, planting, lamps and
 poles are read from open street photos of 2024 and 2025. Their positions are
 estimated from the photo cameras, to about a metre along and half a metre across
 the street. Floors where no photo shows the ground are plain and estimated.
@@ -159,6 +160,22 @@ SIDES = {name: (Axis(LineString(line)), half, reach, left, right, color) for nam
     ('52O', points('w372836814'), 3.5, 22, 5.6, 5.6, ASPHALT),
     ('52E', points('w28878433')[::-1], 3.5, 20, 5.6, 5.6, ASPHALT),
     ('NO', points('w179829767')[::-1], 4.5, 15, 6.2, 6.2, ASPHALT))}
+
+
+def straight(*pairs):
+    """Offsets joined by straight lines."""
+    def value(s):
+        for (s0, v0), (s1, v1) in zip(pairs, pairs[1:]):
+            if s < s1:
+                return v0+(v1-v0)*max(0, s-s0)/(s1-s0)
+        return pairs[-1][1]
+    return value
+
+
+# Kerbs of Calle 52 on both sides of the crossing, wider than mapped. Read from three panoramas, they run on into the scene calledos.
+OESTE, ESTE = SIDES['52O'][0], SIDES['52E'][0]
+KERBS = {'52O': (straight((0, -3.8), (22, -3.8)), straight((0, 7.1), (17, 7.1), (22, 6.85))),
+         '52E': (straight((0, -7.2), (8.7, -7.2), (11.7, -7), (14.2, -5.8), (17.4, -4.9), (20, -4.5)), straight((0, 5), (8, 5), (14, 4.6), (20, 4.6)))}
 MINE = {*scene.plan['streets'], 'w380240079', 'w997715174', 'w1212654379', 'w108848782', 'w223760844', 'w372836814', 'w28878433', 'w179829767',
         'w28878489', 'w176099317', 'w37975146', 'w251418151', 'w383709063', 'w176099330', 'w1000607626'}
 avenues = merge(*[line.buffer(width/2, cap_style='flat') for ref, width, line in scene.roads if ref not in MINE])
@@ -168,6 +185,8 @@ mains = [C.cut(edge(C, -1), edge(C, 1), 0, SEAM_C+.4, .6), A.cut(edge(A, -1), ed
          C.cut(0, 5.3, 234.4, 246.6),                                                    # loading recess
          A.cut(6, 8, 111.8, 126.4)]                                                      # up to the mouth of Calle 49
 spurs = {k: c.cut(-half-.03, half+.03, 0, reach) for k, (c, half, reach, *_) in SIDES.items()}
+for name, (lo, hi) in KERBS.items():
+    spurs[name] = SIDES[name][0].cut(lo, hi, 0, SIDES[name][2], .8)
 LINK = knots((0, 3.45), (17, 3.45), (28.19, 1.547)), knots((0, -3.45), (17, -3.45), (29.6, -2.25))      # kerbs of Calle 48 at the seam
 spurs['48'] = SIDES['48'][0].cut(LINK[1], LINK[0], 0, 35)
 road = merge(*mains, *spurs.values())
@@ -182,7 +201,9 @@ bahia = merge(bahia.buffer(-1.2).buffer(1.2, 8), A.cut(-9, -6.9, 100.8, 122.1), 
 subida = A.cut(-12.1, -8.7, 122.1, 123.3)                                       # the lane climbs here to the drive beside the bank
 orilla = merge(A.cut(edge(A, -1), 0, 90, 132), bahia)
 bahia = merge(bahia, orilla.buffer(1.4, 8).buffer(-1.4, 8)).difference(merge(isla, A.cut(edge(A, -1), 0, 90, 132)))
-road = merge(road.difference(isla), curves, bahia).intersection(free)
+# The planted corner west of the crossing is cut back further than a plain curve. One photo shows its yellow kerb.
+esquina = Polygon([OESTE.at(*p)[0] for p in ((6, 6.5), (13.4, 6.5), (13.4, 7.1), (12.2, 7.2), (11.1, 7.6), (10.1, 8.4), (9.1, 9.3), (7.9, 10.2), (7.1, 11.3), (6.76, 12.4), (6, 12.4))])
+road = merge(road.difference(isla), curves, bahia, esquina).intersection(free)
 road = merge(*[g for g in polygons(road) if g.area > 3])
 
 
@@ -205,14 +226,15 @@ def band(c, k, lo=0, hi=None, s0=0, s1=999):
     return c.cut(off(c, k, lo), off(c, k, hi) if hi is not None else lambda s: k*BACK[c, k](s), a, b, 1)
 
 
-returns = [c.cut(-right, left, 0, reach) for c, half, reach, left, right, _ in SIDES.values()]
+returns = [c.cut(-right, left, 0, reach) for k, (c, half, reach, left, right, _) in SIDES.items() if k not in KERBS]
+returns += [OESTE.cut(-5.6, 8.3, 0, 10), OESTE.cut(-4.7, 8.3, 10, 22), esquina.buffer(1.3, 4).intersection(OESTE.cut(6, 14, 6, 14)), ESTE.cut(-8.4, 6.2, 0, 12.7), ESTE.cut(lambda s: KERBS['52E'][0](s)-.9, 6.2, 12.7, 20, .8)]
 walk = merge(*[band(*key, -1.2) for key in BACK], *returns).intersection(free).difference(road)
 walk = merge(*[g for g in polygons(walk.buffer(-.35, join_style='mitre').buffer(.35, join_style='mitre')) if g.area > 2 and g.distance(road) < .05])
 walk = walk.difference(merge(road, walls, TAKEN))
 
 CROSSINGS = [(C, 24, -1.9, 2.3, 3.2), (A, 330.5, -7.2, 7.2, 3), (A, 352.5, -7.3, 6.4, 3),
-             (SIDES['47E'][0], 13.6, -3.5, 3.5, 3), (SIDES['NO'][0], 8.9, -4.5, 4.5, 2.6), (SIDES['52O'][0], 9.1, -3.5, 3.5, 2.6),
-             (SIDES['52E'][0], 9.1, -3.5, 3.5, 2.6)]
+             (SIDES['47E'][0], 13.6, -3.5, 3.5, 3), (SIDES['NO'][0], 8.9, -4.5, 4.5, 2.6), (OESTE, 9.1, -3.8, 5.5, 2.6),
+             (ESTE, 9.1, -5.6, 4.93, 2.6)]
 DEEP = .9
 # Driveways: axis, side, first and last station, depth and colour of the apron behind the dropped kerb.
 DRIVES = [(A, -1, 22.5, 28.4, 7, ('Ground', 'a09a8e', 'broom')), (C, -1, 62.6, 75.4, 9, ('Ground', 'aaa498', 'broom')), (C, 1, 85, 97.5, 9, ('Ground', '918c83', 'broom')),
@@ -223,6 +245,8 @@ DRIVES = [(A, -1, 22.5, 28.4, 7, ('Ground', 'a09a8e', 'broom')), (C, -1, 62.6, 7
 ramps = []
 for c, s, v0, v1, width in CROSSINGS:
     for v, k in ((v0, -1), (v1, 1)) if c is not C else ():
+        if (c, k) in ((OESTE, 1), (ESTE, -1)):                                  # full kerb round the two planted corners
+            continue
         shape = c.cut(v, v+k*DEEP, s-.9, s+.9).intersection(walk)
         if shape.area > 1:
             ramps.append((c, (lambda s, v=v: v), k, shape, APRON))
@@ -230,6 +254,12 @@ for c, k, s0, s1, _, color in DRIVES:
     shape = band(c, k, -.3, DEEP, s0, s1).intersection(walk)
     if shape.area > 1:
         ramps.append((c, edge(c, k), k, shape, color))
+# Forecourts of Calle 52 that reach the roadway without a raised sidewalk.
+rebajes = [(OESTE, KERBS['52O'][0], -1, OESTE.cut(-4.7, -3.8, 10, 22).intersection(walk), ('Ground', '9c968a', 'broom')),
+           (ESTE, KERBS['52E'][0], -1, ESTE.cut(lambda s: KERBS['52E'][0](s)-DEEP, KERBS['52E'][0], 12.7, 20, .8).intersection(walk), ('Ground', 'b3917c', 'paver')),
+           (ESTE, KERBS['52E'][1], 1, ESTE.cut(KERBS['52E'][1], lambda s: KERBS['52E'][1](s)+DEEP, 16.4, 20, .8).intersection(walk), ('Ground', '9c968a', 'broom'))]
+ramps += rebajes
+junta = merge(OESTE.cut(-4.8, -3.6, 21.8, 22.5), ESTE.cut(-5.5, -4.3, 19.8, 20.5), ESTE.cut(4.4, 5.6, 19.8, 20.5))     # their open ends: calledos goes on at the same slope
 subida = subida.intersection(walk)
 ramp_area = merge(*[r[3] for r in ramps], subida)
 entries = merge(*[band(c, k, 0, deep, s0, s1) for c, k, s0, s1, deep, _ in DRIVES])
@@ -273,22 +303,22 @@ def blob(c, s, v, n, w):
     return Polygon(ring).buffer(0)
 
 
-OUTER = [(c, half, reach) for k, (c, half, reach, *_) in SIDES.items() if k != '48']
+OUTER = [(c, half, reach, *([f(reach) for f in KERBS[k]] if k in KERBS else (-half, half))) for k, (c, half, reach, *_) in SIDES.items() if k != '48']
 
 
 def finish(x, z):
     """Roadway. It sinks to the neighbouring ribbon at its outer ends."""
     sink = 0
-    for c, half, reach in OUTER:
+    for c, half, reach, lo, hi in OUTER:
         p = c.at(reach)[0]
         if abs(p[0]-x)+abs(p[1]-z) < 14:
             s, v = c.sv(x, z)
-            if abs(v) < half+.5:
+            if lo-.5 < v < hi+.5:
                 sink = max(sink, (ROAD-.325-.03*half-.006)*smooth((s-reach+4)/4))
     return ground(x, z)+ROAD-sink
 
 scene.road_y, scene.walk_y = finish, acera
-fine = merge(*[c.cut(-6, 6, r-4.5, r) for c, _, r in OUTER])
+fine = merge(*[c.cut(min(-6, lo-1), max(6, hi+1), r-4.5, r) for c, _, r, lo, hi in OUTER])
 
 # Roadway ----------------------------------------------------------------------------------------
 calle, marks = scene.part('Suelo', 'Near Calzada'), scene.part('Suelo', 'Near Pintura vial')
@@ -312,7 +342,7 @@ ZONES = [(('Ground', 'a29c90', 'slab'), bahia, A), (GRATE, merge(grids, grille),
 for name in ('47E', '48', 'S1', 'S2', '51', '52O', '52E', 'NO'):
     c, half, reach, *_, color = SIDES[name]
     near_main = merge(A.cut(edge(A, -1), edge(A, 1)), N.cut(edge(N, -1), edge(N, 1)))
-    ZONES.append((color, c.cut(-half-4, half+4, 0, reach+2).difference(near_main), c))
+    ZONES.append((color, c.cut(-half-5, half+5, 0, reach+2).difference(near_main), c))
 ZONES.append((ASPHALT, N.cut(-16, 16, 0), N))
 # The old slabs of Aquilino differ in tone from one to the next.
 tones = [[], [], []]
@@ -366,6 +396,10 @@ for v in (-1.35, 1.35):
         band_line(N, v, 8+8*i, 11+8*i, .11, WHITE if noise(i, v) < .6 else WORN)
 for s in (122, 127, 139, 146, 152, 161):                                        # worn remains in the last block
     band_line(N, -.9, s, s+1.3, .09, WORN)
+# White edge lines of Calle 52, round both corners of its eastern arm.
+inner = merge(road, ESTE.cut(*KERBS['52E'], 19.9, 26))
+for zone in (ESTE.cut(3, 11, 3.5, 20), ESTE.cut(-11.5, -5.5, 3.5, 11.2)):
+    paint(WHITE, inner.buffer(-.4, 4).simplify(.03).difference(inner.buffer(-.52, 4).simplify(.03)).intersection(zone), ESTE)
 for c, s, v0, v1, width in CROSSINGS:
     n = down((v1-v0-.4)/.95)
     for i in range(n):
@@ -402,7 +436,9 @@ PITS = [(67.8, 3.5, 1, .8), (75, 3.5, 1, .8), (82, 3.4, .9, .7), (130.2, 2.9, .8
 pits = [(s, v, C.cut(v-b, v+b, s-a, s+a)) for s, v, a, b in PITS]
 pits = [(s, v, shape) for s, v, shape in pits if paved.buffer(.02).contains(shape) or print('pit off the walk', s, v)]
 cesped = isla.intersection(A.cut(-8.4, -7, 100, 122)).intersection(plantable)                # lawn of the island
-holes = merge(verges, cesped, *[b[-1] for b in beds], *[p[-1] for p in pits])
+# Lawns of two corners of Calle 52, and the grass strip on the left of its eastern arm.
+grama = merge(OESTE.cut(6.7, 13, 6, 22), ESTE.cut(-8.4, -6.9, 9, 12.2), ESTE.cut(4.5, 5.7, 10.6, 16).buffer(-.3).buffer(.3)).intersection(paved)
+holes = merge(verges, grama, cesped, *[b[-1] for b in beds], *[p[-1] for p in pits])
 
 # Kerbs ---------------------------------------------------------------------------------------------
 bordes = scene.part('Suelo', 'Near Bordillos')
@@ -420,6 +456,7 @@ for c in (A, C, N):
             zones.append((rng.choice(STONES), c.cut(0, 17*k, s, s+size)))
         s += size
 zones.append((STONES[0], scene.frame.buffer(9)))
+zones[:0] = [(YELLOW, OESTE.cut(6.5, 16, 2, 11.2)), (YELLOW, ESTE.cut(-12, -6.4, 2, 12.7)), (YELLOW, ESTE.cut(4.2, 12, 5, 16.4))]   # yellow kerbs of the corners of Calle 52
 left, line = kerb_ring, kerb_line
 for color, zone in zones:
     lay(bordes, color, left.intersection(zone), A)
@@ -433,7 +470,7 @@ for c, v, k, shape, color in ramps:
     lay(bordes, color, shape, c, slope)
     foot = shape.boundary.intersection(road.buffer(.02))
     riser(bordes, color, foot, lambda x, z: finish(x, z)-.03, slope, 3)
-    riser(bordes, STONES[1], shape.boundary.difference(merge(foot, TAKEN).buffer(.02)), lambda x, z: slope(x, z)-.01, acera, 1)
+    riser(bordes, STONES[1], shape.boundary.difference(merge(merge(foot, TAKEN).buffer(.02), junta)), lambda x, z: slope(x, z)-.01, acera, 1)
 
 
 
@@ -487,7 +524,7 @@ for c, s0, s1, v0, v1, color, scale in FLOORS:
     left = left.difference(zone)
 lay(aceras, floor('a09a8f'), left, A)
 
-for shape, kind, rim in [(verges, LAWN, STONES[1]), (cesped, LAWN, STONES[1])]+[(p[-1].buffer(-.1, join_style='mitre'), LAWN if noise(p[0], 1) < .5 else SOIL, floor('b1ab9f', 'plain')) for p in pits]:
+for shape, kind, rim in [(verges, LAWN, STONES[1]), (grama, LAWN, STONES[1]), (cesped, LAWN, STONES[1])]+[(p[-1].buffer(-.1, join_style='mitre'), LAWN if noise(p[0], 1) < .5 else SOIL, floor('b1ab9f', 'plain')) for p in pits]:
     lay(sueltos, kind, shape, A, low)
     riser(sueltos, rim, shape.boundary, lambda x, z: low(x, z)-.01, acera, 3)
 for s, v, shape in pits:
@@ -520,7 +557,7 @@ for x, z in petals:
 
 # Bank down to the lots behind the open edges, and skirts.
 plate = merge(walk, road)
-ends = merge(*[c.cut(-h-.4, h+.4, r, r+3) for c, h, r in OUTER])
+ends = merge(*[c.cut(lo-.4, hi+.4, r, r+3) for c, _, r, lo, hi in OUTER], OESTE.cut(-7, 10, 22, 25), ESTE.cut(-7.5, 8, 20, 23))      # the scene calledos goes on there
 bank = plate.buffer(1.4, join_style='mitre').difference(merge(plate, walls, avenues, TAKEN, ends, avenues.buffer(1.6))).intersection(scene.frame.buffer(6))
 bank = merge(*[g for g in polygons(bank) if g.area > .15])
 taludes = scene.part('Suelo', 'Near Taludes')
@@ -529,20 +566,20 @@ rim = plate.boundary.difference(merge(bank, avenues, TAKEN.buffer(.03)).buffer(.
 # Split at the kerbs: one piece from sidewalk to sidewalk would stand above the road between them.
 across = road.buffer(.03)
 riser(taludes, STONES[1], rim.intersection(across), lambda x, z: ground(x, z)-.1, lambda x, z: finish(x, z)-.01, 2)
-riser(taludes, STONES[1], rim.difference(across), lambda x, z: ground(x, z)-.1, lambda x, z: acera(x, z)-.01, 5)
+riser(taludes, STONES[1], rim.difference(merge(across, junta)), lambda x, z: ground(x, z)-.1, lambda x, z: acera(x, z)-.01, 5)
 
 # Plain underlay for the middle and far levels.
 for name, size, drop in (('Mid Base', 10, .07), ('Base lejana', 15, .22)):
     under, plain = scene.part('Suelo', name), merge(N.cut(-9, 9, 0), *[SIDES[k][0].cut(-9, 9, 6) for k in ('51', '52O', '52E', 'NO')])
-    dark = merge(N.cut(-17, -4.5, 114), C.cut(0, 11, 0, 210))
+    dark, slopes = merge(N.cut(-17, -4.5, 114), C.cut(0, 11, 0, 210)), merge(*[r[3] for r in rebajes])
 
     def height(x, z, drop=drop):
         return max(ground(x, z)+.06, finish(x, z)-drop)
 
-    for code, shape, level in (('4e4e4d', road.intersection(plain), height), ('857f76', road.difference(plain), height),
-                               ('7a756d', walk.intersection(dark).difference(verges), lambda x, z: acera(x, z)-drop),
-                               ('9c968b', walk.difference(merge(dark, verges)), lambda x, z: acera(x, z)-drop),
-                               ('65803f', verges.simplify(.1), lambda x, z: acera(x, z)-drop)):
+    for code, shape, level in (('4e4e4d', road.intersection(plain), height), ('857f76', road.difference(plain), height), ('9c968b', slopes, height),
+                               ('7a756d', walk.intersection(dark).difference(merge(verges, slopes)), lambda x, z: acera(x, z)-drop),
+                               ('9c968b', walk.difference(merge(dark, verges, slopes, grama)), lambda x, z: acera(x, z)-drop),
+                               ('65803f', merge(verges, grama).simplify(.1), lambda x, z: acera(x, z)-drop)):
         scene.sheet(under, ('Ground', code, 'plain'), merge(*[g for g in polygons(shape.simplify(.06)) if g.area > (.5 if size == 10 else 3)]), level, size=size)
 
 # Trees ------------------------------------------------------------------------------------------------

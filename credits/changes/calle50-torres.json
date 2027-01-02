@@ -32,7 +32,7 @@
       "agent": "Claude Code",
       "model": "Claude Opus 5.6",
       "openWeights": "no",
-      "scope": "Independent rounds on Calle Uruguay, Calle Aquilino, its towers and Soho. Soho street fixes continue. Feedback only."
+      "scope": "Independent rounds on Calle Uruguay, Calle Aquilino, its towers and Soho, which had four. Feedback only."
     }
   ],
   "changes": {
@@ -42,7 +42,7 @@
     },
     "scene/aquilino": {
       "before": null,
-      "after": "c692fa1a9959d48883f1151be2cc0d51cfaf8a76f86fd267ad5bc4e3d69ea94b"
+      "after": "1e0ee1fdaa423aa9adc5aa92fff78bbb2d7a138282d673c1fc9ee1bde957d170"
     },
     "scene/cincuentaeste": {
       "before": null,
@@ -78,11 +78,11 @@
     },
     "scene/obarriolocales": {
       "before": null,
-      "after": "6ad0ae8d5613066194c9955318f26cd0a4ef7fa3a3357707b92e83c4ae42cc62"
+      "after": "83f067e6dea6d23f6d99b8a63502b1190c7369a68f12b950e96ef094acf67670"
     },
     "scene/sohocalles": {
       "before": null,
-      "after": "f28bd3107360537e60e3448ef919d8e39aa2e7a6ab032c9b258ad9659e761986"
+      "after": "b09bc997faaf2ac54888d9056c952530d6891a96d22c061de18b2c5e6df25b37"
     },
     "district/w383679712": {
       "before": "a7b6c880d32e8eaa46f84580d5c74468c1f18e9c2b6b604e38321697937c0e9f",

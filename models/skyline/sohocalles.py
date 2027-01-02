@@ -21,6 +21,8 @@ building: ramp, planter, bay and fence are good to about a metre. The car park
 behind the ramp is estimated from its edges. The concrete bay before the mall shows in
 four photos, and its depth is good to about a metre. The soil and grass beside the
 unfinished frame on Calle Moisés Levy come from two unsolved photos.
+The road sign at the bank drive was sighted from three cameras: its size and height are
+good to about half a metre.
 Stretches that no photo shows have a plain roadway, kerb and sidewalk. Beyond the
 surveyed blocks each street goes on as the plain ribbon of the base map. Sign
 plates and advertising panels are blank colour fields.
@@ -34,6 +36,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
 from shapely import LineString, MultiPoint, Point, Polygon, box, prepare, segmentize, voronoi_polygons  # noqa: E402
+from shapely.prepared import prep  # noqa: E402
 
 import street_flora as flora  # noqa: E402
 import street_furniture as kit  # noqa: E402
@@ -192,7 +195,7 @@ TAKEN = TAKEN.difference(merge(ESQUINA, solar((-24.8, -10.2), (-24.8, 2), (-10, 
 # Sidewalks beside the bank, read from the solved panoramas: the island with the pole, the one between the two drives, the corner past the mall drive.
 ISLA = solar((-4, -1.85), *suave([(-7.5, -11.9), (-7.4, -15), (-7.3, -18), (-6.9, -21.6), (-3, -23.2), (1.4, -22.4), (4.3, -21.9), (4.4, -18), (4, -12), (3.2, -5), (3.05, -1.85)]))
 MEDIA = solar((24.8, -1.85), *suave([(7.5, -1.85), (7.7, -6), (8.5, -14), (8.7, -21.7), (11.4, -21.6), (14.6, -21), (17, -16.2), (19.6, -12.6)]), (22, -7.5), (24.8, -1.85))
-LADO = solar(*suave([(33, -12.6), (32, -14.6), (28, -18.2), (23.9, -20.4), (27.5, -20.9), (34, -20.6)]), (50, -20), (50, -12.6))
+LADO = solar(*suave([(33, -12.6), (32, -14.6), (28, -18.2), (23.9, -20.4), (27.5, -20.9), (34, -20.6)]), (45, -20.1), (45, -12.6))
 ISLAS = merge(ISLA, MEDIA, LADO)
 GARAJE = solar((1.5, -1.85), (1.5, -21.3), (10, -21.1), (10, -1.85)).difference(ISLAS)
 SUBIDA = solar((10, -21.1), (10, -1.85), (24.8, -1.85), (22, -7.5), (19.6, -12.6), (34, -12.6), (34, -20.2)).difference(ISLAS)
@@ -200,10 +203,10 @@ CASA = solar((-1.75, -1.85), (31.8, -1.85), (31.8, 60), (-8, 140), (-10.7, 140))
 # East mouth of the mall drive: open concrete between a nearly square corner in the west and a wide curve in the east.
 SALIDA = solar((88.6, -12.6), *suave([(89.3, -13.9), (90.1, -15.4), (89.6, -16.05), (88.2, -16.15)], 2), (88.2, -19), (105, -19), *suave([(105, -16.1), (103, -15.9), (100.4, -15.1), (99, -13.8), (98.5, -12.6)]))
 # Banco Aliado: the ramp beside the mall with the car park behind, the paved court in front, and the stepped planter between them.
-RAMPA = solar(*suave([(117.4, -17), (115.4, -15.6), (114.5, -12.6)], 2), (114.2, 0), (114.2, 9.9), (115.6, 10.5), (113.5, 62), (158.6, 62.6), (158.8, 53), (160, 52.2), (160.6, 35.2), (160.2, 26.4), (157, 24.6), (157, 23), (130.6, 23), (130.6, 13),
-              (127.5, 13), (127.5, -9.6), (124.6, -11.2), (123.2, -14), (122.8, -19.5), (117.4, -19.5))
+RAMPA = solar(*suave([(111.5, -16.4), (113.6, -16.2), (114.9, -15.2), (114.9, -13.6), (114.4, -12.6)], 2), (114.2, 0), (114.2, 9.9), (115.6, 10.5), (113.5, 62), (158.6, 62.6), (158.8, 53), (160, 52.2), (160.6, 35.2), (160.2, 26.4), (157, 24.6), (157, 23), (130.6, 23), (130.6, 13),
+              (127.5, 13), (127.5, -9.6), (124.6, -11.2), (123.2, -14), (122.8, -19.5), (111.5, -19.5))
 # Worn concrete between the kerb and the asphalt, from the stairs to the ramp. Its edge was seen in four photos, the depth is good to 1 m.
-OBRA = O.cut(lambda s: edge(O, -1)(s)-4, lambda s: -6.9+.5*smooth((s-68)/8), 68, 141)
+OBRA = O.cut(lambda s: edge(O, -1)(s)-4, lambda s: -6.9+.5*smooth((s-68)/8)-.9*smooth((s-133)/8), 68, 141)
 BAHIA = solar((135.1, -9.3), (137.2, -9.3), (138.4, -6.3), (135.3, -6.3))           # blue parking bay, without its symbol
 ATRIO = solar((134.9, -9.6), (158.4, -8.9), (158.6, 3), (129.4, 3), (129.4, 0), (130.5, 0), (130.5, -7))
 PATIO = merge(solar((88.6, -12.6), (98.5, -12.6), (98.5, -8), (88.6, -8)), solar((24.8, -1.85), (22, -7.5), (19.6, -12.6), (50, -12.6), (50, 20), (24.8, 20)))             # floor of the mall scene
@@ -268,7 +271,7 @@ def band(c, k, lo=0, hi=None, s0=0, s1=9999):
 returns = [c.cut(-right, left, 0, reach) for c, half, reach, left, right, _ in SIDES.values()]
 CORNER = Polygon([F.at(384, -4.5)[0], F.at(384, -15.3)[0], R.at(742, -9)[0], R.at(742, -2)[0], R.at(764, -2.6)[0]])
 OESTE = merge(ESQUINA, MAPA.cut(-12, steps((448, 10.5), (482, 4), (999, 11)), 412, MAPA.sv(*lugar((-25, -3.1))[0])[0], 1)).difference(F.cut(-40, edge(F, 1), 400, BOCA, 1))
-walk = merge(CORNER, OESTE, ISLAS, *[band(*key, -1.2) for key in BACK], *returns).intersection(free).difference(road)
+walk = merge(CORNER, OESTE, ISLAS, solar((155, 12), (161, 12), (161, 25.4), (155, 25.4)), *[band(*key, -1.2) for key in BACK], *returns).intersection(free).difference(road)
 walk = merge(*[g for g in polygons(walk.buffer(-.3, join_style='mitre').buffer(.3, join_style='mitre')) if g.area > 2 and g.distance(road) < .05])
 walk = walk.difference(merge(road, walls, TAKEN))
 
@@ -312,8 +315,8 @@ def acera(x, z):
     drop = max(1-smooth((hypot(p[0]-x, p[1]-z)-r)/1.3) for p, r in DIPS)
     if x > 100 and z < -1530:                                                   # soil and grass beside the unfinished frame lie level with the asphalt
         s, v = M.sv(x, z)
-        if 568 < s < 630 and abs(v) < 14:
-            drop = max(drop, smooth((s-(572 if v > 0 else 576))/5)*(1-smooth((s-(614 if v > 0 else 620))/4)))
+        if 558 < s < 630 and abs(v) < 14:
+            drop = max(drop, smooth((s-(572 if v > 0 else 561))/5)*(1-smooth((s-(614 if v > 0 else 620))/4)))
     if z < -1540 and x < -70:                                                   # the verges of Calle 54 lie almost level with its roadway
         s, v = F.sv(x, z)
         drop = max(drop, .75*(1-smooth((s-358)/7))) if abs(v) < 11 else drop
@@ -399,7 +402,7 @@ def llana(x, z):
 
 
 SUBE = (-12.6, 0), (-8, .12), (-4.5, 1.36), (.7, 2.07), (6.8, 2.75), (9.5, 3.05), (14, 3), (32, 1), (62, .6)
-prepare(RAMPA)
+EN_RAMPA = prep(RAMPA.buffer(.05))                                              # its own edge belongs to it, or the sheet would drop there
 
 
 def rampa(x, z):
@@ -416,7 +419,7 @@ def rampa(x, z):
 
 def finish(x, z):
     """Roadway: over every plain street, and level with it at the joint further out."""
-    y = rampa(x, z) if RAMPA.covers(Point(x, z)) else calzada(x, z)
+    y = rampa(x, z) if EN_RAMPA.covers(Point(x, z)) else calzada(x, z)
     under = llana(x, z)
     if under is None:
         return y
@@ -436,13 +439,13 @@ def calzada(x, z):
 
 
 scene.road_y, scene.walk_y = finish, acera
-fine = merge(SALIDA, *[c.cut(-5, 5, 0, reach+4) for c, _, reach, *_ in (SIDES['55S'], SIDES['55N'])], solar((11, -13), (11, -1.8), (25.5, -1.8), (20, -13)), *[c.cut(-max(4, half), max(4, half), min(end, end-way*length), max(end, end-way*length)) for c, end, way, half, _, length in ENDS], *[Point(p).buffer(r+1.4) for p, r in DIPS])
+fine = merge(SALIDA, solar((114, -13), (128, -13), (128, 12), (114, 12)), *[c.cut(-5, 5, 0, reach+4) for c, _, reach, *_ in (SIDES['55S'], SIDES['55N'])], solar((11, -13), (11, -1.8), (25.5, -1.8), (20, -13)), *[c.cut(-max(4, half), max(4, half), min(end, end-way*length), max(end, end-way*length)) for c, end, way, half, _, length in ENDS], *[Point(p).buffer(r+1.4) for p, r in DIPS])
 
 # Roadway ----------------------------------------------------------------------------------------
 calle, marks = scene.part('Suelo', 'Near Calzada'), scene.part('Suelo', 'Near Pintura vial')
 inner = merge(*mains)
 bay = R.cut(lambda s: EDGE[R, -1](s)-3, lambda s: MID(s)-3.55, 604, 761).intersection(merge(mains[2], curves))       # old slab between the edge line and the mall
-strip = M.cut(2.5, 9, 512, 588).intersection(merge(mains[3], curves))
+strip = M.cut(2.5, 9, 512, 577).intersection(merge(mains[3], curves))
 stains = merge(*[blob(R, s, v, n, w) for s, v, n, w in ((616, -.6, 2.6, .5), (628, .3, 1.6, .7), (642, -1, 2.4, .4), (651, .2, 3, .6), (667, -.9, 1.8, .5), (689, -.4, 2.6, .7),
                                                      (699, .6, 1.3, .5), (709, -1, 3.2, .45), (719, .1, 1.9, .8), (733, -.8, 2.8, .6), (745, .2, 2.4, .6), (752, -1.1, 2, .5))],
                *[blob(M, s, v, n, w) for s, v, n, w in ((526, 4.1, 1.8, .4), (541, 4.3, 2.4, .4), (566, 4.2, 2, .4), (578, 4, 1.5, .5))])
@@ -455,12 +458,12 @@ gravel = merge(*[blob(F, s, v, n, w) for s, v, n, w in ((304, 2.3, 2.4, .5), (31
 charcos = merge(*[blob(O, s, v, n, w) for s, v, n, w in ((75, -8, 1.6, .5), (84, -7.5, 2.2, .4), (92, -8.6, 2.6, .5), (101, -7.3, 1.9, .5), (113, -7.5, 3, .6), (122, -7.7, 2, .5), (131, -7.1, 1.8, .4))])
 # Calle Moisés Levy beside the unfinished frame: soil with broken concrete, flush with the asphalt.
 TIERRA = band(M, 1, 0, None, 576, 615.5).intersection(walk)
-cascotes = merge(*[blob(M, s, v, n, w) for s, v, n, w in ((579, 6.6, 1.6, .9), (583.5, 5.9, 1.9, .7), (588.5, 5.2, 2, 1), (594, 5.4, 2.4, .8), (599.5, 4.5, 1.5, .6), (604.5, 5.6, 2.1, .9), (611, 4.9, 1.8, .7))]).intersection(TIERRA)
+cascotes = merge(*[blob(M, s, 3.5+4.6*rng.random(), rng.uniform(.12, .5), rng.uniform(.1, .35)) for s in [577+.55*i for i in range(68)]]).intersection(TIERRA)
 matas = merge(*[blob(M, s, v, n, w) for s, v, n, w in ((580.5, 8.4, 2.4, .5), (588, 8.3, 2.6, .6), (596, 7.2, 3, .6), (603, 7.5, 2.6, .7), (611, 7.1, 2.8, .6), (606.5, 3.9, 1.5, .3))]).intersection(TIERRA)
 square = O.cut(-1.6, .1, 196.4, 198.2)
 left = road
-ZONES = [(ground_('7f7b73', 'slab'), GARAJE, O), (ground_('9d9a90', 'broom'), SUBIDA, O), (ground_('77746b', 'slab'), charcos.intersection(OBRA), O), (ground_('948f85', 'slab'), merge(SALIDA, OBRA), O), (ground_('8b8982', 'broom'), RAMPA.difference(merge(mains[0], solar((110, 14), (170, 14), (170, 70), (110, 70)))), O), (ground_('77756f', 'slab'), RAMPA.difference(mains[0]), O),
-         (BLUE, BAHIA, O), (ground_('b58f8c'), solar((137.3, -9.3), (138.6, -9.2), (140, -6.3), (138.5, -6.3)), O), (ground_('8a867c', 'slab'), ATRIO, O), (SLAB, losas, F), (WET, stains.intersection(merge(bay, strip)), R), (SLAB, merge(bay, strip), R), (ground_('85817a', 'broom'), square, O), (ground_('7d7467', 'soil'), gravel, F),
+ZONES = [(ground_('7f7b73', 'slab'), GARAJE, O), (ground_('9d9a90', 'broom'), SUBIDA, O), (ground_('77746b', 'slab'), charcos.intersection(OBRA), O), (ground_('948f85', 'slab'), merge(SALIDA.difference(mains[0]), OBRA), O), (ground_('8b8982', 'broom'), RAMPA.difference(merge(mains[0], solar((110, 14), (170, 14), (170, 70), (110, 70)))), O), (ground_('77756f', 'slab'), RAMPA.difference(mains[0]), O),
+         (BLUE, BAHIA, O), (ground_('b58f8c'), solar((137.3, -9.3), (138.6, -9.2), (140, -6.3), (138.5, -6.3)), O), (ground_('8a867c', 'slab'), ATRIO, O), (SLAB, losas, F), (WET, stains.intersection(merge(bay, strip)), R), (SLAB, merge(bay, strip), R), (ground_('857a69', 'soil'), M.cut(lambda s: 2.9+.25*sin(s*.9), 9, 577, 614), M), (ground_('85817a', 'broom'), square, O), (ground_('7d7467', 'soil'), gravel, F),
          (PATCH, patches.intersection(inner), O), (ground_('6d5f55', 'asphalt'), rust, M), (OLD, old.intersection(inner), M), (ASPHALT, inner, O)]
 ZONES += [(color, c.cut(-half-3, half+3, 0, reach+1), c) for c, half, reach, *_, color in SIDES.values()]
 claros = []                                                                     # the pale floors. The underlay takes the same plan
@@ -481,7 +484,7 @@ def band_line(c, v, s0, s1, width=.11, color=WHITE, lift=.024):
 
 
 # Joints and cracks of the old slabs, then the lines.
-paint(JOINT, merge(*[R.cut(-9, 9, s-.02, s+.02) for s in range(608, 760, 5)], *[M.cut(2.5, 9, s-.02, s+.02) for s in range(514, 588, 4)]).intersection(merge(bay, strip)), R, .012)
+paint(JOINT, merge(*[R.cut(-9, 9, s-.02, s+.02) for s in range(608, 760, 5)], *[M.cut(2.5, 9, s-.02, s+.02) for s in range(514, 576, 4)]).intersection(merge(bay, strip)), R, .012)
 cracks = merge(*[LineString([c.at(s0+i*(s1-s0)/14, v+.9*(noise(i, s0)-.5))[0] for i in range(15)]).buffer(.014)
                  for c, s0, s1, v in ((O, 30, 52, 2), (O, 112, 131, -5), (O, 150, 176, 2), (R, 690, 712, 6.4), (R, 790, 812, 1.2), (F, 306, 330, -.8), (M, 620, 646, .3), (M, 655, 680, -.6), (M, 536, 556, -1))])
 paint(ground_('3c3b39'), cracks, O, .012)
@@ -507,7 +510,7 @@ band_line(R, lambda s: MID(s)+3.4, 742, 764), band_line(R, lambda s: MID(s)-3.4,
 turn = merge(walk.intersection(CORNER.buffer(4))).buffer(.95).difference(walk.buffer(.84)).intersection(merge(R.cut(-9, MID, 757, 784), F.cut(-9, -3.9, 379, 398)))
 paint(WHITE, turn, R)                                                           # edge line around the mall's corner
 band_line(F, lambda s: EDGE[F, -1](s)+.35, 324, 364), band_line(F, lambda s: EDGE[F, 1](s)-.3, 306, 332, .1, WORN)
-for a, b in ((512, 533), (536, 561), (566, 598), (640, 652), (655, 678)):
+for a, b in ((512, 533), (640, 652), (655, 678)):
     band_line(M, lambda s: EDGE[M, -1](s)+.4, a, b, .1, WHITE if noise(a, 5) < .5 else WORN)
 paint(WORN, M.cut(-3.8, 3.5, 680.2, 680.6), M)
 
@@ -519,7 +522,7 @@ plantable = paved.difference(merge(entries.buffer(.3), ways, *[Point(p).buffer(r
 # Grass: axis, side, stations, near and far edge behind the kerb.
 VERGES = [(F, 1, 297, 364, .16, 2.3), (F, 1, 297, 364, 3.9, 7), (F, -1, 297, 363, .16, 2.4), (F, -1, 297, 363, 3.9, 8.8), (F, 1, 372, 408, .3, 9.5), (R, -1, 774, 800, .3, 9),
           (R, -1, 800, 850, 1.9, 9), (R, 1, 644, 680, 2.2, 13.5), (R, 1, 698, 728, 2.2, 13.5), (R, 1, 748, 768, .3, 11), (R, 1, 786, 846, 2, 7), (R, 1, 606, 626, 2.4, 8),
-          (M, -1, 536, 578, .3, 1.7), (M, -1, 536, 578, 3.4, 8.8), (M, -1, 579, 622, .16, 8.8), (M, 1, 623, 635, .16, 1.1), (M, 1, 602, 616, 3, 10), (M, -1, 514, 533, 3, 8.8),
+          (M, -1, 536, 563, .3, 1.7), (M, -1, 536, 563, 3.4, 8.8), (M, -1, 564, 622, .16, 8.8), (M, 1, 623, 635, .16, 1.1), (M, 1, 602, 616, 3, 10), (M, -1, 514, 533, 3, 8.8),
           (O, -1, 155, 182, .3, 2.2), (O, -1, 158, 180, 4.2, 6.3), (O, 1, 24, 50, .3, 2), (O, 1, 202, 214, 1.6, 9), (O, -1, 201, 214, .4, 12), (O, 1, 168, 182, 6, 12), (O, 1, 138.5, 152, .6, 5.6)]
 CESPED = solar((-15.35, -19.6), (-17.2, -20.9), (-19, -20.6), (-20.4, -15.7), (-20.3, -8), (-20, 1), (-20.6, 7), (-18.4, 9.5), (-17.75, 7), (-16.9, -1), (-15.35, -12)).buffer(-.3).buffer(.3)    # strip at the corner of Calle 54
 verges = merge(CESPED, *[band(c, k, a, b, s0, s1).buffer(-.35).buffer(.35) for c, k, s0, s1, a, b in VERGES]).intersection(plantable)
@@ -550,12 +553,12 @@ def near(p, r):
 
 BLUES = [near(DIPS[0][0], 2.1), near(DIPS[1][0], 1.9), solar((-9, -15.7), (-9, -12.8), (-6, -12.8), (-6, -15.7)), solar((1, -6), (1, -1.8), (10, -1.8), (10, -6)), solar((14.5, -24), (14.5, -16.6), (19, -16.6), (19, -24)),
          R.cut(-7.3, -5, 666.5, 681.5),
-         solar((88, -15.6), (88, -13.5), (91, -13.5), (91, -15.6)), solar((97.5, -12.7), (97.5, -14.9), (101.8, -14.9), (101.8, -12.7)), O.cut(-12, -6, 160.5, 163.5)]
+         solar((88, -15.6), (88, -12.4), (91, -12.4), (91, -15.6)), solar((97.5, -12.7), (97.5, -14.9), (101.8, -14.9), (101.8, -12.7)), O.cut(-12, -6, 160.5, 163.5)]
 EARTH = merge(F.cut(-6, 6, 296, 362), M.cut(0, 9, 577, 616))
-HIERBA = M.cut(-9, 0, 581, 621)
+HIERBA = M.cut(-9, 0, 566, 621)
 GASTADO = merge(F.cut(-2, 12, 372, 412), R.cut(-12, .5, 774, 812), F.cut(0, 9, 412, BOCA-4), solar((-17.5, -21.9), (-14, -21.9), (-14, -15), (-17.5, -15)))         # broken, unpainted edges
 LISO = solar((1, -14.5), (10, -14.5), (10, -6), (1, -6)), solar((14, -16.6), (24, -16.6), (24, -1), (14, -1)), solar((-12, -3), (-5, -3), (-5, 60), (-16, 60))    # bare concrete
-YELLOWS = [(O, -1, 47, 146), (O, -1, 153, 192), (O, 1, 118, 154), (O, 1, 165, 196), (O, 1, 12, 22), (F, -1, 378, 412), (R, -1, 606, 772),
+YELLOWS = [(O, -1, 47, 138), (O, -1, 153, 192), (O, 1, 118, 154), (O, 1, 165, 196), (O, 1, 12, 22), (F, -1, 378, 412), (R, -1, 606, 772),
            (M, 1, 509, 577), (M, 1, 680, 694), (M, -1, 512, 534), (M, -1, 641, 690), (M, 1, 621, 636), (M, 1, 645.5, 654), (R, 1, 766, 790), (F, 1, 364, 370)]
 mouths = merge(curves.buffer(.5), spurs['Garaje'].buffer(.4), SALIDA.buffer(.4), RAMPA.intersection(solar((112, -20), (128, -20), (128, -12), (112, -12))).buffer(.4))
 zones = [(BLUE, merge(*BLUES)), (LAWN, HIERBA), (ground_('857a69', 'soil'), EARTH), (ground_('6f695d', 'soil'), GASTADO), (STONES[2], merge(*LISO)),
@@ -591,7 +594,7 @@ for c, v, k, shape, color in ramps:
 # Sidewalk floors --------------------------------------------------------------------------------------
 aceras, sueltos = scene.part('Suelo', 'Near Aceras'), scene.part('Suelo', 'Near Tierra y césped')
 left = paved.difference(holes)
-for color, shape in ((ground_('9a958a', 'broom'), cascotes), (LAWN, matas), (ground_('857a69', 'soil'), TIERRA)):
+for color, shape in ((ground_('938a7a', 'broom'), cascotes), (LAWN, matas), (ground_('857a69', 'soil'), TIERRA)):
     lay(aceras, color, left.intersection(shape), M)
     left = left.difference(shape)
 for c, k, s0, s1, deep, color in DRIVES:
@@ -632,7 +635,7 @@ for c, k, s0, s1, code in FLOORS:
     left = left.difference(zone)
 lay(aceras, ground_('a19a8e', 'broom'), left, O, fine=fine)
 # Joints of the cast slabs near the street.
-joints = merge(*[band(c, k, .16, 2.6, s-.014, s+.014) for c, k, a, b, step in ((R, -1, 606, 766, 3), (O, -1, 56, 142, 3), (F, -1, 392, 410, 3), (M, 1, 512, 574, 3), (M, -1, 512, 576, 3), (R, 1, 606, 766, 3),
+joints = merge(*[band(c, k, .16, 2.6, s-.014, s+.014) for c, k, a, b, step in ((R, -1, 606, 766, 3), (O, -1, 56, 142, 3), (F, -1, 392, 410, 3), (M, 1, 512, 574, 3), (M, -1, 512, 562, 3), (R, 1, 606, 766, 3),
                                                                              (O, 1, 22, 92, 3), (O, -1, 153, 182, 3), (M, 1, 620, 690, 3)) for s in range(a, b, step)])
 lay(aceras, JOINT, joints.intersection(paved.difference(merge(holes, plates, blue_tiles, yellow_boxes, entries))), O, offset=.012, fine=fine)
 
@@ -742,16 +745,16 @@ for code, g in menores:                                                         
     pale.setdefault(host, []).append(g)
 pale = {c: merge(*[g.buffer(.02) for g in gs]) for c, gs in pale.items()}
 CUESTA = solar((12, -13), (12, -1.8), (25.5, -1.8), (20, -13))                     # the paving climbs here: finer triangles
-for name, size, drop in (('Mid Base', 17, .07), ('Base lejana', 20, .22)):
+for name, size, drop in (('Mid Base', 20, .07), ('Base lejana', 20, .22)):
     under = scene.part('Suelo', name)
 
     def height(x, z, drop=drop):
         return max(ground(x, z)+.06, finish(x, z)-drop)
 
     for code, shape, level in (('5f5e5c', road.difference(merge(*pale.values())), height), *[(code, g, lambda x, z: height(x, z, drop+.1)) for code, g in pale.items()], ('b7a08d', walk.intersection(rosa).difference(merge(verges, CUESTA)), lambda x, z: acera(x, z)-drop),
-                               ('a39c90', walk.difference(merge(rosa, verges)), lambda x, z: acera(x, z)-drop), ('6c8a3b', verges.simplify(.1), lambda x, z: acera(x, z)-drop)):
-        scene.sheet(under, ground_(code), merge(*[g for g in polygons(shape.simplify(.08)) if g.area > (.5 if size == 17 else 5)]), level, size=size)
-    scene.sheet(under, ground_('b7a08d'), walk.intersection(CUESTA), lambda x, z: acera(x, z)-drop, size=1.5 if size == 17 else 4)
+                               ('857a69', TIERRA, lambda x, z: acera(x, z)-drop-.05), ('a39c90', walk.difference(merge(rosa, verges, TIERRA)), lambda x, z: acera(x, z)-drop-(.08 if x > 100 and z < -1530 else 0)), ('6c8a3b', verges.simplify(.1), lambda x, z: acera(x, z)-drop)):
+        scene.sheet(under, ground_(code), merge(*[g for g in polygons(shape.simplify(.13 if name == 'Mid Base' else .08)) if g.area > (1.5 if name == 'Mid Base' else 5)]), level, size=size)
+    scene.sheet(under, ground_('b7a08d'), walk.intersection(CUESTA), lambda x, z: acera(x, z)-drop, size=1.5 if name == 'Mid Base' else 4)
 
 # Trees ------------------------------------------------------------------------------------------------
 Q = kit.Local
@@ -851,12 +854,12 @@ low_wall(F, 13.3, 390, 394, 1.5, .18, 'd5d2c8')
 low_wall(R, 19.4, 645, 681, 2, .2, 'c9c6bc')
 low_wall(F, 7.6, 314, 366, .7, .18, '5d7390')                                   # low blue wall with a fence on it
 # Before the bank's car park: cage for refuse, rubble wall with a fence on it, sliding gate, and the wall again. Place from one solved camera.
-low_wall(M, 8.2, 624.4, 629.4, .95, .3, '4b473f'), low_wall(M, 8.2, 618.7, 620.6, .95, .3, '4b473f')
+low_wall(M, 7.6, 624.4, 629.4, .95, .3, '37342e'), low_wall(M, 7.6, 618.7, 620.6, .95, .3, '37342e')
 low_wall(M, 9.3, 645, 646.2, 2.1, .5, 'd8d7d1')
 low_wall(M, -7.6, 536, 576, 2.1, .1, '9fa5a6'), low_wall(M, -7.6, 576, 582, 2.4, .1, '3f8f93'), low_wall(M, -7.6, 582, 612, 2.4, .1, '33437c'), low_wall(M, -7.6, 612, 620, 2.4, .1, '3f8f93')    # plain hoardings
 low_wall(M, 9.5, 614, 618.5, 2.2, .14, '85888b')
 for s in (619.4, 625.2, 627.6):
-    x, z, h, a = spot(M, s, 7.3)
+    x, z, h, a = spot(M, s, 6.8)
     kit.planter(muros, x, z, h, .24, .5, 'dddbd4', a)
     flora.sansevieria(scene, setos, x, z, h+.45, .6)
 
@@ -889,7 +892,7 @@ def street_lamp(part, x, z, h, a, tall=8):
     kit.light_pole(part, x, z, h, a, tall)
 
 
-def utility(part, x, z, h, a, wood=False, foot='d9a520', block=False, tall=10.5, high=1.6, pipes=False):
+def utility(part, x, z, h, a, wood=False, foot='d9a520', block=False, tall=10.5, high=1.6, pipes=False, arm=0):
     """Concrete or brown wooden pole with two crossarms, as the pairs along the mall."""
     f = Q(part, x, z, h-.05, a)
     if wood:
@@ -901,12 +904,37 @@ def utility(part, x, z, h, a, wood=False, foot='d9a520', block=False, tall=10.5,
     else:
         kit.utility_pole(part, x, z, h-.05, tall, a)
     f.box(DARK, -.045, .045, -.42, .42, 7.55, 7.63, foot=True)
+    if arm:
+        luminaria(part, x, z, h, a, arm)
     if foot:
         f.lathe(metal(foot), [(.215, 0), (.2, high)], 8, cap=False)
     if block:
         f.box(GOLD, -.38, .38, -.38, .38, 0, .5 if high < 2 else .95)
     for v, color in ((-.24, GOLD), (.24, metal('e4e2da'))) if pipes else ():          # conduits beside the pole, yellow below
         f.lathe([GOLD, color], [(.075, 0), (.07, 2.4), (.06, 4.6)], 6, v=v)
+
+
+def luminaria(part, x, z, h, a, w):
+    """Street light on an arm over the roadway, bolted to a pole at height w."""
+    f = Q(part, x, z, h, a)
+    f.bend(GREY, [(.1, w), (1, w+.4), (2.1, w+.66)], .03, 5)
+    f.box(metal('8a8f90'), -.1, .1, 1.95, 2.6, w+.6, w+.72, foot=True)
+
+
+def letrero(part, x, z, h, a):
+    """Large road sign on side arms. Blank: green above, a pale band below. Size estimated from three cameras."""
+    f = Q(part, x, z, h, a)
+    f.box(GOLD, -.36, .36, -.36, .36, -.03, .5)
+    f.lathe([GOLD, metal('a8a69f'), metal('a8a69f')], [(.13, .5), (.12, 2.4), (.1, 5), (.085, 8.9)], 8)
+    for w in (6.2, 7.2, 8.2):
+        f.box(metal('8f8d86'), -.04, .04, .06, 3.4, w, w+.08, foot=True)
+    for lo, hi, color in ((5.9, 6.6, 'cfd2cc'), (6.6, 8.6, '1f6a49')):
+        f.panel(metal(color), '-u', -.09, .7, 3.5, lo, hi)
+    f.panel(metal('a39f95'), '+u', -.05, .7, 3.5, 5.9, 8.6)
+    for v in (.7, 2.1, 3.44):
+        f.box(metal('85827a'), -.05, .03, v, v+.06, 5.9, 8.6, foot=True)
+    for w in (5.9, 8.54):
+        f.box(metal('85827a'), -.05, .03, .7, 3.5, w, w+.06, foot=True)
 
 
 def drum(part, x, z, h, a):
@@ -979,10 +1007,6 @@ def wood_post(part, x, z, h, a):
     Q(part, x, z, h, a).box(metal('a8803f'), -.05, .05, -.05, .05, -.05, .85)
 
 
-def gold_cube(part, x, z, h, a):
-    Q(part, x, z, h, a).box(GOLD, -.3, .3, -.3, .3, -.02, .5)
-
-
 def case(part, x, z, h, a, color='8b8160'):
     """Telephone cabinet with two doors on a plinth."""
     f = Q(part, x, z, h, a)
@@ -1002,18 +1026,20 @@ def set_(make, c, s, v, r=.3, part=None, **options):
 
 
 # Utility poles with heavy cable bundles: axis, station, offset and kind.
-ISLOTE, CUÑA, FAROL, POSTE, PAREJA = (O.sv(*p) for p in lugar((-1.9, -19.2), (11.1, -20.3), (37, -18.6), (86.1, -15.1), (125, -13)))
-ROWS = [[(O, *ISLOTE, 'isla'), (O, *CUÑA, 'bloque'), (O, *FAROL, 'lash'), (O, *POSTE, 'claro'), (O, *PAREJA, 'plain'), (O, 177, -8.2, 'plain'), (O, 203, -8.6, 'grey')],
-        [(R, 608, -3.4, 'wood'), (R, 632, -3.4, 'plain'), (R, 648.8, -3.3, 'block'), (R, 701, -3.3, 'wood'), (R, 726.5, -3.3, 'plain'), (R, 768.6, -6.3, 'cluster'), (R, 800, -3.4, 'grey'), (R, 833.6, -7.6, 'wood')],
+ISLOTE, CUÑA, FAROL, POSTE, PAREJA = (O.sv(*p) for p in lugar((-1.9, -19.2), (10.5, -20.9), (37, -18.6), (86.1, -15.1), (125.6, -11.7)))
+ROWS = [[(O, *ISLOTE, 'isla'), (O, *FAROL, 'lash'), (O, *POSTE, 'claro'), (O, *PAREJA, 'brazo'), (O, 177, -8.2, 'plain'), (O, 203, -8.6, 'grey')],
+        [(R, 608, -3.4, 'wood'), (R, 632, -3.4, 'plain'), (R, 648.8, -3.3, 'block'), (R, 702, -1.75, 'par'), (R, 726.5, -1.75, 'plain'), (R, 768.6, -6.3, 'cluster'), (R, 800, -3.4, 'grey'), (R, 833.6, -7.6, 'wood')],
         [(F, 300, -6.6, 'grey'), (F, 326, -6.8, 'wood'), (F, 362, -6.6, 'plain')],
         [(M, 521, -5.2, 'wood'), (M, 562, 5.9, 'wood'), (M, 607, 5.6, 'plain'), (M, 642.5, -4.6, 'plain'), (M, 679, -7.4, 'grey')],
         [(O, 26, 7.6, 'plain'), (O, 71.5, 9.7, 'grey'), (O, 104.5, 7.9, 'grey'), (O, 136.5, 8.9, 'grey'), (O, 183, 8.4, 'plain')]]
-KINDS = {'claro': dict(block=True), 'isla': dict(wood=True, high=2.5, pipes=True), 'bloque': dict(wood=True, block=True, high=2.6), 'wood': dict(wood=True), 'plain': {}, 'block': dict(wood=True, block=True), 'grey': dict(foot=None)}
+KINDS = {'par': dict(arm=7), 'brazo': dict(foot=None, arm=7.1), 'claro': dict(block=True, tall=12.4), 'isla': dict(wood=True, high=2.5, pipes=True), 'wood': dict(wood=True), 'plain': {}, 'block': dict(wood=True, block=True), 'grey': dict(foot=None)}
 for row, mast in zip(ROWS, altos):
     tops = []
     for c, s, v, kind in row:
         x, z, h, a = spot(c, s, v)
-        if not walk.contains(Point(x, z)) or clear.hits(x, z, .2):
+        if (c, v) == (R, -1.75):                                                # the pairs stand in the slab, against the kerb
+            h = finish(x, z)
+        elif not walk.contains(Point(x, z)) or clear.hits(x, z, .2):
             print('pole', s, v)
         {'lash': lash, 'cluster': cluster}.get(kind, utility)(mast, x, z, h, a, **KINDS.get(kind, {}))
         clear.add(x, z, .5)
@@ -1024,7 +1050,7 @@ for row, mast in zip(ROWS, altos):
     first = tops[0][3]
     for v, w, r, sag in ((-.65, 10.1, .012, .5), (.65, 10.1, .012, .6), (-.4, 7.66, .02, .75), (.42, 7.66, .016, .9), (.05, 7.66, .028, .8), (-.28, 6.5, .034, 1), (.28, 6.5, .022, 1.15), (0, 6.3, .03, 1.3)):
         kit.wires(cables, [(*shift((x, z), a, 0, v if a[0]*first[0]+a[1]*first[1] > 0 else -v), h+w) for x, z, h, a in tops], sag, r)
-for c, s, v, w in ((R, 768.6, -6.3, 6.6), (R, 768.6, -6.3, 7.1), (R, 701, -3.3, 6.2), (O, *ISLOTE, 6.3), (M, 562, 5.9, 6.2)):
+for c, s, v, w in ((R, 768.6, -6.3, 6.6), (R, 768.6, -6.3, 7.1), (R, 702, -1.75, 6.2), (O, *ISLOTE, 6.3), (M, 562, 5.9, 6.2)):
     x, z, h, a = spot(c, s, v)
     coil(cables, *shift((x, z), a, rng.uniform(.3, .6), .25), h+w, a)
 for (a, b), kind in (((-20.4, -21.3), dict(foot=None)), ((-17.9, -15.7), dict(wood=True, foot=None, tall=8.5)), ((-19.1, -8.6), dict(foot=None, tall=9))):    # poles on the grass corner
@@ -1034,10 +1060,19 @@ for (a, b), kind in (((-20.4, -21.3), dict(foot=None)), ((-17.9, -15.7), dict(wo
     scene.counts['postes'] += 1
 Q(muebles, *spot(F, *F.sv(*lugar((-20.4, -21.3))[0]))).box(CONC, -.5, .5, -.5, .5, -.05, .95)
 drum(altos[1], *spot(R, 648.8, -3.3)), drum(altos[3], *spot(M, 521, -5.2))
-for s, v in ((646, -3.2), (703.4, -3.3), (724, -3.3)):                          # the steel twin beside the wooden pole
-    set_(street_lamp, R, s, v, .25, postes, tall=9)
+set_(street_lamp, R, 646, -3.2, .25, postes, tall=9)                             # the steel twin beside the wooden pole
+for s in (701, 725.5):                                                          # the bare dark pole of each pair on the north front
+    x, z, _, a = spot(R, s, -1.75)
+    f = Q(altos[1], x, z, finish(x, z)-.05, a)
+    f.lathe(('Concrete', '3f3731'), [(.17, 0), (.13, 8.2)], 7), f.lathe(GOLD, [(.215, 0), (.2, 1.6)], 8, cap=False)
+    scene.counts['postes'] += 1
+letrero(postes, *spot(O, *CUÑA)), clear.add(*spot(O, *CUÑA)[:2], .5)
+x, z, h, a = spot(O, *O.sv(*lugar((126.9, -11.7))[0]))                           # bare dark pole and the post of the meter beside the ramp
+Q(altos[0], x, z, h-.05, a).lathe(('Concrete', '3f3731'), [(.17, 0), (.13, 7.6)], 7)
+x, z, h, a = spot(O, *O.sv(*lugar((129.2, -11.2))[0]))
+Q(postes, x, z, h-.05, a).lathe(GREY, [(.045, 0), (.04, 5.6)], 6), Q(postes, x, z, h, a).box(metal('a9acab'), -.16, .16, .04, .24, 1.5, 1.95, foot=True)
 set_(pipe, M, 523.5, -5.4, .2, tall=1.5)
-for c, s, v, tall in ((M, 557, -5.4, 8), (M, 600, -4.6, 8), (O, 45, 7.3, 8.5), (O, 92.5, 9.2, 8.5), (O, 153, 9.2, 9), (O, 131.5, -9.3, 9), (F, 360, 5.3, 8.5), (R, 793, -8.6, 9.5), (R, 697, 10.6, 8), (R, 742, 10, 8)):
+for c, s, v, tall in ((M, 557, -5.4, 8), (O, 45, 7.3, 8.5), (O, 92.5, 9.2, 8.5), (O, 153, 9.2, 9), (F, 360, 5.3, 8.5), (R, 793, -8.6, 9.5), (R, 697, 10.6, 8), (R, 742, 10, 8)):
     set_(street_lamp, c, s, v, .3, postes, tall=tall)
 # Signals on curved arms at the two mapped junctions.
 for c, s, v, turn_, reach in ((O, 201.6, -7.8, 0, 5.4), (O, 181.5, -8.7, 0, 4.6), (M, 685.4, -5.8, 0, 3.6), (R, 785.8, -3.2, 0, 4.8), (R, 788.6, -2.6, 1, 4.6), (F, 364.5, 3.1, 0, 4)):
@@ -1048,10 +1083,11 @@ for c, s, v, turn_, reach in ((O, 201.6, -7.8, 0, 5.4), (O, 181.5, -8.7, 0, 4.6)
     scene.counts['semáforos'] += 1
 for c, s, v, color in ((O, 70.3, -10.2, 'b8c4c9'), (O, 101.6, -10.6, 'c98a63'), (O, 129.5, -10, 'c98a63'), (R, 641.6, -4.2, '5b6b82'), (R, 690.5, -4.6, 'b7c27d'), (R, 754.5, -4.6, 'b4564a')):
     set_(advert, c, s, v, .6, color=color)
-set_(gold_cube, O, *O.sv(*lugar((88.25, -13.4))[0]), .4)
-for c, s, v in (*[(O, *O.sv(*p)) for p in lugar((127.7, -14.7), (128.7, -14.9), (129.7, -15.1))], (O, 117.7, 7.5), (O, 124.4, 7.9), (M, 648.2, 6.2), (M, 650.6, 6.2), (M, 654.6, 6.4), (M, 669.4, 5.6), *[(M, s, edge(M, 1)(s)+.6) for s in (626.6, 627.9, 629.2, 630.5, 631.8)],
+for c, s, v in (*[(O, *O.sv(*p)) for p in lugar((130, -14), (129.95, -14.7), (129.9, -15.4))], (O, 117.7, 7.5), (O, 124.4, 7.9), (M, 648.2, 6.2), (M, 650.6, 6.2), (M, 654.6, 6.4), (M, 669.4, 5.6), 
                 *[(F, *F.sv(*p)) for p in lugar((-17.3, -16.6), (-18.6, -11), (-20.3, -16.6))]):
     set_(pipe, c, s, v, .2)
+for s in (626.6, 627.9, 629.2, 630.5, 631.8):                                    # low bollards in the grass strip
+    set_(pipe, M, s, edge(M, 1)(s)+.55, .2, tall=.72)
 for s in range(317, 366, 6):
     set_(wood_post, F, s, -5.1, .15)
 set_(hydrant, R, 662.6, -4.6), set_(grey_post, R, 763.4, -7.2, .2), set_(hydrant, F, 360, -8.2)
@@ -1063,11 +1099,11 @@ for c, s, v, color, shape in ((F, 361, 3, 'b0382f', 'round'), (R, 791.2, -4, 'c4
 x, z, h, a = spot(O, 121, 8.4)
 Q(postes, x, z, h, a).lathe(metal('e9e7e0'), [(.2, 0), (.2, 6.4), (.26, 6.5), (.26, 6.7)], 9)
 # Yellow pipe railing on the east side of Calle Moisés Levy.
-for s in range(534, 576, 3):
+for s in range(534, 564, 3):
     x, z, h, a = spot(M, s, off(M, -1, .45)(s))
     Q(muebles, x, z, h, a).lathe(GOLD, [(.035, -.02), (.035, 1)], 5)
 for w in (.5, .98):
-    muebles.tube(GOLD, [(*(p := M.at(s, off(M, -1, .45)(s))[0]), acera(*p)+w) for s in range(534, 576, 3)], .032, 4)
+    muebles.tube(GOLD, [(*(p := M.at(s, off(M, -1, .45)(s))[0]), acera(*p)+w) for s in range(534, 564, 3)], .032, 4)
 
 
 def fence(c, v, s0, s1, foot, tall, color, gap=.16, rails=(.12, .5, .88), part=None, thick=.03):
@@ -1087,17 +1123,17 @@ def fence(c, v, s0, s1, foot, tall, color, gap=.16, rails=(.12, .5, .88), part=N
 
 
 BARROTES = metal('d3d5d4')
-fence(M, 8.2, 624.4, 629.4, .95, 2.2, BARROTES, .18, thick=.042), fence(M, 8.2, 618.7, 620.6, .95, 2.2, BARROTES, .18, thick=.042)
-fence(M, 8.35, 620.7, 624.3, .05, 2.9, BARROTES, .18, thick=.042), fence(M, 9, 629.4, 632.2, .05, 3, BARROTES, .18, thick=.042)
+fence(M, 7.6, 624.4, 629.4, .95, 2.2, BARROTES, .18, thick=.042), fence(M, 7.6, 618.7, 620.6, .95, 2.2, BARROTES, .18, thick=.042)
+fence(M, 7.75, 620.7, 624.3, .05, 3.1, BARROTES, .18, thick=.042), fence(M, 8.15, 629.4, 632.4, .05, 3.1, BARROTES, .18, thick=.042)
 fence(M, 9.35, 646.3, 648.6, .05, 2.2, metal('b9bdbd'), .24)
 fence(M, 9, 635.2, 640.4, .05, 2.2, BARROTES, .18, thick=.042)
 # Faces of the rubble wall: one flat polygon a stone, over the dark joint of the wall itself.
 for s0, s1 in ((624.5, 629.3), (618.8, 620.5)):
-    (p, a), (q, _) = M.at(s0, 8.2-.17), M.at(s1, 8.2-.17)
+    (p, a), (q, _) = M.at(s0, 7.6-.17), M.at(s1, 7.6-.17)
     size = hypot(q[0]-p[0], q[1]-p[1])
     seeds = [(size*(i+.5*(j % 2)+rng.uniform(.15, .75))/ceil(size/.42), .95*(j+rng.uniform(.2, .8))/3) for i in range(-1, ceil(size/.42)+1) for j in range(3)]
     for cell in voronoi_polygons(MultiPoint(seeds), extend_to=box(0, 0, size, .95)).geoms:
-        stone = cell.intersection(box(0, 0, size, .93)).buffer(-.022).buffer(-.03, join_style='mitre').buffer(.03, join_style='bevel')
+        stone = cell.intersection(box(0, 0, size, .93)).buffer(-.042, join_style='mitre').buffer(.03, join_style='bevel')
         if stone.area > .01:
             tono = rng.choice(('5f594f', '6b655a', '57524a', '736c60', '4f4b45'))
             ring = [(*shift(p, axis(p, q), u), acera(*shift(p, axis(p, q), u))+w) for u, w in list(stone.exterior.coords)[:-1]]
@@ -1173,8 +1209,8 @@ def aliado():
         sueltos.face(ground_('6c8a3b', 'grass'), *[(*p, PISO+top-.1) for p in lugar(*[(a, b) for a, b in ring[::-1]])])
     for b, top, tall in ((-7, 1.7, 7.2), (-2.6, 2.2, 8.4), (2.7, 2.65, 7.4), (6.9, 3.05, 7), (10.6, 3.05, 7.6)):    # heights from a solved camera
         x, z = lugar((129, b))[0]
-        flora.palm(scene, follaje, copas, x, z, PISO+top-.05, height=tall, reach=3.5, fronds=17)
-        Q(postes, x, z, PISO+top-.05, (1, 0)).lathe([('Concrete', 'eeede8'), ('Foliage', 'a39c8c', 'bark'), ('Foliage', 'aea797', 'bark')], [(.33, 0), (.26, 1.3), (.24, tall*.45), (.18, tall-1.2)], 8, cap=False)
+        flora.palm(scene, follaje, copas, x, z, PISO+top-.05, height=tall, reach=3.8, fronds=17)
+        Q(postes, x, z, PISO+top-.05, (1, 0)).lathe([('Concrete', 'eeede8'), ('Foliage', '938c7d', 'bark'), ('Foliage', '9c9586', 'bark')], [(.29, 0), (.22, 1.3), (.2, tall*.45), (.15, tall-1.2)], 8, cap=False)
         scene.counts['palmas del banco'] += 1
     murete([(114.35, -4.6), (114.35, 2.5)], .8, 2.35, .3, '857a6f'), murete([(114.35, 2.5), (114.35, 9.3)], 1, 3.3, .3, '857a6f')
     murete([(114.4, 9.35), (120, 9.35)], 1.4, 5.3)                                  # white walls at the head of the ramp
@@ -1193,15 +1229,27 @@ def aliado():
         ring = [(158.3, 16-r_), *[(158.3+r_*.62*sin(pi*i/8), 16-r_*cos(pi*i/8)) for i in range(1, 8)], (158.3, 16+r_)]
         pts = lugar(*ring)
         muros.solid(('Concrete', 'a9a79f'), [(*p, acera(*p)-.05) for p in pts], [(*p, acera(*lugar((159, 16))[0])+h) for p in pts], foot=False)
-    x, z, h, a = spot(M, 630.9, 8.3)                                                # cage for refuse bags on the walk, empty
+    x, z, h, a = spot(M, 630.95, 7.55)                                                # cage for refuse bags on the walk, empty
     f = Q(muebles, x, z, h, a)
-    for u in (-1.3, -.45, .4, 1.25):
-        for v in (-.4, .35):
-            f.box(metal('c9ccca'), u, u+.05, v, v+.05, 0, 1.75)
-    for w in (.1, .85, 1.7):
-        for v in (-.4, .35):
-            f.box(metal('c9ccca'), -1.3, 1.3, v, v+.05, w, w+.05, foot=True)
-        f.box(metal('9fa3a2'), -1.25, 1.25, -.36, .36, w+.01, w+.03, foot=True)
+    marco, malla = metal('c9ccca'), metal('9fa3a2')
+    U = [-1.7+.74*i for i in range(5)]
+    for u in U:
+        for v in (-.45, .4):
+            f.box(marco, u-.045, u+.045, v, v+.06, 0, 2)
+    for w in (.06, .88, 1.92):
+        for v in (-.45, .4):
+            f.box(marco, U[0], U[-1], v, v+.06, w, w+.09, foot=True)
+        f.box(malla, U[0], U[-1], -.4, .4, w+.02, w+.04, foot=True)
+    for w0, w1 in ((.15, .88), (.97, 1.92)):                                     # two rows of doors with a middle stile and mesh
+        for u0, u1 in zip(U, U[1:]):
+            for n_, v in (('+v', .44), ('-v', -.43)):
+                f.panel(marco, n_, v, (u0+u1)/2-.02, (u0+u1)/2+.02, w0, w1)
+                for i in range(1, 8):
+                    f.panel(malla, n_, v-.02 if n_ == '+v' else v+.02, u0+.74*i/8-.006, u0+.74*i/8+.006, w0, w1)
+                for i in range(1, 7):
+                    w = w0+(w1-w0)*i/7
+                    f.panel(malla, n_, v-.02 if n_ == '+v' else v+.02, u0+.05, u1-.05, w-.006, w+.006)
+            f.box(DARK, (u0+u1)/2-.1, (u0+u1)/2+.1, .46, .5, (w0+w1)/2-.02, (w0+w1)/2+.02, foot=True)
     fence(M, 12.3, 645.2, 646, .05, 2.2, metal('b9bdbd'), .24)
 
 
