@@ -102,6 +102,12 @@ See [the entrance of El Botánico](https://rolilink.github.io/open-pty/map/#stre
 
 Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
 
+### Avenida Federico Boyd
+
+Walk north from [the crossing by Avenida Balboa](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydbalboa), past [the blue wall at Calle 48](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydazul) and [the black stone wall and railings](https://rolilink.github.io/open-pty/map/#street-centro-federicoboyd), to [the stone retaining wall](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydmuro). Continue by [the red brick court](https://rolilink.github.io/open-pty/map/#street-centro-federicoboyd-detail) to [the bust at Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydbusto), follow [the trees and grass strip](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydarboles) past Calle 51, and end at [the obelisk by Vía España](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydobelisco).
+
+Sources and estimates: [Avenida Federico Boyd](../../../models/skyline/federicoboyd.md)
+
 ### Obarrio
 
 Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).

@@ -709,8 +709,9 @@ rim = rim.difference(boca.buffer(.05))
 riser(taludes, STONES[1], rim, lambda x, z: scene.ground(x, z)-.1, lambda x, z: finish(x, z)-.01 if road.distance(Point(x, z)) < .03 else acera(x, z)-.01, 5)
 
 # The rest of the ways, as the base map draws them: a pale casing and the carriageway on it. The sides run from my kerbs to the mapped width.
+# Calle 52 Este has none: its roadway goes on in the scene federicoboyd.
 cintas, fuera = scene.part('Suelo', 'Cintas de las vías'), limite.buffer(-.3, join_style='mitre')
-for c, width, s0, s1, grown in ((B, 7, 240, B.length, True), (C, 7, 212, C.length, True), (E, 7, 0, 5, False), (G, 7, 84, G.length, True)):
+for c, width, s0, s1, grown in ((C, 7, 212, C.length, True), (E, 7, 0, 5, False), (G, 7, 84, G.length, True)):
     n = ceil((s1-s0)/3)
     stops = [s0+(s1-s0)*i/n for i in range(n+1)]
     for a, b in zip(stops, stops[1:]):
