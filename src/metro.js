@@ -7,12 +7,15 @@ const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
 // each footprint without flattening the terrain or adding a scene pad.
 const restoredStops=[
   ['metro1',1268,-8759,12],   // Los Andes
+  ['metro2',2334,-6631,12],   // Paraíso
   ['metro2',4245,-7426,12],   // Villa Lucre
   ['metro2',10955,-10298,12], // Don Bosco
   ['metro2',16389,-14752,12]  // 24 de Diciembre
 ]
 // Keep Pedregal's existing piers and lower lift beneath its tagged 15 m roof.
 const levelStops=[...restoredStops,['metro2',9977,-9939,8.2]]
+// Stretches where a street scene draws the viaduct piers itself: west, east, north, south.
+const ownedPiers=[[2200,2615,-6700,-6500]]
 
 export function nativePads(active=sites) {
   return [[14230,-10250,10.65,385,500],...active.filter(m=>m.pad).map(m=>[m.x,m.z,m.groundM,...m.pad])]
@@ -85,6 +88,7 @@ function assignPiers(rows,ground) {
       const x=b.x-dx*t,z=b.z-dz*t,y=b.y+(a.y-b.y)*t
       if([interchange,east,villa].some(p=>distance(x,z,p)<55) ||
         restoredStops.some(([line,u,v])=>line===kind && Math.hypot(x-u,z-v)<58) ||
+        ownedPiers.some(([w,e,n,s])=>x>w&&x<e&&z>n&&z<s) ||
         sites.some(m=>m.station && Math.hypot(m.x-x,m.z-z)<58)) continue
       let span=8,px=x,pz=z,top=y
       for(let u=-24;u<=24;u+=24) for(let v=-24;v<=24;v+=24) {
