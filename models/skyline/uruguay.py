@@ -9,8 +9,9 @@ from open street photos of 2024 and 2026. The blocks towards Avenida Balboa,
 Avenida Nicanor de Obarrio, Avenida Federico Boyd and Calle Aquilino de la
 Guardia have few photos and repeat the same section. Sign panels are blank.
 """
-from math import pi
+from math import cos, pi, sin
 from pathlib import Path
+from random import Random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
@@ -125,7 +126,8 @@ def place(line, s, v):
 NODES = [(c, URU.project(Point(p)), c.project(Point(p))) for c, p in
          ((C47, node47), (C48, points('w37975146')[1]), (C49, points('w37975146')[2]))]
 minor = {*scene.plan['streets'], 'w176099313', 'w997715174'}
-avenues = merge(*[line.buffer(width/2, cap_style='flat') for ref, width, line in scene.roads
+AQUILINO = 7.3                                          # kerb of Calle Aquilino de la Guardia from its centre line
+avenues = merge(*[line.buffer(AQUILINO if ref == 'w380236768' else width/2, cap_style='flat') for ref, width, line in scene.roads
                   if ref not in minor and scene.data.get(ref, {}).get('tags', {}).get('highway') not in
                   (None, 'service', 'footway', 'cycleway')])
 free = scene.frame.difference(scene.buildings.buffer(.03)).difference(avenues)
@@ -204,13 +206,6 @@ adoquin = scene.part('Suelo', 'Near Cruces y calle compartida')
 rejas = scene.part('Suelo', 'Near Canales de drenaje')
 paint = scene.part('Suelo', 'Near Pasos y flechas')
 bump = table.buffer(1.6)
-last = cut(C47, -6, 6, 0, 1.5)                          # meets the lower ribbon of Calle 47
-
-
-def entry(x, z):
-    return calzada(x, z)-.062*max(0, 1-C47.project(Point(x, z))/1.5)
-
-
 setts = table.intersection(road)
 patches = []
 s = 12
@@ -244,8 +239,7 @@ for c, b in SIDE.items():
     floor(rejas, GRATE, grid.difference(slot), calzada, c, turned)
     rest = line.difference(merge(slot, grid, pale))
     for color, shape in ((('Ground', '545352', 'plain'), rest.intersection(worn)), (ASPHALT, rest.difference(worn))):
-        floor(calle, color, shape.difference(last), calzada, c)
-        floor(calle, color, shape.intersection(last), entry, c)
+        floor(calle, color, shape, calzada, c)
     floor(calle, SLAB, pale.difference(slot), calzada, c)
     for bay in bays[c]:
         floor(calle, SLAB, bay.intersection(road), calzada, c, lambda s, v, b=b: (s, v*b-LANE))
@@ -256,7 +250,10 @@ floor(calle, ASPHALT, merge(road, mouths).difference(paved.buffer(.001)), calzad
 bordes = scene.part('Suelo', 'Near Bordillos')
 ring = walk.intersection(merge(road, avenues).buffer(.15)).difference(merge(drive_area.intersection(
     merge(*lanes.values(), *[g for r in bays.values() for g in r]).buffer(.16)), ramp_area))
+# No riser across the roadway where Calles 47 and 48 run on into the scene of Calle Aquilino.
+across = merge(cut(C47, LANE*SIDE[C47]+.02, NEAR*SIDE[C47]-.02, 0, .3), cut(C48, LANE*SIDE[C48]+.02, NEAR*SIDE[C48]-.02, C48.length-.3, C48.length)).buffer(.01)
 edges = walk.boundary.intersection(merge(road, avenues).buffer(.02)).difference(ramp_area.buffer(.01))
+edges = edges.difference(across)
 zones = [(YELLOW, square, URU)]
 for c, b in SIDE.items():
     for k, reach in ((NEAR, (NEAR-.3, NEAR+.05)), (LANE, (LANE-.05, LANE+1.3))):
@@ -271,7 +268,7 @@ zones += [(STONE, scene.frame, URU)]
 left, edge = ring, edges
 for color, zone, line in zones:
     floor(bordes, color, left.intersection(zone), acera, line)
-    scene.riser(bordes, color, edge.intersection(zone), lambda x, z: entry(x, z)-.03, acera, 5)
+    scene.riser(bordes, color, edge.intersection(zone), lambda x, z: calzada(x, z)-.03, acera, 5)
     left, edge = left.difference(zone), edge.difference(zone)
 for line, v, k, shape in ramps:
     def slope(x, z, line=line, v=v, k=k):
@@ -289,10 +286,10 @@ pits, holes = scene.part('Suelo', 'Near Alcorques y jardineras'), []
 clear = Clear(merge(*landings, drive_area.buffer(.5), scene.buildings.buffer(.25)))
 
 
-def opening(line, s, v, length, width, fill=LAWN, level=-.012):
+def opening(line, s, v, length, width, fill=LAWN, level=-.012, inside=None):
     """Planted opening with a pale concrete edging. Returns its soil or None."""
     shape = cut(line, v-width/2, v+width/2, s-length/2, s+length/2)
-    if not paved.buffer(.02).contains(shape):
+    if not (inside or paved).buffer(.02).contains(shape):
         return None
     inner = shape.buffer(-.1, join_style='mitre')
     floor(pits, EDGE, shape.difference(inner), acera, line, offset=.014)
@@ -305,7 +302,7 @@ def opening(line, s, v, length, width, fill=LAWN, level=-.012):
     return inner
 
 
-number = 0
+number, copas = 0, []                                  # copas: kind, place and parts of every tree
 
 
 def plant(kind, x, z, **options):
@@ -315,6 +312,7 @@ def plant(kind, x, z, **options):
     core = scene.part('Arbolado', f'Mid Tronco {number:03}')
     kind(scene, near, core, x, z, acera(x, z)-.04, **options)
     scene.counts[kind.__name__] += 1
+    copas.append((kind.__name__, (x, z), near, core))
 
 
 macizos = scene.part('Jardines', 'Near Macizos y flores')
@@ -336,6 +334,10 @@ for x, z, size in flowering:
     clear.add(x, z, 2.6*size)
 trees = []
 core = Polygon([(-690, -950), (-515, -950), (-515, -715), (-690, -715)])
+# Before the glass bank on Calle 48 two photos fix the trees: estimated station, photo station and offset.
+# The same car took both, and the corner of the bank gives its true places.
+BANCO = [(station(C48, -389.5), station(C48, -398.7), 5), (station(C48, -378.1), station(C48, -386.9), 5)]
+front, moved = [], {}                                   # moved: index of the pit -> its estimated place
 ROWS = [(C49, -1, 3.55, 10.5), (C49, 1, 5.7, 10.5), (C48, 1, 3.55, 11), (C48, -1, 5.7, 11.5), (C47, 1, 3.55, 11), (C47, -1, 5.7, 10.5)]
 for line, side, v, step in ROWS:
     b = SIDE[line]
@@ -345,9 +347,14 @@ for line, side, v, step in ROWS:
             continue
         near = min(abs(s-n) for c, _, n in NODES if c is line)
         busy = core.contains(Point(x, z))
-        if near > 17 and (busy or rng.random() < .42) and opening(line, s, side*v, 2.5, 1.5, SOIL if rng.random() < .7 else LAWN, -.03):
+        spot_ = next(((t, w) for p, t, w in BANCO if line is C48 and side > 0 and abs(s-p) < 2), None)
+        size = (2.2, 2) if spot_ else (2.5, 1.5)
+        if near > 17 and (busy or rng.random() < .42) and opening(line, *(spot_ or (s, side*v)), *size, SOIL if rng.random() < .7 else LAWN, -.03):
             if busy or rng.random() < .8:
-                trees.append((x, z, line))
+                trees.append((*(place(line, *spot_)[0] if spot_ else (x, z)), line))
+                front += [trees[-1]] if spot_ else []
+            if spot_:
+                moved[len(holes)-1] = cut(line, side*v-.75, side*v+.75, s-1.25, s+1.25)
 for side, v, step in ((1, 3.55, 9.4), (-1, 3.55, 11)):
     for x, z, a in Row(scene, URU, side*v).places(step, 11, URU.length-11, clear, .95, .9):
         s = URU.project(Point(x, z))
@@ -356,12 +363,22 @@ for side, v, step in ((1, 3.55, 9.4), (-1, 3.55, 11)):
 for x, z, line in trees:
     pick = rng.random()
     if pick < .62:
-        plant(flora.feathery_tree, x, z, height=rng.uniform(5.8, 8), spread=rng.uniform(3, 4))
+        tall, wide = rng.uniform(5.8, 8), rng.uniform(3, 4)
+        if (x, z, line) in front:                        # forks at four metres, crowns meet over the sidewalk
+            tall, wide = 9.6, 5.2
+        plant(flora.feathery_tree, x, z, height=tall, spread=wide)
     elif pick < .85:
         plant(flora.broad_tree, x, z, height=rng.uniform(6.2, 8.6), spread=rng.uniform(2.9, 3.7))
     else:
         plant(flora.round_tree, x, z, height=rng.uniform(4.6, 6), spread=rng.uniform(2.1, 2.7), clipped=False)
-flora.tufts(scene, macizos, merge(*holes).buffer(-.25), lambda x, z: acera(x, z)-.012, .7)
+# The draw runs over the estimated pits, so that the grass of all other pits stays as reviewed.
+sown = len(macizos.faces)
+flora.tufts(scene, macizos, merge(*[moved.get(i, h) for i, h in enumerate(holes)]).buffer(-.25), lambda x, z: acera(x, z)-.012, .7)
+vacated = merge(*moved.values()).buffer(.3)
+macizos.faces[sown:] = [f for f in macizos.faces[sown:] if not vacated.contains(Point(f[1][0][:2]))]
+scene.rng = Random(39)
+flora.tufts(scene, macizos, merge(*[holes[i] for i in moved]).buffer(-.25), lambda x, z: acera(x, z)-.012, .7)
+scene.rng = rng
 
 # Yards between the sidewalk and the buildings -----------------------------------------------------
 u48, s48 = NODES[1][1:]
@@ -369,7 +386,7 @@ lots = merge(*[Polygon(f['points']).buffer(.05) for f in scene.data.values()
                if f.get('tags', {}).get('amenity') == 'parking' and len(f['points']) > 3])
 reach = {URU: (-12.8, 12.8), C47: (-12.4, 12), C48: (-12.9, 13), C49: (-12.4, 12.4)}
 square48 = cut(URU, 6.4, 34, u48-36, u48-6)
-yard = merge(square48, *[cut(line, *v) for line, v in reach.items()]).intersection(free).difference(merge(walk, road, lots, cut(C47, -20, 20, 0, 1)))
+yard = merge(square48, *[cut(line, *v) for line, v in reach.items()]).intersection(free).difference(merge(walk, road, lots))
 yard = merge(*[g for g in polygons(yard.buffer(-.25).buffer(.25, join_style='mitre')) if g.area > 6]).difference(merge(walk, road))
 patios = scene.part('Suelo', 'Near Retiros y patios')
 ramp48 = cut(URU, -7.7, -4.1, u48+7.7, u48+11.7)        # dark crossing patch on the north-west corner
@@ -384,19 +401,81 @@ def spot(line, x0, x1, a, b):
 plaza = merge(square48, cut(URU, 6.4, 13, u48-44, u48-6), cut(C48, 8.2, 13, s48+6, s48+46)).intersection(yard)
 green = merge(cut(URU, 7.2, 11.4, u48-40, u48-31).buffer(-.8).buffer(.8), cut(C48, 9.3, 12.6, s48+23, s48+34).buffer(-.8).buffer(.8),
               cut(URU, 27.6, 32.4, u48-34, u48-15).buffer(-1).buffer(1), cut(C48, 9.5, 12.6, s48+37, s48+45).buffer(-.8).buffer(.8)).intersection(plaza.buffer(-.3))
-zones = [(LAWN, green), (LIGHT, plaza), (GRAVEL, spot(C48, -641, -592, 8, 14)), (YARD, spot(C48, -641, -620, -14, -8)),
+# Gardens behind the street fences of the white house on Calle 49 and the painted club. The paving stops at the fence.
+def behind(a, b, *points):
+    """Plan shape from distances along a front a-b and out from it."""
+    d = axis(a, b)
+    return Polygon([shift(a, d, u, w) for u, w in points])
+
+
+huertos = merge(*[behind((-656.39, -928.38), (-645.29, -930.73), *ring) for ring in (
+    ((1.7, 0), (5.85, 0), (5.85, 9.5), (1.7, 9.5)), ((8.8, 0), (15.95, 0), (15.95, 9.5), (8.8, 9.5)))],
+    behind((-779.37, -925.85), (-774.18, -901.33), (26, -9), (32.2, -9), (32.2, 5.4), (26, 5.4)))
+# Grass strip along the low kerb of the glass bank, under the back row of street trees.
+banco = cut(C48, 9, 13, station(C48, -401), C48.length-1)
+gardens = merge(huertos, banco).intersection(yard).difference(ramp48)
+# Lawns of the square as a photo from Calle 48 shows them: paving up to 12 m, a pale path between two lawns.
+parterres = polygons(green)
+prado = merge(cut(C48, 12.2, 13, 204.4, 207.8), cut(C48, 12.2, 16.5, 207.7, 211.6)).intersection(plaza.buffer(-.05))
+viejo = merge(*[g for g in parterres if cut(C48, 9, 17, 204, 216).intersects(g)])
+verde = merge(*[g for g in parterres if not g.intersects(viejo)], viejo.intersection(cut(C48, 17.1, 60)), prado)
+zones = [(LAWN, verde), (LIGHT, plaza), (GRAVEL, spot(C48, -641, -592, 8, 14)), (YARD, spot(C48, -641, -620, -14, -8)),
          (TILE, spot(C48, -620, -590, -14, -8)), (LIGHT, cut(URU, -14, -6, u48, u48+50)), (LIGHT, spot(C48, -584, -546, -14, -8)),
          (LAWN, cut(URU, 7.6, 12, u48+36, u48+54)), (LIGHT, cut(URU, 6, 14, u48, u48+80)), (LIGHT, cut(URU, -14, -6, u48-76, u48-8)),
          (LIGHT, spot(C49, -577, -556, -13, -6)), (YARD, spot(C49, -652, -611, -13, -6)), (YARD, spot(C47, -612, -578, 6, 13))]
 # Lawn of the low white house, read from a photo on Calle 47. It replaces the estimated yard there.
 solar = Polygon([(-565.2, -770), (-544.1, -775.1), (-539.6, -753.4), (-560.5, -749)]).intersection(free).difference(merge(walk, road))
-left, lawns, banded = yard.difference(ramp48), [green], []
+# Paved courts that photos show in front of two buildings, where the survey lawns were estimated.
+aire = free.difference(merge(walk, road, scene.buildings.buffer(.03)))
+patio = merge(cut(C49, 8.5, 18.7, 287.3, 305.5), cut(C49, 8.5, 17, 305.4, 309)).intersection(aire)
+e_ = axis((-403.2, -881.6), (-373.6, -902.9))
+tarima = Polygon([shift((-403.2, -881.6), e_, i, -j) for i, j in ((11.3, .05), (26.1, .05), (26.1, 6.4), (11.3, 6.4))])
+if tarima.distance(Point(-384, -880)) > 6:              # the floor of the fronts scene lies on the street side
+    tarima = Polygon([shift((-403.2, -881.6), e_, i, j) for i, j in ((11.3, .05), (26.1, .05), (26.1, 6.4), (11.3, 6.4))])
+muro = Polygon([(-403.2, -881.6), (-373.6, -902.9), (-389.2, -924.7), (-419, -903.8)])
+patio943 = merge(cut(C48, -19, -8.8, 366.4, 391.5), cut(C48, -19, -12.85, 391.4, 401.6))
+patio943 = patio943.intersection(merge(aire, scene.buildings.difference(muro).intersection(patio943).buffer(.04))).difference(merge(walk, road, yard.buffer(-.01), tarima.buffer(-.02), muro.buffer(.01)))
+patio943 = merge(patio943, yard.intersection(cut(C48, -12.95, -8.75, 366.4, 391.5)).difference(tarima.buffer(-.02)))
+patio, patio943 = (merge(*[q for q in polygons(g) if q.area > .3]) for g in (patio, patio943))
+# Paving before the gate and the fence of the white house, and before the building east of it.
+umbral = cut(C49, 8.5, 12.4, 226.7, 247.8).intersection(yard).difference(gardens)
+losa = umbral.intersection(merge(cut(C49, 8.5, 12.4, 226.7, 235.2), cut(C49, 9.2, 12.4, 242.3, 245.4)))
+floor(patios, LAWN, gardens, acera, C48)
+apart = merge(solar, gardens, patio, patio943, losa)     # laid on their own
+vacios = [h for h in holes if any(h.contains(Point(q)) for q in ((-635.2, -919.7), (-645.2, -917.5), (-560.8, -830), (-550.2, -832.2)))]
+assert len(vacios) == 4
+holes = [h for h in holes if h not in vacios]
+fuera = merge(*vacios).buffer(.02)
+pits.faces = [f for f in pits.faces if not fuera.contains(Point(*[sum(q[k] for q in f[1])/len(f[1]) for k in (0, 1)]))]
+sitios = clear.spots[:]                                  # the new openings must not change the later draws
+NUEVOS = {'flor': (C48, 209.55, 4.95, 1.95, 1.7), 'oscuro': (C48, 214.4, 5, 1.7, 1.8), 'hojas': (C48, 205.5, 5.5, 2.4, 2.4),
+          'matas': (C48, 217.8, 5.4, 2.2, 1.9), 'roca': (C49, 237.6, 5.7, 1.9, 1.3), 'cesped420': (C49, 291.4, 5.85, 2.2, 1.4),
+          'cesped943': (C48, 379, -9.75, 2.2, 1.4)}
+suelos = {k: opening(*q, LAWN if k in ('roca', 'cesped420', 'cesped943') else SOIL, -.03 if k in ('flor', 'oscuro', 'hojas', 'matas') else -.012,
+                     patio943 if k == 'cesped943' else None) for k, q in NUEVOS.items()}
+assert all(suelos.values()), [k for k, g in suelos.items() if not g]
+clear.spots[:] = sitios
+PARDO = ('Ground', '8f8172', TILE[2])
+rayas = merge(*[cut(C49, 10.2, 15.4, k-.06, k+.06) for k in (289.4, 292, 294.6, 299.4, 302, 304.6)]).intersection(patio)
+senda = cut(C49, 9, 16.6, 296.2, 297.3).intersection(patio)
+floor(patios, PARDO, patio.difference(senda), acera, C49, tile)
+floor(patios, ('Ground', 'a0563f', TILE[2]), senda, acera, C49, tile)
+floor(patios, YELLOW, rayas, acera, C49, offset=.014)
+azul = cut(C48, -15.2, -11.4, 396.6, 399.8).intersection(merge(patio943, yard).buffer(-.1))
+floor(patios, SLAB, patio943.difference(merge(*holes)), acera, C48)
+floor(patios, ('Ground', '3c78b4', 'plain'), azul, acera, C48, offset=.016)
+floor(patios, SLAB, losa, acera, C49)
+left, lawns, banded = yard.difference(ramp48), [green], [umbral.difference(losa)]
 for color, zone in zones:
     shape = left.intersection(zone)
+    if zone is verde:
+        floor(patios, LAWN, shape, acera, C48)
+        left = left.difference(zone)
+        continue
     if color == LIGHT:
-        banded.append(shape.difference(solar))
+        banded.append(shape.difference(apart))
     else:
-        floor(patios, color, shape.difference(solar), acera, C48, tile if color == TILE else None)
+        floor(patios, color, shape.difference(apart), acera, C48, tile if color == TILE else None)
     lawns += [shape] if color == LAWN else []
     left = left.difference(zone)
 for line in (C49, C48, C47, URU):
@@ -409,9 +488,9 @@ for line in (C49, C48, C47, URU):
             pick = rng.random()
             color = LAWN if pick < .42 else YARD if pick < .8 else LIGHT
             if color == LIGHT:
-                banded.append(shape.difference(solar))
+                banded.append(shape.difference(merge(apart, umbral)))
             else:
-                floor(patios, color, shape.difference(solar), acera, line)
+                floor(patios, color, shape.difference(merge(apart, umbral)), acera, line)
             lawns += [shape] if color == LAWN else []
             left = left.difference(zone)
         s += size
@@ -447,14 +526,25 @@ for line in (URU, C49, C48, C47):
         s, dark = s+size, not dark
     floor(aceras, LIGHT, mine, acera, line, turned)
 
+# The scene of Calle Aquilino de la Guardia goes on here, at the ends of Calles 49, 48 and 47.
+NEIGHBOUR = merge(*[Polygon(p) for p in (
+    [(-426.9297, -981.2899), (-425.5546, -982.2895), (-424.3635, -980.6641), (-424.0331, -980.1414), (-423.7775, -979.5783), (-423.7517, -979.4913), (-413.8852, -965.9772), (-413.8097, -965.9257), (-413.3515, -965.5109), (-412.9544, -965.0372), (-410.9339, -962.2576),
+     (-412.309, -961.258), (-412.2135, -961.1266), (-412.7021, -959.9169), (-412.257, -959.3184), (-412.2465, -959.3253), (-410.1471, -960.8514),
+     (-410.0246, -960.95), (-409.9124, -961.0602), (-409.8116, -961.1808), (-409.723, -961.3107), (-409.6477, -961.4487), (-409.5862, -961.5934),
+     (-409.5393, -961.7434), (-409.5073, -961.8974), (-409.4905, -962.0537), (-409.4892, -962.2109), (-409.5033, -962.3675), (-409.5328, -962.5219), (-409.5772, -962.6728), (-409.6362, -962.8185), (-409.7093, -962.9577), (-409.7956, -963.0891), (-424.4191, -983.119),
+     (-424.5177, -983.241), (-424.6277, -983.3527), (-424.7481, -983.4531), (-424.8778, -983.5413), (-425.0155, -983.6163), (-425.1599, -983.6775), (-425.3095, -983.7243), (-425.4631, -983.7562), (-425.619, -983.7729), (-425.7758, -983.7742), (-425.932, -983.7603), (-426.086, -983.731), (-426.2365, -983.6869), (-426.3819, -983.6282), (-426.5209, -983.5556), (-426.6521, -983.4697), (-427.8755, -982.5804)],
+    [(-376.9255, -884.2074), (-373.7287, -873.1854), (-371.7263, -866.2817), (-370.3548, -867.2969), (-375.5542, -885.2232)],
+    [(-547.9688, -750.2488), (-549.5344, -749.919), (-546.0935, -733.5832), (-544.5356, -733.9493)],)])
 # Grass bank down to the terrain behind every open edge.
-plate = merge(walk, road, yard, ramp48)
-bank = plate.buffer(1.5, join_style='mitre').difference(plate).intersection(free).difference(cut(C47, -20, 20, -9, .5))
+plate = merge(walk, road, yard, ramp48, patio, patio943)
+bank = plate.buffer(1.5, join_style='mitre').difference(plate).intersection(free).difference(NEIGHBOUR)
+bank = merge(*[g for g in polygons(bank) if g.area/g.length > .02])
 banks = scene.part('Suelo', 'Near Taludes')
 
 
 def fall(x, z):
-    return ground(x, z)-.06+(WALK+.04)*max(0, 1-plate.distance(Point(x, z))/1.5)
+    p = Point(x, z)                                     # the slope of the neighbour is 1.4 m wide
+    return ground(x, z)-.06+(WALK+.04)*max(0, 1-plate.distance(p)/1.5, 1-NEIGHBOUR.distance(p)/1.4)
 
 
 entries = merge(*[cut(line, 0, 14*k, s-w/2, s+w/2) for line, k, s, w in (
@@ -462,15 +552,19 @@ entries = merge(*[cut(line, 0, 14*k, s-w/2, s+w/2) for line, k, s, w in (
     for line, at, width, side in ENTRIES)])
 floor(banks, RAMP, bank.intersection(entries), fall, C49)
 floor(banks, LAWN, bank.difference(entries), fall, C49)
-rim = plate.boundary.difference(merge(bank, avenues, scene.buildings).buffer(.06))
-scene.riser(banks, STONE, rim, lambda x, z: ground(x, z)-.1, lambda x, z: entry(x, z)-.01, 5)
+# The portico of the tower at Calle 47 is open at sidewalk level, so the paving runs up to its floor.
+portico = Polygon(scene.data['w146804086']['points']).buffer(.05)
+floor(banks, STONE, portico.intersection(plate.buffer(.06)).difference(merge(plate, bank, NEIGHBOUR)), lambda x, z: acera(x, z)-.012, C47)
+rim = plate.boundary.difference(merge(bank, avenues, scene.buildings, NEIGHBOUR, across).buffer(.06))
+scene.riser(banks, STONE, rim, lambda x, z: ground(x, z)-.1, lambda x, z: calzada(x, z)-.01, 5)
 
 # Plain underlay for the middle and far levels, just below the finished surface.
 GREY = ('Ground', '928f89', 'plain')
-grass = merge(*lawns)
+cambio = merge(patio, patio943, umbral, green.difference(verde))
+grass = merge(merge(*lawns, gardens).difference(cambio), verde)
 layers = ((('Ground', TILE[1], 'plain'), setts, lambda x, z: ground(x, z)+WALK-.015),
           (('Ground', '62605d', 'plain'), merge(road.difference(table), ramp_area), lambda x, z: ground(x, z)+ROAD),
-          (GREY, walk.difference(ramp_area), scene.walk_y), (('Ground', 'a39e94', 'plain'), yard.difference(grass), scene.walk_y),
+          (GREY, walk.difference(ramp_area), scene.walk_y), (('Ground', 'a39e94', 'plain'), merge(yard, patio, patio943).difference(grass), scene.walk_y),
           (('Ground', LAWN[1], 'plain'), grass.intersection(yard), scene.walk_y))
 for name, size, drop in (('Mid Base', 10, -.07), ('Base lejana', 15, -.22)):
     under = scene.part('Suelo', name)
@@ -670,6 +764,77 @@ plant(flora.broad_tree, -558.6, -760.5, height=9.4, spread=3.6)
 plant(flora.palm, -560.2, -753.4, height=5.2, reach=2.4)
 for x, z, size in ((-543.6, -766.5, 2.1), (-542.7, -763.6, 1.7), (-544.6, -769.4, 2.4), (-541.8, -760.2, 1.4)):
     flora.shrub(scene, macizos, x, z, acera(x, z), size)
+
+# Corrections read from photos after the first review. All draws above stay, then what stood in the changed places goes.
+bola = flowering.pop()[:2]
+borrado = merge(cambio, merge(*vacios).buffer(.3), Point(bola).buffer(2.6))
+macizos.faces = [f for f in macizos.faces if not borrado.contains(Point(f[1][0][:2]))]
+for kind, at, *parts in copas:
+    if borrado.contains(Point(at)):
+        scene.counts[kind] -= 1
+        for part in parts:
+            part.faces.clear()
+scene.rng = Random(57)
+flora.tufts(scene, macizos, merge(prado, suelos['roca'], suelos['cesped420'], suelos['cesped943']).buffer(-.15), acera, .6)
+
+
+def en(line, s, v):
+    return place(line, s, v)[0]
+
+
+# Square at Calle 48: slender tree with yellow flowers, dark leaning tree, strap leaves and shrubs in framed pits.
+x, z = en(C48, 209.6, 5.05)
+plant(flora.feathery_tree, x, z, height=5.4, spread=1.75)
+copa = copas[-1][2]
+for i in range(150):
+    a, t = scene.rng.uniform(0, 2*pi), scene.rng.random()
+    w = 1.75*(1-.75*t)*scene.rng.uniform(.55, 1.05)
+    c = (x+w*cos(a), z+w*sin(a), level(x, z)+3.3+2.2*t)
+    flora.card(copa, ('Foliage', scene.rng.choice(('e8b81e', 'f2c92e', 'dca018')), 'leaf'), scene.rng, c, flora.heading(a, scene.rng.uniform(.1, 1.1)), scene.rng.uniform(.2, .4))
+for du, dv in ((-.55, .3), (.35, .45), (.6, -.3)):
+    q = en(C48, 209.55+du, 4.95+dv)
+    flora.spider(scene, macizos, *q, level(*q)-.03, .85)
+q = en(C48, 211.6, 5.9)
+flora.shrub(scene, macizos, *q, level(*q), .6)
+plant(flora.broad_tree, *en(C48, 214.6, 5.1), height=6.2, spread=2.5)
+for i in range(11):
+    q = en(C48, 205.5+scene.rng.uniform(-.9, .9), 5.5+scene.rng.uniform(-.9, .9))
+    if i % 3:
+        flora.spider(scene, macizos, *q, level(*q)-.03, scene.rng.uniform(.75, 1.05))
+    else:
+        flora.heliconia(scene, macizos, *q, level(*q)-.03, scene.rng.uniform(.9, 1.2))
+plant(flora.feathery_tree, *en(C48, 205.1, 6), height=6, spread=2)
+for du, dv in ((-.5, -.3), (.45, -.25), (0, .4)):
+    q = en(C48, 217.8+du, 5.4+dv)
+    flora.shrub(scene, macizos, *q, level(*q)-.05, 1.15)
+plant(flora.feathery_tree, *en(C48, 209.9, 14.4), height=4.6, spread=1.7)
+for k in (207.85, 209.55, 211.25, 212.9):
+    (x, z), a = place(C48, k, 2.75)
+    bollard(x, z, a)
+floor(patios, STONE, cut(C48, 8.24, 8.36, 199, 226).intersection(plate), acera, C48, offset=.014)
+# White house on Calle 49: the tall tree stands behind the fence. Boulder and dark service box on the sidewalk.
+plant(flora.feathery_tree, -641.5, -924.4, height=13.5, spread=4.3)
+x, z = en(C49, 237.5, 5.75)
+for (dx, dz), w, h in (((0, 0), .5, .85), ((-.5, .2), .3, .3), ((.55, .1), .28, .24)):
+    macizos.post(('Concrete', '8a6f52'), (x+dx, z+dz), (x+dx*.9+.08, z+dz*.9), level(x, z)-.06, level(x, z)+h, w, w*.62, 7, True)
+(x, z), a = place(C49, 234.9, 6.4)
+muebles.bar(('Concrete', '4a4d4c'), (x, z), a, 2.3, .85, level(x, z)-.02, level(x, z)+1.62)
+muebles.bar(('Concrete', '77797a'), (x, z), a, 2.44, .99, level(x, z)+1.62, level(x, z)+1.74)
+# Wheel stops of the paved court before the yellow apartments.
+for k in (290.7, 293.3, 300.7, 303.3):
+    (x, z), a = place(C49, k, 15.7)
+    muebles.bar(('Concrete', 'cf7b35'), (x, z), a, 1.6, .16, level(x, z)-.02, level(x, z)+.12)
+scene.rng = rng
+
+# Back row before the glass bank: three old trees whose crowns run together over the whole front.
+# They come last and draw their own numbers, so that the reviewed planting stays as it was.
+scene.rng = Random(48)
+for x, z, tall, wide in ((-394.3, -859.6, 11, 5), (-383.5, -861, 11.6, 5.3), (-374.6, -862.9, 11, 4.9)):
+    plant(flora.broad_tree, x, z, height=tall, spread=wide)
+    number += 1
+    near = scene.part('Arbolado', f'Near Copa {number:03}')
+    flora.feathery_tree(scene, near, near, x+.06, z-.04, acera(x, z)-.04, height=tall-.6, spread=wide*1.05)
+scene.rng = rng
 
 if __name__ == '__main__':
     scene.build('Calle Uruguay between Avenida Balboa and Avenida Nicanor de Obarrio with Calles 47, 48 and 49 Este. '

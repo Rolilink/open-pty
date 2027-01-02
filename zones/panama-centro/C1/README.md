@@ -30,6 +30,14 @@ Compare [Plaza Presidente](https://rolilink.github.io/open-pty/map/#street-centr
 
 [Aerial view](https://rolilink.github.io/open-pty/map/#C1-alturas) · [Medallón gallery](https://rolilink.github.io/open-pty/map/#street-centro-medallon) · [Green corner](https://rolilink.github.io/open-pty/map/#street-centro-calidonia-color) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
 
+## Avenida Central and Plaza 5 de Mayo on foot
+
+Start on [the raised sidewalk](https://rolilink.github.io/open-pty/map/#street-centro-calidoniacentral) of Avenida Central. Pass [the checkered tiles](https://rolilink.github.io/open-pty/map/#street-centro-calidoniacentral-detail), [the gridded offices](https://rolilink.github.io/open-pty/map/#street-centro-calidoniafrentes) and [the gilded screens](https://rolilink.github.io/open-pty/map/#street-centro-calidoniafrentes-detail). Reach the market at [the blue balconies](https://rolilink.github.io/open-pty/map/#street-centro-calidonialocales) and [the coloured fence](https://rolilink.github.io/open-pty/map/#street-centro-calidoniacentralcerca).
+
+At Plaza 5 de Mayo, see [the wall and trees](https://rolilink.github.io/open-pty/map/#street-centro-cincodemayo), [the reliefs](https://rolilink.github.io/open-pty/map/#street-centro-cincodemayo-detail), [the underside of the viaduct](https://rolilink.github.io/open-pty/map/#street-centro-viaductocinco) and [the National Assembly](https://rolilink.github.io/open-pty/map/#street-centro-cincodemayofrentes).
+
+Sources and estimates: [Avenida Central](../../../models/skyline/calidoniacentral.md) · [its fronts](../../../models/skyline/calidoniafrentes.md) · [more fronts](../../../models/skyline/calidonialocales.md) · [Plaza 5 de Mayo](../../../models/skyline/cincodemayo.md) · [National Assembly](../../../models/skyline/cincodemayofrentes.md) · [the viaduct](../../../models/skyline/viaductocinco.md)
+
 ## Along the park
 
 [Fish market](https://rolilink.github.io/open-pty/map/#street-cinta-puerto-detail) · [Fishing wharf](https://rolilink.github.io/open-pty/map/#street-cinta-puerto) · [Yacht club](https://rolilink.github.io/open-pty/map/#street-cinta-yates-detail)

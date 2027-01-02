@@ -247,10 +247,14 @@ test('the shelter envelope clears Calle 23, the elevated road and service lanes'
   const related=roads.filter(r=>frontage.features['w'+r[0]]?.t.highway)
   assert.equal(related.length,Object.values(frontage.features).filter(f=>f.t.highway).length)
   for(const id of [633413359,556864950,553563480]){
-    assert.equal(suppressed.has(id),false)
+    // The street scene under the viaduct draws the elevated road itself.
+    const owners=all.filter(m=>m.suppressedRoads.includes(id)).map(m=>m.id)
+    assert.deepEqual(owners,id===556864950?['viaductocinco']:[])
     assert.ok(related.some(r=>r[0]===id))
   }
-  const [asphalt]=tileMeshes({roads:related,buildings:[]},replaced,ground,suppressed)
+  // Keep every mapped strip, including one that a scene replaces.
+  const mapped=new Set([...suppressed].filter(id=>!related.some(r=>r[0]===id)))
+  const [asphalt]=tileMeshes({roads:related,buildings:[]},replaced,ground,mapped)
   for(const o of shelter.levels) {
     const p=new T.Vector3()
     const unique=new Set()
