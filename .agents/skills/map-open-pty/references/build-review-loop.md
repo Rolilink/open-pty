@@ -52,9 +52,9 @@ the join check on the whole boundary.
 ## 4. Send it to a fresh reviewer
 
 Use a strong visual model or person who built none of it, as described in
-the [group review](facade-review.md#group-review). Follow the maintainer's
-current choice of reviewer. Start a new reviewer for each round, so that
-nobody defends an earlier verdict.
+the [group review](facade-review.md#group-review). The contributor
+[picks the model](workers.md#pick-your-models). Start a new reviewer for each
+round, so that nobody defends an earlier verdict.
 
 Give the reviewer the scene, the rules, the photo list and the command that
 pairs a photo with a render. Ask open questions neutrally: give both

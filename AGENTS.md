@@ -130,8 +130,9 @@ or video load on GitHub without signing in. Use GitHub attachments
 
 ## Review each completed group
 
-For the Mac mini run, send the completed group to one independent
-GPT-6.3-Astra reviewer at high effort. Supply [matched open photographs
+Send the completed group to one independent reviewer. The contributor
+[picks the model](.agents/skills/map-open-pty/references/workers.md#pick-your-models)
+from what they have. Supply [matched open photographs
 and project renders](.agents/skills/map-open-pty/references/facade-review.md#group-review).
 The agent returns feedback only. The coordinator corrects failures and
 records the reusable lesson in the mapping skill before the next group.
