@@ -126,6 +126,10 @@ export function inventory(){
     if(['cascoplaza','mariaverde','saberverde'].includes(m.id))inputs.push('scripts/'+m.id+'_plan.py',
       'scripts/coast_paving.py','src/coast_paving.js','src/coast-paving.json')
     if(m.id==='peatonal')inputs.push('scripts/peatonal_plan.py')
+    if(['argentina','argentinafrentes','andresbello','uruguay','uruguayfrentes','argentinaeste','uruguayeste'].includes(m.id))
+      inputs.push('scripts/centro_calles_plan.py','scripts/street_kit.py','src/street_finish.js',
+        ...(/frentes$|este$/.test(m.id)?['scripts/street_fronts.py']
+          :['scripts/street_section.py','scripts/street_flora.py','scripts/street_furniture.py']))
     if(m.id==='cascocatedral')inputs.push('scripts/catedral_plan.py')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',

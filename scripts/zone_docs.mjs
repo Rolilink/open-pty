@@ -272,6 +272,13 @@ for(const z of zones){
         '[Aerial view]('+view('C1-alturas')+') · [Medallón gallery]('+view('street-centro-medallon')+') · [Green corner]('+view('street-centro-calidonia-color')+') · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)',''
       ]:[]),
       ...(id==='C2'?[
+        '## Vía Argentina and Calle Uruguay on foot','',
+        'Start on [the coloured concrete strips]('+view('street-centro-argentina')+') of Vía Argentina. Stop at [the star plaza]('+view('street-centro-argentina-detail')+'), [a flush crossing]('+view('street-centro-argentinacruce')+') and [the heliconia bed]('+view('street-centro-argentinaparque')+'). Compare the [south fronts]('+view('street-centro-argentinafrentes')+') with [the fronts toward Vía España]('+view('street-centro-argentinaeste')+').','',
+        'Step into Parque Andrés Bello at [the esplanade]('+view('street-centro-andresbello')+'). Continue to [the canopies]('+view('street-centro-andresbello-detail')+'), [the fountain]('+view('street-centro-andresbellofuente')+') and [the court]('+view('street-centro-andresbellocancha')+').','',
+        'In Bella Vista, see [Calle Uruguay at Calle 48]('+view('street-centro-uruguay')+'), [the striped pavers and heliconias]('+view('street-centro-uruguay-detail')+'), [the slot drain on Calle 49]('+view('street-centro-uruguaydesague')+'), [the timber corner]('+view('street-centro-uruguayfrentes')+') and [the towers on Calles 47 to 49]('+view('street-centro-uruguayeste')+').','',
+        'Sources and estimates: [Vía Argentina](../../../models/skyline/argentina.md) · [its fronts](../../../models/skyline/argentinafrentes.md) · [more fronts](../../../models/skyline/argentinaeste.md) · [Parque Andrés Bello](../../../models/skyline/andresbello.md) · [Calle Uruguay](../../../models/skyline/uruguay.md) · [its fronts](../../../models/skyline/uruguayfrentes.md) · [Calles 47 to 49](../../../models/skyline/uruguayeste.md)',''
+      ]:[]),
+      ...(id==='C2'?[
         '## Bella Vista blocks','',
         '[From above]('+view('C2-trama')+') · [El Cangrejo balconies]('+view('street-centro-mariadelcarmen')+') · [Commercial corner]('+view('street-centro-comercios')+') · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)',''
       ]:[]),

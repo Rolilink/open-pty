@@ -135,6 +135,10 @@ test('native sites resist small zoom reversals and preserve named colour groups'
       : m.id==='ecuadoroeste'
         ? ['Concrete','Leaf','Trunk','Turf']
         : m.id==='naosbosque' ? ['Bark','Blossoms','Ground','Vegetation']
+        // Street scenes group floors and planting for src/street_finish.js.
+        : ['argentina','andresbello','uruguay'].includes(m.id) ? ['Concrete','Foliage','Ground','Metal']
+        : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste'].includes(m.id)
+          ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
     assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)

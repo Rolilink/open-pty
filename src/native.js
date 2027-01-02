@@ -1,5 +1,6 @@
 import sites from '#scene-list'
 import {binary} from './binary.js'
+import {streetFinish} from './street_finish.js'
 
 export function nativeSites() {
   return sites.map(site=>({...site,heightBasis:site.heightBasis??'Model estimate'}))
@@ -9,7 +10,7 @@ export async function loadSite(site,bytes) {
   const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js')
   const loader=new GLTFLoader()
   const data=bytes??await binary(site.url.href,(site.far??site.near).bytes)
-  return (await loader.parseAsync(data,'')).scene
+  return streetFinish((await loader.parseAsync(data,'')).scene)
 }
 
 // Geometry is baked from whole Blender parts. Coordinates are local
