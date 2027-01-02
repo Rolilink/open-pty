@@ -120,6 +120,12 @@ In Marbella, look up at [Ultramar Plaza](https://rolilink.github.io/open-pty/map
 
 Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)
 
+### Western Avenida Argentina
+
+Start at [the striped crossing of Calle Motta](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste) and follow [the path and garden of the median](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste-detail). Compare [the bollards and block sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestebolardos), cross at [Calle 49B Oeste](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestefranjas), and continue along [the median by the hotel](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestemediana) to [the royal palms](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestepalmas). West of Avenida 49A the only close photos are from 2015, so that part is simpler.
+
+Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

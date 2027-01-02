@@ -1,0 +1,37 @@
+{
+  "key": "avenida-argentina-oeste",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Western Avenida Argentina from Calle Motta to Avenida Manuel Espinosa Batista, with its median, sidewalks, trees and bollards. Widths and planting are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the street section with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the street section. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/argentinaoeste": {
+      "before": null,
+      "after": "01f188c3ae64c6fa272ffa9ce11c7af9515bc1e86c29640f4901e8e4387c970d"
+    }
+  }
+}
