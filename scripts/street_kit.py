@@ -293,10 +293,13 @@ class Scene:
             tops['Mid '+light.name[5:]] = tops.pop(light.name)
             light.name = 'Mid '+light.name[5:]
         middle = sorted((p for p in self.parts if p.faces and p.name.startswith('Mid ')), key=lambda p: -tops[p.name])
+        # Keep the lightest part back, so the middle mesh always adds something.
+        light = min(middle, key=lambda p: len(p.faces))
+        middle.remove(light)
+        middle.append(light)
         reach = max(h for name, h in tops.items() if not name.startswith(('Near ', 'Mid ')))
         for i, part in enumerate(middle):
             # The far silhouette ends within a metre of the real top.
-            # Keep one part back, so the middle mesh always adds something.
             if i >= min(distant, len(middle)-1) and reach > max(tops.values())-1:
                 break
             reach = max(reach, tops[part.name])

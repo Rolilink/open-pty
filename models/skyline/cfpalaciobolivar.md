@@ -12,7 +12,7 @@ All heights and depths are estimates read from photos; only the outline is mappe
 
 ## Evidence and placement
 
-The [register](cfpalaciobolivar.sources.json) lists 1 OpenStreetMap features, 12 Mapillary photos and 6 Wikimedia Commons photos with dates, creators, links, terms and what each one shows. The photos informed original geometry. The export contains no source photos.
+The [register](cfpalaciobolivar.sources.json) lists 1 OpenStreetMap features, 11 Mapillary photos and 6 Wikimedia Commons photos with dates, creators, links, terms and what each one shows. The photos informed original geometry. The export contains no source photos.
 
 Local origin is -1410 m east, 1810 m south in project coordinates. Its vertical offset is -0.700 m. The highest vertex is 19.74 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 
