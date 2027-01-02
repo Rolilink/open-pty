@@ -82,6 +82,14 @@ In western El Cangrejo, see [Van Gogh](https://rolilink.github.io/open-pty/map/#
 
 Sources and estimates: [Avenida Balboa towers](../../../models/skyline/balboaaltas.md) · [Punta Paitilla towers](../../../models/skyline/paitillaaltas.md) · [western El Cangrejo](../../../models/skyline/cangrejooeste.md) · [Calle 52](../../../models/skyline/calledos.md)
 
+### Western Bella Vista, El Cangrejo and the bay
+
+In western Bella Vista, see [Signature Point](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltas), [Creta Palace and El Alcázar](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltas-detail), [Azurre 42](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltasazurre) and [Bella Vista Gardens](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltasgardens). In El Cangrejo, start at [the podium of P.H. Marquis](https://rolilink.github.io/open-pty/map/#street-centro-cangrejoaltas), then see [Sky Swiss and Aurora](https://rolilink.github.io/open-pty/map/#street-centro-cangrejoaltasswiss).
+
+In western Punta Paitilla, walk [Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillasurlewis) past Regent, Crillón and Maresias, and compare [the two round towers](https://rolilink.github.io/open-pty/map/#street-centro-paitillasurredondas).
+
+Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

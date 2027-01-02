@@ -1,0 +1,65 @@
+{
+  "key": "paitilla-bahia",
+  "issue": 1607,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Seven high-rises in western Punta Paitilla, among them Crillón, Regent, Maresias and Plaza Paitilla Inn. Heights and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the seven towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the seven towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/paitillasur": {
+      "before": null,
+      "after": "4be4290f5d0b9c087d917ab63df2e1f69e108bf4002638d271e60e4642a4e801"
+    },
+    "district/w342631438": {
+      "before": "4e0cc1469c2e588ed5d398453412e6981c198057ed4f53dc79b97535d560d64a",
+      "after": null
+    },
+    "district/w336197258": {
+      "before": "c43e38f261546ab2d1a07ee26a1565c99df5e93ea82ed34ff077840023011c48",
+      "after": null
+    },
+    "district/w342631433": {
+      "before": "73ade6e70a2c8177c31c2e8d5d6684aa58bf7965154914087c9410005a96ed95",
+      "after": null
+    },
+    "district/w336197257": {
+      "before": "0c9e2f2c7b921c36c167828a85ec549525066be54d1e77fade9e4e75ffba16c2",
+      "after": null
+    },
+    "district/w385055671": {
+      "before": "74619da3100a4f94b2847f323347dbe2f1fb7f6859a4dd3a6801b3a928b716c4",
+      "after": null
+    },
+    "district/w342631448": {
+      "before": "cfd33f3eb6fcc1184f614185cfa67bc3ab12e1b77ea43f9f070ec65c109a0934",
+      "after": null
+    },
+    "district/w342631451": {
+      "before": "c374402e64a377d95365f28abcb21275317459bc4b4bc26d27963c022d5503af",
+      "after": null
+    }
+  }
+}

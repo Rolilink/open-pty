@@ -50,6 +50,15 @@ SCENES = {
         window=[-1480, -1330, -1030, -440], feature='w179213740', streets=[],
         replaces=['w179213740', 'w1352466403', 'w1568097260', 'w1315716958', 'w1316811208',
                   'w179213732', 'w179213722', 'w179213729', 'w382537471']),
+    'obarrioaltas': dict(
+        title='Obarrio · Torres de oficinas', issue=1604, base=[0, -1800],
+        window=[-540, -2080, 480, -1480], feature='w382489829', streets=[],
+        replaces=['w382489829', 'w382503809', 'w382503812', 'w930788945']),
+    'crestaaltas': dict(
+        title='Bella Vista · Torres de La Cresta', issue=1604, base=[-1290, -850],
+        window=[-1620, -1170, -910, -530], feature='w1351860211', streets=[],
+        replaces=['w1351860211', 'w1351921095', 'w1285277975', 'w995758294', 'w1316809649',
+                  'w1316810210', 'w237881171']),
 }
 
 if __name__ == '__main__':
