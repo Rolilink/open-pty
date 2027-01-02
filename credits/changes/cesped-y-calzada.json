@@ -1,0 +1,137 @@
+{
+  "key": "cesped-y-calzada",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Grass and concrete roadway textures shared by the street scenes of Panamá Centro. Removes a ripple pattern from grass and softens the road grooves. Geometry is unchanged.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Changed the shared ground texture, compared views before and after, and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Rewrote the grass and road groove patterns in the shared texture code."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Reported the ripple pattern and the strong road grooves. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/andresbello": {
+      "before": "34009882d3a222d742c6ee9305bcddee19bd0985563e5158158f204aa8381572",
+      "after": "80aac8a8d70790629f8b0185dd8efed2f143af371c600ed035caaab824bbcbcd"
+    },
+    "scene/aquilino": {
+      "before": "1e0ee1fdaa423aa9adc5aa92fff78bbb2d7a138282d673c1fc9ee1bde957d170",
+      "after": "efa44de65786ca2886e4e20b7df89b4e53b8739873ad32e344d303c7a863ea09"
+    },
+    "scene/aquilinotorres": {
+      "before": "17fa652f1ea845608bcb21ca87ed68f9d30a05047ceecaac8c5cca45f1f87e64",
+      "after": "2b5a685383d887ec507e96e1569d91a27d7dc24b467ad9dde418171ae687456b"
+    },
+    "scene/argentina": {
+      "before": "ba9a314fef5487405991f636cba736483d1d5086ffc7b0aafd566761308260a8",
+      "after": "c25d9579fa631b9ef85a08ee0eaf78149e0aafddd09a50093f6966035e0bc29e"
+    },
+    "scene/argentinaeste": {
+      "before": "4f3fb2b47e8b7de99f660ba9580251c4fa52bb66b5f14da89347abc67350ce2a",
+      "after": "5067427da6d06d0887c961023e7c64c9faa60d3720209b2a61ed93c06513c1d2"
+    },
+    "scene/argentinafrentes": {
+      "before": "100bd570fa45d97715d6eb31044e6fd1c8e4cbe648f8b684b1f16a588f15f31c",
+      "after": "214f78f5813f353cbfe1a7046ec1d6c9c0c1fb8c79759e908490b015a7e7d900"
+    },
+    "scene/argentinalocales": {
+      "before": "63ed1d2b7eaca22a99f91b25e9ca4f45dbabeb692896f595d97172a45c72fccb",
+      "after": "89e335c2546705aa1c95e339feeef9ebf91a95652911abc91a800db21653c56e"
+    },
+    "scene/bellavistatorres": {
+      "before": "d880c6fe2d1100f7c0623b2b6f43c612bec04d6e944a8039f25ffe24c86be085",
+      "after": "416d374c2cdc08ea4bb867deeaf8b638cf5a5deaa7fd2b2f493f4df13961410c"
+    },
+    "scene/calidoniacentral": {
+      "before": "f81c3309855c64294d62e195b7b3882ec7e294368160de26e70ff336aa9d92e7",
+      "after": "77dcf9d7f29dd2ecc0f79cc03cdceaf53f2d0e7ee6edc306dfe08da21dae457d"
+    },
+    "scene/calidoniafrentes": {
+      "before": "daf10278f21853602cc4f5fc87668ce6d8614994ac94e8a52db55b5a3487789d",
+      "after": "b38e18290b450f088399d076c9af51df3e3f9cba50b61a98aeb4d8e86c720cde"
+    },
+    "scene/calidonialocales": {
+      "before": "993a0c88d7dfaaff51e2c40a5ae08455c26a309a3069f2c907e0fea60f9f3d7b",
+      "after": "5ae3b6c326625d0c58c56703291f3df07783b82a39821cc6889d2b3bdbe64658"
+    },
+    "scene/callecincuenta": {
+      "before": "8bc464125bf8c672cc90d201f4715881c326ab3e0afd6d0c7f72d7f14cc22642",
+      "after": "f502ee29a0746f5ac244a88d603b7cf378da3ba00b593fb7a9d350a566de651b"
+    },
+    "scene/cangrejotorres": {
+      "before": "919c4f09c11b8cdf98d145bb4090d6ccdf3348f863ce2e7f6589609dbfe595bb",
+      "after": "6af952c28e827f072de2aaa51d8fc05919d9f231eba31fa6d2bf66558a86157c"
+    },
+    "scene/cincodemayo": {
+      "before": "0f500c1bae3fa685bf31ad8e940a58bf45a76c6ea8ed4359f739a97c8d3471a9",
+      "after": "a2b4e4faeee08b514df116a5b06f916246fbcd5a3995f4ab58253f04d65c0f03"
+    },
+    "scene/cincodemayofrentes": {
+      "before": "c395a7b9d9d2e631e356f9f21cae504dd9dd12010fb126e647ac04d9e8df50f7",
+      "after": "e48d35d80e146bdb3d591f4720c85d4ee23d31a14dea76c41e09d92fe0d4ca90"
+    },
+    "scene/cincuentaeste": {
+      "before": "f7d97695c0d383a29871d2898fbc284bce97597afc4820b939aaa2a8549886e8",
+      "after": "b1592a74f10a68510d96541ca1f6f8d5faba8ee31f6acd84adfc67b448f98482"
+    },
+    "scene/cincuentalocales": {
+      "before": "b9b7eedf8e2241a2aee20a5d0d1fc6bbd16b543fa29725e0586ec8b419a5f9f8",
+      "after": "54a825f105a920e22da95f00f872681242cfc309ee204bf4c314e73b4cfa8f55"
+    },
+    "scene/cincuentaoeste": {
+      "before": "7d534b7c3be173436b0c6e7281eba2795f8793e8ae4b61ea2b823abe164daf46",
+      "after": "6a8d2da0ceaa6892ed9cb39105f33842bbf2df5b7ac61965d6a190170149359b"
+    },
+    "scene/cincuentatorres": {
+      "before": "7d7cea87c484edf87cb55cc1065294e9e29939f22e21b376b590499f2516f037",
+      "after": "eeaf431dc163e56a9a8051683c9002fce0980b7d52d38833ac34558ba65af1d0"
+    },
+    "scene/obarriolocales": {
+      "before": "83f067e6dea6d23f6d99b8a63502b1190c7369a68f12b950e96ef094acf67670",
+      "after": "26a116276a83e27d74857978baa2c573797b6b3ad7cbcb40a3ec24779ea4b74a"
+    },
+    "scene/uruguay": {
+      "before": "7d26778f68a5c2a0efb738df4019cc1f3d573b05022ea455178c7f2ff5def814",
+      "after": "fb25d016604b56663bba84aa59df93b5281abe8fa3022a65b904bbcced2a8d7f"
+    },
+    "scene/uruguayeste": {
+      "before": "f428615fdf021bf942d686c65477d316e0f8bc985188481b0621abb2f3c21a5b",
+      "after": "904ad7b67a8499b9587ca0fcd79ca4d29babdb18d435c7c409eaac7364f48fba"
+    },
+    "scene/uruguayfrentes": {
+      "before": "45b5b79250d0b3828c9d5d7f04f109532add839559522978b2e10ad08fc393a0",
+      "after": "f429c5b3adf32fd8d094cc900f032f79510d986c2eb135a8ba8dc4042b84caa6"
+    },
+    "scene/uruguaylocales": {
+      "before": "56fdb3b7b4a8a62d199b0597852c4a7c50c96465a48af4050907b0f288572125",
+      "after": "c96373d1f4e3ac4ac4108146111d872de2acfe4692aa1afb257271537fed26de"
+    },
+    "scene/uruguaytorres": {
+      "before": "9fcb8e23740f9cc57c1c9ea6ef808a90e47cd79063cecf2583357c9a9f6cf0a0",
+      "after": "9df964fa0924e24961cb14ad0ba707aaef1741b0d4bdeea9be6467c84abbbf21"
+    },
+    "scene/viaductocinco": {
+      "before": "8b337374c30860e3cf77f0bffb44d7ab33b44edd4e5fa388df120661718b0a75",
+      "after": "1d1154039390c0e849a79d40bdfecd357ad1ad66b31647fbab2900f15364af1a"
+    }
+  }
+}

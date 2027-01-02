@@ -138,16 +138,24 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         ? ['Concrete','Leaf','Trunk','Turf']
         : m.id==='naosbosque' ? ['Bark','Blossoms','Ground','Vegetation']
         // Street scenes group floors and planting for src/street_finish.js.
-        : ['argentina','andresbello','uruguay'].includes(m.id) ? ['Concrete','Foliage','Ground','Metal']
+        : ['argentina','andresbello','uruguay','callecincuenta','calidoniacentral','cincodemayo','aquilino','sohocalles','calledos','paitillacalles','argentinaoeste'].includes(m.id)
+          ? ['Concrete','Foliage','Ground','Metal']
+        : m.id==='viaductocinco' ? ['Concrete','Ground','Metal']
+        : ['cincodemayofrentes','cincuentaeste','cangrejotorres','cangrejonorte','argentinaaltas'].includes(m.id) ? ['Concrete','Glass','Metal']
         // Area scenes: floors carry planting, fronts carry glass and tiled roofs.
         : areaScenes[m.id] ? areaScenes[m.id].streets.length||areaScenes[m.id].planted
           ? ['Concrete','Foliage','Ground','Metal'] : ['Concrete','Glass','Ground','Metal']
-        : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste'].includes(m.id)
+        : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste','cincuentaoeste','cincuentalocales','cincuentatorres','calidonialocales',
+          'uruguaylocales','obarriolocales','argentinalocales','uruguaytorres',
+          'bellavistatorres','aquilinotorres',
+          'calidoniafrentes','balboaaltas','paitillaaltas','cangrejooeste',
+          'bellavistaaltas','cangrejoaltas','paitillasur','crestaaltas','obarrioaltas','viaespanaaltas','marbellaaltas'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
     assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)
-    assert.equal(primitives.length,4)
+    assert.equal(primitives.length,names.length)
+    assert.ok(primitives.length<=4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
     const lockRadius={naoscalzada:905,naossendero:895,naosbosque:755,
       cocolicanal:910,cocolipresas:1120,cocolitaller:980,

@@ -536,6 +536,33 @@ planting change. Keep the tallest crown in the far mesh so the avenue
 stays green from above. See the
 [Vía Argentina example](../../../models/skyline/argentina.md).
 
+### Camera positions and tower heights
+
+Mapillary gives two positions for each image: the original one and a
+computed one. Neither is always right. In 702 images of central Panama
+City they differed by more than 8 m for half of them, and by up to 76 m
+for a few. Put both on the mapped carriageway and keep the one
+that lies on it. Do this for each street before judging a model from a
+matched view. Two fronts that looked wrong were correct. Only the camera
+had been misplaced.
+
+Car cameras also tilt, in some images by about ten degrees, so a height
+read from a level horizon can be far off. Find a building of known height in the same
+image, fit the tilt to it, and then read the new tower. Measure from
+three images on different sides and record the spread. Count window rows
+as a second check, because level tags can include a podium or miss one.
+Keep the tag, the count and the estimate apart in the notes.
+
+Map tags can hide a tower. A screened tower near Calle Uruguay is tagged as
+a one-storey café, and a 42-storey tower on Avenida Balboa is drawn as a
+block that fills its plot, with the real podium and shaft as parts.
+Look for plain blocks that face a finished street, and for mapped parts
+inside an outline. Leave a face that no photo shows plain: continue the
+nearest wall, colour and window rhythm, and add no entrance, canopy or
+rooftop equipment. Give an elevated road its full mapped length, and
+check that its ends meet the ground. See the
+[Calle 50 example](../../../models/skyline/cincuentaoeste.md).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

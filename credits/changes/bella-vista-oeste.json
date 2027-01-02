@@ -1,0 +1,73 @@
+{
+  "key": "bella-vista-oeste",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Nine high-rises in western Bella Vista, from Creta Palace to Bella Vista Gardens. Heights, balconies and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the nine towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviews of the nine towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/bellavistaaltas": {
+      "before": null,
+      "after": "e4f1a3bcda8445789fc93697502b188af26200253e98fc2f27644b86073eded6"
+    },
+    "district/w179213740": {
+      "before": "c45b2b9af916dc1895e7711373f6505fea64d1320bc907cd4faf7976ef254352",
+      "after": null
+    },
+    "district/w1352466403": {
+      "before": "b955e111cdc759a244ca8336a6bc4215b3c3e542b187c8af32b9d9213b0163ff",
+      "after": null
+    },
+    "district/w1568097260": {
+      "before": "d37dc5a2a826f4fea7a09c35779c5b39eb41b905e83901811800789d73664469",
+      "after": null
+    },
+    "district/w1315716958": {
+      "before": "952a59edfcaab8979fdffdd08221cbeee541f3a7b0cf0c2d5f58cef727bf2424",
+      "after": null
+    },
+    "district/w1316811208": {
+      "before": "2c2321b9e309d812cfb49f5d69d4b637f2f8b42582551f4f62b7ab4e3c66227d",
+      "after": null
+    },
+    "district/w179213732": {
+      "before": "d4bfe8962b783f8bfbf9d96ed26fbc4f46d35f5ba6e345a51308bd9e333f16f6",
+      "after": null
+    },
+    "district/w179213722": {
+      "before": "38fb79ff932e5d3ea472a574eb345c82b89acb4fd4f23db1547d84c10b5d1be7",
+      "after": null
+    },
+    "district/w179213729": {
+      "before": "0eddb4614807a15c3083059ba830860a45ef2ce1117138068f2a717aea1c3ddf",
+      "after": null
+    },
+    "district/w382537471": {
+      "before": "5a57f65c508d77ab9336d08ec44ea6e4ac2b7d2c5bbb533e39ac51f5af2197c6",
+      "after": null
+    }
+  }
+}

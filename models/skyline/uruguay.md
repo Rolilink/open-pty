@@ -8,7 +8,7 @@ Centre lines, service entrances and building footprints are mapped. Street width
 
 ## Evidence and placement
 
-The [register](uruguay.sources.json) lists 5 OpenStreetMap features and 33 Mapillary photos with dates, creators, links, terms and what each one shows. Most photos are from January 2024, with a few night frames from 2026. The photos informed original geometry. The export contains no source photos.
+The [register](uruguay.sources.json) lists 5 OpenStreetMap features and 38 Mapillary photos with dates, creators, links, terms and what each one shows. Most photos are from January 2024, with a few night frames from 2026. The photos informed original geometry. The export contains no source photos.
 
 Local origin is -600 m east, -850 m south in project coordinates. Its vertical offset is 5.650 m. The highest vertex is 17.54 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 

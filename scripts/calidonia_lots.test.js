@@ -19,9 +19,9 @@ function mesh(key){
 
 test('Calidonia finishes the smaller lots without repeating earlier buildings',()=>{
   const rows=Object.values(sites)
-  assert.equal(rows.length,494)
+  assert.equal(rows.length,477)
   const {low,priorOther,priorTagged,heightLow,context}=counts.Calidonia
-  assert.deepEqual([low,heightLow,context],[454,10,30])
+  assert.deepEqual([low,heightLow,context],[437,10,30])
   assert.equal(priorOther+priorTagged+rows.length,992)
   const earlier=read('models/blocks/centro.json').sites
   assert(Object.keys(sites).every(k=>!earlier[k]))

@@ -1,0 +1,61 @@
+{
+  "key": "avenida-argentina-torres",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Vita Bella, Dali, Atrium, a glass-cornered tower, Edificio Vía Argentina and Edificio 71 by western Avenida Argentina. Heights, balconies and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the six buildings with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the first five buildings. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/w1282249309": {
+      "before": "6ed89223d187ec6dc7faa17895a4d253c7e74eea2f75f80dce605139117bf008",
+      "after": null
+    },
+    "district/w1348382998": {
+      "before": "d21c3f9f1800b6b242a0bee8fc1fbf802ba6c707d0a6fcb9d58b6a9b8faec382",
+      "after": null
+    },
+    "district/w1348383003": {
+      "before": "4cb938bf34392d7b4563021ec74942ea2fdef044a77ba4760ae4cc269f1bc3fb",
+      "after": null
+    },
+    "district/w1348768379": {
+      "before": "0b4c8bea6e61483b708492893e49ad95dd42af16c277f0ad5a10090612715d59",
+      "after": null
+    },
+    "district/w383872370": {
+      "before": "c9788f010118a117ca2750f8e60bde193b33a2451a75adebcfd342910e09fefc",
+      "after": null
+    },
+    "district/w835344383": {
+      "before": "b283f066a44ff8245879c7088b4e6e42d3611ba80eb4382ca16b41a50872af04",
+      "after": null
+    },
+    "scene/argentinaaltas": {
+      "before": null,
+      "after": "8a9875cb75d7f786c5211d5e99a854aa39212b6f5544778844ac9ef90b8c6d7d"
+    }
+  }
+}

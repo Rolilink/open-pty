@@ -1,0 +1,112 @@
+{
+  "key": "cangrejo-torres",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Eight high-rises in El Cangrejo and eight more fronts near Vía Argentina. Most heights and all façade depths are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the high-rises and the fronts with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Codex",
+      "model": "GPT-6.3 Astra",
+      "openWeights": "no",
+      "scope": "Compared matched views with the open photographs in one round on the high-rises. Feedback only."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent round on the Vía Argentina fronts against open photographs. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/cangrejotorres": {
+      "before": null,
+      "after": "919c4f09c11b8cdf98d145bb4090d6ccdf3348f863ce2e7f6589609dbfe595bb"
+    },
+    "scene/argentinalocales": {
+      "before": null,
+      "after": "63ed1d2b7eaca22a99f91b25e9ca4f45dbabeb692896f595d97172a45c72fccb"
+    },
+    "district/w1024300190": {
+      "before": "8730d46ea36d70e717f57c3c9773c42376de72bf3c81ce112a4223fd1a3eb141",
+      "after": null
+    },
+    "district/w491142674": {
+      "before": "bdc6f5eef631d7a6fc0d95fb7453cca7ecf285823e517cab6d898cbb324137e5",
+      "after": null
+    },
+    "district/w491144018": {
+      "before": "a52677440122143ab1b4f51d8fbff101135eedd9f075eb1bd774f3b9c074d18b",
+      "after": null
+    },
+    "district/w907789645": {
+      "before": "3a4c090bdb142f6585a5d53cd65a820d683704cb1224023ed28c179abe6cb1a0",
+      "after": null
+    },
+    "district/w528002434": {
+      "before": "ff67b1f3f421275056d8e96237a80a386dcf0e5c50a0dd1a86aada1047f094a2",
+      "after": null
+    },
+    "district/w1315836342": {
+      "before": "884bdc4b9dc27c4d7d003c9516e10a1776cedeea570bb08d5be780c386d9a08e",
+      "after": null
+    },
+    "district/w907778694": {
+      "before": "84f53383df97618b58e0b8f2acf000a4ee2ee7b5e5db14101b33580e2176cfb1",
+      "after": null
+    },
+    "district/w588504054": {
+      "before": "ab3f7d07028eb57427c96ee4cbedeb5bf7f3fabbe4f37475158e9b2b1c6ffd47",
+      "after": null
+    },
+    "district/w907795099": {
+      "before": "cafccbdd4eb1e8ac1d98ce7135db9ec830d16c5a5f57eb8b3d780b38243e85be",
+      "after": null
+    },
+    "district/w383872366": {
+      "before": "9d1b2916a03bab775a699dc12dad6940dd27998af7e26c35e8edc9d0afddc0b0",
+      "after": null
+    },
+    "district/w382551099": {
+      "before": "0ea0e113e33cc0eeec3f12573458eb830a8846195d4a6cea73b88a6b7cfbb40a",
+      "after": null
+    },
+    "district/w382551098": {
+      "before": "dbc157402771efae48bf6b464ffb6e07efe6c1efb5d09db0decbfe4f1d91d7c9",
+      "after": null
+    },
+    "district/w907778684": {
+      "before": "3c31b60ee42b154e909f4b1ce1de239b30e12dd9ad11285e8afe338f0d8bde00",
+      "after": null
+    },
+    "district/w1348142753": {
+      "before": "4ba5a628861a0f6dc07bd7ed5e610e324fd9f6db4bd6813e4ef6ea3852a52b4a",
+      "after": null
+    },
+    "district/w382551100": {
+      "before": "210b27434177cd6775c8c15fe1db1be785f01d235c256e4615177a743cb05c65",
+      "after": null
+    },
+    "district/w1348742307": {
+      "before": "a69d41947e10249173df9c6b67ee2c30da18884140c5fe237160953c1a3f23d9",
+      "after": null
+    }
+  }
+}
