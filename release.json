@@ -7,6 +7,7 @@
   "scenes": 181,
   "areas": 6,
   "previews": [
+    "H3",
     "C1",
     "C2",
     "C4",
@@ -14,13 +15,15 @@
     "E1"
   ],
   "media": {
-    "open-pty.mp4": "fd4505445b1dc7c66efc55005fa560c99ddf6799971159ccd85e22a4a5a7f856",
-    "film-cover.jpg": "9c732219c2c75afc22952b0d56b3da2027d12380a7ac99bc8d8034399ef42a84",
+    "open-pty.mp4": "0d1118f0dcb23bcdf90872f6d8f4dd6486fb53d4c1186c3cae5982aa65eb1fb9",
+    "plaza-de-francia.mp4": "6b62fa467d440279cfe413ced5c6083c101b53cb83dec31c6e63b53334535d2c",
+    "film-cover.jpg": "9d4bc1c6be2f7bf576da38cd8dbeacaa635e1d1ec2138af04e2a14c8c3961429",
     "balboa-skyline.jpg": "2d438419ab4c600c272086705ab23844b89bc41ad61f008666008e1818dccd42",
     "americas-bridge.jpg": "a41770a7cd17d6322f920d8152cb78e3968e0752538ee0657cfd3f6fe5f24866",
     "panama-centro.mp4": "c21b9e80e0f2265454946c37dd90218bc7c4bf7df76beb6361baef1a190752f2",
     "casco-antiguo.mp4": "cfd69918aa37ed78ee8bfa2c92ec32afbba2df33b8c4a617d61d52f227948a38",
     "panama-este.mp4": "12695411e4baee744c757cd858e6a98647fd88dcefeb7105f820b53ef8754ac6",
+    "H3.jpg": "b46fcaa91f8aaf55a203d215e2041c3c5d28c64d014fbc68fb772057358862a0",
     "C1.jpg": "8300379f786cae2b6eb0a1f8b9e63856257d8c84c544fbc9cc7c9643b473afd7",
     "C2.jpg": "4759cd0898b65e80c1ccc636c14832d0aa4be31f2e26e9a2b98966a042e40ebe",
     "C4.jpg": "cfe92f1db9d2133ac9fa7ba1f2c696bbfa54cf29d69fd9baf38f8054e7387b5e",
