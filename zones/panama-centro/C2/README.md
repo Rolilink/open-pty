@@ -106,7 +106,9 @@ Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
 
 Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).
 
-Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
+Walk Avenida Samuel Lewis from [the corner of Avenida 3 A Sur](https://rolilink.github.io/open-pty/map/#street-centro-samuellewis), past [the forecourt with the yellow pole guard](https://rolilink.github.io/open-pty/map/#street-centro-samuellewis-detail) and [the church gates](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisiglesia), to [the brick paving by Calle 54 Este](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisadoquines) and [the flowering shrubs](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisflores).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md) · [Avenida Samuel Lewis](../../../models/skyline/samuellewis.md)
 
 In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
 

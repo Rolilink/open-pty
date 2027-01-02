@@ -11232,5 +11232,67 @@
       "https://www.mapillary.com/app/?pKey=2905115346295963",
       "https://www.mapillary.com/app/?pKey=251172234725681"
     ]
+  },
+  {
+    "id": "samuellewis",
+    "name": "Obarrio · Avenida Samuel Lewis",
+    "native": "models/skyline/samuellewis.blend",
+    "export": "models/skyline/samuellewis.glb",
+    "generator": "models/skyline/samuellewis.py",
+    "exportOnlyInSource": [],
+    "lat": 8.98491849079,
+    "lon": -79.52236434567,
+    "x": -260,
+    "z": -1650,
+    "groundM": 12.550893100644668,
+    "heightM": 19.98008,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "inspection": [
+      "C2-samuellewis",
+      "street-centro-samuellewis"
+    ],
+    "featureRef": "w37959103",
+    "detail": "quick",
+    "modelNote": "Street section of Avenida Samuel Lewis, about 500 m east from Avenida 3 A Sur: lanes, sidewalks, forecourts, fences, trees, poles and wires. Centre lines are mapped. Widths, paint and planting are measured or estimated from street photos. See #1604.",
+    "replaces": [],
+    "suppressedRoads": [
+      37959103
+    ],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/way/37959103/history/37",
+      "https://www.mapillary.com/app/?pKey=141712771270632",
+      "https://www.mapillary.com/app/?pKey=860858927849964",
+      "https://www.mapillary.com/app/?pKey=995367347957207",
+      "https://www.mapillary.com/app/?pKey=305312669185182",
+      "https://www.mapillary.com/app/?pKey=1156867305342181",
+      "https://www.mapillary.com/app/?pKey=1201073548013499",
+      "https://www.mapillary.com/app/?pKey=1985664431829885",
+      "https://www.mapillary.com/app/?pKey=1051448812629172",
+      "https://www.mapillary.com/app/?pKey=277125485201501",
+      "https://www.mapillary.com/app/?pKey=221104174422378",
+      "https://www.mapillary.com/app/?pKey=1084026606023921",
+      "https://www.mapillary.com/app/?pKey=238462715983412",
+      "https://www.mapillary.com/app/?pKey=1125587598558224",
+      "https://www.mapillary.com/app/?pKey=1951361055703831",
+      "https://www.mapillary.com/app/?pKey=397576419525615",
+      "https://www.mapillary.com/app/?pKey=1520522485188624",
+      "https://www.mapillary.com/app/?pKey=821485849536940",
+      "https://www.mapillary.com/app/?pKey=424781343815037",
+      "https://www.mapillary.com/app/?pKey=2918504538290716",
+      "https://www.mapillary.com/app/?pKey=1156537105752314",
+      "https://www.mapillary.com/app/?pKey=1593149184807380",
+      "https://www.mapillary.com/app/?pKey=378230448435434",
+      "https://www.mapillary.com/app/?pKey=1403132713729652",
+      "https://www.mapillary.com/app/?pKey=330991430010160",
+      "https://www.mapillary.com/app/?pKey=1171759820523802",
+      "https://www.mapillary.com/app/?pKey=440231218349874",
+      "https://www.mapillary.com/app/?pKey=1438939967002380",
+      "https://www.mapillary.com/app/?pKey=1168158134567429",
+      "https://www.mapillary.com/app/?pKey=1064531024602327",
+      "https://www.mapillary.com/app/?pKey=318394321315488"
+    ]
   }
 ]
