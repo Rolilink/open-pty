@@ -149,7 +149,9 @@ test('Sky Business Center keeps the road outside its doors and the service line 
 test('the western gallery leaves an opening for the existing 26-storey tower',async()=>{
   const data=read('public/city/-1_-1.json')
   const centro=await districtTile('-1_-1',path=>read('public/'+path))
-  assert.equal(centro.w146827047.levels,26)
+  // The tower has its own scene now. The gallery keeps the same opening.
+  assert.equal(owners.get('w146827047'),'aquilinotorres')
+  assert.equal(centro.w146827047,undefined)
   const rows=data.buildings.filter(r=>r[0]==='r16653463')
   const [,podium]=tileMeshes({buildings:rows,roads:[],centro},new Set())
   const hit=surfaces([podium])

@@ -130,6 +130,11 @@ export function inventory(){
       inputs.push('scripts/centro_calles_plan.py','scripts/street_kit.py','src/street_finish.js',
         ...(/frentes$|este$/.test(m.id)?['scripts/street_fronts.py']
           :['scripts/street_section.py','scripts/street_flora.py','scripts/street_furniture.py']))
+    if(['callecincuenta','calidoniacentral','cincodemayo','viaductocinco','cincuentaeste','cincuentaoeste','cincuentalocales',
+      'calidoniafrentes','cincodemayofrentes','cincuentatorres','calidonialocales','uruguaylocales','obarriolocales','argentinalocales','uruguaytorres','bellavistatorres','cangrejotorres','aquilino','aquilinotorres'].includes(m.id))
+      inputs.push('scripts/centro_calles_plan.py','scripts/centro_lugares_plan.py','scripts/street_kit.py','src/street_finish.js',
+        ...(/frentes$|este$|locales$|torres$/.test(m.id)?['scripts/street_fronts.py']
+          :['scripts/street_section.py','scripts/street_flora.py','scripts/street_furniture.py']))
     if(m.id==='cascocatedral')inputs.push('scripts/catedral_plan.py')
     if(m.id==='biojardin')inputs.push('models/skyline/amador_avenue.py','scripts/biojardin_plan.py')
     if(m.id==='amadorpaseo')inputs.push('models/skyline/amador_avenue.py',
