@@ -90,6 +90,12 @@ In western Punta Paitilla, walk [Calle Roberto Lewis](https://rolilink.github.io
 
 Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)
 
+### Upper Vía Argentina
+
+Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteargentina) to [the curved podium of Cristal Park](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte-detail). Look back for [Terrazas and the tiled spires](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteterrazas), and see [Mont Royale and Astoria](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte) from the west.
+
+Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

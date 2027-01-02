@@ -59,6 +59,10 @@ SCENES = {
         window=[-1620, -1170, -910, -530], feature='w1351860211', streets=[],
         replaces=['w1351860211', 'w1351921095', 'w1285277975', 'w995758294', 'w1316809649',
                   'w1316810210', 'w237881171']),
+    'paitillacalles': dict(
+        title='Punta Paitilla · Calles Winston Churchill y Roberto Lewis', issue=1607, base=[430, -240],
+        window=[240, -440, 640, 20], feature='w147607964',
+        streets=['w147607964', 'w179816286', 'w380389666', 'w180575163', 'w180575162']),
 }
 
 if __name__ == '__main__':

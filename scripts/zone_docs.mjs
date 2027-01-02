@@ -298,7 +298,10 @@ for(const z of zones){
         '### Western Bella Vista, El Cangrejo and the bay','',
         'In western Bella Vista, see [Signature Point]('+view('street-centro-bellavistaaltas')+'), [Creta Palace and El Alcázar]('+view('street-centro-bellavistaaltas-detail')+'), [Azurre 42]('+view('street-centro-bellavistaaltasazurre')+') and [Bella Vista Gardens]('+view('street-centro-bellavistaaltasgardens')+'). In El Cangrejo, start at [the podium of P.H. Marquis]('+view('street-centro-cangrejoaltas')+'), then see [Sky Swiss and Aurora]('+view('street-centro-cangrejoaltasswiss')+').','',
         'In western Punta Paitilla, walk [Calle Roberto Lewis]('+view('street-centro-paitillasurlewis')+') past Regent, Crillón and Maresias, and compare [the two round towers]('+view('street-centro-paitillasurredondas')+').','',
-        'Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)',''
+        'Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)','',
+        '### Upper Vía Argentina','',
+        'Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower]('+view('street-centro-cangrejonorteargentina')+') to [the curved podium of Cristal Park]('+view('street-centro-cangrejonorte-detail')+'). Look back for [Terrazas and the tiled spires]('+view('street-centro-cangrejonorteterrazas')+'), and see [Mont Royale and Astoria]('+view('street-centro-cangrejonorte')+') from the west.','',
+        'Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',
