@@ -270,9 +270,9 @@ a facade. Keep the Centro release in place as the first layer.
 
 [Walk the streets](zones/panama-centro/C2/) · [Blender library](models/studies/bella-vista.blend) · [Portable GLB](models/studies/bella-vista.glb) · [Evidence](evidence/blocks/bella-vista.json) · [Inventory](models/blocks/bella-vista.json)
 
-The 870 additions join 1,469 individual or earlier buildings in the pinned Bella Vista
+The 867 additions join 1,472 individual or earlier buildings in the pinned Bella Vista
 boundary. The four streamed tiles have 812 low buildings with level counts,
-11 low buildings with height tags, 45 height defaults and two photo-based
+11 low buildings with height tags, 42 height defaults and two photo-based
 height estimates. Forty-one lots have stepped sections. The resulting
 2,339 footprints are a count of the eligible snapshot. Buildings missing
 from that source, newer construction and hidden facade details need a
