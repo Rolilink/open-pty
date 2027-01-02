@@ -3,19 +3,21 @@
 
 Mapped: positions, outlines and names from OpenStreetMap. Ground level comes from the shared terrain.
 Measured on open street panoramas whose poses, tilt and heights were solved together on building corners:
-roof heights (Torre Banco Aliado 122 m, error 6 m; Tesoros de Panamá 32.9, error 1.5; Plaza 54 23.5 with its
-canopy at 29.6, error 1.1; Plaza Obarrio 20.3, error 1; Cable & Wireless 15.3, Plaza Isora 11.9, Edificio gris
-9.4, Joyería Mercurio 9.1, Tempo Design 8.6, all about 0.9), storeys counted row by row, storey pitch, window
-and bay columns, the folded glass of Plaza 54 and Plaza Obarrio, the stripes, cut corners and dipping roof edge
-of the tower, and which balconies of Tesoros de Panamá stand open.
-Estimated: depths of reveals, slabs, balconies and recesses, glass colours, what parked cars hide at the foot of
-the shops, the height of the beige block (22.3, error 2), Floristería (6, error 1) and Notaría Cuarta (7.4, error 1).
+roof heights (Torre Banco Aliado 126 m, error 4 m, with its recesses starting at 40.6, error 1.6, and its leaning
+crown at 106.6; Tesoros de Panamá 32.9, error 1.5; Plaza 54 23.5 with its canopy at 29.6, error 1.1; Plaza Obarrio
+20.3, error 1; the pale block behind Cable & Wireless 20, error 1.6; Cable & Wireless 15 with its billboard at 21.1,
+error 0.9; Plaza Isora 11.9, Edificio gris 9.4, Joyería Mercurio 9.1, Tempo Design 8.6, all about 0.9), storeys
+counted row by row, storey pitch, window and bay columns, the folded glass of Plaza 54 and Plaza Obarrio, the ladder
+strips, recesses and leaning crown of the tower, both street sides of Tesoros de Panamá and its open balconies.
+Estimated: depths of reveals, slabs and balconies, glass colours, what parked cars hide at the foot of the shops,
+the lower rear part of the pale block, Floristería (6, error 1) and Notaría Cuarta (7.4, error 1).
 Set back from the mapped edge because the photos show it: the block of Tesoros de Panamá behind its one-storey
-terrace, the glass of Plaza Obarrio, and the tower shaft behind its forecourt.
+terrace, that terrace itself (4.7 m, error 0.9), its rear wing on Calle 54 (4.5 m, error 1.2), the front of
+Cable & Wireless (2.3 m, error 0.6), the glass of Plaza Obarrio, and the tower shaft behind its forecourt.
 Drawn inside smaller mapped outlines: Floristería, and Notaría Cuarta, whose front runs on over the next lot.
 Plain because no photo shows them: all rear faces, both sides of Tempo Design towards the rear and the drive,
-the west side of Plaza Obarrio, the north and west sides of Tesoros de Panamá, the north side of the tower and
-of Edificio gris, and the sides of the beige block and of Notaría Cuarta.
+the west side of Plaza Obarrio, the north side of Tesoros de Panamá, of the tower and of Edificio gris, and the
+sides of Notaría Cuarta. The billboard on Cable & Wireless is a blank panel.
 No names, signs or marks are modelled; sign panels are blank.
 """
 from math import cos, dist, pi, sin, tau
@@ -204,7 +206,7 @@ def letrero(f, color, u0, u1, y0, y1, d=0, thick=.12):
 def plaza54():
     """Folded blue and green mirror glass over a recessed stone base, two stone spines and an inverted roof canopy."""
     t = Torre('w382493721', 'Plaza 54', 1, 2)
-    blue, green, dark, sash = ('Glass', '3f86b4'), ('Glass', '3a7272'), ('Glass', '23414c'), ('Metal', '33464f')
+    blue, green, dark, sash = ('Glass', '3a9ad2'), ('Glass', '2f7f84'), ('Glass', '23414c'), ('Metal', '33464f')
     steps = [p for k in range(4) for p in ((19.4+1.45*k, 1.78*(k+1)), (20.85+1.45*k, 1.78*(k+1)))]
     body = [(0, .35), (19.4, .35), *steps, (25.2, 28.3), (0, 28.3)]
     low, high, roof = 8, 23.5, 22.9
@@ -237,7 +239,7 @@ def plaza54():
         cortina(f, 0, f.width, 6.2, 23.2, ('Glass', '8fb0bb') if k == 2 else dark, [9.6, *rows], 1.17, 0, sash, .15)
     for y, up in ((6.2, False), (23.2, True)):
         t.plano(STONE, bay, y, up)
-    pane = ('Glass', '3a82ab')
+    pane = ('Glass', '3d9dd0')
     for u0, u1, drop in ((7.2, 9.7, 0), (14.6, 17, .3)):
         ring = [(u0, 0), (u1, 0), (u1, 3), (u0, 3)]
         f = t.vista(ring[0], ring[1])
@@ -269,7 +271,7 @@ def plaza54():
         t.viga(BLACK, (u, .9, 24.9), (u+.25, .2, 26.9), .05, 4)
 
     # Recessed base with its own floor: glazing in the shade, a dark stone bay, the entrance canopy.
-    shade_, trim = ('Concrete', '77756d'), ('Metal', 'd4d7d5')
+    shade_, trim = ('Concrete', '77756d'), ('Metal', '565c5b')
     base = [(0, 3.4), (18.2, 3.4), (24.8, 10.2), (24.8, 28.3), (0, 28.3)]
     t.solado(PAVE, [(0, 0), (19.4, 0), (25.2, 7.1), (25.2, 28.3), (24.8, 28.3), (24.8, 10.2), (18.2, 3.4), (0, 3.4)], .02)
     t.plano(STONE, body, 7.3, False)
@@ -316,12 +318,12 @@ def plazaobarrio():
     for k, f in t.caras(ring):
         if k < n-1:
             tone = {1: '6fa9cf', 3: '28495c', 5: '28536d', 7: '74aed2', 9: '6fa9cf'}.get(k, '3a7690' if k in (2, 8) else blue[1])
-            cortina(f, 0, f.width, 8, 18.3, ('Glass', tone), (), 1.12, 0, STEEL, .16, ('Metal', '9db4bd'))
+            cortina(f, 0, f.width, 8, 18.3, ('Glass', tone), (), 1.4, 0, STEEL, .16, ('Metal', '9db4bd'))
             for y in (11.45, 14.8):
                 f.quad(STEEL, 0, f.width, y-.1, y+.1, .07, t.mid)
                 f.quad(LINE, 0, f.width, y-.015, y+.015, .085, t.near)
         else:
-            f.quad(CREAM, 0, f.width, t.b, 20.3)
+            f.quad(CREAM if k < len(ring)-1 else ('Concrete', 'c9bda3'), 0, f.width, t.b, 20.3)
 
     def banda(out0, out1, y0, y1, edge):
         """Granite band with silver edges round the folded front; it may lean outwards."""
@@ -333,7 +335,7 @@ def plazaobarrio():
             for col, q0, q1 in ((STEEL, 0, s0), (granite, s0, s1), (STEEL, s1, 1)):
                 t.cara(col, [mix(b, c, q0), mix(a, d, q0), mix(a, d, q1), mix(b, c, q1)])
             t.cara(STEEL, [(*a, y0), (*b, y0), (*ring[k+1], y0), (*ring[k], y0)][::-1], t.mid)
-            t.cara(STEEL, [(*d, y1), (*ring[k], y1), (*ring[k+1], y1), (*c, y1)][::-1], t.mid)
+            t.cara(STEEL, [(*d, y1), (*ring[k], y1), (*ring[k+1], y1), (*c, y1)], t.mid)
     banda(.25, .25, 7, 8, .16)
     banda(.3, .75, 18.3, 20.3, .24)
     t.plano(ROOF, ring, 19.3)
@@ -384,41 +386,30 @@ def plazaobarrio():
         t.poste(post, u, d, t.b, 3.7, .1, 6, t.mid)
 
 
-def aliado():
-    """Bank tower of about 35 storeys: mirror glass with dark slit stripes, a butterfly crown, black glass base."""
-    t = Torre('w382499499', 'Torre Banco Aliado', 2, 1)
-    mirror, pale, dark, slate = ('Glass', '45739a'), ('Glass', '7ea3ba'), ('Glass', '1f2f42'), ('Glass', '5b87a6')
-    top, valley, cut = 122, 119.8, 105.7
-    U0, U1, D0, D1 = .3, 22.7, 10.3, 38.7
-    pitch = 3.14
-    floors = [6.1+pitch*k for k in range(1, 32)]
-    shaft = [(U0, D0), (U1, D0), (U1, D1), (U0, D1)]
-    insets = [(3.1, 3.1), (3.1, 3.1), (4.7, 3.1), (3.1, 4.7)]      # along the edge before and after each corner
-    mix = lambda p, q, s: (p[0]+(q[0]-p[0])*s/dist(p, q), p[1]+(q[1]-p[1])*s/dist(p, q))
-    crown = []
-    # Four walls whose upper corners are cut and whose top edge dips to the middle.
-    for k, f in t.caras(shaft):
-        w, a, b = f.width, insets[k][1], insets[(k+1) % 4][0]
-        f.quad((pale, slate, slate, pale)[k], 0, w, 19 if k == 1 else 6, cut)
-        f.shape(dark, [(0, cut), (a, top), (w/2, valley), (w-b, top), (w, cut)])
-        p, q = shaft[k], shaft[(k+1) % 4]
-        crown += [mix(p, q, a), ((p[0]+q[0])/2, (p[1]+q[1])/2), mix(q, p, b)]
-    for k in range(4):
-        p, q = crown[3*k-1], crown[3*k]
-        t.cara(pale, [(*p, top), (*q, top), (*shaft[k], cut)])
-    centre = ((U0+U1)/2, (D0+D1)/2, valley-.6)
-    hs = [top, valley, top]*4
-    for i in range(12):
-        p, q = crown[i], crown[(i+1) % 12]
-        t.cara(ROOF, [(*q, hs[(i+1) % 12]), (*p, hs[i]), centre])
+def hoja(f, color, pts, hacia, part=None):
+    """Any flat face from (u, y, d) points of a front, turned to the side `hacia` points to."""
+    a, b, c = pts[0], pts[1], pts[2]
+    p, q = [[v[i]-a[i] for i in range(3)] for v in (b, c)]
+    n = p[1]*q[2]-p[2]*q[1], p[2]*q[0]-p[0]*q[2], p[0]*q[1]-p[1]*q[0]
+    if sum(x*y for x, y in zip(n, hacia)) > 0:
+        pts = pts[::-1]
+    (part or f.part).face(color, *[f.at(*v) for v in pts])
 
-    def rendijas(f, u0, u1, y0, y1):
-        """Dark recessed stripe with a pale double slit per storey."""
-        f.quad(dark, u0, u1, y0, y1, .06)
-        for y in floors:
-            if y0 < y < y1-.3:
-                f.quad(('Metal', '8d9fae'), u0+.1, u1-.1, y, y+.09, .12, t.mid)
-                f.quad(('Metal', '6f8292'), u0+.1, u1-.1, y+.28, y+.33, .1, t.near)
+
+def aliado():
+    """Bank tower of about 40 storeys: mirror recesses between navy ladder strips, a leaning crown, black glass base."""
+    t = Torre('w382499499', 'Torre Banco Aliado', 2, 1)
+    mirror, pale, slate = ('Glass', '45739a'), ('Glass', '7ea3ba'), ('Glass', '5b87a6')
+    navy, high, rung = ('Glass', '1b2f52'), ('Concrete', '2c4062'), ('Metal', 'a9b9c8')   # matt: leaning glass glares white
+    borde = ('Concrete', '8fb0c4')
+    pitch = 3.14
+    floors = [6.1+pitch*k for k in range(1, 38)]
+    step, cut, top, valley = floors[10], floors[31], 126, 124.2
+    U0, U1, D0, D1 = .7, 22.7, 10.3, 38.7
+    inset, slot, out = 3, 1.85, (0, 0, 1)
+    lean = lambda y: max(0, y-cut)*inset/(top-cut)               # all four faces lean in above the cut
+    deep = lean(valley)
+    shaft = [(U0, D0), (U1, D0), (U1, D1), (U0, D1)]
 
     def lineas(f, u0, u1, y0, y1, d=.06, uprights=1.4):
         """Pale double transom at every storey."""
@@ -430,37 +421,96 @@ def aliado():
         for i in range(1, m):
             f.quad(LINE, u0+(u1-u0)*i/m-.02, u0+(u1-u0)*i/m+.02, y0, y1, d-.02, t.near)
 
-    west = t.vista(shaft[3], shaft[0])
-    w = west.width
-    rendijas(west, 1.2, 6.4, 6, cut)
-    rendijas(west, w-6, w-1.3, 6, cut)
-    west.shape(mirror, [(6.9, 6), (6.9, 104.8), (w/2, 119), (w-6.1, 104.8), (w-6.1, 6)], .12)
-    west.caja(BLACK, 6.4, 6.9, 6, 105, .02, .2)
-    for a, b in (((1.2, cut), (5.3, 120.2)), ((w-1.3, cut), (w-3.4, 120.2))):      # inner edge of the light corner strip
-        west.near.face(LINE, *[west.at(u, y, .05) for u, y in (((a[0], a[1]), (b[0], b[1]), (b[0]+.12, b[1]), (a[0]+.12, a[1])))])
-    for y in floors[::2]:
-        west.quad(('Metal', '7090a8'), 6.9, w-6.1, y, y+.04, .15, t.near)
+    def escalera(f, a, b, sun):
+        """West or east face above the step: pale corner strips, ladder strips, and a mirror set back behind them.
+        a and b are the ladder widths with their strips; sun is the colour of the return that faces south."""
+        w, m, s = f.width, f.width/2, 1.2
+        for edge, sg, x in ((a, 1, lambda u: u), (w-b, -1, lambda u: w-u)):
+            e = a if sg > 0 else b
+            strip, side = sorted((x(0), x(s))), sorted((x(s), x(e)))
+            ridge = top-(top-valley)*s/(m-inset)                 # roof edge where the strip ends
+            f.quad(pale, *strip, step, cut)
+            f.quad(navy, *side, step, cut)
+            hoja(f, high, [(x(s), cut, 0), (x(inset+s), ridge, -lean(ridge)), (m, valley, -deep), (x(e), cut, 0)], out)
+            hoja(f, borde, [(x(0), cut, 0), (x(inset), top, -inset), (x(inset+s), ridge, -lean(ridge)), (x(s), cut, 0)], out)
+            for y in floors:
+                for z, h, part in ((y, .14, t.mid), (y+.3, .12, t.near)):
+                    if step+.5 < z < cut-.4:
+                        f.quad(rung, *side, z, z+h, .05, part)
+                    elif cut-.4 <= z < valley-.5:
+                        ends = [(x((lean(q)+s) if outer else e+(m-e)*max(0, q-cut)/(valley-cut)), q, .06-lean(q))
+                                for outer, q in ((1, z), (1, z+h), (0, z+h), (0, z))]
+                        hoja(f, rung, ends, out, part)
+            # Return between the ladder and the mirror; it closes at the apex.
+            tone = sun if (f is west) == (sg > 0) else navy      # north returns face south
+            hoja(f, tone, [(edge, step, 0), (edge, cut, 0), (edge, cut, -deep), (edge, step, -deep)], (sg, 0, 0))
+            hoja(f, tone, [(edge, cut, 0), (m, valley, -deep), (edge, cut, -deep)], (sg, -1, 0))
+            if tone == sun:
+                for y in floors[10:31]:
+                    for z, h, part in ((y, .16, t.mid), (y+1.05, .05, t.near), (y+2.1, .05, t.near)):
+                        hoja(f, ('Concrete', '5f5b53' if h > .1 else shade(sun[1], .8)),
+                             [(edge+sg*.03, z, -.02), (edge+sg*.03, z+h, -.02), (edge+sg*.03, z+h, -deep), (edge+sg*.03, z, -deep)], (sg, 0, 0), part)
+        f.quad(mirror, a, w-b, step, cut, -deep)
+        f.shape(('Glass', '4f7c9f'), [(a, cut), (m, valley), (w-b, cut)], -deep)
+        f.quad(STEEL, a, w-b, cut-.08, cut+.08, .06-deep, t.mid)
+        for y in floors[10:31]:
+            f.quad(('Glass', '5683a8'), a, w-b, y, y+.05, .03-deep, t.near)
+        hoja(f, slate, [(a, step, 0), (w-b, step, 0), (w-b, step, -deep), (a, step, -deep)], (0, 1, 0), t.mid)
 
+    west, east = t.vista(shaft[3], shaft[0]), t.vista(shaft[1], shaft[2])
+    escalera(west, 6.2, 5.9, ('Concrete', '9a9382'))
+    escalera(east, 5.6, 6.2, ('Concrete', 'e2dccb'))
+    # Below the step both faces are flush and every storey line runs across.
+    flush = t.vista((.2, D1), (.2, D0))
+    w = flush.width
+    for a, b, c in ((0, 1.2, pale), (1.2, 6.2, navy), (6.2, w-7, mirror), (w-7, w-1.2, navy), (w-1.2, w, pale)):
+        flush.quad(c, a, b, 6, step)
+    for y in floors[:10]:
+        flush.quad(rung, 1.2, w-1.2, y-.02, y+.12, .05, t.mid)
+        flush.quad(rung, 1.2, w-1.2, y+.3, y+.42, .05, t.near)
+    for a, b, c in ((0, 1.2, pale), (1.2, 5.6, navy), (5.6, 22.2, mirror), (22.2, 27.2, navy), (27.2, 28.4, pale)):
+        east.quad(c, a, b, 19, step)
+    lineas(east, 0, east.width, 19, step+.5)
+    t.plano(slate, [(.2, D0), (U0, D0), (U0, D1), (.2, D1)], step, True, t.mid)
+    t.vista((U0, D1), (.2, D1)).quad(slate, 0, U0-.2, 6, step)
+
+    # Avenue front: a slot between two piers, 1.85 m deep, that closes where the leaning face reaches its back.
     south = t.vista(shaft[0], shaft[1])
-    lineas(south, 6.3, 18, 6, cut)
-    rendijas(south, 18, 21.4, 47.6, cut)
-    lineas(south, 18, south.width, 6, 47)
-    # Bay on the west part of the avenue front; its lower fifteen storeys are deeper and reach the corner.
-    for (u0, u1, d0), (y0, y1) in (((.3, 6.6, 9.1), (5.8, 45.5)), ((1.7, 6.6, 9.6), (45.5, cut))):
-        ring = [(u0, d0), (u1, d0), (u1, D0), (u0, D0)]
-        t.bloque(pale, ring, y0, y1, ROOF, None, y0 < 6, (2,))
-        f = t.vista(ring[0], ring[1])
-        lineas(f, 0, f.width, y0, y1)
-    east = t.vista(shaft[1], shaft[2])
-    east.quad(('Glass', '35526e'), 1.2, 5.4, 19, cut, .03)
-    lineas(east, 0, 20, 19, cut)
-    east.quad(('Concrete', 'd8dcdb'), 20, 22.4, 46, cut, .06)
-    for y in floors:
-        if y > 46:
-            for j in range(3):
-                east.quad(dark, 20.15, 22.25, y+.4+j*.9, y+.8+j*.9, .11, t.near)
-    lineas(east, 22.4, east.width, 19, cut)
-    lineas(east, 20, 22.4, 19, 46)
+    w, a, b, end = south.width, 4.1, 15.9, cut+slot/inset*(top-cut)
+    south.quad(slate, 0, w, 6, step)
+    south.quad(pale, 0, a, step, cut)
+    south.quad(slate, b, w, step, cut)
+    south.quad(slate, a, b, step, end, -slot)
+    for u, sg in ((a, 1), (b, -1)):
+        hoja(south, navy, [(u, step, 0), (u, cut, 0), (u, end, -slot), (u, step, -slot)], (sg, 0, 0))
+        for y in floors[10:31]:
+            hoja(south, rung, [(u+sg*.04, y, -slot*.5), (u+sg*.04, y+.12, -slot*.5), (u+sg*.04, y+.12, -slot), (u+sg*.04, y, -slot)], (sg, 0, 0), t.mid)
+    k = inset/(top-cut)*(end-cut)
+    for c, pts in ((pale, [(0, cut), (k, end), (a, end), (a, cut)]), (slate, [(b, cut), (b, end), (w-k, end), (w, cut)]),
+                   (slate, [(k, end), (inset, top), (w-inset, top), (w-k, end)])):
+        hoja(south, c, [(u, y, -lean(y)) for u, y in pts], out)
+    hoja(south, slate, [(a, step, 0), (b, step, 0), (b, step, -slot), (a, step, -slot)], (0, 1, 0), t.mid)
+    lineas(south, 0, w, 6, step)
+    lineas(south, 0, a, step, cut)
+    lineas(south, b, w, step, cut)
+    lineas(south, a, b, step, end, .06-slot)
+    for y in floors[31:]:
+        for z, h, part in ((y, .1, t.mid), (y+.3, .08, t.near)):
+            for p, q in (((lean(z), a), (b, w-lean(z))) if z < end-.1 else ((lean(z), w-lean(z)),)):
+                hoja(south, STEEL, [(p, z, .06-lean(z)), (p, z+h, .06-lean(z+h)), (q, z+h, .06-lean(z+h)), (q, z, .06-lean(z))], out, part)
+    # The west pier of the lower volume stands 1 m forward.
+    ring = [(.2, D0-1), (a+U0, D0-1), (a+U0, D0), (.2, D0)]
+    t.bloque(pale, ring, 5.8, step, ROOF, None, True, (2,))
+    f = t.vista(ring[0], ring[1])
+    lineas(f, 0, f.width, 5.8, step)
+    # North face: no photo shows it, so it stays plain.
+    north = t.vista(shaft[2], shaft[3])
+    north.quad(slate, 0, north.width, 6, cut)
+    hoja(north, slate, [(0, cut, 0), (inset, top, -inset), (north.width-inset, top, -inset), (north.width, cut, 0)], out)
+    # Butterfly roof: level along the north and south edges, folded down to a line between the two apexes.
+    for f in (south, north):
+        d = (D1-D0)/2
+        hoja(f, ROOF, [(inset, top, -inset), (f.width-inset, top, -inset), (f.width-deep, valley, -d), (deep, valley, -d)], (0, 1, 0))
 
     # Lower volume, 2.6 m wider to the east, with a blank concrete side.
     wing, concrete = [(U1, D0), (25.3, D0), (25.3, D1), (U1, D1)], ('Concrete', '6c6e70')
@@ -569,6 +619,9 @@ def tempo():
     t.bloque(white, [(W-.5, .1), (W, .6), (W, 14), (W-.5, 14)], t.b, 8.6)
     t.vista((24.1, 14), (24.1, H)).quad(white, 0, H-14, t.b, 8.3)
     t.vista((24.1, H), (.9, H)).quad(white, 0, 23.2, t.b, 8.3)
+    t.vista((23.9, H-.2), (23.9, 14)).quad(white, 0, H-14.2, 7.5, 8.3, 0, t.mid)
+    t.vista((1.3, H-.2), (23.9, H-.2)).quad(white, 0, 22.6, 7.5, 8.3, 0, t.mid)
+    t.plano(white, [(23.9, 14), (24.1, 14), (24.1, H), (1.3, H), (1.3, H-.2), (23.9, H-.2)], 8.3, True, t.mid)
 
 
 def isora():
@@ -682,19 +735,22 @@ def gris():
 def bloque_crema():
     """Cream apartment block set back behind its one-storey restaurant terrace: ten residential storeys."""
     t = Torre('w382493723', 'Tesoros de Panamá', 2, 1)
-    cream, pale, pink, rim = ('Concrete', 'e6d59a'), ('Concrete', 'efe6cd'), ('Concrete', 'd08a84'), ('Concrete', 'ab7c6b')
+    cream, pale, pink, rim = ('Concrete', 'e3d5a8'), ('Concrete', 'efe6cd'), ('Concrete', 'd08a84'), ('Concrete', 'b9988a')
     W, bayr, P = 14.5, .8, 2.9
     floors = [3.5+P*k for k in range(11)]
     top = floors[-1]+.35
-    ring = [(bayr, 9.4), (W, 9.4), (W, 20.9), (-12.6, 20.9), (-12.6, 11.6), (-8.2, 11.6), (-8.2, 9.15), (-6.4, 9.15), (-6.4, 6.2), (bayr, 6.2)]
-    t.cuerpo(cream, ring, t.b, top, (0, 1, 7, 8, 9))
+    # The rear wing stands on the mapped step at -8.2; its mapped edge lies 4.5 m farther out, where no photo shows a wall.
+    # Its north corner shows 3.5 m before the mapped one; what stands behind it is hidden.
+    wing, rear = -8.2, 17.4
+    ring = [(bayr, 9.4), (W, 9.4), (W, 20.9), (-3.9, 20.9), (-3.9, rear), (wing, rear), (wing, 9.15), (-6.4, 9.15), (-6.4, 6.2), (bayr, 6.2)]
+    t.cuerpo(cream, ring, t.b, top, (0, 1, 5, 7, 8, 9))
     t.plano(ROOF, ring, top-.05)
-    # Thin slabs run round the block at every storey: deep over the front, shallow at the bay and on the sides.
-    lip = [(bayr+.25, 8.5), (6.3, 8.1), (6.6, 8.1), (W+1.2, 8.1), (W+1.2, 20.9), (-12.9, 20.9), (-12.9, 11.3), (-8.5, 11.3), (-8.5, 8.9), (-6.65, 8.9), (-6.65, 5.95), (bayr+.25, 5.95)]
-    core = [(bayr, 9.4), (W, 9.4), (W, 20.9), (-12.6, 20.9), (-12.6, 11.6), (-8.2, 11.6), (-8.2, 9.15), (-6.4, 9.15), (-6.4, 6.2), (bayr, 6.2)]
-    plate = Polygon(lip).difference(Polygon(core))
+    t.solado(PAVE, [(-12.65, 11.6), (wing, 11.6), (wing, rear), (-3.9, rear), (-3.9, 21), (-12.7, 21)])
+    # Thin slabs run round the block at every storey: deep over the front, shallow at the bay.
+    lip = [(bayr+.25, 8.5), (6.3, 8.1), (6.6, 8.1), (W+1.2, 8.1), (W+1.2, 20.9), (-3.9, 20.9), (-3.9, rear), (wing, rear), (wing, 8.9), (-6.65, 8.9), (-6.65, 5.95), (bayr+.25, 5.95)]
+    plate = Polygon(lip).difference(Polygon(ring))
     for y in floors[1:-1]:
-        t.cuerpo(rim, lip, y-.16, y, (4,))
+        t.cuerpo(rim, lip, y-.16, y, (4, 5, 6, 7))
         for poly in polygons(plate):
             t.plano(pale, list(poly.exterior.coords)[:-1], y-.16, False, t.far, poly.interiors[0].coords if poly.interiors else None)
             t.plano(pale, list(poly.exterior.coords)[:-1], y, True, t.near, poly.interiors[0].coords if poly.interiors else None)
@@ -735,8 +791,34 @@ def bloque_crema():
     L = g.width
     cheek = t.vista((bayr, 6.2), (bayr, 9.4))
     cheek.quad(pale, 0, cheek.width, 3.4, top)
+    # Calle 54 side: two windows per storey on the bay, one wide recessed opening over a pink ledge on the wing.
     flank = t.vista((-6.4, 9.15), (-6.4, 6.2))
-    flank.quad(pale, 0, flank.width, t.b, top)
+    small = [(.15, 1, y+1.35, z-.35) for y, z in zip(floors[:-1], floors[1:-1])]
+    big = [(1.6, 2.9, y+1.45, z-.25) for y, z in zip(floors[:-1], floors[1:-1])]
+    flank.wall(cream, 0, flank.width, t.b, top, [*small, *big, (.15, 2.9, floors[9]+1.1, floors[10]-.2)], reveal=.15)
+    for k, (a, b, lo, hi) in enumerate(small):
+        flank.quad(NIGHT, a, b, lo, hi, -.15)
+        flank.quad(STEEL, (a+b)/2-.03, (a+b)/2+.03, lo, hi, -.11, t.near)
+    for k, (a, b, lo, hi) in enumerate(big):
+        flank.quad(('Concrete', '8f8474') if k in (4, 6, 7) else ('Glass', '4d5258'), a, b, lo, hi, -.15)
+        if k not in (4, 6, 7):
+            for u in (a, (a+b)/2-.04, b-.07):
+                flank.quad(('Metal', 'eeeeea'), u, u+.07, lo, hi, -.11, t.near)
+    flank.quad(('Glass', '93a09e'), .15, 2.9, floors[9]+1.1, floors[10]-.2, -.15)
+    for i in range(5):
+        flank.quad(('Metal', 'd5dad7'), .15+.67*i, .21+.67*i, floors[9]+1.1, floors[10]-.2, -.11, t.near)
+    side = t.vista((wing, rear), (wing, 9.15))
+    o1, o2, clay = 2.3, 6.8, ('Concrete', 'bd8379')
+    side.wall(cream, 0, side.width, t.b, top, [(o1, o2, y+.3, z-.22) for y, z in zip(floors, floors[1:])], reveal=.8)
+    ledge = [(wing-1.1, 10.9), (wing, 10.2), (wing, 15.6), (wing-1.1, 15.4)]
+    for k, (y, z) in enumerate(zip(floors, floors[1:])):
+        side.quad(('Glass', ('3d4344', '8d9a98', '35393a', '7f8b89', '33383a', '8d9a98', '97a3a0', '33383a', '4a5051', '505758')[k]), o1, o2, y+.3, z-.22, -.8)
+        for i in range(7):
+            u = o1+(o2-o1-.06)*i/6
+            side.quad(('Metal', 'b9beb9'), u, u+.06, y+.3, z-.22, -.76, t.near)
+        t.cuerpo(clay, ledge, y-.25, y+.3, (1,))
+        t.plano(clay, ledge, y+.3, True, t.mid)
+        t.plano(pale, ledge, y-.25, False)
     g.quad(('Concrete', '2c2b28'), .3, L-.3, t.b, 3, -5)            # open parking under the bay
     g.recess(SOFFIT, .3, L-.3, t.b, 3, -5, 0)
     t.solado(PAVE, [(-6.4, 6.2), (bayr, 6.2), (bayr, 11.2), (-6.4, 11.2)], .02)
@@ -747,7 +829,9 @@ def bloque_crema():
         abierto, tone = k in (4, 6, 7), ('Glass', ('5d6668', '4b5456', '565c5b', 'b9c0bd', '', '6a7a80', '', '', '5a4a44', '8f9c9c')[k] or '3b3f3c')
         g.quad(tone, 0, L, y, z, -1.3 if abierto else -.05)
         if abierto:
-            g.recess(cream, 0, L, y, z, -1.3, 0)
+            g.recess(cream, .2, L-.2, y, z, -1.3, 0)
+            for u in (0, L-.2):
+                g.quad(cream, u, u+.2, y, z)
             g.quad(cream, 0, L*.68, y, z, -1.24, t.mid)
             t.plano(pale, [(-6.4, 6.3), (bayr, 6.3), (bayr, 7.5), (-6.4, 7.5)], y+.03, True, t.near)
         else:
@@ -770,39 +854,45 @@ def bloque_crema():
             franja(e, a, a+.9, y+.7, z-.5, NIGHT, 1)
         if k % 3 == 1:
             e.cooler(5.4, y+.3)
-    # One-storey restaurant under the terrace, with its parapet and blank black awnings.
-    shop, rust = [(0, .1), (W, .1), (W, 9.4), (0, 9.4)], ('Concrete', 'b58355')
+    # One-storey restaurant under the terrace: its front stands 4.7 m behind the mapped edge, over a paved forecourt.
+    F, rust, tile = 4.7, ('Concrete', 'b58355'), ('Concrete', '9c6453')
+    shop = [(0, F), (W, F), (W, 9.4), (0, 9.4)]
     s = t.vista(shop[0], shop[1])
-    holes = [(1.2, 2.5, .7, 2.2), (3.1, 4.9, .7, 2.2), (8, 9.4, .7, 2.2), (10.2, 11.8, .7, 2.2)]
-    ventanas(s, rust, holes, t.b, 3.1, r=.2, glass=NIGHT, frame=BLACK, cols=1)
-    t.cuerpo(rust, shop, t.b, 3.1, (0, 2))
+    holes = [(1.3, 3.2, .9, 2.25), (3.5, 5.3, .9, 2.25), (7, 8.4, .06, 2.35), (9.5, 11, .9, 2.25), (11.5, 13.1, .9, 2.25)]
+    ventanas(s, rust, holes, t.b, 2.65, r=.2, glass=NIGHT, frame=BLACK, cols=1)
+    t.cuerpo(rust, shop, t.b, 2.65, (0, 2))
     t.plano(PAVE, shop, 3.3)
-    lip = [(-.1, 0), (W+.1, 0), (W+.1, 9.4), (-.1, 9.4)]
-    t.cuerpo(pale, lip, 3.1, 4.5, (2,))
-    t.plano(pale, [(-.1, 0), (W+.1, 0), (W+.1, .25), (-.1, .25)], 4.5)
-    t.plano(SOFFIT, lip, 3.1, False, t.mid)
-    t.vista((W, .25), (0, .25)).quad(pale, 0, W, 3.3, 4.5, 0, t.near)
-    toldo(s, BLACK, .4, 6.9, 2.5, 3.5, .95)
-    toldo(s, BLACK, 12.3, 13.8, 2.5, 3.5, .95)
-    # Barrel canopy over the entrance, on two posts.
-    c, r, n = 9.6, 2.7, 8
-    arc = [(c-r*cos(pi*k/n), 2.6+2*sin(pi*k/n)) for k in range(n+1)]
+    lip = [(-.1, F-.1), (W+.1, F-.1), (W+.1, 9.4), (-.1, 9.4)]
+    t.cuerpo(pale, lip, 2.65, 4.15, (2,))
+    t.plano(pale, [(-.1, F-.1), (W+.1, F-.1), (W+.1, F+.15), (-.1, F+.15)], 4.15)
+    t.plano(SOFFIT, lip, 2.65, False, t.mid)
+    t.vista((W, F+.15), (0, F+.15)).quad(pale, 0, W, 3.3, 4.15, 0, t.near)
+    for a, b in ((0, 6), (9.4, W)):
+        t.solado(PAVE, [(a, .05), (b, .05), (b, 3.5), (a, 3.5)])
+    t.solado(tile, [(6, .05), (9.4, .05), (9.4, 3.5), (W, 3.5), (W, F), (0, F), (0, 3.5), (6, 3.5)])
+    toldo(s, BLACK, .2, 6.2, 2.5, 3.35, .9)
+    toldo(s, BLACK, 9.2, 13.9, 2.5, 3.35, .9)
+    # Long round-topped canopy from the door to the sidewalk, on two posts.
+    c, r, n, front, under = 7.7, 1.45, 10, -2.2, ('Metal', '151617')
+    arc = [(c-r, 2.1), *[(c-r*cos(pi*k/n), 2.35+1.25*sin(pi*k/n)) for k in range(n+1)], (c+r, 2.1)]
     for (a, p), (b, q) in zip(arc, arc[1:]):
-        t.cara(BLACK, [(a, -2.3, p), (a, 0, p), (b, 0, q), (b, -2.3, q)])
-        t.cara(('Metal', '151617'), [(a, -2.3, p-.04), (b, -2.3, q-.04), (b, 0, q-.04), (a, 0, p-.04)])
-    t.vista((c-r, -2.3), (c+r, -2.3)).shape(BLACK, [(u-c+r, y) for u, y in arc])
-    t.vista((c+r, -2.28), (c-r, -2.28)).shape(('Metal', '151617'), [(c+r-u, y) for u, y in arc[::-1]], 0, t.mid)
+        t.cara(BLACK, [(a, front, p), (a, F-.1, p), (b, F-.1, q), (b, front, q)])
+        m = lambda u, y: (c+(u-c)*.97, y-.04)
+        (a, p), (b, q) = m(a, p), m(b, q)
+        t.cara(under, [(a, front, p), (b, front, q), (b, F-.1, q), (a, F-.1, p)])
+    t.vista((c-r, front), (c+r, front)).shape(BLACK, [(u-c+r, y) for u, y in arc])
+    t.vista((c+r, front+.03), (c-r, front+.03)).shape(under, [(c+r-u, y) for u, y in arc[::-1]], 0, t.mid)
     for u in (c-r+.1, c+r-.1):
-        t.poste(BLACK, u, -2.2, t.b, 2.6, .05, 6, t.mid)
+        t.poste(BLACK, u, front+.1, t.b, 2.3, .05, 6, t.mid)
     # Corrugated lean-to on posts over the left part of the terrace.
-    sheet = [(0, .6, 5.7), (0, 8, 6.2), (6.8, 8, 6.2), (6.8, .6, 5.7)]
+    sheet = [(.9, 5, 5.2), (.9, 9, 5.7), (6.2, 9, 5.7), (6.2, 5, 5.2)]
     t.cara(('Metal', '9ba19f'), sheet)
     t.cara(('Metal', '6f7573'), [(u, d, y-.06) for u, d, y in sheet[::-1]])
     for i in range(24):
-        u = .1+6.6*i/23
-        t.cara(('Metal', 'b9bfbd'), [(u, .6, 5.73), (u, 8, 6.23), (u+.1, 8, 6.23), (u+.1, .6, 5.73)], t.near)
-    for u in (.2, 3.4, 6.6):
-        t.poste(STEEL, u, .8, 3.3, 5.68, .05, 6, t.mid)
+        u = .95+5.1*i/23
+        t.cara(('Metal', 'b9bfbd'), [(u, 5, 5.23), (u, 9, 5.73), (u+.1, 9, 5.73), (u+.1, 5, 5.23)], t.near)
+    for u in (1, 3.5, 6.1):
+        t.poste(STEEL, u, 5.1, 3.3, 5.18, .05, 6, t.mid)
 
 
 def toldo(f, color, u0, u1, y0, y1, out, n=5):
@@ -873,6 +963,9 @@ def joyeria():
     t.talud(white, crown, lip, 8.55, 8.75, t.mid)
     t.plano(white, lip, 9.1, True, None, crece(crown, -.2))
     t.plano(ROOF, crown, 8.4)
+    for ring, lo, hi in ((crece(crown, -.2), 8.4, 9.1), (crece([(-12.3, 2.8), (-.9, 2.8), (-.9, 15.4), (-2.3, 15.4)], -.2), 5, 5.5)):
+        for a, b in zip(ring, ring[1:]+ring[:1]):
+            t.vista(b, a).quad(white, 0, dist(a, b), lo, hi, 0, t.near)
     h = t.vista(crown[0], crown[1])
     h.caja(('Concrete', 'dad7cd'), 0, W+.6, 7.5, 7.62, 0, .1)
     # Striped columns on square white feet.
@@ -925,11 +1018,12 @@ def columna(t, u, d, y0, y1, r=.3, pitch=.56, n=10):
 
 
 def cable():
-    """Cream four-storey box with blind framed panels, a red strip and a red coping."""
+    """Cream four-storey box with blind framed panels, red strips and coping, behind its boundary wall."""
     t = Torre('w382493708', 'Cable & Wireless', 1, 2)
-    cream, frame, red = ('Concrete', 'f0e6cc'), ('Concrete', 'dccfae'), ('Concrete', 'd2532f')
-    top = 15
-    f = t.vista((0, 0), (t.w, 0))
+    cream, frame, red = ('Concrete', 'ffedd8'), ('Concrete', 'efdfc8'), ('Concrete', 'd2532f')
+    top, low, F, W, step, back = 15, 12, 2.3, t.w, 9.45, 19.53
+    f = t.vista((0, F), (W, F))
+    t.solado(PAVE, [(0, .05), (W, .05), (W, F), (0, F)])
     rows = ((3.3, 4.7), (7.8, 9.2), (11.5, 13))
     holes = []
     for r, (y0, y1) in enumerate(rows):
@@ -937,14 +1031,21 @@ def cable():
         if r:
             holes.append((19.3, 24.4, y0-.15, y1-.15))
     f.wall(cream, 0, t.w, t.b, top, holes, reveal=.3)
-    for a, b, y0, y1 in holes:
-        f.quad(('Concrete', 'e4d8b6'), a, b, y0, y1, -.3)
+    e = t.vista((W, F), (W, step))
+    panels = [(2.8, 6.1, 7.65, 9.05), (2.8, 6.1, 11.35, 12.85)]
+    e.wall(cream, 0, e.width, t.b, top, panels, reveal=.3)
+    for f, a, b, y0, y1 in [*((f, *h) for h in holes), *((e, *h) for h in panels)]:
+        f.quad(('Concrete', 'f0e5cb'), a, b, y0, y1, -.3)
         if b-a > 2:
             for lo, hi in ((y0-.16, y0), (y1, y1+.16)):
                 f.caja(frame, a-.15, b+.15, lo, hi, 0, .25)
             for u in (a-.15, b):
                 f.caja(frame, u, u+.15, y0, y1, 0, .16)
-            f.caja(cream, (a+b)/2-.06, (a+b)/2+.06, y0, y1, -.3, -.2, t.near)
+            if f is not e:
+                f.caja(cream, (a+b)/2-.06, (a+b)/2+.06, y0, y1, -.3, -.2, t.near)
+    f = t.vista((0, F), (W, F))
+    franja(e, 2.9, 3.75, 11.45, 12.75, NIGHT, 1, -.24)
+    franja(e, 4.05, 6, 11.45, 12.75, NIGHT, 2, -.24)
     franja(f, 9.6, 11.6, 11.6, 12.9, NIGHT, 2, -.24)
     franja(f, 9.6, 13.4, 8.6, 9.1, NIGHT, 3, -.24)
     for a in (19.5, 22):
@@ -956,33 +1057,72 @@ def cable():
     for y in (4.2, 8.6, 12.4):
         for i in range(3):
             f.quad(('Concrete', '7f7a6c'), 17.75, 18.15, y+i*.14, y+i*.14+.06, .03, t.near)
-    side = ('Concrete', 'b9b5a9')
-    for k, g in t.caras(t.ring, (0,)):
-        g.quad(side if k == len(t.ring)-1 else cream, 0, g.width, t.b, top)
-    for d in (.9, 1.5, 2.1, 3.9, 6.9):                          # white conduits on the west side
+    # Front block with the step at the east end, rear block, and the lower east wing with its orange fin.
+    side, inner = ('Concrete', 'd3cdbf'), 16.9
+    main = [(0, F), (W, F), (W, step), (inner, step), (inner, back), (0, back)]
+    t.cuerpo(cream, main, t.b, top, (0, 1, 5))
+    t.cuerpo(side, [main[5], main[0]], t.b, top, (1,))
+    t.plano(ROOF, main, top)
+    t.pretil(red, main, top, .3, .3)
+    wing = [(inner, step), (27.8, step), (27.8, back), (inner, back)]
+    g = t.vista(wing[1], wing[2])
+    ventanas(g, cream, [(.7, 2.2, 7.6, 9), (6.2, 7.7, 7.6, 9)], t.b, low, r=.2)
+    t.cuerpo(cream, wing, t.b, low, (0, 1, 3))
+    t.plano(ROOF, wing, low)
+    g.caja(red, 0, g.width, low, low+.12, -.3, .05)
+    g.box(red, 3.7, 4.5, t.b, 13, 0, .35)
+    for y in (6.4, 10):
+        g.quad(frame, .5, 2.4, y, y+.1, .03, t.near)
+    for d in (3.2, 3.7, 4.2, 4.7, 6.6):                         # white conduits on the west side
         t.poste(WHITE, -.25, d, t.b, top+.3, .14, 6, t.mid)
-    t.plano(ROOF, t.ring, top)
-    t.pretil(red, t.ring, top, .3, .3)
+    # Rooftop billboard seen from both ends: blank panel, dark ribbed back, lattice and catwalk.
+    grey, a, b, y0, y1 = ('Metal', '5d6265'), (0, 10.6), (5.5, .2), 16.5, 21.1
+    L = dist(a, b)
+    v = (b[0]-a[0])/L, (b[1]-a[1])/L
+    at = lambda m, out: (a[0]+v[0]*m+v[1]*out, a[1]+v[1]*m-v[0]*out)
+    t.bloque(grey, [at(0, 0), at(L, 0), at(L, -.3), at(0, -.3)], y0, y1, foot=True)
+    sign = t.vista(a, b)
+    sign.quad(('Concrete', 'e4e6e1'), .12, L-.12, y0+.12, y1-.12, .05)
+    for i in range(6):
+        m = .5+(L-1)*i/5
+        t.viga(grey, (*at(m, -.45), y0-.5), (*at(m, -.45), y1+.5), .07, 4, t.mid)
+        if at(m, 0)[1] > F+.4:
+            t.viga(grey, (*at(m, -.45), top), (*at(m, -.45), y0-.5), .08, 4, t.mid)
+            t.viga(grey, (*at(m, -2.2), top), (*at(m, -.45), y0+2.6), .06, 4, t.mid)
+    for out, y in ((-.45, y0-.5), (.75, y0-.5), (-.45, y0+1.5), (-.45, y0+3.2)):
+        t.viga(grey, (*at(0, out), y), (*at(L+(.6 if out > 0 else 0), out), y), .06, 4, t.mid)
+    for i in range(15):
+        m = L*i/14
+        t.viga(grey, (*at(m, -.45), y0-.5), (*at(m, .75), y0-.5), .03)
+        if i < 14:
+            t.viga(grey, (*at(m, -.45), y0-.5 if i % 2 else y0), (*at(m+L/14, -.45), y0 if i % 2 else y0-.5), .03)
+    t.viga(grey, (*at(L*.72, -.45), top), (*at(L, -.45), y0-.5), .08, 4, t.mid)
 
 
 def bloque_beige():
-    """Tall blank beige box with three small windows near the top right, and its lower annex."""
+    """Tall blank pale volume behind Cable & Wireless, with a railed flat roof and a hipped roof hut."""
     t = Torre('w382566605', 'Edificio beige', 1, 2)
-    beige, top = ('Concrete', 'd6ccb6'), 22.3
-    main = [(0, .1), (17.5, .1), (17.5, 23.6), (0, 23.6)]
-    f = t.vista(main[0], main[1])
-    holes = [(u, u+.9, 19.2, 20.1) for u in (11.6, 13.4, 15.2)]
-    ventanas(f, beige, holes, t.b, top, r=.2, cols=1)
-    t.cuerpo(beige, main, t.b, top, (0,))
-    t.plano(ROOF, main, top-.6)
-    t.cuerpo(beige, main[:0] or [(17.3, .3), (.2, .3), (.2, 23.4), (17.3, 23.4)], top-.6, top, (), t.near)
-    t.plano(beige, main, top, True, t.mid, crece(main, -.2))
-    annex = [(17.5, 1.5), (23.5, 1.5), (23.5, 23.6), (17.5, 23.6)]
-    t.bloque(('Concrete', 'c4bba7'), annex, t.b, 13.5, ROOF)
-    t.pretil(('Concrete', 'c4bba7'), annex, 13.5, .6)
-    g = t.vista(annex[0], annex[1])
-    for u, y in ((1, 9.5), (2.4, 9.5), (1, 11.3), (3.8, 11.3)):
-        g.cooler(u, y)
+    pale, shadow, top, W = ('Concrete', 'efe7d5'), ('Concrete', 'd3cdbf'), 20, t.w-.1
+    main = [(0, .1), (W, .1), (W, 10.5), (13, 10.5), (13, 15.5), (0, 15.5)]
+    t.cuerpo(pale, main, t.b, top, (5,))
+    west = t.vista(main[5], main[0])
+    west.quad(shadow, 0, west.width, t.b, top)
+    for i in range(1, 9):                                       # sheet joints of the west side
+        west.quad(('Concrete', 'aca698'), 1.7*i, 1.7*i+.06, 6, top, .03, t.near)
+    t.plano(ROOF, main, top)
+    for k, f in t.caras(main, (2, 3, 4)):
+        f.railing(('Metal', 'd9dad6'), .1, f.width-.1, top, .95, -.1, 1.9)
+    # Lower part at the back, not in any photo.
+    t.bloque(pale, [(0, 15.5), (13, 15.5), (13, 10.5), (W, 10.5), (W, 23.7), (0, 23.7)], t.b, 13.5, ROOF, None, False, (0, 1, 2))
+    hut, eave = [(15.5, 8.5), (20.5, 8.5), (20.5, 13.5), (15.5, 13.5)], [(14.8, 7.8), (21.2, 7.8), (21.2, 14.2), (14.8, 14.2)]
+    t.cuerpo(pale, hut, 13.5, 22.2)
+    tile = ('Metal', '6f6c68')
+    for a, b in zip(eave, eave[1:]+eave[:1]):
+        t.cara(tile, [(*b, 22.2), (*a, 22.2), (18, 11, 23.3)])
+    t.plano(SOFFIT, eave, 22.18, False, t.mid)
+    box = [(3.8, .5), (5.4, .5), (5.4, 2.1), (3.8, 2.1)]
+    t.bloque(pale, box, top, top+1.1, None, t.mid)
+    t.bloque(tile, crece(box, .25), top+1.1, top+1.3, None, t.mid, True)
 
 
 def floristeria():
@@ -1016,7 +1156,10 @@ def floristeria():
         t.cara(dark, [(a, -over, ya), (a, D+over, ya), (b, D+over, yb), (b, -over, yb)])
         t.cara(('Metal', '38322f'), [(a, -over, ya-.08), (b, -over, yb-.08), (b, D+over, yb-.08), (a, D+over, ya-.08)])
         t.cara(dark, [(a, -over, ya-.08), (a, -over, ya), (b, -over, yb), (b, -over, yb-.08)], t.mid)
-    t.vista((-over, D+over), (-over, -over)).quad(dark, 0, D+2*over, top-.63, top-.55)
+    for a, b in (((-over, D+over), (-over, -over)), ((W+over, -over), (W+over, D+over))):
+        t.vista(a, b).quad(dark, 0, D+2*over, top-.63, top-.55)
+    t.cara(dark, [(W+over, D+over, top-.63), (W+over, D+over, top-.55), (ridge, D+over, top+.35), (ridge, D+over, top+.27)], t.mid)
+    t.cara(dark, [(ridge, D+over, top+.27), (ridge, D+over, top+.35), (-over, D+over, top-.55), (-over, D+over, top-.63)], t.mid)
     gable.quad(NIGHT, 1.2, W-.15, .2, 2, .05)
     for i in range(12):
         gable.caja(BLACK, 1.25+i*.24, 1.28+i*.24, .2, 2, .06, .1, t.near)

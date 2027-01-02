@@ -1,0 +1,85 @@
+{
+  "key": "samuel-lewis-norte",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Twelve buildings north of Avenida Samuel Lewis in Obarrio, from the Banco Aliado tower to Plaza 54 and Joyería Mercurio. Heights and setbacks are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the twelve buildings with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the north side. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/samuelnorte": {
+      "before": null,
+      "after": "08709c8f8971bce6dc63cfd2084de66512c8a997334eb15e17bffc8ce752fda6"
+    },
+    "district/w382489830": {
+      "before": "c26032105148b48b945ba90a581f5edee4193da2e6f9fda68f53a9dba0340166",
+      "after": null
+    },
+    "district/w382489834": {
+      "before": "e1f8d1ff4509ebc8cab97a613618c5626a23380ee12c0cacd78fe99d441225d4",
+      "after": null
+    },
+    "district/w382493708": {
+      "before": "521cdda68c9b1b699d2d3d6e58c3ad26fd8835972a48148576d0be6c6624f3cb",
+      "after": null
+    },
+    "district/w382566605": {
+      "before": "a7429932d7613d0d775612eb8dc693ec7d2a0c87bda77016b1a98ed3d3a926e5",
+      "after": null
+    },
+    "district/w382566604": {
+      "before": "74bf98ab2e6efeee0fbc4e845dc55126c38e9a2203911e5906a6e6c34e44a6b4",
+      "after": null
+    },
+    "district/w382493710": {
+      "before": "08ee8147c89b929fe360a1c93bd2738bc644e9e8ccebe9fc048f013bbbcbdc49",
+      "after": null
+    },
+    "district/w893074964": {
+      "before": "e442518edcffa32d84737c658085877e1c99bd57c54a5b0079521b175f23b91a",
+      "after": null
+    },
+    "district/w382493721": {
+      "before": "3bb3afc3cef293dbae96bc4ecba228702f60fdd9b559f7364d4686216c717663",
+      "after": null
+    },
+    "district/w382493723": {
+      "before": "999e490f06009b38244246f27e3de9593dfb8dbdd7503174ece960134c9b5a16",
+      "after": null
+    },
+    "district/w382493726": {
+      "before": "4ac99ddb91753ecd328c481e5877e2677a35f7af12c4d16162f4c2493858a007",
+      "after": null
+    },
+    "district/w382499499": {
+      "before": "db66a91b65bd84d6178849f2d0e023b9378c0e5e88e113f1dd545c826defc3a4",
+      "after": null
+    },
+    "district/w382499498": {
+      "before": "880e98daf20cd4c489a4eb1af6bb5bc94beb0db821f978eb22806a8db9816431",
+      "after": null
+    }
+  }
+}

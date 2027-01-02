@@ -110,7 +110,9 @@ Walk Avenida Samuel Lewis from [the corner of Avenida 3 A Sur](https://rolilink.
 
 Stand before the [Santuario Nacional](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacional) and look up at [its portal and shell balcony](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacional-detail). Then see [the nave and apse](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacionalnave) and [the convent wing](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacionalconvento).
 
-Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md) · [Avenida Samuel Lewis](../../../models/skyline/samuellewis.md) · [Santuario Nacional](../../../models/skyline/santuarionacional.md)
+North of the avenue, look up at [the Banco Aliado tower](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorte), then see [Plaza 54](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorte-detail), [Plaza Obarrio](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorteobarrio), [Tesoros de Panamá](https://rolilink.github.io/open-pty/map/#street-centro-samuelnortetesoros) and [Plaza Isora](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorteisora).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md) · [Avenida Samuel Lewis](../../../models/skyline/samuellewis.md) · [Santuario Nacional](../../../models/skyline/santuarionacional.md) · [north side of Samuel Lewis](../../../models/skyline/samuelnorte.md)
 
 In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
 
