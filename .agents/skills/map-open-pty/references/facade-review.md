@@ -117,10 +117,11 @@ shoots those three rays at Le Méridien.
 
 ## Group review
 
-After each group, the Mac mini coordinator sends one bounded comparison
-to GPT-6.3-Astra at high effort. Use an ephemeral, read-only Codex session
-with no tools or delegation. Other setups can use their strongest independent
-visual reviewer. A cheap preliminary review cannot sign off a group.
+After each group, the coordinator sends one bounded comparison to an
+independent reviewer: the strongest visual model the contributor
+[picked](workers.md#pick-your-models), at high effort, or a person. Use a
+fresh session that only returns feedback. A cheap preliminary review cannot
+sign off a group.
 
 1. Index every site in street order and state the direction. Attach real
    photographs from verified OSM-linked evidence, Mapillary or Wikimedia

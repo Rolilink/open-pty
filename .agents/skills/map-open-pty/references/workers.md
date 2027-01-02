@@ -21,11 +21,22 @@ Only Mapillary needs a client token.
 | Review geometry independently | Strong visual judgment, high effort | Check scale, terrain contact, skyline, street views and engine parity |
 | Run checks and build | Scripts | Focused results during edits, then a full check and build on the final tree |
 
-For example, Sonnet, Sol, Luna or Terra can handle evidence review.
-Prefer Astra or Opus for difficult 3D work, render direction and visual
-review when available. Equivalent tools or a qualified person can fill
-the same roles. Local inference is optional. A single computer can run
-one job at a time.
+#### Pick your models
+
+The contributor chooses the models from the accounts, budget and hardware
+they have. Use their stated choice for every role. If they have not stated
+one, use the models already available in the session and say which ones in
+the PR.
+
+Match strength to the task. Difficult 3D work, render direction and visual
+review need the strongest visual model available, such as Opus or Astra.
+Sonnet, Sol, Luna or Terra can handle evidence review. Equivalent tools, a
+local model or a qualified person can fill any role. One model can both
+build and review if the reviewer starts in a fresh session and built none
+of the group. Record the model that did each job in the
+[contributor register](../../../../credits/README.md).
+
+A single computer can run one job at a time.
 
 Only the coordinator needs continuity. Hand each worker a small task,
 its inputs, allowed files and a stopping point. Keep evidence and visual
