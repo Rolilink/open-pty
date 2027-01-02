@@ -307,7 +307,9 @@ for(const z of zones){
         'Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)','',
         '### Obarrio','',
         'Start across from [the round tower and Edificio Central]('+view('street-centro-obarrioaltas')+'). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower]('+view('street-centro-obarrioaltasbusiness')+'), [Fortune Plaza]('+view('street-centro-obarrioaltasfortune')+') and [both towers together]('+view('street-centro-obarrioaltastorres')+').','',
-        'Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)',''
+        'Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)','',
+        'In Punta Paitilla, walk [the round entrance on Calle Winston Churchill]('+view('street-centro-paitillacalles')+'), then [the palms of the loop]('+view('street-centro-paitillacalles-detail')+'), [the white planter and its sidewalks]('+view('street-centro-paitillacallesjardinera')+') and [the climb of Calle Roberto Lewis]('+view('street-centro-paitillacalleslewis')+'). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.','',
+        'Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',

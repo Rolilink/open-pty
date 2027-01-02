@@ -108,6 +108,10 @@ Start across from [the round tower and Edificio Central](https://rolilink.github
 
 Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
 
+In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
+
+Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

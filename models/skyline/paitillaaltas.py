@@ -594,20 +594,22 @@ o.masa(pod, o.pie-1.5, P0, B, {0, 1, 2, 3}, 1.0, SUELO)
 NO.quad(B, 0, NO.width, o.pie-1.5, P0)
 F, S2 = SE, SO
 W_, PISO = F.width, 3.7
-muro(o, F, B, o.pie-1.5, P0, [(2.4, 7.0, 10.5, 18.2, .25), (9.7, 15.8, 10.5, 12.9, 3), (1.4, 7.5, PISO, 6.4, 4), (16.8, 21.6, PISO, 6.9, 4)])
+# The street scene paitillacalles lays a nearly level floor before this front. Garage mouth and steps start from it.
+BOCA, ATRIO = (3.7, 8.4, 2.0, 5.6), 3.3
+muro(o, F, B, o.pie-1.5, P0, [(2.4, 7.0, 10.5, 18.2, .25), (9.7, 15.8, 10.5, 12.9, 3), (*BOCA, 4), (16.8, 21.6, PISO, 6.9, 4)])
 PALIDO = ('Glass', 'a9b4b6')
 F.quad(PALIDO, 2.4, 7.0, 10.5, 18.2, -.24)
 rayas(o.near, F, BARRA, pasos(2.4, 7.0, .29), 10.5, 18.2, -.2, .035)
 for y in pasos(10.5, 18.2, .29):
     F.quad(BARRA, 2.4, 7.0, y-.018, y+.018, -.18, o.near)
-for a, b, c, g, r in ((9.7, 15.8, 10.5, 12.9, 2.9), (1.4, 7.5, PISO, 6.4, 3.9), (16.8, 21.6, PISO, 6.9, 3.9)):
+for a, b, c, g, r in ((9.7, 15.8, 10.5, 12.9, 2.9), (*BOCA, 3.9), (16.8, 21.6, PISO, 6.9, 3.9)):
     F.quad(NEGRO, a, b, c, g, -r)
 lado(o.core, F, OCRE, 16.84, PISO, 6.9, -3.9, .03, False)
 lado(o.core, F, OCRE, 21.56, PISO, 6.9, -3.9, .03)
 techo(o.core, F, shade_c(OCRE, .7), 16.84, 21.56, -3.9, .03, 6.87)
 F.quad(('Metal', '6a6d6c'), 17.2, 21.2, 6.2, 6.9, -3.8, o.mid)
-c = F.at(2.6, 0, -.6)[:2]
-o.mid.post(B, c, c, o.floor+PISO-1, o.floor+6.4, .32, .32, 10, False)
+c = F.at(6.9, 0, -.6)[:2]
+o.mid.post(B, c, c, o.floor+BOCA[2], o.floor+BOCA[3], .32, .32, 10, False)
 for y in (8.4, 13.6, 17.6):
     for a, b in ((0, 2.4), (7.0, W_)) if 10.5 < y < 18.2 else ((0, W_),):
         F.quad(shade_c(B, .8), a, b, y-.02, y+.02, .02, o.near)
@@ -648,20 +650,20 @@ for y in (6.95, 9.4):
     piel(o.near, shade_c(OCRE, .8), 8.7, 17.1, y, y+.04, .03, 12)
 for a, b in ((9.6, 11.2), (11.4, 13.8), (14.6, 16.4)):
     for u in pasos(a, b, .8)[:-1]:
-        F.box(('Foliage', scene.rng.choice(HOJA), 'leaf'), u, u+.75, PISO-.1, PISO+.45, tambor(u+.4)+.15, tambor(u+.4)+.8, o.near)
-# Forecourt: paved platform, four wide steps, two ringed columns with a metal crown, planter at the corner.
+        F.box(('Foliage', scene.rng.choice(HOJA), 'leaf'), u, u+.75, ATRIO-.1, PISO+.45, tambor(u+.4)+.15, tambor(u+.4)+.8, o.near)
+# Forecourt: paved platform, four low wide steps, two ringed columns with a metal crown, planter at the corner.
 CLARA = ('Concrete', 'cbbd9f')
-F.box(CLARA, 8.0, 16.6, o.pie-1.5, PISO, 0, 5.6)
-n_e = min(9, max(3, round((PISO-suelo(o, F, 12, 7.5))/.17)))
+F.box(CLARA, 8.6, 16.6, o.pie-1.5, ATRIO, 0, 5.6)
+n_e = 4
 for i in range(n_e):
-    F.box(CLARA, 8.0-.3*min(i, 3), 16.6+.3*min(i, 3), o.pie-1.52-.02*i, PISO-.01-.17*(i+1), 5.6, 6.0+.36*i, o.core if i == n_e-1 else o.mid)
+    F.box(CLARA, 8.6-.15*i, 16.6+.15*i, o.pie-1.52-.02*i, ATRIO-.01-.17*(i+1), 5.6, 6.0+.36*i, o.core if i == n_e-1 else o.mid)
 # Driveways that slope from the garage doors to the street.
-for a, b, h in ((3.5, 7.9, 4.0), (16.7, 22.4, 7.5)):
+for a, b, h, alto in ((BOCA[0], BOCA[1]-.3, 4.0, BOCA[2]), (16.7, 22.4, 7.5, PISO)):
     fin = suelo(o, F, (a+b)/2, h)
-    o.core.solid(('Concrete', 'a9a59b'), [F.at(u, o.pie-1.5, d) for u, d in ((a, 0), (b, 0), (b, h), (a, h))], [F.at(u, y, d) for u, y, d in ((a, PISO-.01, 0), (b, PISO-.01, 0), (b, fin+.03, h), (a, fin+.03, h))])
+    o.core.solid(('Concrete', 'a9a59b'), [F.at(u, o.pie-1.5, d) for u, d in ((a, 0), (b, 0), (b, h), (a, h))], [F.at(u, y, d) for u, y, d in ((a, alto-.01, 0), (b, alto-.01, 0), (b, fin+.03, h), (a, fin+.03, h))])
 for u, v in ((9.0, 4.9), (13.6, 4.9)):
     c = F.at(u, 0, v)[:2]
-    o.mid.post(OCRE, c, c, o.floor+PISO, o.floor+8.0, .27, .27, 8, False)
+    o.mid.post(OCRE, c, c, o.floor+ATRIO, o.floor+8.0, .27, .27, 8, False)
     for y in pasos(4.4, 7.4, .6):
         o.near.post(MARCO, c, c, o.floor+y, o.floor+y+.05, .285, .285, 8, False)
     o.near.post(BARRA, c, c, o.floor+8.0, o.floor+8.25, .1, .1, 6)
