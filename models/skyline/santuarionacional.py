@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Santuario Nacional del Corazón de María (Obarrio) with its convent wing and the newer west block.
 
-Measured from solved open photos (15 street panoramas of January 2024 and 5 Commons photos of 2012-16), on rectified
-planes: front width, portal, tiers, gable, openings of wing and west block, roof edges, transept and apse.
-Heights carry about 0.4 m of error (0.6 m on the apse). Estimated: depth of mouldings, statues, hidden sides.
-Local frame: U along the avenue from the west corner of the mapped front, D into the lot, y over FLOOR (17.55 m);
-the threshold of the door is half a metre lower (UMBRAL).
+Measured from solved open photos (17 street panoramas of January 2024 and 14 Commons photos of 2012-16), on rectified
+planes: front width, portal, tiers, ledges, gable, entrance platform, openings of wing and west block, roof edges,
+transept with its bulge (1.0 m, error 0.3 m), canopy and apse. Heights carry about 0.4 m of error (0.6 m on the apse);
+the entrance floor 0.04 m relative to the front. Estimated: depth of carving, statues, size of the planters, hidden sides.
+Local frame: U along the avenue from the west corner of the mapped front, D into the lot, y over FLOOR (17.55 m).
 """
 import sys
 from math import atan2, ceil, cos, hypot, pi, radians, sin, tau
@@ -15,6 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
 import shapely  # noqa: E402
 from shapely import Polygon  # noqa: E402
 from shapely.geometry import box  # noqa: E402
+import street_flora as flora  # noqa: E402
 from street_kit import Scene, blend, newell, polygons  # noqa: E402
 
 scene = Scene(__file__, 1604)
@@ -126,6 +127,29 @@ class Plano:
             put(part, color, p[:3], w), put(part, color, [p[0], p[2], p[3]], w)
 
 
+class Curvo(Plano):
+    """Wall bowed outward b metres at s = c, as a parabola that ends at c-h and c+h."""
+    def __init__(self, u, d, s, n, c, b, h):
+        super().__init__(u, d, s, n)
+        self.c, self.b, self.h = c, b, h
+        self.cortes = [c+h*(i/3-1) for i in range(7)]
+
+    def at(self, s, y, e=0):
+        return super().at(s, y, e+self.b*max(0, 1-((s-self.c)/self.h)**2))
+
+    def flat(self, part, color, shape, e=0):
+        q = [-99, *self.cortes[1:-1], 99]
+        for a, b in zip(q, q[1:]):
+            super().flat(part, color, shape.intersection(box(a, -99, b, 99)), e)
+
+    def densa(self, pts):
+        """Outline with a point at every vertical cut."""
+        out = [pts[0]]
+        for (a, b), (c, d) in zip(pts, pts[1:]):
+            out += [(s, b+(d-b)*(s-a)/(c-a)) for s in sorted(self.cortes, reverse=c < a) if min(a, c)+.02 < s < max(a, c)-.02]+[(c, d)]
+        return out
+
+
 def arco(c, r, y0, y1, n=8, rise=None):
     """Outline of an arched opening of half width r, top y1."""
     h = r if rise is None else rise
@@ -154,7 +178,7 @@ def bola(part, color, u, d, y, r, n=8, ky=1):
 
 
 def cordon(part, color, F, path, r, strands=2, turns=3, sides=8, deep=.3):
-    """Rope along a path of (s, y, e), swollen by its strands."""
+    """Rope along a path of (s, y, e): round strands with a sharp groove between them, turns of them per metre."""
     rows, run = [], 0
     for i, p in enumerate(path):
         a, b = path[max(0, i-1)], path[min(len(path)-1, i+1)]
@@ -165,7 +189,7 @@ def cordon(part, color, F, path, r, strands=2, turns=3, sides=8, deep=.3):
         ring = []
         for k in range(sides+1):
             t = pi*k/sides
-            q = r*(1-deep/2+deep/2*cos(strands*t+tau*turns*run))
+            q = r*(1-deep+deep*abs(cos((strands*t+tau*turns*run)/2))**.7)
             ring.append(F.at(p[0]+m[0]*q*cos(t), p[1]+m[1]*q*cos(t), p[2]+q*sin(t)))
         rows.append(ring)
 
@@ -176,32 +200,54 @@ def cordon(part, color, F, path, r, strands=2, turns=3, sides=8, deep=.3):
     grid(part, color, rows, out)
 
 
-def manto(part, color, u, d, y, h, face, lean=0, w=1, folds=7, arms=((.3, .62), (.3, .62)), kneel=False, veil=False):
-    """Draped standing or kneeling figure without features. face: unit vector in (u, d) it looks to."""
-    prof = [(.19, 0), (.2, .04), (.175, .2), (.15, .42), (.135, .58), (.15, .7), (.155, .78), (.11, .835), (.045, .86)]
-    if kneel:
-        prof = [(.3, 0), (.31, .05), (.27, .2), (.2, .38), (.165, .55), (.17, .68), (.165, .76), (.11, .825), (.05, .855)]
+PIE = [(.19, 0), (.2, .04), (.175, .2), (.15, .42), (.135, .58), (.15, .7), (.155, .78), (.11, .835), (.045, .86)]
+RODILLAS = [(.3, 0), (.31, .05), (.27, .2), (.2, .38), (.165, .55), (.17, .68), (.165, .76), (.11, .825), (.05, .855)]
+BRAZOS = ((.03, .2, .6), (.19, .1, .66)), ((.05, .2, .58), (.21, .08, .6))
+
+
+def manto(part, color, u, d, y, h, face, lean=0, w=1, folds=7, arms=BRAZOS, kneel=False, cloak=True):
+    """Draped standing or kneeling figure without features. face: unit vector in (u, d) it looks to.
+    arms: elbow and wrist of each side, as (forward, sideways, up) shares of h. Returns its local frame."""
     side = -face[1], face[0]
+
+    def Q(f, s, t):
+        f += lean*t*t
+        return u+(face[0]*f+side[0]*s)*h, d+(face[1]*f+side[1]*s)*h, y+h*t
     rows, n = [], folds*2
-    for r, t in prof:
+    for r, t in RODILLAS if kneel else PIE:
         ring = []
         for k in range(n):
             a = tau*k/n
-            q = r*h*w*(1-(.2*(1-t)+.03)*(k % 2))
-            f, s = q*cos(a)*(.8 if not kneel else 1.25-.5*t)+lean*h*t*t-(.16*h*(1-t) if kneel else 0), q*sin(a)
-            ring.append((u+face[0]*f+side[0]*s, d+face[1]*f+side[1]*s, y+h*t))
+            q = r*w*(1-(.2*(1-t)+.03)*(k % 2))
+            ring.append(Q(q*cos(a)*(.8 if not kneel else 1.25-.5*t)-(.16*(1-t) if kneel else 0), q*sin(a), t))
         rows.append(ring)
     mid = [[sum(p[k] for p in r)/n for k in range(3)] for r in rows]
     grid(part, color, rows, lambda i, j, c: [a-b for a, b in zip(c, mid[i])][:2]+[.02], True)
-    hu, hd = u+face[0]*lean*h*.95, d+face[1]*lean*h*.95
-    bola(part, color, hu, hd, y+h*.925, h*.066, 8, 1.2)
-    if veil:
-        torno(part, color, hu-face[0]*h*.05, hd-face[1]*h*.05, [(h*.13, y+h*.62), (h*.115, y+h*.82), (h*.092, y+h*.93), (h*.06, y+h*.99), (.01, y+h*1.005)], 10, .08, lid=False)
-    for k, (reach, lift) in zip((-1, 1), arms):
-        a = (u+side[0]*k*h*w*.13+face[0]*lean*h*.6, d+side[1]*k*h*w*.13+face[1]*lean*h*.6, y+h*.77)
-        b = (a[0]+face[0]*h*.08+side[0]*k*h*.05, a[1]+face[1]*h*.08+side[1]*k*h*.05, y+h*.6)
-        c = (u+face[0]*(reach+lean*.6)*h+side[0]*k*h*.05, d+face[1]*(reach+lean*.6)*h+side[1]*k*h*.05, y+h*lift)
-        part.tube(color, [V(*a), V(*b), V(*c)], [h*.05, h*.055, h*.03], 6)
+    hu, hd, hy = Q(.01, 0, .925)
+    bola(part, color, hu, hd, hy, h*.066, 10, 1.2)
+    for k, (codo, mano) in zip((-1, 1), arms):   # Bent sleeve, wide at the cuff, and a plain hand.
+        a, b, c = (0, k*.115, .785), (codo[0], k*codo[1], codo[2]), (mano[0], k*mano[1], mano[2])
+        m = [(p+q)/2+x for p, q, x in zip(a, b, (-.01, k*.02, .01))]
+        part.tube(color, [V(*Q(*p)) for p in (a, m, b, [p+(q-p)*.55 for p, q in zip(b, c)], c)], [h*q for q in (.045, .055, .052, .056, .068)], 8)
+        z = [q+(q-p)*.3 for p, q in zip(b, c)]
+        part.tube(color, [V(*Q(*c)), V(*Q(*z)), V(*Q(*[q+(q-p)*.25 for p, q in zip(c, z)]))], [h*.03, h*.03, h*.014], 6)
+    if cloak:
+        capa(part, color, Q, [(.845, .06, .01), (.79, .15, .01), (.6, .185, .03), (.38, .2, .04), (.16, .225, .05), (.02, .24, .06)], 105)
+    return Q
+
+
+def capa(part, color, Q, prof, ancho, n=16, pliegue=.12):
+    """Cloak or veil open at the front. prof [(t, r, back)…] downward; ancho: degrees covered to each side of the back."""
+    rows = []
+    for t, r, back in prof:
+        row = []
+        for j in range(n+1):
+            a = radians(ancho)*(2*j/n-1)
+            q = r*(1-pliegue*(j % 2)*min(1, 1.3-t))*(.86 if j in (0, n) else 1)
+            row.append(Q(-back-q*cos(a), q*sin(a), t+(.012 if j % 2 else 0)*(1-t)))
+        rows.append(row)
+    c0 = Q(0, 0, .5)
+    grid(part, color, rows, lambda i, j, c: (c[0]-c0[0], c[1]-c0[1], .05 if prof[i][1] < prof[i+1][1] else 0))
 
 
 def part(name):
@@ -213,18 +259,18 @@ def scene_collection(name):
 
 
 # Colours -----------------------------------------------------------------------------------------------------
-TRAV = ['d3cab7', 'cdc3af', 'd9d1c0', 'd0c6b3', 'cac0ac']
-TALLA, TALLA2, MARMOL = ('Concrete', 'ddd4c2'), ('Concrete', 'c6bca8'), ('Concrete', 'e2dfd8')
-NAVE, NAVE2 = ('Concrete', 'ebcf90'), ('Concrete', 'f0dca8')
+TRAV = ['e6d4be', 'e3d0ba', 'e9d8c4', 'e5d2bb', 'e1cdb6']
+TALLA, TALLA2, MARMOL = ('Concrete', 'eadcc8'), ('Concrete', 'd3c2ab'), ('Concrete', 'e2dfd8')
+NAVE, NAVE2 = ('Concrete', 'f4cd9a'), ('Concrete', 'f6dab0')
 CREMA, CREMA2, PALIDO = ('Concrete', 'eddfca'), ('Concrete', 'e2cba7'), ('Concrete', 'f1e9da')
-TOSTADO, TOSTADO2, DURAZNO = ('Concrete', 'e7d3b3'), ('Concrete', 'e2c597'), ('Concrete', 'edcfa8')
+TOSTADO, TOSTADO2, DURAZNO = ('Concrete', 'e7d3b3'), ('Concrete', 'e2c597'), ('Concrete', 'fbdcb6')
 BLANCO = ('Concrete', 'efe9dc')
 TEJA, TEJA2, TEJA3, BORDE = ('Metal', 'a3584a'), ('Metal', '8f4a3e'), ('Metal', '8c3b35'), ('Metal', '5e3630')
 VIDRIO, NEGRO, PLOMO = ('Glass', '39464c'), ('Glass', '1f2326'), ('Metal', '97875a')
 CUPULA = ('Concrete', 'f4e6bf')
 VITRAL2, COBRE = ('Glass', '4b4046'), ('Concrete', 'e0ab82')   # Apse glass and its orange pilasters.
 VITRAL, MADERA, PUERTA = ('Glass', '5b3a32'), ('Metal', '5a3a2e'), ('Concrete', '4a2a24')
-ALUM, HIERRO, LADRILLO, LOSETA = ('Metal', 'd5d6d2'), ('Metal', '35302d'), ('Concrete', 'bd9a75'), ('Concrete', 'd3c0a0')
+ALUM, HIERRO, LADRILLO, LOSETA = ('Metal', 'd5d6d2'), ('Metal', '35302d'), ('Concrete', 'b28d6c'), ('Concrete', 'd2b999')
 TECHO = ('Concrete', 'a39d92')
 
 # Front of the church -----------------------------------------------------------------------------------------
@@ -233,7 +279,7 @@ fach, mfach, nfach = part('Fachada de travertino'), part('Mid Fachada remates'),
 portal, nportal = part('Mid Portal'), part('Near Portal cordones')
 torres, ntorres = part('Mid Torres'), part('Near Torres talla')
 balcon, nbalcon = part('Mid Balcón del frente'), part('Near Balcón del frente talla')
-HOMBRO = [(5.4, 16.5), (6.9, 16.5), (7.0, 16.4), (7.12, 16.18), (7.35, 15.98), (7.65, 15.82), (7.88, 15.62), (7.95, 15.4), (7.8, 15.2)]
+HOMBRO = [(5.34, 16.5), (6.9, 16.5), (7.0, 16.4), (7.12, 16.18), (7.35, 15.98), (7.65, 15.82), (7.88, 15.62), (7.95, 15.4), (7.8, 15.2)]
 FRONTON = [(2.95, 18.45), (2.6, 18.45), (2.55, 18.68), (2.25, 18.75), (2.04, 18.95), (1.95, 19.2), (1.9, 19.42), (1.62, 19.44), (1.6, 19.62), (1.36, 19.62), (1.34, 19.9), (1.22, 20.12),
            (.98, 20.2), (.82, 20.36), (.74, 20.6), (.56, 20.62), (.5, 20.82), (.34, 20.92), (.22, 21.12), (0, 21.14)]
 VENTANA = [(1.15, 9), (1.15, 14.85), (.98, 15.0), (.88, 15.22), (.62, 15.42), (.42, 15.72), (.2, 15.86), (0, 15.9)]
@@ -262,7 +308,7 @@ for hole in (arco(0, 2.3, FOOT, 7.55, 18), doble(VENTANA), arco(0, .5, 18.05, 19
     centro = centro.difference(Polygon(hole))
 hiladas(centro, 0)
 for k in (-1, 1):
-    hiladas(Polygon([(k*5.4, FOOT), *[(k*s, y) for s, y in HOMBRO], (k*7.8, FOOT)]), 0)
+    hiladas(Polygon([(k*5.34, FOOT), *[(k*s, y) for s, y in HOMBRO], (k*7.8, FOOT)]), 0)
 # Backs, sides and tops of the front block.
 back = Plano(EJE, 1.6, (1, 0), (0, 1))
 back.flat(fach, ('Concrete', TRAV[1]), Polygon([(-7.8, 9), (-7.8, 15.2), (-7.0, 16.4), (-5.2, 16.5), (5.2, 16.5), (7.0, 16.4), (7.8, 15.2), (7.8, 9)]))
@@ -272,7 +318,7 @@ for k in (-1, 1):
     F.rim(fach, ('Concrete', TRAV[2]), [(k*s, y) for s, y in HOMBRO], -1.6, 0, False, k < 0)
     top = [(k*s, y) for s, y in HOMBRO]
     # Moulded coping and scroll of the shoulder.
-    low = [(5.4, 16.26), (6.8, 16.26), (6.86, 16.2), (6.98, 16.02), (7.24, 15.8), (7.55, 15.64), (7.72, 15.5), (7.76, 15.4), (7.7, 15.3)]
+    low = [(5.34, 16.26), (6.8, 16.26), (6.86, 16.2), (6.98, 16.02), (7.24, 15.8), (7.55, 15.64), (7.72, 15.5), (7.76, 15.4), (7.7, 15.3)]
     F.prism(mfach, TALLA, top+[(k*s, y) for s, y in reversed(low)], 0, .2)
     F.prism(nfach, TALLA, [(k*7.72+.32*cos(tau*i/12), 15.4+.32*sin(tau*i/12)) for i in range(12)], .0, .36)
     F.prism(nfach, TALLA2, [(k*7.72+.14*cos(tau*i/10), 15.4+.14*sin(tau*i/10)) for i in range(10)], .36, .43)
@@ -297,17 +343,17 @@ n = arco(0, .5, 18.05, 19.75, 8)
 F.flat(fach, TALLA2, Polygon(n), -.2)
 F.rim(mfach, TALLA, n, -.2, 0, True, True)
 F.loft(nfach, TALLA, [(s*1.14, y+(.07 if y > 18.1 else 0)) for s, y in n], .09, n, .02)
-manto(nfach, MARMOL, EJE-.02, -.02, 18.12, 1.0, (0, -1), .03, .9, 6, ((.22, .5), (.25, .66)))
+manto(nfach, MARMOL, EJE-.02, -.02, 18.12, 1.0, (0, -1), .03, .9, 6)
 # Cross. It is the top of the scene, so it has its own part and stays in the far mesh.
 cruz = part('Mid Fachada cruz')
 for s0, s1, y0, y1, w in ((-.13, .13, 21.12, 21.3, .13), (-.085, .085, 21.3, 22.98, .085), (-.56, -.085, 22.18, 22.36, .08), (.085, .56, 22.18, 22.36, .08)):
-    F.block(cruz, TALLA, s0, s1, y0, y1, -.28-w, -.28+w)
-    Plano(EJE, 0, (1, 0), (0, 1)).flat(cruz, TALLA, box(-s1, y0, -s0, y1), .28+w)
+    F.block(cruz, TALLA, s0, s1, y0, y1, .1-w, .1+w)
+    Plano(EJE, 0, (1, 0), (0, 1)).flat(cruz, TALLA, box(-s1, y0, -s0, y1), w-.1)
 for s, y in ((0, 22.94), (-.6, 22.27), (.6, 22.27)):
-    bola(nfach, TALLA, EJE-s, .28, y, .13, 8)
+    bola(nfach, TALLA, EJE-s, -.1, y, .13, 8)
 
 # Portal: every ring is a real step of the splay.
-Yp, UMBRAL = 5.25, -.5   # UMBRAL: the real threshold, half a metre under the height origin.
+Yp, UMBRAL = 5.25, -.08   # UMBRAL: the threshold, solved with eight close photos (error 0.04 m).
 
 
 def puerta(r):
@@ -316,32 +362,63 @@ def puerta(r):
 
 perfil = [(2.42, 0), (2.42, .1), (2.36, .1), (2.12, -.02), (2.08, .03), (2.02, .03), (1.98, -.1), (1.76, -.24), (1.72, -.18), (1.56, -.34), (1.5, -.34), (1.47, -.5), (1.42, -.56), (1.38, -.56), (1.35, -.95), (1.29, -1), (1.18, -2.35)]
 for (r, e), (q, f) in zip(perfil, perfil[1:]):
-    F.loft(portal, TALLA if r > 1.4 else ('Concrete', 'd0c7b4'), puerta(r), e, puerta(q), f)
-F.loft(fach, ('Concrete', 'd0c7b4'), puerta(2.3), -.12, puerta(1.22), -2.36)
+    F.loft(portal, TALLA if r > 1.4 else ('Concrete', 'dfcfba'), puerta(r), e, puerta(q), f)
+F.loft(fach, ('Concrete', 'dfcfba'), puerta(2.3), -.12, puerta(1.22), -2.36)
 F.flat(fach, PUERTA, Polygon([(-1.24, FOOT), (-1.24, 5.42), (1.24, 5.42), (1.24, FOOT)]), -2.36)
 F.flat(fach, ('Glass', '2b2f33'), Polygon([(-1.24, 5.42), *[(1.24*cos(pi-pi*i/14), Yp+1.24*sin(pi*i/14)) for i in range(1, 14)], (1.24, 5.42)]), -2.36)
-rope = [(-2.24, .78+.15*i) for i in range(30)]+[(-2.24*cos(pi*i/48), Yp+2.24*sin(pi*i/48)) for i in range(49)]+[(2.24, .78+.15*i) for i in range(29, -1, -1)]
-cordon(nportal, TALLA, F, [(s, y, .03) for s, y in rope], .15, 2, 2.1, 7, .34)
-lat = [(s/2.24*1.64, y if y < Yp else Yp+(y-Yp)/2.24*1.64, -.25) for s, y in rope]
-cordon(nportal, TALLA2, F, lat, .085, 4, 3.2, 6, .3)
-# Carved scrolls on the broad band, alternating left and right.
-for i in range(25):
-    t = (i+.5)/25*(2*(Yp-.9)+pi*1.87)
-    a, side = Yp-.9, 1 if i % 2 else -1
+rope = [(-2.24, .78+4.47*i/82) for i in range(82)]+[(-2.24*cos(pi*i/130), Yp+2.24*sin(pi*i/130)) for i in range(131)]+[(2.24, .78+4.47*i/82) for i in range(81, -1, -1)]
+cordon(nportal, TALLA, F, [(s, y, .02) for s, y in rope], .17, 3, 3.1, 11, .3)
+
+
+def corre(t, r, rm):
+    """Point and direction at run t of the ring of radius rm, read on the parallel ring of radius r."""
+    a = Yp-.8
     if t < a:
-        s, y, g = -1.87, .9+t, pi/2
-    elif t < a+pi*1.87:
-        w = pi-(t-a)/1.87
-        s, y, g = 1.87*cos(w), Yp+1.87*sin(w), w-pi/2
-    else:
-        s, y, g = 1.87, Yp-(t-a-pi*1.87), -pi/2
-    pts = []
-    for j in range(9):
-        w = j/8*4.4
-        r = .115-.085*j/8
-        x, z = (w-2.2)*.02+r*cos(w), side*r*sin(w)
-        pts.append(V(*F.at(s+x*cos(g)-z*sin(g), y+x*sin(g)+z*cos(g), -.15)))
-    nportal.tube(TALLA, pts, .016, 4)
+        return -r, .8+t, pi/2
+    if t < a+pi*rm:
+        w = pi-(t-a)/rm
+        return r*cos(w), Yp+r*sin(w), w-pi/2
+    return r, Yp-(t-a-pi*rm), -pi/2
+
+
+def sobre(t, r, rm, base, lift):
+    """The same point on a splayed band; base(r) is the depth of the band."""
+    s, y, _ = corre(t, r, rm)
+    return F.at(s, y, base(r)+lift)
+
+
+# Inner band: diamond lattice between two beads, a small pyramid in every gap.
+def chaflan(r):
+    return r-1.9
+
+
+total = 2*(Yp-.8)+pi*1.64
+m = round(total/.165)
+for r in (1.57, 1.71):
+    nportal.tube(TALLA, [V(*sobre(total*i/90, r, 1.64, chaflan, .012)) for i in range(91)], .016, 4)
+for i in range(m):
+    a, b = total*i/m, total*(i+1)/m
+    for p, q in ((1.58, 1.7), (1.7, 1.58)):
+        nportal.tube(TALLA, [V(*sobre(a, p, 1.64, chaflan, .01)), V(*sobre(b, q, 1.64, chaflan, .016))], .015, 3)
+    if i:
+        o, top = [sobre(a+x, 1.64+z, 1.64, chaflan, .004) for x, z in ((-.042, 0), (0, .034), (.042, 0), (0, -.034))], sobre(a, 1.64, 1.64, chaflan, .03)
+        for p, q in zip(o, o[1:]+o[:1]):
+            put(nportal, TALLA, [p, q, top], (0, -1, 0))
+
+
+# Flat band: running S scrolls, alternating.
+def liso(r):
+    return -.24+(r-1.76)*.636
+
+
+total, CINTA = 2*(Yp-.8)+pi*1.87, ('Concrete', 'dccab3')
+media = [(-.082+(.02+.062*j/8)*cos(pi*1.9*(1-j/8)), (.02+.06*j/8)*sin(pi*1.9*(1-j/8))) for j in range(9)]
+ese = media+[(-x, -z) for x, z in media[-2::-1]]
+for i in range(25):
+    t, lado = (i+.5)/25*total, 1 if i % 2 else -1
+    nportal.tube(CINTA, [V(*sobre(t+x*1.45, 1.87+lado*z*1.1, 1.87, liso, .008)) for x, z in ese], [.01+.008*min(1, j/5, (16-j)/5) for j in range(17)], 5)
+    if i:
+        nportal.tube(CINTA, [V(*sobre(t-total/50+x, 1.87+lado*z, 1.87, liso, .006)) for x, z in ((-.06, .07), (-.01, .03), (0, -.03), (.05, -.07))], [.008, .018, .018, .008], 4)
 for k in (-1, 1):
     pts = [(2.46, 0), (2.46, .3), (1.9, .3), (1.62, .02), (1.37, -.32), (1.37, -.98), (1.25, -1.02), (1.19, -2.34)]
     F.plan(portal, TALLA, [(k*s, e) for s, e in pts], UMBRAL, .78, False)
@@ -402,6 +479,62 @@ def pendiente(part_, u, d, y0, y1, r, color=TALLA):
     torno(part_, color, u, d, [(.02, y0), (.3*r, y0+.08*h), (.18*r, y0+.18*h), (.5*r, y0+.3*h), (.38*r, y0+.42*h), (.85*r, y0+.62*h), (.6*r, y0+.72*h), (r, y0+.88*h), (r, y1)], 10, .14)
 
 
+def rollo(part_, G, c, y, r, e0, e1, n=12):
+    """End of a volute: a roll that runs into the wall, with its eye."""
+    G.prism(part_, TALLA, [(c+r*cos(tau*i/n), y+r*sin(tau*i/n)) for i in range(n)], e0, e1)
+    espiral = [(r*(.9-.75*i/9), .4+tau*1.35*i/9) for i in range(10)]
+    part_.tube(TALLA, [V(*G.at(c+q*cos(w), y+q*sin(w), e1+.004)) for q, w in espiral], r*.13, 3)
+
+
+def mensula(part_, G, c, y0, y1, w, e0, e1):
+    """Hanging bracket: two wide scrolls with a leaf on the outside and an acorn between them."""
+    h = y1-y0
+    for k in (-1, 1):
+        o = [(.0, 0), (.6, 0), (.8, .1), (.62, .2), (.5, .16), (.24, .34), (.0, .42)]
+        G.prism(part_, TALLA, [(c+k*w*s, y1-h*t) for s, t in o], e0, e1-.05)
+        rollo(part_, G, c+k*w*.4, y1-h*.46, h*.17, e0, e1)
+        for lift, tip in ((0, .02), (.13, .16)):   # Two lobes of the leaf.
+            part_.tube(TALLA, [V(*G.at(c+k*w*s, y1-h*(t+lift), e)) for s, t, e in ((.45, .5, e1-.06), (.68, .44, e1-.01), (.86, .27, e1-.02), (1.02-tip, .06, e1+.01))], [.02, .045, .04, .012], 5)
+    u, d, _ = G.at(c, 0, e0+(e1-e0)*.55)
+    torno(part_, TALLA, u, d, [(.01, y0), (.05, y0+.05*h), (.07, y0+.14*h), (.06, y0+.22*h)], 10, lid=False)
+    torno(part_, TALLA, u, d, [(.062, y0+.22*h), (.095, y0+.27*h), (.085, y0+.36*h), (.045, y0+.42*h), (.06, y0+.62*h)], 14, .14)
+
+
+def escamas(part_, u, d, y0, y1, r, filas=9, n=12):
+    """Shaft covered by overlapping fish scales in offset rows; none on the side of the wall."""
+    torno(part_, TALLA2, u, d, [(r, y0), (r, y1)], 12, lid=False)
+    h, ancho = (y1-y0)/filas, tau/n
+    for i in range(filas):
+        for a in range(n):
+            t = ancho*(a+.5*(i % 2))
+            if sin(t) > .62:
+                continue
+            top = y0+(i+1)*h
+
+            def p(x, y, e):
+                return u+(r+e)*cos(t+x*ancho), d+(r+e)*sin(t+x*ancho), y
+            borde_ = [(x, max(y0, top-h*(.42+.78*f)), .012+.03*f) for x, f in ((-.49, 0), (-.4, .6), (-.2, .93), (0, 1.02), (.2, .93), (.4, .6), (.49, 0))]
+            m = cos(t), sin(t)
+            for q, s in zip(borde_, borde_[1:]):
+                put(part_, TALLA, [p(0, top, .006), p(*q), p(*s)], (*m, .1))
+                put(part_, TALLA2, [p(*q), p(*s), p(s[0], s[1], 0), p(q[0], q[1], 0)], (q[0]*-m[1], q[0]*m[0], -1))
+
+
+def pedestal(part_, G, c, y0, y1, e):
+    """Tapered pedestal, wider at the top, with a volute capital and a small shield; e: depth of its axis."""
+    u, d, _ = G.at(c, 0, e)
+    h, k = y1-y0, .8
+    def y(t):
+        return y0+h*t
+    cuadro(part_, TALLA, u, d, [(.27, y(0)), (.27, y(.05)), (.225, y(.09)), (.19, y(.14)), (.19, y(.18)), (.225, y(.2)), (.225, y(.225)), (.17, y(.25)), (.235, y(.6)), (.2, y(.615)), (.2, y(.63))], k)
+    cuadro(part_, TALLA, u, d, [(.2, y(.63)), (.2, y(.76)), (.235, y(.77)), (.27, y(.81)), (.235, y(.84)), (.235, y(1))], k)
+    for s in (-1, 1):
+        rollo(part_, G, c+s*.2, y(.695), h*.062, e-.2, e+.215)
+    f = e+.2*k
+    G.prism(part_, TALLA, [(c+a*.08, y(.52)+b*.075) for a, b in ((-1, 1), (1, 1), (.9, .1), (.45, -.15), (0, -1.1), (-.45, -.15), (-.9, .1))], f-.03, f+.04)
+    G.prism(part_, TALLA2, [(c-.07, y(.68)), (c, y(.645)), (c+.07, y(.68)), (c+.05, y(.74)), (c-.05, y(.74))], f-.02, f+.03)
+
+
 for k in (-1, 1):
     c = k*4.15
     strip = box(c-1.24, FOOT, c+1.24, 18.35)
@@ -413,7 +546,7 @@ for k in (-1, 1):
     put(fach, ('Concrete', TRAV[0]), [F.at(c+k*1.24, 16.3, 0), F.at(c+k*1.24, 16.3, -.5), F.at(c+k*1.24, 18.5, -.5), F.at(c+k*1.24, 18.5, 0)], (-k, 0, 0))
     put(fach, TALLA, [F.at(c-1.24, 18.5, 0), F.at(c+1.24, 18.5, 0), F.at(c+1.24, 18.5, -.5), F.at(c-1.24, 18.5, -.5)], (0, 0, 1))
     put(fach, TRAV0, [F.at(c-1.24, 16.3, -.5), F.at(c+1.24, 16.3, -.5), F.at(c+1.24, 18.5, -.5), F.at(c-1.24, 18.5, -.5)], (0, 1, 0))
-    put(fach, TRAV0, [F.at(k*4.5, 16.5, -.5), F.at(k*5.4, 16.5, -.5), F.at(k*5.4, 16.5, -1.6), F.at(k*4.5, 16.5, -1.6)], (0, 0, 1))
+    put(fach, TRAV0, [F.at(k*4.5, 16.5, -.5), F.at(k*5.34, 16.5, -.5), F.at(k*5.34, 16.5, -1.6), F.at(k*4.5, 16.5, -1.6)], (0, 0, 1))
     for hole, win, ring, r, shelf, h in ((low, arco(c, .27, 2.5, 5.05, 6), (5.35, 7.02), .3, 5.3, 1.45), (upp, arco(c, .33, 10.34, 11.5, 6), (12.12, 14.62), .33, 12.08, 1.95)):
         F.rim(torres, TALLA, hole, E0-.2, E0, True, True)
         F.loft(ntorres, TALLA, [(c+(s-c)*1.17, y+(.07 if y > hole[0][1] else 0)) for s, y in hole], E0+.07, hole, E0+.01)
@@ -424,7 +557,12 @@ for k in (-1, 1):
         nicho(F, c, r, *ring, E0-.2, .42, TALLA2)
         F.block(torres, TALLA, c-r-.06, c+r+.06, shelf-.1, shelf+.03, E0-.2, E0+.12)
         u, d, _ = F.at(c, 0, E0-.28)
-        manto(ntorres, MARMOL, u, d, shelf+.05, h, (.25*k, -.97), .02, .76, 6, ((.2, .6), (.24, .52)) if k > 0 else ((.24, .66), (.2, .55)))
+        Q = manto(ntorres, MARMOL, u, d, shelf+.05, h, (.25*k, -.97), .02, .76, 7, (BRAZOS[::-1], BRAZOS)[k > 0])
+        if shelf < 9:   # Left: a friar with a bundle in his arms. Right: one with a cross.
+            if k < 0:
+                bola(ntorres, MARMOL, *Q(.2, .0, .66), h*.07, 8, 1.3), bola(ntorres, MARMOL, *Q(.21, .02, .775), h*.036, 8)
+            else:
+                ntorres.tube(MARMOL, [V(*Q(.24, .06, .42)), V(*Q(.2, .1, .98))], h*.016, 5), ntorres.tube(MARMOL, [V(*Q(.212, -.03, .84)), V(*Q(.212, .21, .84))], h*.015, 5)
         w = win[-1][0]-c
         for s in (-.34*w, .34*w):
             F.block(ntorres, PLOMO, c+s-.012, c+s+.012, win[0][1], win[3][1]-.03, E0-.42, E0-.4)
@@ -435,18 +573,13 @@ for k in (-1, 1):
     for s in (-.87, .87):
         u, d, _ = F.at(c+s, 0, E0+.32)
         # Foot, console and band of the lower tier.
-        F.block(torres, TALLA, c+s-.34, c+s+.34, -1.5, .5, E0, E0+.66)
-        cuadro(ntorres, TALLA, u, d, [(.2, .5), (.2, .58), (.13, .66), (.15, .75), (.2, 1.25), (.23, 1.38), (.27, 1.42), (.27, 1.52), (.19, 1.56), (.21, 1.74), (.28, 1.8), (.28, 1.86)])
+        F.block(torres, TALLA, c+s-.34, c+s+.34, -1.5, .5, E0, E0+.8)
+        pedestal(ntorres, F, c+s, .5, 1.86, E0+.32)
         cuadro(torres, TALLA, u, d, [(.27, 2.12), (.27, 2.28)], 1)
         torno(ntorres, TALLA, u, d, [(.25, 2.28), (.25, 2.36), (.2, 2.42)], 12)
-        # Scaled lower shaft.
-        rows = []
-        for i in range(10):
-            y = 2.42+i*.142
-            rows.append([(u+(.2+.035*((a+i) % 2))*cos(tau*a/12), d+(.2+.035*((a+i) % 2))*sin(tau*a/12), y) for a in range(12)])
-        grid(ntorres, TALLA, rows, lambda i, j, q, u=u, d=d: (q[0]-u, q[1]-d, 0), True)
+        escamas(ntorres, u, d, 2.42, 3.72, .195)
         torno(torres, TALLA, u, d, [(.19, 2.3), (.155, 6.46)], 6)
-        torno(ntorres, TALLA, u, d, [(.235, 3.72), (.235, 3.8), (.19, 3.84), (.22, 4.1), (.23, 4.14), (.23, 4.2), (.18, 4.24)], 12)
+        torno(ntorres, TALLA, u, d, [(.235, 3.72), (.235, 3.8), (.19, 3.84)], 12), torno(ntorres, TALLA, u, d, [(.185, 3.84), (.215, 4.0), (.245, 4.12), (.2, 4.14)], 18, .16), torno(ntorres, TALLA, u, d, [(.215, 4.14), (.215, 4.2), (.18, 4.24)], 12)
         torno(ntorres, TALLA, u, d, [(.182, 4.24), (.17, 5.72)], 20, .13, lid=False)
         torno(ntorres, TALLA, u, d, [(.165, 5.82), (.162, 6.2)], 20, .13, lid=False)
         torno(ntorres, TALLA, u, d, [(.17, 5.72), (.2, 5.74), (.2, 5.8), (.16, 5.82)], 12)
@@ -455,6 +588,9 @@ for k in (-1, 1):
         cuadro(torres, TALLA, u, d, [(.27, 6.95), (.27, 7.05), (.31, 7.08), (.33, 7.2)], 1)
         # Pier block above the capital.
         cuadro(ntorres, TALLA, u, d, [(.22, 7.2), (.22, 7.3), (.14, 7.36), (.14, 7.5), (.19, 8.05), (.24, 8.1), (.24, 8.2), (.17, 8.24), (.19, 8.44), (.24, 8.5), (.17, 8.56), (.2, 8.78), (.27, 8.84), (.27, 8.92)])
+        for a in (-1, 1):
+            rollo(ntorres, F, c+s+a*.2, 8.15, .075, E0+.14, E0+.53), rollo(ntorres, F, c+s+a*.2, 9.845, .06, E0+.14, E0+.53)
+        F.prism(ntorres, TALLA2, [(c+s-.07, 7.98), (c+s-.07, 7.8), (c+s, 7.68), (c+s+.07, 7.8), (c+s+.07, 7.98)], E0+.42, E0+.475)
         cuadro(ntorres, TALLA, u, d, [(.2, 9.27), (.2, 9.34), (.14, 9.4), (.2, 9.78), (.25, 9.82), (.25, 9.87), (.28, 9.9), (.28, 9.98)])
         # Upper column: twisted third, rings, plain shaft, capital.
         cuadro(torres, TALLA, u, d, [(.25, 10.3), (.25, 10.42)], 1)
@@ -465,18 +601,18 @@ for k in (-1, 1):
                                     (.145, 14.22), (.18, 14.25), (.18, 14.32), (.15, 14.36), (.15, 14.56)], 12)
         capitel(ntorres, u, d, 14.5, 15.0, .15)
         cuadro(torres, TALLA, u, d, [(.24, 14.97), (.24, 15.05), (.28, 15.08), (.29, 15.18)], 1)
-        u, d, _ = F.at(c+s, 0, E0+.2)
-        pendiente(ntorres, u, d, 16.05, 16.68, .26)
-        cuadro(ntorres, TALLA, u, d, [(.22, 16.92), (.22, 17.02), (.16, 17.06), (.17, 17.8), (.21, 17.85), (.17, 17.9), (.2, 18.12), (.25, 18.18), (.25, 18.3)], 1)
-        torno(torres, TALLA, *F.at(c+s, 0, .5)[:2], [(.22, 18.72), (.25, 18.78), (.25, 19.0), (.16, 19.05), (.07, 19.1), (.07, 19.25), (.15, 19.34), (.17, 19.44), (.1, 19.55), (.01, 19.74)], 10)
+        u, d, _ = F.at(c+s, 0, E0+.16)
+        pendiente(ntorres, u, d, 16.05, 16.68, .24)
+        cuadro(ntorres, TALLA, u, d, [(.22, 16.92), (.22, 17.02), (.16, 17.06), (.17, 17.8), (.21, 17.85), (.17, 17.9), (.2, 18.12), (.24, 18.18), (.24, 18.3)], .68)
+        torno(torres, TALLA, *F.at(c+s, 0, .33)[:2], [(.22, 18.72), (.25, 18.78), (.25, 19.0), (.16, 19.05), (.07, 19.1), (.07, 19.25), (.15, 19.34), (.17, 19.44), (.1, 19.55), (.01, 19.74)], 10)
     # Scrolled arches over both niches.
     for y, r, q, out in ((7.05, .53, .37, .58), (15.05, .57, .42, .46)):
         o = [(-1.2, y), (-1.2, y+.17), (-.84, y+.2), (-.72, y+.3), (-.66, y+.46), *[(-r*cos(pi*i/12), y+.5+r*sin(pi*i/12)) for i in range(13)], (.66, y+.46), (.72, y+.3), (.84, y+.2), (1.2, y+.17), (1.2, y),
              (.6, y), (.52, y+.28), (q, y+.3), *[(q*cos(pi*i/10), y+.46+q*sin(pi*i/10)) for i in range(11)], (-q, y+.3), (-.52, y+.28), (-.6, y)]
         F.prism(torres, TALLA, [(c+a, b) for a, b in o], E0, E0+out)
         F.loft(ntorres, TALLA2, [(c-(r-.03)*cos(pi*i/12), y+.5+(r-.03)*sin(pi*i/12)) for i in range(13)], E0+out+.05, [(c-(q+.05)*cos(pi*i/12), y+.47+(q+.05)*sin(pi*i/12)) for i in range(13)], E0+out+.012)
-    for y0, y1, w, e in ((1.86, 1.93, 1.18, .62), (1.93, 2.06, 1.24, .72), (2.06, 2.12, 1.28, .8), (8.92, 8.99, 1.16, .62), (8.99, 9.18, 1.2, .7), (9.18, 9.27, 1.26, .8), (16.68, 16.78, 1.18, .5), (16.78, 16.92, 1.24, .6),
-                         (18.3, 18.42, 1.27, .55), (18.42, 18.58, 1.32, .68), (18.58, 18.72, 1.37, .78)):
+    for y0, y1, w, e in ((1.86, 1.93, 1.18, .54), (1.93, 2.06, 1.24, .62), (2.06, 2.12, 1.28, .68), (8.92, 8.99, 1.16, .54), (8.99, 9.18, 1.2, .59), (9.18, 9.27, 1.26, .65), (16.68, 16.78, 1.18, .4), (16.78, 16.92, 1.24, .46),
+                         (18.3, 18.42, 1.27, .34), (18.42, 18.58, 1.32, .4), (18.58, 18.72, 1.37, .45)):
         F.block(torres, TALLA, c-w, c+w, y0, y1, E0, E0+e)
         if y0 > 18:
             for s in (-1, 1):
@@ -484,35 +620,44 @@ for k in (-1, 1):
     put(torres, TALLA, [F.at(c-1.37, 18.72, E0), F.at(c+1.37, 18.72, E0), F.at(c+1.37, 18.72, -.6), F.at(c-1.37, 18.72, -.6)], (0, 0, 1))
     Plano(EJE, .6, (1, 0), (0, 1)).flat(torres, TALLA, box(-c-1.37, 18.3, -c+1.37, 18.72))
     for i in range(15):
-        F.block(ntorres, TALLA2, c-1.1+i*.155, c-1.03+i*.155, 9.02, 9.15, E0+.7, E0+.735)
-        F.block(ntorres, TALLA2, c-1.14+i*.16, c-1.07+i*.16, 1.95, 2.04, E0+.72, E0+.755)
-    F.block(torres, TALLA, c-1.24, c+1.24, -1.5, .46, E0-.02, E0+.34)
+        F.block(ntorres, TALLA2, c-1.1+i*.155, c-1.03+i*.155, 9.02, 9.15, E0+.59, E0+.625)
+        F.block(ntorres, TALLA2, c-1.14+i*.16, c-1.07+i*.16, 1.95, 2.04, E0+.62, E0+.655)
+    F.block(torres, TALLA, c-1.32, c+1.32, -1.5, .47, E0-.17, E0+.24)
     # Convex shelf under the upper tier.
     for y0, y1, g in ((9.98, 10.08, -.08), (10.08, 10.22, 0), (10.22, 10.3, .06)):
         F.plan(torres, TALLA, [(c-1.22-g, E0), (c-1.22-g, .76+g), (c-.62, .76+g), *[(c-.55*cos(pi*i/6), .8+g+.2*sin(pi*i/6)) for i in range(7)], (c+.62, .76+g), (c+1.22+g, .76+g), (c+1.22+g, E0)], y0, y1)
-    for y0, y1, r in ((8.1, 8.88, .34), (9.33, 9.97, .3), (1.05, 1.84, .32), (15.28, 15.62, .24)):
-        pendiente(ntorres, *F.at(c, 0, E0+.1)[:2], y0, y1, r)
+    for y0, y1, w, e in ((8.2, 8.92, .5, .42), (9.36, 9.98, .5, .36), (1.34, 1.86, .46, .4), (15.28, 15.62, .24, .3)):
+        mensula(ntorres, F, c, y0, y1, w, E0, E0+e)
+    if k < 0:   # Blank marble plaque between the pedestals.
+        F.block(torres, ('Concrete', '8b939b'), c-.45, c+.45, .64, 1.3, E0, E0+.05)
     F.rim(torres, TALLA, top, E0-.3, E0, True, True)
     F.flat(fach, TALLA2, Polygon(top), E0-.3)
-    manto(ntorres, MARMOL, *F.at(c, 0, E0-.08)[:2], 17.06, .76, (0, -1), 0, .95, 5, ((.2, .6), (.2, .6)))
-    u, d, _ = F.at(c, 0, .4)
-    torno(torres, TALLA, u, d, [(.3, 18.72), (.3, 18.82), (.22, 18.88), (.15, 19.02), (.17, 19.1), (.2, 19.35), (.25, 19.72), (.38, 19.86), (.4, 19.98), (.36, 20.06), (.2, 20.14), (.17, 20.28), (.09, 20.36), (.1, 20.44), (.01, 20.6)], 14)
+    manto(ntorres, MARMOL, *F.at(c, 0, E0-.08)[:2], 17.06, .76, (0, -1), 0, .95, 5, cloak=False)
+    u, d, _ = F.at(c, 0, .31)
+    torno(torres, TALLA, u, d, [(.28, 18.72), (.28, 18.82), (.22, 18.88), (.15, 19.02), (.17, 19.1), (.2, 19.35), (.25, 19.72), (.38, 19.86), (.4, 19.98), (.36, 20.06), (.2, 20.14), (.17, 20.28), (.09, 20.36), (.1, 20.44), (.01, 20.6)], 14)
     torno(ntorres, TALLA, u, d, [(.19, 19.12), (.24, 19.4), (.28, 19.7)], 16, .16, lid=False)
 
 # Balcony, window, hood ---------------------------------------------------------------------------------------
 v0, v1, v2 = doble(MARCO), doble(VENTANA), doble(FONDO)
-F.flat(fach, NEGRO, Polygon(v2), -1.1)
+F.flat(fach, NEGRO, Polygon(v1), -1.1)
 paso = [((a[0]+b[0])/2, (a[1]+b[1])/2) for a, b in zip(v1, v2)]
 for a, ea, b, eb, color in ((v0, 0, v0, .14, TALLA), (v0, .14, [(s*.95, y-.05) for s, y in v0], .2, TALLA), ([(s*.95, y-.05) for s, y in v0], .2, [(s*1.1, y+.06) for s, y in v1], .06, TALLA2), ([(s*1.1, y+.06) for s, y in v1], .06, v1, .1, TALLA),
                             (v1, .1, paso, -.5, TALLA2), (paso, -.5, [(s*.96, y-.03) for s, y in paso], -.5, TALLA), ([(s*.96, y-.03) for s, y in paso], -.5, v2, -1.1, TALLA2)):
     F.loft(balcon, color, a, ea, b, eb)
-for k in (-1, 1):
-    for i in range(14):   # Carved leaves of the surround.
-        F.block(nbalcon, TALLA, *sorted((k*1.3, k*1.5)), 9.3+i*.41, 9.58+i*.41, .1, .165)
-    for i in range(5):
-        s = k*(1.16-.24*i)
-        y = (15.3, 15.66, 15.86, 16.02, 16.12)[i]
-        F.block(nbalcon, TALLA, *sorted((s-k*.02, s-k*.17)), y-.12, y+.1, .1, .175)
+guia = [((a+c)/2, (b+d)/2) for (a, b), (c, d) in zip(MARCO, VENTANA)]
+guia[0] = guia[0][0], 9.25
+tramos = [hypot(c-a, d-b) for (a, b), (c, d) in zip(guia, guia[1:])]
+HOJA = [(-.17, -.1), (-.08, -.12), (.03, -.08), (.11, .0), (.12, .09), (.05, .14), (.0, .1), (.03, .06)]   # (inward, along) of one curling leaf
+for i in range(28):
+    t, j = (i+.5)/28*sum(tramos), 0
+    while t > tramos[j]:
+        t, j = t-tramos[j], j+1
+    (a, b), (c, d) = guia[j], guia[j+1]
+    x, y, tx, ty = a+(c-a)*t/tramos[j], b+(d-b)*t/tramos[j], (c-a)/tramos[j], (d-b)/tramos[j]
+    for k in (-1, 1):
+        path = [(x-ty*n+tx*m, y+tx*n+ty*m) for n, m in HOJA]
+        if min(p[0] for p in path) > .01:
+            nbalcon.tube(TALLA, [V(*F.at(k*p[0], p[1], .15-.02*j_/7)) for j_, p in enumerate(path)], [.012, .03, .04, .038, .03, .024, .018, .008], 5)
 for s in (-.27, .27):
     F.block(nbalcon, PLOMO, s-.014, s+.014, 9, 14.6, -1.1, -1.07)
 for i in range(9):
@@ -528,16 +673,18 @@ def borde(g):
 for y0, y1, g in ((8.66, 8.74, -.06), (8.74, 8.9, 0), (8.9, 9.0, .07)):
     F.plan(balcon, TALLA, borde(g), y0, y1)
 rows = []
-for j in range(6):
-    t = [.04, .25, .45, .65, .84, 1][j]
+for t in (.06, .16, .3, .46, .62, .78, .9, 1):   # Shell of 20 round-ended lobes with deep grooves.
     row = []
-    for i in range(61):
-        a = pi*(i/60-.5)
-        bulge = 1+.055*abs(sin(15*pi*i/60))*t
-        row.append(F.at(1.98*sin(a)*t*bulge, 8.0+.68*t**1.7-.05*abs(sin(15*pi*i/60))*t, .1+(.72+.4*cos(a))*t**.8*bulge*(.25+.75*cos(a)**.5 if cos(a) > 0 else .25)))
+    for i in range(121):
+        a, x = pi*(i/120-.5), (i % 6)/6
+        lobo = sin(pi*x)**.55 if x else 0
+        q = t-.085*(1-sin(pi*x)**.8 if x else 1)*max(0, (t-.78)/.22)
+        fuera = .02+1.17*max(0, cos(a))**.55
+        row.append(F.at(1.9*sin(a)*q**1.1*(1+.05*lobo*q), 8.07+.56*q**1.45-(.1*lobo-.045)*q**.8, .24*(1-q)+fuera*q**.95*(1+.05*lobo*q)))
     rows.append(row)
 grid(nbalcon, TALLA, rows, lambda i, j, c: (c[0]-EJE, -1, -1.2))
-bola(nbalcon, TALLA2, *F.at(0, 0, .12)[:2], 7.97, .14, 8)
+u, d, _ = F.at(0, 0, .26)
+bola(nbalcon, TALLA2, u, d, 7.99, .1, 8), torno(nbalcon, TALLA2, u, d, [(.05, 7.94), (.17, 8.0), (.19, 8.06), (.1, 8.12)], 16, .22)
 F.prism(balcon, TALLA2, [(-1.5, 8.66), (-1.1, 8.3), (-.5, 8.06), (.5, 8.06), (1.1, 8.3), (1.5, 8.66)], 0, .1)
 for k in (-1, 1):
     u, d, _ = F.at(k*2.3, 0, .36)
@@ -557,40 +704,107 @@ for k in (-1, 1):
     F.block(balcon, TALLA, *sorted((k*1.98, k*2.68)), 15.0, 15.66, 0, .76)
     F.block(balcon, TALLA, *sorted((k*1.92, k*2.74)), 15.66, 15.8, 0, .84)
     F.block(nbalcon, TALLA2, *sorted((k*2.1, k*2.56)), 15.14, 15.54, .76, .79)
-    pendiente(nbalcon, *F.at(k*2.33, 0, .34)[:2], 14.15, 15.0, .33)
+    mensula(nbalcon, F, k*2.33, 14.2, 15.0, .4, 0, .5)
 # Two white marble figures: a veiled woman standing on a cloud and a kneeling man who offers a crown.
 cu, cd = F.at(-.66, 0, .58)[:2]
 for a, b, y, r in ((0, 0, 9.3, .46), (-.3, .1, 9.2, .34), (.3, .08, 9.25, .36), (.05, -.22, 9.5, .3), (-.2, -.1, 9.52, .28), (.2, .15, 9.5, .3)):
     bola(nbalcon, MARMOL, cu+a, cd+b, y, r, 9, .8)
-manto(nbalcon, MARMOL, cu, cd, 9.6, 2.4, (-.82, -.57), .05, 1, 9, ((.3, .62), (.13, .68)), veil=True)
+Q = manto(nbalcon, MARMOL, cu, cd, 9.6, 2.4, (-.6, -.8), .05, .8, 10, (((.07, .17, .6), (.2, .22, .52)), ((.04, .17, .6), (.2, .1, .645))), cloak=False)
+capa(nbalcon, MARMOL, Q, [(1.004, .012, .0), (.985, .05, .0), (.95, .075, .005), (.9, .08, .012), (.85, .085, .02), (.8, .115, .015), (.7, .14, .02), (.55, .14, .035), (.38, .165, .06), (.3, .18, .075)], 92, 20, .14)
+capa(nbalcon, MARMOL, Q, [(.5, .14, .02), (.3, .165, .04), (.1, .185, .055), (.01, .2, .06)], 75, 14, .16)
 ku, kd = F.at(.62, 0, .58)[:2]
-manto(nbalcon, MARMOL, ku, kd, 9.0, 2.05, (.86, -.5), .1, 1, 9, ((.36, .7), (.36, .7)), kneel=True)
-torno(nbalcon, MARMOL, ku+.68, kd-.4, [(.1, 10.48), (.13, 10.6), (.15, 10.66)], 10, .12)
+Q = manto(nbalcon, MARMOL, ku, kd, 9.0, 1.74, (.92, -.39), .08, .9, 10, (((.13, .17, .66), (.31, .08, .83)), ((.13, .17, .66), (.31, .08, .83))), kneel=True, cloak=False)
+capa(nbalcon, MARMOL, Q, [(.85, .06, .0), (.79, .165, .0), (.66, .2, .02), (.46, .235, .07), (.26, .28, .14), (.1, .32, .2), (.01, .35, .27)], 118, 20, .1)
+u, d, y = Q(.0, 0, .955)   # Tall domed headdress with three plain rings.
+torno(nbalcon, MARMOL, u, d, [(.1, y), (.14, y+.02), (.145, y+.07), (.13, y+.08), (.15, y+.1), (.148, y+.16), (.132, y+.17), (.145, y+.19), (.135, y+.25), (.118, y+.26), (.125, y+.28), (.085, y+.34), (.03, y+.375), (.03, y+.4), (.01, y+.43)], 14)
+u, d, y = Q(.39, 0, .86)   # Cushion and the crown on it.
+cuadro(nbalcon, MARMOL, u, d, [(.1, y-.02), (.18, y+.02), (.2, y+.06), (.18, y+.1), (.1, y+.13)], 1)
+torno(nbalcon, MARMOL, u, d, [(.115, y+.12), (.125, y+.13), (.125, y+.17), (.115, y+.18), (.14, y+.29)], 16, .09)
+for i in range(8):
+    bola(nbalcon, MARMOL, u+.14*cos(tau*i/8), d+.14*sin(tau*i/8), y+.31, .026, 6)
 
-# Travertine veins: thin streaks along the courses of the two smooth wings.
-for i in range(300):
-    side, tono = scene.rng.choice((-1, 1)), ('Concrete', scene.rng.choice(('c4b9a5', 'c8bda9', 'ddd5c6', 'c7b99f')))
-    y, w, h = scene.rng.uniform(.3, 15), scene.rng.uniform(.4, 2.0), scene.rng.uniform(.02, .055)
-    a = scene.rng.uniform(5.45, 7.74-w)
-    F.flat(nfach, tono, Polygon([(side*a, y), (side*(a+w*.3), y+h), (side*(a+w), y+h*.6), (side*(a+w*.8), y-h*.3)]), .014+.004*(i % 4))
+# Travertine veins: thin wavy lines that run along every course, close in tone to the stone so they fade with distance.
+for lado in (-1, 1):
+    for a, b, y, top in ((5.42, 7.76, .2, 15.1), (1.72, 2.88, 9.3, 14.9), (2.5, 2.88, .9, 6.6)):
+        while y < top:
+            for dy, grueso in ((0, .03), (scene.rng.uniform(.08, .17), .016), (scene.rng.uniform(.2, .32), .022)):
+                n, f, g = ceil((b-a)/.26), scene.rng.uniform(0, tau), scene.rng.uniform(1.2, 2.6)
+                linea = [(lado*(a+(b-a)*i/n), y+dy+.05*sin(f+g*i*.26)+.018*sin(2*f+3.1*i)) for i in range(n+1)]
+                ancho = [grueso*(.25+.9*abs(sin(f+.7*i)*sin(1.7*f+1.9*i))) for i in range(n+1)]
+                tono = 'Concrete', scene.rng.choice(('d8c4aa', 'dbc7ae', 'dcc4a6', 'd4c1a9', 'ecdbc7'))
+                for (s, h), (q, v), p, w in zip(linea, linea[1:], ancho, ancho[1:]):
+                    put(nfach, tono, [F.at(s, h, .014), F.at(q, v, .014), F.at(q, v+w, .014), F.at(s, h+p, .014)], (*F.n, 0))
+            y += scene.rng.uniform(.36, .46)
 
-# Entrance platform, its three brick-edged steps, the paved slope down to the gates and a planter on each side.
-atrio = part('Mid Atrio y gradas')
-ACERA = ('Concrete', 'c9bda6')
-for i, e in enumerate((2.3, 2.65, 3.0)):
-    y1, y0 = UMBRAL-i*.17, UMBRAL-(i+1)*.17
-    F.plan(atrio, LADRILLO, [(-4.4, 0), (-4.4, e), (4.4, e), (4.4, 0)], y0, y1-.04, False)
-    F.plan(atrio, LOSETA, [(-4.4, 0), (-4.4, e+.02), (4.4, e+.02), (4.4, 0)], y1-.04, y1, False)
+# Entrance platform: three brick-edged treads that turn with a chamfer and reach both corners of the front, a concrete
+# base, the paved slope down to the gates and a raised planter with square posts on each side.
+atrio, plantas, hojas = part('Mid Atrio y gradas'), part('Mid Atrio plantas'), part('Near Atrio plantas')
+ACERA, GRIS, ROSADO, VERDOSO, TIERRA = ('Concrete', 'c9bda6'), ('Concrete', 'a9a69d'), ('Concrete', 'd9b39c'), ('Concrete', 'e3e2cf'), ('Concrete', '5d5140')
+for i in range(3):
+    g, y1, y0 = .34*i, UMBRAL-i*.15, UMBRAL-(i+1)*.15
+    for lip, a, b, color in ((0, y0, y1-.045, LADRILLO), (.02, y1-.045, y1, LOSETA)):
+        half = [(7.05+g+lip, 0), (6.95+g+lip, 1.55+g*.42), (6.35+g*.62+lip, 2.1+g*.76), (4.3+g*.3+lip, 2.5+g+lip)]
+        F.plan(atrio, color, [(-s, e) for s, e in half]+half[::-1], a, b, False)
 put(atrio, LOSETA, [F.at(-2.46, UMBRAL, 0), F.at(2.46, UMBRAL, 0), F.at(2.46, UMBRAL, -2.36), F.at(-2.46, UMBRAL, -2.36)], (0, 0, 1))
-pie, baja = UMBRAL-.51, 15.64-FLOOR
-put(atrio, ACERA, [F.at(-4.4, pie, 2.9), F.at(4.4, pie, 2.9), F.at(4.4, baja, 6.9), F.at(-4.4, baja, 6.9)], (0, 0, 1))
-put(atrio, ACERA, [F.at(-4.4, baja, 6.9), F.at(4.4, baja, 6.9), F.at(4.4, FOOT, 6.9), F.at(-4.4, FOOT, 6.9)], (*F.n, 0))
+pie, baja, E1, E2, A, B = UMBRAL-.45, 15.64-FLOOR, 3.32, 6.05, 4.3, 7.75
+F.plan(atrio, GRIS, [(-7.85, 0), (-7.85, E1), (7.85, E1), (7.85, 0)], FOOT, pie, False)
+put(atrio, ACERA, [F.at(-A-.1, pie-.004, E1-.01), F.at(A+.1, pie-.004, E1-.01), F.at(A+.1, baja, 6.9), F.at(-A-.1, baja, 6.9)], (0, 0, 1))
+put(atrio, ACERA, [F.at(-A-.1, baja, 6.9), F.at(A+.1, baja, 6.9), F.at(A+.1, FOOT, 6.9), F.at(-A-.1, FOOT, 6.9)], (*F.n, 0))
 for k in (-1, 1):
-    a, b = 4.4, 7.7
-    F.block(atrio, CREMA, *sorted((k*a, k*b)), FOOT, -1.2, 5.4, 5.62)
-    F.block(atrio, CREMA, *sorted((k*a, k*(a+.22))), FOOT, -1.2, 0, 5.4)
-    F.block(atrio, CREMA, *sorted((k*(b-.22), k*b)), FOOT, -1.2, 0, 5.4)
-    put(atrio, ('Concrete', '5d5140'), [F.at(k*(a+.2), -1.32, 0), F.at(k*(b-.2), -1.32, 0), F.at(k*(b-.2), -1.32, 5.42), F.at(k*(a+.2), -1.32, 5.42)], (0, 0, 1))
+    put(atrio, ACERA, [F.at(k*(A+.1), baja, 6.9), F.at(k*(A+.1), FOOT, 6.9), F.at(k*(A+.1), FOOT, E2-.05), F.at(k*(A+.1), pie+(baja-pie)*(E2-.05-E1)/(6.9-E1), E2-.05)], (-k, 0, 0))
+    for s0, s1, e0, e1 in ((A, A+.72, E2-.72, E2), (B-.72, B, E2-.72, E2), (B-.72, B, E1, E1+.72), (A, A+.72, E1, E1+.5)):   # Corner posts.
+        F.block(atrio, VERDOSO, *sorted((k*s0, k*s1)), FOOT, .0, e0, e1)
+        F.block(atrio, ROSADO, *sorted((k*(s0-.035), k*(s1+.035))), .0, .05, e0-.035, e1+.035)
+        F.block(atrio, ROSADO, *sorted((k*(s0-.06), k*(s1+.06))), .05, .1, e0-.06, e1+.06)
+    for s0, s1, e0, e1 in ((A+.7, B-.7, E2-.3, E2-.08), (A+.08, A+.3, E1+.48, E2-.7), (B-.3, B-.08, E1+.7, E2-.7), (A+.7, B-.7, E1+.02, E1+.22)):   # Lower panels and their moulded coping.
+        F.block(atrio, VERDOSO, *sorted((k*s0, k*s1)), FOOT, -.17, e0, e1)
+        F.block(atrio, ROSADO, *sorted((k*(s0-.03), k*(s1+.03))), -.17, -.12, e0-.03, e1+.03)
+        F.block(atrio, ROSADO, *sorted((k*(s0-.05), k*(s1+.05))), -.12, -.065, e0-.05, e1+.05)
+    put(atrio, TIERRA, [F.at(k*(A+.2), -.22, E1+.1), F.at(k*(B-.2), -.22, E1+.1), F.at(k*(B-.2), -.22, E2-.2), F.at(k*(A+.2), -.22, E2-.2)], (0, 0, 1))
+
+
+def planta(s, e, y):
+    return V(*F.at(s, y, e))
+
+
+def abanico(s, e, y, alto, hojas_=11, radio=.52):
+    """Small fan palm: dark fibrous trunk and round pleated leaves on long stems."""
+    rng, root = scene.rng, planta(s, e, y)
+    flora.limb(plantas, ('Foliage', '4a3b2b', 'bark'), [root, flora.add(root, (flora.UP, alto*.62))], [.085, .06], 6)
+    copa = flora.add(root, (flora.UP, alto*.6))
+    flora.lobe(plantas, ('Foliage', flora.FRONDS[0], 'leaf'), rng, flora.add(copa, (flora.UP, .22)), .5, .22, .2, 7, ((-.3, .8), (.4, .8)), .1, 1.6)
+    for i in range(hojas_):
+        a, sube = i*flora.GOLDEN, 1.25-1.15*i/hojas_
+        eje = flora.heading(a, sube)
+        p = flora.add(copa, (eje, .5))
+        hojas.tube(('Foliage', '5d7a34'), [copa, p], .012, 3)
+        cara = flora.heading(a, sube+pi/2)
+        lado = flora.cross(cara, eje)
+        for j in range(9):
+            w = (j-4)*.42
+            flora.spray(hojas, ('Foliage', flora.pick(rng, flora.FRONDS, 1-i/hojas_), 'plain'), p, flora.unit(flora.add((0, 0, 0), (eje, cos(w)), (lado, sin(w)))), cara, radio*(1-.03*abs(j-4)), radio*.27, .12, .62)
+
+
+FLOR = '3f6328', '50772f', '6c8d3b', 'c4402f'   # Low shrubs with a few red flowers.
+for k in (-1, 1):
+    for s, e, alto in ((A+.36, E2-.36, 1.0), (B-.36, E2-.36, 1.12), (B-.36, E1+.36, 1.0)):   # Clipped balls on the posts' beds.
+        x, z, h = planta(k*s, e, .0)
+        c, q = (x, z, h+alto*.58), alto*.46
+        flora.limb(plantas, ('Foliage', '6b5a44', 'bark'), [(x, z, h-.05), c], [.05, .04], 5)
+        flora.lobe(plantas, ('Foliage', flora.CLIPPED[1], 'leaf'), scene.rng, c, q, q, q, 10, ((-.8, .55), (-.4, .9), (.1, 1), (.55, .84), (.86, .5)), .03, 1.6)
+        flora.crown(hojas, scene.rng, [(c, q, q)], flora.CLIPPED, 54, q*.4, .1, .28, .85)
+    suelo = [planta(k*s, e, 0)[:2] for s, e in ((A+.36, E1+.6), (B-.36, E1+.8), (B-.36, E2-.8), (A+.36, E2-.8))]
+    flora.groundcover(scene, hojas, Polygon(suelo), lambda x, z: FLOOR-.22, .26)
+    usual, flora.BUSHY = flora.BUSHY, FLOR
+    for s, e, size in ((5.3, 5.55, .62), (6.0, 5.5, .7), (6.65, 5.55, .6), (4.75, 4.7, .55)):
+        x, z, h = planta(k*s, e, -.22)
+        flora.shrub(scene, hojas, x, z, h, size)
+    flora.BUSHY = usual
+abanico(-5.5, 4.6, -.22, 2.5), abanico(6.6, 4.3, -.22, 1.3, 8, .42)
+x, z, h = planta(5.5, 4.5, -.22)
+flora.palm(scene, hojas, plantas, x, z, h, 2.3, 11, 1.4)
+x, z, h = planta(-6.7, 4.35, -.22)
+flora.palm(scene, hojas, plantas, x, z, h, 2.0, 10, 1.2)
 
 # Nave --------------------------------------------------------------------------------------------------------
 nave, mnave, nnave = part('Nave'), part('Mid Nave aleros y vanos'), part('Near Nave detalle')
@@ -602,9 +816,10 @@ def techo(part_, near, color, axis, prof, a, b, step=.46, rib=.07, along='d', si
     """Barrel roof over an axis. prof from the ridge outward; ribs stay in the near part."""
     def q(x, t, y):
         return (axis+x, t, y) if along == 'd' else (t, axis+x, y)
+    fin = b if callable(b) else lambda _, fijo=b: fijo
     for k in sides:
         for (x, y), (v, w) in zip(prof, prof[1:]):
-            n = (k*(y-w), 0, v-x) if along == 'd' else (0, k*(y-w), v-x)
+            n, b = (k*(y-w), 0, v-x) if along == 'd' else (0, k*(y-w), v-x), fin(v)
             put(part_, color if v-x > .01 else edge, [q(k*x, a, y), q(k*x, b, y), q(k*v, b, w), q(k*v, a, w)], n if v-x > .01 else ((k, 0, 0) if along == 'd' else (0, k, 0)))
             if v-x < .01:
                 continue
@@ -667,7 +882,7 @@ for s, y in ((-.55, 16.25), (.55, 16.25), (-6.55, 13.3), (6.55, 13.3)):
 # Iron balcony of the first bay over its moulded box.
 E_.block(nave, NAVE2, 2.35, 7.1, 7.32, 7.52, -.55, .5)
 E_.block(mnave, NAVE, 2.35, 7.0, 5.0, 7.32, -.55, .12)
-E_.block(nnave, DURAZNO, 3.0, 6.3, 5.7, 6.75, .12, .16)
+E_.block(nnave, ('Concrete', 'efb98f'), 3.0, 6.3, 5.7, 6.75, .12, .16)
 for y in (7.62, 8.02, 8.48):
     nnave.tube(HIERRO, [V(*E_.at(s, y, e)) for s, e in ((2.4, .0), (2.4, .44), (7.05, .44), (7.05, .0))], .02, 4)
 for i in range(37):
@@ -676,12 +891,19 @@ for i in range(37):
 # East aisle: low roof over flat arches.
 AU = 65.0
 A_ = Plano(AU, 0, (0, 1), (1, 0))
-arcos = [(4.45, 1.85), (11.25, 2.0), (16.6, 1.75), (20.85, 1.55)]
+arcos = [(4.45, 1.85), (11.25, 2.0), (16.6, .5), (20.85, 1.55)]
 w = box(2.0, FOOT, 23.3, 3.9)
 for s, r in arcos:
-    h = [(s-r, FOOT), (s-r, 1.75), (s-r*.94, 2.15), (s-r*.75, 2.42), (s-r*.4, 2.58), (s, 2.62), (s+r*.4, 2.58), (s+r*.75, 2.42), (s+r*.94, 2.15), (s+r, 1.75), (s+r, FOOT)]
+    h = arco(s, r, FOOT, 2.62, 8) if r < 1 else [(s-r, FOOT), (s-r, 1.75), (s-r*.94, 2.15), (s-r*.75, 2.42), (s-r*.4, 2.58), (s, 2.62), (s+r*.4, 2.58), (s+r*.75, 2.42), (s+r*.94, 2.15), (s+r, 1.75), (s+r, FOOT)]
     w = w.difference(Polygon(h))
     A_.rim(mnave, NAVE2, h[:-1]+[h[-1]], -.35, 0, False, True)
+    if s < 5:   # Open into the porch, behind a grille.
+        for i in range(25):
+            q = s-r+.06+i*(2*r-.12)/24
+            A_.block(nnave, HIERRO, q-.011, q+.011, -1.6, 2.6-.5*(abs(q-s)/r)**3, -.2, -.178)
+        for y in (-1.5, .3, 1.7):
+            A_.block(nnave, HIERRO, s-r, s+r, y, y+.035, -.21, -.17)
+        continue
     A_.flat(nave, ('Concrete', '6a5d46'), box(s-r-.3, FOOT, s+r+.3, 2.8), -2.2)
     for a in (-1, 1):
         put(mnave, ('Concrete', '94825c'), [A_.at(s+a*(r+.3), FOOT, -.35), A_.at(s+a*(r+.3), 2.8, -.35), A_.at(s+a*(r+.3), 2.8, -2.2), A_.at(s+a*(r+.3), FOOT, -2.2)], (0, -a, 0))
@@ -704,14 +926,21 @@ w = Polygon([(60.15, FOOT), *escal, (65.1, FOOT)]).difference(Polygon(ar))
 P_.flat(nave, NAVE2, w)
 P_.rim(mnave, NAVE2, ar, -.35, 0, False, True)
 Plano(0, PD+.35, (1, 0), (0, 1)).flat(nave, NAVE2, Polygon([(60.15, 3), *escal, (65.1, 3)]).difference(Polygon(ar)))
+put(nave, NAVE2, [(59.9, D0-.01, FOOT), (60.2, D0-.01, FOOT), (60.2, D0-.01, 7.4), (59.9, D0-.01, 7.4)], (0, -1, 0))   # Closes the corner behind the front.
 put(nave, NAVE2, [(65.1, PD, FOOT), (65.1, PD+.35, FOOT), (65.1, PD+.35, 4.75), (65.1, PD, 4.75)], (1, 0, 0))
 for (a, b), (c, d) in zip(escal, escal[1:]):
     h = hypot(c-a, d-b)
     m = (b-d)/h, (c-a)/h
     put(mnave, ('Concrete', '6f6350'), [(a, PD-.05, b), (c, PD-.05, d), (c, PD+.4, d), (a, PD+.4, b)], (m[0], 0, m[1]))
     put(mnave, ('Concrete', '6f6350'), [(a, PD-.05, b), (c, PD-.05, d), (c, PD-.05, d-.1), (a, PD-.05, b-.1)], (0, -1, 0))
-put(nave, ('Concrete', '6a5d46'), [(60.2, 6.0, FOOT), (64.9, 6.0, FOOT), (64.9, 6.0, 3.5), (60.2, 6.0, 3.5)], (0, -1, 0))
-put(nave, LOSETA, [(60.15, 2, -1.2), (65, 2, -1.2), (65, 6, -1.2), (60.15, 6, -1.2)], (0, 0, 1))
+put(nave, ('Concrete', 'b99f74'), [(60.15, 6.45, FOOT), (64.9, 6.45, FOOT), (64.9, 6.45, 3.85), (60.15, 6.45, 4.3)], (0, -1, 0))
+put(mnave, ('Concrete', 'a58c64'), [(60.15, 2.35, 4.25), (64.65, 2.35, 3.85), (64.65, 6.45, 3.85), (60.15, 6.45, 4.25)], (0, 0, -1))
+put(nave, LOSETA, [(60.15, 2, -1.2), (65, 2, -1.2), (65, 6.45, -1.2), (60.15, 6.45, -1.2)], (0, 0, 1))
+Plano(64.65, 0, (0, -1), (-1, 0)).flat(mnave, NAVE2, box(-6.45, FOOT, -2.35, 3.86).difference(Polygon([(-s, y) for s, y in [(2.6, FOOT), (2.6, 1.75), (2.71, 2.15), (3.06, 2.42), (3.71, 2.58), (4.45, 2.62), (5.19, 2.58), (5.84, 2.42), (6.19, 2.15), (6.3, 1.75), (6.3, FOOT)]])))
+dentro = arco(3.55, .88, -1.2, 2.55, 8)   # Dark arched door in the nave wall, inside the porch.
+E_.flat(mnave, ('Concrete', '33281f'), Polygon(dentro), .03)
+E_.loft(nnave, NAVE2, [(3.55+(s-3.55)*1.14, y+(.12 if y > 0 else 0)) for s, y in dentro], .06, dentro, .05)
+E_.rim(nnave, NAVE2, [(3.55+(s-3.55)*1.14, y+(.12 if y > 0 else 0)) for s, y in dentro], 0, .06, False, False)
 E_.flat(nave, NAVE, box(D0, FOOT, 23.5, 5.9)), E_.flat(nave, NAVE, box(23.5, FOOT, D1, 4.52), -.55)
 # West aisle and back rooms: no photo shows them, so they stay plain.
 W_ = Plano(39.25, 0, (0, -1), (-1, 0))
@@ -727,26 +956,26 @@ for d, n in ((35, -1), (41.5, 1)):
 
 # Transept: a scrolled gable, lower barrel roof behind it -------------------------------------------------------
 cruc, mcruc, ncruc = part('Crucero'), part('Mid Crucero remates'), part('Near Crucero detalle')
-G_ = Plano(65.75, 0, (0, 1), (1, 0))
-GC = 27.6
+GC, OJ, OY = 27.6, 27.65, 5.4   # Axis of the gable; centre of its round window.
+G_ = Curvo(65.5, 0, (0, 1), (1, 0), GC, 1.0, 4.3)   # Bulge solved from four panoramas: 1.0 m, error 0.3 m.
 HASTIAL = [(-4.3, FOOT), (-4.3, 8.75), (-4.55, 8.95), (-4.55, 9.25), (-4.2, 9.45), (-4.05, 9.95), (-2.35, 10.0), (-2.1, 10.15), (-1.85, 10.55), (-1.45, 10.78), (-1.1, 11.1), (-.7, 11.5), (-.3, 11.68), (.1, 11.68), (.55, 11.5), (.9, 11.1), (1.15, 10.72), (1.6, 10.4), (1.85, 10.1), (2.1, 9.98),
            (3.3, 9.95), (3.45, 9.6), (3.85, 9.35), (4.1, 9.15), (4.1, 8.85), (4.0, 8.7), (4.0, FOOT)]
-hast = [(GC+a, b) for a, b in HASTIAL]
+hast = G_.densa([(GC+a, b) for a, b in HASTIAL])
 g = Polygon(hast)
-ojo = [(27.45+.97*cos(tau*i/20), 5.55+.97*sin(tau*i/20)) for i in range(20)]
-nic, sl = arco(27.7, .4, 8.5, 10.3, 8), [arco(s, .15, 1.45, 4.0, 4) for s in (25.15, 29.95)]
+ojo = [(OJ+.97*cos(tau*i/16), OY+.97*sin(tau*i/16)) for i in range(16)]
+nic, sl = arco(27.7, .4, 8.5, 10.3, 8), [arco(s, .15, 1.45, 4.0, 4) for s in (25.4, 29.9)]
 for h in (ojo, nic, *sl):
     g = g.difference(Polygon(h))
 G_.flat(cruc, NAVE, g)
 for h, e, color in ((ojo, -.35, NEGRO), (nic, -.3, NAVE2), (sl[0], -.3, NEGRO), (sl[1], -.3, NEGRO)):
     G_.flat(cruc, color, Polygon(h), e)
     G_.rim(mcruc, NAVE2, h, e, 0, True, True)
-G_.loft(ncruc, NAVE2, [(27.45+(s-27.45)*1.07, 5.55+(y-5.55)*1.07) for s, y in ojo+ojo[:1]], .05, ojo+ojo[:1], .02)
+G_.loft(ncruc, NAVE2, [(OJ+(s-OJ)*1.07, OY+(y-OY)*1.07) for s, y in ojo+ojo[:1]], .05, ojo+ojo[:1], .02)
 for a in range(3):
     w = pi*a/3
-    ncruc.tube(HIERRO, [V(*G_.at(27.45-.95*cos(w), 5.55-.95*sin(w), -.33)), V(*G_.at(27.45+.95*cos(w), 5.55+.95*sin(w), -.33))], .02, 4)
+    ncruc.tube(HIERRO, [V(*G_.at(OJ-.95*cos(w), OY-.95*sin(w), -.33)), V(*G_.at(OJ+.95*cos(w), OY+.95*sin(w), -.33))], .02, 4)
 G_.rim(mcruc, NAVE2, hast, -.45, 0, False, False)
-Plano(65.3, 0, (0, -1), (-1, 0)).flat(cruc, NAVE2, Polygon([(-a, b) for a, b in hast if b > 0]))
+Curvo(65.05, 0, (0, -1), (-1, 0), -GC, -1.0, 4.3).flat(cruc, NAVE2, Polygon([(-a, max(b, 7)) for a, b in hast]))
 for (a, b), (c, d) in zip(hast[2:-3], hast[3:-2]):   # Red tile coping along the whole curve.
     h = hypot(c-a, d-b)
     m = -(d-b)/h, (c-a)/h
@@ -757,7 +986,8 @@ for (a, b), (c, d) in zip(hast[2:-3], hast[3:-2]):   # Red tile coping along the
     put(mcruc, TEJA2, [G_.at(*q[0], .12), G_.at(*q[1], .12), G_.at(*q[1], 0), G_.at(*q[0], 0)], (0, -m[0], -m[1]))
 for d, n, y in ((GC-4.0, -1, 7.4), (GC+3.9, 1, 7.3)):
     put(cruc, NAVE, [(MU-.5, d, FOOT), (65.4, d, FOOT), (65.4, d, y), (MU-.5, d, y)], (0, n, 0))
-techo(cruc, ncruc, TEJA2, GC-.05, [(0, 10.2), (1.4, 10.0), (2.5, 9.5), (3.25, 8.85), (3.25, 8.72), (4.3, 7.15)], MU-.5, 65.35, .42, .06, 'u')
+for k, fin in ((1, (4.3, 7.15)), (-1, (4.02, 7.56))):   # The north eave stays behind the gable.
+    techo(cruc, ncruc, TEJA2, GC-.05, [(0, 10.2), (1.4, 10.0), (2.5, 9.5), (3.25, 8.85), (3.25, 8.72), fin], MU-.5, lambda x: 65.2+max(0, 1-(x/4.3)**2), .42, .06, 'u', (k,))
 
 # Apse: round hall, choir with its own roof, white half dome ------------------------------------------------------
 abs_, mabs, nabs = part('Ábside'), part('Mid Ábside vanos'), part('Near Ábside detalle')
@@ -780,7 +1010,7 @@ for i in range(8):
         w = Polygon([(0, FOOT), *(top if visto else top[::2]), (h, FOOT)])
         if visto:
             alta, baja = arco(h/2, .4, 5.0, 8.4, 4), arco(h/2, .33, 1.3, 3.1, 4)
-            for q, y0, y1 in ((alta, 5.0, 8.4), (baja, 1.3, 3.1)):
+            for q, y0, y1 in ((alta, 5.0, 8.4), (baja, 1.3, 3.1))[:1 if i < 2 else 2]:   # The canopy hides the first six below.
                 w = w.difference(Polygon(q))
                 G.flat(abs_, VITRAL2, Polygon(q), -.3)
                 G.rim(mabs, BLANCO, q, -.3, 0, True, True)
@@ -846,8 +1076,18 @@ prof = [(CU+7.9, C0), (CX, C0), (CX, 40.5), (61.0, C1), (CU+6.6, C1)]
 S_ = Plano(0, 0, (1, 0), (0, 1))
 S_.plan(mar, PALIDO, prof, 3.45, 4.3)
 S_.plan(mar, BLANCO, [(CU+7.9, C0-.08), (CX+.08, C0-.08), (CX+.08, 40.56), (61.03, C1+.08), (CU+6.6, C1+.08)], 4.3, 4.42)
-for p, q, n in (((64.9, 40.4), (62.5, 41.1), (.27, .96)), ((64.9, 40.4), (64.9, 39.7), (1, 0)), ((64.9, 39.7), (62.5, 40.4), (-.27, -.96)), ((62.5, 41.1), (62.5, 40.4), (-1, 0))):   # White wall that carries its south end.
-    put(mar, BLANCO, [(*p, FOOT), (*q, FOOT), (*q, 3.46), (*p, 3.46)], (*n, 0))
+S_.plan(mar, BLANCO, [(60.4, 40.0), (64.9, 40.0), (64.9, 40.45), (61.0, 41.6), (59.5, 41.6)], FOOT, 3.46, False)   # White wall of its south end, closed against the apse.
+S_.plan(mar, ('Concrete', '4c4540'), [(64.35, 35.8), (64.8, 35.8), (64.8, 36.9), (64.35, 36.9), (64.35, 35.8)], FOOT, 3.46, False)   # Dark post under the middle.
+M_ = Plano(62.2, 0, (0, 1), (1, 0))
+w = box(31.4, FOOT, 37.9, 3.46)
+for q, y0, e in ((arco(33.65, .47, 1.25, 2.9, 6), 1.25, -.16), (arco(32.15, .6, -1.3, 2.98, 6), -1.3, -.22), (arco(36.5, .5, -1.3, 2.95, 6), -1.3, -.22)):   # The third shows only in 1499934, behind the post.
+    w = w.difference(Polygon(q))
+    M_.flat(mar, NEGRO, Polygon(q), e), M_.rim(mar, NAVE2, q, e, 0, True, True)
+    c, r = (q[0][0]+q[-1][0])/2, (q[-1][0]-q[0][0])/2
+    M_.loft(nabs, BLANCO, [(c+(s-c)*1.16, y+(.08 if y > y0 else 0)) for s, y in q], .03, q, .03)
+M_.flat(mar, NAVE2, w)
+put(mar, NAVE2, [(62.2, 37.9, FOOT), (61.0, 37.9, FOOT), (61.0, 37.9, 3.46), (62.2, 37.9, 3.46)], (0, 1, 0))
+Plano(61.85, 0, (0, 1), (1, 0)).flat(mar, ('Concrete', '3b3733'), box(37.9, FOOT, 40.0, 3.46))   # Dark recess beside the white wall.
 o = [(36.2+.3*cos(tau*a/16), 3.87+.3*sin(tau*a/16)) for a in range(17)]
 Plano(CX, 0, (0, 1), (1, 0)).loft(nabs, BLANCO, o, .05, [(36.2+(s-36.2)*.68, 3.87+(y-3.87)*.68) for s, y in o], .05)
 Plano(CX, 0, (0, 1), (1, 0)).rim(nabs, BLANCO, o, 0, .05, False, False)
@@ -1073,15 +1313,31 @@ for r in (1, 3):
         antepecho(B_, mblo, nblo, -c, 1.22, y-1.28, y-.08, .85, TOSTADO)
     for s in (-.3, .3):
         hb(arco(3.67+s, .2, y-.35, y+1.05, 4), cols=1, trans=y+.75)
-cuts.append(vano(B_, blo, mblo, nblo, rect(3.2, 1.0, FOOT, -1.0), .7, NEGRO, None, sill=False))   # Garage under the canopy.
+cuts.append(vano(B_, blo, mblo, nblo, rect(3.4, 1.15, FOOT, -1.0), .7, NEGRO, None, sill=False))   # Garage under the canopy.
 B_.flat(blo, TOSTADO, Polygon(par).difference(shapely.union_all(cuts)))
-B_.block(mblo, PALIDO, -BU1, 4.2, -.75, -.02, 0, 1.2)
-B_.block(nblo, CREMA2, -BU1, 4.24, -.02, .06, 0, 1.25)
+B_.block(mblo, PALIDO, -BU1, 4.72, -.75, -.02, 0, 1.2)
+B_.block(nblo, CREMA2, -BU1, 4.72, -.02, .06, 0, 1.25)
+# Low front room of the ground floor: door, arched door, window and a white balustrade before them.
+SALA, e = Plano(0, BD0-2.2, (-1, 0), (0, -1)), -2.72
+w = box(4.85, FOOT, -BU0-.03, -.78)
+for pts, kw in ((rect(5.4, .38, e, -1.02), dict(glass=('Concrete', '3a2d28'), frame=None, sill=False)), (arco(8.5, .57, e, -1.0, 6), dict(glass=('Concrete', '3a2521'), frame=None, sill=False)), (rect(9.95, .2, -2.4, -1.42), dict(cols=1))):
+    w = w.difference(vano(SALA, mblo, mblo, nblo, pts, trim=TOSTADO2, **kw))
+SALA.flat(mblo, TOSTADO, w)
+for u, n in ((-4.85, 1), (BU0+.03, -1)):
+    put(mblo, TOSTADO, [(u, BD0, FOOT), (u, BD0-2.2, FOOT), (u, BD0-2.2, -.78), (u, BD0, -.78)], (n, 0, 0))
+B_.block(mblo, PALIDO, 4.75, -BU0-.01, -.8, -.05, 0, 2.5)
+B_.block(nblo, CREMA2, 4.75, -BU0-.01, -.05, .03, 0, 2.55)
+B_.block(mblo, BLANCO, 5.9, 9.2, -2.27, -2.18, 3.0, 3.2), B_.block(mblo, BLANCO, 5.9, 9.2, FOOT, -2.62, 3.0, 3.2)
+for s in (5.98, 7.55, 9.12):
+    B_.block(mblo, BLANCO, s-.1, s+.1, FOOT, -2.14, 2.98, 3.22)
+for i in range(18):
+    s = 6.2+i*.155+(.16 if i > 7 else 0)
+    torno(nblo, BLANCO, s*-1, BD0-3.1, [(.045, -2.62), (.03, -2.58), (.055, -2.48), (.03, -2.36), (.045, -2.27)], 6, lid=False)
 B_.rim(blo, TOSTADO2, par[1:-1], -.3, 0, False, False)
 B_.rim(nblo, TOSTADO2, par[1:-1], 0, .05, False, False)
 for (a, b), (c, d) in zip(par[1:-2], par[2:-1]):
     put(nblo, TOSTADO2, [B_.at(a, b, .05), B_.at(c, d, .05), B_.at(c, d-.1, .05), B_.at(a, b-.1, .05)], (*B_.n, 0))
-Plano(0, BD0+.3, (1, 0), (0, 1)).flat(blo, TOSTADO, Polygon([(-s, max(y, 19.5)) for s, y in par]))
+Plano(0, BD0+.3, (1, 0), (0, 1)).flat(blo, TOSTADO, Polygon([(-s, max(y, 19)) for s, y in par]))
 # West wall: groups of three wide windows, rows repeated at the storey height.
 WW = Plano(BU0, 0, (0, -1), (-1, 0))
 w = box(-BD1, FOOT, -BD0, 20.3)
@@ -1095,22 +1351,28 @@ for r in range(4):
         w = w.difference(vano(WW, blo, mblo, nblo, pts, jamb=TOSTADO2, trim=None if small else TOSTADO2, trans=None if small else y+1.02))
 WW.flat(blo, TOSTADO, w)
 # East side over the wing: two ledges and two hooded windows per storey.
-EE = Plano(BU1, 0, (0, 1), (1, 0))
-w = box(BD0, FOOT, BD1, 20.3)
-for y in (12.5, 16.9):
-    for d in (5.5, 9.9):
-        w = w.difference(vano(EE, blo, mblo, nblo, arco(d, .5, y, y+1.7, 4), jamb=DURAZNO, trim=DURAZNO, trans=y+1.15))
-        alero(EE, mblo, d, .95, y+1.85, .3, color=DURAZNO)
+EE, ALERO = Plano(BU1, 0, (0, 1), (1, 0)), 2.2   # Behind ALERO the front parapet stops and the eave is the top.
+w = Polygon([(BD0, FOOT), (BD1, FOOT), (BD1, 19.2), (ALERO, 19.2), (ALERO, 20.3), (BD0, 20.3)])
+for y in (12.2, 15.98):   # Two-leaf windows; only the upper pair and one head below show over the wing.
+    for d in (3.7, 7.75, 11.8):
+        w = w.difference(vano(EE, blo, mblo, nblo, rect(d, .85, y, y+1.28), jamb=DURAZNO, frame=None, trim=CREMA))
+        EE.block(mblo, CREMA, d-.15, d+.15, y, y+1.28, -.17, .02)
+        if y < 15:
+            alero(EE, mblo, d, 1.15, y+1.5, .3, color=DURAZNO)
 EE.flat(blo, DURAZNO, w)
 for y in (10.55, 14.45):
-    EE.block(mblo, DURAZNO, BD0, BD1, y, y+.22, 0, .7), EE.block(mblo, DURAZNO, BD0, BD1, y-.2, y, 0, .4)
+    EE.block(mblo, CREMA, BD0, BD1, y, y+.22, 0, .7), EE.block(mblo, DURAZNO, BD0, BD1, y-.2, y, 0, .4)
+EE.block(mblo, CREMA, BD0, BD1, 18.3, 19.24, 0, 1.0), EE.block(mblo, COBRE, BD0+.05, BD1-.05, 18.2, 18.3, 0, .95)   # Deep eave with a warm soffit.
 Plano(0, BD1, (1, 0), (0, 1)).flat(blo, TOSTADO, box(BU0, FOOT, BU1, 20.3))
-put(blo, TECHO, [(BU0, BD0, 19.7), (BU1, BD0, 19.7), (BU1, BD1, 19.7), (BU0, BD1, 19.7)], (0, 0, 1))
-for P, a, b in ((Plano(BU0+.25, 0, (0, 1), (1, 0)), BD0+.3, BD1), (Plano(BU1-.25, 0, (0, -1), (-1, 0)), -BD1, -BD0-.3), (Plano(0, BD1-.25, (-1, 0), (0, -1)), -BU1, -BU0)):
-    P.flat(blo, TOSTADO, box(a, 19.7, b, 20.3))
-for q in (((BU0, BD0+.3), (BU0+.25, BD1)), ((BU1-.25, BD0+.3), (BU1, BD1)), ((BU0+.25, BD1-.25), (BU1-.25, BD1))):
+put(blo, TECHO, [(BU0, BD0, 19.19), (BU1, BD0, 19.19), (BU1, BD1, 19.19), (BU0, BD1, 19.19)], (0, 0, 1))
+for P, a, b in ((Plano(BU0+.25, 0, (0, 1), (1, 0)), BD0+.3, BD1), (Plano(BU1-.25, 0, (0, -1), (-1, 0)), -ALERO, -BD0-.3), (Plano(0, BD1-.25, (-1, 0), (0, -1)), -BU1, -BU0)):
+    P.flat(blo, TOSTADO, box(a, 19.1, b, 20.3))
+for q in (((BU0, BD0+.3), (BU0+.25, BD1)), ((BU1-.25, BD0+.3), (BU1, ALERO)), ((BU0+.25, BD1-.25), (BU1, BD1))):
     (a, b), (c, d) = q
     put(blo, TOSTADO2, [(a, b, 20.3), (c, b, 20.3), (c, d, 20.3), (a, d, 20.3)], (0, 0, 1))
 
+Plano(0, ALERO, (1, 0), (0, 1)).flat(blo, TOSTADO, box(BU1-.25, 19.1, BU1, 20.3))
+Plano(BU1, 0, (0, 1), (1, 0)).flat(blo, TOSTADO, box(BD1-.25, 19.19, BD1, 20.3))
+
 if __name__ == '__main__':
-    scene.build('Santuario Nacional del Corazón de María, convent wing and west block', limit=90000, far_limit=4000)
+    scene.build('Santuario Nacional del Corazón de María, convent wing and west block', limit=110000, far_limit=4000)
