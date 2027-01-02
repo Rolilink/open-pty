@@ -67,6 +67,10 @@ SCENES = {
         title='Marbella · Torres altas', issue=1604, base=[0, -860],
         window=[-260, -1040, 260, -700], feature='w146827880', streets=[],
         replaces=['w146827880', 'w383697949', 'w660911127', 'w1282265766', 'w1212654377']),
+    'argentinaoeste': dict(
+        title='El Cangrejo · Avenida Argentina, tramo oeste', issue=657, base=[-1110, -1990],
+        window=[-1360, -2160, -840, -1800], feature='w383884524',
+        streets=['w383884524', 'w1256626414', 'w179864690', 'w179864698']),
     'viaespanaaltas': dict(
         title='Vía España · Torres altas', issue=657, base=[-950, -1420],
         window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],
