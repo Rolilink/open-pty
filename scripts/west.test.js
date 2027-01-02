@@ -145,9 +145,11 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
-    assert.deepEqual(names,finishes.sort())
+    // A ruin has no glass. Area scenes may leave out a group but never add one.
+    if(areaScenes[m.id])assert.ok(names.length>=2&&new Set(names).size===names.length&&names.every(n=>finishes.includes(n)),m.id+' '+names)
+    else assert.deepEqual(names,finishes.sort())
     const primitives=doc.meshes.flatMap(m=>m.primitives)
-    assert.equal(primitives.length,4)
+    assert.equal(primitives.length,areaScenes[m.id]?names.length:4)
     assert.ok(primitives.every(p=>p.attributes.COLOR_0!=null && p.indices!=null))
     const lockRadius={naoscalzada:905,naossendero:895,naosbosque:755,
       cocolicanal:910,cocolipresas:1120,cocolitaller:980,
