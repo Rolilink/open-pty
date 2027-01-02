@@ -197,7 +197,7 @@ def deck(x, z):
     return acera(x, z)+.75*min(smooth((s-DECK[0])/(DECK[1]-DECK[0])), smooth((DECK[3]-s)/(DECK[3]-DECK[2])))
 
 
-ends = [(a[0], a[2]) for a, m in zip(arms[2:], MOUTHS[2:]) if m[0] != 'w368474378']    # Aquilino keeps its level across the seam, and the ribbon of José de la Cruz Herrera is wider and lies as high as this road
+ends = [(a[0], a[2]) for a, m in zip(arms[2:], MOUTHS[2:]) if m[0] not in ('w368474378', 'w38023863')]    # Aquilino and both arms of José de la Cruz Herrera keep their level across the seam
 
 
 def calzada(x, z):
@@ -231,6 +231,27 @@ entrada = cut(-AQ_HALF-AQ_DEEP, -AQ_HALF+.3, 20.8, 29, AQ).intersection(land)
 drives.append(cut(-AQ_HALF-7, -AQ_HALF, 20.8, 29, AQ).intersection(land))
 ramp_area, drive_area = merge(entrada, *[r[2] for r in ramps]), merge(*drives)
 
+# Calle José de la Cruz Herrera goes on in its own scene on both sides. Its stations grow northward from there: 91 at the south seam, 137 on Calle 50, 161 at the north seam.
+SUR, NORTE, grietas = arms[7][0], arms[8][0], Random(137)
+FRAMES[SUR], FRAMES[NORTE] = Frame(SUR), Frame(NORTE)
+
+
+def jch(s, v):
+    return FRAMES[SUR].at(137-s, -v)[0] if s < 137 else FRAMES[NORTE].at(s-137, v)[0]
+
+
+# Floor that lies flush with the road: a sliver of the south court and the drive on the north side, up to the low curved kerb of the corner.
+RIM = [(160.3, 3.62), (161.2, 3.9), (162, 4.7), (162.5, 5.7), (162.7, 6.7), (162.5, 7.8), (162, 8.9), (161, 9.9), (159.6, 10.6)]
+paso = Polygon([jch(*q) for q in (*RIM[:8], (161, 20), (165, 20), (165, 1), (160.9, 1), (160.9, 3.5))]).buffer(0).intersection(land)
+raso = merge(paso, Polygon([jch(*q) for q in ((90.8, -4.3), (97.8, -4.3), (97.8, -6.3), (90.8, -6.3))]).intersection(land))
+orilla = merge(road, LineString([jch(s, 1.5) for s in (161, 165, 171)]))
+
+
+def bajo(x, z):
+    """Flush floor: it climbs to the level of the walks over 2.3 m."""
+    return ground(x, z)+ROAD+.025+(WALK-ROAD-.025)*smooth((orilla.distance(Point(x, z))-.5)/2.3)
+
+
 # Roadway ------------------------------------------------------------------------
 calle = scene.part('Suelo', 'Near Calzada')
 paint = scene.part('Suelo', 'Near Marcas viales')
@@ -254,6 +275,9 @@ for i in range(2, 7):                                     # old slabs of Aquilin
 piece = arms[0][0].buffer(9, cap_style='flat').intersection(rest).difference(main.buffer(2))
 floor(calle, ('Ground', '52504d', 'asphalt'), piece, calzada, arms[0][0])
 rest = rest.difference(piece)
+losa = merge(cut(-16, 8.6, 9.3, 46, SUR), cut(-5, 5, 0, 12, LINK)).intersection(rest).difference(main.buffer(2))    # concrete south of the crossing, as in the scene that goes on there
+floor(calle, ('Ground', '958c7f', 'asphalt'), losa, calzada, SUR)
+rest = rest.difference(losa)
 for line, half, reach, *_ in arms:                       # side streets have their own joints
     piece = line.buffer(half+4, cap_style='flat').intersection(rest).difference(main.buffer(2))
     floor(calle, OLD if half > 4 else ASPHALT, piece, calzada, line)
@@ -309,8 +333,20 @@ for side in (-1, 1):
 for line, half, *_ in arms[:1]+arms[2:7]+arms[8:]:
     for v in (-half+.35, half-.35):
         stripe(v, 15, FRAMES.setdefault(line, Frame(line)).length-2, .1, FADED, line)
-for v, w, c in ((1.15, .12, WHITE), (-2, .11, FADED), (4.25, .11, FADED)):
-    stripe(v, 17, 44, w, c, arms[7][0])
+for w, c, *pts in ((.12, WHITE, (90.8, -3.7), (105, -3.75), (120.5, -4.15)), (.12, WHITE, (93.6, -.64), (99, -.85), (105, -.95), (120.5, -1.15)), (.11, FADED, (90.8, 2.75), (106.5, 2.05))):
+    floor(paint, c, LineString([jch(*q) for q in pts]).buffer(w/2, cap_style='flat', join_style='mitre').intersection(losa), calzada, SUR, .012)
+JUNTA = ('Ground', '6f6b63', 'plain')                       # slab joints and a few cracks
+juntas = [[(s, -6), (s, 20)] for s in (93.4, 98.6, 103.5, 108.8, 113.7, 118.9, 123.6)]+[[(90.8, 1.19), (107.5, 1.5)]]
+floor(paint, JUNTA, merge(*[LineString([jch(*q) for q in pts]).buffer(.025, cap_style='flat') for pts in juntas]).intersection(losa), calzada, SUR, .008)
+
+
+def rajada(s, v, run, side, wide=.016):
+    """Irregular crack from a station, run metres along the street and side metres across it."""
+    n = max(5, int((run*run+side*side)**.5/.3))
+    return LineString([jch(s+run*i/n+grietas.uniform(-.06, .06), v+side*i/n+grietas.uniform(-.06, .06)) for i in range(n+1)]).buffer(wide/2, cap_style='flat', join_style='mitre')
+
+
+floor(calle, ('Ground', '57534c', 'plain'), merge(*[rajada(*q) for q in ((92, 2.2, 3.2, .5), (96.2, -2.9, 1, 1.8), (101, .2, 4, -.5), (106.2, -3.3, .6, 2.2), (111, -2.6, 4.4, .5), (116.4, -3.6, .7, 2.1))]).intersection(losa), calzada, SUR, .009)
 for v, start in ((-1.7*isle, 20), (2.5*isle, 12)):
     stripe(v, start, LINK.length-9, .14, WHITE, LINK)
 # Aquilino: slab joints, double yellow line, stop line and a crossing of worn bars beside Calle 50.
@@ -426,7 +462,26 @@ for s0, s1, v, step in ((310, 352, -LANE, 1.9), (236, 306, LANE, 9.5), (322, 388
 
 # Kerbs and driveway ramps ---------------------------------------------------------
 bordes = scene.part('Suelo', 'Near Bordillos')
-left = land.difference(merge(ramp_area, deck_area))
+left = land.difference(merge(ramp_area, deck_area, raso))
+bordillo = LineString([jch(*q) for q in RIM])
+floor(bordes, ('Ground', '8f8b83', 'asphalt'), paso, bajo, NORTE, 0, paso)
+floor(bordes, ('Ground', '948f85', 'asphalt'), raso.difference(paso), bajo, SUR, 0, raso)
+# The concrete of the drive is broken near the road: long open joints and short cracks between them.
+roto = merge(*[rajada(s, v, a, b, w) for s, v, a, b, w in (
+    (161, 2.9, 3, .3, .03), (161.6, 3.7, 2.4, .5, .02), (163.1, 1.5, .2, 5, .03), (162.9, 6.4, 1.2, .2, .025), (162.2, 4.5, .9, -1.5, .016),
+    (161.1, 1.9, .7, .5, .012), (161.3, 2.5, .6, -.5, .012), (161.9, 1.6, .2, 1.1, .012), (162.1, 2.3, .8, -.2, .012), (162.5, 1.6, .3, .6, .012), (161.7, 2.8, .2, .7, .01), (162.5, 2.9, .5, .7, .01))])
+floor(bordes, ('Ground', '57534c', 'plain'), roto.intersection(paso.buffer(-.02)), bajo, NORTE, .009, paso)
+scene.riser(bordes, KERB, raso.boundary.intersection(road.buffer(.03)), lambda x, z: calzada(x, z)-.03, bajo, .6)
+scene.riser(bordes, KERB, raso.boundary.difference(merge(road, land.difference(raso)).buffer(.03)), lambda x, z: ground(x, z)-.1, lambda x, z: bajo(x, z)-.005, .6)
+canto = bordillo.buffer(.09, cap_style='flat').intersection(land)
+
+
+def lomo(x, z):
+    return acera(x, z)+.02+.1*smooth((NORTE.distance(Point(x, z))-3.6)/1.2)
+
+
+floor(bordes, KERB, canto, lomo, NORTE, 0, canto)
+scene.riser(bordes, KERB, canto.boundary, lambda x, z: bajo(x, z)-.03, lomo, .6)
 ring = left.intersection(road.buffer(.17))
 curb = left.boundary.intersection(road.buffer(.03)).difference(ramp_area.buffer(.01))
 paintzones = [(WORN, cut(6, 14, 0, 20, AQ).intersection(zone(1, 142, 160, 5, 22))), (YELLOW, zone(1, 603, 645, 4, 12)), (YELLOW, zone(1, 197, 232, 4, 20)), (WORN, zone(1, 327, 347, 4, 12)), (YELLOW, zone(1, 690, 704, 4, 12)),
@@ -669,7 +724,8 @@ service = merge(*[line.buffer(w/2+.4) for ref, w, line in scene.roads if scene.d
 ribbons = merge(*[line.buffer(w/2+.02, cap_style='flat') for ref, w, line in scene.roads
                   if scene.data.get(ref, {}).get('tags', {}).get('highway') != 'service' and ref not in scene.plan['streets']])
 beyond = merge(*[line.buffer(half+2.5, cap_style='flat') for line, half, *_ in arms[:2]]).difference(SEAM)    # Aquilino goes on here
-bank = plate.buffer(1.6, join_style='mitre').difference(merge(plate, outside, ribbons, beyond, SOHO)).intersection(scene.frame.buffer(12))
+seguida = merge(*[Polygon([jch(*q) for q in ring_]) for ring_ in (((84, -4.3), (108.2, -4.3), (108.2, -8.5), (84, -8.5)), ((163.5, 1), (167, 1), (167, 8), (163.5, 8)))])    # the floor of José de la Cruz Herrera lies here
+bank = plate.buffer(1.6, join_style='mitre').difference(merge(plate, outside, ribbons, beyond, seguida, SOHO)).intersection(scene.frame.buffer(12))
 banks = scene.part('Suelo', 'Near Taludes')
 
 
@@ -679,7 +735,7 @@ def fall(x, z):
 
 floor(banks, APRON, bank.intersection(service), fall)
 floor(banks, LAWN, bank.difference(service), fall)
-edge = land.boundary.difference(merge(bank, road, outside).buffer(.05))
+edge = land.boundary.difference(merge(bank, road, outside, raso).buffer(.05))
 scene.riser(banks, KERB, edge, lambda x, z: ground(x, z)-.1, lambda x, z: acera(x, z)-.01, 5)
 scene.riser(banks, ASPHALT, road.boundary.difference(merge(land, ribbons, outside, bank).buffer(.06)), lambda x, z: ground(x, z)-.05, lambda x, z: calzada(x, z)-.01, 5)
 
@@ -688,8 +744,9 @@ scene.riser(banks, ASPHALT, road.boundary.difference(merge(land, ribbons, outsid
 below = land.buffer(9).intersection(walls.buffer(.03)).difference(merge(land, road, uruguay))
 floor(scene.part('Suelo', 'Near Pisos bajo voladizos'), ('Ground', '8f8b83', 'slab'), below, acera, L, -.03)
 grass = merge(*[a for a, _ in lawns]).buffer(0)
-layers = ((('Ground', '5f5e5c', 'plain'), merge(road, ramp_area), lambda x, z: ground(x, z)+ROAD),
-          (('Ground', '98938a', 'plain'), merge(land.difference(merge(ramp_area, grass)), below), acera),
+layers = ((('Ground', '5f5e5c', 'plain'), merge(road, ramp_area, raso).difference(losa), lambda x, z: ground(x, z)+ROAD),
+          (('Ground', '8b867d', 'plain'), losa, lambda x, z: ground(x, z)+ROAD),
+          (('Ground', '98938a', 'plain'), merge(land.difference(merge(ramp_area, grass, raso)), below), acera),
           (('Ground', LAWN[1], 'plain'), grass.intersection(land), acera))
 for name, size, drop in (('Mid Base', 10, -.07), ('Base lejana', 15, -.22)):
     under = scene.part('Suelo', name)
@@ -1183,6 +1240,20 @@ def cobertizo(part, x, z, h, a, size=14):
 
 
 # Shelter in front of the billboards, seen from both directions. Nearest and far ends are read from the photo cameras.
+# Two blank boards on thin dark posts and a yellow post behind the curved kerb of the north corner. Three photo cameras cross there.
+tableros = scene.part('Mobiliario', 'Mid Tableros de la entrada')
+for s, v, wide, low, high, upper in ((160.1, 8.5, 1.9, 1.35, 2.7, 'cfcdc6'), (156.8, 7.6, 1.7, 1.5, 2.6, None)):
+    (x, z), a = FRAMES[NORTE].at(s-137, v)
+    n = a[0]*.55+a[1]*.835, a[1]*.55-a[0]*.835               # faces the drive and the traffic that comes down the street
+    f = kit.Local(tableros, x, z, acera(x, z), n)
+    f.box(DARK, -.04, .04, -.04, .04, -.05, low+.1)
+    f.box(DARK, -.03, .03, -wide/2, wide/2, low, high, foot=True)
+    for k, name in ((-1, '-u'), (1, '+u')):
+        f.panel(('Metal', '2f6fb4'), name, k*.036, -wide/2+.02, wide/2-.02, low+.02, high-.02 if upper is None else low+.5)
+        if upper:
+            f.panel(('Metal', upper), name, k*.036, -wide/2+.02, wide/2-.02, low+.5, high-.02)
+x, z = jch(161.1, 8.7)
+tableros.post(yellow_post, (x, z), (x, z), acera(x, z)-.05, acera(x, z)+1.15, .065, .065, 8, foot=False)
 x, z, a = at(339.4, 9.7)
 print('shelter grade', [round(acera(*at(s, 9.7)[:2])-acera(x, z), 2) for s in (332.4, 346.4)])
 cobertizo(scene.part('Mobiliario', 'Mid Parada de las vallas'), x, z, acera(x, z), a)

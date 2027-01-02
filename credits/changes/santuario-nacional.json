@@ -1,0 +1,41 @@
+{
+  "key": "santuario-nacional",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Santuario Nacional del Corazón de María in Obarrio, with its carved front, nave, apse, convent wing and west block. Heights, carving and planters are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the church with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the church. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/santuarionacional": {
+      "before": null,
+      "after": "5cab4156cb8f6e26189addddf3a490cf15debc87a66c5af7b59b7c7edc5dd706"
+    },
+    "district/w382498099": {
+      "before": "5d79ae3a41e117f74e60c5c1dd78a4f6cae54306c0b6e60c6b7f25c6b3a902fd",
+      "after": null
+    }
+  }
+}

@@ -8,7 +8,7 @@ Lane edges, sidewalk widths and planting positions between photographed points a
 
 ## Evidence and placement
 
-The [register](callecincuenta.sources.json) lists 3 OpenStreetMap features and 39 Mapillary photos with dates, creators, links, terms and what each one shows. The carriageway is mapped. Paving, kerbs, markings, planting and furniture are read from street photos. Recorded camera positions are off by several metres in places, so views were fitted to mapped corners. The photos informed original geometry. The export contains no source photos.
+The [register](callecincuenta.sources.json) lists 3 OpenStreetMap features and 43 Mapillary photos with dates, creators, links, terms and what each one shows. The carriageway is mapped. Paving, kerbs, markings, planting and furniture are read from street photos. Recorded camera positions are off by several metres in places, so views were fitted to mapped corners. The photos informed original geometry. The export contains no source photos.
 
 Local origin is -300 m east, -1180 m south in project coordinates. Its vertical offset is 6.984 m. The highest vertex is 18.55 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 

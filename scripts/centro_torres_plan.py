@@ -76,6 +76,27 @@ SCENES = {
         window=[-1360, -2140, -900, -1870], feature='w1348382998', streets=[],
         replaces=['w1348382998', 'w1348383003', 'w1282249309', 'w835344383', 'w383872370',
                   'w1348768379']),
+    'samuelnorte': dict(
+        title='Obarrio · Avenida Samuel Lewis, lado norte', issue=1604, base=[-240, -1700],
+        window=[-460, -1830, -40, -1540], feature='w382493721', streets=['w37959103'],
+        replaces=['w382489830', 'w382489834', 'w382493708', 'w382566605', 'w382566604', 'w382493710',
+                  'w893074964', 'w382493721', 'w382493723', 'w382493726', 'w382499499', 'w382499498']),
+    'samuelsur': dict(
+        title='Obarrio · Avenida Samuel Lewis, lado sur', issue=1604, base=[-230, -1620],
+        window=[-450, -1780, -20, -1490], feature='w382498100', streets=['w37959103'],
+        replaces=['w416481794', 'w382489831', 'w382493740', 'w416481795', 'w382498098', 'w416481796',
+                  'w382498100', 'w382498101', 'w382498102', 'w382498103', 'w382498104',
+                  'w382498105', 'w382498106', 'w1466778039', 'w1466778033', 'w382493737']),
+    'santuarionacional': dict(
+        title='Obarrio · Santuario Nacional del Corazón de María', issue=1604, base=[-285, -1580],
+        window=[-370, -1670, -200, -1510], feature='w382498099', streets=['w37959103'],
+        replaces=['w382498099']),
+    'cruzherrera': dict(
+        title='Obarrio · Calle José de la Cruz Herrera', issue=1604, base=[-130, -1420],
+        window=[-310, -1690, 70, -1150], feature='w38023863', streets=['w368474378', 'w38023863']),
+    'samuellewis': dict(
+        title='Obarrio · Avenida Samuel Lewis', issue=1604, base=[-260, -1650],
+        window=[-490, -1810, -20, -1470], feature='w37959103', streets=['w37959103']),
     'viaespanaaltas': dict(
         title='Vía España · Torres altas', issue=657, base=[-950, -1420],
         window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],

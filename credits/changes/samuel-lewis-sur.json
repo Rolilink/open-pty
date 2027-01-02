@@ -1,0 +1,101 @@
+{
+  "key": "samuel-lewis-sur",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Buildings south of Avenida Samuel Lewis in Obarrio: P.H. Omega, Torre Generali, AFRA, Plaza Globus and the western towers. Heights and facades are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the buildings with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the south side. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/samuelsur": {
+      "before": null,
+      "after": "686920526d95ecccebcaeba08a83024069180218190afa8af71203ce4717292a"
+    },
+    "district/w416481794": {
+      "before": "4bb3663581fcb9e55331549a24872e0d9bde6410fabb6f71844c6e65741e4a58",
+      "after": null
+    },
+    "district/w382489831": {
+      "before": "47b43d4417e93aff5bd51260f508fff2d47e513eb813a74736c9085e44c7ab48",
+      "after": null
+    },
+    "district/w382493740": {
+      "before": "8626e4d4519d22af6c139fc62520beb14c44721d83639376d2c13e1a7484f86a",
+      "after": null
+    },
+    "district/w416481795": {
+      "before": "4df1e3d6e997a0f5755c6397c2c76fd275f6ddd4197d1ab2666c5d855f035c23",
+      "after": null
+    },
+    "district/w382498098": {
+      "before": "f2e34a594048d54c9bc1146ddc9b2c37517e9d9e9a9db09fb4d35a565a8ce586",
+      "after": null
+    },
+    "district/w416481796": {
+      "before": "6fbaf3e21b672739e3a5f89a6d460241236db5ee5a7ada09b39392cb5f9d6994",
+      "after": null
+    },
+    "district/w382498100": {
+      "before": "69ca067ba7253f50d31a3c2f66efa2d9355f076bbbafe120536108a56172ae7f",
+      "after": null
+    },
+    "district/w382498101": {
+      "before": "6ad19eaaed84e5c300c79734baa546556a4d89ed0016d0e559351b85cfd68498",
+      "after": null
+    },
+    "district/w382498102": {
+      "before": "6bfd510e5b5fd1df04ef25e702e067fe4c6183a6c7422b2f2d8ea4f26ac2209c",
+      "after": null
+    },
+    "district/w382498103": {
+      "before": "90b59a52cfb07b5575e87b0f491395826623498f1a34b64f6ce431c77c641dec",
+      "after": null
+    },
+    "district/w382498104": {
+      "before": "59d585ded4a52ed6e49315f84c72ce6e2661383cb149973a10a4a352ccae988b",
+      "after": null
+    },
+    "district/w382498105": {
+      "before": "d086c6da39784b13a57f9145e754f8836d7bf10d6954bff43789ae5d67e94ecc",
+      "after": null
+    },
+    "district/w382498106": {
+      "before": "642b72f4ead7a812b130c1685e1a1f2afc1ee20cad5f401a3c0491d7da7650d0",
+      "after": null
+    },
+    "district/w1466778039": {
+      "before": "f6efb7c56429cf617c8bcec744e5dcb45aa21ace8b4b76285b9bd06da749ad20",
+      "after": null
+    },
+    "district/w1466778033": {
+      "before": "d566be4cad4c28494e3c79e1e38c827f996f4b73c8825358f467bf905cde8b8f",
+      "after": null
+    },
+    "district/w382493737": {
+      "before": "886427566df2535753b494af787d2868b3b8eef94e98040cbc2d16ee7c29606d",
+      "after": null
+    }
+  }
+}
