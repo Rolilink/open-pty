@@ -12,13 +12,14 @@ No names, signs or marks are modelled; sign panels are blank.
 
 All heights below are metres of the shared terrain, not metres over the lot.
 """
-from math import cos, dist, pi, sin
+from math import cos, dist, pi, sin, tau
 from pathlib import Path
+from random import Random
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
 
-from shapely import Point, Polygon, constrained_delaunay_triangles, get_parts, unary_union
+from shapely import LineString, Point, Polygon, constrained_delaunay_triangles, get_parts, unary_union
 from shapely.geometry.polygon import orient
 
 from street_fronts import Front, shade
@@ -1170,7 +1171,12 @@ def globus():
 
 def columnas():
     """w1466778033, the building on round columns beside P.H. Omega. Four cameras: underside 20.3 ± 0.5, top 31.1 ± 1.1, corners
-    within 2 m of the outline. Openings read on the street face, ± 0.5 m. Estimated: depth of the shade below, pierced panel."""
+    within 2 m of the outline. Openings read on the street face, ± 0.5 m. Estimated: pierced panel.
+    Under the building, measured from the face: four panoramas solved together on shared points. Row of columns 3.7 ± 0.4 m,
+    wide pier 3.4 to 5.3, entrance wall 11.2 and 12.5 ± 0.5, north block 7.2 ± 0.4, open south end 3.6 ± 0.4; along the face ± 1 m.
+    Floor: level with the sidewalk of `cruzherrera` along the street face, 0.61 m over the grade. Photos show the dark drive
+    running in at the south end, the porch one step up, the kerbed island at two columns and two white planters. Estimated:
+    step heights, depth of the drive, leaves."""
     a, b, c, d = foot('w1466778033')
     m = Marco(d, a, c)                                          # u from the south end of the street face
     W, H = m.w, dist(a, b)
@@ -1213,25 +1219,103 @@ def columnas():
     for u, v in ((35.5, 36.7), (33.3, 34.4), (30.95, 32.1)):    # small vents
         for y in (25.25, 25.4, 25.55):
             f.quad(shade_, u, v, y, y+.07, .02, f.near)
-    f = t.cara(c, d)                                            # blank south end, open below for its first 6 m
+    SUR = 3.6
+    f = t.cara(c, d)                                            # blank south end, open below at the street
     w = f.width
-    f.quad(cream, 0, w-6, gnd, top)
-    f.quad(cream, w-6, w, lo, top)
+    f.quad(cream, 0, w-SUR, gnd, top)
+    f.quad(cream, w-SUR, w, lo, top)
     t.muro(cream, *visto([b, c], m(W/2, 5)), gnd, top)           # rear and north side: no photo shows them
     t.muro(cream, *visto([a, b], m(W/2, 5)), lo, top)
     t.plano(ROOF, ring, top-.05)
     t.plano(('Concrete', 'a39f95'), ring, lo, False)
-    inner = [m(7.4, 8), m(W-3, 8), m(W-3, H-.5), m(7.4, H-.5)]
+    planta = [(11.1, 12.5), (18.4, 12.5), (18.4, 11.2), (29.5, 11.2), (29.5, 7.2), (W-3, 7.2), (W-3, H-.5), (11.1, H-.5)]
+    inner = [m(*p) for p in planta]
     t.prisma(('Concrete', 'b9b3a5'), inner, gnd, lo, False)
-    t.muro(cream, *visto([m(.3, 6), m(.3, H-.1)], m(5, 9)), gnd, lo, t.mid)
-    g = t.cara(m(7.4, 8), m(W-3, 8))
-    for u, v in ((1.0, 4.4), (8.6, 12.4), (14.2, 18.0), (20.5, 23.6)):
-        y = scene.ground(*m(7.4+u, 8))+.2
-        g.quad(NIGHT, u, v, y, y+2.6, .05, g.mid)
-        g.quad(FRAME, (u+v)/2-.05, (u+v)/2+.05, y, y+2.6, .09, g.near)
-    for u in (8.4, 12.5, 18.8, 25.0, 30.3, 34.1):
-        p = m(u, 2.8)
+    t.muro(cream, *visto([m(.3, SUR), m(.3, H-.1)], m(-5, 9)), gnd, lo, t.mid)
+    t.muro(cream, *visto([hacia(d, c, SUR), m(.3, SUR)], m(0, 9)), gnd, lo, t.mid)
+
+    def zona(*pts):
+        return Polygon([m(*p) for p in pts])
+
+    def nivel(h):
+        return lambda x, z: scene.ground(x, z)+h
+
+    def mancha(u, v, ru, rv):
+        return zona(*[(u+ru*k*cos(w), v+rv*k*sin(w)) for w, k in ((tau*i/11, azar.uniform(.7, 1.1)) for i in range(11))])
+
+    azar, WALK, STEP = Random(1466), .61, .17                   # WALK: the finished sidewalk level of every street scene
+    junta = [(-225.503, -1606.019), (-225.554, -1606.103), (-219.207, -1609.907), hacia(a, b, 7.711)]       # edge of the sidewalk, up to 10 cm off the outline
+    bajo = scene.footprints['w1466778033'].difference(Polygon(inner)).difference(zona((-1, SUR), (.3, SUR), (.3, H+1), (-1, H+1)))
+    piso = unary_union([bajo, Polygon([a[:2], *junta])])        # the coarse levels of the street already reach the outline
+    porche = zona((20.6, .45), (W-.45, .45), (W-.45, 7.2), (29.5, 7.2), (29.5, 11.2), (18.95, 11.2), (18.95, 3.3), (19.3, 1.9), (19.9, .9)).intersection(piso)
+    isla = zona((5.6, 1.5), (11.9, 1.5), (12.25, 1.85), (12.25, 6.7), (11.9, 7), (5.6, 7), (5.3, 6.7), (5.3, 1.8))
+    verde = isla.buffer(-.14, join_style='mitre')
+    suelto = piso.difference(unary_union([porche, isla]))
+    hondo = zona((.3, 7.2), (11.1, 7.2), (11.1, H+1), (.3, H+1))      # drive into the building
+    gastado = [(c_, unary_union([mancha(*p) for p in spots])) for c_, spots in (
+        ('63605b', [(2.9, 4.4, 1, 2.2), (4.2, 11.5, .9, 2.8), (7.6, 17, .9, 3.4), (15.4, 3.4, 1.6, .8), (15, 9.4, 1.2, 1.7)]),
+        ('706d67', [(1.7, 2, 1, 1.2), (7.2, .8, 1.6, .5), (16.4, 1.2, 1.1, .6), (14.6, 6.1, 1, .8), (4.2, 24, 1.4, 2.5)]))]
+    capas = [*[(('Concrete', c_), s) for c_, s in gastado], (('Concrete', '5c5a56'), hondo),
+             (('Concrete', '6c6a65'), zona((-1, -1), (19.2, -1), (19.2, 13), (-1, 13))), (('Concrete', '7d7972'), piso)]
+    for color, where in capas:
+        scene.sheet(t.near, color, suelto.intersection(where), nivel(WALK))
+        suelto = suelto.difference(where)
+    resto = porche
+    for color, where in ((('Concrete', '878077'), unary_union([mancha(*p) for p in ((22.8, 2.6, 1.8, .8), (26.4, 5, 2.2, 1.2), (32, 2.2, 1.6, 1), (22.4, 8.2, 1.5, .9))])), (('Concrete', '8e877e'), porche)):
+        scene.sheet(t.near, color, resto.intersection(where), nivel(WALK+STEP))
+        resto = resto.difference(where)
+    nucleo = Polygon(inner).buffer(.03)
+    scene.riser(t.near, ('Concrete', 'a0958a'), porche.boundary.difference(nucleo), nivel(WALK-.05), nivel(WALK+STEP))
+    scene.sheet(t.near, ('Concrete', 'c9c6bd'), isla.difference(verde), nivel(WALK+.15))
+    scene.sheet(t.near, ('Concrete', '4f6153'), verde, nivel(WALK+.13))
+    scene.riser(t.near, ('Concrete', 'c9c6bd'), isla.boundary, nivel(WALK-.05), nivel(WALK+.15))
+    scene.riser(t.near, ('Concrete', 'c9c6bd'), verde.boundary, nivel(WALK+.13), nivel(WALK+.15))
+    libre = unary_union([LineString([hacia(d, c, 3.134), hacia(d, c, SUR)]), LineString([*junta[2:], b])])      # edges where no sidewalk meets the floor
+    scene.riser(t.near, ('Concrete', 'a19b8f'), libre, nivel(-.2), nivel(WALK))
+    scene.sheet(t.mid, ('Concrete', '6c6a65'), bajo, nivel(WALK-.16))                     # same drops as the coarse levels of the street
+    scene.sheet(t.far, ('Concrete', '6c6a65'), bajo, nivel(WALK-.35), size=10)
+    def boca(p, q, u, v, alto, step=STEP):
+        g = t.cara(m(*p), m(*q))
+        at = [lerp(m(*p), m(*q), k/g.width) for k in (u, v)]
+        y = min(scene.ground(*k) for k in at)+WALK+step
+        g.quad(NIGHT, u, v, y, y+alto, .05, g.mid)
+        return g, y
+
+    boca(planta[0], planta[1], 5.8, 7.1, 3.1, 0)                # dark doorway beside the entrance
+    for u, v in ((1.85, 3.1), (3.3, 4.65), (5.5, 10.9)):        # two leaves, glazed front
+        g, y = boca(planta[2], planta[3], u, v, 3.25)
+        if v < 5:
+            g.quad(FRAME, u, v, y+2.45, y+2.52, .09, g.near)
+    for u in (1.65, 3.1, 4.65):
+        g.quad(cream, u, u+.2, y, y+3.35, .1, g.near)
+    boca(planta[3], planta[4], .2, 3.5, 3.25)
+    boca(planta[4], planta[5], 3.4, 4, 2.7)
+    for u in (6.3, 11.4, 28.1, 33):
+        p = m(u, 3.7)
         t.pilar(cream, p, .45, scene.ground(*p)-.2, lo, 14)
+    pila = [m(19.9-.43*cos(pi*k/8), 3.78-.43*sin(pi*k/8)) for k in range(9)]+[m(20.33, 5.3), m(19.47, 5.3)]
+    t.prisma(cream, pila, t.suelo(*pila)-.2, lo, False, t.mid)
+    bajada = [(s, scene.ground(*m(.2, s))+WALK+h) for s, h in ((.06, .85), (SUR, 1.9))]          # side wall sloping down to the street
+    (s0, y0), (s1, y1) = bajada
+    for u in (.3, .1):
+        (p, h), (q, k) = sorted(((m(u, s0), y0), (m(u, s1), y1)), key=lambda e: e[0] != visto([m(u, s0), m(u, s1)], m(.2, 2))[0])
+        t.mid.face(cream, (*q, gnd), (*p, gnd), (*p, h), (*q, k))
+    t.muro(cream, *visto([m(.1, s0), m(.3, s0)], m(.2, 2)), gnd, y0, t.mid)
+    tapa = [(*m(.1, s0), y0), (*m(.3, s0), y0), (*m(.3, s1), y1), (*m(.1, s1), y1)]
+    t.mid.face(cream, *(tapa if area([p[:2] for p in tapa]) > 0 else tapa[::-1]))
+    for u, s in ((21.7, 1.4), (28.1, 1.5)):                     # white tapered planters
+        y = scene.ground(*m(u, s))+WALK+STEP
+        pie, boca_ = [[m(u+i*k, s+j*k) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for k in (.17, .24)]
+        pie, boca_ = ccw(pie), ccw(boca_)
+        for i in range(4):
+            j = (i+1) % 4
+            t.near.face(('Concrete', 'dcdcd8'), (*pie[j], y-.03), (*pie[i], y-.03), (*boca_[i], y+1), (*boca_[j], y+1))
+        t.plano(('Concrete', '4b3f33'), boca_, y+.97, True, t.near)
+        for i in range(30):
+            w, k, h = tau*i/30*3+azar.uniform(-.2, .2), azar.uniform(.2, .5), azar.uniform(.12, .5)
+            p, q = m(u+.13*cos(w+1.3), s+.13*sin(w+1.3)), m(u-.13*cos(w-1.3), s-.13*sin(w-1.3))
+            x = m(u+k*cos(w), s+k*sin(w))
+            t.near.face(('Foliage', azar.choice(('3f5a2c', '55713a', '6b8447'))), (*p, y+.97), (*q, y+.97), (*x, y+1+h))
     t.pilar(cream, m(W-.1, 1.0), .42, lo, 29.4, 12, caps=True)    # round upright on the north corner
 
 

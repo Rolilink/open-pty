@@ -4,7 +4,7 @@
 
 Start below P.H. Omega for its folded mirror bands, the recessed slots and the boxes under its crown. Then see Torre Generali over its open parking decks, the rounded corner and terraces of AFRA, the folded glass and clay-coloured bands of Plaza Globus, and the western towers with the white prow-shaped podium.
 
-Torre Generali stands on five mapped shop outlines that are one building, and its tower is up to 37 m wide in the photos. The front slab of the dark western tower stands 5.6 m from the mapped corner. One wing of Plaza Globus passes its outline by 9 m. The map draws a low building, w382498098, where the photos show open paving, so only its floor is built. The models follow the photos in these cases. The recess depth, pergola and plants of AFRA are estimates. No photo shows most rear faces or the south side of Plaza Globus, so they are plain. Report corrections in [#1604](https://github.com/Rolilink/open-pty/issues/1604).
+Torre Generali stands on five mapped shop outlines that are one building, and its tower is up to 37 m wide in the photos. The front slab of the dark western tower stands 5.6 m from the mapped corner. One wing of Plaza Globus passes its outline by 9 m. The map draws a low building, w382498098, where the photos show open paving, so only its floor is built. The models follow the photos in these cases. The recess depth, pergola and plants of AFRA are estimates. The building on round columns keeps its mapped front, which the photos place about 2.7 m further back, and one view suggests its roof is 3 to 4 m higher. No photo shows most rear faces or the south side of Plaza Globus, so they are plain. Report corrections in [#1604](https://github.com/Rolilink/open-pty/issues/1604).
 
 ## Evidence and placement
 
