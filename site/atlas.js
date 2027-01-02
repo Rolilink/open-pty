@@ -7,7 +7,11 @@ const repo='https://github.com/Rolilink/open-pty'
 const area=byId('area')
 const routes=Array.from(document.querySelectorAll('.routes a'))
 const reduce=window.matchMedia('(prefers-reduced-motion: reduce)')
-let selected='C1'
+const scene=document.querySelector('.scene')
+const {feature,filmTitle,duration,short}=scene.dataset
+const featureAlt=byId('image').alt
+const featureTitle=byId('title').textContent
+let selected=feature
 function link(url,label,className=''){
   const a=document.createElement('a')
   a.href=url
@@ -59,24 +63,46 @@ function focusView(id){
   for(const row of routes)row.setAttribute('aria-current',String(row.dataset.id===id))
   byId('title').textContent=place.preview
   byId('location').textContent=zone.name
-  byId('image').alt=place.preview+' in Open PTY'
+  const isFilm=id===feature
+  scene.classList.toggle('is-film',isFilm)
+  byId('image').alt=isFilm?featureAlt:place.preview+' in Open PTY'
   byId('image').src='./media/'+id+'.jpg'
   byId('enter').href='./map/#'+place.camera
   const tour=byId('tour')
-  tour.href='#tour-'+zone.slug
-  tour.lastChild.textContent=' '+zone.details.length*3+'s tour'
+  tour.href=isFilm?'#film':'#tour-'+zone.slug
+  tour.lastChild.textContent=isFilm?' Film · '+duration:' '+zone.details.length*3+'s tour'
+  tour.setAttribute('aria-label',isFilm?'Watch '+filmTitle+' · '+duration:'Watch the '+zone.name+' tour')
   showTasks(zone)
 }
 const bridgeWatch=byId('bridge-watch')
 const filmError=byId('film-error')
-function watch(zone){
-  const file=zone?zone.slug:'open-pty'
+const chapterBar=byId('chapters')
+const stops=Array.from(chapterBar.querySelectorAll('button'))
+const alternate=byId('alternate')
+function markChapter(){
+  if(chapterBar.hidden)return
+  const active=stops.filter(stop=>+stop.dataset.at<=video.currentTime).at(-1)
+  for(const stop of stops){
+    if(stop===active)stop.setAttribute('aria-current','true')
+    else stop.removeAttribute('aria-current')
+  }
+}
+video.addEventListener('timeupdate',markChapter)
+for(const stop of stops)stop.onclick=()=>{
+  video.currentTime=+stop.dataset.at
+  markChapter()
+  video.play().catch(()=>{})
+}
+function watch(zone,plaza=false){
+  const file=zone?zone.slug:plaza?'plaza-de-francia':'open-pty'
+  const title=plaza?featureTitle+' · '+short:filmTitle+' · '+duration
   playFilm({
-    title:zone?zone.name+' · '+zone.details.length*3+'s':'Panama City in 3D · 36s',
+    title:zone?zone.name+' · '+zone.details.length*3+'s':title,
     url:'./media/'+file+'.mp4',
-    poster:'./media/'+(zone?zone.cover:'film-cover')+'.jpg',
+    poster:'./media/'+(zone?zone.cover:plaza?feature:'film-cover')+'.jpg',
     more:repo+(zone?'/tree/main/zones/'+zone.slug:'/blob/main/zones/FILM.md'),
-    label:zone?'Tour stops':'Transcript and music'
+    label:zone?'Tour stops':'Guide & credits',
+    film:zone?null:file
   })
 }
 function watchBridge(){
@@ -89,7 +115,11 @@ function watchBridge(){
     label:byId('bridge-map').textContent
   })
 }
-function playFilm({title,url,poster,credits,more,label}){
+function playFilm({title,url,poster,credits,more,label,film}){
+  chapterBar.hidden=film!=='open-pty'
+  alternate.hidden=!film
+  alternate.href=chapterBar.hidden?'#film':'#plaza-film'
+  alternate.textContent=chapterBar.hidden?'City film · '+duration:'Plaza short · '+short
   byId('film-title').textContent=title
   const source=byId('download')
   source.href=credits||url
@@ -101,6 +131,7 @@ function playFilm({title,url,poster,credits,more,label}){
   video.hidden=false
   video.onerror=()=>{
     video.hidden=true
+    chapterBar.hidden=true
     filmError.textContent=credits
       ? 'The film couldn’t play here. Open the original in Gilberto’s GitHub post below.'
       : 'The video couldn’t play here. Try the MP4 link below.'
@@ -108,6 +139,7 @@ function playFilm({title,url,poster,credits,more,label}){
   }
   video.poster=poster
   video.src=url
+  markChapter()
   video.muted=false
   video.setAttribute('aria-label',title)
   if(!dialog.open)dialog.showModal()
@@ -123,15 +155,16 @@ function dismiss(){
 function route(){
   const hash=location.hash.slice(1)
   if(hash==='film')return watch(null)
+  if(hash==='plaza-film')return watch(null,true)
   if(hash==='bridge-film')return watchBridge()
   const zone=zones.find(z=>z.details.length&&hash==='tour-'+z.slug)
   if(zone){
-    if(!zone.places.some(p=>p.id===selected))focusView(zone.cover)
+    if(selected===feature||!zone.places.some(p=>p.id===selected))focusView(zone.cover)
     return watch(zone)
   }
   if(dialog.open)dismiss()
   if(hash.startsWith('show-'))focusView(hash.slice(5))
-  else if(!hash)focusView('C1')
+  else if(!hash)focusView(feature)
 }
 function exit(){
   dismiss()
@@ -150,5 +183,5 @@ for(const row of routes)row.onclick=e=>{
   focusView(row.dataset.id)
 }
 window.addEventListener('hashchange',route)
-focusView('C1')
+focusView(feature)
 route()

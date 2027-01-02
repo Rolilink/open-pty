@@ -1,0 +1,158 @@
+{
+  "id": "H3",
+  "title": "Panamá en movimiento",
+  "seconds": 116,
+  "short": {
+    "title": "Plaza de Francia",
+    "seconds": 40,
+    "start": 38,
+    "camera": "H3-plazafrancia"
+  },
+  "alt": "A raspado vendor hands a cup of shaved ice to a customer beneath a striped umbrella in Plaza de Francia. Film artwork.",
+  "scenes": [
+    {
+      "time": "0:00",
+      "chapter": "Costa del Este",
+      "camera": "sky-costa",
+      "text": "The Costa del Este model fills with morning light. A cumbia begins with guitar and hand drums."
+    },
+    {
+      "time": "0:08",
+      "camera": "E1-paseomar-rio",
+      "text": "Pelicans skim the river mouth and cast shadows on the water."
+    },
+    {
+      "time": "0:12.7",
+      "camera": "street-centro-paseomar-anden",
+      "text": "A dog trots along Paseo del Mar. Cars pass behind the railing."
+    },
+    {
+      "time": "0:18",
+      "chapter": "Avenida Balboa",
+      "camera": "sky-balboa",
+      "text": "A motorboat cuts across the bay in front of the towers of Avenida Balboa."
+    },
+    {
+      "time": "0:24.7",
+      "camera": "street-cinta-miramar",
+      "text": "A cyclist pedals past walkers and palms on the Cinta Costera."
+    },
+    {
+      "time": "0:32.3",
+      "camera": "C1-cintamiramar",
+      "text": "A yellow taxi crosses the frame as the camera rises above the avenue."
+    },
+    {
+      "time": "0:38",
+      "chapter": "Plaza de Francia",
+      "camera": "H3-plazafrancia",
+      "text": "The camera glides toward the obelisk in the original model. Hand drums open a Panamanian cumbia."
+    },
+    {
+      "time": "0:43",
+      "camera": "H3-bovedas",
+      "text": "Afternoon sun reaches the arches. A speedboat leaves a white wake in the bay. Gulls pass above the promenade as the accordion comes in."
+    },
+    {
+      "time": "0:47.5",
+      "camera": "street-casasfrancia",
+      "text": "A yellow taxi rolls past the balconies at the north end. Its engine fades as it passes."
+    },
+    {
+      "time": "0:53",
+      "camera": "H3-jardinfrancia",
+      "text": "The camera follows the brick walkway to a cart with a striped umbrella."
+    },
+    {
+      "time": "0:58.5",
+      "camera": "street-plazafrancia",
+      "text": "The vendor slides a metal shaver across a block of ice. The ice falls into a paper cup."
+    },
+    {
+      "time": "1:03",
+      "camera": "street-plazafrancia-detail",
+      "text": "Red syrup spreads over the mound of shaved ice."
+    },
+    {
+      "time": "1:07.5",
+      "camera": "street-plazafrancia",
+      "text": "The vendor hands the raspado to a customer."
+    },
+    {
+      "time": "1:12",
+      "camera": "H3-plazafrancia",
+      "text": "The camera rises over the square. Sea mist softens the distant islands and ships as the accordion phrase ends."
+    },
+    {
+      "time": "1:18",
+      "chapter": "Canal de Panamá",
+      "camera": "Z3-miracanal",
+      "text": "A container ship waits in the Miraflores locks. The sound of engines carries across the water."
+    },
+    {
+      "time": "1:20",
+      "camera": "street-canal-miracanal",
+      "text": "The ship descends with the water. Wet concrete and a striped gauge appear along the wall as the chamber drains in time-lapse."
+    },
+    {
+      "time": "1:25",
+      "camera": "street-canal-mirabisagra-detail",
+      "text": "Two pairs of steel gates swing open after the water levels match."
+    },
+    {
+      "time": "1:30.2",
+      "camera": "street-canal-miracanal-detail",
+      "text": "A silver towing locomotive travels along the rails beside the ship."
+    },
+    {
+      "time": "1:36",
+      "chapter": "Puente de las Américas",
+      "camera": "street-puentes-americasagua",
+      "text": "The freighter emerges beneath the bridge. A ship’s horn carries over the channel."
+    },
+    {
+      "time": "1:42.5",
+      "camera": "street-americas-portal",
+      "text": "Traffic heads west through the steel arch. An oncoming bus passes in the opposite lane."
+    },
+    {
+      "time": "1:48.3",
+      "camera": "Z2-arch",
+      "text": "The camera pulls back over the Pacific entrance. The wakes of the vessels spread in the sunset as the ensemble plays its last phrase."
+    }
+  ],
+  "vessels": [
+    {
+      "name": "container ship",
+      "creator": "tevy",
+      "license": "CC0-1.0",
+      "source": "https://tevy.dev/models/container-ship",
+      "file": "https://tevy.dev/models/container-ship/v1/lod0.glb",
+      "sha256": "300fea5533700464ff9cc9d0ef8fb0a8e177033ea9be78ccd1d80a6ac8214d0d"
+    },
+    {
+      "name": "harbour tug",
+      "creator": "tevy",
+      "license": "CC0-1.0",
+      "source": "https://tevy.dev/models/tugboat",
+      "file": "https://tevy.dev/models/tugboat/v1/lod0.glb",
+      "sha256": "84167a8e349a5d48c8ec52256989e9a59a6e62206a24f2f98a12cdfe8a72b8b9"
+    },
+    {
+      "name": "sailing yacht",
+      "creator": "tevy",
+      "license": "CC0-1.0",
+      "source": "https://tevy.dev/models/sailing-yacht",
+      "file": "https://tevy.dev/models/sailing-yacht/v1/lod0.glb",
+      "sha256": "67f96c2fafba81596b38d88f5d93fe7667ea6c0a2170f058b2b42df05f83705f"
+    },
+    {
+      "name": "speedboat",
+      "creator": "tevy",
+      "license": "CC0-1.0",
+      "source": "https://tevy.dev/models/speedboat",
+      "file": "https://tevy.dev/models/speedboat/v1/lod0.glb",
+      "sha256": "d18c22d24c73d31a3324ab1d37bebd8712fe2d4dd43e7ea935c11118603b0e61"
+    }
+  ]
+}

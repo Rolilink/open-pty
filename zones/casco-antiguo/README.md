@@ -17,6 +17,12 @@ Check every building, courtyard edge and narrow street in Casco Antiguo. Keep fl
 - 0:00 · [San Francisco de Asís](https://rolilink.github.io/open-pty/map/#H2-francisco) · [Work on H2](H2/)
 - 0:03 · [From the waterfront](https://rolilink.github.io/open-pty/map/#H2-wing) · [Work on H2](H2/)
 
+[![A raspado vendor hands a cup of shaved ice to a customer beneath a striped umbrella in Plaza de Francia. Film artwork.](https://rolilink.github.io/open-pty/media/H3.jpg)](https://rolilink.github.io/open-pty/#plaza-film)
+
+[Watch Plaza de Francia · 0:40](https://rolilink.github.io/open-pty/#plaza-film) · [Explore the original model](https://rolilink.github.io/open-pty/map/#H3-plazafrancia)
+
+*Film artwork. Street life and weather are imagined. [Scene guide and credits](https://github.com/Rolilink/open-pty/blob/main/zones/FILM.md).*
+
 ## Pick a neighborhood
 
 [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134) · [Find your barrio](../../research/)

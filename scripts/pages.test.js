@@ -6,14 +6,36 @@ import {resolve,relative,dirname} from 'node:path'
 import './zone_docs.mjs'
 const read=f=>readFileSync(f,'utf8')
 const zones=JSON.parse(read('zones/areas.json'))
-const film=JSON.parse(read('site/film.json'))
+const launch=JSON.parse(read('site/film.json'))
+const film=JSON.parse(read('site/city-film.json'))
 const anchors=JSON.parse(read('inspections.json'))
 const views=read('src/main.js')+read('src/tour.js')
 const available=new Set([...Object.keys(anchors),...Array.from(views.matchAll(/\['([\w-]+)','/g),m=>m[1])])
 
 test('The film and featured views reference real camera IDs',()=>{
-  assert.equal(film.length,9)
-  for(const s of film)assert(available.has(s.camera),s.camera)
+  assert.equal(launch.length,9)
+  for(const s of [...launch,...film.scenes])assert(available.has(s.camera),s.camera)
+  const hero=zones.flatMap(z=>z.places).find(p=>p.id===film.id)
+  assert.equal(hero.preview,film.short.title)
+  assert.equal(hero.camera,film.short.camera)
+  assert.equal(film.scenes[0].time,'0:00')
+  const times=film.scenes.map(({time})=>{
+    assert.match(time,/^\d+:[0-5]\d(?:\.\d+)?$/)
+    const [minutes,seconds]=time.split(':').map(Number)
+    return minutes*60+seconds
+  })
+  assert(times.every((v,i)=>v>=0&&v<film.seconds&&(!i||v>times[i-1])))
+  const chapters=film.scenes.flatMap((s,i)=>s.chapter?[[times[i],s]]:[])
+  assert.deepEqual(chapters.map(([at])=>at),[0,18,38,78,96])
+  assert.equal(new Set(chapters.map(([,s])=>s.chapter)).size,5)
+  const plaza=chapters.findIndex(([at])=>at===film.short.start)
+  assert.equal(chapters[plaza][1].camera,film.short.camera)
+  assert.equal(chapters[plaza][1].chapter,film.short.title)
+  assert.equal(chapters[plaza+1][0]-film.short.start,film.short.seconds)
+  assert.equal(film.seconds,116)
+  assert(read('README.md').includes('Watch '+film.title+' · 1:56'))
+  assert(read('README.md').includes('/open-pty/#plaza-film'))
+  assert(read('zones/FILM.md').includes('https://github.com/Rolilink/open-pty/pull/104'))
   assert.equal(new Set(zones.map(z=>z.slug)).size,6)
   assert.equal(new Set(zones.flatMap(z=>z.places.map(p=>p.id))).size,24)
   for(const zone of zones){
@@ -88,8 +110,23 @@ test('All local links from the contributor pages resolve inside the checkout',()
   }
 })
 
+test('City film credits cover both contributors, the rendered ships, terrain and soundtrack',()=>{
+  const doc=read('zones/FILM.md')
+  const relief=JSON.parse(read('public/relief/grid.json'))
+  for(const required of [relief.credit,relief.disclaimer,'OpenStreetMap contributors','OpenAI Sound','Gilberto Ramos','cababa','americas.md#terms','miracanal.md','creativecommons.org/licenses/by/4.0/'])
+    assert(doc.includes(required),required)
+  assert.equal(new Set(film.vessels.map(v=>v.file)).size,4)
+  for(const v of film.vessels){
+    assert.equal(v.license,'CC0-1.0')
+    assert.equal(v.creator,'tevy')
+    assert.equal(v.file,v.source+'/v1/lod0.glb')
+    assert.match(v.sha256,/^[0-9a-f]{64}$/)
+    assert(doc.includes('['+v.name+']('+v.source+')'))
+  }
+})
+
 test('The front page uses only published film and image paths',()=>{
-  const media=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
+  const media=['open-pty.mp4','plaza-de-francia.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
   for(const z of zones){
     if(z.details.length)media.push(z.slug+'.mp4')
     for(const p of z.places.filter(p=>p.preview))media.push(p.id+'.jpg')

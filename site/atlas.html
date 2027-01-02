@@ -9,6 +9,9 @@
   <meta property="og:title" content="Open PTY · Panama City in 3D">
   <meta property="og:description" content="Fly over the bay, enter a neighborhood, then help map a building or a street.">
   <meta property="og:image" content="https://rolilink.github.io/open-pty/media/film-cover.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="A container ship and a tugboat pass beneath Puente de las Américas at sunset in Open PTY’s 3D film.">
   <title>Open PTY · Panama City in 3D</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./atlas.css">
@@ -20,7 +23,7 @@
   <a class="logo" href="./" aria-label="Open PTY home"><img width="42" height="42" src="./mark.svg" alt=""> Open PTY</a>
   <span class="tag">Panama City in 3D</span>
   <nav aria-label="Project">
-    <a class="watch" href="#film"><span aria-hidden="true">▶</span> City film</a>
+    <a class="watch" href="#film" aria-haspopup="dialog"><span aria-hidden="true">▶</span> City film</a>
     <a href="./contributors/" class="people">Contributor map</a>
     <a href="#neighborhoods" class="contribute">Contribute</a>
     <a class="git" href="https://github.com/Rolilink/open-pty">GitHub <span aria-hidden="true">↗</span></a>
@@ -28,17 +31,17 @@
 </header>
 <main>
   <div class="atlas">
-    <section class="scene" aria-label="Selected zone">
-      <img id="image" alt="Avenida Balboa in Open PTY" src="./media/C1.jpg" width="1280" height="720" fetchpriority="high">
-      <div class="coord"><span aria-hidden="true"></span><span id="location">Panamá Centro</span></div>
+    <section class="scene is-film" aria-label="Featured view" data-feature="%FILM_ID%" data-film-title="%FILM_TITLE%" data-duration="%FILM_DURATION%" data-short="%SHORT_DURATION%">
+      <img id="image" alt="%FILM_ALT%" src="./media/%FILM_ID%.jpg" width="1280" height="720" fetchpriority="high">
+      <div class="coord"><span aria-hidden="true"></span><span id="location">%FILM_ZONE%</span></div>
       <div class="intro">
-        <h1 id="title" aria-live="polite">Avenida Balboa</h1>
+        <h1 id="title" aria-live="polite">%HERO_TITLE%</h1>
         <div class="actions">
-          <a class="open" id="enter" href="./map/#sky-balboa">
+          <a class="open" id="enter" href="./map/#%FILM_CAMERA%">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 7.5 12 2l10 5.5v10L12 23 2 17.5Zm0 0 10 5.4 10-5.4M12 23V12.9"/></svg>
             Explore in 3D
           </a>
-          <a class="clip" id="tour" href="#tour-panama-centro"><span aria-hidden="true">▶</span> 12s tour</a>
+          <a class="clip" id="tour" href="#film" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Film · %FILM_DURATION%</a>
         </div>
       </div>
     </section>
@@ -47,7 +50,7 @@
       <div class="routes">%ZONES%</div>
     </nav>
   </div>
-  <div class="note"><span>Open a 3D view, drag to move and zoom for detail. Nearby blocks load as you go.</span><a href="#credits">Sources &amp; credits</a></div>
+  <div class="note"><span>Drag and zoom to explore in 3D. Nearby blocks load as you go.</span><a href="#credits">Sources &amp; credits</a></div>
   <section class="example" id="bridge" aria-labelledby="bridge-title">
     <a id="bridge-watch" href="#bridge-film" aria-haspopup="dialog" aria-label="Watch Puente de las Américas, 53 seconds"
        data-film="https://github.com/user-attachments/assets/58aec13a-def5-4bd5-ba48-b9ed34eaa19c">
@@ -87,7 +90,8 @@
 <footer id="credits">
   <p><b>Open PTY</b> is a work in progress. Heights, terrain and finishes include estimates. <a href="https://github.com/Rolilink/open-pty/blob/main/GUIDE.md#coverage-and-attribution">Data, licences and limitations</a></p>
   <p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL 1.0. The map uses modified Copernicus data. <a href="https://github.com/Rolilink/open-pty/blob/main/TERRAIN.md#credits">Terrain credits and processing</a>. ESA WorldCover 2021, Zanaga et al., CC BY 4.0. Contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium.</p>
-  <p>Bridge preview rendered in Open PTY with <a href="https://github.com/Rolilink/open-pty/blob/main/models/skyline/americas.md#terms">Gilberto Ramos’s model</a> (CC BY 4.0). The film is a separate work hosted on GitHub.</p>
+  <p><a href="#film">%FILM_TITLE%</a> follows five locations from Costa del Este to Puente de las Américas. The <a href="#plaza-film">Plaza de Francia short</a> features <a href="https://github.com/Rolilink/open-pty/pull/104">cababa’s model</a>. Both films add imagined scenes and CC0 vessels by tevy. <a href="https://github.com/Rolilink/open-pty/blob/main/zones/FILM.md">Film credits and scene guide</a>.</p>
+  <p>Bridge preview rendered in Open PTY with <a href="https://github.com/Rolilink/open-pty/blob/main/models/skyline/americas.md#terms">Gilberto Ramos’s model</a> (CC BY 4.0). His community film is hosted on GitHub.</p>
   <p>%TERRAIN%</p>
   <p><a href="https://github.com/Rolilink/open-pty/tree/main/research/field">Neighborhood research</a> · <a href="./map/scenes/credits.json">Scene credits</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/LICENSING.md">Reuse and licenses</a> · <a href="./map/THREE-LICENSE.txt">Three.js licence</a> · <a href="https://github.com/Rolilink/open-pty/blob/main/SOURCES.md">Source register</a></p>
 </footer>
@@ -95,7 +99,12 @@
   <div class="playerbar"><h2 id="film-title">Open PTY</h2><button type="button" id="close" aria-label="Close video">×</button></div>
   <video controls playsinline preload="none" aria-labelledby="film-title"></video>
   <p id="film-error" role="status" hidden></p>
-  <div class="meta"><a id="download" download>Download MP4</a><a id="transcript">Transcript</a></div>
+  <nav id="chapters" aria-label="Film chapters" hidden>%CHAPTERS%</nav>
+  <div class="meta">
+    <a id="alternate" href="#plaza-film" hidden>Plaza short · %SHORT_DURATION%</a>
+    <a id="transcript">Scene guide</a>
+    <a id="download" download>Download MP4</a>
+  </div>
 </dialog>
 </body>
 </html>

@@ -12,11 +12,15 @@ Trace the sea wall and the upper and lower walks at Las Bóvedas. Keep stairs, p
 
 [Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)
 
-[Open in 3D](https://rolilink.github.io/open-pty/map/#H3-bovedas) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
+[Open in 3D](https://rolilink.github.io/open-pty/map/#H3-plazafrancia) · [Las Bóvedas](https://rolilink.github.io/open-pty/map/#H3-bovedas) · [Zone epic #134](https://github.com/Rolilink/open-pty/issues/134)
 
 **Corregimientos** · [San Felipe #147](https://github.com/Rolilink/open-pty/issues/147)
 
+[![A raspado vendor hands a cup of shaved ice to a customer beneath a striped umbrella in Plaza de Francia. Film artwork.](https://rolilink.github.io/open-pty/media/H3.jpg)](https://rolilink.github.io/open-pty/#plaza-film)
 
+[Watch Plaza de Francia · 0:40](https://rolilink.github.io/open-pty/#plaza-film) · [Explore the original model](https://rolilink.github.io/open-pty/map/#H3-plazafrancia)
+
+*Film artwork. Street life and weather are imagined. [Scene guide and credits](https://github.com/Rolilink/open-pty/blob/main/zones/FILM.md).*
 
 ## One task to try
 

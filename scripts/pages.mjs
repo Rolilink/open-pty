@@ -13,7 +13,7 @@ const guard=()=>assert(!existsSync('.cache/PAUSE')&&!existsSync(process.env.OPEN
 guard()
 const read=f=>readFileSync(f,'utf8')
 const zones=JSON.parse(read('zones/areas.json'))
-const shots=JSON.parse(read('site/film.json'))
+const film=JSON.parse(read('site/city-film.json'))
 const root='.cache/pages'
 const tmp=root+'-building'
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -58,8 +58,19 @@ put('map/index.html',read('dist/index.html')
 
 const source=process.env.PTY_MEDIA_DIR||'.cache/share/media'
 assert(!lstatSync(source).isSymbolicLink())
-const files=['open-pty.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
+const files=['open-pty.mp4','plaza-de-francia.mp4','film-cover.jpg','balboa-skyline.jpg','americas-bridge.jpg']
 const views=zones.flatMap(z=>z.places.filter(p=>p.preview))
+  .sort((a,b)=>Number(b.id===film.id)-Number(a.id===film.id))
+const hero=views[0]
+assert.equal(hero.id,film.id)
+assert.equal(hero.preview,film.short.title)
+assert.equal(hero.camera,film.short.camera)
+const at=time=>time.split(':').map(Number).reduce((m,s)=>60*m+s)
+const duration=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const chapters=film.scenes.filter(s=>s.chapter).map(({chapter,time})=>
+  '<button type="button" data-at="'+at(time)+'"><span>'+esc(time)+'</span> '+esc(chapter)+'</button>'
+).join('\n')
+const featuredZone=zones.find(z=>z.places.includes(hero))
 for(const z of zones){
   if(!z.details.length)continue
   assert(/^[a-z-]+$/.test(z.slug))
@@ -74,17 +85,21 @@ for(const file of files){
   hashes[file]=createHash('sha256').update(readFileSync(input)).digest('hex')
   if(file.endsWith('.mp4')){
     const streams=JSON.parse(execFileSync('ffprobe',['-v','error','-show_streams','-of','json',input])).streams
-    const launch=file==='open-pty.mp4'
-    const seconds=launch?shots.length*4:zones.find(z=>z.slug+'.mp4'===file).details.length*3
+    const filmLength=file==='open-pty.mp4'?film.seconds:file==='plaza-de-francia.mp4'?film.short.seconds:0
+    const seconds=filmLength||zones.find(z=>z.slug+'.mp4'===file).details.length*3
     assert.equal(streams[0].codec_name,'h264')
     assert.equal(+streams[0].nb_frames,seconds*24)
-    assert.equal(streams.length,launch?2:1)
-    if(launch)assert(streams[1].codec_name==='aac'&&Math.abs(+streams[1].duration-seconds)<.05)
+    assert.equal(streams.length,filmLength?2:1)
+    if(filmLength){
+      assert.deepEqual([streams[0].width,streams[0].height],[1920,1080])
+      assert.equal(streams[0].avg_frame_rate,'24/1')
+      assert(streams[1].codec_name==='aac'&&Math.abs(+streams[1].duration-seconds)<.05)
+    }
   }else if(/^[A-Z][1-4]\.jpg$/.test(file)){
     execFileSync('ffmpeg',['-nostdin','-loglevel','error','-i',input,'-vf','scale=304:-2','-q:v','4','-frames:v','1',tmp+'/mini/'+file])
   }
 }
-const rows=views.map(p=>'<a data-id="'+p.id+'" href="#show-'+p.id+'" aria-current="'+(p.id==='C1')+'"><img alt="" src="./mini/'+p.id+'.jpg" width="74" height="48">'+esc(p.preview)+'</a>').join('\n')
+const rows=views.map(p=>'<a data-id="'+p.id+'" href="#show-'+p.id+'" aria-current="'+(p.id===film.id)+'"><img alt="" src="./mini/'+p.id+'.jpg" width="74" height="48">'+esc(p.preview)+'</a>').join('\n')
 const select=zones.map(z=>'<option value="'+z.slug+'">'+esc(z.name)+'</option>').join('')
 const notices=read('TERRAIN.md').split('## Credits\n')[1].split('[Product licence]')[0].trim()
 assert(notices.includes('WorldDEM-30')&&notices.includes('European Union'))
@@ -95,6 +110,11 @@ const catalog=zones.map(z=>({...z,places:z.places.map(p=>({...p,
 }))}))
 const data=JSON.stringify(catalog).replaceAll('<','\\u003c')
 put('index.html',read('site/atlas.html').replace('%ZONES%',rows).replace('%OPTIONS%',select)
+  .replaceAll('%FILM_ID%',film.id).replaceAll('%FILM_DURATION%',duration(film.seconds))
+  .replaceAll('%SHORT_DURATION%',duration(film.short.seconds)).replaceAll('%HERO_TITLE%',esc(hero.preview))
+  .replace('%CHAPTERS%',chapters)
+  .replaceAll('%FILM_TITLE%',esc(film.title)).replaceAll('%FILM_ALT%',esc(film.alt))
+  .replace('%FILM_CAMERA%',esc(hero.camera)).replace('%FILM_ZONE%',esc(featuredZone.name))
   .replace('%TERRAIN%',esc(notices)).replace('</body>','<script type="application/json" id="atlas-data">'+data+'</script></body>'))
 put('release.json',JSON.stringify({contributions,scenes:revision.sites.length,areas:zones.length,previews:views.map(v=>v.id),media:hashes},null,2)+'\n')
 guard()
