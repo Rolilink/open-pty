@@ -76,6 +76,11 @@ SCENES = {
         window=[-1360, -2140, -900, -1870], feature='w1348382998', streets=[],
         replaces=['w1348382998', 'w1348383003', 'w1282249309', 'w835344383', 'w383872370',
                   'w1348768379']),
+    'samuelnorte': dict(
+        title='Obarrio · Avenida Samuel Lewis, lado norte', issue=1604, base=[-240, -1700],
+        window=[-460, -1830, -40, -1540], feature='w382493721', streets=['w37959103'],
+        replaces=['w382489830', 'w382489834', 'w382493708', 'w382566605', 'w382566604', 'w382493710',
+                  'w893074964', 'w382493721', 'w382493723', 'w382493726', 'w382499499', 'w382499498']),
     'samuelsur': dict(
         title='Obarrio · Avenida Samuel Lewis, lado sur', issue=1604, base=[-230, -1620],
         window=[-450, -1780, -20, -1490], feature='w382498100', streets=['w37959103'],
