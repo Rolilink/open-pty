@@ -18,14 +18,19 @@ the four planted beds of the green forecourt. On Calle Ricardo Arias the mapped
 outline of the hotel includes its canopy, and the roadway passes beside it, up to 2 m north-east.
 The corners of Calle 52 with Calle Aquilino belong to the scene aquilino. Kerbs, paving and
 lawns go on across the joint.
+Four plain streets of the base map run on under the side streets. There the roadway and its
+sidewalks rise by up to 11 cm, which no photo shows, so that the floor covers them.
 Stretches that no photo shows have a plain roadway, kerb and sidewalk. Signs are blank.
 """
 from bisect import bisect_right
+import json
 from math import atan2, ceil, cos, floor as down, hypot, pi, sin, tau
+from functools import cache
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'scripts'))
+from shapely.ops import nearest_points  # noqa: E402
 from shapely import LineString, MultiPoint, Point, Polygon, box, segmentize, voronoi_polygons  # noqa: E402
 
 import street_flora as flora  # noqa: E402
@@ -34,8 +39,96 @@ from street_kit import ROAD, WALK, Frame, Scene, axis, blend, lines, polygons, s
 from street_section import Clear, merge  # noqa: E402
 
 scene = Scene(__file__, 1604)
-rng, ground = scene.rng, scene.ground
+rng = scene.rng
 scene.frame = box(-856, -1510, -282, -1140)                                     # forecourts pass the edge of the plan window
+
+
+# Plain streets of the base map that meet this scene. The viewer draws each as flat quads, one per twelve metres,
+# so between their corners they can stand above the ground. Streets in DEBAJO run on under my floor. At BORDE my floor ends.
+DEBAJO = '179829771', '1257504036', '1261863290', '1261863291', '275320157'
+BORDE = '176099321', '380241282', '382577618', '660932712', '179829766', '179829768', '368464555', '372836812', '1257501043', '1257501042'
+SENDAS = '1323253038', '1323253039', '1323253042', '1366642653', '1366645650', '1366645651', '1580822609', '1595681184', '179829767'
+
+
+def ribbon(width):
+    return .32+.015*width
+
+
+def losas(refs):
+    """The quads of some plain streets as triangles with heights, and their plan."""
+    found, tris, plan = {}, [], []
+    for tile in sorted((Path(__file__).resolve().parents[2]/'public/city').glob('*.json')):
+        text = tile.read_text()
+        if any(ref in text for ref in refs):
+            found |= {(str(r[0]), str(r[3])): (r[1], r[3]) for r in json.loads(text).get('roads', []) if str(r[0]) in refs and not r[2]}
+    for _, (w, pts) in sorted(found.items()):
+        for p, q in zip(pts, pts[1:]):
+            size = hypot(q[0]-p[0], q[1]-p[1])
+            if not size:
+                continue
+            a, n = axis(p, q), ceil(size/12)
+            for i in range(n):
+                lo, hi = size*i/n-(w*.09 if i == 0 else 0), size*(i+1)/n+(w*.09 if i == n-1 else 0)
+                if not box(-872, -1521, -269, -1139).contains(LineString([shift(p, a, lo, w/2), shift(p, a, hi, -w/2)])):
+                    continue
+                ring = [(*(m := shift(p, a, s, v)), scene.ground(*m)+ribbon(w)) for s, v in ((lo, w/2), (hi, w/2), (hi, -w/2), (lo, -w/2))]
+                plan.append((Polygon([t[:2] for t in ring]), w))
+                tris += [(Polygon([t[:2] for t in tri]).bounds, *tri) for tri in ((ring[0], ring[1], ring[2]), (ring[0], ring[2], ring[3]))]
+    return tris, plan
+
+
+def over(tris, x, z):
+    """Height of the plain streets under a place, or None."""
+    best = None
+    for (x0, z0, x1, z1), a, b, c in tris:
+        if x0-.01 <= x <= x1+.01 and z0-.01 <= z <= z1+.01:
+            k = (b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1])
+            s, t = ((x-a[0])*(c[1]-a[1])-(c[0]-a[0])*(z-a[1]))/k, ((b[0]-a[0])*(z-a[1])-(x-a[0])*(b[1]-a[1]))/k
+            if s >= -.002 and t >= -.002 and s+t <= 1.002:
+                y = a[2]+s*(b[2]-a[2])+t*(c[2]-a[2])
+                best = y if best is None else max(best, y)
+    return best
+
+
+debajo, plan_debajo = losas(DEBAJO)
+borde, plan_borde = losas(BORDE)
+ancho, limite = merge(*[g for g, w in plan_debajo if w > 4]), merge(*[g for g, _ in plan_borde])
+cubierto = merge(*[g.buffer(.9, join_style='mitre') for g, _ in losas(SENDAS)[1]+plan_debajo+plan_borde])
+ALZA = .11
+
+
+@cache
+def alza(i, j):
+    """Rise at a node of the terrain lattice."""
+    g = scene.lattice
+    return ALZA*smooth(1-(ancho.distance(Point(g['west']+i*5, g['north']+j*5))-5)/8)
+
+
+@cache
+def ground(x, z):
+    """Terrain. Where a plain street runs on under this scene, the whole section rises gently to clear it.
+    The rise follows the terrain facets, so sheets with large and small cells still meet."""
+    u, v = (x-scene.lattice['west'])/5, (z-scene.lattice['north'])/5
+    i, j = int(u), int(v)
+    a, b = u-i, v-j
+    if a+b < 1:
+        rise = alza(i, j)*(1-a-b)+alza(i+1, j)*a+alza(i, j+1)*b
+    else:
+        rise = alza(i+1, j+1)*(a+b-1)+alza(i+1, j)*(1-b)+alza(i, j+1)*(1-a)
+    return scene.ground(x, z)+rise
+
+
+def llegada(x, z, y):
+    """Near a street that begins where my floor ends, the floor slides two centimetres under its edge."""
+    here = Point(x, z)
+    gap = limite.distance(here)
+    if gap > 4:
+        return y
+    q = limite.exterior.interpolate(limite.exterior.project(here)).coords[0] if limite.geom_type == 'Polygon' else nearest_points(limite, here)[0].coords[0]
+    level = over(borde, x, z)
+    level = (over(borde, *q) or scene.ground(*q)+ribbon(7))-scene.ground(*q)+scene.ground(x, z) if level is None else level
+    t = smooth(gap/4)
+    return (level-.02)*(1-t)+y*t
 
 
 def points(ref):
@@ -176,7 +269,7 @@ SIDES = {name: (Axis(LineString(line)), half, reach, left, right) for name, line
 hyatt = 'w382328037', 'w382352199'                                               # finished models: their walls stand free of my floor
 solid = merge(*[g for ref, g in scene.footprints.items() if ref not in hyatt])
 walls = solid.buffer(-1, join_style='mitre')
-free = scene.frame.difference(merge(walls, TAKEN))
+free = scene.frame.difference(merge(walls, TAKEN, limite.buffer(-.3, join_style='mitre')))
 mains = [c.cut(edge(c, -1), edge(c, 1), *SPAN[c], .8) for c in SPAN]
 spurs = {k: c.cut(-half, half, 0, reach) for k, (c, half, reach, *_) in SIDES.items()}
 
@@ -307,14 +400,11 @@ def boxed(c, s, v, a, b):
     return c.cut(v-b, v+b, s-a, s+a)
 
 
-def ribbon(width):
-    return .32+.015*width
-
-
 # Ends of my roadway: axis, station, direction to the end, half width, height of the neighbour over the ground, length of the change.
 ENDS = [(c, reach, 1, half, ribbon(4 if name == 'Callejón' else 7), 4) for name, (c, half, reach, *_) in SIDES.items()]
 ENDS += [(A, 144.2, 1, 5.4, .436, 4), (B, 22, -1, 7.8, .436, 4), (B, 240, 1, 5, ribbon(7), 5), (C, 212, 1, 5.6, ribbon(7), 5),
          (E, 5, -1, 7.5, ribbon(7), 4), (G, 84, 1, 4.5, ribbon(7), 5)]
+BOCAS = {id(c) for c, *_ in SIDES.values()}                                     # here a plain street comes out from under my floor
 
 
 def finish(x, z):
@@ -324,8 +414,11 @@ def finish(x, z):
         if abs(p[0]-x)+abs(p[1]-z) < 24:
             s, v = c.sv(x, z)
             if abs(v) < half+.6 and -1 < (end-s)*way < length:
+                if id(c) in BOCAS:
+                    under = over(debajo, x, z) or scene.ground(x, z)+level
+                    return under+.035+(ground(x, z)+ROAD-under-.035)*smooth(max(0, (end-s)*way)/4)
                 return ground(x, z)+ROAD+(level-ROAD)*smooth(1-max(0, (end-s)*way)/length)
-    return ground(x, z)+ROAD
+    return llegada(x, z, ground(x, z)+ROAD)
 
 
 scene.road_y, scene.walk_y = finish, acera
@@ -605,15 +698,18 @@ for c, s, v, shape in pits:
 
 # Bank down to the lots behind the open edges, and skirts.
 plate = merge(walk, road)
-bank = plate.buffer(1.4, join_style='mitre').difference(merge(plate, solid, TAKEN.buffer(1.5), *[scene.footprints[r] for r in hyatt if r in scene.footprints], *[c.cut(-half, half, min(end, end+way*3), max(end, end+way*3)) for c, end, way, half, *_ in ENDS]))
+bank = plate.buffer(1.4, join_style='mitre').difference(merge(plate, solid, TAKEN.buffer(1.5), cubierto, *[scene.footprints[r] for r in hyatt if r in scene.footprints], *[c.cut(-half, half, min(end, end+way*3), max(end, end+way*3)) for c, end, way, half, *_ in ENDS]))
 bank = merge(*[g for g in polygons(bank.intersection(scene.frame.buffer(6))) if g.area > .15])
 taludes = scene.part('Suelo', 'Near Taludes')
-lay(taludes, ground_('74804f', 'grass'), bank, A, lambda x, z: ground(x, z)-.06+(WALK+.04)*max(0, 1-plate.distance(Point(x, z))/1.4))
+lay(taludes, ground_('74804f', 'grass'), bank, A, lambda x, z: scene.ground(x, z)-.06+(ground(x, z)-scene.ground(x, z)+WALK+.04)*max(0, 1-plate.distance(Point(x, z))/1.4))
 rim = plate.boundary.difference(merge(bank, TAKEN.buffer(.03)).buffer(.05))
-riser(taludes, STONES[1], rim, lambda x, z: ground(x, z)-.1, lambda x, z: finish(x, z)-.01 if road.distance(Point(x, z)) < .03 else acera(x, z)-.01, 5)
+boca = rim.intersection(merge(*[g for g, _ in plan_debajo]).buffer(.05)).intersection(road.buffer(.03))    # straight edge of my asphalt on the plain street
+riser(taludes, ASPHALT, boca, lambda x, z: finish(x, z)-.09, finish, 1)
+rim = rim.difference(boca.buffer(.05))
+riser(taludes, STONES[1], rim, lambda x, z: scene.ground(x, z)-.1, lambda x, z: finish(x, z)-.01 if road.distance(Point(x, z)) < .03 else acera(x, z)-.01, 5)
 
 # The rest of the ways, as the base map draws them: a pale casing and the carriageway on it. The sides run from my kerbs to the mapped width.
-cintas = scene.part('Suelo', 'Cintas de las vías')
+cintas, fuera = scene.part('Suelo', 'Cintas de las vías'), limite.buffer(-.3, join_style='mitre')
 for c, width, s0, s1, grown in ((B, 7, 240, B.length, True), (C, 7, 212, C.length, True), (E, 7, 0, 5, False), (G, 7, 84, G.length, True)):
     n = ceil((s1-s0)/3)
     stops = [s0+(s1-s0)*i/n for i in range(n+1)]
@@ -624,15 +720,23 @@ for c, width, s0, s1, grown in ((B, 7, 240, B.length, True), (C, 7, 212, C.lengt
             for k in range(4):
                 ring = [(*(p := c.at(s, (left_[i]-more)*(1-t)+(right_[i]+more)*t)[0]), ground(*p)+ribbon(width)+lift) for s, i, t in ((a, 0, k/4), (b, 1, k/4), (b, 1, (k+1)/4), (a, 0, (k+1)/4))]
                 for tri in ((0, 1, 2), (0, 2, 3)):
-                    cintas.face(ground_(code), *[ring[i] for i in tri])
+                    a_, b_, c_ = (ring[t] for t in tri)
+                    for piece in polygons(Polygon([t[:2] for t in (a_, b_, c_)]).difference(fuera)):
+                        scene._facets(cintas, ground_(code), piece, lambda x, z: llegada(x, z, over([((-1e9, -1e9, 1e9, 1e9), a_, b_, c_)], x, z) or ground(x, z)+ribbon(width))+lift, None, 0)
 
 # Plain underlay for the middle and far levels.
 GREENS = merge(alessi, verde)
 REDS = merge(D.cut(-15, -5.5, 0, 42.6), G.cut(5, 12, 0, 31.2), B.cut(5.8, 13.8, 95.4, 121.2))
+def sobre(y, x, z, gap):
+    """The underlay keeps clear of the plain streets below it too, except where they come out."""
+    under = over(debajo, x, z)
+    return y if under is None else max(y, min(under+gap, finish(x, z)-.03))
+
+
 for name, size, drop in (('Mid Base', 10, .15), ('Base lejana', 20, .22)):
     under = scene.part('Suelo', name)
     grass = merge(verges, dirt).simplify(.1)
-    for code, shape, level in (('52504d', road, lambda x, z: max(ground(x, z)+.06, finish(x, z)-drop)), ('4b8c7c', walk.intersection(GREENS), lambda x, z: acera(x, z)-drop), ('a8604c', walk.intersection(REDS), lambda x, z: acera(x, z)-drop),
+    for code, shape, level in (('52504d', road, lambda x, z: sobre(max(ground(x, z)+.06, finish(x, z)-drop), x, z, .04)), ('4b8c7c', walk.intersection(GREENS), lambda x, z: acera(x, z)-drop), ('a8604c', walk.intersection(REDS), lambda x, z: acera(x, z)-drop),
                                ('a09a8d', walk.difference(merge(GREENS, REDS, grass)), lambda x, z: acera(x, z)-drop), ('64853a', grass.difference(merge(GREENS, REDS)), lambda x, z: acera(x, z)-drop)):
         scene.sheet(under, ground_(code), merge(*[g for g in polygons(shape.simplify(.12)) if g.area > (.5 if size == 10 else 5)]), level, size=size)
 

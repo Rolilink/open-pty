@@ -4,7 +4,7 @@
 
 Start at the Hyatt corner for the raised yellow curb and the service lane. Follow Calle 52 past the rubble wall and the green forecourt to Calle Aquilino, then see Avenida 3 A Sur and its bend, and Calle Ricardo Arias.
 
-Curbs and bays on Ricardo Arias are estimates from photos of 2015 with parked cars. Two hoardings at the bend of Avenida 3a Sur are left out because their position could not be measured. A plain box stands for one unmapped building. The Hyatt front leaves only 1 to 1.3 m of sidewalk in places, which needs a check on site. Report corrections in [#1604](https://github.com/Rolilink/open-pty/issues/1604).
+Curbs and bays on Ricardo Arias are estimates from photos of 2015 with parked cars. Two hoardings at the bend of Avenida 3a Sur are left out because their position could not be measured. A plain box stands for one unmapped building. The Hyatt front leaves only 1 to 1.3 m of sidewalk in places, which needs a check on site. Where the scene crosses plain map streets, its floor rises by up to 11 cm to cover them, which is an estimate. Report corrections in [#1604](https://github.com/Rolilink/open-pty/issues/1604).
 
 ## Evidence and placement
 
