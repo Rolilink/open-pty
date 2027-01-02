@@ -243,7 +243,52 @@
    2055
   ],
   "feature": "w147098938",
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1653.6,
+    "z": 1968.5,
+    "bearing": 193.0,
+    "pitch": 0.0,
+    "label": "Avenida A y Demetrio Brid",
+    "caption": "Calle 7a Oeste from Plaza Mayor: the yellow kerbs narrow into the street beside the palace corner and its white bowl planter"
+   },
+   {
+    "x": -1628.8,
+    "z": 2011.3,
+    "bearing": 6.0,
+    "pitch": 0.0,
+    "label": "Avenida A y Demetrio Brid · detalle",
+    "caption": "Calle 6a Oeste beside the Canal Museum: red pavers and a chipped yellow kerb climb to the bandstand in Plaza Mayor"
+   },
+   {
+    "x": -1655.0,
+    "z": 2105.5,
+    "bearing": 275.0,
+    "pitch": -4.0,
+    "label": "Avenida A y Demetrio Brid · esquina",
+    "caption": "Avenida Demetrio H. Brid looking west: potted palms and shrubs on the walk, the car park wall with its chain link gate, and the old house front at Calle 7a"
+   }
+  ],
+  "suppressed": [
+   140461891,
+   140631646,
+   140631648,
+   140631649,
+   147098938,
+   45788335,
+   1272607831,
+   696718546,
+   696718547
+  ],
+  "limits": [
+   -1755.59,
+   -1598.64,
+   1962.88,
+   2157.66,
+   -1.39,
+   9.64
+  ]
  },
  "csfrancia": {
   "area": "casco",
