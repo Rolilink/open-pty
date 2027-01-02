@@ -174,8 +174,8 @@ walk = merge(*[g for g in polygons(walk) if g.area > 3 and g.distance(road) < .1
 
 # Heights ---------------------------------------------------------------------------------------------------
 # Places where the floor comes down to the roadway: side, stations.
-BAJADAS = [(-1, 45.6, 70.5), (-1, 193, 198.5), (-1, 239.8, 324), (-1, 338.5, 409), (-1, 422, 425.4), (-1, 449, 452.4),
-           (1, 0, 25), (1, 165, 234.6), (1, 243.4, 250.4), (1, 267.1, 302), (1, 354.6, 362.2), (1, 423.6, 429.4), (1, 433, 448), (1, 464.6, 473.6)]
+BAJADAS = [(-1, 45.6, 70.5), (-1, 85.6, 107), (-1, 193, 198.5), (-1, 239.8, 324), (-1, 338.5, 409), (-1, 422, 425.4), (-1, 449, 452.4),
+           (1, 0, 25), (1, 162, 234.6), (1, 243.4, 250.4), (1, 267.1, 302), (1, 354.6, 362.2), (1, 423.6, 429.4), (1, 433, 448), (1, 464.6, 473.6)]
 RIBBON = .32+.015*7
 rim = {k: LineString([P(*q) for q in pts if abs(q[1]) == 24][:2]) for k, pts in BOCAS.items()}
 rim['sur'], rim['norte'] = LineString([P(0, -3), P(0, 7)]), LineString([(-250.83, -1625.14), (-243.16, -1629.9), (-241.27, -1631.03)])
@@ -188,9 +188,7 @@ LOMA = Linea((338, 0), (341, .9), (351, 1), (353.2, .1), (354.2, 0), (362.8, 0),
 @cache
 def calle(x, z):
     """Roadway. It comes down to the plain street at every open end."""
-    y, s = ROAD-(ROAD-RIBBON-.03)*(1-smooth(rims.distance(Point(x, z))/5)), sv(x, z)[0]
-    if 160 < s < 167:
-        y = .405+(ROAD-.405)*smooth((s-161)/5)                                        # Calle 50 comes down to the map's level here
+    y = ROAD-(ROAD-RIBBON-.03)*(1-smooth(rims.distance(Point(x, z))/5))
     return scene.ground(x, z)+y
 
 
@@ -214,7 +212,7 @@ def acera(x, z):
 scene.road_y, scene.walk_y = calle, acera
 drop_zone = merge(*[corte(R.mas(-.1), R.mas(3.1), a-1.4, b+1.4) if k > 0 else corte(L.mas(.1), L.mas(-3.1), a-1.4, b+1.4) for k, a, b in BAJADAS], salidas.buffer(5))
 loma = corte(6.2, 9.4, 337.8, 416)
-scene.detail = merge(drop_zone, loma, rims.buffer(5.2), corte(-5.5, 2.5, 160, 167)).intersection(merge(road, walk).buffer(.5))
+scene.detail = merge(drop_zone, loma, rims.buffer(5.2)).intersection(merge(road, walk).buffer(.5))
 prepare(scene.detail)
 
 # Finishes ----------------------------------------------------------------------------------------------------
@@ -231,6 +229,7 @@ SOIL, EARTH = [ground_(c, 'soil') for c in ('5f4e3b', '5b4e42')]
 KERB, YELLOW, WHITE, BLUE, GASTADA = [ground_(c) for c in ('a19b8f', 'b38d3f', 'd6d4cb', '44618f', 'aaa79e')]
 STONE, CRACK, JOINT, GRATE, IRON, COVER = ground_('5d574e', 'asphalt'), ground_('57534c'), ground_('6f6b63'), ground_('57534d', 'grate'), ground_('565452', 'grate'), ground_('a39e92', 'broom')
 HERRUMBRE, PLANCHA, SOMBRA = ground_('6f5b4c', 'grate'), ground_('52473f', 'asphalt'), ground_('4a453e', 'asphalt')
+CELESTE, NUEVA, TAPA = ground_('3a86c2'), ground_('c3c0b7', 'asphalt'), ground_('464543', 'asphalt')        # bright azure bay, new slab and its dark cover at s 81-89
 BARRO, LAVADO = ground_('6f6456', 'asphalt'), ground_('867f75', 'asphalt')                          # dirt washed over the edge of the road, worn slabs
 LOSETA, ROSADA, HOJAS, ACANALADA = ground_('aba393', 'block'), ground_('968679', 'asphalt'), ground_('6f5c45', 'soil'), ground_('9c8f74', 'grate')
 NEGRO, GRIS, ACERO, AMARILLO = ('Metal', '202224'), ('Metal', '8f9496'), ('Metal', 'b4b9ba'), ('Metal', 'd0a02c')
@@ -323,8 +322,8 @@ CANTEROS = [(g.intersection(floor), *rest) for g, *rest in CANTEROS]
 canteros = merge(*[c[0] for c in CANTEROS])
 bandas = merge(*[poly((s, -7.9), (s+.35, -7.9), (s+.35, -10), (s, -10)) for s in (337.8+.7*i for i in range(46))])
 LOSAS = [  # paving, first match wins
-    (LOSETA, corte(-2, -5, 7.2, 11.4)), (BLUE, merge(corte(-7.5, -10.5, 80.8, 83.6), corte(-9.65, -10.75, 286.4, 287.4), poly((312.1, -7), (312.6, -7.06), (312.66, -7.22), (313.4, -7.14), (313.46, -8.14), (312.84, -8.24), (312.76, -8.06), (312.16, -8.1)), corte(-6.05, -6.75, 429.7, 430.7))), (PLATE, merge(corte(-4.1, -6.2, 0, 17.6), corte(-4.9, -6.5, 17.6, 44.6))),
-    (OLD, merge(corte(-6.9, -14, 0, 44.6), corte(-10.5, -14, 161, 193))), (SUCIO, merge(corte(-6, -12.6, 193, 199), rota(66, -8.5, 2.4, 1.2), rota(260, -11.6, 3, .8), rota(244, -8, 2.2, 1.6))), (CLEAN, corte(-4, -5.85, 70.7, 74.9)), (SUCIO, merge(rota(50.2, -5.5, .9, .3), rota(56, -4.6, 1.2, .25))), (PALE, merge(corte(-4.4, -7.5, 83.5, 89.5))),
+    (LOSETA, corte(-2, -5, 7.2, 11.4)), (CELESTE, corte(-7.5, -10.5, 80.8, 83.6)), (BLUE, merge(corte(-9.65, -10.75, 286.4, 287.4), poly((312.1, -7), (312.6, -7.06), (312.66, -7.22), (313.4, -7.14), (313.46, -8.14), (312.84, -8.24), (312.76, -8.06), (312.16, -8.1)), corte(-6.05, -6.75, 429.7, 430.7))), (PLATE, merge(corte(-4.1, -6.2, 0, 17.6), corte(-4.9, -6.5, 17.6, 44.6))),
+    (OLD, merge(corte(-6.9, -14, 0, 44.6), corte(-10.5, -14, 161, 193))), (SUCIO, merge(corte(-6, -12.6, 193, 199), rota(66, -8.5, 2.4, 1.2), rota(260, -11.6, 3, .8), rota(244, -8, 2.2, 1.6))), (CLEAN, corte(-4, -5.85, 70.7, 74.9)), (SUCIO, merge(rota(50.2, -5.5, .9, .3), rota(56, -4.6, 1.2, .25))), (NUEVA, corte(-4.4, -7.5, 83.5, 89.5)),
     (ROSADA, corte(-3, -7.4, 44.6, 48.6)), (GREY, rota(98.6, -6.9, 1.4, .5)), (CLARO, merge(corte(-3, -14, 44.6, 53.4), corte(-5.5, -14, 239, 246.4))), (COURT, corte(-3, -19, 53.4, 109)), (ROJIZA, corte(-7.4, -7.6, 199, 239)), (GRISES, corte(-6.3, -8, 199, 239)),
     (PALE, corte(-8.6, -10.5, 161, 199)), (WORN, corte(-5.5, -13.4, 252.2, 270.4)), (WORN, corte(-5.5, -16.2, 270, 289.2)), (PLATE, merge(corte(-9.3, -10.4, 288.6, 302.4), corte(-6.8, -8.1, 302.4, 309.5))), (LAVADO, corte(-5, -12, 309.5, 324)), (DARK, merge(corte(-10.4, -13.2, 288.6, 314.5))),
     (BANDA, corte(-7.7, -10.1, 337.4, 370).difference(bandas)), (BANDA2, bandas), (GASTADO, corte(-10, -15.2, 337.4, 377)), (GASTADO, corte(-7.6, -9.1, 369.9, 412)), (GRISES, corte(-5, -7.6, 420, 441.4)), (ROTO, merge(rota(443.5, -6.2, 2, 1), corte(-4, -8.6, 448.4, 453))), (SUCIO, rota(450.5, -7.4, 1.6, .7)), (VIEJO, corte(-4.6, -8.6, 407, 455)), (CLEAN, corte(-5.6, -8.6, 455, 482)),
@@ -382,7 +381,7 @@ def gastada(f, s0, s1):
         s0 = s+rng.uniform(.06, .22)
 
 
-raya(IZQ, 0, 89.8), raya(IZQ, 162, 236), raya(IZQ, 253, 319), raya(IZQ, 333.5, 490.3), raya(DER, 171, 246), gastada(DER, 246, 311), raya(DER, 334, 421), raya(DER, 430, 463), raya(DER, 475, 490.3), raya(5.4, 4, 6.3, .1, GASTADA), raya(TERCERA.mas(.5), 5, 7.4, .1, GASTADA), raya(MEDIO.mas(.35), 6, 9, .1, GASTADA), [raya(2.1+.1*(i % 2), 201.4+1.5*i, 201.9+1.5*i, .13, ground_('8a7640'), acera) for i in range(4)]
+raya(IZQ, 0, 92), raya(IZQ, 162, 236), raya(IZQ, 253, 319), raya(IZQ, 333.5, 490.3), raya(DER, 171, 246), gastada(DER, 246, 311), raya(DER, 334, 354), raya(DER, 363.4, 421), raya(DER, 430, 463), raya(DER, 475, 490.3), raya(5.4, 4, 6.3, .1, GASTADA), raya(TERCERA.mas(.5), 5, 7.4, .1, GASTADA), raya(MEDIO.mas(.35), 6, 9, .1, GASTADA), [raya(2.1+.1*(i % 2), 201.4+1.5*i, 201.9+1.5*i, .13, ground_('8a7640'), acera) for i in range(4)]
 trazos(MEDIO, 0, 66, 7.9, 4.8, 3.2, .13), trazos(TERCERA, 0, 76, 7.9, 36.7, 3.2, .13), trazos(MEDIO, 66, 90.2, 7.9, 69, 3.2, .13)
 trazos(MEDIO, 162, 312, 8.26, 207.8, 3.2), trazos(MEDIO, 334, 490, 7.9, 340, 3.2)
 
@@ -435,7 +434,7 @@ def redonda(s, v, r, height=acera, pad=0):
 
 
 chapa(.3, -3.5, .8, .6, COVER, cesped, .03), chapa(2.7, -5.7, 1.7, 1.2, HERRUMBRE), redonda(4.3, 1, .38, calle), redonda(44.1, 1, .36, calle), marca(ovalo(44.1, 1, .56, .56).difference(ovalo(44.1, 1, .42, .42)), GASTADA), chapa(49.2, -4.4, .7, .7, PLANCHA), chapa(50.6, -4.55, .6, 1.1, PLANCHA), chapa(66.5, -7.8, .7, .5, IRON), chapa(76.3, -6, .9, .8, PLANCHA), redonda(76.5, -2, .36, calle), redonda(77.8, -2, .36, calle)
-chapa(73.85, -4.55, 4.3, .7, GRATE, lift=.016), chapa(80.25, -4.55, 8.3, .7, ACANALADA), chapa(87.7, -6.6, 1.3, .9, COVER, lift=.016), chapa(221.1, -4.6, 1.1, .7, IRON, calle), chapa(250.5, 5.6, .9, .8, COVER), chapa(252.5, 3.05, .8, .6, YELLOW, cesped, .03), chapa(252.5, 3.05, .58, .4, PLANCHA, cesped, .04), chapa(248.7, -4.5, 1, .8, PLANCHA, calle)
+chapa(73.85, -4.55, 4.3, .7, GRATE, lift=.016), chapa(80.25, -4.7, 8.3, .7, ACANALADA), chapa(87.7, -6.1, 1.3, .9, TAPA, lift=.016), chapa(221.1, -4.6, 1.1, .7, IRON, calle), chapa(250.5, 5.6, .9, .8, COVER), chapa(252.5, 3.05, .8, .6, YELLOW, cesped, .03), chapa(252.5, 3.05, .58, .4, PLANCHA, cesped, .04), chapa(248.7, -4.5, 1, .8, PLANCHA, calle)
 chapa(268.4, -8.5, 1.5, 1.3, ROTO), chapa(296, 2.4, .9, .6, IRON), chapa(318.3, 6.2, .7, .6, HERRUMBRE), chapa(317.6, 7.6, .8, .7, COVER), chapa(318.5, -9, .9, .7, COVER, lift=.15), chapa(329.9, 2.5, 1.1, .6, GRATE, calle), chapa(360.9, -7, .7, .8, PLANCHA, calle), redonda(478, .4, .34, calle), redonda(182.2, 2.05, .33)
 
 
@@ -455,7 +454,8 @@ def cuarteado(s0, s1, v0, v1, cell, keep=.8):
     na, nb = round((s1-s0)/cell), round((v1-v0)/cell)
     pts = [Point(P(s0+(i+rng.uniform(.05, .95))*cell, v0+(j+rng.uniform(.05, .95))*cell)) for i in range(na) for j in range(nb)]
     edges = sorted({tuple(sorted(((round(a, 3), round(b, 3)), (round(c, 3), round(d, 3))))) for g in get_parts(voronoi_polygons(MultiPoint(pts), only_edges=True)) for (a, b), (c, d) in zip(g.coords, g.coords[1:])})
-    shape = merge(*[LineString(e).buffer(rng.choice((.006, .009, .015)), cap_style='square') for e in edges if rng.random() < keep and .05 < hypot(e[0][0]-e[1][0], e[0][1]-e[1][1]) < 3*cell])
+    bent = lambda a, b: LineString([a, ((a[0]+b[0])/2+rng.uniform(-.09, .09)*cell, (a[1]+b[1])/2+rng.uniform(-.09, .09)*cell), b])  # noqa: E731
+    shape = merge(*[bent(*e).buffer(rng.choice((.004, .006, .01)), cap_style='flat') for e in edges if rng.random() < keep*.85 and .05 < hypot(e[0][0]-e[1][0], e[0][1]-e[1][1]) < 3*cell])
     scene.sheet(tapas, CRACK, shape.intersection(rota((s0+s1)/2, (v0+v1)/2, (s1-s0)/2, (v1-v0)/2)).intersection(road), calle, VIA.line, None, .009)
 
 
@@ -470,8 +470,12 @@ for args in ((6, -1.6, 1, 7), (17, 3, 4, 2), (28, -2, 1.4, 5), (38, 1, 5, 1.4), 
     grieta(*args)
 for args in ((168, -6, 12, .8), (181, -5.6, .6, -1.6), (206, -5.9, 9, .1), (290.3, -5.8, .1, -3.4), (338, -5.4, .6, -2.5), (341, -6.6, 13, .5), (346, -5.2, .5, -2.6), (356, -6.3, 12, .6), (362, -5.2, .4, -2.5), (377, -6, 14, .9), (383, -4.9, .6, -3), (391, -6.4, 12, -.6), (398, -4.8, .5, -3), (405, -5, .6, -2.8)):
     grieta(*args)
-cuarteado(376, 392, -4.9, -7.8, .95, .8), cuarteado(394, 410, -4.9, -7.8, 1.1, .7), cuarteado(338, 350, -5.2, -7.9, 1.2, .55), cuarteado(290, 300, -5.6, -9, 1.3, .5), cuarteado(310.5, 319, -5.1, -7, .6, .85), cuarteado(252, 262, .9, 2.3, .5, .85), cuarteado(267, 278, .9, 2.3, .5, .85)
-for args in ((84.6, -5, 9, -1), (78, -6.4, 6, .6), (254, -11.3, 15, .2), (256, -6, .6, -6), (264, -6.4, .5, -6), (276, -7, 11, -1), (281, -6.2, .6, -8), (166, 3, 1, 5), (167, 4.6, 7, 1), (180, 2.6, 12, .6), (186, 1.9, .5, 4.6), (230, 3, 7, 2), (246, 2.6, .8, 6), (288, 2, .4, 2.9), (355.6, 3, 1, 8), (359, 4, .6, 8), (416, 3, 4, 2.6), (418, 6, 3, -2.6), (434, 3, 10, 1.4), (440, 3, .6, 2.6), (442, -5.4, 4, -1.4), (450, -5, .6, -3), (466, 4, 6, 3), (468, 4, 1, 8), (194, -7, 4, -3)):
+cuarteado(376, 392, -4.9, -7.8, .95, .8), cuarteado(394, 410, -4.9, -7.8, 1.1, .7), cuarteado(338, 350, -5.2, -7.9, 1.2, .55), cuarteado(290, 300, -5.6, -9, 1.3, .5), cuarteado(310.5, 319, -5.1, -7, .6, .85)
+# Scraped right shoulder: thin lengthwise cracks in broken lengths, with a few short branches.
+for args in ((251.6, 1.3, 3.3, .2), (255.6, 1.55, 2.5, -.2), (259, 1.2, 2.1, .25), (253.4, 1.95, 1.5, .1), (257.6, 2.02, 2.3, -.12), (262, 1.5, 1.7, .2), (266.6, 1.4, 3.1, .15), (270.8, 1.62, 2.2, -.3), (274, 1.25, 3.3, .3), (269.2, 2.05, 1.8, .06), (275.2, 2, 1.6, -.1),
+             (254.7, 1.5, .2, .45), (260.4, 1.35, -.15, .55), (269.6, 1.52, .2, .5), (276.1, 1.5, .1, .55)):
+    grieta(*args, w=rng.choice((.007, .009, .011)))
+for args in ((89.8, -5.2, 5, -.7), (78, -6.4, 6, .6), (254, -11.3, 15, .2), (256, -6, .6, -6), (264, -6.4, .5, -6), (276, -7, 11, -1), (281, -6.2, .6, -8), (166, 3, 1, 5), (167, 4.6, 7, 1), (180, 2.6, 12, .6), (186, 1.9, .5, 4.6), (230, 3, 7, 2), (246, 2.6, .8, 6), (288, 2, .4, 2.9), (355.6, 3, 1, 8), (359, 4, .6, 8), (416, 3, 4, 2.6), (418, 6, 3, -2.6), (434, 3, 10, 1.4), (440, 3, .6, 2.6), (442, -5.4, 4, -1.4), (450, -5, .6, -3), (466, 4, 6, 3), (468, 4, 1, 8), (194, -7, 4, -3)):
     grieta(*args, height=acera)
 JUNTAS = [(0, 17.6, -4.2, -6.2, 1), (17.6, 44.6, -4.95, -6.5, 1), (46, 72, -4.1, -7.2, 2.3), (276, 288, -6, -15, 3.1), (284, 302.6, 1.7, 5, 3.1), (171, 199, 1.8, 7, 4), (232, 250, 2.4, 8, 4), (166.8, 188, -8.7, -10.5, 1.1), (288.6, 302.4, -9.4, -10.4, 1.1), (302.6, 316, -6.9, -8, 1.5), (253, 269, -5.9, -12.6, 4), (335, 353.5, 5.3, 6.2, 1.1),
           (363.5, 414.5, 5, 6.15, 1.2), (455.4, 481, -5.8, -7.3, 1.2), (485.4, 490, 6, 7, 1), (426, 441, -5.2, -7.2, 1.1), (199.4, 238.4, -6.4, -7.3, 1), (45, 80, 9, 10, 1.1), (80, 92, 9, 11.4, 1.2)]
@@ -809,7 +813,7 @@ def palma(s, v, height, reach=2.3, fronds=14, r=.12, lime=0, tone=None, sube=(1.
 
 
 copa(203.6, 8.6, 9.6, 4.8, .34, 2.6, (.5, -.6), cards=450, boughs=5, tones=FICUS, hang=1.4, size=1.15), copa(213, 8, 9.2, 4.6, .3, 2.5, (-.3, -.8), cards=430, boughs=5, tones=FICUS, hang=1.4, size=1.15), copa(221.4, 12, 4.4, 1.9, .09, 1.7, cards=110, tones=LIGHT)
-copa(348, 10.6, 9.6, 3.3, .2, 2.6, cards=380, boughs=6, tones=flora.BROAD, hang=1.2, flat=1.25, size=.95), copa(364.4, 10.4, 9.6, 5.6, .32, 2.6, (.3, -.5), cards=380, boughs=6, tones=flora.BROAD, hang=.9), bola(274.8, 3.5, 2.9, 1.25, 1, OSCURO_)
+copa(364.4, 10.4, 9.6, 5.6, .32, 2.6, (.3, -.5), cards=380, boughs=6, tones=flora.BROAD, hang=.9), bola(274.8, 3.5, 2.9, 1.25, 1, OSCURO_)
 bola(419.4, 7.4, 2.25, .8, .9, flora.BROAD), palma(453.4, 5.3, .5, 1.25, 11, .05, sube=(1.4, .3)), palma(455.4, 5.25, .4, 1.1, 10, .05, sube=(1.4, .3)), copa(489, -5.9, 11, 4, .32, 2.3, (.3, .2), stems=2, cards=540, boughs=6, tones=FICUS, hang=1.6, bark='4d4338', size=.95)
 copa(410.4, -12.6, 9.4, 4.2, .26, 2.2, cards=330, boughs=5, tones=MANGO, hang=1.4), copa(417.2, -11.4, 9, 4.2, .26, 2, cards=330, boughs=5, tones=MANGO, hang=1.5)
 PARDO = '6e5d4c'
@@ -860,7 +864,21 @@ poste('c', 171.5, -8.95, 9, '8d8478', 0, False, r=.08, kind='Metal', lean=(-.4, 
 poste('h', 283, -9.9, 11, 'a7a295', 0, cans=2, coils=2, bands=((.02, .5, 'd0ccc0'),)), poste('i', 277.6, 3.7, 10.2, '9c9384', 0, lean=(.7, .2), bands=((.02, .6, '4a453e'),)), poste('j', 318.6, -10.1, 11, 'aaa497', .8, cans=1, coils=2), poste('j2', 319.3, -9.7, 10, BLUE_, 0, False, r=.11)
 poste('k', 333.3, 6.6, 10.4, 'a69f92', 0, lean=(-.6, .2)), poste('l', 438.5, -5.5, 11, 'aca699', 0, cans=2, coils=2, bands=((.1, 1.1, YEL),)), poste('m', 461.9, -6.5, 9.6, '6a5444', 0, coils=1, r=.12), poste('m2', 461.4, -5.85, 9.4, '8297a6', 0, False, r=.17, kind='Metal')
 caja(491, -5.2, 1.7, 1.1, .5, CONC), poste('n', 490.6, -5.15, 11, 'aca699', 0, cans=1, coils=2, r=.2), poste('n2', 491.5, -5, 10.4, 'a39d90', 0, False, r=.18, lean=(.3, 0)), poste('n3', 491.1, -4.9, 5.4, '5f86ad', 0, False, r=.05), caja(180, 7.6, .5, .45, 9, ('Concrete', '6d675f'), lift=-.05, part=postes)
-for chain in ('deg', 'ghj', 'lmn'):
+poste('q', 397.3, -8.5, 7.2, '5b5e60', 0, False, lamp=-.9, r=.06, kind='Metal')                                         # thin lamp behind the chain link
+poste('x', 377, -6.35, 12, 'b0a99b', 0, lamp=2.1, r=.2, bands=((.25, .85, '7f92a1'), (.95, 1.2, YEL)))
+(x, z), a = VIA.at(377, -6.35)
+for h, size in ((10.75, 1.9), (10, 1.2)):                                                                                # its lower crossarms
+    postes.bar(('Metal', '5a5650'), (x, z), (-a[1], a[0]), size, .1, suelo(x, z)+h-.1, suelo(x, z)+h+.02)
+    for k in (-.44, -.16, .16, .44):
+        q = shift((x, z), a, 0, k*size)
+        muebles.post(('Concrete', '8a7f78'), q, q, suelo(x, z)+h+.02, suelo(x, z)+h+.2, .045, .03, 5, False)
+caja(377, -6.02, .34, .36, .62, ('Metal', 'b9bbb6'), lift=6.1, part=postes)
+# Its island on the shoulder: yellow kerb round a strip of grass.
+isla = poly(*curva([(374.9, -6.75), (375, -6.05), (376.4, -5.75), (379.1, -5.6), (379.5, -6.2), (379.2, -6.95), (376.6, -7.05)], 1))
+dentro = isla.buffer(-.16, join_style='mitre')
+lay(bordes, YELLOW, isla.difference(dentro), calle, offset=.17), lay(garden, LAWN, dentro, calle, offset=.13)
+riser(bordes, YELLOW, isla.boundary, lambda x, z: calle(x, z)-.03, lambda x, z: calle(x, z)+.17), riser(bordes, YELLOW, dentro.boundary, lambda x, z: calle(x, z)+.1, lambda x, z: calle(x, z)+.17)
+for chain in ('deg', 'ghjxlmn'):
     for p, q in zip(chain, chain[1:]):
         (p, hp, a), (q, hq, b) = puntas[p], puntas[q]
         far = hypot(p[0]-q[0], p[1]-q[1])
@@ -877,7 +895,7 @@ def bolardo(s, v, h, color=AMARILLO, r=.055, foot=0):
     scene.counts['postes bajos'] += 1
 
 
-for s, v, h in ((332.3, -14, .9), (332.9, -13.1, .9), (169.9, 6.6, 1.2)):
+for s, v, h in ((332.3, -14, .9), (332.9, -13.1, .9), (169.9, 6.6, 1.2), (375.4, -8.02, .9), (377, -7.98, .9)):
     bolardo(s, v, h, r=.07)
 bolardo(42.9, -5.4, .9, ('Metal', RUST), .05), bolardo(74.6, -8.8, .95, GRIS, .035), bolardo(4, 8, 1.6, GRIS, .035), bolardo(8, -6, 1.7, GRIS, .03), muebles.post(('Metal', '6f5b4c'), P(258.2, -8.9), P(258.6, -9.2), suelo(*P(258.2, -8.9))-.03, suelo(*P(258.2, -8.9))+.85, .07, .07, 6), bolardo(405.9, -5.6, .55, GRIS, .05), bolardo(405.9, -5.6, .62, CAL, .035), bolardo(284.9, -11.6, 1.1, ('Metal', 'c8702c'), .12), bolardo(319, 8.6, 2.6, ('Metal', 'd5d5cf'), .04)
 

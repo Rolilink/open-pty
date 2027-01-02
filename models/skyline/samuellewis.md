@@ -8,7 +8,7 @@ Where cars stood, the floor is estimated. The court north of the avenue opposite
 
 ## Evidence and placement
 
-The [register](samuellewis.sources.json) lists 1 OpenStreetMap features and 30 Mapillary photos with dates, creators, links, terms and what each one shows. Positions come from panoramas of 2024 with solved cameras, with an error of about 1.5 m along the street and up to 1 m across. Heights and crowns are estimates. The photos informed original geometry. The export contains no source photos.
+The [register](samuellewis.sources.json) lists 1 OpenStreetMap features and 34 Mapillary photos with dates, creators, links, terms and what each one shows. Positions come from panoramas of 2024 with solved cameras, with an error of about 1.5 m along the street and up to 1 m across. Heights and crowns are estimates. The photos informed original geometry. The export contains no source photos.
 
 Local origin is -260 m east, -1650 m south in project coordinates. Its vertical offset is 12.551 m. The highest vertex is 19.98 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 
