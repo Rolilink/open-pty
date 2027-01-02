@@ -1,0 +1,4 @@
+{
+  "name": "open-pty",
+  "install": "bash .cursor/install.sh"
+}
