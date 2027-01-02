@@ -1,0 +1,65 @@
+{
+  "key": "la-cresta-calle-44",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Seven high-rises in La Cresta and on Calle 44, from El Botánico to Republic. Heights, balconies and podiums are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the seven towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the seven towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/crestaaltas": {
+      "before": null,
+      "after": "1c057c7e620c97a63c9214f950c81890a919a21edb2f1bbf7d96d5c22d4237fa"
+    },
+    "district/w1351860211": {
+      "before": "a71dde51370b18b7d74d4d69574137d6d099311fb32bb6831a58898162e7c2e5",
+      "after": null
+    },
+    "district/w1351921095": {
+      "before": "9e558065e2d20debc33ea33c43ad7d1b04055ae0d58ca4a63fa7acbe341b0caa",
+      "after": null
+    },
+    "district/w1285277975": {
+      "before": "9f7f5cf51bc40d58e6d6f168eea934d228847d3bd3d3752ea7f1d2e4dc3099c1",
+      "after": null
+    },
+    "district/w995758294": {
+      "before": "d16cbe5c32e572d87703b9621a0148c9103cedd1e4c19432476f1b8f853ce2e2",
+      "after": null
+    },
+    "district/w1316809649": {
+      "before": "a76445b256fc45d04c860c637d1d7b4a7f303bd369a191710c5a58692d4f6ae2",
+      "after": null
+    },
+    "district/w1316810210": {
+      "before": "ab96f89e5eee86a50fc8265c3104431d74bedcd74da7a74efcac0c2e924fa5d3",
+      "after": null
+    },
+    "district/w237881171": {
+      "before": "7b44802198eeca9941ae131fbc17d06efdcb4872a7bebdb3c8f1dfe29be4d3e9",
+      "after": null
+    }
+  }
+}

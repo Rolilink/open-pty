@@ -301,7 +301,10 @@ for(const z of zones){
         'Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)','',
         '### Upper Vía Argentina','',
         'Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower]('+view('street-centro-cangrejonorteargentina')+') to [the curved podium of Cristal Park]('+view('street-centro-cangrejonorte-detail')+'). Look back for [Terrazas and the tiled spires]('+view('street-centro-cangrejonorteterrazas')+'), and see [Mont Royale and Astoria]('+view('street-centro-cangrejonorte')+') from the west.','',
-        'Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)',''
+        'Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)','',
+        '### La Cresta and Calle 44','',
+        'See [the entrance of El Botánico]('+view('street-centro-crestaaltas')+') and [its planted garage]('+view('street-centro-crestaaltas-detail')+'), then [P.H. Miranda]('+view('street-centro-crestaaltasmiranda')+'), [Lemon Tower]('+view('street-centro-crestaaltaslemon')+'), [44 & Park]('+view('street-centro-crestaaltaspark')+') and [P.H. Republic]('+view('street-centro-crestaaltasrepublic')+').','',
+        'Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',
