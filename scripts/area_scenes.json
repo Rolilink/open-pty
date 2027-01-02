@@ -32,7 +32,60 @@
   "avoid": [
    "w1571507728"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1606.0,
+    "z": 1979.0,
+    "bearing": 275.0,
+    "pitch": -8.0,
+    "label": "Calles de Plaza Mayor",
+    "caption": "Old tram rails curve through the red pavers on the south side of Plaza Mayor, beside the slate walk and its brick edge.\" Load the neighbour floors csavb, csbolivar, cssur and csherrera for this view"
+   },
+   {
+    "x": -1768.0,
+    "z": 1844.5,
+    "bearing": 345.0,
+    "pitch": 0.0,
+    "label": "Calles de Plaza Mayor · detalle",
+    "caption": "The paved apron on Avenida B, with block planters, young palms, ball bollards and a high white wall with coiled wire"
+   },
+   {
+    "x": -1531.9,
+    "z": 1870.8,
+    "bearing": 320.0,
+    "pitch": 8.0,
+    "label": "Calles de Plaza Mayor · esquina",
+    "caption": "A roofless front of thin brick and rubble on Avenida B, its doorways closed with block and its stone portal still standing"
+   }
+  ],
+  "suppressed": [
+   49703439,
+   82930616,
+   140590579,
+   140590581,
+   299168016,
+   1194029726,
+   1256096112,
+   1582298381,
+   1169334573,
+   1169334577,
+   1169334588,
+   1169334589,
+   1169334595,
+   1272613856,
+   1590457512,
+   1590457514,
+   1272613855
+  ],
+  "limits": [
+   -1794.08,
+   -1512.07,
+   1829.51,
+   2048.29,
+   -0.79,
+   10.53
+  ]
  },
  "csbolivar": {
   "area": "casco",
@@ -345,6 +398,40 @@
   "supersedes": [
    "w301268537",
    "r2389829"
+  ],
+  "views": [
+   {
+    "x": -1631.8,
+    "z": 1967.2,
+    "bearing": 149.0,
+    "pitch": 18.4,
+    "label": "Frentes de Plaza Mayor",
+    "caption": "Museo del Canal from the corner of Calle 6a: five-arch gallery, long iron balcony and tiled mansard with dormers, caught halfway through its repaint from grey to taupe"
+   },
+   {
+    "x": -1603.0,
+    "z": 1966.0,
+    "bearing": 55.0,
+    "pitch": 16.0,
+    "label": "Frentes de Plaza Mayor · detalle",
+    "caption": "Hotel Central at the plaza corner: the white balcony turns from Calle 5a into Avenida Central under paired arched windows, a metal mansard and the bell-shaped gable"
+   },
+   {
+    "x": -1526.0,
+    "z": 1966.0,
+    "bearing": 45.0,
+    "pitch": 8.0,
+    "label": "Frentes de Plaza Mayor · esquina",
+    "caption": "Casa Gongora on Calle 4a: green timber gallery on dark joists above arched louvred doors with mustard surrounds.\" For public use, load the street floor scenes of Avenida Central and Calle 4a with view 3, because the ground there is bare when only this scene and the plaza are loaded"
+   }
+  ],
+  "limits": [
+   -1658.54,
+   -1505.51,
+   1910.27,
+   2042.54,
+   -2.47,
+   29.65
   ]
  },
  "cfpalacionacional": {
@@ -424,7 +511,41 @@
   "replaces": [
    "r17595349"
   ],
-  "zone": "H2"
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1470.1,
+    "z": 1841.9,
+    "bearing": 46.0,
+    "pitch": 17.0,
+    "label": "Palacio Bolívar",
+    "caption": "Palacio Bolívar from the plaza corner: the crowned south front and the long west front on Calle 3ra, with its mint portal and row of small arched windows"
+   },
+   {
+    "x": -1462.5,
+    "z": 1832.0,
+    "bearing": 20.0,
+    "pitch": 20.0,
+    "label": "Palacio Bolívar · detalle",
+    "caption": "Along Calle 3ra at the south portal: blue-grey columns, a carved balcony shelf and wall lanterns, with the bay at the end of the street"
+   },
+   {
+    "x": -1444.0,
+    "z": 1786.0,
+    "bearing": 145.0,
+    "pitch": 8.0,
+    "label": "Palacio Bolívar · esquina",
+    "caption": "Inside the patio: white arcades, a double stair and the compass medallion, with the sea visible through the east side. The east side and the light roof frame are partly inferred"
+   }
+  ],
+  "limits": [
+   -1460.27,
+   -1357.35,
+   1766.82,
+   1844.88,
+   -4.76,
+   18.0
+  ]
  },
  "cfgarzas": {
   "area": "casco",
@@ -445,7 +566,41 @@
   "replaces": [
    "w301268776"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1657.3,
+    "z": 1745.6,
+    "bearing": 113.5,
+    "pitch": 8.0,
+    "label": "Palacio de las Garzas",
+    "caption": "Northwest tower of the Palacio de las Garzas: curved gable, twisted-column loggia with its varnished wood door, and the first oval window on Calle 6ta"
+   },
+   {
+    "x": -1608.9,
+    "z": 1758.7,
+    "bearing": 128.0,
+    "pitch": 19.0,
+    "label": "Palacio de las Garzas · detalle",
+    "caption": "The iron balcony curves round the corner of Avenida Eloy Alfaro and Calle 6ta, above the triple arcade and the barred windows"
+   },
+   {
+    "x": -1589.5,
+    "z": 1750.5,
+    "bearing": 181.0,
+    "pitch": 17.0,
+    "label": "Palacio de las Garzas · esquina",
+    "caption": "The north front: two gabled towers, a deep tiled eave over the balustraded balcony, and the portico in front of the three arches.\" All three cameras were rendered and checked in this review"
+   }
+  ],
+  "limits": [
+   -1606.61,
+   -1576.22,
+   1764.45,
+   1812.41,
+   -5.4,
+   17.79
+  ]
  },
  "cfiglesiasan": {
   "area": "casco",
@@ -586,7 +741,41 @@
    "w301268756",
    "w1273363238"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1608.0,
+    "z": 1962.0,
+    "bearing": 112.0,
+    "pitch": 8.0,
+    "label": "Calle 5a Oeste y Av. Central",
+    "caption": "The weathered corner house on the cathedral plaza: six arched balcony doors, small sheet canopies and lost plaster, as photographed in 2026"
+   },
+   {
+    "x": -1522.5,
+    "z": 1960.5,
+    "bearing": 222.0,
+    "pitch": 13.0,
+    "label": "Calle 5a Oeste y Av. Central · detalle",
+    "caption": "Av. Central at Calle 4a: grey stone arches, boarded doors and a scrolled iron balcony that turns the corner"
+   },
+   {
+    "x": -1598.0,
+    "z": 2051.0,
+    "bearing": 80.0,
+    "pitch": 12.0,
+    "label": "Calle 5a Oeste y Av. Central · esquina",
+    "caption": "Down Avenida A towards the sea: the rough stone base of Casa 007, then the yellow house with white balustrades.\"\nI rendered all three from these exact cameras"
+   }
+  ],
+  "limits": [
+   -1601.15,
+   -1525.5,
+   1960.12,
+   2068.36,
+   -2.83,
+   17.73
+  ]
  },
  "cf03": {
   "area": "casco",

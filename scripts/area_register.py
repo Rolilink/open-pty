@@ -89,6 +89,9 @@ def main():
         sources = json.loads((ROOT/f'models/skyline/{name}.sources.json').read_text())
         x, z = row['base']
         above, street = f'{row["zone"]}-{name}', f'street-centro-{name}'
+        found = ROOT/f'.cache/work/{name}.json'
+        if found.exists():
+            row['suppressed'] = json.loads(found.read_text()).get('suppressedRoads', [])
         spare = row.get('suppressed', [])
         row['limits'] = limits(name, row, built['groundM'])
         entry = dict(id=name, name=row['title'], native=f'models/skyline/{name}.blend', export=f'models/skyline/{name}.glb',

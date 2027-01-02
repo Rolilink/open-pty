@@ -23,6 +23,7 @@ Connect Plaza Bolívar to the theater approaches. Resolve arcades, balcony proje
 Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
 
 - [Casco Antiguo · Palacio Nacional y Teatro Nacional](https://rolilink.github.io/open-pty/map/#street-centro-cfpalacionacional) · [from above](https://rolilink.github.io/open-pty/map/#H2-cfpalacionacional) · [notes](../../../models/skyline/cfpalacionacional.md)
+- [Casco Antiguo · Palacio Bolívar](https://rolilink.github.io/open-pty/map/#street-centro-cfpalaciobolivar) · [from above](https://rolilink.github.io/open-pty/map/#H2-cfpalaciobolivar) · [notes](../../../models/skyline/cfpalaciobolivar.md)
 
 ## One task to try
 
