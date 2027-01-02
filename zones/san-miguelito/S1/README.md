@@ -22,7 +22,12 @@ At Pan de Azúcar or the San Miguelito interchange, follow each entrance to a pu
 
 Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
 
+- [San Miguelito · Estación Paraíso](https://rolilink.github.io/open-pty/map/#street-centro-smparaiso) · [from above](https://rolilink.github.io/open-pty/map/#S1-smparaiso) · [notes](../../../models/skyline/smparaiso.md)
+- [San Miguelito · Av. Domingo Díaz en Paraíso](https://rolilink.github.io/open-pty/map/#street-centro-smparaisovia) · [from above](https://rolilink.github.io/open-pty/map/#S1-smparaisovia) · [notes](../../../models/skyline/smparaisovia.md)
 - [San Miguelito · Paraíso, lado norte](https://rolilink.github.io/open-pty/map/#street-centro-smparaisonorte) · [from above](https://rolilink.github.io/open-pty/map/#S1-smparaisonorte) · [notes](../../../models/skyline/smparaisonorte.md)
+- [San Miguelito · Paraíso, lado sur](https://rolilink.github.io/open-pty/map/#street-centro-smparaisosur) · [from above](https://rolilink.github.io/open-pty/map/#S1-smparaisosur) · [notes](../../../models/skyline/smparaisosur.md)
+- [Monte Oscuro · Calle 16](https://rolilink.github.io/open-pty/map/#street-centro-smcalle16) · [from above](https://rolilink.github.io/open-pty/map/#S1-smcalle16) · [notes](../../../models/skyline/smcalle16.md)
+- [Monte Oscuro · Casas de Calle 16](https://rolilink.github.io/open-pty/map/#street-centro-smcalle16casas) · [from above](https://rolilink.github.io/open-pty/map/#S1-smcalle16casas) · [notes](../../../models/skyline/smcalle16casas.md)
 
 ## Victoriano Lorenzo and Mateo Iturralde
 

@@ -1,8 +1,8 @@
 rank,score,id,issue,group,name,block,owner,state
 1,100,B091423845840,162,block,Carretera Transístmica / Los Andes 1 / Vía Principal Los Andes N°1 y La Nueve de Enero,,,open
 2,100,B2c6862df45e6,162,block,Carretera Transístmica,,,open
-3,100,n12259341074,165,metro,,,no ID match,open
-4,100,n12259341099,166,metro,,,no ID match,open
+3,100,n12259341074,165,metro,,,no ID match,modelled in smparaiso
+4,100,n12259341099,166,metro,,,no ID match,modelled in smparaiso
 5,100,n12277176661,162,metro,,B091423845840,no ID match,open
 6,100,n12277176663,162,metro,,B2c6862df45e6,no ID match,open
 7,100,n12277176666,162,metro,,B091423845840,no ID match,open
@@ -25,13 +25,13 @@ rank,score,id,issue,group,name,block,owner,state
 24,100,w1328255089,166,metro,,,scene station,out of scope: already modelled individually
 25,100,w581765112,162,metro,Estación Pan De Azúcar,,held azucar,out of scope: on hold
 26,100,w581769337,166,metro,San Miguelito,,scene station,out of scope: already modelled individually
-27,100,w684868253,166,metro,Paraiso,,base outline,open
+27,100,w684868253,166,metro,Paraiso,,scene smparaiso,modelled in smparaiso
 28,100,w684887073,166,metro,,,no ID match,open
 29,100,w684887074,166,metro,,,no ID match,open
 30,100,w684887075,166,metro,,,no ID match,open
 31,100,w684887076,166,metro,,,no ID match,open
-32,100,w684887077,166,metro,,,no ID match,open
-33,100,w684887078,166,metro,,,no ID match,open
+32,100,w684887077,166,metro,,,no ID match,modelled in smparaiso
+33,100,w684887078,166,metro,,,no ID match,modelled in smparaiso
 34,100,w701417244,166,metro,,,scene station,out of scope: already modelled individually
 35,100,w701417245,166,metro,,,scene station,out of scope: already modelled individually
 36,100,w701608039,166,metro,,,scene station,out of scope: already modelled individually
@@ -44,7 +44,7 @@ rank,score,id,issue,group,name,block,owner,state
 43,91.8,w382316920,166,landmark,,,quick victoriano-lorenzo,open
 44,91.8,w835093659,166,landmark,Escuela San Antonio,,no ID match,open
 45,91.4,w1328255075,166,landmark,,,quick victoriano-lorenzo,open
-46,90.9,w1384082128,166,landmark,Iglesia Cristiana Evangelista.,,quick victoriano-lorenzo,open
+46,90.9,w1384082128,166,landmark,Iglesia Cristiana Evangelista.,,scene smparaisosur,modelled in smparaisosur
 47,90.8,w1348034078,165,landmark,Estación de Bomberos No. 5 - Florencio Arosemena,,no ID match,open
 48,90.8,w387218857,165,landmark,,,scene smparaisonorte,modelled in smparaisonorte
 49,90.7,w314352866,166,landmark,El Machetazo de San Miguelito,,study victoriano-lorenzo,out of scope: already modelled individually
@@ -56,16 +56,16 @@ rank,score,id,issue,group,name,block,owner,state
 55,89.4,w1327078380,162,stairs,,B2c6862df45e6,no ID match,open
 56,89.3,w684887070,166,stairs,,,base road,open
 57,89.3,w824632056,162,landmark,Colegio León A. Soto,Be54502befbdc,no ID match,open
-58,89.2,w1266553504,166,stairs,,,no ID match,open
+58,89.2,w1266553504,166,stairs,,,no ID match,modelled in smparaiso
 59,89.2,w387217183,165,landmark,Clinica de Salud Familiar,,scene smparaisonorte,modelled in smparaisonorte
-60,89.1,w1266553499,165,stairs,,,no ID match,open
+60,89.1,w1266553499,165,stairs,,,no ID match,modelled in smparaiso
 61,89.1,w684887071,166,stairs,,,no ID match,open
 62,89.0,w1327078377,162,stairs,,,base road,open
 63,89.0,w1384082085,166,landmark,Ministerio de la Palabra Viva,,quick victoriano-lorenzo,open
 64,89.0,w684887072,166,stairs,,,no ID match,open
-65,88.5,w1266553503,166,stairs,,,base road,open
+65,88.5,w1266553503,166,stairs,,,base road,modelled in smparaiso
 66,88.4,Befbb315b5d90,162,block,Calle Segunda,,,open
-67,88.4,w1266553500,166,stairs,,,base road,open
+67,88.4,w1266553500,166,stairs,,,base road,modelled in smparaiso
 68,88.4,w600774945,162,landmark,Iglesia Virgen del Carmen [Parroquia Cristo Luz del Mundo],Befbb315b5d90,quick amelia,open
 69,88.1,w1384082084,166,landmark,Ica Panamá,,quick victoriano-lorenzo,open
 70,88.0,w701179227,162,landmark,Cochez y Cia,,study amelia,out of scope: already modelled individually
@@ -125,7 +125,7 @@ rank,score,id,issue,group,name,block,owner,state
 124,78.2,Bc4991579dcd4,162,block,Calle El Milagro / Calle Principal de Los Andes N°1 (Sector B) / Calle de Los Andes N°1 (Sector B) / Carretera Transístmica / El Sector 3 / Los Andes 1 / Vereda El Aguacate,,,open
 125,78.2,w1287236996,162,stairs,,Bc4991579dcd4,no ID match,open
 126,78.2,w387179936,166,landmark,Capilla Santa Rosa De Lima,B370e15615e87,quick victoriano-lorenzo,open
-127,78.1,w29425444,166,street,Avenida Domingo Díaz,,base road,open
+127,78.1,w29425444,166,street,Avenida Domingo Díaz,,base road,modelled in smparaisovia
 128,78.0,w1266555853,166,street,,,base road,open
 129,78.0,w1287236983,162,stairs,,,no ID match,open
 130,77.9,w1284448475,165,landmark,,,quick victoriano-lorenzo,open
@@ -133,18 +133,18 @@ rank,score,id,issue,group,name,block,owner,state
 132,77.8,w476809790,162,landmark,,Bc4991579dcd4,quick amelia,open
 133,77.7,w153743055,166,street,,,base road,open
 134,77.7,w44820696,166,street,,,base road,open
-135,77.6,w179856342,166,street,,,base road,open
+135,77.6,w179856342,166,street,,,base road,modelled in smparaisovia
 136,77.3,w1390220285,166,landmark,P.H. Mini Mall La Condesa,,no ID match,open
-137,77.3,w382316922,165,stairs,,,no ID match,open
+137,77.3,w382316922,165,stairs,,,no ID match,modelled in smparaisovia
 138,77.3,w693812913,162,stairs,,Bc4991579dcd4,no ID match,open
-139,77.2,w1260670683,166,stairs,,,base road,open
+139,77.2,w1260670683,166,stairs,,,base road,modelled in smparaisovia
 140,77.2,w593230839,165,landmark,Las Colinas,,study victoriano-lorenzo,out of scope: already modelled individually
 141,77.2,w992050562,166,street,,,base road,open
 142,77.1,w1287236994,162,stairs,Vereda,,no ID match,open
 143,77.1,w435747101,162,landmark,Centro de Salud Amelia Denis de Icaza,,quick amelia,open
 144,76.9,w1327078384,162,street,Carretera Transístmica,,base road,open
 145,76.8,w153743053,166,street,,,base road,open
-146,76.7,w1260670682,166,stairs,,,no ID match,open
+146,76.7,w1260670682,166,stairs,,,no ID match,modelled in smparaisovia
 147,76.7,w1309922320,166,stairs,,,no ID match,open
 148,76.7,w1327078387,162,street,Carretera Transístmica,,base road,open
 149,76.7,w600400268,162,landmark,Parroquia Epifania del Señor,,quick amelia,open
@@ -156,7 +156,7 @@ rank,score,id,issue,group,name,block,owner,state
 155,75.4,w613464585,166,stairs,,,base road,open
 156,75.3,w1258747172,165,stairs,,,base road,open
 157,75.2,w613464586,166,stairs,,,base road,open
-158,75,B05f662cf41f5,166,block,Calle 16 / Calle 2 / Calle 8 / Calle Victoriano Lorenzo,,,open
+158,75,B05f662cf41f5,166,block,Calle 16 / Calle 2 / Calle 8 / Calle Victoriano Lorenzo,,,partly modelled in smcalle16casas
 159,75,B129000cf7f0b,165,block,Calle G / Calle H / Circunvalación,,,open
 160,75,B26fdb3050e5f,162,block,Calle L / Calle P / Calle Q / Calle T,,,open
 161,75,B33e1cbd25fb5,162,block,Calle Fatima / Calle P / Calle Segunda,,,open
@@ -179,7 +179,7 @@ rank,score,id,issue,group,name,block,owner,state
 178,75,w1349655729,166,landmark,,Ba50823ad13dc,quick victoriano-lorenzo,open
 179,75,w1349655730,166,landmark,Parroquia Cristo Resucitado,Ba50823ad13dc,quick victoriano-lorenzo,open
 180,75,w1349655774,166,landmark,Junta Comunal de Victoriano Lorenzo,B05f662cf41f5,quick victoriano-lorenzo,open
-181,75,w1390207906,166,landmark,Iglesia Internacional del Evangelio Cuadrangular Jehová M'Kaddesh,,quick victoriano-lorenzo,open
+181,75,w1390207906,166,landmark,Iglesia Internacional del Evangelio Cuadrangular Jehová M'Kaddesh,,scene smcalle16casas,modelled in smcalle16casas
 182,75,w1390207924,166,landmark,Ministerio Milagro en mi Vida,,quick victoriano-lorenzo,open
 183,75,w1426443170,166,landmark,Iglesia de Dios Pentecostal M.I. Las 500,B370e15615e87,quick victoriano-lorenzo,open
 184,75,w1445694860,165,landmark,,,quick amelia,open
@@ -222,7 +222,7 @@ rank,score,id,issue,group,name,block,owner,state
 221,74.7,B4b519b9ae026,162,block,9 de Enero / Calle Principal de Los Andes N°1 (Sector A) / Calle Principal de los Andes Número 1,,,open
 222,74.7,w382316921,165,stairs,,,no ID match,open
 223,74.7,w694352514,162,stairs,,B4b519b9ae026,no ID match,open
-224,74.6,w81816512,165,street,Avenida Domingo Díaz,,base road,open
+224,74.6,w81816512,165,street,Avenida Domingo Díaz,,base road,modelled in smparaisovia
 225,73.7,w559463922,166,street,,,base road,open
 226,73.2,w1260734155,166,stairs,,,base road,open
 227,73.1,w1258747171,166,stairs,,,no ID match,open
@@ -295,7 +295,7 @@ rank,score,id,issue,group,name,block,owner,state
 294,66.2,w82225434,165,street,Circunvalación,,base road,open
 295,65.8,w1382796837,166,commerce,Abarroteria Querubenja,,quick victoriano-lorenzo,open
 296,65.5,w1262591447,162,street,Carretera Transístmica,,base road,open
-297,65.5,w387179933,166,commerce,Ferretería y Electrónica Kathie,,quick victoriano-lorenzo,open
+297,65.5,w387179933,166,commerce,Ferretería y Electrónica Kathie,,scene smparaisosur,modelled in smparaisosur
 298,65.4,w694300508,162,commerce,Barbería del Pueblo,B4ad2c306c425,quick amelia,open
 299,65.2,w387032986,166,commerce,Panagas,,quick victoriano-lorenzo,open
 300,65.1,n12862757226,166,landmark,Farmacia Opulencia,,no ID match,open
@@ -388,7 +388,7 @@ rank,score,id,issue,group,name,block,owner,state
 387,55.4,w1319710458,162,commerce,,,quick amelia,open
 388,55.3,w1288077016,162,park,,B3b2d1396a7ad,no ID match,open
 389,55.3,w1319591910,162,commerce,,,quick amelia,open
-390,55.3,w1351207511,166,commerce,"Taller de Ventanas y Vidrios D' Aluvi, S.A.",,quick victoriano-lorenzo,open
+390,55.3,w1351207511,166,commerce,"Taller de Ventanas y Vidrios D' Aluvi, S.A.",,scene smcalle16casas,modelled in smcalle16casas
 391,55.3,w1445694858,165,commerce,Infoplaza Mateo Iturralde,,quick amelia,open
 392,55.2,w1296182401,166,commerce,,,quick victoriano-lorenzo,open
 393,55.2,w1296182402,166,commerce,,,quick victoriano-lorenzo,open
@@ -403,7 +403,7 @@ rank,score,id,issue,group,name,block,owner,state
 402,55.0,w1433685911,162,commerce,,,quick amelia,open
 403,55,w387182482,166,street,Calle La Pulida,,base road,open
 404,55,w554983336,165,street,Circunvalación,,base road,open
-405,55,w623142754,166,street,Calle 16,,base road,open
+405,55,w623142754,166,street,Calle 16,,base road,modelled in smcalle16
 406,54.6,w602252947,162,park,,Be54502befbdc,no ID match,open
 407,54.2,w605377289,162,park,Parque y Junta Comunal de Los Andes N°1,Bf0dbebf3c571,no ID match,out of scope: on hold
 408,53.4,w1328255074,166,street,,,base road,open
@@ -425,13 +425,13 @@ rank,score,id,issue,group,name,block,owner,state
 424,50,n5726073512,162,landmark,Bariloche,,no ID match,open
 425,50,n5868406021,162,landmark,CIM GROUP,,no ID match,open
 426,50,n7795314548,165,landmark,Junta Comunal de Mateo Iturralde,B129000cf7f0b,no ID match,open
-427,49.9,w1266553502,166,street,,,base road,open
-428,49.9,w1324840695,165,street,,,base road,open
+427,49.9,w1266553502,166,street,,,base road,modelled in smparaiso
+428,49.9,w1324840695,165,street,,,base road,modelled in smparaiso
 429,49.9,w1327078376,162,street,,B2c6862df45e6,base road,open
-430,49.8,w1266553501,165,street,,,base road,open
+430,49.8,w1266553501,165,street,,,base road,modelled in smparaisovia
 431,49.8,w1327078375,162,street,,B091423845840,base road,open
 432,49.8,w1327078381,162,street,,B2c6862df45e6,base road,open
-433,49.6,w1324840700,166,street,,,base road,open
+433,49.6,w1324840700,166,street,,,base road,modelled in smparaisovia
 434,49.6,w1327078382,162,street,,B2c6862df45e6,base road,open
 435,49.6,w1328255085,166,street,,,base road,open
 436,49.1,w701417249,166,street,,,base road,open
@@ -441,7 +441,7 @@ rank,score,id,issue,group,name,block,owner,state
 440,48.6,w1328255086,166,street,,,base road,open
 441,48.4,r17608185,165,home,Multi-18,,study victoriano-lorenzo,out of scope: already modelled individually
 442,48.4,w1287434615,162,street,Calle El Milagro,,base road,open
-443,48.3,w1351270536,165,street,,,base road,open
+443,48.3,w1351270536,165,street,,,base road,modelled in smparaisovia
 444,48.1,w835116161,166,street,,,base road,open
 445,48.0,w1288411950,165,park,,,no ID match,open
 446,48.0,w701417246,166,street,,,base road,open
@@ -449,7 +449,7 @@ rank,score,id,issue,group,name,block,owner,state
 448,47.8,w701417248,166,street,,,base road,open
 449,47.7,w152586554,162,street,9 de Enero,,base road,open
 450,47.6,w1389575310,166,street,,,base road,open
-451,47.5,w1383387847,166,building,,,quick victoriano-lorenzo,open
+451,47.5,w1383387847,166,building,,,scene smparaisosur,modelled in smparaisosur
 452,47.4,w1384223495,165,street,Calle E,,base road,open
 453,47.3,w1384223494,165,street,Calle E,,base road,open
 454,47.1,w152592819,162,street,Calle 8,,base road,open
@@ -671,13 +671,13 @@ rank,score,id,issue,group,name,block,owner,state
 670,42.1,w694348063,162,street,,B3b2d1396a7ad,base road,open
 671,42.0,w1383387848,166,home,,,quick victoriano-lorenzo,open
 672,42.0,w1383387884,166,home,,,quick victoriano-lorenzo,open
-673,41.9,w1324840696,165,building,,,quick victoriano-lorenzo,open
+673,41.9,w1324840696,165,building,,,scene smparaiso,modelled in smparaiso
 674,41.9,w1383387854,166,home,,,quick victoriano-lorenzo,open
-675,41.9,w179845093,166,street,Calle Progreso,,base road,open
+675,41.9,w179845093,166,street,Calle Progreso,,base road,modelled in smparaisovia
 676,41.9,w779927362,162,street,,B4ad2c306c425,base road,open
 677,41.8,w1383387852,166,home,,,quick victoriano-lorenzo,open
 678,41.8,w1383387855,166,home,,,quick victoriano-lorenzo,open
-679,41.7,w1324840699,166,building,,,quick victoriano-lorenzo,open
+679,41.7,w1324840699,166,building,,,scene smparaiso,modelled in smparaiso
 680,41.7,w1383387853,166,home,,,quick victoriano-lorenzo,open
 681,41.7,w1389575325,166,home,,,quick victoriano-lorenzo,open
 682,41.6,w1383387881,166,home,,,quick victoriano-lorenzo,open
@@ -691,7 +691,7 @@ rank,score,id,issue,group,name,block,owner,state
 690,41.5,w692800571,166,street,,,base road,open
 691,41.4,w1282926117,165,home,,,quick victoriano-lorenzo,open
 692,41.4,w1389575323,166,home,,,quick victoriano-lorenzo,open
-693,41.4,w1426683807,166,home,,,quick victoriano-lorenzo,open
+693,41.4,w1426683807,166,home,,,scene smparaisosur,modelled in smparaisosur
 694,41.3,w1382813000,166,street,,,base road,open
 695,41.3,w1389575320,166,home,,,quick victoriano-lorenzo,open
 696,41.3,w1389575324,166,home,,,quick victoriano-lorenzo,open
@@ -713,7 +713,7 @@ rank,score,id,issue,group,name,block,owner,state
 712,40.9,w387035743,166,building,,,quick victoriano-lorenzo,open
 713,40.8,w1383387880,166,home,,,quick victoriano-lorenzo,open
 714,40.8,w1389575314,166,home,,,quick victoriano-lorenzo,open
-715,40.7,w1384082123,166,home,,,quick victoriano-lorenzo,open
+715,40.7,w1384082123,166,home,,,scene smparaisosur,modelled in smparaisosur
 716,40.7,w694292750,162,home,,Bc4991579dcd4,quick amelia,open
 717,40.6,w1383387883,166,home,,,quick victoriano-lorenzo,open
 718,40.6,w1389575321,166,home,,,quick victoriano-lorenzo,open
@@ -744,7 +744,7 @@ rank,score,id,issue,group,name,block,owner,state
 743,39.7,w835116168,166,street,,,base road,open
 744,39.6,Bb5ddbf0b875a,166,block,Calle 2 / Calle 6 / Calle Victoriano Lorenzo,,,open
 745,39.6,w1309922323,166,street,,,base road,open
-746,39.6,w1384082124,166,home,,,quick victoriano-lorenzo,open
+746,39.6,w1384082124,166,home,,,scene smparaisosur,modelled in smparaisosur
 747,39.6,w1384758153,166,street,,Bb5ddbf0b875a,base road,open
 748,39.6,w1389575326,166,home,,,quick victoriano-lorenzo,open
 749,39.6,w694292751,162,home,,Bc4991579dcd4,quick amelia,open
@@ -754,13 +754,13 @@ rank,score,id,issue,group,name,block,owner,state
 753,39.5,w585205958,162,street,,,base road,open
 754,39.5,w620981040,162,street,,,base road,open
 755,39.5,w694287697,162,home,,Ba45983624402,quick amelia,open
-756,39.4,w1324840697,165,building,,,quick victoriano-lorenzo,open
+756,39.4,w1324840697,165,building,,,scene smparaiso,modelled in smparaiso
 757,39.4,w1383387886,166,home,,,quick victoriano-lorenzo,open
-758,39.4,w1384082127,166,home,,,quick victoriano-lorenzo,open
+758,39.4,w1384082127,166,home,,,scene smparaisosur,modelled in smparaisosur
 759,39.4,w1384797154,166,home,,B3232f581a380,quick victoriano-lorenzo,open
 760,39.4,w605377290,162,street,,Bf0dbebf3c571,base road,open
 761,39.3,w1282926118,165,home,,,quick victoriano-lorenzo,open
-762,39.3,w1324840698,166,building,,,quick victoriano-lorenzo,open
+762,39.3,w1324840698,166,building,,,scene smparaiso,modelled in smparaiso
 763,39.3,w1351270547,165,home,,,scene smparaisonorte,modelled in smparaisonorte
 764,39.3,w1383387868,166,home,,,quick victoriano-lorenzo,open
 765,39.3,w1384758154,166,street,,Bb5ddbf0b875a,base road,open
@@ -869,7 +869,7 @@ rank,score,id,issue,group,name,block,owner,state
 868,37.8,w1383387870,166,home,,,quick victoriano-lorenzo,open
 869,37.8,w1384797155,166,home,,B3232f581a380,quick victoriano-lorenzo,open
 870,37.8,w1389575342,166,home,,,quick victoriano-lorenzo,open
-871,37.8,w1426558475,166,home,,,quick victoriano-lorenzo,open
+871,37.8,w1426558475,166,home,,,scene smparaisosur,modelled in smparaisosur
 872,37.8,w1426683805,166,home,,,quick victoriano-lorenzo,open
 873,37.8,w1524943215,166,home,,,quick victoriano-lorenzo,open
 874,37.8,w694287700,162,home,,,quick amelia,open
@@ -879,11 +879,11 @@ rank,score,id,issue,group,name,block,owner,state
 878,37.7,w1383387914,166,home,,,quick victoriano-lorenzo,open
 879,37.7,w1426558474,166,home,,,quick victoriano-lorenzo,open
 880,37.7,w692800578,166,street,,,base road,open
-881,37.6,w1230951874,165,street,,,base road,open
+881,37.6,w1230951874,165,street,,,base road,modelled in smparaisovia
 882,37.6,w1234938399,162,building,,Ba45983624402,quick amelia,open
 883,37.6,w1383387857,166,home,,,quick victoriano-lorenzo,open
-884,37.6,w1384082126,166,home,,,quick victoriano-lorenzo,open
-885,37.6,w1384082138,166,home,,,quick victoriano-lorenzo,open
+884,37.6,w1384082126,166,home,,,scene smparaisosur,modelled in smparaisosur
+885,37.6,w1384082138,166,home,,,scene smparaisosur,modelled in smparaisosur
 886,37.6,w1389575329,166,home,,,quick victoriano-lorenzo,open
 887,37.6,w835116177,166,street,,,base road,open
 888,37.5,w1384082130,166,home,,,quick victoriano-lorenzo,open
@@ -892,7 +892,7 @@ rank,score,id,issue,group,name,block,owner,state
 891,37.5,w581758878,162,street,,Bf7a1e0e09185,base road,open
 892,37.5,w694292749,162,home,,Ba45983624402,quick amelia,open
 893,37.5,w694292757,162,home,,B954e8b3568f7,quick amelia,open
-894,37.4,w1265319427,166,street,,,base road,open
+894,37.4,w1265319427,166,street,,,base road,modelled in smparaisovia
 895,37.4,w1383387856,166,home,,,quick victoriano-lorenzo,open
 896,37.4,w1383387861,166,home,,,quick victoriano-lorenzo,open
 897,37.4,w1383387874,166,home,,,quick victoriano-lorenzo,open
@@ -908,7 +908,7 @@ rank,score,id,issue,group,name,block,owner,state
 907,37.3,w1382812974,166,home,,,quick victoriano-lorenzo,open
 908,37.3,w1382813017,166,home,,,quick victoriano-lorenzo,open
 909,37.3,w1384797167,166,home,,B3232f581a380,quick victoriano-lorenzo,open
-910,37.3,w1426558476,166,home,,,quick victoriano-lorenzo,open
+910,37.3,w1426558476,166,home,,,scene smparaisosur,modelled in smparaisosur
 911,37.3,w1524943206,166,home,,,quick victoriano-lorenzo,open
 912,37.3,w693812914,162,street,,B683f3f6b34b7,base road,open
 913,37.2,w1384797156,166,home,,B3232f581a380,quick victoriano-lorenzo,open
@@ -1072,7 +1072,7 @@ rank,score,id,issue,group,name,block,owner,state
 1071,35.4,w1384082139,166,home,,,quick victoriano-lorenzo,open
 1072,35.4,w1384082157,166,home,,,quick victoriano-lorenzo,open
 1073,35.4,w1384758137,166,home,,B3232f581a380,quick victoriano-lorenzo,open
-1074,35.4,w1426558465,166,home,,,quick victoriano-lorenzo,open
+1074,35.4,w1426558465,166,home,,,scene smparaisosur,modelled in smparaisosur
 1075,35.4,w1426683803,166,home,,,quick victoriano-lorenzo,open
 1076,35.4,w1524943207,166,home,,,quick victoriano-lorenzo,open
 1077,35.4,w1524945143,166,home,,,quick victoriano-lorenzo,open
@@ -1156,7 +1156,7 @@ rank,score,id,issue,group,name,block,owner,state
 1155,34.6,w1384758166,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1156,34.6,w1384797159,166,home,,B3232f581a380,quick victoriano-lorenzo,open
 1157,34.6,w1389575350,166,home,,,quick victoriano-lorenzo,open
-1158,34.6,w1426558466,166,home,,,quick victoriano-lorenzo,open
+1158,34.6,w1426558466,166,home,,,scene smparaisosur,modelled in smparaisosur
 1159,34.6,w179875605,162,street,,,base road,open
 1160,34.6,w621232374,165,street,,,base road,open
 1161,34.6,w694292766,162,home,,B954e8b3568f7,quick amelia,open
@@ -1170,7 +1170,7 @@ rank,score,id,issue,group,name,block,owner,state
 1169,34.5,w1384082082,166,home,,,quick victoriano-lorenzo,open
 1170,34.5,w1384758123,166,home,,B3232f581a380,quick victoriano-lorenzo,open
 1171,34.5,w1384758134,166,home,,B3232f581a380,quick victoriano-lorenzo,open
-1172,34.5,w1426683814,166,home,,,quick victoriano-lorenzo,open
+1172,34.5,w1426683814,166,home,,,scene smparaisosur,modelled in smparaisosur
 1173,34.5,w179847142,165,street,,,base road,open
 1174,34.5,w620980958,162,street,,,base road,open
 1175,34.5,w622362415,162,street,Vereda El Aguacate,,base road,open
@@ -1215,7 +1215,7 @@ rank,score,id,issue,group,name,block,owner,state
 1214,34.1,w1384082143,166,home,,,quick victoriano-lorenzo,open
 1215,34.1,w1384758162,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1216,34.1,w1384797174,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
-1217,34.1,w1426554053,166,building,,,quick victoriano-lorenzo,open
+1217,34.1,w1426554053,166,building,,,scene smparaisosur,modelled in smparaisosur
 1218,34.1,w694292795,162,home,,Ba45983624402,quick amelia,open
 1219,34.0,w1382812951,166,home,,,quick victoriano-lorenzo,open
 1220,34.0,w1383387908,166,home,,,quick victoriano-lorenzo,open
@@ -1284,7 +1284,7 @@ rank,score,id,issue,group,name,block,owner,state
 1283,33.4,w1426443161,166,street,,B370e15615e87,base road,open
 1284,33.4,w1524943195,166,home,,,quick victoriano-lorenzo,open
 1285,33.4,w1524943205,166,home,,,quick victoriano-lorenzo,open
-1286,33.4,w623142791,166,street,Calle Altamira,,base road,open
+1286,33.4,w623142791,166,street,Calle Altamira,,base road,modelled in smparaisovia
 1287,33.4,w693812916,162,street,,,base road,open
 1288,33.4,w693812930,162,home,,Bf0dbebf3c571,quick amelia,open
 1289,33.4,w694287709,162,home,,,quick amelia,open
@@ -1306,7 +1306,7 @@ rank,score,id,issue,group,name,block,owner,state
 1305,33.2,w1384758161,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1306,33.2,w1384758163,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1307,33.2,w1524943196,166,home,,,quick victoriano-lorenzo,open
-1308,33.2,w559886609,166,street,Calle Santa Clara,,base road,open
+1308,33.2,w559886609,166,street,Calle Santa Clara,,base road,modelled in smparaisovia
 1309,33.2,w694292803,162,home,,Ba45983624402,quick amelia,open
 1310,33.1,n11731399393,165,street,,,no ID match,open
 1311,33.1,w1319584156,162,home,,,quick amelia,open
@@ -1401,7 +1401,7 @@ rank,score,id,issue,group,name,block,owner,state
 1400,32.3,w1426443163,166,street,,B370e15615e87,base road,open
 1401,32.3,w1426554066,166,home,,,quick victoriano-lorenzo,open
 1402,32.3,w1426554074,166,home,,,quick victoriano-lorenzo,open
-1403,32.3,w179845115,166,street,Calle Victoriano Lorenzo,,base road,open
+1403,32.3,w179845115,166,street,Calle Victoriano Lorenzo,,base road,modelled in smcalle16
 1404,32.3,w660841539,165,street,,,base road,open
 1405,32.3,w694292736,162,home,,,quick amelia,open
 1406,32.3,w694292801,162,home,,Ba45983624402,quick amelia,open
@@ -1495,7 +1495,7 @@ rank,score,id,issue,group,name,block,owner,state
 1494,31.6,w1384758173,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1495,31.6,w1384758206,166,home,,Bb5ddbf0b875a,quick victoriano-lorenzo,open
 1496,31.6,w1426553995,166,home,,,quick victoriano-lorenzo,open
-1497,31.6,w1426554050,166,building,,,quick victoriano-lorenzo,open
+1497,31.6,w1426554050,166,building,,,scene smparaisosur,modelled in smparaisosur
 1498,31.6,w621232372,165,street,,,base road,open
 1499,31.6,w693812949,162,home,,Be54502befbdc,quick amelia,open
 1500,31.6,w694771702,166,building,Oil Mobil,,quick amelia,open
@@ -1970,7 +1970,7 @@ rank,score,id,issue,group,name,block,owner,state
 1969,30,w779727113,162,street,,,base road,open
 1970,30,w835116151,166,street,,,base road,open
 1971,30,w835116158,166,street,,,base road,open
-1972,30,w835116159,166,street,,,base road,open
+1972,30,w835116159,166,street,,,base road,modelled in smcalle16
 1973,30,w835116181,166,street,,B370e15615e87,base road,open
 1974,30,w835116182,166,street,,B370e15615e87,base road,open
 1975,30,w835116183,166,street,,B370e15615e87,base road,open
@@ -2465,7 +2465,7 @@ rank,score,id,issue,group,name,block,owner,state
 2464,26.7,w1310763855,162,home,,,quick amelia,open
 2465,26.7,w1319317082,162,home,,Bc4991579dcd4,quick amelia,open
 2466,26.7,w1319587912,162,home,,,quick amelia,open
-2467,26.7,w1351207506,166,home,,,quick victoriano-lorenzo,open
+2467,26.7,w1351207506,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 2468,26.7,w1382410231,166,home,,Be0d1c539db44,quick victoriano-lorenzo,open
 2469,26.7,w1382796808,166,home,,,quick victoriano-lorenzo,open
 2470,26.7,w1384758075,166,home,,,quick victoriano-lorenzo,open
@@ -2810,7 +2810,7 @@ rank,score,id,issue,group,name,block,owner,state
 2809,25.9,w603502661,162,home,,,quick amelia,open
 2810,25.9,w603502663,162,home,,,quick amelia,open
 2811,25.9,w620684557,166,street,,,base road,open
-2812,25.9,w623142781,166,street,Calle 2,,base road,open
+2812,25.9,w623142781,166,street,Calle 2,,base road,modelled in smcalle16
 2813,25.9,w677693098,162,home,,,quick amelia,open
 2814,25.9,w693815917,162,home,,,quick amelia,open
 2815,25.8,n11730880728,162,street,,,no ID match,open
@@ -3283,7 +3283,7 @@ rank,score,id,issue,group,name,block,owner,state
 3282,25.3,w1382796856,166,home,,,quick victoriano-lorenzo,open
 3283,25.3,w1382796857,166,home,,,quick victoriano-lorenzo,open
 3284,25.3,w1383794179,166,home,,,quick victoriano-lorenzo,open
-3285,25.3,w1390207912,166,home,,,quick victoriano-lorenzo,open
+3285,25.3,w1390207912,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 3286,25.3,w152592817,162,street,,,base road,open
 3287,25.3,w603502637,162,home,,,quick amelia,open
 3288,25.3,w603502681,162,home,,,quick amelia,open
@@ -4120,7 +4120,7 @@ rank,score,id,issue,group,name,block,owner,state
 4119,24.8,w1319322230,166,home,,,quick amelia,open
 4120,24.8,w1349655734,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4121,24.8,w1349655737,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
-4122,24.8,w1349655764,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
+4122,24.8,w1349655764,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
 4123,24.8,w1351207569,166,home,,,quick victoriano-lorenzo,open
 4124,24.8,w1382601847,166,home,,,quick victoriano-lorenzo,open
 4125,24.8,w1382618263,166,home,,Be67d587ef91c,quick victoriano-lorenzo,open
@@ -4642,7 +4642,7 @@ rank,score,id,issue,group,name,block,owner,state
 4641,24.5,w1319713345,162,home,,,quick amelia,open
 4642,24.5,w1349655742,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4643,24.5,w1349655744,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
-4644,24.5,w1349655767,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
+4644,24.5,w1349655767,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
 4645,24.5,w1382383097,166,home,,,quick victoriano-lorenzo,open
 4646,24.5,w1382383098,166,home,,,quick victoriano-lorenzo,open
 4647,24.5,w1382601894,166,home,,,quick victoriano-lorenzo,open
@@ -4677,7 +4677,7 @@ rank,score,id,issue,group,name,block,owner,state
 4676,24.4,w1319587909,162,home,,,quick amelia,open
 4677,24.4,w1349655754,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4678,24.4,w1349655771,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4679,24.4,w1351207509,166,home,,,quick victoriano-lorenzo,open
+4679,24.4,w1351207509,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 4680,24.4,w1351207533,166,home,,,quick victoriano-lorenzo,open
 4681,24.4,w1382601859,166,home,,,quick victoriano-lorenzo,open
 4682,24.4,w1382618306,166,home,,Be67d587ef91c,quick victoriano-lorenzo,open
@@ -4719,9 +4719,9 @@ rank,score,id,issue,group,name,block,owner,state
 4718,24.3,w1319322224,166,home,,,quick amelia,open
 4719,24.3,w1340315868,166,building,,,quick victoriano-lorenzo,open
 4720,24.3,w1349655773,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4721,24.3,w1351207502,166,home,,,quick victoriano-lorenzo,open
-4722,24.3,w1351207508,166,home,,,quick victoriano-lorenzo,open
-4723,24.3,w1351207513,166,home,,,quick victoriano-lorenzo,open
+4721,24.3,w1351207502,166,home,,,scene smcalle16casas,modelled in smcalle16casas
+4722,24.3,w1351207508,166,home,,,scene smcalle16casas,modelled in smcalle16casas
+4723,24.3,w1351207513,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 4724,24.3,w1351207552,166,home,,,quick victoriano-lorenzo,open
 4725,24.3,w1382601837,166,home,,,quick victoriano-lorenzo,open
 4726,24.3,w1382618317,166,home,,Be67d587ef91c,quick victoriano-lorenzo,open
@@ -4756,8 +4756,8 @@ rank,score,id,issue,group,name,block,owner,state
 4755,24.2,w1292974878,162,home,,,quick amelia,open
 4756,24.2,w1292974879,162,home,,,quick amelia,open
 4757,24.2,w1319591628,162,home,,,quick amelia,open
-4758,24.2,w1349655765,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4759,24.2,w1349655768,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
+4758,24.2,w1349655765,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
+4759,24.2,w1349655768,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
 4760,24.2,w1351207548,166,home,,,quick victoriano-lorenzo,open
 4761,24.2,w1351207558,166,home,,,study victoriano-lorenzo,out of scope: already modelled individually
 4762,24.2,w1351207563,166,home,,,quick victoriano-lorenzo,open
@@ -4871,9 +4871,9 @@ rank,score,id,issue,group,name,block,owner,state
 4870,24.0,w1319322226,166,home,,,quick amelia,open
 4871,24.0,w1349655735,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4872,24.0,w1349655760,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4873,24.0,w1349655762,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4874,24.0,w1349655770,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4875,24.0,w1351207510,166,home,,,quick victoriano-lorenzo,open
+4873,24.0,w1349655762,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
+4874,24.0,w1349655770,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
+4875,24.0,w1351207510,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 4876,24.0,w1351207527,166,home,,,quick victoriano-lorenzo,open
 4877,24.0,w1351207536,166,home,,,quick victoriano-lorenzo,open
 4878,24.0,w1351207564,166,home,,,quick victoriano-lorenzo,open
@@ -4945,7 +4945,7 @@ rank,score,id,issue,group,name,block,owner,state
 4944,23.9,w1349655739,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4945,23.9,w1349655743,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 4946,23.9,w1349655759,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-4947,23.9,w1351207514,166,home,,,quick victoriano-lorenzo,open
+4947,23.9,w1351207514,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 4948,23.9,w1351207515,166,home,,,quick victoriano-lorenzo,open
 4949,23.9,w1351207516,166,home,,,quick victoriano-lorenzo,open
 4950,23.9,w1351207547,166,home,,,quick victoriano-lorenzo,open
@@ -5228,8 +5228,8 @@ rank,score,id,issue,group,name,block,owner,state
 5227,23.6,w1292974892,162,home,,,quick amelia,open
 5228,23.6,w1307501848,162,home,,,quick amelia,open
 5229,23.6,w1319587906,162,home,,,quick amelia,open
-5230,23.6,w1349655763,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-5231,23.6,w1351207503,166,home,,,quick victoriano-lorenzo,open
+5230,23.6,w1349655763,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
+5231,23.6,w1351207503,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 5232,23.6,w1351207534,166,home,,,quick victoriano-lorenzo,open
 5233,23.6,w1351207559,166,home,,,quick victoriano-lorenzo,open
 5234,23.6,w1382383107,166,home,,,quick victoriano-lorenzo,open
@@ -5310,7 +5310,7 @@ rank,score,id,issue,group,name,block,owner,state
 5309,23.5,w1319298692,162,home,,,quick amelia,open
 5310,23.5,w1319587902,162,home,,,quick amelia,open
 5311,23.5,w1319587915,162,home,,,quick amelia,open
-5312,23.5,w1351207507,166,home,,,quick victoriano-lorenzo,open
+5312,23.5,w1351207507,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 5313,23.5,w1351207531,166,home,,,quick victoriano-lorenzo,open
 5314,23.5,w1351207535,166,home,,,quick victoriano-lorenzo,open
 5315,23.5,w1382383109,166,home,,,quick victoriano-lorenzo,open
@@ -5423,8 +5423,8 @@ rank,score,id,issue,group,name,block,owner,state
 5422,23.4,w1338011475,166,building,,,quick victoriano-lorenzo,open
 5423,23.4,w1349655749,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
 5424,23.4,w1349655752,166,home,,Ba50823ad13dc,quick victoriano-lorenzo,open
-5425,23.4,w1349655766,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-5426,23.4,w1351207512,166,home,,,quick victoriano-lorenzo,open
+5425,23.4,w1349655766,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
+5426,23.4,w1351207512,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 5427,23.4,w1351207553,166,home,,,quick victoriano-lorenzo,open
 5428,23.4,w1382383106,166,home,,,quick victoriano-lorenzo,open
 5429,23.4,w1382383130,166,home,,,quick victoriano-lorenzo,open
@@ -5521,7 +5521,7 @@ rank,score,id,issue,group,name,block,owner,state
 5520,23.3,w1319587905,162,home,,,quick amelia,open
 5521,23.3,w1319712526,162,home,,,quick amelia,open
 5522,23.3,w1349655757,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
-5523,23.3,w1349655769,166,home,,B05f662cf41f5,quick victoriano-lorenzo,open
+5523,23.3,w1349655769,166,home,,B05f662cf41f5,scene smcalle16casas,modelled in smcalle16casas
 5524,23.3,w1351207520,166,home,,,quick victoriano-lorenzo,open
 5525,23.3,w1351207523,166,home,,,quick victoriano-lorenzo,open
 5526,23.3,w1382383126,166,home,,,quick victoriano-lorenzo,open
@@ -5687,7 +5687,7 @@ rank,score,id,issue,group,name,block,owner,state
 5686,22.9,w1275461427,162,home,,,quick amelia,open
 5687,22.9,w1319299696,162,home,,,quick amelia,open
 5688,22.9,w1319640760,162,home,,,quick amelia,open
-5689,22.9,w1351207505,166,home,,,quick victoriano-lorenzo,open
+5689,22.9,w1351207505,166,home,,,scene smcalle16casas,modelled in smcalle16casas
 5690,22.9,w1351207528,166,home,,,quick victoriano-lorenzo,open
 5691,22.9,w1382383112,166,home,,,quick victoriano-lorenzo,open
 5692,22.9,w1382383115,166,home,,,quick victoriano-lorenzo,open
@@ -6576,8 +6576,8 @@ rank,score,id,issue,group,name,block,owner,state
 6575,0,n5744783119,162,other,Maternal St. Pete's,,no ID match,"out of scope: neither building, street nor landmark"
 6576,0,n5777067754,166,other,El Bosque-I,,no ID match,"out of scope: neither building, street nor landmark"
 6577,0,n5848948345,166,other,Metro San Miguelito-I,,no ID match,"out of scope: neither building, street nor landmark"
-6578,0,n5865968356,165,other,Severino Hernandez-I,,no ID match,"out of scope: neither building, street nor landmark"
-6579,0,n5865968357,166,other,Severino Hernández-R,,no ID match,"out of scope: neither building, street nor landmark"
+6578,0,n5865968356,165,other,Severino Hernandez-I,,no ID match,modelled in smparaisovia
+6579,0,n5865968357,166,other,Severino Hernández-R,,no ID match,modelled in smparaisovia
 6580,0,n5865970926,166,other,Las Colinas-R,,no ID match,"out of scope: neither building, street nor landmark"
 6581,0,n5967163613,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6582,0,n6416942871,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
@@ -6903,7 +6903,7 @@ rank,score,id,issue,group,name,block,owner,state
 6902,0,w1349655748,166,other,,Ba50823ad13dc,no ID match,"out of scope: neither building, street nor landmark"
 6903,0,w1351207517,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6904,0,w1351207525,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
-6905,0,w1351207537,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
+6905,0,w1351207537,166,other,,,no ID match,modelled in smcalle16
 6906,0,w1351207538,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6907,0,w1351207539,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6908,0,w1351214792,166,other,,B05f662cf41f5,no ID match,"out of scope: neither building, street nor landmark"
@@ -6935,7 +6935,7 @@ rank,score,id,issue,group,name,block,owner,state
 6934,0,w1382383132,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6935,0,w1382618294,166,other,,Be67d587ef91c,no ID match,"out of scope: neither building, street nor landmark"
 6936,0,w1382812975,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
-6937,0,w1383387917,166,other,,,no ID match,"out of scope: neither building, street nor landmark"
+6937,0,w1383387917,166,other,,,no ID match,modelled in smparaisovia
 6938,0,w1384403717,162,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6939,0,w1384403718,162,other,,,no ID match,"out of scope: neither building, street nor landmark"
 6940,0,w1384420699,162,other,,,no ID match,"out of scope: neither building, street nor landmark"

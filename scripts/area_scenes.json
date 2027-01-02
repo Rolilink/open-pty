@@ -1743,6 +1743,40 @@
   "base": [
    2335,
    -6622
+  ],
+  "views": [
+   {
+    "x": 2274.3,
+    "z": -6685.4,
+    "bearing": 139.7,
+    "pitch": 12,
+    "label": "Estación Paraíso desde el oeste",
+    "caption": "Paraíso station seen from the west sidewalk of Avenida Domingo Díaz."
+   },
+   {
+    "x": 2335.6,
+    "z": -6660.9,
+    "bearing": 97.3,
+    "pitch": 8,
+    "label": "Acceso norte de la estación",
+    "caption": "North entrance of Paraíso station with its cantilevered canopy and enclosed stair."
+   },
+   {
+    "x": 2411.9,
+    "z": -6603.2,
+    "bearing": 288.0,
+    "pitch": 10,
+    "label": "Estación Paraíso desde el este",
+    "caption": "East end of Paraíso station with both footbridges."
+   }
+  ],
+  "limits": [
+   2280.7,
+   2387.24,
+   -6664.15,
+   -6583.34,
+   -1.78,
+   25.86
   ]
  },
  "smparaisovia": {
@@ -2029,7 +2063,41 @@
     2560
    ],
    "note": "Estimated kerb offsets in metres from the mapped eastbound centre line, positive to the south. The two mapped lines are 13 to 15 m apart and the eastbound one runs 6 m from a rail, too tight for six lanes and a median. Photos put the right kerb about 3 m clear of the northern rail."
-  }
+  },
+  "views": [
+   {
+    "x": 2412.6,
+    "z": -6602.9,
+    "bearing": 108,
+    "pitch": 2,
+    "label": "Avenida hacia el puente",
+    "caption": "Looking east along Avenida Domingo Díaz from the south sidewalk toward the footbridge"
+   },
+   {
+    "x": 2221.5,
+    "z": -6675.0,
+    "bearing": 140,
+    "pitch": 3,
+    "label": "Talud de Calle Progreso",
+    "caption": "The overgrown bank and retaining wall below Calle Progreso, seen from the sidewalk"
+   },
+   {
+    "x": 2542.1,
+    "z": -6549.7,
+    "bearing": 100,
+    "pitch": 8,
+    "label": "Puente peatonal",
+    "caption": "The footbridge passing under the Metro viaduct, with the raised earth median and guardrail"
+   }
+  ],
+  "limits": [
+   2199.9,
+   2615.05,
+   -6729.85,
+   -6502.95,
+   -1.05,
+   14.15
+  ]
  },
  "smparaisonorte": {
   "title": "San Miguelito · Paraíso, lado norte",
@@ -2137,6 +2205,41 @@
   "base": [
    2395,
    -6580
+  ],
+  "views": [
+   {
+    "x": 2530,
+    "z": -6577,
+    "bearing": 193,
+    "pitch": 6,
+    "label": "Ferretería de Paraíso",
+    "caption": "The hardware store and neighbouring shops east of Paraíso station, seen across Avenida Domingo Díaz. Heights are estimates."
+   },
+   {
+    "x": 2286,
+    "z": -6658,
+    "bearing": 240,
+    "pitch": 12,
+    "label": "Iglesia en Calle Progreso",
+    "caption": "The ochre church on Calle Progreso with its gabled porch and set-back top storey, beside the blue house. Heights are estimates."
+   },
+   {
+    "x": 2336,
+    "z": -6658,
+    "bearing": 199,
+    "pitch": 6,
+    "label": "Edificio de franja roja",
+    "caption": "Three-storey block with a red fascia and blue galleries south of Paraíso station. Heights are estimates."
+   }
+  ],
+  "suppressed": [],
+  "limits": [
+   2199.32,
+   2583.54,
+   -6655.27,
+   -6506.26,
+   -2.09,
+   17.53
   ]
  },
  "smcalle16": {
@@ -2198,6 +2301,41 @@
   "base": [
    1912,
    -6135
+  ],
+  "views": [
+   {
+    "x": 1996,
+    "z": -6140.1,
+    "bearing": 272,
+    "pitch": 0,
+    "label": "Calle 16 hacia el oeste",
+    "caption": "Looking west along Calle 16 in Monte Oscuro, with the north sidewalk, lot verges and utility poles. Widths and heights are estimates."
+   },
+   {
+    "x": 1840,
+    "z": -6132.9,
+    "bearing": 305,
+    "pitch": -8,
+    "label": "Canal y losas",
+    "caption": "Concrete slabs and open gaps over the drain behind the north sidewalk, under shade trees. Positions and depths are estimates."
+   },
+   {
+    "x": 1812,
+    "z": -6131.0,
+    "bearing": 278,
+    "pitch": -3,
+    "label": "Cruce peatonal",
+    "caption": "Zebra crossing east of Calle Victoriano Lorenzo and the red handrail beyond it. Dimensions are estimates."
+   }
+  ],
+  "suppressed": [],
+  "limits": [
+   1720.3,
+   2106.16,
+   -6158.98,
+   -6110.38,
+   -0.5,
+   14.07
   ]
  },
  "smcalle16casas": {
@@ -2241,6 +2379,41 @@
   "base": [
    1905,
    -6160
+  ],
+  "views": [
+   {
+    "x": 1926.7,
+    "z": -6137.5,
+    "bearing": 60,
+    "pitch": 5,
+    "label": "Calle 16 hacia el este",
+    "caption": "North side of Calle 16 looking east past the grey carport house."
+   },
+   {
+    "x": 1738,
+    "z": -6129,
+    "bearing": 350,
+    "pitch": 10,
+    "label": "Frente de la iglesia",
+    "caption": "Front of the church with its arched windows and stepped parapet."
+   },
+   {
+    "x": 2024,
+    "z": -6140,
+    "bearing": 315,
+    "pitch": 7,
+    "label": "Taller y casas del este",
+    "caption": "Window workshop and neighbouring buildings on the eastern stretch."
+   }
+  ],
+  "suppressed": [],
+  "limits": [
+   1722.21,
+   2086.29,
+   -6182.84,
+   -6134.37,
+   -2.73,
+   9.68
   ]
  }
 }
