@@ -140,7 +140,7 @@ def select(name, row, found):
         out['runs'] = {k: cut(found[k]['points'], clip) for k in row['streets']}
         out['roads'] = {k: v for k, v in sorted(roads.items()) if any(LineString(r['points']).intersects(clip.buffer(15)) for r in v)}
     # Edited grades shared by the scenes of one area, and the floors of their neighbours.
-    for key in ('terraces', 'beside'):
+    for key in ('terraces', 'beside', 'section'):
         if row.get(key):
             out[key] = row[key]
     if row.get('rails'):
@@ -187,6 +187,7 @@ def main():
         row = dict(rows[name])
         group = {k: r for k, r in rows.items() if r['area'] == row['area']}
         row['terraces'] = [t for r in group.values() for t in r.get('terraces', [])]
+        row['section'] = next((r['section'] for r in group.values() if r.get('section')), None)
         row['beside'] = {k: r['clip'] for k, r in group.items() if r.get('clip') and k != name}
         data = select(name, row, found)
         path = ROOT/f'models/skyline/{name}.plan.json'

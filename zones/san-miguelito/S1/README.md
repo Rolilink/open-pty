@@ -18,6 +18,12 @@ At Pan de Azúcar or the San Miguelito interchange, follow each entrance to a pu
 
 
 
+## Street scenes
+
+Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
+
+- [San Miguelito · Paraíso, lado norte](https://rolilink.github.io/open-pty/map/#street-centro-smparaisonorte) · [from above](https://rolilink.github.io/open-pty/map/#S1-smparaisonorte) · [notes](../../../models/skyline/smparaisonorte.md)
+
 ## Victoriano Lorenzo and Mateo Iturralde
 
 1,691 new building records in the marked area. 3 previously mapped sites retain their existing geometry. 12 studies have editable Blender and GLB files.

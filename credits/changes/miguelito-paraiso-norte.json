@@ -1,0 +1,69 @@
+{
+  "key": "miguelito-paraiso-norte",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 165,
+  "summary": "Clinic, fire station, apartments, stadium wall and houses north of Avenida Domingo Díaz at Paraíso. Dimensions are estimates.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Ranked the zone, planned the scenes, checked paired views, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Collected open map data and photos, fitted cameras and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Grok Build",
+      "model": "Grok 5",
+      "openWeights": "unknown",
+      "scope": "Built each scene in Blender and applied the review corrections."
+    }
+  ],
+  "changes": {
+    "district/w1284448467": {
+      "before": "880744fea503b8310eea4a3955bb7475ccf297677cb3d968dee58e8ebda80b97",
+      "after": null
+    },
+    "district/w1348034063": {
+      "before": "c27405885179ebf82af5e34a0f2d29e69dc4fce6cd00825784bdbd7b8aedd499",
+      "after": null
+    },
+    "district/w1351270547": {
+      "before": "6b9545282f21b0a9836188d9c328008a41c0706b7d1ee7ee5be597bed1289dc7",
+      "after": null
+    },
+    "district/w1351270548": {
+      "before": "1634bbf8e7b481046b2fdc22e2fdecc0e1648bc28b1bdf678c68859783749c14",
+      "after": null
+    },
+    "district/w1351270550": {
+      "before": "19b120a156a37c9b8869bb3a6f272b0550de3e732a68b08a43bdb677ce93edcb",
+      "after": null
+    },
+    "district/w1351270551": {
+      "before": "74e4939b0923fda18e2ef52966ea3e54c387b8bbf853767f6ce753b2383155a5",
+      "after": null
+    },
+    "district/w387217183": {
+      "before": "48ce18c4e71c34982c23194b376c6ece9d9b36ef1759d08217dd2cb9d144b4ed",
+      "after": null
+    },
+    "district/w387218857": {
+      "before": "10a798fb062a789a458224774e4cf0e299babb9fc02f07f8a93baabcd0c88d12",
+      "after": null
+    },
+    "scene/smparaisonorte": {
+      "before": null,
+      "after": "f866055c45cff13814b06124964be1cbc0a3cb7dbfd511eedd33370587debd76"
+    }
+  }
+}

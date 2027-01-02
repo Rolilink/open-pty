@@ -1924,7 +1924,6 @@
    "n5865968357"
   ],
   "suppressed": [
-   1351270536,
    1260670683,
    179856342,
    1266553501,
@@ -1989,20 +1988,20 @@
       0
      ],
      [
-      24,
-      2.6
+      16,
+      4.4
      ],
      [
-      58,
-      2.4
+      55,
+      4.2
      ],
      [
-      88,
-      1.5
+      85,
+      2.8
      ],
      [
-      112,
-      0.5
+      110,
+      1.0
      ],
      [
       130,
@@ -2014,7 +2013,23 @@
     "back": 10,
     "note": "Estimated rise of Calle Progreso over the smoothed surface model, read from street photos."
    }
-  ]
+  ],
+  "section": {
+   "axis": "w29425444",
+   "eastbound": [
+    -6.6,
+    3.0
+   ],
+   "westbound": [
+    -17.6,
+    -8.0
+   ],
+   "keep": [
+    2250,
+    2560
+   ],
+   "note": "Estimated kerb offsets in metres from the mapped eastbound centre line, positive to the south. The two mapped lines are 13 to 15 m apart and the eastbound one runs 6 m from a rail, too tight for six lanes and a median. Photos put the right kerb about 3 m clear of the northern rail."
+  }
  },
  "smparaisonorte": {
   "title": "San Miguelito · Paraíso, lado norte",
@@ -2051,6 +2066,41 @@
   "base": [
    2335,
    -6688
+  ],
+  "views": [
+   {
+    "x": 2200,
+    "z": -6703,
+    "bearing": 67,
+    "pitch": 6,
+    "label": "Clínica y apartamentos",
+    "caption": "Clinic and four-storey apartments seen from the west along Avenida Domingo Díaz."
+   },
+   {
+    "x": 2272,
+    "z": -6686,
+    "bearing": 25,
+    "pitch": 6,
+    "label": "Estación de bomberos",
+    "caption": "Open truck bays and red pier of the fire station, with the flagpole in front."
+   },
+   {
+    "x": 2322,
+    "z": -6668,
+    "bearing": 95,
+    "pitch": 10,
+    "label": "Gradería del estadio",
+    "caption": "Stadium wall and the painted back of the grandstand."
+   }
+  ],
+  "suppressed": [],
+  "limits": [
+   2195.15,
+   2472.19,
+   -6757.97,
+   -6619.26,
+   -1.97,
+   20.18
   ]
  },
  "smparaisosur": {

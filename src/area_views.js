@@ -29,5 +29,9 @@ export const areaViews=[
   ['H1-cf03','San Felipe · Av. B y Calle 8 Este',-1688,1872,121,25,42],
   ['street-centro-cf03','Av. B y Calle 8 Este',-1663.35,1886.24,14,-20.0,-14.0],
   ['street-centro-cf03-detail','Av. B y Calle 8 Este · detalle',-1718.51,1858.3,14,-130.0,-12.0],
-  ['street-centro-cf03a','Av. B y Calle 8 Este · esquina',-1719.06,1882.11,14,-60.0,-10.0]
+  ['street-centro-cf03a','Av. B y Calle 8 Este · esquina',-1719.06,1882.11,14,-60.0,-10.0],
+  ['S1-smparaisonorte','San Miguelito · Paraíso, lado norte',2335,-6688,356,25,42],
+  ['street-centro-smparaisonorte','Clínica y apartamentos',2212.82,-6708.44,14,-67,-6],
+  ['street-centro-smparaisonorte-detail','Estación de bomberos',2277.88,-6698.62,14,-25,-6],
+  ['street-centro-smparaisonortea','Gradería del estadio',2335.73,-6666.8,14,-95,-10]
 ]

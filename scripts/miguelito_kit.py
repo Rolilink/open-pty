@@ -61,6 +61,14 @@ class HillScene(Scene):
     def ground(self, x, z):
         return Scene.ground(self, x, z)+(self.lift(x, z) if self.terraces else 0)
 
+    def lanes(self, name):
+        """Shared carriageway of the area (plan['section']), as a polygon along its axis."""
+        sec = self.plan['section']
+        line = self.line(sec['axis']).intersection(self.frame.buffer(60))
+        a, b = sec[name]
+        sides = [max(lines(line.offset_curve(d, join_style='mitre')), key=lambda g: g.length) for d in (a, b)]
+        return Polygon([*sides[0].coords, *reversed(sides[1].coords)]).buffer(0)
+
     def run(self, ref):
         """The stretch of a street that this scene owns."""
         return LineString(self.plan['runs'][ref])
@@ -86,6 +94,35 @@ class HillScene(Scene):
             if not shape.is_empty:
                 self.sheet(part, ('Concrete', color[1]), shape.simplify(.4).buffer(-.02), height, offset=drop, size=size)
         return part
+
+    def build(self, scope, limit=90000, far_limit=7000, distant=0):
+        """Save the scene, then check that the far mesh keeps the outline seen from above."""
+        cells = {'far': set(), 'all': set()}
+        pts = [q for part in self.parts for _, face, _ in part.faces for q in face]
+        x0, z0 = min(q[0] for q in pts), min(q[1] for q in pts)
+        sx, sz = 24/(max(q[0] for q in pts)-x0), 24/(max(q[1] for q in pts)-z0)
+        for part in self.parts:
+            far = not part.name.startswith(('Near ', 'Mid '))
+            for _, face, _ in part.faces:
+                for i in range(1, len(face)-1):
+                    (ax, az, _), (bx, bz, _), (cx, cz, _) = face[0], face[i], face[i+1]
+                    d = (bz-cz)*(ax-cx)+(cx-bx)*(az-cz)
+                    if abs(d) < 1e-6:
+                        continue
+                    for x in range(max(0, ceil((min(ax, bx, cx)-x0)*sx-.5)), min(23, int((max(ax, bx, cx)-x0)*sx-.5))+1):
+                        for z in range(max(0, ceil((min(az, bz, cz)-z0)*sz-.5)), min(23, int((max(az, bz, cz)-z0)*sz-.5))+1):
+                            px, pz = x0+(x+.5)/sx, z0+(z+.5)/sz
+                            u = ((bz-cz)*(px-cx)+(cx-bx)*(pz-cz))/d
+                            v = ((cz-az)*(px-cx)+(ax-cx)*(pz-cz))/d
+                            if u >= 0 and v >= 0 and u+v <= 1:
+                                cells['all'].add((x, z))
+                                if far and d > 0:
+                                    cells['far'].add((x, z))
+        share = len(cells['far'])/max(1, len(cells['all']))
+        print(f'far cover {share:.2f}')
+        assert share > .72, 'Floors and roofs belong in parts without a Near or Mid prefix, wound upward, or in underlay()'
+        assert sum(1 for p in self.parts if p.faces) > 5 and len({p.collection for p in self.parts if p.faces}) > 1
+        return super().build(scope, limit, far_limit, distant)
 
     def skirt(self, part, shape, height, color=('Ground', '857f73', 'plain'), keep=None):
         """Close the outer edge of a raised floor down into the terrain."""
