@@ -102,6 +102,12 @@ See [the entrance of El Botánico](https://rolilink.github.io/open-pty/map/#stre
 
 Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
 
+### Obarrio
+
+Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

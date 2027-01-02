@@ -304,7 +304,10 @@ for(const z of zones){
         'Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)','',
         '### La Cresta and Calle 44','',
         'See [the entrance of El Botánico]('+view('street-centro-crestaaltas')+') and [its planted garage]('+view('street-centro-crestaaltas-detail')+'), then [P.H. Miranda]('+view('street-centro-crestaaltasmiranda')+'), [Lemon Tower]('+view('street-centro-crestaaltaslemon')+'), [44 & Park]('+view('street-centro-crestaaltaspark')+') and [P.H. Republic]('+view('street-centro-crestaaltasrepublic')+').','',
-        'Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)',''
+        'Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)','',
+        '### Obarrio','',
+        'Start across from [the round tower and Edificio Central]('+view('street-centro-obarrioaltas')+'). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower]('+view('street-centro-obarrioaltasbusiness')+'), [Fortune Plaza]('+view('street-centro-obarrioaltasfortune')+') and [both towers together]('+view('street-centro-obarrioaltastorres')+').','',
+        'Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',
