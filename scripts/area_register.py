@@ -98,6 +98,8 @@ def main():
                      inspection=[above, street], featureRef=row['feature'], detail='quick',
                      modelNote=sources[0]['modifications'].split('scene metres. ', 1)[1],
                      replaces=plan['replaces'], suppressedRoads=spare, evidenceDate='2026-12-26', sources=[s['url'] for s in sources])
+        if row.get('supersedes'):
+            entry['supersedes'] = row['supersedes']
         index.add(name)
         fresh.append(entry)
     lines = []
