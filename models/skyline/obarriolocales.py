@@ -639,39 +639,47 @@ def mancha(f, color, shape, d):
                 f.shape(('Metal', color), p, d, f.near)
 
 
-def olas(f, u0, u1, y0, y1, d, seed, tones, arcos):
-    """Abstract band of flowing stripes with rings riding on them. Own pattern: only colours, size and the flowing character follow
-    the photos. A fixed seed keeps it the same in every build."""
+def olas(f, u0, u1, y0, y1, d, seed, tones, curls):
+    """Abstract band of flowing stripes with wave crests riding on them. Own pattern: only colours, size and the flowing
+    character follow the photos. A fixed seed keeps it the same in every build."""
     dado, alto, largo = Random(seed), y1-y0, u1-u0
-    n, pasos = 7, max(24, round(largo/.42))
-    fases = [(dado.uniform(0, tau), dado.uniform(0, tau)) for _ in range(n+1)]
+    frios, calidos = tones[:5], tones[5:]
+    n, pasos = 8, max(30, round(largo/.36))
+    fases = [dado.uniform(-.5, .5) for _ in range(n+1)]
+
     def borde(k, t):
-        p, q = fases[k]
-        fin = smooth(min(t, 1-t)/.09)                        # the band tapers to rounded ends
-        ola = .115*sin(tau*t*largo/alto*.24+p*.35)+.05*sin(tau*t*largo/alto*.53+q)
-        h = .5+(k/n-.5)*(.74+.16*sin(tau*t*1.6+p*.2))+ola
-        return u0+largo*t, y0+alto*(.5+(min(1, max(0, h))-.5)*(.3+.7*fin))
-    cortes = [[0, *sorted(dado.uniform(.1, .9) for _ in range(max(2, round(largo/5)))), 1] for _ in range(n)]
-    last = None
+        """Edge k of the stripes at share t of the length. Neighbours run nearly in step, so stripes swell and thin out."""
+        x = tau*t*largo/alto
+        ola = .1*sin(x*.3+k*.28)+.055*sin(x*.71+k*.55+fases[k])
+        ancho = (.7+.2*sin(x*.17+1.1))*(.25+.75*smooth(min(t, 1-t)/.07))
+        return u0+largo*t, y0+alto*min(1, max(0, .5+(k/n-.5)*ancho+ola))
+
+    def raya(a, c, lo, hi, m=9):
+        """Field between two edges. Its ends lean forward."""
+        fila = lambda k, lean: [borde(k, min(1, max(0, a+(c-a)*i/m+lean))) for i in range(m+1)]
+        return Polygon([*fila(lo, 0), *reversed(fila(hi, .5*alto/largo*(hi-lo)/n*4 if 0 < a and c < 1 else 0))]).buffer(0)
+    campo = raya(0, 1, 0, n, pasos)
+    last, hecho, rizos = None, Polygon(), Polygon()          # fields and crests already laid, so that none share a plane
     for k in range(n):
-        for a, c in zip(cortes[k], cortes[k][1:]):           # each stripe changes colour along a slanting curve
-            if c-a < .015:
-                continue
-            last = dado.choice([t for t in tones if t != last])
-            m = max(2, round((c-a)*pasos))
-            lean = .9*alto/largo/n
-            bajo = [borde(k, min(1, max(0, a+(c-a)*i/m))) for i in range(m+1)]
-            sube = [borde(k+1, min(1, max(0, a+(c-a)*i/m+(lean if 0 < a+(c-a)*i/m < 1 else 0)))) for i in range(m+1)]
-            mancha(f, last, Polygon([*bajo, *reversed(sube)]).buffer(0), d)
-    campo = Polygon([*[borde(0, i/pasos) for i in range(pasos+1)], *[borde(n, i/pasos) for i in range(pasos, -1, -1)]]).buffer(0)
-    for i in range(arcos):                                   # rings, each of three or four tones, cut by the stripe below
-        t = (i+.5+dado.uniform(-.25, .25))/arcos
-        x, y = borde(dado.choice((2, 3, 4, 5)), t)
-        big = alto*dado.uniform(.17, .29)
-        zona = campo.intersection(Polygon([(x-2*big, y-big*.25), (x, y-big*dado.uniform(.1, .5)), (x+2*big, y), (x+2*big, y+2*big), (x-2*big, y+2*big)]))
-        tonos = dado.sample(tones, 4)
-        for j, r in enumerate((1, .74, .48, .24)):
-            mancha(f, tonos[j], Point(x, y).buffer(big*r, 7).intersection(zona), d+.013*(j+1))
+        cortes = [0, *sorted(dado.uniform(.06, .94) for _ in range(max(2, round(largo/4.5)))), 1]
+        mancha(f, frios[k % 5], raya(0, 1, k, k+1, pasos), d)
+        for a, c in zip(cortes, cortes[1:]):                 # long fields of a second colour, cool below and warm above
+            if c-a > .03:
+                last = dado.choice([t for t in (frios*2+calidos if k < 4 else frios+calidos*2) if t != last])
+                campito = raya(a, c, k, k+1, max(4, round((c-a)*pasos))).intersection(campo).difference(hecho)
+                mancha(f, last, campito, d+.013)
+                hecho = hecho.union(campito)
+    for i in range(curls):                                   # crests: nested sickles that lean with the flow
+        t = (i+.5+dado.uniform(-.22, .22))/curls
+        x, y = borde(dado.choice((2, 3, 5, 6)), t)
+        big, lado = alto*dado.uniform(.2, .34), dado.choice((-1, 1))
+        tonos = [dado.choice(frios), dado.choice(calidos), dado.choice(frios), 'f1e6d6']
+        entero = Polygon([(x+lado*big*(cos(q)+.35*sin(q)**2), y+big*1.05*sin(q)) for q in (pi*m/14 for m in range(15))]).buffer(.02)
+        for j, w in enumerate((1, .78, .56, .36)):           # each sickle is a tall arch less a shifted one
+            arco = [(x+lado*big*w*(cos(q)+.35*sin(q)**2), y+big*w*(1.05*sin(q))) for q in (pi*m/14 for m in range(15))]
+            hueco = [(x+lado*big*w*(.72*cos(q)-.2), y-.02+big*w*.62*sin(q)) for q in (pi*m/10 for m in range(11))]
+            mancha(f, tonos[j], Polygon(arco).buffer(0).difference(Polygon(hueco).buffer(0)).intersection(campo).difference(rizos), d+.013*(j+2))
+        rizos = rizos.union(entero)
 
 
 TONOS = ('1f7fd0', '35a8ee', '17ab9d', '25a062', '7cc28a', 'f4775a', 'e88f3f', 'f0c14b', '7450bb', 'e9a7b4', 'f1e6d6')
@@ -797,7 +805,7 @@ def torre_banco():
         oeste.box(LUZ, u, u+.9, 5.2, 5.28, -2.4, -2.25, b.near)
     banda(b.core, oeste, ('Concrete', 'c4bcab'), q(38), q(25.5), 5.2, 5.75, .13, 2.3)   # pale canopy
     oeste.box(('Concrete', '9c9484'), q(38), q(25.5), 5.1, 5.2, .13, 2.2, b.near)
-    olas(sur, 1.6, W-1, 3.3, 7.9, .36, 54, TONOS, 13)
+    olas(sur, 1.6, W-1, 3.2, 8, .36, 54, TONOS, 9)
     sur.panel(('Metal', 'e9ebea'), 12.2, 20.4, 8.75, 9.85, .52, .16)
     oeste.panel(('Metal', 'e9ebea'), V-15, V-6, 8.75, 9.85, .4, .16)
     for u0, u1, s in ((19.8, 26, .15), (24.5, 33.4, 1.25)):  # wall rails that follow the rising ground
@@ -926,15 +934,20 @@ def frente_norte(b, H):
         if not any(h[0]-.6 < v < h[1]+.6 for h in show):
             f.quad(('Metal', '94795f'), v-.015, v+.015, 1.75, 8.2, .013, b.near)
     # Deep entrance: dark ceiling, glazed back, one dark column and a canopy on deep beams.
-    f.recess(('Metal', '242322'), e2, e1, calle, CINTA, -8.4, 0)
-    f.quad(('Concrete', 'a69a88'), e2, e1, b.base, calle)
+    PASO = -3                                                # the walk runs in to a low step (depth within 1 m)
+    f.recess(('Metal', '242322'), e2, e1, calle, CINTA, -8.4, PASO), f.recess(('Metal', '242322'), e2, e1, b.base, CINTA, PASO, 0)
     piso = lambda v, d, h=0: f.at(v, calle+.015+h, d)
-    b.mid.face(('Concrete', 'bba893'), piso(e1, 0), piso(e1, -8.38), piso(e2, -8.38), piso(e2, 0))    # the paving of the sidewalk runs on inside
-    for d in (-2.1, -4.2, -6.3):
+    fuera = lambda v, d, h=0: f.at(v, min(calle, suelo(*(p+(q-p)*v/W for p, q in zip(NE, NO))))+.015+h, d)
+    b.mid.face(('Concrete', 'bba893'), piso(e1, PASO), piso(e1, -8.38), piso(e2, -8.38), piso(e2, PASO))
+    for i in range(6):
+        v, w = e2+i*(e1-e2)/6, e2+(i+1)*(e1-e2)/6
+        b.mid.face(('Concrete', 'bba893'), fuera(w, 0), fuera(w, PASO), fuera(v, PASO), fuera(v, 0))
+        b.mid.face(('Concrete', 'a69a88'), fuera(w, PASO, -.05), fuera(v, PASO, -.05), piso(v, PASO), piso(w, PASO))
+    for d in (-4.2, -6.3):
         b.near.face(('Concrete', '9d8b78'), piso(e1, d, .012), piso(e1, d-.03, .012), piso(e2, d-.03, .012), piso(e2, d, .012))
     for i in range(1, 6):
         v = e2+i*(e1-e2)/6
-        b.near.face(('Concrete', '9d8b78'), piso(v+.03, 0, .012), piso(v+.03, -8.3, .012), piso(v, -8.3, .012), piso(v, 0, .012))
+        b.near.face(('Concrete', '9d8b78'), piso(v+.03, PASO, .012), piso(v+.03, -8.3, .012), piso(v, -8.3, .012), piso(v, PASO, .012))
     f.quad(('Glass', '20282a'), e2, e1, calle, CINTA, -8.4)
     for lo, hi, tones in ((calle, 3.3, ('34423f', '3e4a42', '2c3837')), (3.3, 6.4, ('2c3837', '3d4a45', '5b5a3e')), (6.4, 8.5, ('27302f', '313c3c')), (8.5, 9.7, ('2b3534', '36413e'))):
         paños(b.near, f, tones, e2, e1, lo, hi, -8.38, 8, .8)
@@ -957,7 +970,7 @@ def frente_norte(b, H):
     for i in range(7):
         d = 1.9-i*1.5
         f.box(VIGA, (e2-2.4) if d > .4 else c0+.1, c1-.1, 9.46, 9.7, d, d+.12, b.near, True)
-    f.box(('Concrete', 'b8b0a4'), e2+6.7, e2+7.4, calle, 9.15, -1.2, -.5, b.mid, True)
+    f.box(('Concrete', 'b8b0a4'), e2+6.7, e2+7.4, calle-.7, 9.15, -1.2, -.5, b.mid, True)
     lado = Front(b.core, b.near, f.at(e2, 0, -8.4)[:2], f.at(e2, 0, 0)[:2], b.floor)    # the blue bay returns into the recess
     for lo, hi, tones in ((calle+.02, 3.2, ('a48f62', '9a865a')), (3.2, 5.8, ('5f7f73', '6b8c7e')), (5.8, 8.2, ('66877a', '587a6e')), (8.2, 9.7, ('4f6d66', '5b7a72'))):
         paños(b.near, lado, tones, 0, 8.4, lo, hi, .03, 7, 1)
@@ -1112,6 +1125,11 @@ def frente_este(b, H):
     for i in range(9):                                       # bare brackets left for the missing panels
         v = park+.9+i*(block-park-1.8)/8
         f.box(('Metal', 'b4b8ba'), v, v+.07, 7.4, 10.3, -.3, -.02, b.near)
+    for i in range(24):                                      # crumbling concrete ledge at its foot
+        v, d = park+i*.5, .44+.05*rng.random()
+        y = suelo(*(p+(q-p)*v/W for p, q in zip(SE, NE)))
+        f.box(('Concrete', rng.choice(('8f8b80', '86827a', '99958a'))), v, v+.5, y-.6, y+.44+.07*rng.random(), -.35, d, b.near, True)
+    f.box(HORMIGON, block-.5, block+.15, b.base, y+.8, 0, .62, b.near, True)
     f.quad(GRISM, park, block, 10.4, CINTA)
     b.core.face(GRISM, *[f.at(v, 10.4, d) for v, d in ((park, 0), (block, 0), (block, -.35), (park, -.35))][::-1])
     pale, v0 = pie+1.6, 44                             # one bare concrete patch with a barred opening
@@ -1645,7 +1663,7 @@ def patio(b):
     L, CABEZA = LINDE, 1.62
     zona = lambda *pts: Polygon(pts)
     todo = zona((19.6, L), (114.5, L), (114.2, 0), (114.2, 9.64), (74.4, 8.3), (74.4, 16.4), (58.4, 16.4), (58.4, 7.2), (37.7, 7.2), (37.7, 3.9), (31.8, 3.9), (31.8, -1.8), (24.8, -1.8), (22, -7.5))
-    via = zona((19.6, L), (36.2, L), (40.8, -7.4), (44.6, -3.6), (50, -1.9), (66, -2.2), (75, -2.6), (80.8, -3.4), (86.5, -6.8), (88.6, L), (98.5, L), (96.5, -6), (92, -1), (84, 3.2), (72, 5.6), (56, 6), (38, 6), (31.8, 3.9), (31.8, -1.8), (24.8, -1.8), (22, -7.5))
+    via = zona((19.6, L), (36.2, L), (40.8, -7.4), (44.6, -3.6), (50, -1.9), (66, -2.2), (75, -2.6), (80.8, -3.4), (86.5, -6.8), (88.6, L), (98.5, L), (96.8, -10.6), (94.2, -7.8), (97.4, -6.5), (102, -4.6), (114.2, -5.8), (114.2, 5.4), (84, 5.6), (56, 6), (38, 6), (31.8, 3.9), (31.8, -1.8), (24.8, -1.8), (22, -7.5))
     gradas = zona((56.9, L), (73.4, L), (73.4, -5), (56.9, -5))
     jardin = zona((38.6, -10.6), (56.9, -10.6), (56.9, -3.6), (47.2, -3.6), (42.4, -7.2))
     este = zona((73.4, -10.2), (85.4, -9.2), (85.8, -6.8), (80.4, -3.5), (73.4, -2.8))
@@ -1655,12 +1673,22 @@ def patio(b):
     superficie(b.core, ('Concrete', '928f87'), via, relieve, 0, 2)
     superficie(b.core, ('Concrete', 'b4a08c', 'broom'), paseo, relieve, .04, 2)
     borde = via.boundary.difference(todo.boundary.buffer(.05)).difference(fuera.buffer(.05))
-    for line in get_parts(borde):                            # kerb lip between drive and paving, painted at the east mouth
+    lados = [(line, lo) for lo, hi in ((0, 77), (77, 120)) for line in get_parts(borde.intersection(box(lo, -20, hi, 20)))]
+    for line, lo in lados:                                   # pale lip between drive and paving. East of the stairs both lie flush, and the lip only closes the joint
         if line.length > .5:
             n = max(2, int(line.length/1.5))
             p = [line.interpolate(k/n, True).coords[0] for k in range(n+1)]
             for u, v in zip(p, p[1:]):
-                b.near.tube(('Concrete', 'd9a520' if min(u[0], v[0]) > 77 else 'c9c0b0'), [(*lugar(*k), PISO+relieve(*k)+.03) for k in (u, v)], .07, 4)
+                b.near.tube(('Concrete', 'b4a08c' if lo else 'c9c0b0'), [(*lugar(*k), PISO+relieve(*k)+(.008 if lo else .03)) for k in (u, v)], .035 if lo else .07, 4)
+    for i in range(38):                                      # closes the joint with the public walk
+        a0, a1 = 19.6+i*2.5, min(114.5, 22.1+i*2.5)
+        tira = paseo.intersection(box(a0, L, a1, L+.1)).area > .12*(a1-a0)*.5
+        prisma(b.near, ('Concrete', 'b4a08c' if tira else '928f87'), [(a0, L+.005), (a1, L+.005), (a1, L+.1), (a0, L+.1)], lambda a, q: relieve(a, q)-.3, lambda a, q, d=.028 if tira else -.012: relieve(a, q)+d)
+    # Kerbs of the east mouth. The east one has a free end, and the west one stops at a yellow cube by the planter wall.
+    for tono, puntos in (('d9a520', ((98.5, L), (96.8, -10.6), (94.2, -7.8))), ('3a66a0', ((88.6, L), (87.85, -10.6)))):
+        for p, q in zip(puntos, puntos[1:]):
+            prisma(b.near, ('Concrete', tono), list(LineString([p, q]).buffer(.08, cap_style='square').exterior.coords)[:-1], -.5, lambda a, q: relieve(a, q)+.16)
+    prisma(b.near, ('Concrete', 'd9a520'), list(box(87.3, -10.6, 87.9, -10).exterior.coords)[:-1], -.3, relieve(87.6, -10.3)+.52)
     for p, q in (((114.5, L), (114.2, 0)), ((114.2, 0), (114.2, 9.64))):    # edge beside the ramp of the next plot
         n = 6
         for i in range(n):
@@ -1674,9 +1702,6 @@ def patio(b):
         superficie(b.near, ('Concrete', '968473'), paseo.intersection(box(a, LINDE, a+.035, -7.5)), relieve, .052, 1.2)
         if k % 2:
             superficie(b.near, ('Concrete', '7d7a73'), via.intersection(box(a, LINDE, a+.04, 6)), relieve, .012, 1.2)
-    for a, q in ((91.4, -10.6), (25.5, -11), (48, 4.6)):    # slot drains across the drive
-        for i in range(12):
-            superficie(b.near, ('Metal', ('3b3d3e', '6f7273')[i % 2]), zona((a-2+i*.33, q), (a-2+i*.33+.33, q), (a-2+i*.33+.33, q+.28), (a-2+i*.33, q+.28)), relieve, .025, 50)
     for k in range(1, 13):                                   # joints of the court paving
         a = 42+k*2.5
         superficie(b.near, ('Concrete', 'a39680'), zona((a, 6.1), (a+.04, 6.1), (a+.04, 7.1), (a, 7.1)).intersection(paseo), relieve, .052, 3)
@@ -1722,6 +1747,7 @@ def patio(b):
     muro(b, [(73.9, -5.9), (80, -5.9)], -.4, 1.1, .3)
     muro(b, [(80, -5.9), (80.2, -3.7)], -.4, 1.1, .3)
     prisma(b.mid, prado, [(73.9, -5.8), (80, -5.8), (80, -3.5), (73.9, -2.9)], -.3, 1)
+    prisma(b.mid, ('Concrete', 'a2968a'), [(73.3, -5), (73.95, -5), (73.95, -2.8), (73.3, -2.8)], -.3, lambda a, q: relieve(a, q)+.1)    # retains the landing beside the planter
     seto(b, (74.3, -5.3), (79.6, -5.3), 1, .5, .7)
     for p, q in (((74.2, -9.3), (75.6, -9.2)), ((78.1, -9), (79.4, -8.9)), ((80.4, -8.8), (84.4, -8.4))):
         seto(b, p, q, nivel2(80, 0), .45, .75)

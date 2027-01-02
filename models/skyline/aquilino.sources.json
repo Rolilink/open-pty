@@ -1425,5 +1425,83 @@
    -980.7
   ],
   "heading": 337
+ },
+ {
+  "captureId": "1147271419824711",
+  "url": "https://www.mapillary.com/app/?pKey=1147271419824711",
+  "title": "Mapillary 1147271419824711",
+  "creator": "kaart_1",
+  "profile": "https://www.mapillary.com/app/user/kaart_1",
+  "capturedAt": 1704534250000,
+  "date": "2024-01-06",
+  "panorama": true,
+  "reviewWidth": 2048,
+  "sha256": "c12fa13c12b0ba39048d8d31c935349d3de5f897cb19837936919be4f6aec1e2",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+  "attribution": "Mapillary 1147271419824711 by kaart_1, CC BY-SA 4.0",
+  "observations": "Calle 52 west of its crossing with Calle Aquilino: planted corner with a yellow kerb, grass strip and the kerb line of the wide roadway.",
+  "verified": true,
+  "reviewed": "2027-01-02",
+  "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+  "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+  "positionMeters": [
+   -605.7,
+   -1215.7
+  ],
+  "heading": 65
+ },
+ {
+  "captureId": "1530187334377368",
+  "url": "https://www.mapillary.com/app/?pKey=1530187334377368",
+  "title": "Mapillary 1530187334377368",
+  "creator": "kaart_4",
+  "profile": "https://www.mapillary.com/app/user/kaart_4",
+  "capturedAt": 1704635332000,
+  "date": "2024-01-07",
+  "panorama": true,
+  "reviewWidth": 2048,
+  "sha256": "3e1cd88f0ead5d9873ae57708dcf4d67659409694f8ad133e610bf10cc4c628a",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+  "attribution": "Mapillary 1530187334377368 by kaart_4, CC BY-SA 4.0",
+  "observations": "The same arm of Calle 52 towards the crossing: both kerb lines, about 10.5 m apart, and green and blue forecourt paving that reaches the roadway.",
+  "verified": true,
+  "reviewed": "2027-01-02",
+  "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+  "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+  "positionMeters": [
+   -617.3,
+   -1214.2
+  ],
+  "heading": 250
+ },
+ {
+  "captureId": "1113478289938282",
+  "url": "https://www.mapillary.com/app/?pKey=1113478289938282",
+  "title": "Mapillary 1113478289938282",
+  "creator": "kaart_4",
+  "profile": "https://www.mapillary.com/app/user/kaart_4",
+  "capturedAt": 1704548573000,
+  "date": "2024-01-06",
+  "panorama": true,
+  "reviewWidth": 2048,
+  "sha256": "bffcaf4591025d260dcf09840768c0235c0ffa328a4d97bb97f4b38312ab7778",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
+  "attribution": "Mapillary 1113478289938282 by kaart_4, CC BY-SA 4.0",
+  "observations": "Calle 52 east of the crossing: kerb lines, white edge lines round both corners, worn yellow kerb with a grass strip and the block paving with white bay lines that reaches the roadway.",
+  "verified": true,
+  "reviewed": "2027-01-02",
+  "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
+  "shareAlike": "Keep credits and versioned terms with redistributed photographs. Share adaptations of a photograph under its share-alike terms.",
+  "positionMeters": [
+   -586.6,
+   -1232.9
+  ],
+  "heading": 220
  }
 ]

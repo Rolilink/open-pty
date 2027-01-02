@@ -8,7 +8,7 @@ Four stretches have no usable photo and stay plain: Calle 47 between 28 and 60 m
 
 ## Evidence and placement
 
-The [register](aquilino.sources.json) lists 3 OpenStreetMap features and 53 Mapillary photos with dates, creators, links, terms and what each one shows. Street axes are mapped. Original photo positions were used, except for four photos where the computed position fitted better. The photos informed original geometry. The export contains no source photos.
+The [register](aquilino.sources.json) lists 3 OpenStreetMap features and 56 Mapillary photos with dates, creators, links, terms and what each one shows. Street axes are mapped. Original photo positions were used, except for four photos where the computed position fitted better. The photos informed original geometry. The export contains no source photos.
 
 Local origin is -400 m east, -900 m south in project coordinates. Its vertical offset is 5.000 m. The highest vertex is 18.34 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 
