@@ -97,6 +97,11 @@ SCENES = {
     'samuellewis': dict(
         title='Obarrio · Avenida Samuel Lewis', issue=1604, base=[-260, -1650],
         window=[-490, -1810, -20, -1470], feature='w37959103', streets=['w37959103']),
+    'federicoboyd': dict(
+        title='Bella Vista · Avenida Federico Boyd', issue=1604, base=[-800, -930],
+        window=[-960, -1310, -640, -540], feature='w28878428',
+        streets=['w28878428', 'w82306608', 'w1257581787', 'w1575529366', 'w1434018544', 'w1257501043',
+                 'w372836812', 'w1257581788']),
     'viaespanaaltas': dict(
         title='Vía España · Torres altas', issue=657, base=[-950, -1420],
         window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],
