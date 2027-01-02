@@ -68,9 +68,9 @@ Use the [single-area rebuild](#rebuild-one-area) with `perico-flamenco`, `amador
 | District | Already modeled, 3+ | New, 3+ | New context | Other prior models without levels | Unresolved | Below 3 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Calidonia | 144 | 320 | 19 | 3 | 40 | 466 |
-| Bella Vista | 400 | 385 | 647 | 7 | 60 | 839 |
+| Bella Vista | 416 | 369 | 621 | 34 | 59 | 839 |
 
-All 1,249 distinct outlines with at least three tagged levels have a model in the two districts. The 666 context models use estimated heights. They are outside that count. Neither this result nor the count of references measures how many real buildings in the city have been identified. The 100 unresolved outlines still use the base map. Most are low, small or specialized structures, or have insufficient height information.
+All 1,249 distinct outlines with at least three tagged levels have a model in the two districts. The 640 context models use estimated heights. They are outside that count. Neither this result nor the count of references measures how many real buildings in the city have been identified. The 99 unresolved outlines still use the base map. Most are low, small or specialized structures, or have insufficient height information.
 
 The [batch ledger](models/blocks/centro.json) gives the OSM version of each selected building and its parts. The two Calidonia views of Edificio Medallón show the continuous gallery from opposite corners. On the approach from the southeast, the car camera points along the street even though its reported compass direction does not. The nearby intersection, roof form, end wall and successive camera positions establish the match. A second street shows a green building with a yellow end wall below a raised canopy. Five street fronts have [matched evidence](evidence/blocks/centro.json). Other faces are illustrative. Balcony depth, windows, colors and rail details are estimates.
 
@@ -270,9 +270,9 @@ a facade. Keep the Centro release in place as the first layer.
 
 [Walk the streets](zones/panama-centro/C2/) · [Blender library](models/studies/bella-vista.blend) · [Portable GLB](models/studies/bella-vista.glb) · [Evidence](evidence/blocks/bella-vista.json) · [Inventory](models/blocks/bella-vista.json)
 
-The 900 additions join 1,439 earlier buildings in the pinned Bella Vista
-boundary. The four streamed tiles have 840 low buildings with level counts,
-11 low buildings with height tags, 47 height defaults and two photo-based
+The 883 additions join 1,456 earlier buildings in the pinned Bella Vista
+boundary. The four streamed tiles have 824 low buildings with level counts,
+11 low buildings with height tags, 46 height defaults and two photo-based
 height estimates. Forty-one lots have stepped sections. The resulting
 2,339 footprints are a count of the eligible snapshot. Buildings missing
 from that source, newer construction and hidden facade details need a
@@ -304,6 +304,9 @@ separate survey.
 The Blender and GLB libraries contain 42 editable studies from these tiles,
 with the original IDs. Load either the standalone meshes or the streamed
 buildings for those IDs. The remaining buildings use quicker geometry.
+The [fronts along Vía Argentina](models/skyline/argentinafrentes.md), [toward Vía España](models/skyline/argentinaeste.md),
+[on Calle Uruguay](models/skyline/uruguayfrentes.md) and [on Calles 47 to 49](models/skyline/uruguayeste.md) replace
+76 quick or default buildings with separate models.
 For an improvement, cite the [zone issue](https://github.com/Rolilink/open-pty/issues/19),
 include the building ID and compare both directions of the same frontage.
 

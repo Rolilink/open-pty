@@ -1,0 +1,35 @@
+{
+  "key": "centro-observaciones",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Moved the photo record of w383857314 to the Vía Argentina fronts, which now own that building. The other four observations in the shared register are unchanged.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Moved one photo credit with its building and kept the remaining entries as they were."
+    }
+  ],
+  "changes": {
+    "district/w1311883203": {
+      "before": "3dd2ab6bf1bda1c055bb6733bd2a202afd1abbd7f21bb47d0df16eb612d194c4",
+      "after": "f9a9ca85878b96228196c36acbc02f81db33fb2e8f474d8fd25de02b2224728a"
+    },
+    "district/w1346967643": {
+      "before": "66ed9f4dcae344cb4043849209ae26744c9573c81efd676cbdf1a6bcf7117a34",
+      "after": "56d585c08d49e63aa4327710076eb0c44a4e436c92e53d94e8574f8928b0e5c8"
+    },
+    "district/w1569580424": {
+      "before": "796827b2a73bb27c9e0b44e049e7c856d2e742644ed359e174b46e1a3d77d7c0",
+      "after": "892649945370becbc7355cb37a21fbe6fb178aefcf3c571f9fd14d5eb438d8b6"
+    },
+    "district/w384109499": {
+      "before": "23dcaabc8b0cb61488e42cd12f9c1a754ee271f2fd87beb92330d3ea2c3e735b",
+      "after": "e2b4c10e7fc4c5a682d37b5e4bd30c80d33ede5a3b1dec51f6d15d26bdd01343"
+    }
+  }
+}

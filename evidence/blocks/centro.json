@@ -32,16 +32,6 @@
       "reason": "Deep pale shelf bands sit above the shaded ground wall. The adjacent low row remains separate.",
       "profile": "shelves"
     },
-    "w383857314": {
-      "view": [
-        -485,
-        -2019
-      ],
-      "color": "#cfc2a0",
-      "accent": "#876452",
-      "reason": "Low block on the left side of the junction below its taller neighbor. Horizontal openings are shaded. Three tagged levels remain distinct from the roof sign.",
-      "profile": "ribbon"
-    },
     "w1346967643": {
       "view": [
         -473,
@@ -176,33 +166,6 @@
         "w1569580424"
       ],
       "observations": "Looking up the narrow road toward the main intersection, the taller west side has continuous slab-like projections returning at its corner."
-    },
-    {
-      "captureId": "3961037687344670",
-      "url": "https://www.mapillary.com/app/?pKey=3961037687344670",
-      "title": "Mapillary 3961037687344670",
-      "creator": "kaartcam",
-      "profile": "https://www.mapillary.com/app/user/kaartcam",
-      "capturedAt": 1447516823000,
-      "date": "2015-11-14",
-      "panorama": false,
-      "reviewWidth": 2048,
-      "sha256": "9893a6c286a6049e3feba7969cb0ed53640ba8aa2dd9d44834f79e56c30c3907",
-      "license": "CC-BY-SA-4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
-      "attribution": "Mapillary 3961037687344670 by kaartcam, CC BY-SA 4.0",
-      "camera": [
-        -484.66,
-        -2019.34,
-        0.3
-      ],
-      "reviewed": "2026-12-31",
-      "verified": true,
-      "appliesTo": [
-        "w383857314"
-      ],
-      "observations": "Looking along the street past the low commercial corner on the left. The darker horizontal openings sit under light strips below an upright sign."
     },
     {
       "captureId": "966435831848920",

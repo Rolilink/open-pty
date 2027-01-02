@@ -260,6 +260,41 @@ const skylineViews=[
   ['Z3-saberverde','Ciudad del Saber · Jardines',-6900,-3340,467.521,-133.025,28.628,23],
   ['street-centro-saberverde','Ciudad del Saber · Alberto Oriol Tejada',-7102,-3297,41.744,-60.977,-4.493,19.83],
   ['street-centro-saberverde-detail','Ciudad del Saber · Jardín',-6944.57,-3368.56,28.19,-54.224,0.447,24.12],
+  ['C2-argentina','El Cangrejo · Vía Argentina',-690,-2105,300,-20,42],
+  ['street-centro-argentina','Vía Argentina · Franjas de concreto',-778.28,-2118.0,14,-50,1],
+  ['street-centro-argentina-detail','Vía Argentina · Plazoleta de las estrellas',-706.86,-2110.19,13,98,-3],
+  ['street-centro-argentinacruce','Vía Argentina · Cruce a nivel',-746.15,-2115.71,14,110,-2],
+  ['street-centro-argentinaparque','Vía Argentina · Heliconias de la isleta',-744.18,-2113.58,12,-80,1],
+  ['street-centro-argentinaentrada','Vía Argentina · Entrada este',-483.14,-2035.78,14,70,3],
+  ['C2-argentinafrentes','El Cangrejo · Frentes de Vía Argentina',-735,-2095,190,-160,34],
+  ['street-centro-argentinafrentes','Vía Argentina · Edificios de la acera sur',-716.41,-2105.32,14,170,7],
+  ['street-centro-argentinafrentes-detail','Vía Argentina · Casa ocre y toldo turquesa',-775.3,-2119.98,14,-50,4],
+  ['C2-andresbello','El Cangrejo · Parque Andrés Bello',-680,-2180,210,-15,40],
+  ['street-centro-andresbello','Parque Andrés Bello · Explanada',-695.39,-2137.47,14,-15,5],
+  ['street-centro-andresbello-detail','Parque Andrés Bello · Prado y toldos',-674.96,-2134.91,12,-5,5],
+  ['street-centro-andresbellofuente','Parque Andrés Bello · Fuente',-652.17,-2129.88,12,-55,-1],
+  ['street-centro-andresbellocancha','Parque Andrés Bello · Cancha',-684.76,-2164.98,14,-22,0],
+  ['C2-uruguay','Bella Vista · Calle Uruguay',-597,-850,230,-20,44],
+  ['street-centro-uruguay','Calle Uruguay · Cruce con Calle 48 Este',-584.1,-846.51,14,-38,-4],
+  ['street-centro-uruguay-detail','Calle Uruguay · Adoquines, heliconias y gabinetes',-610.63,-809.21,12,-171,-6],
+  ['street-centro-uruguaynorte','Calle Uruguay · Calzada compartida',-574.95,-779.84,14,8,-3],
+  ['street-centro-uruguayplaza','Calle Uruguay · Plazoleta',-571.48,-821.26,13,169,-3],
+  ['street-centro-uruguaydesague','Calle 49 Este · Canal de desagüe',-584.69,-927.83,13,101,-6],
+  ['street-centro-uruguayjardin','Calle 47 Este · Jardín cercado',-557.95,-755.36,14,8,2],
+  ['C2-uruguayfrentes','Bella Vista · Frentes de Calle Uruguay',-600,-840,190,-215,36],
+  ['street-centro-uruguayfrentes','Calle Uruguay · Esquina de madera',-593.07,-907.87,13,-95,3],
+  ['street-centro-uruguayfrentes-detail','Calle Uruguay · Muro con enredadera',-593.56,-892.19,13,-20,4],
+  ['C2-argentinaeste','El Cangrejo · Vía Argentina hacia Vía España',-590,-2075,330,-215,34],
+  ['street-centro-argentinaeste','Vía Argentina · Balcones azules y ocre',-441.98,-2019.91,14,60,9],
+  ['street-centro-argentinaeste-detail','Vía Argentina · Hotel de vidrio y toldo rojo',-828.89,-2118.94,14,30,10],
+  ['street-centro-argentinaestecafe','Vía Argentina · Balcones mostaza',-604.87,-2100.9,14,30,11],
+  ['street-centro-argentinaestetorre','Vía Argentina · Gradas de la torre blanca',-378.45,-1987.77,14,50,13],
+  ['street-centro-argentinaestehigueron','Vía Argentina · Higuerón tras la cerca',-468.94,-2020.54,14,-120,6],
+  ['C2-uruguayeste','Bella Vista · Calles 47, 48 y 49 Este',-575,-850,330,-200,36],
+  ['street-centro-uruguayeste','Calle Uruguay · Toldo negro del café',-596.41,-930.68,14,10,7],
+  ['street-centro-uruguayeste-detail','Calle 49 Este · Pabellón de listones',-619.88,-924.62,14,25,6],
+  ['street-centro-uruguayestecuarentayocho','Calle 48 Este · Club y portón',-528.69,-844.55,14,-62,5],
+  ['street-centro-uruguayestecuarentaysiete','Calle 47 Este · Podio con capucha',-562.42,-728.64,14,-165,9],
   ['street-centro-saberregreso','Ciudad del Saber · Camino de vuelta',-6944.57,-3368.56,21.824,125.672,1.812,24.59],
   ['street-centro-saberbancas','Ciudad del Saber · Área de descanso',-6866.43,-3578.53,5.338,-109.596,6.13,23.91],
   ['E1-mariaverde','Santa María · Jardines',6350,-6330,813.265,-6.054,35.304,8],
@@ -2336,7 +2371,7 @@ function inspect(id,immediate=true) {
   const [,label,x,z,d,b,pitch]=row
   // Some apartment fronts face a passage only five metres wide.
   // Keep the eye in the passage, even after OrbitControls updates.
-  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|peatonal|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente))/.test(id)){
+  if(/^(?:[A-Z][0-9]-|street-centro-)(?:cal(islas|puerto|amador|riberas|gamboa|chorrillo)|felipe|peatonal|santa(central|shop|paseo|barrios|barrio|calles)|saber|maria(golf|green|este|norte|barrio|calles|verde|poniente|oriente)|argentina|andresbello|uruguay)/.test(id)){
     $('#coverage').hidden=false
     $('#coverage').textContent='Provisional area models · building details estimated'
   }

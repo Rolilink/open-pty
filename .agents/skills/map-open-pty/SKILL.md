@@ -498,10 +498,30 @@ hides the seat. Record which furniture positions are estimates and keep
 modeled widths separate from any claim about real-world access. See the
 [Santa Ana example](../../../models/skyline/peatonal.md).
 
+### Floor materials on a street section
+
+Settle the paving before modeling it. In a single dashcam frame,
+lengthwise coloured strips can read as crosswise bands. Check the
+direction of the strips and joints in a 360° capture or from two
+headings, and measure the strip width against the mapped lane. Then
+check position. Flat frames on Vía Argentina sat about 15 m behind their
+true point, enough to invent a second median opening. Match an opening,
+crossing or front to a mapped corner in two captures before adding it.
+Keep kerbs close to the value of the lanes, let joints fade with
+distance and keep bare soil small around ordinary trunks. Leave parked
+cars out, even when every photo shows them. They hide kerbs, fill
+cameras and say nothing lasting about the street. Place a fence, gate or
+booth in front of a building from the fitted photo camera, then render
+from that same camera. One gate on Calle 49 came out mirrored and only
+that view showed it. Walk every saved camera again after the last
+planting change. Keep the tallest crown in the far mesh so the avenue
+stays green from above. See the
+[Vía Argentina example](../../../models/skyline/argentina.md).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.
 
 ### Direct street imagery
 
-Follow the [direct photo record](../../../MAPILLARY.md#direct-photographs-in-a-model-record) when a cleared frame is available only on Mapillary. A coverage tile or image key alone cannot pass this check. Link public captures and creator profiles. Keep signed addresses and source pixels private. Test the photo links alongside the survey and scene on the contributor map.
+Follow the [direct photo record](../../../MAPILLARY.md#direct-photographs-in-a-model-record) when a cleared frame is available only on Mapillary. A coverage tile or image key alone cannot pass this check. Link public captures and creator profiles. Keep signed addresses and source pixels private. Test the photo links alongside the survey and scene on the contributor map. Mapillary can hold one drive twice under two accounts. Equal SHA-256 values give it away, and one capture clock may be hours off. Cite the copy whose local time fits the daylight and use that ID in every scene, or the credits test stops on “Conflicting capture credits”.

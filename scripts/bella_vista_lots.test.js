@@ -19,9 +19,9 @@ function mesh(key){
 
 test('Bella Vista finishes the smaller lots without repeating earlier buildings',()=>{
   const rows=Object.values(sites)
-  assert.equal(rows.length,900)
+  assert.equal(rows.length,883)
   const {low,priorOther,priorTagged,heightLow,context,observed}=counts["Bella Vista"]
-  assert.deepEqual([low,heightLow,context,observed],[840,11,47,2])
+  assert.deepEqual([low,heightLow,context,observed],[824,11,46,2])
   assert.equal(priorOther+priorTagged+rows.length,2339)
   const earlier=read('models/blocks/centro.json').sites
   assert(Object.keys(sites).every(k=>!earlier[k]))

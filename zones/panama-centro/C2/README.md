@@ -56,6 +56,16 @@ See the [convention centre](https://rolilink.github.io/open-pty/map/#C2-atlapa-s
 
 [Paitilla from above](https://rolilink.github.io/open-pty/map/#C2-torres-sur) · [Torre Alamar at street level](https://rolilink.github.io/open-pty/map/#street-centro-alamar-detail) · [Pacific Center](https://rolilink.github.io/open-pty/map/#C2-pacific-center) · [Multiplaza screen](https://rolilink.github.io/open-pty/map/#street-centro-multiplaza) · [Boca la Caja](https://rolilink.github.io/open-pty/map/#C2-boca) · [Model library and sources](../../../BLOCKS.md#san-francisco)
 
+## Vía Argentina and Calle Uruguay on foot
+
+Start on [the coloured concrete strips](https://rolilink.github.io/open-pty/map/#street-centro-argentina) of Vía Argentina. Stop at [the star plaza](https://rolilink.github.io/open-pty/map/#street-centro-argentina-detail), [a flush crossing](https://rolilink.github.io/open-pty/map/#street-centro-argentinacruce) and [the heliconia bed](https://rolilink.github.io/open-pty/map/#street-centro-argentinaparque). Compare the [south fronts](https://rolilink.github.io/open-pty/map/#street-centro-argentinafrentes) with [the fronts toward Vía España](https://rolilink.github.io/open-pty/map/#street-centro-argentinaeste).
+
+Step into Parque Andrés Bello at [the esplanade](https://rolilink.github.io/open-pty/map/#street-centro-andresbello). Continue to [the canopies](https://rolilink.github.io/open-pty/map/#street-centro-andresbello-detail), [the fountain](https://rolilink.github.io/open-pty/map/#street-centro-andresbellofuente) and [the court](https://rolilink.github.io/open-pty/map/#street-centro-andresbellocancha).
+
+In Bella Vista, see [Calle Uruguay at Calle 48](https://rolilink.github.io/open-pty/map/#street-centro-uruguay), [the striped pavers and heliconias](https://rolilink.github.io/open-pty/map/#street-centro-uruguay-detail), [the slot drain on Calle 49](https://rolilink.github.io/open-pty/map/#street-centro-uruguaydesague), [the timber corner](https://rolilink.github.io/open-pty/map/#street-centro-uruguayfrentes) and [the towers on Calles 47 to 49](https://rolilink.github.io/open-pty/map/#street-centro-uruguayeste).
+
+Sources and estimates: [Vía Argentina](../../../models/skyline/argentina.md) · [its fronts](../../../models/skyline/argentinafrentes.md) · [more fronts](../../../models/skyline/argentinaeste.md) · [Parque Andrés Bello](../../../models/skyline/andresbello.md) · [Calle Uruguay](../../../models/skyline/uruguay.md) · [its fronts](../../../models/skyline/uruguayfrentes.md) · [Calles 47 to 49](../../../models/skyline/uruguayeste.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
