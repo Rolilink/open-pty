@@ -253,7 +253,9 @@ npm run build
 
 ### Split the work once
 
-[Choose tools by task](references/workers.md#choose-tools-by-task).
+[Choose tools by task](references/workers.md#choose-tools-by-task). Before
+running two or more workers on one computer, set up the
+[shared lock and file ownership](references/build-review-loop.md#run-several-workers-on-one-computer).
 Use scripts for repeatable checks. Use a midrange reviewer for evidence
 and reserve high effort for landmarks, render direction and independent
 visual review. A person can fill any role. No model provider, local
@@ -343,10 +345,15 @@ Inspect the local files in `.cache/inspection/`.
 
 ## 6. Review every completed group
 
-Use the [paired photo and render review](references/facade-review.md#group-review)
-before publication. Send the complete group to a fresh reviewer. Never
-substitute a screenshot of the 3D scene for a real view. Feed the verified
-lesson back into this skill before starting another group.
+Run the [build and review loop](references/build-review-loop.md) for each
+group of buildings or streets: evidence for every side, your own check, a
+fresh reviewer, corrections, and another fresh reviewer after a reject. Run
+its [join check](references/build-review-loop.md#join-check) in the full map
+wherever a scene meets a street, a driveway or another scene. Use the
+[paired photo and render review](references/facade-review.md#group-review)
+before publication. Never substitute a screenshot of the 3D scene for a
+real view. Feed the verified lesson back into this skill before starting
+another group.
 
 ### Check the last metre of a walk
 
