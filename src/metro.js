@@ -7,7 +7,7 @@ const interchange=[1479,-6648], east=[1617,-6694], villa=[-792,-12148]
 // each footprint without flattening the terrain or adding a scene pad.
 const restoredStops=[
   ['metro1',1268,-8759,12],   // Los Andes
-  ['metro2',2334,-6631,12],   // Paraíso
+  ['metro2',2334,-6631,15],   // Paraíso, raised toward the height read from street photos
   ['metro2',4245,-7426,12],   // Villa Lucre
   ['metro2',10955,-10298,12], // Don Bosco
   ['metro2',16389,-14752,12]  // 24 de Diciembre

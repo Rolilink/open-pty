@@ -1749,7 +1749,7 @@
     "x": 2274.3,
     "z": -6685.4,
     "bearing": 139.7,
-    "pitch": 12,
+    "pitch": 14,
     "label": "Estación Paraíso desde el oeste",
     "caption": "Paraíso station seen from the west sidewalk of Avenida Domingo Díaz."
    },
@@ -1765,7 +1765,7 @@
     "x": 2411.9,
     "z": -6603.2,
     "bearing": 288.0,
-    "pitch": 10,
+    "pitch": 12,
     "label": "Estación Paraíso desde el este",
     "caption": "East end of Paraíso station with both footbridges."
    }
@@ -1776,7 +1776,7 @@
    -6664.15,
    -6583.34,
    -1.78,
-   25.86
+   28.86
   ]
  },
  "smparaisovia": {
@@ -2019,23 +2019,23 @@
     "profile": [
      [
       0,
-      0
+      4.6
      ],
      [
-      16,
-      4.4
+      20,
+      5.6
      ],
      [
-      55,
-      4.2
+      62,
+      5.6
      ],
      [
-      85,
-      2.8
+      92,
+      3.0
      ],
      [
-      110,
-      1.0
+      112,
+      1.4
      ],
      [
       130,
@@ -2045,7 +2045,14 @@
     "bank": 4.0,
     "depth": 27,
     "back": 10,
-    "note": "Estimated rise of Calle Progreso over the smoothed surface model, read from street photos."
+    "note": "Estimated rise of Calle Progreso over the smoothed surface model, read from street photos. The lots behind the street climb a further 1.8 m, the rise fades out over 30 m west of the edge and falls early in the east to pass under Paraíso station.",
+    "lead": 30,
+    "climb": [
+     9,
+     16,
+     1.8,
+     100
+    ]
    }
   ],
   "section": {
@@ -2091,12 +2098,12 @@
    }
   ],
   "limits": [
-   2199.9,
+   2173.95,
    2615.05,
    -6729.85,
    -6502.95,
-   -1.05,
-   14.15
+   -2.75,
+   15.33
   ]
  },
  "smparaisonorte": {
@@ -2219,7 +2226,7 @@
     "x": 2286,
     "z": -6658,
     "bearing": 240,
-    "pitch": 12,
+    "pitch": 14,
     "label": "Iglesia en Calle Progreso",
     "caption": "The ochre church on Calle Progreso with its gabled porch and set-back top storey, beside the blue house. Heights are estimates."
    },
@@ -2227,19 +2234,19 @@
     "x": 2336,
     "z": -6658,
     "bearing": 199,
-    "pitch": 6,
+    "pitch": 8,
     "label": "Edificio de franja roja",
-    "caption": "Three-storey block with a red fascia and blue galleries south of Paraíso station. Heights are estimates."
+    "caption": "Three-storey block with a red fascia and blue galleries on a raised plinth south of Paraíso station. Heights are estimates."
    }
   ],
   "suppressed": [],
   "limits": [
-   2199.32,
+   2199.12,
    2583.54,
    -6655.27,
    -6506.26,
-   -2.09,
-   17.53
+   -1.77,
+   20.51
   ]
  },
  "smcalle16": {

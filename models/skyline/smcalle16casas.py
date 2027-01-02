@@ -7,7 +7,7 @@ w1351207538 beside the pink house.
 Observed (Mapillary, January 2024): for each building its own storeys, roof form and colour,
 wall paint, openings, grilles, porch or carport, and the front wall, fence or gate. The peach
 church has a taller west block, a stepped parapet with a blank blue panel, a recessed entrance
-with a ramp and three arched windows under a tiled canopy. The workshop stands under a tall
+reached by a railed flight and three arched windows under a tiled canopy. The workshop stands under a tall
 open gable behind a white wall. w1351207509 shows two storeys with a glazed upper floor.
 Estimated: every height, width, recess depth, fence position and colour, the depth of carports
 and porches inside the outlines, and the fronts hidden by trees. Unseen sides stay plain.
@@ -313,10 +313,12 @@ def cover(part, shape, f, y, kind, color, rise, eave=.4, gable=None, under='6f6a
                 along, gable, C(under))
 
 
-def shed_over(part, color, shape, f, y, grad, wallc, under, eave=.5):
+def shed_over(part, color, shape, f, y, grad, wallc, under, eave=.5, cut=None):
     """Single slope that follows an irregular outline, rising toward the back."""
     H = lambda x, z: y+grad*-local(f, (x, z))[1]
     out = shape.buffer(eave, join_style='mitre')
+    if cut is not None:
+        out = biggest(out.difference(cut))
     cap(part, color, out, lambda x, z: H(x, z)+.08)
     cap(part, under, out, H, down=True)
     for e in ring(f, out, part):
@@ -436,7 +438,7 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, **st):
     # Wall plane of the enclosed body.
     cut = rect(f, -30, W+30, -inset, 30) if inset else Polygon()
     if 'notch' in st:
-        cut = union_all([cut, *[rect(f, *n) for n in st['notch']]])
+        cut = union_all([cut, *[n if isinstance(n, Polygon) else rect(f, *n) for n in st['notch']]])
     body = biggest(body_shape.difference(cut)) if not cut.is_empty else body_shape
     open_ = body_shape.difference(body)
     inner = plane(f, -inset, dy=lift)
@@ -478,7 +480,12 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, **st):
     if open_.area > .2:
         fc, pc = st.get('floor', 'a29e94'), st.get('plinth', shade(wallc, .85))
         pc = pc if isinstance(pc, tuple) else C(pc)
-        if lift > .05:
+        if lift > .05 and 'low' in st:  # part of the porch stays at ground level
+            low = rect(f, st['low'], W+30, -30, 30)
+            prism(h.core, pc, open_.difference(low), h.floor+h.base, h.floor+lift, top=Z(fc, 'slab'))
+            prism(h.core, C('8f897c'), open_.intersection(low), h.floor+h.base, lambda x, z: scene.walk_y(x, z)+.01,
+                  top=Z(fc, 'slab'))
+        elif lift > .05:
             prism(h.core, pc, open_, h.floor+h.base, h.floor+lift, top=Z(fc, 'slab'))
         elif 'push' not in st:
             prism(h.core, C('8f897c'), open_, h.floor+h.base, lambda x, z: scene.walk_y(x, z)+.01, top=Z(fc, 'slab'))
@@ -500,8 +507,10 @@ def house(key, name, levels, wallc, rf, ops='', inset=0, lift=0, **st):
         facade(o, C(sc), spec, -lift+h.base if lift < .05 else 0, h.height, st, thick=.22, u0=a, u1=b)
     if 'cols' in st:
         us, c, w, *kw = st['cols']
-        columns(o, [min(W-w/2, max(w/2, W*u)) for u in us], -lift-.9 if lift < .05 else 0, h.height, c, h.mid, w,
-                **(kw[0] if kw else {}))
+        for u in us:
+            u = min(W-w/2, max(w/2, W*u))
+            columns(o, [u], -lift-.9 if lift < .05 or u > st.get('low', 99)-w else 0, h.height, c, h.mid, w,
+                    **(kw[0] if kw else {}))
         if w >= .16 or st.get('beam'):
             o.box(C(st.get('beam', c)), 0, W, h.height-.25, h.height, -.28, -.02, h.mid, True)
     for k, a, b, c, *hh in st.get('par', []):
@@ -586,9 +595,13 @@ def church():
     prism(h.core, C(shade(peach, .9)), porch_, h.floor+h.base, h.floor+lift, top=Z('b8a48c', 'slab'))
     # Roofs: a low slope over the hall, a raised roof behind the parapet and over the west block.
     Y = h.floor+lift
-    shed_over(h.core, Z('a8a6a0'), biggest(h.shape.difference(rect(f, -20, 0, -8.5, 10))), f, Y+eave, .04, col, C('8a6a54'), .6)
-    cover(h.core, rect(f, -1.0, 6.0, -14, -2.5), f, Y+eave+1.0, 'g', 'a09e98', .9, .6, col, '6a5040')
-    prism(h.core, col, rect(f, -1.0, 6.0, -14, -2.5), Y+eave-.1, Y+eave+1.0)
+    # The hall eave stops behind the stepped parapet.
+    shed_over(h.core, Z('a8a6a0'), biggest(h.shape.difference(rect(f, -20, 0, -8.5, 10))), f, Y+eave, .04, col, C('8a6a54'), .6,
+              cut=rect(f, -1.2, 5.0, -.65, 5))
+    cap(h.core, col, rect(f, 4.4, 5.0, -.5, 0), Y+eave)
+    up = rect(f, -1.0, 6.0, -14, -2.5)
+    cover(h.core, up, f, Y+eave+1.8, 'g', 'a09e98', .9, .6, col, '6a5040')
+    prism(h.core, col, up, Y+eave-.1, Y+eave+1.8)
     cover(h.core, rect(f, -5.5, 0, -8.5, 3.0), f, Y+high, 'S', '8f8d88', .8, 1.0, col, '5e4636')
     w = plane(f, 3.0, -5.5, 0, dy=lift)
     for u in (.4, 1.9, 3.6, 5.1):
@@ -606,21 +619,12 @@ def church():
     cap(h.core, C('7a5a44'), porch_, Y+3.9, down=True)
     for u in (1.2, 3.4, 6.0, 9.5, 12.8):
         beam(h.near, C('7a5a44'), c.at(u, 3.3 if u > 4 else 3.5), c.at(u, 3.45, 1.2), .08)
-    # Steps and a ramp that comes up beside the west block.
-    rc = C(shade(peach, .95))
-    steps(f, 3.3, 1.8, lift, shade(peach, .95), h.mid)
-    c.box(rc, 0, 2.4, -lift-1, 0, 0, 1.3, h.mid)
-    p, q = f.at(-3.2, 0, 6.8)[:2], f.at(.6, 0, 1.0)[:2]
-    y0, y1 = scene.walk_y(*p), Y
-    s = ramp(h.mid, rc, p, q, 1.3, y0, y1, h.floor+h.base)
-    for k in (.95, -.95):
-        a, b = (p[0]+s[0]*k, p[1]+s[1]*k), (q[0]+s[0]*k, q[1]+s[1]*k)
-        beam(h.near, M('7a4a30'), (*a, y0+.9), (*b, y1+.9), .06)
-        beam(h.near, M('7a4a30'), (*a, y0+.5), (*b, y1+.5), .04)
-        for t in (.03, .35, .68, .97):
-            m = (a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t)
-            y = y0+(y1-y0)*t
-            beam(h.near, M('7a4a30'), (*m, y), (*m, y+.9), .05)
+    # One railed flight rising straight from the forecourt to the door.
+    p, q = f.at(1.45, 0, 2.6)[:2], f.at(1.45, 0, 0)[:2]
+    y0 = min(h.floor, scene.walk_y(*p))
+    stairs(h.mid, p, q, y0, Y, 1.6, C(shade(peach, .95)), ground=scene.ground, rails=M('7a4a30'), near=h.near)
+    for u in (.7, 2.2):
+        beam(h.near, M('7a4a30'), f.at(u, y0-h.floor+.55, 2.6), f.at(u, lift+.55, 0), .04)
     # Low wall on the east edge of the forecourt.
     a = f.at(f.width, 0)[:2]
     wall(fences, [a, (a[0]-.3, a[1]+6.5)], scene.walk_y, lambda t: 1.1-.4*t, col, .2, sink=1.0)
@@ -675,10 +679,24 @@ def corner(h):
     breeze(f, 4.7, 6.3, .7, 1.6, 'd8d4ca', -1.05, .25, part=h.mid)
     steps(f, 6.95, 1.2, .35, '9a958a', h.mid, -.9)
     rafters(f, .4, 4.2, h.height+.05, '4a3a2e', .6, 1.3)
+    # Open porch on the west side behind a breeze-block parapet.
+    g = Front(h.core, h.near, *WEST, f.floor)
+    prism(h.core, C('9a968c'), WESTCUT.intersection(h.shape), h.floor+h.base, h.floor+.3, top=Z('8a847a', 'slab'))
+    parapet(g, 'breeze', .2, 7.8, .3, 'cfcac0', h.mid, 1.0)
+    columns(g, [.12, 2.7, 5.3, 7.88], .3, h.height, 'cfcac0', h.mid, .22, -.12)
+    g.box(C('cfcac0'), 0, 8, h.height-.25, h.height, -.24, 0, h.mid, True)
+    g.quad(C('6e6a62'), 0, 8, .3, h.height, -2.48)
+    for a, b, y0, y1 in ((1.0, 2.6, 1.3, 2.4), (3.5, 4.5, .3, 2.4), (5.4, 7.0, 1.3, 2.4)):
+        g.quad(DARK if y0 < 1 else GLASS, a, b, y0, y1, -2.46, h.mid)
+        grille(g, a, b, y0, y1, -2.43, M('b8bcba'), .2)
 
 
+shape, fr = footprint('55770')
+back = min(shape.exterior.coords, key=lambda p: local(fr, p)[0])
+WEST = (fr.p, (fr.p[0]+(back[0]-fr.p[0])*8/dist(fr.p, back), fr.p[1]+(back[1]-fr.p[1])*8/dist(fr.p, back)))
+WESTCUT = rect(Front(None, None, *WEST, 0), 0, 8, -2.5, 2)
 house('55770', 'Casa esquinera con dos locales', [3.0], '9aa6aa', ('s', '6e665e', .7, .6),
-      'w .5 2.4 1.2 1.2; d 6.4 1.0 .35 2.1; w 5.0 1.0 1.3 1.1', notch=[(4.6, 7.6, -2.2, 5)], push=5.0, ceil='4a443c',
+      'w .5 2.4 1.2 1.2; d 6.4 1.0 .35 2.1; w 5.0 1.0 1.3 1.1', notch=[(4.6, 7.6, -2.2, 5), WESTCUT], push=5.0, ceil='4a443c',
       sides={'E': ('8fb8d6', ''), 'W': ('b0aca2', '')}, bars='b8bcba', extra=corner)
 
 house('55769', 'Casa azul', [3.0], '3a8ee0', ('x', '7c7a76', .8, .8),
@@ -807,8 +825,11 @@ def brick(h):
         f.box(M('26282a'), i*W/4, i*W/4+.07, 0, h.height-.3, -.26, -.18, h.mid, True)
     f.box(M('26282a'), .55, W-.55, .85, .91, -.26, -.18, h.mid, True)
     tiles(f, -.15, W+.15, 1.0, h.height-.3, 'b06a4a', .35)
-    # Blue wall with white pierced blocks east of the carport.
-    run('b', [f.at(W+.2, 0, -1.5)[:2], f.at(W+9, 0, -1.5)[:2]], 1.9, '78b4e4', IRON)
+    # Blue wall with white pierced blocks east of the carport, split by a bar gate.
+    at = lambda u: f.at(W+u, 0, -1.5)[:2]
+    run('b', [at(.2), at(7.2)], 1.9, '78b4e4', IRON)
+    run('g', [at(7.2), at(11.7)], 1.9, '78b4e4', 'b4b8b6')
+    run('b', [at(11.7), at(17.7)], 1.9, '78b4e4', IRON)
 
 
 house('07502', 'Casa con cochera de ladrillo', [3.0], 'b98a6a', ('g', Z('a8603f', 'teja'), .9, .4),
@@ -924,7 +945,7 @@ def modern(h):
     f.box(C('5e4a40'), -.1, W+.1, y1-.1, y1+.45, -1, 1.4, h.core, True)
     f.box(C('d4d4d0'), -.1, W+.1, y1+.45, y1+1.7, 1.1, 1.4, h.core, True)
     for u in (-.1, W-.2):
-        f.box(C('d4d4d0'), u, u+.3, y1+.45, y1+1.7, -6, 1.1, h.core, True)
+        f.box(C('d4d4d0'), u, u+.3, y1, y1+1.7, -6, 1.1, h.core, True)
     for i in range(5):
         f.box(C('f4f0e0'), 1.5+i*2, 1.7+i*2, y1-.13, y1-.1, .8, 1.0, h.near)
     sign(f, 8.0, 10.0, 2.7, 3.4, '2c2e32', m)
@@ -948,7 +969,7 @@ def raised(h):
         u, y = .15+(i*.83) % 6.1, -1.0+(i*.37) % 1.6
         if not 2.2 < u < 3.9:
             o.quad(C('9c908a' if i % 2 else 'c4bab2'), u, u+.35, y, y+.2, .03, h.near)
-    p0, p1 = 7.6, 3.8
+    p0, p1 = 6.6, 3.8
     y0 = scene.walk_y(*f.at(p0, 0, .6)[:2])
     ramp(h.mid, C('a8a49c'), f.at(p0, 0, .6)[:2], f.at(p1, 0, .6)[:2], 1.2, y0, f.floor+h.lift, h.floor+h.base)
     f.box(C('a8a49c'), 2.6, p1, -1, h.lift, 0, 1.2, h.mid)
@@ -962,13 +983,14 @@ def raised(h):
     f.box(M('8a8480'), 6.7, W-.1, -.9, 2.2, -.15, -.1, h.mid, True)
     for i in range(4):
         for j in range(3):
-            u, y = 6.85+i*.62, .3+j*.62
+            u, y = 6.9+i*.6, .25+j*.62
             f.quad(M('b8b4ac'), u, u+.4, y, y+.4, -.09, h.near)
+            f.quad(M('8a8480'), u+.1, u+.3, y+.1, y+.3, -.08, h.near)
     f.box(C('d8d8d2'), W-.15, W+.15, -.9, 2.4, -.25, .05, h.mid, True)
 
 
 house('07510', 'Casa con portal elevado', [3.0], 'c8c8c4', ('g', '9a9c9c', .9, .8),
-      'w .8 2.0 .8 1.6; k 3.2 1.2 0 2.4; w 4.9 3.8 .8 1.6', inset=3.0, lift=1.2, bars='2a2c2e', glass='262c2e',
+      'w .8 2.0 .8 1.6; k 3.2 1.2 0 2.4; w 4.9 3.8 .8 1.6', inset=3.0, lift=1.2, low=6.6, bars='2a2c2e', glass='262c2e',
       back='9a9a96', ceil='6a6a66', frame='3a3c3e',
       cols=([.03, .3, .7, .97], 'd4d4d0', .3), plinth='8e948c', gable='c0c0bc', extra=raised)
 

@@ -563,6 +563,30 @@ rooftop equipment. Give an elevated road its full mapped length, and
 check that its ends meet the ground. See the
 [Calle 50 example](../../../models/skyline/cincuentaoeste.md).
 
+### Hillside streets beside the Metro
+
+The 30 m surface model flattens the cut slopes of San Miguelito. Settle the
+levels before anyone builds: fit the rail height at the station, then the
+rise of each terrace, and keep both in one shared plan so that the station,
+the street and the houses agree. At Paraíso a rail 3 m too low and a terrace
+2 m too low hid a church behind the viaduct. Let an edited terrace fade out
+over 30 m or more, start its descent early where it passes under a deck, and
+limit the floor test's extra headroom to the terrace, or a footbridge counts
+as a step in the road. [The hillside kit](../../../scripts/miguelito_kit.py)
+holds terraces, stairs, drains, zinc roofs and grilles, and
+[the plan script](../../../scripts/miguelito_plan.py) cuts a stretch out of a
+long avenue.
+
+* Measure the along-track error of each drive against a footbridge or a
+  junction. Whole sequences here sat 10 to 25 m ahead of their true point.
+* Check every trunk and pole against the roofs, porches and gates of the
+  neighbouring scene. Most corrections moved a tree that hid a front.
+* Mapped stair lines are schematic. Fit the flights to the photo and leave
+  2 m of open sidewalk between a stair foot and the bus shelter.
+* Widen a narrowed carriageway back to the base road over its last 10 m.
+
+See the [Paraíso example](../../../models/skyline/smparaisovia.md).
+
 ### Matching Blender cameras
 
 For native models in C1, use the three IDs `C1-<scene>`, `street-centro-<scene>` and `street-centro-<scene>-detail`. For a different street prefix, put the overview and the first street camera in the native entry’s `inspection` array. Use the same street ID with `-detail` for the close view. Confirm that `sceneViews()` in [the view index](../../../scripts/street_views.mjs) includes the scene. Check all three on the contributor map and in the Godot export. A successful mesh check alone does not confirm camera inclusion.

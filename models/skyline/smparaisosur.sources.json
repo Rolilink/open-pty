@@ -91,10 +91,10 @@
   "attribution": "© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
   "shareAlike": "Attribute produced works. Supply public derivative databases under ODbL 1.0 with source or qualifying changes (§§4.3, 4.4, 4.6).",
   "verified": true,
-  "title": "OpenStreetMap way 1383387847 · Three-storey block with red fascia",
+  "title": "OpenStreetMap way 1383387847 · Three-storey block with red fascia on a plinth",
   "date": "2025-05-04",
   "url": "https://www.openstreetmap.org/way/1383387847/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 3. Observed: northeast front in 340462202385824, 253269221214442; northwest front in 468381799186138. Left plain or unseen: southeast and southwest walls. Estimates: top of fascia 10.7 m ±1, fascia depth 1.7 m ±0.4, gallery depth 1.7 m ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 3. Observed: northeast front in 340462202385824, 253269221214442; northwest front in 468381799186138. Left plain or unseen: southeast and southwest walls. Estimates: closed plinth 3.0 m ±1, top of fascia 13.7 m ±1.2 above ground, fascia depth 1.7 m ±0.4, northeast gallery depth 1.7 m ±0.5; flush northwest wall with small windows."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -106,7 +106,7 @@
   "title": "OpenStreetMap way 1426683807 · Patchwork house under sheet roof",
   "date": "2025-09-02",
   "url": "https://www.openstreetmap.org/way/1426683807/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: north and east sides in 296857793483354, 1373300113358345. Left plain or unseen: south and west walls. Estimates: eave 2.7 m ±0.5, roof rise 1.1 m ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: north and east sides in 296857793483354, 1373300113358345. Left plain or unseen: south and west walls. Estimates: eave 2.75 m ±0.5, one sheet roof over both wings rising 1.4 m ±0.6."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -142,7 +142,7 @@
   "title": "OpenStreetMap way 1426558465 · Grey workshop with red trim",
   "date": "2025-09-02",
   "url": "https://www.openstreetmap.org/way/1426558465/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: north front in 418221094429930, 1125358518730931. Left plain or unseen: east, south and west walls. Estimates: wall 3.6 m ±0.5, raised gable eave 4.1 m ±0.6."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: north front in 418221094429930, 1125358518730931. Left plain or unseen: east, south and west walls. Estimates: shutter bay 3.6 m ±0.5, grey wall 3.9 m ±0.5 over 60% of the front and 1.5 m ±0.7 ahead of the shutter, raised gable eave 4.2 m ±0.6."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -178,7 +178,7 @@
   "title": "OpenStreetMap way 387179933 · Hardware store at Paraíso",
   "date": "2025-09-02",
   "url": "https://www.openstreetmap.org/way/387179933/history/3",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 3. Observed: north front in 1602646567167358, 462245443005343; east side in 953354576800857; west side in 1125358518730931. Left plain or unseen: south walls; the west side stays plain grey. Estimates: parapet 9.2 m ±1, arcade depth 3.0 m ±0.8, rooftop storey eave 10.4 m ±1.2."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 3. Observed: north front in 1602646567167358, 462245443005343; east side in 953354576800857; west side in 1125358518730931. Left plain or unseen: south walls; the west side stays plain grey. Estimates: parapet 9.2 m ±1, arcade depth 3.0 m ±0.8, rooftop storey eave 10.4 m ±1.2, set 3 m ±1.5 behind the front."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -375,7 +375,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 468381799186138 by kaart_1, CC BY-SA 4.0",
-  "observations": "Gabled roofs of the church, the blue house with its red canopy and the northwest face of w1383387847.",
+  "observations": "Gabled roofs of the church, the blue house with its red canopy and the flush northwest wall with small windows and the raised floor of w1383387847.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -427,7 +427,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 340462202385824 by kaart_1, CC BY-SA 4.0",
-  "observations": "Red fascia, blue gallery bands and white columns of w1383387847.",
+  "observations": "Red fascia, blue gallery bands, white columns and raised floor of w1383387847.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -531,7 +531,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 418221094429930 by kaart_1, CC BY-SA 4.0",
-  "observations": "Raised yellow house with salmon side and white grilles, and the grey workshop with red shutter.",
+  "observations": "Raised yellow house with salmon side and white grilles, and the grey workshop whose wall stands ahead of its narrower red shutter.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -609,7 +609,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1602646567167358 by kaart_1, CC BY-SA 4.0",
-  "observations": "Hardware store front: ochre arcade, balcony, blank sign panels and rooftop storey.",
+  "observations": "Hardware store front: ochre arcade, balcony, blank sign panels and the rooftop storey close behind the parapet.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",

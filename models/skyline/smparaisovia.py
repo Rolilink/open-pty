@@ -10,13 +10,15 @@ Observed (Mapillary January 2024, Wikimedia Commons 168342829): three lanes each
 dashed lines, edge lines and arrows; grass median turning into a raised earth median with
 a steel guardrail east of x 2500; yellow kerbs under the station, at the stops and along the
 north side; grass verge and sidewalk west of the station; bare soil under the station; grass
-bank, densely overgrown east of x 2225, below a concrete retaining wall with parapet along Calle Progreso; concrete slab paving
+bank, densely overgrown between x 2225 and 2245 and low with scattered bushes further east,
+below a concrete retaining wall with parapet along Calle Progreso; concrete slab paving
 on Calle Progreso; concrete aprons at the fire station and the hardware shop; a steel
 footbridge with a sheet roof passing under the viaduct, blue-roofed switchback stairs and
 two long shelters with concrete backs.
 Estimated: the shared kerb offsets of plan['section'] (eastbound centre 1.8 m north of its
-mapped line), the terrace rise (4.4 m at most), every width, height and spacing, the deck
-height (about 6.4 m clear, so the roof passes just under the viaduct), pier spacing about 32 m, positions of trees, poles, arrows and drains, and the two shelters
+mapped line), the terrace rise (5.6 m at most) and its approach embankment west of the clip, every width,
+height and spacing, the deck clearance (5.7 m), pier spacing about 32 m, positions of trees,
+poles, arrows and drains, the shortened lower flight of the north stair and the two shelters
 moved clear of the kerb and the stairs. No lettering, brand or vehicle is reproduced.
 """
 from bisect import bisect_right
@@ -48,11 +50,11 @@ class Axis:
         t = [atan2(d[1], d[0]) for _, _, d, _ in f.segments]
         self.turns = [t[0], *[(a+b)/2 for a, b in zip(t, t[1:])], t[-1]]
         self.pts, self.marks = [s[0] for s in f.segments]+[f.segments[-1][1]], [*f.starts, f.length]
-        self.length = f.length
+        self.length, self.lead = f.length, 0
 
     def at(self, s, v=0):
         i = min(len(self.marks)-2, max(0, bisect_right(self.marks, s)-1))
-        t = min(1, max(0, (s-self.marks[i])/(self.marks[i+1]-self.marks[i])))
+        t = min(1, max(-self.lead/(self.marks[1]), (s-self.marks[i])/(self.marks[i+1]-self.marks[i])))
         p, q = self.pts[i:i+2]
         g = self.turns[i]*(1-t)+self.turns[i+1]*t
         a = cos(g), sin(g)
@@ -63,6 +65,10 @@ class Axis:
 
     def sv(self, x, z):
         s = self.line.project(Point(x, z))
+        if self.lead and s <= 0:
+            (p, q) = self.pts[:2]
+            d = axis(p, q)
+            s = max(-self.lead, min(0, (x-p[0])*d[0]+(z-p[1])*d[1]))
         p, a = self.at(s)
         return s, (z-p[1])*a[0]-(x-p[0])*a[1]
 
@@ -188,17 +194,20 @@ land = floor.difference(road_all)
 # Terrace edge ---------------------------------------------------------------
 edge_line, T = scene.terraces[0]
 E = Axis(edge_line.simplify(.2))
-WV = -.8          # retaining wall, just below the terrace edge
-WALL0, WALL1 = 5, 116
+E.lead = 12
+WV = -.5          # retaining wall, just below the terrace edge
+WEST = clip.bounds[0]
+WALL0, WALL1 = -8, 130
+CLIPW = box(WEST, -9000, 9000, -5000)
 
 
 def rise(s):
-    return interp(T['profile'], s)
+    return interp(T['profile'], s)*max(0, 1+min(0, s)/T.get('lead', 1))
 
 
 def share(s):
     """Part of the rise taken by the grass bank. The rest is wall."""
-    return interp([(0, 1), (8, .3), (20, .32), (28, .6), (75, .62), (95, .55), (116, 1)], s)
+    return interp([(-10, .3), (16, .32), (26, .5), (118, .5), (130, 1)], s)
 
 
 def _foot(s):
@@ -207,7 +216,7 @@ def _foot(s):
     return full+(-4.0-full)*smooth((s-78)/16)   # under the station it keeps to the shared profile
 
 
-FOOTS = [(s, _foot(s)) for s in E.stops(0, E.length, 4)]
+FOOTS = [(-10, _foot(0))]+[(s, _foot(s)) for s in E.stops(0, E.length, 4)]
 foot = lambda s: interp(FOOTS, s)
 
 
@@ -220,20 +229,20 @@ def bank_h(s, t):
 def bank_y(x, z):
     s, v = E.sv(x, z)
     f0 = foot(s)
-    if s <= 0 or s >= E.length or v <= f0:
+    if s >= E.length or v <= f0:
         return scene.walk_y(x, z)
     return scene.terrain(x, z)+WALK+bank_h(s, (v-f0)/(WV-f0))
 
 
 def upper_y(x, z):
     s, v = E.sv(x, z)
-    if 0 < s < E.length and WV-1 < v < 1:
+    if s < E.length and WV-1 < v < 1:
         return scene.terrain(x, z)+WALK+rise(s)
     return scene.walk_y(x, z)
 
 
-below = E.cut(foot, WV, 0, E.length, 3)
-above = E.cut(WV, 1.2, 0, E.length, 3)
+below = E.cut(foot, WV, WALL0, E.length, 3).intersection(CLIPW)
+above = E.cut(WV, 1.2, WALL0, E.length, 3).intersection(CLIPW)
 below_p = below.buffer(.01)
 scene.banks = None      # the bank is meshed on its own below
 prepare(below_p)
@@ -241,6 +250,12 @@ prepare(below_p)
 
 def ground_y(x, z):
     return bank_y(x, z) if below_p.contains(Point(x, z)) else upper_y(x, z)
+
+
+def on_west(v):
+    """Station along the terrace edge where offset v crosses the west clip edge."""
+    p, q = E.p(0, v), E.p(-1, v)
+    return -(WEST-p[0])/(q[0]-p[0])
 
 
 # Floor zones ----------------------------------------------------------------
@@ -351,17 +366,23 @@ for s0, s1, col, kind in ((S0, MED, G('72883f', 'grass'), 'grass'), (MED, S1, G(
 
 # Bank and shoulder of the terrace, meshed along the edge
 talud = scene.part('Muro', 'Mid Talud de Calle Progreso')
-bst = E.stops(0, E.length, 3)
+bst = [WALL0, *E.stops(-2, E.length, 3)]
 rows = (0, .2, .35, .55, .8, 1)
 grid = []
 for s in bst:
     f0 = foot(s)
-    grid.append([(*E.p(s, f0+(WV-f0)*k), scene.terrain(*E.p(s, f0+(WV-f0)*k))+WALK+bank_h(s, k)) for k in rows])
+    row = []
+    for k in rows:
+        v = f0+(WV-f0)*k
+        u = on_west(v) if s == WALL0 else s
+        p = E.p(u, v)
+        row.append((*p, scene.terrain(*p)+WALK+bank_h(u, k)))
+    grid.append(row)
 for i, (g0, g1) in enumerate(zip(grid, grid[1:])):
     for j in range(len(rows)-1):
-        col = G('7d8443', 'grass') if j < 1 or bst[i] < 22 else G('66773a', 'grass') if bst[i] < 95 else DRY
-        if j == 1 and 22 <= bst[i] < 95:
-            col = G('7a6a4c', 'soil')
+        col = G('7d8443', 'grass') if j < 1 or bst[i] < 22 else G('6f7c40', 'grass') if bst[i] < 100 else DRY
+        if j >= 1 and 40 <= bst[i] < 100 and (i*7+j*3) % 9 < 2:
+            col = G('857a58', 'soil')
         talud.face(col, g0[j], g1[j], g1[j+1], g0[j+1], uv=[(bst[i], j*2), (bst[i+1], j*2), (bst[i+1], j*2+2), (bst[i], j*2+2)])
 layers['grass'].append(below)
 left = merge(*polygons(left.difference(below)))
@@ -390,7 +411,7 @@ ST0, ST1 = 168, 286
 lay('grass', A.cut(eS, plus(eS, 1.4), S0, ST0), LAWN)
 lay('walk', A.cut(plus(eS, 1.4), plus(eS, 3.3), S0, ST0+4), WALKWAY)
 lay('walk', A.cut(eS, plus(eS, 2.6), ST1-6, S1), WALKWAY)
-lay('walk', A.cut(eS, 14.5, 462, 494), WALKWAY)                            # plaza at the south stop and stair
+lay('walk', A.cut(eS, 14.5, 460, 494), WALKWAY)                            # plaza at the south stop and stair
 lay('walk', A.cut(-31, wN, 466, 500), WALKWAY)                             # plaza at the north stop and stair
 for ref in ('w1230951874', 'w1265319427', 'w1426506714', 'w835116161', 'w835116176'):
     lay('walk', LineString(scene.plan['roads'][ref][0]['points']).buffer(1.1, 2, cap_style='flat'), WALKWAY)
@@ -413,30 +434,69 @@ lay('dry', A.cut(eS, 16, ST0, ST0+18), DRY)
 lay('dry', A.cut(eS, 13, 290, 462), G('8b8658', 'grass'))                  # worn ground under the viaduct
 lay('soil', A.cut(plus(wN, -7), wN, 272, 318), G('7c7058', 'soil'))
 lay('grass', left, G('6a833c', 'grass'))
-scene.riser(bordes, G('857f73'), clip.exterior.difference(solid), lambda x, z: scene.terrain(x, z)-.2, lambda x, z: scene.road_y(x, z)-.01, 5)
+high_edge = clip.exterior.intersection(E.cut(-12, 45, WALL0, E.length, 6))
+scene.riser(bordes, G('857f73'), clip.exterior.difference(solid).difference(high_edge), lambda x, z: scene.terrain(x, z)-.2, lambda x, z: scene.road_y(x, z)-.01, 5)
+scene.riser(bordes, G('857f73'), high_edge.difference(solid), lambda x, z: scene.terrain(x, z)-.2, lambda x, z: ground_y(x, z)-.16, 2.5)
 
 # Retaining wall -------------------------------------------------------------
 muro = scene.part('Muro', 'Muro de contención de Calle Progreso')
 muro_n = scene.part('Muro', 'Near Juntas del muro')
-stops = E.stops(WALL0, WALL1, 3)
+# Approach embankment west of the clip: a 9.5 m deck along Calle Progreso.
+ap0, ap1 = tuple(scene.line('w179845093').coords[0]), tuple(scene.line('w179845093').coords[1])
+ad = axis(ap0, ap1)
+AW = 4.75
+on_road = lambda x, v: shift(ap0, ad, (x-ap0[0]+v*ad[1])/ad[0], v)
+# ease the deck sideways near the clip so its north wall continues the main wall
+ease = E.sv(*on_road(WEST, -AW+.15))[1]-WV
+at_x = lambda x, v: on_road(x, v-ease*smooth((x-2174)/(WEST-2174)))
+stops = [on_west(WV), *E.stops(0, WALL1, 3)]
+wpt = E.p
 for a, b in zip(stops, stops[1:]):
     def col(s):
         k = smooth((1-share(s))/.25)
-        top = scene.terrain(*E.p(s, WV))+WALK+rise(s)+1.0*k
-        return top, scene.terrain(*E.p(s, WV))-.3
+        g0 = scene.terrain(*wpt(s, WV))
+        return g0+WALK+rise(s)+1.0*k, g0-.3
     (ta, la), (tb, lb) = col(a), col(b)
-    q = [E.p(a, WV-.15), E.p(b, WV-.15), E.p(b, WV+.15), E.p(a, WV+.15)]
+    q = [wpt(a, WV-.15), wpt(b, WV-.15), wpt(b, WV+.15), wpt(a, WV+.15)]
     lo = [(*q[0], la), (*q[1], lb), (*q[2], lb), (*q[3], la)]
     hi = [(*q[0], ta), (*q[1], tb), (*q[2], tb), (*q[3], ta)]
     muro.face(C('c4c0b6'), *hi)
     for i in range(4):
         muro.face(C('9a978e' if i else '8f8c83'), lo[i-1], lo[i], hi[i], hi[i-1])
     # paler parapet band and a darker damp foot
-    for h0, h1, c in ((-1.0, 0, 'c2bfb6'), (-1.3, -1.0, '77746c'), (-2.3, -2.2, '7f7c74')):
-        p, r = E.p(a, WV-.17), E.p(b, WV-.17)
+    for h0, h1, c in ((-1.0, 0, 'c2bfb6'), (-1.3, -1.0, '77746c'), (-2.3, -2.2, '7f7c74'), (-3.3, -3.2, '7f7c74')):
+        p, r = wpt(a, WV-.17), wpt(b, WV-.17)
         muro_n.face(C(c), (*p, ta+h0), (*r, tb+h0), (*r, tb+h1), (*p, ta+h1))
-    p, d = E.at(a, WV-.17)
+    p, d = wpt(a, WV-.17), E.at(a, WV)[1]
     muro_n.bar(C('8f8c83'), p, d, .08, .04, la, ta-.05)
+
+rampa = scene.part('Muro', 'Terraplén de acceso a Calle Progreso')
+AX = [2174+(WEST-2174)*i/13 for i in range(14)]
+app_lift = lambda x: scene.lift(*at_x(x, 0))
+app_y = lambda x, p: scene.terrain(*p)+ROAD+app_lift(x)
+bands = ((-AW+.3, -3.5, WALK-ROAD, WALKWAY), (-3.5, 0, 0, G('a19c90', 'slab')), (0, 3.5, 0, G('a19c90', 'slab')), (3.5, AW, WALK-ROAD, WALKWAY))
+for x0, x1 in zip(AX, AX[1:]):
+    def P(x, v, h=0):
+        p = at_x(x, v)
+        return (*p, app_y(x, p)+h)
+    def low(x, v):
+        p = at_x(x, v)
+        return (*p, scene.terrain(*p)-.4)
+    for v0, v1, h, col in bands:
+        rampa.face(col, P(x0, v0, h), P(x1, v0, h), P(x1, v1, h), P(x0, v1, h), uv=[(x0-2174, v0), (x1-2174, v0), (x1-2174, v1), (x0-2174, v1)])
+    k = WALK-ROAD
+    rampa.face(KERB, P(x1, -3.5), P(x0, -3.5), P(x0, -3.5, k), P(x1, -3.5, k))
+    rampa.face(KERB, P(x0, 3.5), P(x1, 3.5), P(x1, 3.5, k), P(x0, 3.5, k))
+    rampa.face(C('8f8c83'), low(x1, AW), low(x0, AW), P(x0, AW, k), P(x1, AW, k))       # south side
+    h0, h1 = (k+1.0*smooth(app_lift(x)/1.5) for x in (x0, x1))
+    n0, n1 = -AW, -AW+.3
+    lo = [low(x0, n0), low(x1, n0), low(x1, n1), low(x0, n1)]
+    hi = [P(x0, n0, h0), P(x1, n0, h1), P(x1, n1, h1), P(x0, n1, h0)]
+    rampa.face(C('c4c0b6'), *hi)
+    for i in (1, 3) if x0 > 2174 else (0, 1, 3):
+        rampa.face(C('8f8c83' if i == 1 else '9a978e'), lo[i-1], lo[i], hi[i], hi[i-1])
+    if x0 == 2174:
+        rampa.face(C('8f8c83'), low(x0, AW), low(x0, n1), P(x0, n1), P(x0, AW))
 
 # Raised earth median with a guardrail ------------------------------------------
 guard = scene.part('Aceras', 'Mid Defensa de la isleta')
@@ -551,7 +611,7 @@ bd, BL = axis(bn, bs), dist(bn, bs)
 over = [scene.road_y(*shift(bn, bd, u)) for u in range(int(BL)+1) if road_all.contains(Point(shift(bn, bd, u)))]
 girder = min(c[2] for _, c, _ in rail_at(scene, *bs))-1.6
 roof_h = 2.6
-deck = max(max(over)+5.5+.85, girder-.3-roof_h)      # the roof passes just under the viaduct girders
+deck = min(max(over)+5.7+.85, girder-.3-roof_h)      # about 5.7 m clear, always under the viaduct girders
 under = deck-.85
 print('deck clearance', round(under-max(over), 2), 'roof to girder', round(girder-deck-roof_h, 2))
 B = lambda u, v, h: (*shift(bn, bd, u, v), h)
@@ -673,7 +733,10 @@ def stair(ref, pts, roof):
 
 
 stair('w1260670682', [tuple(p) for p in stairs_s.coords], BLUE)
-stair('w382316922', [tuple(p) for p in reversed(stairs_n.coords)], G('7d8a94', 'zinc'))
+north = [tuple(p) for p in reversed(stairs_n.coords)]
+mapped_foot = north[3]
+north[3] = shift(north[2], axis(north[2], north[3]), 8.2)      # compact switchback, as photographed
+stair('w382316922', north, BLUE)
 for u in range(0, int(BL)+1, 2):
     clear.add(*shift(bn, bd, u), 1.5)
 
@@ -710,8 +773,8 @@ def shelter(ref, s, v, facing, L=7.0, roofc=G('7f8a90', 'zinc')):
     return p
 
 
-sh_s = shelter('n5865968357', 470.5, tM(470.5)+2.9, -1, 7.5)
-sh_n = shelter('n5865968356', 493, wN(493)-4.6, 1, 6.0, G('5d6468', 'zinc'))
+sh_s = shelter('n5865968357', 467.5, tM(467.5)+2.9, -1, 7.5)
+sh_n = shelter('n5865968356', 482.8, -24.6, 1, 6.4, G('5d6468', 'zinc'))
 print('shelters', sh_s, sh_n, 'moved', dist(sh_s, scene.spot('n5865968357')), dist(sh_n, scene.spot('n5865968356')))
 
 # Poles and wires ----------------------------------------------------------------
@@ -775,7 +838,7 @@ def line_of_poles(xs, v, h=11):
 
 tn = line_of_poles((2204, 2236, 2262), plus(wN, -3.4))
 line_of_poles((2312, 2340), plus(wN, -3.0))
-line_of_poles((2448, 2480, 2512, 2544, 2572, 2608), plus(wN, -3.6))
+line_of_poles((2448, 2480, 2512, 2540, 2566), plus(wN, -3.6))      # ends short of the footbridge
 line_of_poles((2412, 2446, 2480, 2504, 2543), 10.6)
 # pole transformer seen by the clinic
 if len(tn) > 1:
@@ -788,16 +851,20 @@ copas = scene.part('Arbolado', 'Near Copas de árboles')
 troncos = scene.part('Arbolado', 'Árboles')
 troncos_m = scene.part('Arbolado', 'Mid Árboles menores')
 matas = scene.part('Arbolado', 'Near Arbustos y plantas')
-count = 0
+count, planted = 0, []
 
 
-def tree(x, v, h=9, r=4, kind='broad'):
+# keep the fronts of two houses open
+fronts = merge(A.cut(-40, -17, 304, 320), A.cut(3, 40, 316, 336))
+
+
+def tree(x, v, h=9, r=4, kind='broad', s=None):
     global count
     p = None
     for ds in (0, 3, -3, 6, -6, 9, -9):
         for dv in (0, -1.5, 1.5, -3):
-            q = A.p(X(x)+ds, v+dv)
-            if inner.contains(Point(q)) and not keepout.contains(Point(q)) and not yards.hits(*q, .3) \
+            q = A.p((s or X(x))+ds, v+dv)
+            if inner.contains(Point(q)) and not keepout.contains(Point(q)) and not fronts.contains(Point(q)) and not yards.hits(*q, .3) \
                     and clear.take(*q, r*.5 if kind != 'palm' else 1.0):
                 p = q
                 break
@@ -808,6 +875,7 @@ def tree(x, v, h=9, r=4, kind='broad'):
         return
     y = ground_y(*p)-.1
     count += 1
+    planted.append(p)
     h = min(h, ceiling-y-(1.5 if kind == 'palm' else .5))
     core = troncos if kind == 'broad' and h >= 10 else troncos_m
     if kind == 'broad':
@@ -820,22 +888,19 @@ def tree(x, v, h=9, r=4, kind='broad'):
         flora.round_tree(scene, copas, core, *p, y, h, r, False)
 
 
+# dense trees just east of the north stair tower
+for x, v, h, r in ((2392, -24.5, 12, 5.5), (2402, -25.5, 12, 5.5)):
+    tree(x, v, h, r, s=X(x)+v*.41)
 # north side
-for x, v, h, r, k in ((2400, -26, 13, 6, 'broad'), (2410, -24.5, 12, 5.5, 'broad'), (2421, -26, 13, 6, 'broad'),
-                      (2431, -25, 11, 5, 'broad'), (2453, -25.5, 12, 5.5, 'broad'), (2463, -24.5, 11, 5, 'broad'),
+for x, v, h, r, k in ((2403, -26, 13, 6, 'broad'), (2410, -24.5, 12, 5.5, 'broad'),
+                      (2436, -25, 11, 5, 'broad'), (2453, -25.5, 12, 5.5, 'broad'), (2463, -24.5, 11, 5, 'broad'),
                       (2477, -26, 11, 5, 'broad'), (2447, -22.5, 7, 2.4, 'palm'), (2470, -22.3, 7.5, 2.4, 'palm'),
-                      (2488, -27.5, 8, 2.4, 'palm'), (2540, -27.5, 10, 4, 'broad'), (2567, -26, 8, 3.4, 'feather'),
+                      (2488, -27.5, 8, 2.4, 'palm'), (2540, -27.5, 10, 4, 'broad'), (2564, -26, 8, 3.4, 'feather'),
                       # south side
-                      (2412, 22, 9, 4.5, 'feather'), (2438, 23, 11, 5, 'broad'), (2448, 16, 9, 4, 'broad'),
+                      (2412, 22, 9, 4.5, 'feather'), (2443, 23, 11, 5, 'broad'), (2452, 16, 9, 4, 'broad'),
                       (2494, 15.5, 8, 3.5, 'broad'), (2556, 12.5, 8, 2.4, 'palm'), (2560, 22, 11, 4.5, 'broad'),
                       (2588, 17, 8, 3, 'broad'), (2402, 25, 8, 3.5, 'feather')):
     tree(x, v, h, r, k)
-# on the bank
-for s, h in ((40, 5.5), (50, 6.5)):
-    p = E.p(s, WV-2.2)
-    if clear.take(*p, 1.2):
-        flora.round_tree(scene, copas, troncos_m, *p, bank_y(*p)-.2, min(h, ceiling-bank_y(*p)-.5), 2.6, False)
-        count += 1
 print('trees', count)
 
 
@@ -844,10 +909,10 @@ def bush(p, size, part=matas):
         flora.shrub(scene, part, *p, ground_y(*p)-.1, size)
 
 
-# Continuous overgrowth on the steep part of the bank
+# Continuous overgrowth on the steep part of the bank, low from x 2245 east
 manto = scene.part('Arbolado', 'Mid Manto vegetal del talud')
-veg = lambda s: interp([(17, 0), (24, 1.8), (32, 2.6), (42, 2.2), (52, 2.6), (62, 1.7), (72, 2.0), (84, 1.1), (94, 0)], s)
-vs = E.stops(17, 94, 1.5)
+veg = lambda s: interp([(17, 0), (23, 1.8), (30, 2.5), (36, 2.2), (42, .5), (46, 0)], s)
+vs = E.stops(17, 46, 1.5)
 prof = ((.2, -.4), (.24, .45), (.38, .9), (.6, 1.0), (.85, .85), (1.0, .6), (1.0, -.4))
 
 
@@ -867,7 +932,7 @@ for i, (g0, g1) in enumerate(zip(shell, shell[1:])):
         col = ('Foliage', flora.BUSHY[(0, 0, 1, 1, 1, 0)[j]], 'leaf')
         manto.face(col, g0[j], g1[j], g1[j+1], g0[j+1], uv=[(i*3, j*3), (i*3+3, j*3), (i*3+3, j*3+3), (i*3, j*3+3)])
     H = veg(vs[i])
-    if H > .5:
+    if H > .8:
         lobes = []
         for k in ((.3, .62) if i % 2 else (.42, .8)):
             x, z, y = on_bank(vs[i]+rng.uniform(-.5, .5), k+rng.uniform(-.05, .05))
@@ -876,15 +941,33 @@ for i, (g0, g1) in enumerate(zip(shell, shell[1:])):
             flora.lobe(manto, ('Foliage', flora.BUSHY[rng.randrange(2)], 'leaf'), rng, c, r*.9, H*.42, H*.6, 6, scale=1.7)
             lobes.append((c, r, H*.48))
         flora.crown(matas, rng, lobes, flora.BUSHY, 22, 1.1, .25, .6, .8)
-for s in range(8, 108, 3):
-    if veg(s) < 1.2 and rng.random() < .7:
-        f0 = foot(s)
-        p = E.p(s+rng.uniform(-1, 1), f0+(WV-f0)*rng.uniform(.5, .85))
-        flora.shrub(scene, matas, *p, bank_y(*p)-.15, rng.uniform(.9, 1.6))
-for x, v, k in ((2414, 9, 2.6), (2417, 11, 2.2), (2410, 12, 1.8), (2421, 14, 1.6), (2558, 12, 1.8), (2563, 11, 1.5),
+
+
+def low_growth(s, k, r):
+    """Spreading patch of growth, kept under 0.6 m."""
+    x, z, y = on_bank(s, k)
+    c = (x, z, y+.12)
+    flora.lobe(matas, ('Foliage', flora.BUSHY[rng.randrange(2)], 'leaf'), rng, c, r, .3, .7, 6, scale=1.7)
+    for _ in range(9):
+        a, d = rng.uniform(0, 6.28), r*rng.uniform(.2, .9)
+        q = (x+cos(a)*d, z+sin(a)*d)
+        flora.card(matas, ('Foliage', flora.pick(rng, flora.BUSHY, .4), 'leaf'), rng, (*q, bank_y(*q)+.25),
+                   flora.unit((rng.uniform(-.3, .3), rng.uniform(-.6, 0), 1)), .4)
+
+
+s = 43.0
+while s < 100:
+    low_growth(s, rng.uniform(.4, .9), rng.uniform(.8, 1.5))
+    if rng.random() < .5:
+        low_growth(s+1.2, rng.uniform(.75, .95), rng.uniform(.7, 1.2))
+    s += rng.uniform(1.8, 3.6)
+for s in range(2, 20, 4):
+    if rng.random() < .7:
+        low_growth(s+rng.uniform(-1, 1), rng.uniform(.6, .9), rng.uniform(.7, 1.1))
+for x, v, k in ((2414, 9, 2.6), (2417, 11, 2.2), (2410, 12, 1.8), (2419, 14, 1.6), (2558, 12, 1.8), (2563, 11, 1.5),
                 (2436, 15, 1.4), (2470, 15.5, 1.3), (2492, 15, 1.5), (2330, 8, 1.0), (2326, 11, 1.2), (2318, 9, .9)):
     bush(A.p(X(x), v), k)
-for x in range(2396, 2482, 3):
+for x in range(2382, 2482, 3):
     bush(A.p(X(x), -22-rng.uniform(0, 5)), rng.uniform(1, 2))
 for x in range(2405, 2500, 7):
     bush(A.p(X(x), 12+rng.uniform(0, 2.5)), rng.uniform(1, 1.8))
@@ -901,7 +984,7 @@ far_road = coarse(merge(road, median))
 far_walk = coarse(merge(*layers['walk'], *layers['conc']).buffer(1, 2).buffer(-1, 2).difference(far_road))
 far_rest = coarse(clip.difference(far_road).difference(far_walk))
 inset = clip.buffer(-.8, 2)
-far_zone = E.cut(-14, 6, 0, E.length, 6)
+far_zone = E.cut(-14, 6, WALL0, E.length, 6)
 prepare(far_zone)
 far_y = lambda x, z: scene.terrain(x, z)+WALK if far_zone.contains(Point(x, z)) else scene.walk_y(x, z)   # stay under the bank
 scene.underlay([(ASPHALT, far_road.intersection(inset), scene.road_y), (LAWN, far_rest.intersection(inset), far_y),

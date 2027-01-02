@@ -9,14 +9,15 @@ Observed (Mapillary, January 2024): two asphalt lanes with a dashed yellow centr
 white edge lines, a zebra crossing east of Calle Victoriano Lorenzo, a shallow V gutter and a
 narrow concrete sidewalk on the north side, a drain behind that sidewalk west of Calle 2,
 mostly covered by concrete slabs with open gaps between them, a red pipe handrail west of
-Calle Victoriano Lorenzo, lot by lot verges of grass, concrete apron and dirt, flush
+Calle Victoriano Lorenzo and a flush gravel shoulder on its east corner, lot by lot verges of grass, concrete apron and dirt, flush
 forecourts on the south side, concrete utility poles with can transformers, lamps and wires,
 dense shade trees and planting.
 Estimated: carriageway 6.6 m (6.0 m between edge lines) against the generic mapped 10 m.
 The edge lines stand 2.93 camera heights apart and the camera sits about 2.0 m over the road,
 judged from shared road marks in consecutive frames and from vehicles. Sidewalk 1.05 m,
 drain depth, lot limits and positions of poles and trees within about 3 m, all heights and
-species. Houses, fences, walls and gates on the north side belong to the neighbouring scene.
+species. Each end of the carriageway widens to the 10 m of the base map over its last 11 m,
+a transition that the photos do not show. Houses, fences, walls and gates on the north side belong to the neighbouring scene.
 """
 from bisect import bisect
 from collections import defaultdict
@@ -29,7 +30,7 @@ from shapely import LineString, Point, Polygon, prepare, union_all  # noqa: E402
 
 import street_flora as flora  # noqa: E402
 import street_furniture as kit  # noqa: E402
-from miguelito_kit import (PAINT_W, PAINT_Y, HillScene, axis, lines, polygons, prism, rail, wall)  # noqa: E402
+from miguelito_kit import (PAINT_W, PAINT_Y, HillScene, axis, lines, polygons, prism, rail, smooth, wall)  # noqa: E402
 from street_flora import UP, add, heading as aim, limb, lobe, pick, spray, unit  # noqa: E402
 from street_section import merge  # noqa: E402
 
@@ -65,6 +66,22 @@ def band(x0, x1, o0, o1):
     return Polygon([P(x, o0) for x in xs]+[P(x, o1) for x in reversed(xs)])
 
 
+# Each end widens to the 10 m road of the base map.
+WEST, EAST, TAPER, WIDE = 1722.0, 2100.0, 11.0, 5.0
+STATIONS = sorted({*XS, *[WEST+TAPER*i/8 for i in range(9)], *[EAST-TAPER*i/8 for i in range(9)]})
+
+
+def flare(x):
+    return (WIDE-HALF)*smooth(max(WEST+TAPER-x, x-EAST+TAPER)/TAPER)
+
+
+def flared(x0, x1, o0, o1):
+    """Band that follows the widened ends of the carriageway."""
+    xs = [x0, *[a for a in STATIONS if x0 < a < x1], x1]
+    at = lambda x, o: P(x, o+(flare(x) if o > 0 else -flare(x)))  # noqa: E731
+    return Polygon([at(x, o0) for x in xs]+[at(x, o1) for x in reversed(xs)])
+
+
 def north(x0, x1, o0=0, o1=30):
     return band(x0, x1, -o1, -o0)
 
@@ -77,8 +94,7 @@ def clean(shape):
     return union_all([g for g in polygons(shape) if g.area > .004]) if not shape.is_empty else Polygon()
 
 
-road_y, walk_y = scene.road_y, scene.walk_y
-LEVEL = dict(low=road_y, high=walk_y, drain=lambda x, z: road_y(x, z)-.22)
+road_y = scene.road_y
 
 G = lambda c, k: ('Ground', c, k)  # noqa: E731
 KERB = G('8f897c', 'plain')
@@ -95,12 +111,34 @@ SOFT = ('dirt', 'earth', 'gravel', 'shingle')
 # Carriageway ------------------------------------------------------------------
 houses = union_all([g for g in scene.footprints.values() if g.intersects(clip)])
 free = clean(clip.difference(houses.buffer(-.05, join_style='mitre')))
-main = band(1700, 2120, -HALF, HALF)
+main = flared(1700, 2120, -HALF, HALF)
 SIDE = {'w623142781': 5.6, 'w179845115': 7.0, 'w623142750': 7.0}
 sides = {k: scene.line(k).intersection(clip.buffer(25)) for k in SIDE}
 whole = union_all([main, *[sides[k].buffer(w/2, cap_style='flat') for k, w in SIDE.items()]])
 whole = whole.buffer(2.6, quad_segs=6).buffer(-2.6, quad_segs=6).simplify(.02)
 road = clean(whole.intersection(free))
+
+# East corner of Calle Victoriano Lorenzo: a gravel shoulder flush with the asphalt that
+# climbs gently to the houses. The sidewalk starts east of it and rises over EASE metres.
+CORNER, EASE = 1795.5, 3.0
+corner = Polygon([(1782.65, -6128.07), (1779.59, -6145.06), (1777, -6160), (CORNER, -6160), P(CORNER, 0)]).intersection(north(1770, CORNER))
+eased = merge(corner, north(CORNER, CORNER+EASE+.5)).difference(whole.buffer(-.2))
+
+
+def rise(x, z):
+    """Share of the kerb height that the north floor has reached at (x, z)."""
+    if not 1778 < x < CORNER+EASE or z > zc(x):
+        return 1
+    if x < 1782.65-(zc(x)-z)*.18:  # west of the side street
+        return 1
+    return max(smooth((x-CORNER)/EASE), smooth((whole.distance(Point(x, z))-.6)/2.6))
+
+
+def walk_y(x, z):
+    return scene.walk_y(x, z)-RISE*(1-rise(x, z))
+
+
+LEVEL = dict(low=road_y, high=walk_y, drain=lambda x, z: road_y(x, z)-.22)
 
 layers = defaultdict(list)
 rest = free
@@ -137,7 +175,9 @@ claim('road', road, 'low')
 RAMPS = [(1725.5, 1742.5), (1843.6, 1853.4), (2007, 2019.5), (2087.5, 2097.5)]
 V = [(HALF, 0), (HALF+.27, -.06), (GUTTER, RISE)]
 RAMP = [(HALF, 0), (HALF+.27, RISE*.49), (GUTTER, RISE)]
-straight = whole.exterior.intersection(band(1700, 2120, -HALF-.03, -HALF+.03)).intersection(clip.buffer(-.6))
+straight = whole.exterior.intersection(flared(1700, 2120, -HALF-.04, -HALF+.04)).intersection(clip.buffer(-.6))
+straight = straight.difference(north(1782.65, CORNER))
+EASED = [CORNER+EASE*i/4 for i in range(1, 5)]
 gutter_part, kerb_part = part('Drenaje', 'Mid Cuneta'), part('Aceras', 'Mid Bordillos')
 gutters = []
 for run in lines(straight):
@@ -149,15 +189,18 @@ for run in lines(straight):
         flat = any(r0 <= (u+v)/2 <= r1 for r0, r1 in RAMPS)
         prof = RAMP if flat else V
         n = max(1, ceil((v-u)/2.5))
-        xs = sorted({u+(v-u)*i/n for i in range(n+1)} | {x for x in XS if u+.2 < x < v-.2})
-        rows = [[(*P(x, -o), road_y(*P(x, -o))+h) for o, h in prof] for x in xs]
+        xs = sorted({u+(v-u)*i/n for i in range(n+1)} | {x for x in (*STATIONS, *EASED) if u+.2 < x < v-.2})
+        rows = []
+        for x in xs:
+            k = rise(*P(x, -GUTTER-flare(x)))
+            rows.append([(*P(x, -o-flare(x)), road_y(*P(x, -o-flare(x)))+h*k) for o, h in prof])
         for r, s in zip(rows, rows[1:]):
             up(gutter_part, FINISH['court'] if flat else FINISH['gutter'], r[0], s[0], s[1], r[1])
             up(gutter_part if flat else kerb_part, FINISH['court'] if flat else KERB, r[1], s[1], s[2], r[2])
         for r in (rows[0], rows[-1]):
             for m, k in zip(r, r[1:]):
                 kerb_part.face(KERB, (m[0], m[1], r[0][2]-.15), (k[0], k[1], r[0][2]-.15), k, m)
-    gutters.append(north(a, b, HALF-.05, GUTTER))
+    gutters.append(flared(a, b, -GUTTER, -HALF+.05))
 gutter_zone = merge(*gutters)
 claim('gutter', gutter_zone, 'gutter')
 
@@ -166,9 +209,9 @@ open_front = merge(*[north(a, b) for a, b in RAMPS])
 # East of Calle 2 the walk stops at the corner; a narrow earth shoulder runs up that side.
 calle2 = sides['w623142781']
 east2 = Polygon([(1892.09, -6134.45), (1888.1, -6200), (1900, -6200), (1900, -6140.5), (1893, -6140)]).difference(north(1880, 1910, 0, 6.2))
-walk_zone = north(1715, 2105).difference(open_front).difference(east2)
+walk_zone = north(1715, 2105).difference(open_front).difference(east2).difference(corner)
 claim('kerb', whole.buffer(.14, quad_segs=4).intersection(walk_zone).difference(gutter_zone.buffer(.01)))
-claim('walk', merge(whole.buffer(WALK_OUT-HALF, quad_segs=4), north(1715, 2105, 0, WALK_OUT)).intersection(walk_zone))
+claim('walk', merge(whole.buffer(WALK_OUT-HALF, quad_segs=4), flared(1715, 2105, -WALK_OUT, -.01)).intersection(walk_zone))
 claim('earth', east2.intersection(whole.buffer(.9)))
 
 # Drain behind the sidewalk: covered by slabs, open in places ---------------------------
@@ -182,6 +225,9 @@ claim('drain', holes, 'drain')
 channel = claim('cover', merge(*[north(a, b, WALK_OUT, DRAIN_OUT) for a, b in COVERED]))
 
 # North verge, lot by lot from west to east ---------------------------------------
+claim('worn', north(1787.3, 1788.7, 5.3, 6.5))
+weeds = claim('patchy', whole.buffer(.9, quad_segs=4).intersection(corner).intersection(north(1770, 1791)))
+claim('gravel', corner)
 # Narrow paths and tracks that cut across a lot.
 claim('lawn', scene.outline('w1351207537'))
 claim('walk', scene.line('w835116159').buffer(.7, cap_style='flat'))
@@ -201,7 +247,7 @@ NORTH = [
     (1906.6, 1915.5, 'slab'), (1915.5, 1920, 'dry'), (1920, 1925, 'dirt'), (1925, 1931, 'patchy'),
     (1931, 1946.3, 'grass'), (1946.3, 1963.5, 'slab'), (1963.5, 1973.8, 'grass'), (1973.8, 1980, 'worn'),
     (1980, 1984.8, 'lawn'), (1984.8, 1997.3, 'pale'), (1997.3, 1999.3, 'grass'), (1999.3, 2007, 'worn'),
-    (2007, 2020.5, 'court'), (2020.5, 2033, 'grass'), (2033, 2041.6, 'dry'), (2041.6, 2048.4, 'slab'),
+    (2007, 2020.5, 'court'), (2020.5, 2033, 'grass'), (2033, 2043.5, 'dry'), (2043.5, 2048.4, 'slab'),
     (2048.4, 2054, 'grass'), (2054, 2061, 'dirt'), (2061, 2068, 'grass'), (2068, 2070.3, 'shingle'),
     (2070.3, 2075, 'dry'), (2075, 2083, 'grass'), (2083, 2086.3, 'worn'), (2086.3, 2087.5, 'grass'),
     (2087.5, 2097.5, 'court'), (2097.5, 2105, 'grass')]
@@ -215,7 +261,7 @@ for ref in ('n12504962311', 'n12504962312', 'n12504962313'):
 claim('worn', scene.line('w1351614544').buffer(2.6, cap_style='flat'), 'low')
 claim('gravel', south(1949.8, 2009.5, 0, 4.4), 'low')
 claim('grass', south(2020, 2046, 0, 5.4), 'low')
-claim('grass', south(2092, 2105, 0, 7), 'low')
+claim('grass', flared(2092, 2105, .01, 7), 'low')
 claim('patchy', south(1743, 1752, 0, 6.5), 'low')
 claim('patchy', south(1818, 1823, 4.2, 7), 'low')
 SOUTH = [(1715, 1743, 'gravel'), (1743, 1780, 'dirt'), (1780, 1881, 'court'), (1881, 1894, 'patchy'),
@@ -244,7 +290,7 @@ for (key, lv), g in shapes.items():
         target = part('Suelo', 'Mid Tierra y grava')
     else:
         target = part('Suelo', 'Mid Entradas y patios de concreto')
-    scene.sheet(target, FINISH[key], g, LEVEL[lv], along=along)
+    scene.sheet(target, FINISH[key], g, LEVEL[lv], along=along, fine=eased if lv == 'high' else None)
 
 # Kerb faces only where a raised floor meets a lower one: never across a mouth or a clip end.
 scene.riser(kerb_part, KERB, by_level['high'].boundary.intersection(by_level['low'].buffer(.03)),
@@ -325,8 +371,8 @@ mark(band(CROSS-4.2, CROSS-3.8, 0, EDGE))
 # Grates ---------------------------------------------------------------------------------------
 grates = part('Drenaje', 'Near Rejillas')
 for gx, o, l, w, col, bars in ((1987.6, -5.75, 1.9, 1.5, 'a8823a', 6), (1991.8, -5.75, 1.8, 1.5, '7a3f33', 6),
-                               (1737, -5.6, 1.6, .9, '6e4a38', 7), (1727, -5.4, .8, .7, '5a4a40', 4),
-                               (1949.5, -5.5, 2.6, 1.0, '6d6a62', 12), (1787.5, -5.5, .6, .5, '4a4844', 3)):
+                               (1737, -5.6, 1.6, .9, '6e4a38', 7), (1727, -6.6, .8, .7, '5a4a40', 4),
+                               (1949.5, -5.5, 2.6, 1.0, '6d6a62', 12), (1788, -5.9, .6, .5, '4a4844', 3)):
     g = band(gx-l/2, gx+l/2, o-w/2, o+w/2)
     scene.sheet(grates, G('2e2c29', 'grate'), g, walk_y, offset=.02)
     for i in range(bars):
@@ -373,7 +419,7 @@ rails = part('Mobiliario', 'Mid Barandas y defensas')
 RED = ('Metal', '9c4330')
 rail(rails, [P(1744.7, -9.1), P(1743.6, -GUTTER-1.25), P(1774, -GUTTER-1.25)], walk_y, .95, RED, 2.4, (.5, 1.0), .06)
 for a, b, o in ((2021, 2045, 5.2), (2092.5, 2099.3, 6.2)):
-    rail(rails, [P(a, o), P(b, o)], road_y, .7, ('Metal', '8e8f88'), 2.0, (1.0,), .14)
+    rail(rails, [P(a+(b-a)*i/3, o+flare(a+(b-a)*i/3)) for i in range(4)], road_y, .7, ('Metal', '8e8f88'), 2.0, (1.0,), .14)
 for bx in (1790, 1795):
     px, pz = P(bx, 8.5)
     rails.post(('Metal', 'c9a227'), (px, pz), (px, pz), road_y(px, pz)-.3, road_y(px, pz)+.9, .07, .07, 6, foot=False)
@@ -422,7 +468,7 @@ def span(p, q, offs, sag=.7, r=.012, target=cables):
 
 
 SOUTH_POLES = [(1746, 4.8, 0), (1779, 5.0, 0), (1792.5, 4.8, 0), (1836, 5.0, 1), (1884.5, 4.7, 0), (1932, 4.4, 0),
-               (1963, 4.6, 0), (1978.5, 4.6, 0), (2021.5, 4.5, 0), (2067, 4.6, 2), (2096.5, 4.8, 1)]
+               (1963, 4.6, 0), (1978.5, 4.6, 0), (2021.5, 4.5, 0), (2067, 4.6, 2), (2096.5, 6.1, 1)]
 line_s = [p for p in (pole(x, o, 11, c) for x, o, c in SOUTH_POLES) if p]
 for p, q in zip(line_s, line_s[1:]):
     span(p, q, ((-1.0, -.35), (1.0, -.35), (0, -.35)), .5)
@@ -541,7 +587,7 @@ def banana(x, z, y, height=3.6):
 
 # x, offset, height, crown radius, clear height, lean
 SHADE = [(1753, -9.5, 12, 7, 3.2, 1.5), (1762, -10, 13, 8, 3.0, 2.5), (1770, -11, 11, 6, 3.5, 1.0),
-         (1831, -10, 11.5, 6.8, 3.0, 1.8), (1859.5, -10, 12, 7.5, 3.2, 2.0), (1868.5, -11, 10, 5, 3.5, .5),
+         (1831, -10, 11.5, 6.8, 3.0, 1.8), (1859.5, -10, 12, 7.5, 3.2, 2.0), (1863.5, -11, 10, 5, 3.5, .5),
          (1971, -9, 12, 6.5, 3.8, 1.0), (2099, -8.5, 11, 6, 3.5, 1.0)]
 for x, o, h, s, k, ln in SHADE:
     q = spot(x, o, 1.5)
@@ -550,14 +596,14 @@ for x, o, h, s, k, ln in SHADE:
         scene.counts['trees'] += 1
 # Smaller trees: x, offset, height, radius, skirt, tones
 for x, o, h, s, k, tones in ((1723.8, -8.5, 6, 3.2, 2.2, LEAFY), (2032.5, -10.5, 6.5, 3.8, 1.3, GOLD),
-                             (2040.8, -7.6, 4.2, 1.7, 1.0, LEAFY), (2051, -12, 5.5, 2.6, 2.0, MANGO),
+                             (2042.5, -10, 4.2, 1.7, 1.0, LEAFY), (2056, -12, 5.5, 2.6, 2.0, MANGO),
                              (2064.5, -13, 6, 2.8, 2.2, MANGO), (1747.5, 6.8, 4.5, 1.8, 1.8, LEAFY),
                              (1951, 7.5, 9, 4.2, 3.2, MANGO), (1956, 11, 8, 3.8, 3.0, LEAFY)):
     q = spot(x, o, 1.5)
     if q:
         shade_tree(small, *q, floor_y(*q), h, s, k, tones, 160 if s < 3 else 280, 0, max(.12, .03*h))
         scene.counts['trees'] += 1
-for x, o, h in ((1788.5, -14.5, 7.5), (1966.5, -10.5, 6.5)):
+for x, o, h in ((1787.2, -11, 7.5), (1966.5, -10.5, 6.5)):
     q = spot(x, o, 1.0)
     if q:
         flora.palm(scene, leaves, small, *q, floor_y(*q)-.2, h, 15, 2.8)
@@ -575,7 +621,7 @@ for x, o in ((1819.5, -10.5), (1822.5, -11.5)):
 plants = part('Arbolado', 'Near Arbustos y matas')
 for x, o, s in ((1724.5, -10.5, 1.3), (1747, -11.5, 1.0), (1750, -11.5, 1.1), (1757, -11.5, 1.5), (1766, -13, 1.5),
                 (1800.6, -6.6, 1.3), (1803.5, -9, 1.4), (1810, -9, 1.3), (1814, -9.5, 1.5), (1817.5, -9, 1.4),
-                (1829.5, -9, 1.4), (1835, -9.5, 1.5), (1836.5, -12, 1.6), (1856, -10.5, 1.6), (1862.5, -11, 1.5),
+                (1829.5, -9, 1.4), (1835, -9.5, 1.5), (1836.5, -12, 1.6), (1856, -10.5, 1.6), (1861.8, -11.3, 1.4),
                 (1905.8, -6.3, 1.1), (1905.8, -7.8, 1.2), (1941.5, -8.3, 1.3), (1943, -6.3, .9),
                 (1981.5, -10, 1.3), (1983.6, -10.3, 1.2), (1998.2, -7.2, 1.0), (1998.3, -9.5, 1.3),
                 (2001, -11, 1.3), (2005.5, -11, 1.2), (2049.8, -8, 1.4), (2052.5, -9, 1.2), (2063, -11.5, 1.3),
@@ -593,6 +639,7 @@ for a, b, o0, o1, h in ((1798.5, 1804.8, 6.05, 6.6, .6), (1808.6, 1816.5, 6.05, 
 flora.spider_row(scene, plants, [P(2023, 4.2), P(2044, 4.2)], floor_y, 1.3, .4)
 meadow = merge(*[g for (k, _), g in shapes.items() if k in GREEN]).intersection(band(1700, 2120, -12, 8))
 flora.tufts(scene, plants, meadow.buffer(-.2), floor_y, .25, .2)
+flora.tufts(scene, plants, weeds.buffer(-.1), floor_y, 4, .18)
 
 if __name__ == '__main__':
     scene.build('Calle 16 in Monte Oscuro. Two-lane asphalt street with paint, kerbs, open drains and slab bridges, '

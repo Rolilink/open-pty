@@ -25,7 +25,10 @@ async function load(m){
   for(const o of [near,mid]){o.position.set(m.x,m.groundM,m.z);o.updateMatrixWorld(true)}
   return loaded[m.id]={near,mid,probe:surfaces([near]),coarse:surfaces([mid])}
 }
-const rise=p=>Math.max(0,...(p.terraces??[]).flatMap(t=>t.profile.map(q=>q[1])))
+const rise=p=>Math.max(0,...(p.terraces??[]).flatMap(t=>t.profile.map(q=>q[1]+(t.climb?.[2]??0))))
+// Extra headroom for the floor search applies only around an edited terrace,
+// so that a footbridge deck elsewhere is never read as floor.
+const nearTerrace=(p,x,z)=>(p.terraces??[]).some(t=>t.edge.some(([u,v])=>Math.hypot(x-u,z-v)<t.depth+t.back+10))
 
 test('clearing trims a road at the outline and leaves other roads alone',()=>{
   const area=clearing({a:[[[0,0],[10,0],[10,10],[0,10]]]})
@@ -72,14 +75,14 @@ for(const m of sites){
       sample(run,(x,z)=>{
         if(![[3,0],[-3,0],[0,3],[0,-3]].every(([a,b])=>area.cleared(x+a,z+b))){last=null;return}
         count++
-        const g=grade(x,z)
-        const hits=both(probe,x,z).filter(y=>y>g-.2&&y<g+1.2+top)
+        const g=grade(x,z),up=top&&nearTerrace(p,x,z)?top:0
+        const hits=both(probe,x,z).filter(y=>y>g-.2&&y<g+1.2+up)
         if(!hits.length){gaps++;last=null;return}
         const y=Math.max(...hits)
         if(last!==null)assert.ok(Math.abs(y-last)<.45,`${ref} step at ${x},${z}`)
         last=y
         if(both(base,x,z).some(h=>h>y-.01&&h<y+2))clash++
-        if(both(coarse,x,z).some(h=>h>g-.3&&h<g+1.2+top))far++
+        if(both(coarse,x,z).some(h=>h>g-.3&&h<g+1.2+up))far++
       },2)
       assert.ok(gaps<=count*.03,`${ref}: ${gaps} of ${count} samples without floor`)
       assert.ok(clash<=count*.02,`${ref}: base map shows through at ${clash} of ${count} samples`)

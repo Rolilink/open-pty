@@ -10,9 +10,9 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 
 | Feature | Name | Tagged levels | Observed in photos | Unseen or plain | Estimates |
 | --- | --- | --- | --- | --- | --- |
-| w1390207906 | Church on Calle 16 | 2 | S, SW, SE (1339414856758778, 749342200483321, 736845655080798, 1341711979869531): peach church, taller west block with two tall arched windows, stepped parapet with a blue sign over a recessed entrance with ramp and steps, three arched windows and two vents under a tiled canopy, low east forecourt wall | N, W | floor 0.9 m ±0.3, east wing eave 5.4 m ±0.5, west block eave 6.6 m ±0.6, parapet top 8.2 m ±0.6 |
+| w1390207906 | Church on Calle 16 | 2 | S, SW, SE (1339414856758778, 749342200483321, 736845655080798, 1341711979869531): peach church, taller west block with two tall arched windows, stepped parapet with a blue sign and a raised roof showing east of it, recessed entrance reached by one straight railed flight, three arched windows and two vents under a tiled canopy, low east forecourt wall | N, W | floor 0.9 m ±0.3, east wing eave 5.4 m ±0.5, west block eave 6.6 m ±0.6, parapet top 8.2 m ±0.6, raised roof ridge 8.1 m ±0.6, entrance flight 1.6 m ±0.3 wide |
 | w1390207912 | House with balustraded terrace | 1 | S, SW, SE (1339414856758778, 736845655080798): one storey on a raised terrace, four white columns with braces, white balustrade, central stair, low gable roof; the red handrail in front belongs to the street scene | N, E, W | terrace 1.4 m ±0.4, eave 4.4 m ±0.5, ridge 5.6 m ±0.6 |
-| w1349655770 | Corner house with two shops | 1 | S, SE, SW (357448273726965, 359869546850086, 3606049059642297): one storey, grey-blue food counter with barred window, recessed breeze-block porch, black barber shop front with white grille, light blue east wall, sheet roof | N | eave 3.0 m ±0.4, roof rise 0.7 m ±0.3 |
+| w1349655770 | Corner house with two shops | 1 | S, SE, SW, W (357448273726965, 359869546850086, 3606049059642297): one storey, grey-blue food counter with barred window, recessed breeze-block porch, black barber shop front with white grille, open west porch behind a breeze-block parapet, light blue east wall, sheet roof | N | eave 3.0 m ±0.4, roof rise 0.7 m ±0.3, west porch 8 m ±1.5 long and 2.5 m ±0.7 deep, parapet 1 m ±0.2 |
 | w1349655769 | Blue house | 1 | S, SW (359869546850086, 357448273726965): one storey, bright blue walls, white-trimmed barred windows, white door with steps, sheet roof, chain-link fence and gate on a low kerb | N, E | floor 0.5 m ±0.3, eave 3.5 m ±0.4 |
 | w1349655768 | House with porch behind planting | 1 | S, SE (1352833898743025, 359869546850086): one storey, beige walls, porch on columns, low brown gable roof, chain-link fence, yellow wall with a large sign panel at the front | N, E, W | eave 3.2 m ±0.5, sign panel top 4.2 m ±0.5 |
 | w1349655763 | Stone-fronted house | 1 | S, SE (1352833898743025, 383428607720813): one storey, stone-clad front, barred door and windows, grey sheet roof, chain-link fence and gate | N, E, W | eave 3.2 m ±0.5 |
@@ -22,13 +22,13 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 | w1349655766 | Ochre house with octagonal window | 1 | S, SE (729455935996642, 703728274943919): one storey, ochre walls, two barred windows, octagonal porch opening, arched doorway with steps, breeze blocks, low gable roof | N, E, W | floor 0.5 m ±0.2, eave 3.4 m ±0.4 |
 | w1349655767 | White corner house | 1 | S, SW, E (703728274943919, 729455935996642, 738464574917238): one storey, white block walls, two dark louvred windows, exposed rafter ends, open counter bays at the east end, low gable roof, no fence | N, W | eave 3.1 m ±0.4, ridge 4.1 m ±0.5 |
 | w1351207503 | Grey house with long carport | 1 | S, SW (738464574917238, 703728274943919): one storey, long open sheet carport on thin posts, low grey side wall, yellow wall at the back | N, E | eave 2.8 m ±0.4, carport depth 12 m ±4 |
-| w1351207502 | House with brick carport | 1 | S, SE (738464574917238, 736015198488768): one storey, brick piers and gable, clay-tile canopy, black bar gate with solid lower panel, blue wall with white pierced blocks to the east | N, W | eave 3.0 m ±0.4, ridge 3.9 m ±0.5 |
+| w1351207502 | House with brick carport | 1 | S, SE (738464574917238, 736015198488768): one storey, brick piers and gable, clay-tile canopy, black bar gate with solid lower panel, blue wall with white pierced blocks to the east, split by a light bar gate | N, W | eave 3.0 m ±0.4, ridge 3.9 m ±0.5, blue wall and gate 17.5 m ±2 long, gate 4.5 m ±0.5 wide |
 | w1351207505 | Low shop with open roof | 1 | S, SW, SE (736015198488768, 365188026251545): one storey, white walls behind an open sheet roof on thin posts, blank sign under the eave | N, E | eave 2.7 m ±0.4 |
 | w1351207506 | Two-storey house with carport | 2 | S, SW, SE (365188026251545, 736015198488768, 2098850170452195): two storeys, beige front, grey west side, barred upper windows, two condensers, blank banner, gable roof, projecting carport with red-brown bar gate | N, E | eave 6.4 m ±0.5, ridge 7.5 m ±0.6, carport 5 m ±1.5 deep |
 | w1351207507 | Cream house with porch | 1 | S, SW (2098850170452195, 365188026251545): one storey largely hidden by a tree, cream walls, porch on columns, arched doorway at the east end, dark sheet roof | N, E, W | floor 0.5 m ±0.3, eave 3.4 m ±0.5 |
 | w1351207508 | House with arcade | 1 | S, SW (2098850170452195, 391227266825836): one storey on a stone plinth, six terracotta arches with grilles, side stair with handrail, clay-tile roof, hipped roof, lower garage with brown gate and a narrow arched door in the west notch | N, E, W | plinth 1.1 m ±0.3, eave 4.0 m ±0.4 |
 | w1351207509 | Two-storey shop with glazed front | 1 | S, SW, SE (391227266825836, 2098850170452195): two storeys, rolling shutter and dark door, full-width glazing upstairs, striped brown and grey piers, deep slab and tall parapet | N | parapet top 8.9 m ±0.7, upper floor 3.7 m ±0.4 |
-| w1351207510 | House with raised porch | 1 | S, SW, SE (391227266825836, 1046945767001229): one storey on a raised base, grey-white walls, porch on square columns, wide barred windows, ramp with handrail, patterned gate, low gable roof | N, E, W | floor 1.2 m ±0.3, eave 4.2 m ±0.5 |
+| w1351207510 | House with raised porch | 1 | S, SW, SE (391227266825836, 1046945767001229): one storey on a raised base, grey-white walls, porch on square columns, wide barred windows, ramp with handrail, patterned gate at ground level on the east, low gable roof | N, E, W | floor 1.2 m ±0.3, eave 4.2 m ±0.5 |
 | w1351207511 | Window and glass workshop | 1 | S, SW, SE (1046945767001229, 391227266825836): one storey workshop under a taller open gable roof on red posts, white front wall with pierced blocks, gate on the west, blank sign boards | N | canopy eave 4.6 m ±0.5, ridge 5.8 m ±0.5, front wall 1.75 m ±0.3 |
 | w1351207512 | Set-back cream house | 1 | S, SW (365163226447077, 1046945767001229): one storey, cream walls with salmon piers and dado, white-barred windows and door, white bar gate between salmon piers | N, E, W | eave 3.1 m ±0.5, gate 2.1 m ±0.3 |
 | w1351207513 | Pink house with arches | 1 | S, SE, E (365163226447077, 433104982374565): one storey, pink arched front with light grilles, low reddish gable, tall bare block wall on the east, low wall and gate beyond | N, W | eave 3.3 m ±0.4, side wall 5.0 m ±0.6 |
@@ -40,7 +40,7 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 - w1351207509: built with two storeys (parapet about 8.9 m) instead of the one tagged level, because the photos show a glazed upper floor.
 - w1351207506: carport roof and gate project 5 m south of the mapped outline and 2.2 m east, as seen in the photos.
 - w1349655764: gate and half wall set 0.85 m inside the mapped front to stay 6 m from the centre line; a 3.2 m lean-to extends west of the outline.
-- w1390207906: entrance recessed 2 m inside the outline; the stepped parapet rises about 2.8 m above the eave and the ramp runs about 7 m into the forecourt.
+- w1390207906: entrance recessed 2 m inside the outline; the stepped parapet rises about 2.8 m above the eave and a 1.6 m railed flight runs 2.6 m into the forecourt.
 - w1351207513: bare east side wall rises about 1.7 m above the eave.
 - w1351207508: garage roof and gate fill the west notch about 4.4 m forward of the mapped wall.
 - w1351207512: gate and piers stand 5 m in front of the mapped outline.
@@ -53,7 +53,9 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 - w1349655765, w1351207507 and w1349655763 are largely hidden by trees, so their openings are approximate.
 - w1351207503: the grey house seen west of the carport may stand partly outside the narrow mapped outline.
 - The metal shelter and bench in front of w1349655769 look like a bus stop and were not modelled.
-- The blue wall east of w1351207502 fronts an unmapped lot; only its first 9 m are modelled.
+- The blue wall and gate east of w1351207502 front an unmapped lot; the house behind them is not part of this scene.
+- w1390207906: parked cars hide the foot of the entrance flight, so its run and whether it is stepped or sloped are uncertain.
+- w1349655770: the openings at the back of the west porch are in deep shade and are approximate.
 
 ## Photo coverage by side
 

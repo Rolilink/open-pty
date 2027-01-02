@@ -4,27 +4,27 @@
 
 The elevated Paraíso station of Metro Line 2 in San Miguelito, with an arched steel truss canopy over a concourse and service boxes carried on round concrete columns. Two covered footbridges lead to enclosed stairs on either side of Avenida Domingo Díaz.
 
-Street photos from January 2024 show six bays between seven tapered concrete crossbeams, each on a pair of round columns south of the eastbound lanes. The two bays at each end hold closed clad boxes with louvred openings; the two middle bays form an open concourse behind blue glass screens, and escalators climb outward along the boxes to landings at platform level. The deck underside has longitudinal steel ribs. The canopy is a barrel vault on Warren trusses with turquoise skylight strips and a corrugated skirt that hangs low over the concourse and is cut back over the escalators. Both stair enclosures have a sloped clad tube over a recessed wall, a portal with a cantilevered canopy, a raised landing and a tower with recessed openings. All dimensions are estimates. The viewer rail at 38.13 m lies roughly 3 to 5 m lower over the road than the photos suggest, so the concourse floor, the bridges and the stair rise are compressed and the stairs are gentler than built. The south side of the station is only glimpsed in one Commons photo and repeats the north side. The interior, the platform furniture and the back walls of the stair enclosures are unseen.
+Street photos from January 2024 show six bays between seven tapered concrete crossbeams, each on a pair of round columns south of the eastbound lanes. The two bays at each end hold closed clad boxes with louvred openings; the two middle bays form an open concourse behind blue glass screens, and escalators climb outward along the boxes to landings at platform level. The deck underside has longitudinal steel ribs. The canopy is a barrel vault on Warren trusses with long transverse skylight strips on the north half, 2 m skylight patches on the south half, one 4 m longitudinal band near the crown over the two western bays, and a corrugated skirt that hangs low over the concourse and is cut back over the escalators. Both stair enclosures have a sloped clad tube over a recessed wall, a portal with a cantilevered canopy, a raised landing and a tower with recessed openings. All dimensions are estimates. All levels hang from the viewer rail at 41.13 m, about 14.5 m over the road at mid station. The concourse floor lies 5.75 m below the rail, which gives boxes about 7 m deep and leaves at least 6.7 m of headroom over the carriageways. The south entrance meets the sidewalk at 26.38 m, just east of where the Calle Progreso terrace fades out. The south side of the station is only glimpsed in one Commons photo and repeats the north side. The interior, the platform furniture and the back walls of the stair enclosures are unseen.
 
 This is a quick pass. Every height, width and depth not tagged in OpenStreetMap is an estimate read by eye from open photos. Sides that no photo shows stay plain. Vehicles, people, lettering and logos are left out. Report corrections in [#166](https://github.com/Rolilink/open-pty/issues/166).
 
 | Feature | Name | Tagged levels | Observed in photos | Unseen or plain | Estimates |
 | --- | --- | --- | --- | --- | --- |
 | n12259341074 | North entrance | — | 340462202385824, 916763400203341 | — | Threshold at sidewalk level |
-| n12259341099 | South entrance | — | 916763400203341, 1167525491350943 | — | Threshold at sidewalk level |
-| w1266553499 | North covered steps | — | Inside the enclosure, 1167525491350943, 340462202385824 | Interior flights inferred | Rise 6.2 m ±0.5 in three flights |
-| w1266553500 | Footway across the station | — | Inside the north footbridge, 1167525491350943, 1373300113358345 | Interior | Floor at 33.7 m absolute ±0.5 |
-| w1266553503 | Footway on the south footbridge | — | Inside the south footbridge, 253269221214442, 1373300113358345 | Interior | Floor at 33.7 m absolute ±0.5 |
-| w1266553504 | South covered steps | — | Inside the enclosure, 1167525491350943, 253269221214442 | Interior flights inferred | Rise 6.6 m ±0.5 in three flights |
+| n12259341099 | South entrance | — | 916763400203341, 1167525491350943 | — | Threshold at sidewalk level, 26.38 m absolute |
+| w1266553499 | North covered steps | — | Inside the enclosure, 1167525491350943, 340462202385824 | Interior flights inferred | Rise 8.0 m ±0.5 in four flights |
+| w1266553500 | Footway across the station | — | Inside the north footbridge, 1167525491350943, 1373300113358345 | Interior | Floor at 35.4 m absolute ±0.5 |
+| w1266553503 | Footway on the south footbridge | — | Inside the south footbridge, 253269221214442, 1373300113358345 | Interior | Floor at 35.4 m absolute ±0.5 |
+| w1266553504 | South covered steps | — | Inside the enclosure, 1167525491350943, 253269221214442 | Interior flights inferred | Rise 8.3 m ±0.5 in four flights |
 | w1324840695 | North entrance landing | — | West approach 340462202385824, 916763400203341 | — | Four steps up 0.66 m ±0.3 |
 | w1266553502 | South entrance landing | — | Landing seen from the north in 916763400203341, 1167525491350943 | West side of the landing | Four steps up 0.66 m ±0.3 |
 | w684887077 | North platform | — | Edge and glass screens seen from below in 307920812175737, 379464898414299 | Platform surface unseen | Platform 1.2 m ±0.2 over the rail, 3.3 m ±1 wide |
 | w684887078 | South platform | — | Edge glimpsed in Commons 168342829 | Platform surface unseen | Platform 1.2 m ±0.2 over the rail, 3.3 m ±1 wide |
-| w684868253 | Paraíso elevated station | — | North side 307920812175737, 340462202385824, 379464898414299, 1198549134884634; west end 278167572023601, 1249422626019050, 468381799186138 and Commons 168342829; east end 1373300113358345, 296857793483354, 2371857939870518; underside 1167525491350943, 253269221214442; south side glimpsed in Commons 168342829 | South side mostly unseen and mirrored from the north side; interior left plain | Canopy crown 12.2 m ±1.5 over the rail, width 27.6 m ±2; box width 17.4 m ±1.5; concourse floor 4.4 m ±0.5 under the rail; bays 14.2 m ±1; columns 1.7 m ±0.2 across |
-| w1324840696 | North stair enclosure | — | South side 1167525491350943, 253269221214442, 379464898414299; west portal 340462202385824, 916763400203341; east face 428939256502513, 1373300113358345 | North side | Tower top 11.4 m ±1 over the sidewalk; tube 3.5 m ±0.5 high; landing 0.66 m ±0.3 |
-| w1324840697 | North footbridge | — | West side 1167525491350943, 340462202385824; east side 1373300113358345, 2371857939870518; underside 428939256502513 | — | Floor 7.7 m ±1 over the road, body 4.1 m ±0.5 deep |
-| w1324840698 | South footbridge | — | West side 1167525491350943, 253269221214442; east side 1373300113358345, 793770182284079 | — | Floor 8.3 m ±1 over the road, body 4.1 m ±0.5 deep |
-| w1324840699 | South stair enclosure | — | North side 1167525491350943, 253269221214442; east face 1373300113358345, 793770182284079; west portal partly in 916763400203341, 1167525491350943 | South side; west face largely hidden | Tower top 12.2 m ±1 over the sidewalk; tube 3.5 m ±0.5 high; landing 0.66 m ±0.3 |
+| w684868253 | Paraíso elevated station | — | North side 307920812175737, 340462202385824, 379464898414299, 1198549134884634; west end 278167572023601, 1249422626019050, 468381799186138 and Commons 168342829; east end 1373300113358345, 296857793483354, 2371857939870518; underside 1167525491350943, 253269221214442; south side glimpsed in Commons 168342829 | South side mostly unseen and mirrored from the north side; interior left plain | Canopy crown 12.2 m ±1.5 over the rail, width 27.6 m ±2; box width 17.4 m ±1.5 and depth 7.0 m ±0.7; concourse floor 5.75 m ±0.5 under the rail (35.4 m absolute); bays 14.2 m ±1; columns 1.7 m ±0.2 across |
+| w1324840696 | North stair enclosure | — | South side 1167525491350943, 253269221214442, 379464898414299; west portal 340462202385824, 916763400203341; east face 428939256502513, 1373300113358345 | North side | Tower top 13.5 m ±1 over the sidewalk; tube 3.8 m ±0.5 high; landing 0.66 m ±0.3 |
+| w1324840697 | North footbridge | — | West side 1167525491350943, 340462202385824; east side 1373300113358345, 2371857939870518; underside 428939256502513 | — | Floor 9.4 m ±1 over the road, body 4.4 m ±0.5 deep |
+| w1324840698 | South footbridge | — | West side 1167525491350943, 253269221214442; east side 1373300113358345, 793770182284079 | — | Floor 10.0 m ±1 over the road, body 4.4 m ±0.5 deep |
+| w1324840699 | South stair enclosure | — | North side 1167525491350943, 253269221214442; east face 1373300113358345, 793770182284079; west portal partly in 916763400203341, 1167525491350943 | South side; west face largely hidden | Tower top 14.3 m ±1 over the sidewalk; tube 3.8 m ±0.5 high; landing 0.66 m ±0.3 |
 
 ## Departures from the map
 
@@ -34,10 +34,12 @@ This is a quick pass. Every height, width and depth not tagged in OpenStreetMap 
 - w1324840699: portal set 6 m east of the west end of the outline to match the photographed length; approach steps face north at the mapped entrance.
 - w684887077: platform edge kept 5.4 m from the station axis to clear the train envelope; the mapped line drifts up to 0.8 m.
 - w684868253: the easternmost pair of columns stands about 2 to 4 m west of its crossbeam to stay out of the mapped link road.
+- Engineered deck height: the viewer holds the rails level through the station at 41.13 m. This estimated track level is separate from the terrain and from the building height.
 
 ## Open points
 
-- The real viaduct appears about 15 to 17 m over the road, against 12 m in the viewer, so the lower half of the station is compressed.
+- The photos suggest a bridge floor about 12 m over the road and escalator landings above the box roof; the model has about 9.5 to 10 m and landings level with the roof.
+- At the west end the estimated Calle Progreso terrace leaves about 3.8 m under the deck; the first crossbeam stops short on that side.
 - Eastbound camera frames place the stair enclosures 3 to 6 m east of the westbound frames; the mapped position was kept.
 - The south side of the station and the arrangement of platforms and escalator landings are inferred.
 - The direction of the approach steps at the south entrance is unclear in the photos.
@@ -65,7 +67,7 @@ The [register](smparaiso.sources.json) lists 15 OpenStreetMap features, 15 Mapil
 
 Building outlines and road widths come from the pinned city tiles. Tags and versions were read from OpenStreetMap at the instant of the pinned extract, 2026-12-26T21:21:21Z. © OpenStreetMap contributors, ODbL 1.0.
 
-Local origin is 2335 m east, -6622 m south in project coordinates. Its vertical offset is 24.167 m. The highest vertex is 26.31 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
+Local origin is 2335 m east, -6622 m south in project coordinates. Its vertical offset is 24.167 m. The highest vertex is 29.31 m in the scene. Heights are estimates. The [elevation source and grade adjustments](../../SOURCES.md) do not imply a surveyed door or roof level.
 
 ## Inspect or regenerate
 

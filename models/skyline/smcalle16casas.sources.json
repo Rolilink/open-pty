@@ -22,7 +22,7 @@
   "title": "OpenStreetMap way 1390207906 · Church on Calle 16",
   "date": "2025-05-27",
   "url": "https://www.openstreetmap.org/way/1390207906/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 2. Observed: S, SW, SE (1339414856758778, 749342200483321, 736845655080798, 1341711979869531): peach church, taller west block with two tall arched windows, stepped parapet with a blue sign over a recessed entrance with ramp and steps, three arched windows and two vents under a tiled canopy, low east forecourt wall. Left plain or unseen: N, W. Estimates: floor 0.9 m ±0.3, east wing eave 5.4 m ±0.5, west block eave 6.6 m ±0.6, parapet top 8.2 m ±0.6."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 2. Observed: S, SW, SE (1339414856758778, 749342200483321, 736845655080798, 1341711979869531): peach church, taller west block with two tall arched windows, stepped parapet with a blue sign and a raised roof showing east of it, recessed entrance reached by one straight railed flight, three arched windows and two vents under a tiled canopy, low east forecourt wall. Left plain or unseen: N, W. Estimates: floor 0.9 m ±0.3, east wing eave 5.4 m ±0.5, west block eave 6.6 m ±0.6, parapet top 8.2 m ±0.6, raised roof ridge 8.1 m ±0.6, entrance flight 1.6 m ±0.3 wide."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -46,7 +46,7 @@
   "title": "OpenStreetMap way 1349655770 · Corner house with two shops",
   "date": "2025-01-09",
   "url": "https://www.openstreetmap.org/way/1349655770/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SE, SW (357448273726965, 359869546850086, 3606049059642297): one storey, grey-blue food counter with barred window, recessed breeze-block porch, black barber shop front with white grille, light blue east wall, sheet roof. Left plain or unseen: N. Estimates: eave 3.0 m ±0.4, roof rise 0.7 m ±0.3."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SE, SW, W (357448273726965, 359869546850086, 3606049059642297): one storey, grey-blue food counter with barred window, recessed breeze-block porch, black barber shop front with white grille, open west porch behind a breeze-block parapet, light blue east wall, sheet roof. Left plain or unseen: N. Estimates: eave 3.0 m ±0.4, roof rise 0.7 m ±0.3, west porch 8 m ±1.5 long and 2.5 m ±0.7 deep, parapet 1 m ±0.2."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -166,7 +166,7 @@
   "title": "OpenStreetMap way 1351207502 · House with brick carport",
   "date": "2025-01-14",
   "url": "https://www.openstreetmap.org/way/1351207502/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SE (738464574917238, 736015198488768): one storey, brick piers and gable, clay-tile canopy, black bar gate with solid lower panel, blue wall with white pierced blocks to the east. Left plain or unseen: N, W. Estimates: eave 3.0 m ±0.4, ridge 3.9 m ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SE (738464574917238, 736015198488768): one storey, brick piers and gable, clay-tile canopy, black bar gate with solid lower panel, blue wall with white pierced blocks to the east, split by a light bar gate. Left plain or unseen: N, W. Estimates: eave 3.0 m ±0.4, ridge 3.9 m ±0.5, blue wall and gate 17.5 m ±2 long, gate 4.5 m ±0.5 wide."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -238,7 +238,7 @@
   "title": "OpenStreetMap way 1351207510 · House with raised porch",
   "date": "2025-01-14",
   "url": "https://www.openstreetmap.org/way/1351207510/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SW, SE (391227266825836, 1046945767001229): one storey on a raised base, grey-white walls, porch on square columns, wide barred windows, ramp with handrail, patterned gate, low gable roof. Left plain or unseen: N, E, W. Estimates: floor 1.2 m ±0.3, eave 4.2 m ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SW, SE (391227266825836, 1046945767001229): one storey on a raised base, grey-white walls, porch on square columns, wide barred windows, ramp with handrail, patterned gate at ground level on the east, low gable roof. Left plain or unseen: N, E, W. Estimates: floor 1.2 m ±0.3, eave 4.2 m ±0.5."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -381,7 +381,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1046945767001229 by kaart_2, CC BY-SA 4.0",
-  "observations": "Open gable canopy, front wall and gate of the window workshop",
+  "observations": "Open gable canopy, front wall and gate of the window workshop, and the ground-level gate beside it",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -485,7 +485,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 736015198488768 by kaart_2, CC BY-SA 4.0",
-  "observations": "Low open-roofed shop and the blue wall east of the brick carport",
+  "observations": "Low open-roofed shop and the full length of the blue wall with its bar gate east of the brick carport",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -693,7 +693,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 3606049059642297 by kaart_2, CC BY-SA 4.0",
-  "observations": "West side of the corner house and the junction layout",
+  "observations": "Open breeze-block porch on the west side of the corner house and the junction layout",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -745,7 +745,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1339414856758778 by kaart_2, CC BY-SA 4.0",
-  "observations": "Church front: west block, stepped parapet, arched windows and canopy",
+  "observations": "Church front: west block, stepped parapet, raised roof, arched windows and canopy",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -771,7 +771,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 749342200483321 by kaart_2, CC BY-SA 4.0",
-  "observations": "Church entrance, ramp and west block from the south-west",
+  "observations": "Church entrance with its railed flight and the west block from the south-west",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",

@@ -38,12 +38,16 @@ class HillScene(Scene):
         self.banks = union_all([e.buffer(t['bank']+1) for e, t in self.terraces]) if self.terraces else None
 
     def lift(self, x, z):
-        """Edited rise over the terrain. edge runs so that the raised side is on its right."""
+        """Edited rise over the terrain. edge runs so that the raised side is on its right.
+        Optional: lead, metres before the start over which the rise fades in; climb,
+        [from, to, extra, until]: across the strip the hillside keeps rising by extra
+        metres, fading out over the 20 m before `until` along the edge."""
         total = 0
         for edge, t in self.terraces:
             p = Point(x, z)
             s = edge.project(p)
-            if s <= 0 or s >= edge.length:
+            lead = t.get('lead', 0)
+            if (s <= 0 and not lead) or s >= edge.length:
                 continue
             q, r = edge.interpolate(max(0, s-1)), edge.interpolate(min(edge.length, s+1))
             a = axis((q.x, q.y), (r.x, r.y))
@@ -52,6 +56,12 @@ class HillScene(Scene):
             if across <= -t['bank'] or across >= t['depth']+t['back']:
                 continue
             h = interp(t['profile'], s)
+            if s <= 0:
+                before = -((x-c.x)*a[0]+(z-c.y)*a[1])
+                h *= max(0, 1-before/lead)
+            if t.get('climb'):
+                c0, c1, extra, until = t['climb']
+                h += extra*smooth((across-c0)/(c1-c0))*smooth((until-s)/20)*min(1, h/2)
             total = max(total, h*smooth((across+t['bank'])/t['bank'])*(1-smooth((across-t['depth'])/t['back'])))
         return total
 

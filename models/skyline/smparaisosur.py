@@ -45,6 +45,8 @@ def Z(h, kind='zinc'): return ('Ground', h, kind)
 IRON, WHITEBAR, DARK = M('2e3133'), M('dcdcd4'), C('2b2a28')
 GLASS, PALE = G('33444a'), C('e6e2d6')
 built = []
+pads = []    # levelled ground round the houses on the terrace: (shape, bounds, height)
+later = []   # fences on the terrace wait until its ground is known
 
 
 class Wing(House):
@@ -61,6 +63,9 @@ class Wing(House):
         self.edges = [casco.Front(self.core, self.near, p, q, self.floor) for p, q in zip(ring, ring[1:]+ring[:1])]
         if base is None:
             built.append(self.shape)
+            if scene.lift(*self.shape.centroid.coords[0]) > .5:
+                pad = self.shape.buffer(1.2, join_style='mitre')
+                pads.append((pad, pad.buffer(4).bounds, self.floor-.02))
 
     def idx(self, bearing):
         """Longest edge that looks toward a compass bearing."""
@@ -123,6 +128,16 @@ class Lot:
 
     def cut(self, u0=-60, u1=60, v0=-60, v1=60):
         return self.host.shape.intersection(self.R(u0, u1, v0, v1))
+
+    def seat(self, shape=None, ahead=.5):
+        """Floor level on the sloping terrace, read in front of the body that is built."""
+        probe = Wing(self.host, self.host.shape if shape is None else shape, self.levels, self.paint, base=0)
+        f = probe.edges[probe.idx(self.bearing)]
+        front = [yard(*f.at(f.width*k, 0, ahead)[:2]) for k in (.1, .3, .5, .7, .9)]
+        top = max(yard(*p) for p in probe.shape.exterior.segmentize(2).coords)
+        mean = sum(front)/5
+        self.floor = self.host.floor = max(mean, min(top-1.4, mean+.3))
+        return self.floor
 
     def wing(self, shape=None, levels=None, paint=None, floor=None, base=None):
         w = Wing(self.host, self.host.shape if shape is None else shape, levels or self.levels, paint or self.paint,
@@ -206,10 +221,14 @@ def leanto(w, f, u0, u1, depth, y, color, post=M('4a4d4f'), posts=None, fall=.3,
     for i in range(n):
         u = u0+.12+(u1-u0-.24)*i/(n-1)
         x, z, _ = f.at(u, 0, d0+depth-.15)
-        f.box(post, u-size/2, u+size/2, scene.terrain(x, z)-.4-f.floor, y-.05, d0+depth-.15-size/2, d0+depth-.15+size/2, w.mid, True)
+        f.box(post, u-size/2, u+size/2, scene.terrain(x, z)-.6-f.floor, y-.05, d0+depth-.15-size/2, d0+depth-.15+size/2, w.mid, True)
     f.box(post, u0, u1, y-.2, y-.08, d0+depth-.2, d0+depth-.1, w.mid, True)
     if floor:
-        f.box(floor, u0, u1, w.base, 0, d0, d0+depth)
+        low = min(scene.terrain(*f.at(u, 0, d)[:2]) for u in (u0, (u0+u1)/2, u1) for d in (d0, d0+depth))
+        f.box(floor, u0, u1, min(w.base, low-.6-f.floor), 0, d0, d0+depth)
+        if scene.lift(*f.at(u0, 0, d0)[:2]) > .5:
+            pad = Polygon([f.at(u, 0, d)[:2] for u, d in ((u0, d0), (u1, d0), (u1, d0+depth), (u0, d0+depth))]).buffer(1, join_style='mitre')
+            pads.append((pad, pad.buffer(4).bounds, f.floor-.02))
 
 
 def clear(pts):
@@ -217,33 +236,45 @@ def clear(pts):
     return [list(g.coords) for g in lines(LineString(pts).difference(KEEP_OUT)) if g.length > .6]
 
 
-def sink(pts):
-    return max(.4, max(yard(*p)-scene.terrain(*p) for p in LineString(pts).segmentize(2).coords)+.6)
+def sink(pts, ground=None):
+    ground = ground or yard
+    return max(.4, max(ground(*p)-scene.terrain(*p) for p in LineString(pts).segmentize(1).coords)+.6)
 
 
-def fence(w, pts, h=1.6, color=IRON, base=.5, plinth_c=C('b5b0a5'), pitch=.15):
-    for run in clear(pts):
-        if base:
-            wall(w.mid, run, yard, base, plinth_c, .2, 3, sink=sink(run))
-            grille_fence(w.near, run, yard, h, color, pitch, base)
+def on_ground(make):
+    """Fences and gates on the terrace follow its finished ground."""
+    def run(w, *a, **kw):
+        if w.ref.startswith('w1384082') and later is not None:
+            later.append(lambda: make(w, *a, ground=lawn, **kw))
         else:
-            grille_fence(w.near, run, lambda x, z: yard(x, z)-.05, h, color, pitch)
+            make(w, *a, ground=yard, **kw)
+    return run
 
 
-def murete(w, pts, h=1.2, color=C('b5b0a5'), thick=.2, top=None):
+@on_ground
+def fence(w, pts, h=1.6, color=IRON, base=.5, plinth_c=C('b5b0a5'), pitch=.15, ground=yard):
     for run in clear(pts):
-        wall(w.mid, run, yard, h, color, thick, 3, top, sink(run))
+        wall(w.mid, run, ground, base or .05, plinth_c, .2, 1.5, sink=sink(run, ground))
+        grille_fence(w.near, run, ground, h, color, pitch, base or .05)
 
 
-def gate(w, p, q, h=1.8, color=IRON, solid=None):
+@on_ground
+def murete(w, pts, h=1.2, color=C('b5b0a5'), thick=.2, top=None, ground=yard):
+    for run in clear(pts):
+        wall(w.mid, run, ground, h, color, thick, 1.5, top, sink(run, ground))
+
+
+@on_ground
+def gate(w, p, q, h=1.8, color=IRON, solid=None, ground=yard):
     if not clear([p, q]) or dist(*[clear([p, q])[0][i] for i in (0, -1)]) < dist(p, q)-.05:
         return
     if solid:
-        wall(w.mid, [p, q], yard, h, solid, .06, 4, sink=sink([p, q]))
+        wall(w.mid, [p, q], ground, h, solid, .06, 1.5, sink=sink([p, q], ground))
     else:
-        grille_fence(w.near, [p, q], yard, h, color, .12)
+        wall(w.mid, [p, q], ground, .06, C('9d998f'), .3, 1.5, sink=sink([p, q], ground))  # sill
+        grille_fence(w.near, [p, q], ground, h, color, .12, .06)
     for e in (p, q):
-        w.mid.bar(C('a9a59b'), e, axis(p, q), .3, .3, scene.terrain(*e)-.4, yard(*e)+h+.15)
+        w.mid.bar(C('a9a59b'), e, axis(p, q), .3, .3, scene.terrain(*e)-.6, ground(*e)+h+.15)
 
 
 def frontage(lot, w, v, gap=(.45, .6), u0=0, u1=None, **kw):
@@ -269,6 +300,7 @@ def block(o, bearing, width, depth):
 # ---------------------------------------------------------------- Calle Progreso
 # w1384082138: long white house with a row of dark openings over a grey plinth wall.
 L = Lot('w1384082138', 'Casa blanca del Progreso', [3.0], C('e4e6e2'), 17)
+L.seat(L.cut(v0=1.6))
 w = L.wing(L.cut(v0=1.6))
 f = dress(w, w.f(17), [('w', .08, 1.1, 1.0, 2.2), ('d', .2, 1.0, 0, 2.2, {'color': M('3d4650')}), ('w', .31, 1.0, 1.0, 2.2),
                        ('w', .42, 1.0, 1.0, 2.2), ('k', .56, 2.2, 0, 2.3, {'color': C('3a3436')}), ('w', .71, 1.0, 1.0, 2.2),
@@ -280,9 +312,10 @@ frontage(L, w, -2.2, (.5, .62), solid=True, h=1.1, color=C('a3a29b'), top=C('8a8
 
 # w1384082126: small grey-beige house glimpsed beside the tree.
 L = Lot('w1384082126', 'Casa gris junto al árbol', [2.9], C('b9b2a2'), 16)
+L.seat(L.cut(u1=7.1))
 w = L.wing(L.cut(u1=7.1))
 f = dress(w, w.f(16), [('w', .25, 1.3, 1.0, 2.1), ('d', .62, .95, 0, 2.1, {'color': M('5b4a3c')}), ('l', .85, .8, 1.1, 2.1)], bars=M('4b4f4c'))
-leanto(w, f, 2.6, f.width, 1.7, 2.5, Z('8a7f74'), M('6a645c'), 2, .25)
+leanto(w, f, 2.6, f.width, 1.7, 2.5, Z('8a7f74'), M('6a645c'), 2, .25, floor=C('a39e92'))
 f.railing(M('6a645c'), 2.7, 3.8, 0, .9, 1.5)
 w.shed(Z('8d8478'), .9, 'back', .45)
 w2 = L.wing(L.cut(u0=7.1), [2.7], C('aaa392'))
@@ -300,6 +333,7 @@ BLUE = block(ch(BU, BV), 20, BW, BD)[0]
 # w1384082127: tan house with a deep porch, trimmed where the church body stands.
 rest = block(ch(-8.4, -2.5), 20, 7.0, 14)[0]
 L = Lot('w1384082127', 'Casa ocre con portal', [3.0], C('d2bf9c'), 18, shape=rest)
+L.seat(L.cut(v0=2.4))
 w = L.wing(L.cut(v0=2.4))
 f = dress(w, w.f(18), [('d', .2, 1.0, 0, 2.15, {'color': M('5a4034')}), ('w', .5, 1.2, 1.0, 2.1), ('k', .8, 1.6, .9, 2.2)], bars=M('3b3632'))
 plinth(w, f, C('9c8a70'), .5)
@@ -312,6 +346,7 @@ frontage(L, w, -.8, (.1, .32), solid=True, h=1.3, color=C('b3b0a6'), gate_h=1.7,
 OCHRE, TRIM, BROWN, STONE = C('e6c070'), C('efe6cc'), C('8a5a3c'), C('b3ada2')
 y, h1, h2 = 1.9, 3.4, 3.3
 L = Lot('w1384082128', 'Iglesia cristiana evangélica', [y, h1, h2], OCHRE, 20, shape=CHURCH)
+L.seat()
 w = L.wing()
 f = w.f(20)
 arch = {'rise': .5, 'trim': TRIM, 'fan': True, 'sill': False}
@@ -330,7 +365,7 @@ for e in w.edges:
     e.quad(C('cfc6b0'), 0, e.width, w.base, y, .02)
 # Gabled porch on two columns over a landing.
 c = CW*.45
-f.box(C('cfc6b0'), c-1.9, c+1.9, w.base, y, 0, 1.9)
+f.box(C('cfc6b0'), c-1.9, c+1.9, w.base-.5, y, 0, 1.9)
 f.panel(C('b0645a'), c-1.3, c+1.3, .5, 1.5, 1.9, .04)
 for s in (-1.55, 1.55):
     f.box(TRIM, c+s-.13, c+s+.13, y, y+2.9, 1.5, 1.76, None, True)
@@ -346,12 +381,14 @@ for s in (-1, 1):
 # Flanking stairs that flare past the corners, with sloping cheek walls.
 for s, end in ((-1, -2.0), (1, f.width+1.2)):
     top, foot = f.at(c+s*1.9, 0, 1.0)[:2], f.at(end, 0, 1.0)[:2]
-    stairs(w.core, foot, top, yard(*foot), w.floor+y, 1.5, C('cfc6b0'), ground=scene.terrain)
+    pad = LineString([foot, top]).buffer(1.6)
+    pads.append((pad, pad.buffer(4).bounds, w.floor-.02))
+    stairs(w.core, foot, top, w.floor-.02, w.floor+y, 1.5, C('cfc6b0'), ground=lambda x, z: scene.terrain(x, z)-.4)
     a, b = f.at(end, 0, 1.85)[:2], f.at(c+s*1.9, 0, 1.85)[:2]
     wall(w.core, [a, b], lambda x, z: w.floor, lambda t: .8+(y+.1)*t, OCHRE, .22, 1.5, top=TRIM,
-         sink=w.floor-min(scene.terrain(*a), scene.terrain(*b))+.6)
+         sink=w.floor-min(scene.terrain(*k) for k in LineString([a, b]).segmentize(1).coords)+.8)
     if s < 0:  # close the gap beside the corner
-        f.box(OCHRE, end, 0, w.base, .8, .1, .3, None, True)
+        f.box(OCHRE, end, 0, w.base-.5, .8, .1, .3, None, True)
 dress(w, w.f(110), [('w', .62, 1.3, up+1.0, up+2.3), ('w', .85, 1.1, up+1.0, up+2.3)], bars=None, frame=M('6a6258'))
 w.lid(Z('9a8f84'), 'gable', rise=.7, eave=.6)
 t = L.wing(L.R(1.3, 7.9, 2.6, 10.4), [2.9], C('dfb868'), w.floor+w.height+.2, -.5)
@@ -364,7 +401,7 @@ B = Lot.__new__(Lot)
 B.__dict__.update(L.__dict__)
 B.host = Wing(L.host, BLUE, [2.9, 2.8], C('3f86c8'), base=0)
 B.o, B.W, B.D = ch(BU+BW, BV), BW, BD
-B.floor = yard(*B.P(3, -.5))
+B.seat(B.cut(v0=.8))
 g = B.wing(B.cut(v0=.8), [2.9], C('9a5a48'))
 dress(g, g.f(20), [('d', .3, 1.0, 0, 2.1, {'color': M('4a3a30')}), ('w', .7, 1.6, 1.0, 2.1, {'glass': G('8fa89a')})], bars=M('2f4a3a'))
 u = B.wing(BLUE, [2.8], C('3f86c8'), B.floor+2.9, 0)
@@ -378,6 +415,7 @@ frontage(B, g, -2.9, (.15, .4), h=1.8, color=M('2f5a44'), base=.4, plinth_c=C('8
 
 # w1384082124: lime green house with a low gable and a turquoise awning.
 L = Lot('w1384082124', 'Casa verde limón', [3.0], C('a9c85a'), 27)
+L.seat()
 w = L.wing()
 f = dress(w, w.f(27), [('w', .18, 1.3, 1.0, 2.2, {'hood': C('dfe6c8')}), ('w', .45, 1.3, 1.0, 2.2, {'hood': C('dfe6c8')}),
                        ('d', .78, 1.0, 0, 2.15, {'color': M('4d5a3a')})], bars=M('3c4436'))
@@ -390,6 +428,7 @@ frontage(L, w, -2.5, (.7, .86), h=1.4, color=M('5d6b55'), base=.6, plinth_c=C('c
 
 # w1384082123: mint house at the corner of Calle Altamira.
 L = Lot('w1384082123', 'Casa verde menta', [3.1], C('8fd0a8'), 53)
+L.seat()
 w = L.wing()
 f = dress(w, w.f(53), [('w', .15, 1.3, .9, 2.3), ('d', .4, 1.1, 0, 2.3, {'color': M('3a3a38')}), ('w', .65, 1.3, .9, 2.3),
                        ('d', .87, .95, 0, 2.2, {'color': M('55605a')})], bars=M('2f3a36'))
@@ -402,57 +441,71 @@ frontage(L, w, -1.8, (.3, .5), solid=True, h=.7, color=C('b8b6ac'), gate_h=1.3, 
 
 # ---------------------------------------------------------------- w1383387847
 CREAM, RED, NAVY = C('e9e3cf'), C('c23a2e'), C('2c3a8c')
-L = Lot('w1383387847', 'Edificio de franja roja', [3.3, 3.0, 3.0], CREAM, 33)
+# The floor stands 3 m up on a closed plinth. Galleries on the northeast face only.
+L = Lot('w1383387847', 'Edificio de franja roja', [3.3, 3.0, 3.0], CREAM, 33, lift=3.0)
 outer = L.host.shape
 probe = L.wing(base=0)
-gal = [probe.idx(33), probe.idx(316)]
-inner = outer
-for i in gal:
-    e = probe.edges[i]
-    inner = inner.difference(Polygon([e.at(-5, 0, 1)[:2], e.at(e.width+5, 0, 1)[:2], e.at(e.width+5, 0, -1.7)[:2], e.at(-5, 0, -1.7)[:2]]))
-w = L.wing(inner)
+e = probe.edges[probe.idx(33)]
+strip = Polygon([e.at(-5, 0, 1)[:2], e.at(e.width+5, 0, 1)[:2], e.at(e.width+5, 0, -1.7)[:2], e.at(-5, 0, -1.7)[:2]])
+w = L.wing(outer.difference(strip))
 built.append(outer)
-for b in (33, 316):
-    f = w.f(b)
-    n = max(2, round(f.width/4.2))
-    items = []
-    for k in range(n):
-        s0 = (k+.5)/n
-        items.append(('s' if k % 2 == 0 else 'g', s0, f.width/n-1.2, 0, 2.6, {'color': M('8d9296'), 'bays': 2}))
-        for yy in (3.3, 6.3):
-            items.append(('d', s0-.25/n, .9, yy, yy+2.1, {'color': M('6a5a4c')}))
-            items.append(('w', s0+.15/n, 1.3, yy+1.0, yy+2.1))
-    dress(w, f, items, bars=None, frame=M('8d9294'))
+low = min(scene.terrain(*p) for p in outer.exterior.segmentize(2).coords)-.8
+prism(w.core, C('a39f94'), outer.buffer(.06, join_style='mitre'), low, w.floor, top=C('b9b5aa'))
+prism(w.mid, C('8f8b81'), outer.buffer(.1, join_style='mitre'), w.floor-.3, w.floor-.02, top=C('8f8b81'), bottom=True)
+f = w.f(33)
+n = max(2, round(f.width/4.2))
+items = []
+for k in range(n):
+    s0 = (k+.5)/n
+    items.append(('s' if k % 2 == 0 else 'g', s0, f.width/n-1.2, 0, 2.6, {'color': M('8d9296'), 'bays': 2}))
+    for yy in (3.3, 6.3):
+        items.append(('d', s0-.25/n, .9, yy, yy+2.1, {'color': M('6a5a4c')}))
+        items.append(('w', s0+.15/n, 1.3, yy+1.0, yy+2.1))
+dress(w, f, items, bars=None, frame=M('8d9294'))
+# Northwest face: flush wall with small windows and flat blue bands.
+nw = w.f(316)
+dress(w, nw, [('w', s0, ww, yy+y0, yy+2.2, {'cols': 1}) for yy in (0, 3.3, 6.3)
+              for s0, ww, y0 in ((.14, 1.0, 1.2), (.36, 1.0, 1.2), (.6, .6, 1.6), (.84, 1.2, 1.1))], bars=None, frame=M('8d9294'))
 w.close()
+deck = outer.intersection(strip.buffer(.05, join_style='mitre'))
 for yy in (3.3, 6.3):
-    prism(w.core, NAVY, outer, w.floor+yy-.55, w.floor+yy+.25, top=C('b9b5aa'), bottom=True)
-prism(w.core, C('b9b5aa'), outer, w.floor-.9, w.floor)
+    prism(w.core, NAVY, deck, w.floor+yy-.55, w.floor+yy+.25, top=C('b9b5aa'), bottom=True)
+    nw.quad(NAVY, 0, nw.width, yy-.55, yy+.25, .03)
 prism(w.core, RED, outer.buffer(.15, join_style='mitre'), w.floor+9.0, w.floor+10.7, top=Z('7e2a22', 'plain'), bottom=True)
-for i in gal:
-    e = probe.edges[i]
-    n = max(2, round(e.width/4.2))
-    for k in range(n+1):
-        u0 = min(max(k*e.width/n, .25), e.width-.25)
-        if not outer.buffer(-.1).contains(Point(e.at(u0, 0, -.25)[:2])):
-            u0 = min(max(u0, 1.2), e.width-1.2)
-        e.box(C('f1eee4'), u0-.17, u0+.17, w.base, 9.0, -.42, -.08, None, True)
-    e.railing(NAVY, .3, e.width-.3, 3.55, .7, -.1, .2)
-    e.railing(NAVY, .3, e.width-.3, 6.55, .7, -.1, .2)
-    e.quad(NAVY, 0, e.width, 2.45, 2.75, .03, w.mid)
+n = max(2, round(e.width/4.2))
+for k in range(n+1):
+    u0 = min(max(k*e.width/n, .25), e.width-.25)
+    if not outer.buffer(-.1).contains(Point(e.at(u0, 0, -.25)[:2])):
+        u0 = min(max(u0, 1.2), e.width-1.2)
+    e.box(C('f1eee4'), u0-.17, u0+.17, -.1, 9.0, -.42, -.08, None, True)
+e.railing(NAVY, .3, e.width-.3, 3.55, .7, -.1, .2)
+e.railing(NAVY, .3, e.width-.3, 6.55, .7, -.1, .2)
+e.quad(NAVY, 0, e.width, 2.45, 2.75, .03, w.mid)
 
 # ---------------------------------------------------------------- east of the station
 # w1426683807: low patchwork house under one broad sheet roof.
 L = Lot('w1426683807', 'Casa de zinc junto a la estación', [2.7], C('a9a48f'), 340)
 w = L.wing(L.cut(u0=0, u1=9.1, v0=0, v1=19.5).intersection(L.R(0, 9.1, 0, 18)))
 f = dress(w, w.f(340), [('k', .3, 1.6, .9, 2.0), ('d', .7, 1.0, 0, 2.0, {'color': M('5d6f86')})], C('4f74a8'), bars=M('3a3f48'))
-w.lid(Z('b4b6b2'), 'gable', rise=1.1, eave=.5, gable=C('b7ad94'))
+w.close()
 w2 = L.wing(L.R(-6.2, 0, 2.8, 16.5), [2.6], C('9aa58e'))
 f2 = dress(w2, w2.f(340), [('w', .3, 1.3, 1.0, 2.0), ('d', .7, .95, 0, 2.0, {'color': M('6d5a48')})], C('7fb59a'), bars=M('3a3f38'))
 f2.quad(C('8a6f5c'), 0, f2.width, 2.15, 2.6, .02, w2.mid)
 e = dress(w2, w2.f(70), [('k', .62, 1.4, 1.0, 2.0), ('d', .82, 1.0, 0, 2.0, {'color': M('5d6f86')})], C('7fb59a'), bars=M('3a3f38'))
 e.quad(C('4f74a8'), e.width*.45, e.width*.75, w2.base, 2.6, .02)
 e.quad(DARK, e.width*.62-.7, e.width*.62+.7, 1.0, 2.0, .03)
-w2.shed(Z('a7a9a4'), .7, 'back', .5, gable=C('b7ad94'))
+w2.close()
+
+
+def sheet_y(x, z, o=L.o, n=L.n, a=L.a, y0=w.floor+2.75):
+    """One low sheet over both wings, rising gently away from its north and east eaves."""
+    return y0+.09*((x-o[0])*a[0]+(z-o[1])*a[1]+6.2)+.02*((o[0]-x)*n[0]+(o[1]-z)*n[1])
+
+
+for k in (w, w2):
+    prism(w.core, C('b7ad94'), k.shape, k.floor+k.height-.02, lambda x, z: sheet_y(x, z)-.06)
+both = union_all([w.shape.buffer(.02, join_style='mitre'), w2.shape.buffer(.02, join_style='mitre')])
+prism(w.core, C('6f6a60'), both.buffer(.8, join_style='mitre'), lambda x, z: sheet_y(x, z)-.08, sheet_y, top=Z('cfd1cd'), bottom=True)
 for run in clear([L.P(-6, -1.2), L.P(9, -1.2)]):
     mesh_fence(w.near, run, yard, 1.6, M('7c8078'))
 
@@ -483,18 +536,27 @@ frontage(L, w, -2.6, (.55, .85), u0=-.3, u1=5.5, h=1.8, color=M('2c2e2c'), base=
 
 # w1426558465: grey workshop with red trim under a raised gable.
 L = Lot('w1426558465', 'Taller gris con bordes rojos', [3.6], C('a7a9ab'), 24)
-w = L.wing(L.cut(v0=1.0))
-f = dress(w, w.f(24), [('s', .25, 2.9, 0, 3.2, {'color': M('a8453a')})], bars=None)
-f.quad(C('3a2a28'), max(f.width*.25, 1.7)-.6, max(f.width*.25, 1.7)+.6, 1.0, 1.5, -.1, w.mid)
-for u0 in (0, f.width*.5, f.width-.2):
-    f.box(C('a8453a'), u0, u0+.2, 0, 3.6, 0, .06, w.mid)
-f.box(C('a8453a'), 0, f.width, 3.4, 3.6, 0, .06, w.mid)
+# The grey wall takes 60% of the front and stands 1.5 m ahead of the shutter.
+sp = L.W*.4
+w = L.wing(L.cut(v0=1.5))
+f = dress(w, w.f(24), [('s', .2, sp-.5, 0, 3.2, {'color': M('a8453a')})], bars=None)
+c = max(f.width*.2, (sp-.5)/2+.25)
+f.quad(C('3a2a28'), c-.5, c+.5, 1.0, 1.5, -.1, w.mid)
+f.box(C('a8453a'), 0, .2, w.base, 3.6, 0, .06, w.mid)
+f.box(C('a8453a'), 0, sp, 3.4, 3.6, 0, .06, w.mid)
 w.close()
 cap(w.core, C('6f6a60'), w.shape, w.floor+3.6)
-roof(w.core, L.cut(v1=9), w.floor+4.1, Z('6e5a56'), 'gable', .8, .7, along=(-L.n[0], -L.n[1]), gable=C('5a4a48'))
+gw = L.wing(L.cut(u0=sp, v1=1.6), [3.9])
+gf = gw.edges[gw.main]
+for u0 in (0, gf.width-.2):
+    gf.box(C('a8453a'), u0, u0+.2, gw.base, 3.9, 0, .06, w.mid)
+gf.box(C('a8453a'), 0, gf.width, 3.7, 3.9, 0, .06, w.mid)
+gw.close()
+cap(w.core, C('6f6a60'), gw.shape, w.floor+3.9)
+roof(w.core, L.cut(v1=9), w.floor+4.2, Z('6e5a56'), 'gable', .8, .7, along=(-L.n[0], -L.n[1]), gable=C('5a4a48'))
 for u0 in (.1, L.W-.1):
     for v in (.3, 4.5, 8.8):
-        w.mid.bar(M('8a3a32'), L.P(u0, v), L.a, .14, .14, scene.terrain(*L.P(u0, v))-.3, w.floor+4.1)
+        w.mid.bar(M('8a3a32'), L.P(u0, v), L.a, .14, .14, scene.terrain(*L.P(u0, v))-.4, w.floor+4.2)
 roof(w.core, L.cut(v0=9), w.floor+3.6, Z('8a8a86'), 'shed', .6, .3, along=L.a, gable=w.wall)
 murete(w, [L.P(L.W+.2, -.8), L.P(L.W+1.6, -.8)], 1.0, C('a9a59b'))
 
@@ -577,7 +639,7 @@ prism(g.core, GREY, L.host.shape.difference(L.host.shape.buffer(-.2, join_style=
 # East side openings and the small third storey on the roof.
 e = u.edges[u.idx(91)]
 e.quad(DARK, .8, e.width-.6, 1.2, 2.6, .04)
-t = L.wing(L.R(3, 10, 5, 11), [2.6], C('6fa3c4'), g.floor+7.8, 0)
+t = L.wing(L.R(3, 10, 3, 9), [2.6], C('6fa3c4'), g.floor+7.8, 0)
 dress(t, t.f(22), [('w', .5, 1.6, 1.0, 2.0)], bars=None)
 t.shed(Z('8e9090'), .6, 'right', .6)
 fr.railing(M('6a6e70'), split+.5, W-.4, 0, 1.0, 1.2, .5)
@@ -603,36 +665,60 @@ L.wing(L.cut(u1=0), [2.8], C('cfc6b0')).shed(Z('8c8e8c'), .5, 'back', .3)
 
 # ---------------------------------------------------------------- terrace ground
 edge, T = scene.terraces[0]
-band = edge.buffer(T['depth']+T['back'], single_sided=True)
+reach = T['depth']+T['back']
+band = edge.buffer(reach, single_sided=True)
 mine = union_all(built)
 others = union_all([s for r, s in scene.footprints.items() if r not in scene.plan['refs']])
-near = union_all([s for s in built if s.centroid.x < 2300]).buffer(12, join_style='mitre')
+near = union_all([s for s in built if s.centroid.x < 2300]).buffer(14, join_style='mitre')
 area = band.intersection(near).intersection(scene.frame).difference(scene.beside)
 area = union_all([g for g in polygons(area.buffer(-.3).buffer(.3)) if g.area > 4])
 soil = area.intersection(union_all([s.buffer(2.5) for s in built if s.centroid.x < 2300]))
 ground = scene.part('Suelo', 'Mid Suelo de la terraza')
 grass = area.difference(mine).difference(others)
 slope = band.difference(edge.buffer(T['depth'], single_sided=True))
+c0, c1 = T.get('climb', (9, 16))[:2]
+climb = edge.buffer(c1+1, single_sided=True).difference(edge.buffer(c0-1, single_sided=True))
 # Ease exposed side edges down toward the terrain, away from the street floor and the houses.
 rim = area.boundary.difference(scene.beside.buffer(.5))
 held = union_all([scene.beside, mine])
+street = scene.beside.intersection(area.buffer(5))
+memo = {}
 
 
 def lawn(x, z):
+    key = round(x, 3), round(z, 3)
+    if key in memo:
+        return memo[key]
     p = Point(x, z)
-    k = max(smooth(rim.distance(p)/6), 1-smooth(held.distance(p)/5))
-    return yard(x, z)-scene.lift(x, z)*(1-k)
+    k = max(smooth(rim.distance(p)/9), 1-smooth((held.distance(p)-1.5)/6))
+    h = yard(x, z)-scene.lift(x, z)*(1-k)
+    total = level = most = 0
+    for pad, (x0, z0, x1, z1), y0 in pads:
+        if x0 < x < x1 and z0 < z < z1:
+            d = pad.distance(p)
+            if d < 4:
+                q = 1-smooth(d/4)
+                wt = q/(d+.1)**2
+                total, level, most = total+wt, level+wt*y0, max(most, q)
+    if total:
+        most *= smooth(street.distance(p)/2)
+        h += (level/total-h)*most
+    memo[key] = h
+    return h
 
 
-fine = union_all([slope, rim.buffer(6)])
+todo, later = later, None
+for make in todo:
+    make()
+fine = union_all([slope, climb, rim.buffer(9), union_all([q[0] for q in pads]).buffer(4)])
 scene.sheet(ground, ('Ground', '7d8a4a', 'grass'), grass.difference(soil), lawn, fine=fine, size=5)
 scene.sheet(ground, SOIL, grass.intersection(soil), lawn, fine=fine, size=5)
-deep = lambda x, z: scene.terrain(x, z)-.6
+deep = lambda x, z: scene.terrain(x, z)-.8
 for piece in polygons(grass):  # every open edge, also round the footprints of neighbours
-    scene.riser(ground, ('Ground', '857a66', 'soil'), piece.boundary, deep, lambda x, z: lawn(x, z)+.02, 1.5)
-under = scene.underlay([(LAWN, area, lawn)])
+    scene.riser(ground, ('Ground', '857a66', 'soil'), piece.boundary, deep, lambda x, z: lawn(x, z)+.03, 1.0)
+under = scene.underlay([(LAWN, area, lawn)], size=5, drop=-.5)
 for piece in polygons(area.simplify(.4).buffer(-.05)):
-    scene.riser(under, C('857a66'), piece.exterior, deep, lambda x, z: lawn(x, z)-.25, 4)
+    scene.riser(under, C('857a66'), piece.exterior, deep, lambda x, z: lawn(x, z)-.5, 2.5)
 
 # The street floor stops at mapped outlines: close the yards left open inside them.
 yards = scene.part('Suelo', 'Mid Patios')
@@ -640,8 +726,8 @@ for ref in scene.plan['refs']:
     hole = scene.outline(ref).intersection(scene.beside).difference(mine)
     hole = union_all([g for g in polygons(hole.buffer(-.05).buffer(.05)) if g.area > .5])
     if not hole.is_empty:
-        scene.sheet(yards, SOIL if ref < 'w14' and ref != 'w387179933' else ('Ground', '9d998f', 'slab'), hole, yard, offset=-.04)
-        scene.riser(yards, ('Ground', '857f73', 'plain'), hole.boundary, deep, lambda x, z: yard(x, z)-.04, 3)
+        scene.sheet(yards, SOIL if ref < 'w14' and ref != 'w387179933' else ('Ground', '9d998f', 'slab'), hole, yard, fine=climb, offset=-.04)
+        scene.riser(yards, ('Ground', '857f73', 'plain'), hole.boundary, deep, lambda x, z: yard(x, z)-.04, 1.5)
 
 if __name__ == '__main__':
     scene.build('Sixteen buildings south of Avenida Domingo Díaz at Paraíso, San Miguelito: houses on Calle Progreso, '

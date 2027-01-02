@@ -10,12 +10,15 @@ roof and a covered walk; fire station as one tall hall with a red fascia and
 two open truck bays either side of a red pier; cream and red civic building;
 pale green apartments with recessed loggias to the south and galleries to the
 north; grey stadium wall with a sliding gate and the painted back of a roofed
-grandstand; yellow house with a partial upper floor; white house on a pink
-plinth; concrete steps with pipe rails.
+grandstand with a deep white fascia on the west end of its roof; yellow house
+with a partial upper floor; white house on a pink plinth; concrete steps with
+pipe rails.
 Estimated: every height, bay width, recess depth, colour and the position and
 length of the grandstand along the wall. The photos show a steeper bank than
 the terrain near the houses: the steps rise up to 1.4 m over walk level with
 solid sides and return to it, and three houses stand on raised plinths.
+The yellow house has a one-storey wing 4 m west of its outline, because the
+photos show a front about 17 to 18 m wide against 13.4 m mapped.
 Unseen walls stay plain. Signs are blank panels. No vehicles.
 """
 from math import ceil, cos, dist, pi, sin
@@ -142,14 +145,15 @@ def clinic():
         holes.append(opening(g, u, u+1.4, 1.0, 2.2, bars, 'louvre'))
         g.box(trim, u+1.7, u+1.95, h.base, 3.0, 0, .2, h.mid)
     y = gy(g, door_u+1.0)
-    holes.append((door_u, door_u+2.0, y, y+2.6))
-    g.quad(DARK, door_u, door_u+2.0, y, y+2.6, -2.0)
-    g.recess(C('7a6858'), door_u, door_u+2.0, y, y+2.6, -2.0, -.16)
-    g.box(C('b8b2a6'), door_u-.2, door_u+2.2, h.base, y, -2.0, .6)
+    g.quad(C('1a1a19'), door_u, door_u+2.0, y, y+2.6, -3.5)
+    g.wall(tan, door_u, door_u+2.0, h.base, 3.0, [(door_u, door_u+2.0, y, y+2.6)], reveal=3.5, jamb=C('4a4038'))
+    g.box(C('b8b2a6'), door_u-.2, door_u+2.2, h.base, y, 0, .6)
+    g.box(C('6e6a62'), door_u, door_u+2.0, h.base, y+.01, -3.5, 0)
     holes.append(door(g, 26.6, gy(g, 27), 1.0, 2.1, M('7a6a58'), bars))
     holes.append(opening(g, 28.4, 29.6, gy(g, 29)+.2, gy(g, 29)+1.3, bars, 'dark'))
     holes.append(opening(g, 30.3, 31.6, 1.0, 2.2, bars, 'louvre'))
-    g.wall(tan, 0, W, h.base, 3.0, holes)
+    g.wall(tan, 0, door_u, h.base, 3.0, holes[:9])
+    g.wall(tan, door_u+2.0, W, h.base, 3.0, holes[9:])
     g.box(trim, door_u+2.0, door_u+2.35, h.base, 3.0, 0, .3, h.mid)
     sign(g, h.mid, C('8fb3b8'), 23.6, 26.2, 1.75, 2.7, 0, .04)
     # covered walk on slim posts, with a low plinth and tubular gates
@@ -192,7 +196,6 @@ def fire_station():
     # fascia and roof slab
     f.box(RED, 0, W, clear, top, -.35, 0, back=True)
     f.box(RED, -.02, .35, clear, top, -9, -.35, back=True)
-    f.box(RED, W-.35, W+.02, clear, top, -9, -.35, back=True)
     body = rect(f, 0, W, -deep, 0).intersection(h.shape)
     cap(h.core, ceil_, body, h.floor+clear, True)
     cap(h.core, C('8d8a84'), h.shape, h.floor+top)
@@ -241,6 +244,7 @@ def fire_station():
     w, e = side(h, -1, 0), side(h, 1, 0)
     w.wall(h.wall, 0, w.width-open_, h.base, top)
     e.wall(h.wall, open_, e.width, h.base, top)
+    e.box(RED, 0, 8.0, clear, top+.02, -.35, .04, back=True)   # follows the slightly skewed east wall
     for sf, u in ((w, w.width-open_), (e, open_)):
         sf.box(h.wall, u-.12, u+.12, h.base, clear, -.25, .01, back=True)
     h.close()
@@ -482,6 +486,7 @@ def stadium():
     slope(f, Z('a9adad'), -1.5, W+1.5, -D-1.8, .6, R1+.35, R0+.35, .3)
     f.box(M('c4c6c5'), -1.5, W+1.5, R1-.7, R1+.35, -D-1.9, -D-1.75, back=True)
     f.box(M('c4c6c5'), -1.5, W+1.5, R0-.05, R0+.35, .55, .7, back=True)
+    slope(f, WHITE, -1.6, -1.4, -D-1.9, .7, R1+.4, R0+.4, 1.2)   # deep fascia on the west end
     # floodlight mast seen over the west wall
     mast = scene.part('Estadio', 'Torre de luz del estadio')
     c = (2300.5, -6695.0)
@@ -519,6 +524,10 @@ def yellow_house():
         g.wall(yel, 0, g.width, h.base, 2.9, hs)
     h.close()
     cap(h.core, C('8e8a82'), h.shape, h.floor+2.9)
+    # one-storey wing 4 m west of the outline
+    wing = rect(f, -4.0, .1, -D, 0)
+    prism(h.core, yel, wing, h.floor+h.base-.1, h.floor+2.9, C('8e8a82'))
+    roof(h.core, rect(f, -4.0, 3.6, -D, 0), h.floor+2.92, Z('7a6a5c'), 'shed', .4, .3, along=f.a, gable=yel)
     roof(h.core, rect(f, 6.08, 13.35, -1.74, 2.43), h.floor+2.9, Z('7a6a5c'), 'shed', .3, .3, along=f.a, gable=yel)
     cap(h.core, C('8e8a82'), body, h.floor+2.92)
     # partial upper floor

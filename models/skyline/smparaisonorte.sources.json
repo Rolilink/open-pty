@@ -22,7 +22,7 @@
   "title": "OpenStreetMap way 387218858 · Stadium grandstand",
   "date": "2025-01-14",
   "url": "https://www.openstreetmap.org/way/387218858/history/3",
-  "modifications": "Mapped geometry projected to scene metres. Observed: S, W (1167525491350943, 340462202385824, 307920812175737, 1198549134884634, 916763400203341): back wall of a grandstand with grey base and blue and dark grey painted bands, steel trusses and a cantilevered roof; one floodlight mast near the west wall (278167572023601, 340462202385824). Left plain or unseen: N, E and the whole interior; the pitch side is a plain stepped mass. Estimates: grandstand 41 m long ±6 and 10 m deep ±3, wall top 9.1 m ±1.0, roof 11.8 to 12.7 m ±1.2, mast 20 m ±3."
+  "modifications": "Mapped geometry projected to scene metres. Observed: S, W (1167525491350943, 340462202385824, 307920812175737, 1198549134884634, 916763400203341): back wall of a grandstand with grey base and blue and dark grey painted bands, steel trusses and a cantilevered roof with a deep white fascia on its west end; one floodlight mast near the west wall (278167572023601, 340462202385824). Left plain or unseen: N, E and the whole interior; the pitch side is a plain stepped mass. Estimates: grandstand 41 m long ±6 and 10 m deep ±3, wall top 9.1 m ±1.0, roof 11.8 to 12.7 m ±1.2, mast 20 m ±3, west roof fascia 1.2 m deep ±0.3."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -106,7 +106,7 @@
   "title": "OpenStreetMap way 387217183 · One-storey clinic",
   "date": "2025-10-28",
   "url": "https://www.openstreetmap.org/way/387217183/history/4",
-  "modifications": "Mapped geometry projected to scene metres. Observed: S, W (289912910825194, 278167572023601, 2115594092110162, 1399214358146593): peach walls, red-brown sheet gable roof, covered walk on slim posts, barred louvre windows, recessed entrance, blank eave sign, railed ramp and tubular gates; condensers and two windows on the west gable. Left plain or unseen: N, E (east gable only glimpsed behind vehicles, left plain). Estimates: eave 3.0 m ±0.4, ridge 5.6 m ±0.7, covered walk 1.8 m deep ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Observed: S, W (289912910825194, 278167572023601, 2115594092110162, 1399214358146593): peach walls, red-brown sheet gable roof, covered walk on slim posts, barred louvre windows, deep dark recessed entrance, blank eave sign, railed ramp and tubular gates; condensers and two windows on the west gable. Left plain or unseen: N, E (east gable only glimpsed behind vehicles, left plain). Estimates: eave 3.0 m ±0.4, ridge 5.6 m ±0.7, covered walk 1.8 m deep ±0.5, entrance recess 3.5 m deep ±1.0."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -118,7 +118,7 @@
   "title": "OpenStreetMap way 387218857 · Fire station",
   "date": "2025-01-02",
   "url": "https://www.openstreetmap.org/way/387218857/history/3",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 2. Observed: S, SW, SE (278167572023601, 1198549134884634, 468381799186138): tall hall with red fascia, two open truck bays, red central pier with a three-pane window, arched cream panel and small niche, slim corner columns. Left plain or unseen: N, W and E behind the canopy. Estimates: roof 5.6 m ±0.5, bay clearance 4.15 m ±0.4, bays 7.6 m and 9.3 m wide ±0.8, bay depth 16 m ±4."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 2. Observed: S, SW, SE (278167572023601, 1198549134884634, 468381799186138): tall hall with red fascia that returns along the east side, two open truck bays, red central pier with a three-pane window, arched cream panel and small niche, slim corner columns. Left plain or unseen: N, W and E behind the canopy, apart from the red fascia return. Estimates: roof 5.6 m ±0.5, bay clearance 4.15 m ±0.4, bays 7.6 m and 9.3 m wide ±0.8, bay depth 16 m ±4, east fascia return 8 m ±2."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -154,7 +154,7 @@
   "title": "OpenStreetMap way 1351270550 · Yellow house with upper floor",
   "date": "2025-01-14",
   "url": "https://www.openstreetmap.org/way/1351270550/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SW (296857793483354, 2371857939870518, 1373300113358345): yellow ground floor with green plinth and green awning, partial upper floor with a grey band under a gable roof, outside stair on the east. Left plain or unseen: N, W, E. Estimates: ground floor eave 2.9 m ±0.4, upper eave 5.8 m ±0.7, ridge 6.7 m ±0.8."
+  "modifications": "Mapped geometry projected to scene metres. Tagged levels: 1. Observed: S, SW (296857793483354, 2371857939870518, 1373300113358345): yellow ground floor about 17 to 18 m wide, with a plain west stretch, green plinth and green awning, partial upper floor with a grey band under a gable roof, outside stair on the east. Left plain or unseen: N, W, E. Estimates: ground floor eave 2.9 m ±0.4, upper eave 5.8 m ±0.7, ridge 6.7 m ±0.8, front 17.4 m wide ±2 including a 4 m west wing; wing depth 9.5 m is assumed."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -207,7 +207,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 289912910825194 by kaart_1, CC BY-SA 4.0",
-  "observations": "Clinic front: covered walk, window rhythm, entrance position, ramp and eave sign",
+  "observations": "Clinic front: covered walk, window rhythm, position and deep dark recess of the entrance, ramp and eave sign",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -259,7 +259,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 1198549134884634 by kaart_1, CC BY-SA 4.0",
-  "observations": "Fire station east side, civic building front and the west end of the stadium wall",
+  "observations": "Fire station east side with its long red fascia return, civic building front and the west end of the stadium wall",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -441,7 +441,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 307920812175737 by kaart_1, CC BY-SA 4.0",
-  "observations": "Stadium wall height, sliding gate and west end of the grandstand",
+  "observations": "Stadium wall height, sliding gate, west end of the grandstand and the deep white fascia on that end of its roof",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -545,7 +545,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 296857793483354 by kaart_1, CC BY-SA 4.0",
-  "observations": "Yellow house with its upper floor and the brown-roofed house behind",
+  "observations": "Yellow house with its upper floor and overall front width, and the brown-roofed house behind",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -623,7 +623,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 2371857939870518 by kaart_1, CC BY-SA 4.0",
-  "observations": "West part of the yellow house and its green awning",
+  "observations": "West part of the yellow house, its plain west stretch and green awning",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",

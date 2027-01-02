@@ -5,18 +5,18 @@ Mapped (OpenStreetMap): the station outline w684868253, both side platforms
 w684887077 and w684887078, the covered footbridges w1324840697 and w1324840698
 with their footways, the two stair enclosures w1324840696 and w1324840699 with
 their covered steps, and the entrances n12259341074 and n12259341099. The rails
-and girders are drawn by the viewer; rail top 38.13 m comes from plan['rails'].
+and girders are drawn by the viewer; rail top 41.13 m comes from plan['rails'].
 Observed (Mapillary, January 2024, and one Commons photo): seven concrete
 crossbeams on pairs of round columns, a ribbed steel deck, closed service boxes
 in the two bays at each end and an open concourse with blue glass screens in
 the two middle bays. Escalators climb outward along the boxes to landings at
-platform level. An arched steel truss canopy with turquoise skylights carries a
-corrugated skirt that drops low over the concourse and is cut back over the
-escalators. Both stair enclosures have a sloped clad tube over a recessed wall,
+platform level. An arched steel truss canopy carries a corrugated skirt that
+drops low over the concourse and is cut back over the escalators. Long
+transverse skylights cross its north half, small patches mark the south half
+and one broad longitudinal band runs near the crown over the two western bays. Both stair enclosures have a sloped clad tube over a recessed wall,
 a portal with a cantilevered canopy and a tower with recessed openings.
-Estimated: every height, width and depth. The viewer's rail sits lower over the
-road than the real one, so the concourse, the bridges and the stairs are
-compressed vertically. The south side of the station repeats the north side,
+Estimated: every height, width and depth. All levels hang from the rail top,
+with the concourse floor 5.75 m below it. The south side of the station repeats the north side,
 as the Commons photo suggests. Back walls of the stair enclosures are plain.
 """
 from math import ceil, cos, hypot, pi, sin
@@ -225,7 +225,7 @@ FLOOR_C, PLAT_C = F('a9a69e', 'paver'), F('b3b0a8', 'paver')
 RAIL = rail_at(scene, *O)[0][1][2]
 GIRDER = RAIL-1.6
 PLAT = RAIL+1.2
-FLOOR = RAIL-4.45          # concourse and bridge floor
+FLOOR = RAIL-5.75          # concourse and bridge floor
 SOFFIT = FLOOR-.25
 CLEAR = 5.4                # half width kept free around both tracks
 BOX = 8.7                  # half width of the service boxes
@@ -252,9 +252,9 @@ streets = union_all([lanes, *[line.buffer(w/2+.8) for ref, w, line in scene.road
 
 
 # Supports -------------------------------------------------------------------------
-def crossbeam(u, half, deep=1.45, end=.7, w=1.25):
+def crossbeam(u, half, deep=1.45, end=.7, w=1.25, south=None):
     top = FLOOR-.02
-    st = [(-half, end), (-3.5, deep), (2.5, deep), (half, end)]
+    st = [(-half, end), (-3.5, deep), (2.5, deep), (south or half, end if not south else .4)]
     for (a, da), (b, db) in zip(st, st[1:]):
         lo = [(u-w, a, top-da), (u+w, a, top-da), (u+w, b, top-db), (u-w, b, top-db)]
         hexa(supports, CONC, lo, [(p, q, top) for p, q, _ in lo])
@@ -268,7 +268,7 @@ def column(u, v, top, r=.85):
             if c.distance(streets) > r+.1 and c.distance(lanes) > r+.7:
                 post(supports, CONC, u+du, v+dv, foot(u+du, v+dv), top, r, 16)
                 post(fine, CONC_D, u+du, v+dv, top-.5, top, r+.04, 16)
-                for k in range(1, 6):
+                for k in range(1, 9):
                     y = walk(u+du, v+dv)+k*1.2
                     if y < top-.8:
                         post(fine, CONC_D, u+du, v+dv, y, y+.03, r+.012, 16)
@@ -278,7 +278,7 @@ def column(u, v, top, r=.85):
 
 for i, u in enumerate(XS):
     half = BOX+.9 if i in (0, 6) else WIDE+.9
-    crossbeam(u, half)
+    crossbeam(u, half, south=5.0 if i == 0 else None)   # headroom over Calle Progreso
     for v in (-3.6, 1.7):
         cu, cv = column(u, v, FLOOR-1.3)
         if cu != u:      # carry the last pair on a short corbel clear of the link road
@@ -348,7 +348,7 @@ def slope_screen(u0, y0, u1, y1, v, h=1.0, color=V('7d939c')):
 
 # Service boxes --------------------------------------------------------------------
 BR = {'n': (29.3, 36.2), 's': (28.9, 35.9)}
-BH = 3.5                   # bridge height over its floor
+BH = 3.8                   # bridge height over its floor
 
 
 def service_box(a, b, outer_end):
@@ -364,15 +364,15 @@ def service_box(a, b, outer_end):
                 u0, u1 = BR['n' if s < 0 else 's']
                 holes.append((u0-a+.3, u1-a-.3, FLOOR, FLOOR+BH-.3, .3, 'open'))
             elif far_bay:
-                holes.append((c-1.8, c+1.8, FLOOR+2.8, FLOOR+4.1, .3, 'louvre'))
+                holes.append((c-2.0, c+2.0, PLAT-3.2, PLAT-1.8, .3, 'louvre'))
             else:
                 c2 = c+outer_end*2.2
-                holes.append((c2-2.4, c2+2.4, FLOOR+2.9, FLOOR+4.1, .3, 'louvre'))
+                holes.append((c2-2.4, c2+2.4, PLAT-3.1, PLAT-1.8, .3, 'louvre'))
         w.fill(CLAD, FLOOR, PLAT, holes, jamb=CLAD_D, thick=.25, inner=CLAD_D)
         w.joints(FLOOR+.1, PLAT, 1.6, 1.35, holes)
     e = a if outer_end < 0 else b
     w = Wall(core, fit, fine, (e, -BOX), (e, BOX), (outer_end, 0))
-    holes = [(BOX+6.6, BOX+7.7, FLOOR+1.6, FLOOR+2.7, .25, 'louvre')] if outer_end < 0 else []
+    holes = [(BOX+6.6, BOX+7.7, FLOOR+2.4, FLOOR+3.5, .25, 'louvre')] if outer_end < 0 else []
     w.fill(CLAD, FLOOR, GIRDER-.05, holes, jamb=CLAD_D, thick=.25, inner=CLAD_D)
     for s0, s1 in ((0, BOX-CLEAR), (BOX+CLEAR, 2*BOX)):
         w.fill(CLAD, GIRDER-.05, PLAT, (), s0, s1, thick=.25, inner=CLAD_D)
@@ -388,7 +388,7 @@ def service_box(a, b, outer_end):
     # face toward the concourse
     e = b if outer_end < 0 else a
     w = Wall(core, fit, fine, (e, -BOX), (e, BOX), (-outer_end, 0))
-    holes = [(BOX-3.5, BOX+3.5, FLOOR, GIRDER-.3, .3, 'open' if outer_end > 0 else 'door'),
+    holes = [(BOX-3.5, BOX+3.5, FLOOR, min(GIRDER-.3, FLOOR+BH-.3), .3, 'open' if outer_end > 0 else 'door'),
              (BOX-6.5, BOX-4.5, FLOOR, FLOOR+2.3, .2, 'door'), (BOX+4.5, BOX+6.5, FLOOR, FLOOR+2.3, .2, 'door')]
     w.fill(CLAD_D, FLOOR, GIRDER-.05, holes, thick=.25)
     for s0, s1 in ((0, BOX-CLEAR), (BOX+CLEAR, 2*BOX)):
@@ -421,7 +421,7 @@ def escalator(s, base, top):
     slope_screen(knee, PLAT, end, PLAT, v1-s*.1)
     screen(end, s*BOX, end, v1-s*.1, PLAT, 1.1)
     # treads
-    n = 30
+    n = 36
     for k in range(n):
         t = (k+.5)/n
         u, y = base+(knee-base)*t, FLOOR+(PLAT-FLOOR)*t
@@ -434,7 +434,7 @@ def escalator(s, base, top):
 for s in (-1, 1):
     e0 = escalator(s, XS[2], XS[1])
     e1 = escalator(s, XS[4], XS[5])
-    screen(XS[2], s*(WIDE-.8), XS[4], s*(WIDE-.8), FLOOR, 1.6, step=2.4)
+    screen(XS[2], s*(WIDE-.8), XS[4], s*(WIDE-.8), FLOOR, 1.8, step=2.4)
     screen(XS[2]+.2, s*(BOX-.1), XS[4]-.2, s*(BOX-.1), PLAT, 1.2)
     screen(XS[0]+.1, s*(BOX-.1), e0, s*(BOX-.1), PLAT, 1.15)
     screen(e1, s*(BOX-.1), XS[6]-.1, s*(BOX-.1), PLAT, 1.15)
@@ -454,7 +454,7 @@ def arch(v):
     return SHOULDER+(CROWN-SHOULDER)*(1-t**2.3)**.62
 
 
-LOW = FLOOR+2.5
+LOW = FLOOR+3.0
 
 
 def skirt_v(y):
@@ -470,6 +470,7 @@ hem = lambda u: interp(profile, u)
 
 NV = 20
 vs = [-HALF+2*HALF*i/NV for i in range(NV+1)]
+vs[15:17] = [7.0, 9.0]     # edges of the small skylights on the south half
 # Stations along the canopy, with one skylight strip in every half bay.
 knees = [u for u, _ in profile]
 strips = [(XS[0]+2.6+7.1*k, XS[0]+4.4+7.1*k) for k in range(12)]
@@ -510,7 +511,13 @@ for a, b in zip(cuts, cuts[1:]):
     for i in range(NV):
         vm = (vs[i]+vs[i+1])/2
         q = [roof_pt(a, i), roof_pt(b, i), roof_pt(b, i+1), roof_pt(a, i+1)]
-        glass = (lit and abs(vm) < 11.2) or (4.1 < abs(vm) < 5.6 and XS[0] < a < XS[6]-2)
+        # long strips on the north half, 2 m patches on the south half
+        glass = lit and (-11.2 < vm < -1.3 or 7.0 < vm < 9.0)
+        # broad band near the crown over the two western bays, narrow beyond them
+        if strips[0][0] <= a < XS[2]:
+            glass = glass or -5.6 < vm < -1.3
+        elif XS[2] <= a < XS[4]:
+            glass = glass or -5.6 < vm < -4.1
         panel(shell, SKY if glass else ROOF, SKY_IN if glass else ROOF_IN, q, normal(vm))
 
 # Skirt in horizontal bands; two of them are translucent over the concourse.
@@ -653,11 +660,11 @@ def bridge(ref, name, u0, u1, v0, v1):
     for u, o in ((u0, -1), (u1, 1)):
         box(part, CLAD_D, u, u-o*.3, a, b, SOFFIT-.4, FLOOR)
         w = Wall(part, mid, near, (u, a), (u, b), (o, 0))
-        w.fill(CLAD, FLOOR, FLOOR+2.1, thick=.25, inner=CLAD_D)
-        w.reveal(CLAD_D, 0, w.w, FLOOR+2.1, FLOOR+2.3, 0, -.12)
-        w.fill(CLAD_D, FLOOR+2.1, FLOOR+2.3, d=-.12, thick=.13)
-        w.fill(LIGHT, FLOOR+2.3, FLOOR+BH-.3, thick=.25, inner=CLAD_D)
-        w.joints(FLOOR, FLOOR+2.1, 1.5, 1.05)
+        w.fill(CLAD, FLOOR, FLOOR+2.3, thick=.25, inner=CLAD_D)
+        w.reveal(CLAD_D, 0, w.w, FLOOR+2.3, FLOOR+2.5, 0, -.12)
+        w.fill(CLAD_D, FLOOR+2.3, FLOOR+2.5, d=-.12, thick=.13)
+        w.fill(LIGHT, FLOOR+2.5, FLOOR+BH-.3, thick=.25, inner=CLAD_D)
+        w.joints(FLOOR, FLOOR+2.3, 1.5, 1.15)
     for u in (u0+1.8, u1-1.8):
         box(near, M('f2f0e6'), u-.1, u+.1, a+1, b-1, FLOOR+BH-.36, FLOOR+BH-.3)
     return part
@@ -698,7 +705,9 @@ def enclosure(ref, name, ent, side, front, back, west, east, t0, portal, br, sha
     low = min(scene.terrain(*p) for p in shape.exterior.coords)-.5
     # floor inside the outline, flush with the sidewalk at the entrance
     prism(part, CONC_D, shape.buffer(-.02, join_style='mitre'), low, lambda x, z: scene.walk_y(x, z)-.01, top=F('aaa59a', 'broom'))
-    box(part, CONC_D, eu-.6, eu+.6, ev-.6, ev+.6, low, g, top=F('aaa59a', 'broom'), under=False)
+    pad = Polygon([G(eu+du, ev+dv) for du, dv in ((-.6, -.6), (.6, -.6), (.6, .6), (-.6, .6))])
+    prism(part, CONC_D, pad, low, scene.walk_y, top=F('aaa59a', 'broom'))
+    assert abs(walk(eu, ev)-g) < .01 and low < g-1
     land = g+.66
     o = -side                      # direction from the front face into the building
     V_ = lambda d: front+o*d       # depth behind the front face
@@ -723,10 +732,10 @@ def enclosure(ref, name, ent, side, front, back, west, east, t0, portal, br, sha
         handrail(near, [((west+portal)/2+1.2, s0, g), ((west+portal)/2+1.2, s0+1.3, land)])
 
     # profile of the stair line
-    k0, k1 = portal+3.6, t0-2.0
+    k0, k1 = portal+3.0, t0-1.6
     line = [(portal, land), (k0, land), (k1, FLOOR), (t0, FLOOR)]
     box(part, CONC, portal, k0, V_(.3), V_(W-.3), low, land, top=F('77756f', 'paver'), under=False)
-    nfl = 3
+    nfl = 4
     run = (k1-k0)/nfl
     for f in range(nfl):
         a, ya = k0+run*f, land+(FLOOR-land)*f/nfl
@@ -839,7 +848,7 @@ def check():
                 p = Point(x, z)
                 if RAIL-.01 <= y <= RAIL+5.3:
                     assert min(t.distance(p) for t in tracks) > 1.8, (part.name, L(p.coords[0]), y)
-                if y < 34 and keep.contains(p):
+                if y < FLOOR+1 and keep.contains(p):
                     assert y-scene.road_y(x, z) >= 5, (part.name, L((x, z)), y)
 
 
@@ -847,4 +856,4 @@ if __name__ == '__main__':
     check()
     scene.build('Elevated Paraíso station of Metro Line 2 in San Miguelito: arched steel truss canopy, side screens, '
                 'concourse and service boxes on a ribbed deck over round columns, two covered footbridges and two '
-                'enclosed stairs. Heights and widths are estimates fitted to the viewer rail level.')
+                'enclosed stairs. Heights and widths are estimates fitted to the viewer rail level of 41.13 m.')

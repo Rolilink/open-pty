@@ -34,7 +34,7 @@
   "title": "OpenStreetMap node 12259341099 · South entrance",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/node/12259341099/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: 916763400203341, 1167525491350943. Left plain or unseen: none noted. Estimates: Threshold at sidewalk level."
+  "modifications": "Mapped geometry projected to scene metres. Observed: 916763400203341, 1167525491350943. Left plain or unseen: none noted. Estimates: Threshold at sidewalk level, 26.38 m absolute."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -46,7 +46,7 @@
   "title": "OpenStreetMap way 1266553499 · North covered steps",
   "date": "2024-06-21",
   "url": "https://www.openstreetmap.org/way/1266553499/history/2",
-  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the enclosure, 1167525491350943, 340462202385824. Left plain or unseen: Interior flights inferred. Estimates: Rise 6.2 m ±0.5 in three flights."
+  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the enclosure, 1167525491350943, 340462202385824. Left plain or unseen: Interior flights inferred. Estimates: Rise 8.0 m ±0.5 in four flights."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -58,7 +58,7 @@
   "title": "OpenStreetMap way 1266553500 · Footway across the station",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1266553500/history/3",
-  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the north footbridge, 1167525491350943, 1373300113358345. Left plain or unseen: Interior. Estimates: Floor at 33.7 m absolute ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the north footbridge, 1167525491350943, 1373300113358345. Left plain or unseen: Interior. Estimates: Floor at 35.4 m absolute ±0.5."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -70,7 +70,7 @@
   "title": "OpenStreetMap way 1266553503 · Footway on the south footbridge",
   "date": "2024-06-21",
   "url": "https://www.openstreetmap.org/way/1266553503/history/2",
-  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the south footbridge, 253269221214442, 1373300113358345. Left plain or unseen: Interior. Estimates: Floor at 33.7 m absolute ±0.5."
+  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the south footbridge, 253269221214442, 1373300113358345. Left plain or unseen: Interior. Estimates: Floor at 35.4 m absolute ±0.5."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -82,7 +82,7 @@
   "title": "OpenStreetMap way 1266553504 · South covered steps",
   "date": "2024-06-21",
   "url": "https://www.openstreetmap.org/way/1266553504/history/2",
-  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the enclosure, 1167525491350943, 253269221214442. Left plain or unseen: Interior flights inferred. Estimates: Rise 6.6 m ±0.5 in three flights."
+  "modifications": "Mapped geometry projected to scene metres. Observed: Inside the enclosure, 1167525491350943, 253269221214442. Left plain or unseen: Interior flights inferred. Estimates: Rise 8.3 m ±0.5 in four flights."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -142,7 +142,7 @@
   "title": "OpenStreetMap way 684868253 · Paraíso elevated station",
   "date": "2024-10-18",
   "url": "https://www.openstreetmap.org/way/684868253/history/9",
-  "modifications": "Mapped geometry projected to scene metres. Observed: North side 307920812175737, 340462202385824, 379464898414299, 1198549134884634; west end 278167572023601, 1249422626019050, 468381799186138 and Commons 168342829; east end 1373300113358345, 296857793483354, 2371857939870518; underside 1167525491350943, 253269221214442; south side glimpsed in Commons 168342829. Left plain or unseen: South side mostly unseen and mirrored from the north side; interior left plain. Estimates: Canopy crown 12.2 m ±1.5 over the rail, width 27.6 m ±2; box width 17.4 m ±1.5; concourse floor 4.4 m ±0.5 under the rail; bays 14.2 m ±1; columns 1.7 m ±0.2 across."
+  "modifications": "Mapped geometry projected to scene metres. Observed: North side 307920812175737, 340462202385824, 379464898414299, 1198549134884634; west end 278167572023601, 1249422626019050, 468381799186138 and Commons 168342829; east end 1373300113358345, 296857793483354, 2371857939870518; underside 1167525491350943, 253269221214442; south side glimpsed in Commons 168342829. Left plain or unseen: South side mostly unseen and mirrored from the north side; interior left plain. Estimates: Canopy crown 12.2 m ±1.5 over the rail, width 27.6 m ±2; box width 17.4 m ±1.5 and depth 7.0 m ±0.7; concourse floor 5.75 m ±0.5 under the rail (35.4 m absolute); bays 14.2 m ±1; columns 1.7 m ±0.2 across."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -154,7 +154,7 @@
   "title": "OpenStreetMap way 1324840696 · North stair enclosure",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324840696/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: South side 1167525491350943, 253269221214442, 379464898414299; west portal 340462202385824, 916763400203341; east face 428939256502513, 1373300113358345. Left plain or unseen: North side. Estimates: Tower top 11.4 m ±1 over the sidewalk; tube 3.5 m ±0.5 high; landing 0.66 m ±0.3."
+  "modifications": "Mapped geometry projected to scene metres. Observed: South side 1167525491350943, 253269221214442, 379464898414299; west portal 340462202385824, 916763400203341; east face 428939256502513, 1373300113358345. Left plain or unseen: North side. Estimates: Tower top 13.5 m ±1 over the sidewalk; tube 3.8 m ±0.5 high; landing 0.66 m ±0.3."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -166,7 +166,7 @@
   "title": "OpenStreetMap way 1324840697 · North footbridge",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324840697/history/2",
-  "modifications": "Mapped geometry projected to scene metres. Observed: West side 1167525491350943, 340462202385824; east side 1373300113358345, 2371857939870518; underside 428939256502513. Left plain or unseen: none noted. Estimates: Floor 7.7 m ±1 over the road, body 4.1 m ±0.5 deep."
+  "modifications": "Mapped geometry projected to scene metres. Observed: West side 1167525491350943, 340462202385824; east side 1373300113358345, 2371857939870518; underside 428939256502513. Left plain or unseen: none noted. Estimates: Floor 9.4 m ±1 over the road, body 4.4 m ±0.5 deep."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -178,7 +178,7 @@
   "title": "OpenStreetMap way 1324840698 · South footbridge",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324840698/history/2",
-  "modifications": "Mapped geometry projected to scene metres. Observed: West side 1167525491350943, 253269221214442; east side 1373300113358345, 793770182284079. Left plain or unseen: none noted. Estimates: Floor 8.3 m ±1 over the road, body 4.1 m ±0.5 deep."
+  "modifications": "Mapped geometry projected to scene metres. Observed: West side 1167525491350943, 253269221214442; east side 1373300113358345, 793770182284079. Left plain or unseen: none noted. Estimates: Floor 10.0 m ±1 over the road, body 4.4 m ±0.5 deep."
  },
  {
   "creator": "OpenStreetMap contributors",
@@ -190,7 +190,7 @@
   "title": "OpenStreetMap way 1324840699 · South stair enclosure",
   "date": "2024-10-17",
   "url": "https://www.openstreetmap.org/way/1324840699/history/1",
-  "modifications": "Mapped geometry projected to scene metres. Observed: North side 1167525491350943, 253269221214442; east face 1373300113358345, 793770182284079; west portal partly in 916763400203341, 1167525491350943. Left plain or unseen: South side; west face largely hidden. Estimates: Tower top 12.2 m ±1 over the sidewalk; tube 3.5 m ±0.5 high; landing 0.66 m ±0.3."
+  "modifications": "Mapped geometry projected to scene metres. Observed: North side 1167525491350943, 253269221214442; east face 1373300113358345, 793770182284079; west portal partly in 916763400203341, 1167525491350943. Left plain or unseen: South side; west face largely hidden. Estimates: Tower top 14.3 m ±1 over the sidewalk; tube 3.8 m ±0.5 high; landing 0.66 m ±0.3."
  },
  {
   "captureId": "307920812175737",
@@ -337,7 +337,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 278167572023601 by kaart_1, CC BY-SA 4.0",
-  "observations": "West end: arched Warren truss, longitudinal skylight, box width and the pair of round columns.",
+  "observations": "West end: arched Warren truss, broad longitudinal skylight near the crown on the north half, box width and the pair of round columns.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -441,7 +441,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 468381799186138 by kaart_1, CC BY-SA 4.0",
-  "observations": "Tapered concrete crossbeam under the west box and the small louvre on its end wall.",
+  "observations": "Tapered concrete crossbeam under the west box, the small louvre on its end wall, and long skylight strips on the north half with small patches on the south half.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -571,7 +571,7 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
   "terms": "https://help.mapillary.com/hc/en-us/articles/115001770409-CC-BY-SA-license-for-open-data",
   "attribution": "Mapillary 296857793483354 by kaart_1, CC BY-SA 4.0",
-  "observations": "East end elevation and the width of the canopy relative to the box.",
+  "observations": "East end elevation, the width of the canopy relative to the box and the skylight strips confined to the north half.",
   "verified": true,
   "reviewed": "2027-01-02",
   "modifications": "Consulted for factual visual observations. The model has independent geometry and materials. No part of the photograph is embedded.",
@@ -593,8 +593,8 @@
   "license": "CC0-1.0",
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "attribution": "Estación Paraíso L2 -2025.jpg by José Chuito, Wikimedia Commons, CC0.",
-  "observations": "Arched Warren truss at the west end, longitudinal and transverse skylights, roof columns with struts, the louvre on the west wall and the matching escalator landing on the south side.",
-  "modifications": "Consulted for factual visual observations. Arched Warren truss at the west end, longitudinal and transverse skylights, roof columns with struts, the louvre on the west wall and the matching escalator landing on the south side. No tracing, textures or embedded pixels.",
+  "observations": "Arched Warren truss at the west end, the broad longitudinal skylight and transverse skylights, roof columns with struts, the louvre on the west wall and the matching escalator landing on the south side.",
+  "modifications": "Consulted for factual visual observations. Arched Warren truss at the west end, the broad longitudinal skylight and transverse skylights, roof columns with struts, the louvre on the west wall and the matching escalator landing on the south side. No tracing, textures or embedded pixels.",
   "shareAlike": "No share-alike requirement under CC0. Keep the source record for credit and reproducibility.",
   "verified": true,
   "dateBasis": "Commons upload of this file version. Taken 2025-04-12."
