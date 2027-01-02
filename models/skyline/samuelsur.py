@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Avenida Samuel Lewis, south side · a beige tower, a dark tower, P.H. Omega, Torre Generali, AFRA and Plaza Globus.
+"""Avenida Samuel Lewis, south side · a beige tower, a dark tower, P.H. Omega, a building on
+round columns, Torre Generali, AFRA and Plaza Globus.
 
 Mapped: positions and outlines from OpenStreetMap. Ground level comes from the shared terrain. No height is mapped.
 Measured on open street panoramas with camera poses solved on mapped corners: see the numbers beside each
@@ -261,7 +262,7 @@ def foot(ref):
 def beige():
     """w416481794 and w382489831. Shaft top 100.6 ± 2.4, 22 ribbed bands at 3.14 m. Podium 20.7 to 26.8 ± 0.7, not mapped:
     its avenue corners were solved at (-434.8, -1516.5) and (-400.8, -1537.9), ± 2 m and ± 0.7 m."""
-    cream, pale, dark = ('Concrete', 'a8916a'), ('Concrete', 'dfcca6'), ('Glass', '2a2c2d')
+    cream, pale, dark = ('Concrete', 'ada18d'), ('Concrete', 'd8cfbd'), ('Glass', '2a2c2d')
     A = ccw(foot('w416481794'))
     t = Obra('w416481794', 'Torre beige', Polygon(A).centroid.coords[0])
     top, low, pitch = 100.6, 26.8, 3.14
@@ -291,7 +292,7 @@ def beige():
     p = Obra('w382489831', 'Podio beige', m(20, 10))
     y0, y1, y2, y3 = 20.7, 22.75, 23.85, 26.8
     glass = ('Glass', '35424b')
-    p.prisma(cream, box, y0, y1, False, foot=('Concrete', 'a39274'))
+    p.prisma(cream, box, y0, y1, False, foot=('Concrete', 'a19a8b'))
     p.prisma(glass, fuera(box, -.5, True), y1, y2, False)
     p.prisma(cream, box, y2, y3, ROOF)
     for y, up in ((y1, True), (y2, False)):
@@ -340,7 +341,7 @@ def beige():
         if f.width > 20:
             f.quad(('Metal', '20242c'), 10.2, 15.5, 18.97, 20.2, .1, f.near)       # blank dark sign panels
             f.quad(('Metal', '5b5a62'), 2.0, 6.6, 19.2, 20.1, .1, f.near)
-    for u, d in ((3.4, 2.6), (9.6, 2.6), (1.2, 16), (1.2, 30.5)):
+    for u, d in ((3.4, 2.6), (9.6, 2.6), (3.2, 33.9)):
         p.caja(cream, [m(u+a, d+b) for a, b in ((-.3, -.55), (.3, -.55), (.3, .55), (-.3, .55))], scene.ground(*m(u, d))-.2, y0)
     b = ccw(foot('w382489831'))                                # low garage block on its own outline
     g = Obra('w382489831 bajo', 'Garaje blanco', Polygon(b).centroid.coords[0])
@@ -354,52 +355,67 @@ def beige():
 
 
 def oscura():
-    """w416481795, w382493740 and w382498098. Front slab top 85.5 ± 1.8, rear slab about 112, core 113 ± 2.6.
-    Cream lines every 2.07 m; they are sills and heads, so the storey count is not read from them."""
+    """w416481795, w382493740 and w382498098. Seven cameras solved together: front slab 85.5 ± 1.2, west slab
+    102.3 ± 1.7, upper slab 110.1 ± 1.6 behind a plain cream frame, oblique core 113.4 ± 1.6. The tops of the upper slab and the core
+    stand up to 3.5 m off the mapped corners (corners ± 1.5 m). Cream lines every 2.07 m; they are sills and heads, so the storey count is not read from them."""
     F = foot('w416481795')
     cream, pale, glass = ('Concrete', 'cfc8ba'), ('Concrete', 'd9d3c7'), ('Glass', '27313a')
     white = ('Concrete', 'dcdcda')
     t = Obra('w416481795', 'Torre oscura', (-362, -1535))
     d0, d1, d2, d3, d4, d5, d6, d7, d8 = F
-    P = (-376.4, -1535.5)                                       # solved pier of the rear slab
-    K = (-359.2, -1530.3)                                       # where its north face meets the core
-    # Three cameras put the south-west corner of the front slab 5.6 m beyond the mapped one (± 1.5 m).
-    D, I, X = (-369.3, -1538.5), (-366.4, -1532.5), (-364.6, -1538.1)
+    P, I2 = (-376.9, -1536.0), (-369.6, -1534.5)                # west slab: front pier and where it meets the upper slab
+    L1, C3, Q1 = (-367.8, -1543.2), (-349.4, -1540.6), (-345.9, -1536.3)
+    U0, U1, E1 = (-355.55, -1521.2), (-371.6, -1524.2), (-358.6, -1521.75)
+    K1, K2, C6, N1 = (-342.5, -1530.6), (-352.35, -1522.65), (-346.65, -1535.5), (-356.5, -1527.5)
+    # Three cameras put the south-west corner of the front slab 5 m beyond the mapped one (± 1 m).
+    D = (-370.6, -1540.2)
     step = 2.07
 
-    def losa(ring, faces, low, top, stop, piers=1.25):
-        """Glazed slab: closed body, cream lines on the listed edges, corner piers and a cream cap."""
+    def losa(ring, faces, low, top, piers=(1.25, 1.25), cap=1.5, tint=True):
+        """Glazed slab: closed body, cream lines on the listed edges, corner piers (left, right) and a plain cream cap."""
         ring = ccw(ring)
-        t.prisma(glass, ring, low, top-1.5, False)
-        t.banda(pale, ring, top-1.5, top, .3, -.3, True)
+        t.prisma(glass, ring, low, top-cap, False)
+        t.banda(pale, ring, top-cap, top, .3, -.3, True)
         t.plano(ROOF, ring, top-.5)
         for p, q in zip(ring, ring[1:]+ring[:1]):
             if not any(dist(p, a)+dist(q, b) < .1 or dist(p, b)+dist(q, a) < .1 for a, b in faces):
                 continue
-            w = dist(p, q)
-            a, b = hacia(p, q, piers), hacia(q, p, piers)
+            a, b = hacia(p, q, piers[0]), hacia(q, p, piers[1])
             y = low+.05
-            while y < stop:
+            while y < top-cap-.9:
                 t.banda(pale, [a, b], y, y+.34, .28, ends=False)
                 y += step
             for u, v in ((p, a), (b, q)):
-                t.banda(pale, [u, v], low, top-1.5, .36, lips=False)
-            t.montantes(('Metal', '2c3134'), [a, b], low, top-1.5, 1.45, .07, .05)
-            reflejos(t, [a, b], [(low+.5+step*k, low+step*(k+1)) for k in range(int((stop-low)/step))], glass, (1.5, 2.0, .7), .18, .025, 1.45)
+                t.banda(pale, [u, v], low, top-cap, .36, lips=False)
+            t.montantes(('Metal', '2c3134'), [a, b], low, top-cap, 1.45, .07, .05)
+            reflejos(t, [a, b], [(low+.5+step*k, low+step*(k+1)) for k in range(int((top-cap-2-low)/step))], glass, (1.3, .8), .1, .025, 1.45)
     soffit, a0 = 27.0, 85.5
-    losa([D, d4, d5, d6], [(D, d4), (d4, d5), (d5, d6)], 28.1, a0, 83)
-    losa([I, X, d6, K], [(I, X)], 26.05, a0-.4, 83, .3)          # recessed link between the slabs
+    losa([D, d4, d5, d6], [(D, d4), (d4, d5), (d5, d6)], 28.1, a0)
     t.banda(pale, ccw([D, d4, d5, d6]), soffit, 28.1, .36, -.3, True)
     t.plano(cream, [D, d4, d5, d6], soffit+.05, False)
-    losa([P, d1, d0, d8, K], [(P, d1), (d1, d0), (P, K)], 26.0, 112.0, 109.5)
-    # Blank core with one column of slits on its east face.
-    core = ccw([d7, d8, K, d6])
-    t.prisma(cream, core, 13.3, 113.2, ROOF)
-    t.prisma(cream, ccw([P, d1, d0, d8, K]), 13.3, 26.0, False)   # no photo shows the foot of the rear slab
-    for f, u in ((t.cara(d8, d7), 6.0), (t.cara(d7, d6), 6.8)):
-        for k in range(40):
-            f.quad(NIGHT, u, u+.6, 30+k*step, 31.25+k*step, .09, f.near)
-        f.quad(('Concrete', '8d877b'), u-.05, u+.65, 28, 112.4, .05, f.mid)
+    losa([P, I2, U1, E1, d0, d1], [(P, I2), (d1, P), (d0, d1), (E1, d0)], 26.0, 102.3)
+    # Upper slab: the frame on the avenue side is measured, 6.5 m of blank cap, piers of 3.1 and 1.7 m.
+    inner = [(-350, -1533), (-353, -1526), lerp(K2, N1, .1)]
+    upper = [L1, C3, Q1, lerp(C6, N1, .1), *inner, U0, U1]
+    losa(upper, [(L1, C3)], 26.05, 110.1, (3.1, 1.7), 6.5)
+    for p, q in ((L1, lerp(L1, I2, .96)), ):                    # its west return, seen in the slot beside the pier
+        line = visto([p, q], (-360, -1535))
+        for k in range(38):
+            t.banda(pale, line, 26.1+k*step, 26.44+k*step, .28, ends=False)
+        t.banda(pale, visto([p, hacia(p, q, 1.2)], (-360, -1535)), 26.05, 103.6, .36, lips=False)
+    for p, q in ((C3, Q1), (Q1, lerp(C6, N1, .1)), (U0, lerp(K2, N1, .1))):           # blank walls beside the core
+        t.banda(pale, visto([p, q], (-358, -1531)), 26.05, 103.6, .3, lips=False)
+    # Blank core, and the slit columns of its south-east face and of the walls on both sides of it.
+    t.prisma(cream, ccw([K2, K1, C6, N1]), 13.3, 113.4, ROOF)
+    foot_ = [P, I2, L1, C3, Q1, *inner, U0, E1, d0, d1]
+    t.prisma(cream, ccw(foot_), 13.3, 26.0, False)               # no photo shows the foot of these slabs
+    for p, q, u, o, hi in ((K2, K1, 8.2, .05, 108.1), (Q1, C3, 2.7, .35, 106.3), (U0, lerp(K2, N1, .1), 1.9, .35, 108.1), (Q1, C6, .4, .35, 101.8)):
+        f = t.cara(p, q, (-356, -1532))
+        y = 30.0
+        while y+1.25 < hi:
+            f.quad(NIGHT, u-.25, u+.25, y, y+1.25, o+.06, f.near)
+            y += step
+        f.quad(('Concrete', '8d877b'), u-.3, u+.3, 28, hi, o, f.mid)
 
     # Lobby below the front slab: piers, tall glazing set back, glass canopy.
     brown = ('Glass', '7d7062')
@@ -500,62 +516,91 @@ def oscura():
 
 
 def anexo():
-    """w416481796: low annex in the service passage, about 3.9 m high (± 0.6)."""
-    F = ccw(foot('w416481796'))
+    """w416481796: low annex in the service passage, about 3.9 m high (± 0.6). Its east half lies inside the west block
+    of the scene santuarionacional, 10.4 m west of the church outline (± 0.8): the annex stops 2 cm before that block."""
+    a, b, c, d = foot('w416481796')
+    F = ccw([a, b, lerp(b, c, .49), lerp(a, d, .542)])
     t = Obra('w416481796', 'Anexo', Polygon(F).centroid.coords[0])
     wall = ('Concrete', 'd9cfba')
     y = t.suelo(*F)-.2
     t.prisma(wall, F, y, 17.9, ROOF)
     t.pretil(wall, F, 17.9, .35)
-    f = t.cara(foot('w416481796')[3], foot('w416481796')[0])
+    f = t.cara(lerp(a, d, .542), a)
     f.quad(NIGHT, 1.2, 2.5, 15.9, 17.0, .05, f.near)
 
 
 def omega():
-    """P.H. Omega, w382498100. Solved together from two avenue and three side-street cameras (corners within 3 px):
-    podium soffit 20.4 ± 0.4, sign band to 21.6, mirror band to 24.4 ± 0.5; seven storeys of 3.0 ± 0.2 m; crown 50 ± 2.2."""
+    """P.H. Omega, w382498100. Nine cameras on two streets solved together, corners within 3 px: podium soffit 20.6, sign band
+    to 21.8, mirror band to 24.8 (all ± 0.4); seven storeys of 3.26 m; crown from 47.6 ± 0.8 to 51.5 ± 0.9."""
     F = foot('w382498100')
-    blue, violet, mirror = ('Glass', '3d93b3'), ('Glass', '2d4577'), ('Glass', '5aa3ab')
+    blue, violet, mirror = ('Glass', '3b8fb8'), ('Glass', '46608c'), ('Glass', '5aa3ab')
+    deep, green, joint = ('Glass', '2c3c5e'), ('Glass', '4f9a7e'), ('Glass', '2f7799')
     line = ('Metal', '20262b')
     mid = Polygon(F).centroid.coords[0]
     t = Obra('w382498100', 'P.H. Omega', mid)
-    low, sign, lo, hi, top = 20.4, 21.6, 24.4, 45.4, 50.0
-    o = F
+    low, sign, lo, hi, top = 20.6, 21.8, 24.8, 47.6, 51.5
+    o, pitch = F, (47.6-24.8)/7
+    levels = [lo+pitch*k for k in range(8)]
+    set_ = .8                                                   # the corner stands back this far below the crown (± 0.5)
 
-    def esquina(i, a, b):
-        """Square notch cut in corner i, a metres back and b metres forward."""
-        p, q, r = o[i-1], o[i], o[(i+1) % len(o)]
-        u, v = hacia(q, p, a), hacia(q, r, b)
-        return [u, (u[0]+v[0]-q[0], u[1]+v[1]-q[1]), v]
-    slot = [o[10], hacia(o[10], o[12], 2.2), o[12]]
-    notch = esquina(0, 1.7, 1.7), esquina(9, 1.6, 3.6), slot
-    # Typical storeys: the mapped ring without the two pointed bays and with notched corners.
-    ring = ccw([*notch[0], o[1], *o[3:9], *notch[1], *slot])
-    levels = [lo+(hi-lo)*k/7 for k in range(8)]
-    dark = lambda p, q: any(p in n and q in n for n in notch)
-    for p, q in zip(ring, ring[1:]+ring[:1]):
-        t.muro(violet if dark(p, q) else blue, p, q, lo, hi)
-        if dist(p, q) > 3:
-            t.montantes(line, [p, q], lo, hi, 2.9, .07, .05)
-            reflejos(t, [p, q], [(a+.18, b-.18) for a, b in zip(levels, levels[1:])], blue, (.72, 1.25, 1.5), .3, .03, 2.9)
-    for y in levels[1:-1]:
-        t.banda(line, ring, y-.17, y+.17, .07, closed=True)
-    for i in (0, 9):                                            # corner columns of the notches
-        t.pilar(line, hacia(o[i], mid, .5), .22, lo, hi, 8)
-    # Crown over the full outline, with both bays: soffit, glazing, black cap.
+    def esquina(i, a, b, c=set_):
+        """Corner i set back c metres over a metres of the edge before it and b metres of the edge after it."""
+        q = o[i]
+        u, v, i1, i2 = hacia(q, o[i-1], a), hacia(q, o[i+1], b), hacia(q, o[i-1], c), hacia(q, o[i+1], c)
+        ex, ez, fx, fz = i1[0]-q[0], i1[1]-q[1], i2[0]-q[0], i2[1]-q[1]
+        return [u, (u[0]+fx, u[1]+fz), (q[0]+ex+fx, q[1]+ez+fz), (v[0]+ex, v[1]+ez), v]
+
+    def ranura(a, b, d):
+        """Slot d metres deep between two points of a face."""
+        w = dist(a, b)
+        n = (b[1]-a[1])/w*d, (a[0]-b[0])/w*d
+        n = n if (mid[0]-a[0])*n[0]+(mid[1]-a[1])*n[1] > 0 else (-n[0], -n[1])
+        return [a, (a[0]+n[0], a[1]+n[1]), (b[0]+n[0], b[1]+n[1]), b]
+    f0, f1 = hacia(o[1], o[3], 3.0), hacia(o[1], o[3], 5.0)
+    oeste, norte = ranura(f0, f1, 1.6), ranura(o[10], o[12], 2.2)
+    typ = esquina(0, 2.7, 2.2), esquina(4, 3.2, 2.2), esquina(9, 2.2, 3.1)
+    alto = esquina(0, 4.0, 3.9), esquina(4, 5.8, 3.9), esquina(9, 3.9, 4.7)          # top storey: wider recess
+
+    def tono(p, q, cs):
+        """Blue on the faces; in a recess, violet where it looks outward and darker on the returns."""
+        for s in (*cs, norte, oeste):
+            if p in s and q in s:
+                i, j = sorted((s.index(p), s.index(q)))
+                return violet if (i, j) in (((1, 2),) if len(s) == 4 else ((1, 2), (2, 3))) else deep
+        return blue
+    for cs, y0, y1, slot in ((typ, lo, levels[6], oeste), (alto, levels[6], hi, [])):
+        ring = ccw([*cs[0], o[1], *slot, o[3], *cs[1], o[5], o[6], o[8], *cs[2], *norte])
+        for p, q in zip(ring, ring[1:]+ring[:1]):
+            color = tono(p, q, cs)
+            t.muro(color, p, q, y0, y1)
+            if dist(p, q) > 1.6:
+                t.montantes(joint if color == blue else deep, [p, q], y0, y1, 1.25, .03, .02)
+        if slot:
+            for y in levels[1:7]:
+                t.banda(line, ring, y-.17, y+.17, .07, closed=True)
+            t.plano(line, ring, y1+.17, True, t.mid)
+    # Panes of green glass where the photos show them: edge, metres along it, storey.
+    for p, q, a, b, k in ((o[0], o[1], 7.0, 8.3, 2), (o[0], o[1], 2.3, 3.1, 4), (o[0], o[1], 8.0, 8.8, 5), (o[9], o[10], 3.2, 4.6, 4), (o[9], o[10], 8.6, 9.6, 2), (o[3], o[4], 7.2, 8.1, 1)):
+        t.cara(p, q).quad(green, a, b, levels[k]+.19, levels[k+1]-.19, .035, t.near)
+    # Crown over the full outline, with its pointed bays: soffit, glazing, black cap.
     R = ccw(o)
-    t.prisma(blue, R, hi+.35, top-.9, False)
+    t.prisma(blue, R, hi+.35, top-.8, False)
     t.banda(line, R, hi, hi+.35, .08, -.3, True)
-    t.banda(line, R, top-.9, top, .08, -.3, True)
+    t.banda(line, R, top-.8, top, .08, -.3, True)
     t.plano(ROOF, R, top-.35)
-    t.plano(line, R, hi, False, t.mid)
+    t.plano(line, R, hi, False, t.far)
     for p, q in zip(R, R[1:]+R[:1]):
-        if dist(p, q) > 3:
-            t.montantes(line, [p, q], hi+.35, top-.9, 2.9, .07, .05)
-            reflejos(t, [p, q], [(hi+.4, top-1)], blue, (.75, 1.3), .4, .03, 2.9)
-    x, z = -212.4, -1653.9                                      # small box at the north corner
-    t.prisma(mirror, [(x-1.5, z-.9), (x+.5, z-1.1), (x+1.4, z+.5), (x-.5, z+1.4)], 35.9, 39.4, line, t.mid, line)
-    t.prisma(('Concrete', '8d9294'), [(-214, -1640), (-208, -1643.5), (-204.5, -1637), (-210.5, -1633.5)], top-.35, 51.6, part=t.mid)
+        t.montantes(joint, [p, q], hi+.35, top-.8, 1.25, .03, .02)
+    # Mirrored boxes two storeys high under two of the bays (underside 41.1 ± 0.8). The slot below is only seen on the south-west.
+    for p, q, a, b in ((o[1], o[3], .8, 6.7), (o[6], o[8], .5, 5.3)):
+        a, b = hacia(p, q, a), hacia(p, q, b)
+        out = fuera(visto([a, b], mid), .8)
+        box, y = ccw([a, b, *(out if dist(out[0], b) < dist(out[0], a) else out[::-1])]), levels[5]
+        t.prisma(('Glass', '4f9db8'), box, y, hi, False)
+        t.banda(line, box, y-.12, y+.2, .07, closed=True, part=t.mid)
+        t.banda(line, box, levels[6]-.08, levels[6]+.08, .06, closed=True, part=t.near)
+        t.plano(line, box, y-.02, False)
+        t.montantes(joint, box, y+.2, hi, 1.25, .03, .02, closed=True)
 
     # Mirrored podium on the mapped corners; it runs 4.6 m past the tower to the north-east and 0.8 m to the south.
     PN, PS = (-207.9, -1653.6), (-219.8, -1617.6)
@@ -565,7 +610,7 @@ def omega():
     t.banda(BLACK, pod, low, sign, .1, -.2, True)
     t.plano(ROOF, pod, lo-.1)
     t.plano(('Concrete', '4a4c4e'), pod, low+.05, False)
-    t.montantes(('Metal', '3d6268'), pod, sign, lo-.35, 1.9, .04, .05, closed=True)
+    t.montantes(('Glass', '4a8d97'), pod, sign, lo-.35, 1.25, .03, .03, closed=True)
 
     # Arcade 1.9 m above the side street: dark platform, recessed shops, chrome columns under the edge of the soffit.
     gnd, floor = t.suelo(*pod)-.3, 17.9
@@ -626,7 +671,8 @@ def omega():
 
 def generali():
     """Torre Generali: w382498101 to w382498105 are one building. Parking block underside 25.5 ± 0.3, west pier 53.9 ± 0.7,
-    east pier 50.5 ± 1; glass tower with its fin at 133 ± 2.7, leaf-shaped plan (width ± 2 m)."""
+    east pier 50.5 ± 1. Plan of the glass tower fitted to both outlines in 13 cameras (all within 2 m): it bows 3 m past the
+    side wall and 4.7 m past the mapped rear. Roof 131.6 and fin 133 (± 4), white box 140.5 ± 3, lower volumes 87 and 100 (± 4)."""
     s = [foot(f'w38249810{k}') for k in range(1, 6)]
     A, B, C, D = s[0][0], s[4][1], s[4][2], s[0][1]
     m = Marco(A, B, D)
@@ -675,14 +721,15 @@ def generali():
     for u in (a0+.15, a1-.15):
         f = t.cara(m(u, .05), m(u, 9.9), m(u-1 if u < 20 else u+1, 5))
         f.quad(('Concrete', '8a867e'), 0, f.width, lo, deck-.1, .1, f.mid)
-    # Curved glazed stair on the east side and its solid neighbour.
-    f = t.cara(m(W, 0), m(W, H))
-    f.quad(NIGHT, 17.5, 26, lo+1, 47.5, .05, f.mid)
-    for k in range(8):
-        u = 17.5+8.42*k/7
-        f.box(('Metal', '4a4f52'), u, u+.08, lo+1, 47.5, .05, .25, f.near)
-    for k in range(12):
-        f.box(('Metal', '4a4f52'), 17.5, 26, lo+1+k*1.85, lo+1.1+k*1.85, .05, .2, f.near)
+    # Glazed stair on the east side, bowed like the tower above it.
+    steel = ('Metal', '4a4f52')
+    stair = visto([m(W-.2+2.6*(1-(2*k/8-1)**2), 17.5+8.5*k/8) for k in range(9)], m(20, 20))
+    t.lienzo(NIGHT, stair, lo+1, 55.2)
+    ends = [m(W-.2, 17.5), m(W-.2, 26)]
+    t.plano(steel, [*stair, *(ends if dist(ends[0], stair[-1]) < 1 else ends[::-1])], lo+1, False)
+    t.montantes(steel, stair, lo+1, 55.2, 1.1, .07, .12)
+    for k in range(16):
+        t.banda(steel, stair, lo+1+k*1.85, lo+1.1+k*1.85, .1, lips=False, part=t.near, ends=False)
     f = t.cara(m(0, 0), m(0, H))
     for k in range(6):
         f.quad(NIGHT, 11, 17.5, lo+2.5+pitch*k, lo+4.1+pitch*k, .05, f.mid)
@@ -691,7 +738,7 @@ def generali():
     # Shops: glazing strip, white sign band, recessed glass below.
     S = Obra('w382498103', 'Locales Generali', m(20, 16))
     gnd = S.suelo(A, B, C, D)-.3
-    R = ccw([m(1.3, 1.5), m(W-1.6, 1.5), m(W-1.6, H-.5), m(1.3, H-.5)])
+    R = ccw([m(1.3, 1.5), m(W-5.2, 1.5), m(W-5.2, 4.3), m(W-1.2, 4.3), m(W-1.2, H-.5), m(1.3, H-.5)])
     blue = ('Glass', '35657c')
     S.prisma(blue, R, 23.1, lo, False)
     S.montantes(BLACK, R, 23.1, lo, 1.55, .09, .06, closed=True)
@@ -702,8 +749,15 @@ def generali():
     for a, b, c in ((.3, 4.6, '2c5fa3'), (W-9.2, W-6.3, '2c437f'), (W-3.4, W-.5, 'd9602f'), (W-6.0, W-3.7, 'e9e7e2')):
         f.quad(('Metal', c), a, b, 21.95, 22.9, .05, f.near)
     f = S.cara(m(W-.1, -.1), m(W-.1, 9))
-    f.quad(('Metal', 'd9602f'), .4, 3.4, 21.95, 22.9, .05, f.near)
-    f.quad(('Metal', '2c437f'), 3.8, 7.5, 21.95, 22.9, .05, f.near)
+    f.quad(('Metal', '2c437f'), .3, 3.3, 21.95, 22.9, .05, f.near)
+    f.quad(('Metal', 'd9602f'), 5.9, 8.5, 21.95, 22.9, .05, f.near)
+    # Terrace on the north-east corner, where the glazing steps back: column and glass rail on the sign band.
+    S.caja(('Concrete', 'b3b0a8'), [m(W-3.3, 3.2), m(W-2.6, 3.2), m(W-2.6, 3.9), m(W-3.3, 3.9)], 23.1, lo)
+    rail = visto([m(W-5.2, .15), m(W-.35, .15), m(W-.35, 4.3)], m(20, 16))
+    S.lienzo(('Glass', '6fa3bb'), rail, 23.1, 24.3, S.mid)
+    S.lienzo(('Glass', '6fa3bb'), [(q[0], q[1]) for q in fuera(rail, -.03)][::-1], 23.1, 24.3, S.near)
+    S.banda(BLACK, rail, 24.3, 24.38, .03, -.06, part=S.near, lips=S.near)
+    S.montantes(BLACK, rail, 23.1, 24.3, 1.6, .06, .03)
     G = ccw([m(1.3, 3.4), m(W-3.6, 3.4), m(W-3.6, H-.5), m(1.3, H-.5)])
     S.prisma(NIGHT, G, gnd, 23.1, False)
     S.montantes(('Metal', '8d9294'), G, gnd, 21.7, 1.6, .08, .06, closed=True)
@@ -717,57 +771,62 @@ def generali():
         S.pilar(CHROME, m(W+2.2, d), .38, scene.ground(*m(W, d))-.2, 23.3, 12)
 
     # Glass tower: two bowed faces that meet at a fin towards the avenue, flat rear wall.
-    T = (24.13, 3.9)
-    bow = lambda p, q, r: [(p[0]+(q[0]-p[0])*k/14+n_[0]*r*(1-(2*k/14-1)**2), p[1]+(q[1]-p[1])*k/14+n_[1]*r*(1-(2*k/14-1)**2))
-                           for n_ in [((q[1]-p[1])/dist(p, q), -(q[0]-p[0])/dist(p, q))] for k in range(15)]
-    oeste = bow(T, (14.5, 29.8), -4.6)
-    este = bow(T, (38.2, 29.8), 7.4)
-    este = [(min(u, 38.9), d) for u, d in este]
-    lens = ccw([m(*q) for q in [*oeste, *este[:0:-1]]])
-    base, top = 52.4, 131.6
+    bow = lambda p, q, r: [(p[0]+(q[0]-p[0])*k/20+n_[0]*r*(1-(2*k/20-1)**2), p[1]+(q[1]-p[1])*k/20+n_[1]*r*(1-(2*k/20-1)**2))
+                           for n_ in [((q[1]-p[1])/dist(p, q), -(q[0]-p[0])/dist(p, q))] for k in range(21)]
+    oeste = bow((22.0, 3.8), (15.5, 33), -4.0)
+    este = bow((22.9, 2.7), (37.1, 36.6), 12.0)
+    lens = [*oeste, *este[::-1]]
+    G = lambda pts: [m(*q) for q in pts]
+    slab, top = 55.2, 131.6
     g = Obra('w382498104', 'Torre de cristal', m(25, 18))
-    sky, skin, dark = ('Glass', '3f7f9e'), ('Glass', '2b6fae'), ('Metal', '2a3a45')
-    g.prisma(sky, lens, deck-1, top, ROOF)
-    g.banda(('Concrete', 'd8d6cf'), lens, base-.5, base+.1, .9, -.2, True)        # pale rim and black slab at the foot
-    g.banda(BLACK, lens, 55.2, 55.7, .5, -.1, True)
-    faces = []
-    for path in (oeste, este):
-        pts = [m(*q) for q in path]
-        faces.append(visto(pts, m(25, 29.5)))
-    levels = [55.7+3.9*k for k in range(20) if 55.7+3.9*k < top-2]
-    for pts, cap in zip(faces, (94.7, 106.4)):
-        for y in levels:
-            if y > cap:
-                g.banda(dark, pts, y, y+.16, .06, lips=False, part=g.mid, ends=False)
-                g.banda(dark, pts, y+1.25, y+1.33, .06, lips=False, part=g.near, ends=False)
-        g.montantes(dark, [pts[k] for k in range(len(pts))], 55.7, top, 2.2, .05, .05)
-        # Lower skin, a metre proud of the face, starting a few metres from the fin.
-        near = pts[2:] if dist(pts[0], m(*T)) < 1 else pts[:-2]
-        g.banda(skin, near, 56.4, cap, 1.0)
-        out = fuera(near, 1.0)
-        for y in levels:
-            if y < cap-2:
-                g.banda(dark, out, y+.9, y+1.06, .05, lips=False, part=g.mid, ends=False)
-                g.banda(dark, out, y+2.1, y+2.18, .05, lips=False, part=g.near, ends=False)
-        g.montantes(dark, out, 56.4, cap, 2.2, .05, .04)
-        reflejos(g, out, [(y+1.1, y+2.1) for y in levels if y < cap-3], skin, (.7, 1.25, 1.4), .25, .03, 2.2)
-        reflejos(g, pts, [(y+.2, y+1.2) for y in levels if y > cap], sky, (.75, 1.25, 1.45), .2, .03, 2.2)
-    light = ('Concrete', 'c9c9c4')
-    g.prisma(light, [m(T[0]-.45, T[1]-1.3), m(T[0]+.45, T[1]-1.3), m(T[0]+.45, T[1]+.8), m(T[0]-.45, T[1]+.8)], deck-1, 133.0)
-    g.banda(light, lens, top, top+.9, .05, -.25, True)
-    f = g.cara(m(14.5, 29.8), m(38.2, 29.8), m(25, 18))
-    f.quad(light, 0, f.width, deck, top, .06)
-    g.prisma(('Concrete', 'dedcd7'), [m(20, 17), m(31, 17), m(31, 24), m(20, 24)], top, 134.6, part=g.far)
-    g.far.tube(('Metal', 'b5563f'), [(*m(28, 20), 134.6), (*m(28, 20), 142)], [.16, .05], 4)
+    sky, skin = ('Glass', '4386a8'), ('Glass', '2f74b4')
+    thin, thin2, rear = ('Glass', '2f6886'), ('Glass', '1f5689'), ('Concrete', 'a4abb0')
+    body = ccw(G(lens))
+    g.prisma(sky, body, slab, top, ROOF, foot=BLACK)
+    g.banda(BLACK, body, slab, slab+.8, .35, -.1, True)
+    foot_ = ccw([q for q in fuera(body, -1.0, True)])
+    g.prisma(NIGHT, foot_, deck-.5, slab, False)                # glazing set back below the black slab
+    g.montantes(('Metal', '6b7478'), foot_, deck, slab, 1.6, .06, .05, closed=True)
+    # Lower volumes: flat fronts 4 m wide to the avenue, sharp corners, sides that die into the bow.
+    lado_o = [q for q in fuera(oeste, .5) if q[1] > 13]
+    lado_e = [q for q in fuera(este, -.5) if q[1] > 10.5]
+    cajas = (([(20.5, 3.9), (16.4, 3.9), *lado_o], [(17, 31), (20.5, 9)], 87.0, deck+.05),
+             ([(30.4, 5.6), (36.8, 5.6), *lado_e], [(35, 33), (36, 20), (31.5, 9)], 100.0, slab))
+    for path, inner, cap, y0 in cajas:
+        ring = G([*path, *inner])
+        g.prisma(skin, ring, y0, cap, ROOF, foot=BLACK if y0 == slab else ('Concrete', '8a8f93'))
+        line = visto(G(path), m(26, 18))
+        if y0 == slab:
+            g.banda(BLACK, line, slab-.05, slab+.75, .35, -.1)
+        y = slab+.5 if y0 < slab else slab+4.4
+        while y < cap-1:
+            g.banda(thin2, line, y, y+.12, .05, lips=False, part=g.mid, ends=False)
+            g.banda(thin2, line, y+1.25, y+1.32, .05, lips=False, part=g.near, ends=False)
+            y += 3.9
+    for path, cap in ((oeste, 87.0), (este, 100.0)):
+        line = visto(G(path), m(26, 18))
+        y = slab+.5+3.9
+        while y < top-1:
+            cut_ = line if y > cap else visto(G([q for q in path if q[1] < (9 if path is oeste else 7)]), m(26, 18))
+            g.banda(thin, cut_, y, y+.12, .05, lips=False, part=g.mid, ends=False)
+            g.banda(thin, cut_, y+1.25, y+1.32, .05, lips=False, part=g.near, ends=False)
+            y += 3.9
+    grey = ('Concrete', '87888b')
+    g.prisma(grey, G([(21.5, 2.0), (22.9, 2.0), (22.9, 4.2), (21.5, 4.2)]), deck-.5, 133.0)
+    f = g.cara(m(15.5, 33), m(37.1, 36.6), m(25, 18))
+    f.quad(rear, 0, f.width, slab+.8, top, .06)
+    g.prisma(('Concrete', 'e6e5e1'), G([(25, 15), (34, 15), (34, 26), (25, 26)]), top, 140.5, part=g.far)
+    g.far.tube(('Metal', 'b5563f'), [(*m(28, 17.5), 140.5), (*m(28, 17.5), 152)], [.16, .05], 4)
 
 
 def afra():
     """AFRA, w382498106. Lower block 23.1 ± 0.3 to 39.1 ± 0.4 with five rows at 2.62 m; office tower on top, six storeys
-    of 3.75 m to 62 ± 1.5, its west face 3 m and its balconies 1.5 m behind the outline."""
+    of 3.75 m to 62 ± 1.5, its west face flush with the outline within 1 m, corner radius 5 ± 1 m. The east side has two stacks
+    of terraces about 3 m behind the outline with a stepped middle. Estimated: depth of the west recess, pergola and plants."""
     F = foot('w382498106')
     m = Marco(F[3], F[0], F[1])                                # u from the east corner along the avenue
     W, H = m.w, 29.9
-    cream, tan, teal = ('Concrete', 'd9ccb9'), ('Concrete', 'c9b193'), ('Glass', '2d5560')
+    cream, tan, teal = ('Concrete', 'ece6da'), ('Concrete', 'c9b193'), ('Glass', '2d5560')
     t = Obra('w382498106', 'AFRA', m(12, 14))
     lo, top = 23.1, 39.1
     rows = [25.0+2.62*k for k in range(5)]
@@ -780,8 +839,15 @@ def afra():
         f.quad(NIGHT, a, b, c, d, -.3)
     for a, b, c, d in wins:
         f.hueco(teal, a, b, c, d, .3, 3)
-    for k in range(4):                                          # notched parapet above the decks
-        f.box(cream, .0+3.3*k, 2.5+3.3*k, 38.2, 39.1, -.3, 0, f.mid, True)
+    e = t.cara(m(0, 0), m(0, H))
+    rust = ('Metal', 'a5948a')
+    for h, gaps in ((f, ((1.5, 5.0), (5.8, 9.1), (10.0, 13.1))), (e, ((.6, 2.9), (3.9, 6.4), (7.3, 9.6), (10.9, 13.0), (14.1, 17.0)))):
+        u = 0                                                   # parapet: narrow piers and barred openings
+        for a, b in (*gaps, (13.3 if h is f else H, 0)):
+            h.box(cream, u, a, 38.2, top, -.3, 0, h.mid, True)
+            for k in range(4 if b else 0):
+                h.quad(rust, a, b, 38.3+.22*k, 38.38+.22*k, -.12, h.near)
+            u = b
     g = t.cara(m(W, 0), m(W, H))
     gw = [(a, b, y+.1, y+1.45) for y in rows for a, b in ((6.5, 11.5), (14, 17.5))]
     gd = [(19.2, 25.6, y, y+.95) for y in rows]
@@ -797,9 +863,8 @@ def afra():
     ring = [m(0, 0), m(W, 0), m(W, H), m(0, H)]
     t.plano(ROOF, ring, 38.2)
     t.plano(('Concrete', 'b9ae9c'), ring, lo, False)
-    for p, q in ((m(.25, .25), m(.25, H)), (m(W-.25, 0), m(W-.25, H))):
-        h = t.cara(p, q)
-        h.quad(cream, 0, h.width, 38.2, top, 0, h.mid)
+    f.quad(NIGHT, 14.5, 20.6, 38.3, 38.85, .04, f.mid)          # slits under the curved corner
+    g.quad(NIGHT, 5.0, 8.4, 38.3, 38.85, .04, g.mid)
 
     # Ground storey behind the overhang: arcade with black awnings, brown piers on the side street.
     gnd = t.suelo(*ring)-.3
@@ -825,47 +890,67 @@ def afra():
 
     # Office tower.
     o = Obra('w382498106 torre', 'Oficinas AFRA', m(13, 12))
-    x, R = 22.3, 3.6
-    bend = [(x-R+R*sin(pi/2*k/8), R-R*cos(pi/2*k/8)) for k in range(9)]
-    depth = 29
-    plan = [(13.3, 0), *bend, (x, depth), (4.6, depth), (4.6, 1.7), (13.3, 1.7)]
+    x, R = W-.1, 5.0
+    bend = [(x-R+R*sin(pi/2*k/10), .1+R-R*cos(pi/2*k/10)) for k in range(11)]
+    E, N, M = 4.0, 2.6, 5.6                                     # east wall, north wall of the terraces, recessed middle
+    plan = [(13.3, .1), *bend, (x, 19.5), (x-2.6, 19.5), (x-2.6, 22.6), (x, 22.6), (x, 29.6), (E, 29.6), (E, 22.6), (M, 22.6), (M, 13), (E, 13), (E, N), (13.3, N)]
     shell = ccw([m(*q) for q in plan])
     base, cap = 38.2, 62.0
     levels = [39.55+3.72*k for k in range(6)]
     o.prisma(cream, shell, base, cap, ROOF)
     o.pretil(cream, shell, cap, .55)
-    f = o.cara(m(13.3, 0), m(x-R, 0))
-    w = o.cara(m(x, R), m(x, depth))
-    curve = [m(*q) for q in [(x-R-.0, 0), *bend[1:], (x, R+2.0)]]
-    curve = visto(curve, m(12, 12))
+    f = o.cara(m(13.3, .1), m(x-R, .1))
+    w = o.cara(m(x, 0), m(x, 29.6))
+    curve = visto([m(*q) for q in [*bend, (x, R+.9)]], m(12, 12))
     for y in levels:
         f.quad(teal, 1.2, 4.9, y, y+1.35, .05, f.mid)
         for k in range(4):
             f.quad(FRAME, 1.2+1.21*k, 1.27+1.21*k, y, y+1.35, .09, f.near)
-        for a, b in ((4.4, 9.4), (11.3, 15), (16.4, 19.4), (20.8, 24.6)):
+        for a, b in ((7.2, 12.0), (15, 18.6), (24, 28.4)):
             w.quad(teal, a, b, y, y+1.35, .05, w.mid)
             for k in range(4):
                 w.quad(FRAME, a+(b-a-.07)*k/3, a+.07+(b-a-.07)*k/3, y, y+1.35, .09, w.near)
         o.banda(teal, curve, y, y+1.35, .05, lips=False, part=o.mid, ends=False)
         o.banda(cream, curve, y-.12, y, .12, part=o.near)
         o.banda(cream, curve, y+1.35, y+1.47, .12, part=o.near)
-    o.banda(NIGHT, curve, 38.25, 38.75, .06, lips=False, part=o.mid, ends=False)
-    f.quad(NIGHT, 1.2, 5.3, 38.25, 38.75, .06, f.mid)
     # Terraces on the east half: green glazing between projecting cream slabs.
-    green = ('Glass', '3f7468')
-    edge = [m(13.3, 1.7), m(4.6, 1.7), m(4.6, 13)]
-    edge = visto(edge, m(12, 12))
+    green, dark = ('Glass', '5f9a80'), ('Glass', '2f3a40')
+    north = visto([m(13.3, N), m(E, N), m(E, 13)], m(12, 12))
+    south = visto([m(E, 22.6), m(E, 29.6)], m(12, 26))
+    for edge in (north, south):
+        for k, y in enumerate([*levels, 61.55]):
+            o.banda(cream, edge, y-.55, y+.25 if k < 6 else y+.45, 1.25, part=o.far if k in (0, 6) else o.mid, lips=o.mid if k < 6 else o.far)
+            if k < 6:
+                o.banda(green if (k+(edge is south)) % 2 == 0 else dark, edge, y+.25, y+3.17, .05, lips=False, part=o.mid, ends=False)
+                o.montantes(FRAME, edge, y+.25, y+3.17, 1.45, .07, .09)
+                o.banda(RAIL, edge, y+1.0, y+1.06, 1.2, lips=False, part=o.near, ends=False)
+    # Middle of the east side: three upper storeys step out with four small windows each, the lower ones have one.
     for k, y in enumerate([*levels, 61.55]):
-        o.banda(cream, edge, y-.55, y+.25 if k < 6 else y+.45, 1.25, part=o.far if k in (0, 6) else o.mid, lips=o.mid if k < 6 else o.far)
+        end = 19.2 if k >= 3 else 16.6
+        o.banda(cream, visto([m(E, 13), m(E, end)], m(12, 15)), y-.55, y+.05 if k < 6 else 62, 1.25 if k >= 3 else .6, part=o.mid)
+        o.banda(cream, visto([m(M, end), m(M, 22.6)], m(12, 15)), y-.3, y+.05, .5, part=o.near)
         if k < 6:
-            o.banda(green, edge, y+.25, levels[k]+3.72-.55, .05, lips=False, part=o.mid, ends=False)
-            o.montantes(FRAME, edge, y+.25, y+3.17, 1.45, .07, .09)
-            o.banda(RAIL, edge, y+1.0, y+1.06, 1.2, lips=False, part=o.near, ends=False)
-    e = o.cara(m(4.6, 13), m(4.6, depth))
-    for y in levels:
-        for k in range(4):
-            e.quad(NIGHT, 1.0+1.5*k, 1.8+1.5*k, y+.5, y+1.3, .05, e.near)
-    o.prisma(('Concrete', 'd2c8b8'), [m(9, 9), m(18, 9), m(18, 17), m(9, 17)], cap, 64.4, part=o.mid)
+            o.prisma(cream, [m(E, 13), m(M, 13), m(M, end), m(E, end)], y+.05, [*levels, 61.55][k+1]-.55, False, o.mid)
+            e = o.cara(m(E, 13), m(E, end))
+            for a, b in [(.7+1.4*i, 1.6+1.4*i) for i in range(4)] if k >= 3 else [(.5, 3.0)]:
+                e.quad(NIGHT, a, b, y+1.5, y+2.4, .05, e.near)
+    o.plano(cream, [m(E, 13), m(M, 13), m(M, 22.6), m(E, 22.6)], cap-.05)
+    # Roof pergola along the east edge, with plants behind the north edge.
+    wood = ('Metal', 'c98f78')
+    for d in (2.2, 6.2, 10.2, 14.2):
+        for u in (3.4, 6.2):
+            o.caja(wood, [m(u, d), m(u+.14, d), m(u+.14, d+.14), m(u, d+.14)], cap, 64.0, o.near)
+    for u in (3.35, 6.15):
+        o.caja(wood, [m(u, 1.8), m(u+.2, 1.8), m(u+.2, 14.8), m(u, 14.8)], 64.0, 64.2, o.mid)
+    for k in range(27):
+        d = 1.9+.48*k
+        o.caja(wood, [m(2.9, d), m(6.8, d), m(6.8, d+.1), m(2.9, d+.1)], 64.2, 64.36, o.near)
+    for u, d, a, h in ((8.0, 2.4, .8, 2.1), (9.3, 2.6, .9, 2.6), (10.6, 2.3, .7, 1.8), (11.9, 2.6, .8, 2.2)):
+        leaf = [m(u+a*cos(pi/3*i), d+a*.7*sin(pi/3*i)+.6) for i in range(6)]
+        tip = [m(u+a*.45*cos(pi/3*i), d+a*.3*sin(pi/3*i)+.6) for i in range(6)]
+        for y, z, s in ((cap+.05, cap+h*.7, leaf), (cap+h*.7, cap+h, tip)):
+            o.prisma(('Foliage', '7d8a45'), s, y, z, part=o.near)
+    o.prisma(('Concrete', 'd9d3c7'), [m(12, 11), m(18, 11), m(18, 18), m(12, 18)], cap, 64.2, part=o.far)
 
 
 RAIL = ('Metal', '6d7476')
@@ -940,30 +1025,38 @@ def pabellon():
 
 def globus():
     """Plaza Globus, w382493737. Solved from nine cameras: top of the colonnade 52.4 ± 1.7, underside of the wings 39 ± 1.
-    Two wings project: the north one 9 m beyond the mapped outline, its corners at (-66.5, -1753.9) and (-74.4, -1749.6)."""
+    Two wings project: the north one 9 m beyond the mapped outline, its corners at (-66.2, -1754.6) and (-74.4, -1749.6).
+    Two cameras give the clay corner (-57.1, -1751.1), the clay wall 3.6 m wide, the fold of the glazing at (-65.9, -1752.4) and the
+    white rear wall to 55.4 ± 1 with a glazed strip to 58 ± 1. Estimated: depth of that top storey. The south faces are plain."""
     F = foot('w382493737')
     g0, g1, g2, g3, g4, g5, g6, g7 = F
+    W5 = dist((-56.1, -1747.2), g5)
     teal, blue, dark = ('Glass', '367f74'), ('Glass', '36859c'), ('Glass', '2c5470')
     white, clay = ('Concrete', 'dfdcd4'), ('Concrete', 'c0603d')
     t = Obra('w382493737', 'Plaza Globus', (-61, -1732))
-    EO, L, V, V2, S = (-66.5, -1753.7), (-74.4, -1749.2), (-70.8, -1740.6), (-59.5, -1745.9), (-76.4, -1724.9)
-    E2, E3 = (-57.0, -1750.6), (-56.3, -1746.6)
+    EO, L, V, V2, S = (-66.2, -1754.6), (-74.4, -1749.2), (-70.8, -1740.6), (-59.5, -1745.9), (-76.4, -1724.9)
+    E2, E3, B = (-57.1, -1751.1), (-56.1, -1747.2), (-65.4, -1752.6)
     plan = ccw([EO, L, V, g1, g2, g3, g4, g5, E3, V2])     # storeys with both notches
-    first = ccw([EO, L, V, g1, g2, g3, g4, g5, E3, E2])    # lowest upper storey also fills the east notch
+    first = ccw([EO, L, V, g1, g2, g3, g4, g5, E3, E2, B])    # lowest upper storey also fills the east notch
     lo = 39.0
     gnd = t.suelo(*F)-.4
 
-    def planta(ring, y0, y1, glass, slab=.7, step=1.5, street=True):
+    def planta(ring, y0, y1, glass, slab=.35, step=1.5, sill=0):
         """Storey with a white slab at its foot and recessed glazing."""
         t.banda(white, ring, y0, y0+slab, .35, -.3, True)
         t.prisma(glass, ring, y0+slab, y1, False)
         t.montantes(FRAME, ring, y0+slab, y1, step, .06, .05, closed=True)
+        for a, b in ((y0+slab, y0+slab+sill), (y1-sill*.8, y1)) if sill else ():          # dark spandrels
+            t.banda(('Glass', '222e36'), ring, a, b, .03, closed=True, lips=False, part=t.mid)
     t.plano(white, fuera(first, .35, True), lo, False)
-    planta(first, lo, 42.9, blue)
+    planta(first, lo, 42.9, blue, sill=.75)
     t.plano(ROOF, first, 42.95)
-    planta(plan, 42.9, 46.9, dark)
-    planta(plan, 46.9, 51.8, ('Glass', '2a4a50'), .6, 9)
-    t.banda(white, plan, 51.8, 52.4, .4, -.3, True)
+    planta(plan, 42.9, 46.9, dark, sill=.6)
+    rail = visto([E2, B], V2)                                  # glass rail of the terrace on the oblique storey
+    t.banda(('Glass', '8fb5b0'), hacia(*rail, .05) and rail, 43.0, 43.95, -.1, lips=False, ends=False)
+    t.banda(FRAME, rail, 43.95, 44.02, -.07, -.14, part=t.near)
+    planta(plan, 46.9, 51.8, ('Glass', '2a4a50'), .35, 9)
+    t.banda(white, plan, 51.8, 52.4, .33, -.3, True)
     t.plano(ROOF, plan, 52.3)
     for p, q in zip(plan, plan[1:]+plan[:1]):                   # white colonnade of the top storey
         if Point(lerp(p, q, .5)).distance(Point(-57, -1726)) < 12 and p[1] > -1736:
@@ -987,14 +1080,27 @@ def globus():
             i, j = visto([p[:2], q[:2]], other[:2])
             t.far.face(teal, *[v for v in ((*i, 52.4), (*i, h[i]), (*j, h[j]), (*j, 52.4))][::-1])
             t.mid.face(white, *[(*i, h[i]), (*i, h[i]+.35), (*j, h[j]+.35), (*j, h[j])][::-1])
+    for pts, other in ((one, c), (two, a)):                     # mullions of the gables
+        for k in range(1, n):
+            p, q = visto([pts[k-1][:2], pts[k][:2]], other[:2])
+            i = pts[k][:2]
+            j = hacia(i, p if q == i else q, .08)
+            t.montantes(FRAME, visto([i, j], other[:2]), 52.4, pts[k][2], 9, .07, .05)
     for k in range(n):
         for pts, color, part, top_ in (((up[0][k], up[1][k], up[1][k+1], up[0][k+1]), white, t.far, True), ((one[k], two[k], two[k+1], one[k+1]), white, t.mid, False)):
             flat = [p[:2] for p in pts]
             part.face(color, *(pts if (area(flat) > 0) == top_ else pts[::-1]))
     t.banda(white, visto([a, c], d), 56.1, 56.45, .45, -.1)
-    east = ccw([lerp(V2, E3, .15), E3, lerp(E3, g5, .5), (-57.5, -1732)])
-    t.prisma(teal, east, 52.4, 56.3, ROOF)
-    t.montantes(FRAME, east, 52.4, 56.3, 1.5, .07, .05, closed=True)
+    u5 = lambda u, d: (hacia(E3, g5, u)[0]-.853*d, hacia(E3, g5, u)[1]+.524*d)          # from E3 along the rear wall, inwards
+    attic = [u5(0, 0), u5(W5, 0), u5(W5, 4.5), u5(0, 4.5)]
+    t.prisma(white, attic, 52.4, 55.3, False)
+    t.cara(attic[0], attic[3], g5).quad(('Glass', '20302f'), 0, 4.5, 52.4, 55.3, .05)
+    t.plano(ROOF, attic, 55.35)
+    strip = ccw([u5(.1, .1), u5(18.8, .1), u5(18.8, 3.6), u5(.1, 3.6)])
+    t.prisma(teal, strip, 55.4, 57.85, False)
+    t.montantes(FRAME, strip, 55.4, 57.85, 1.3, .06, .05, closed=True)
+    t.caja(white, [u5(-.2, -.45), u5(18.8, -.45), u5(18.8, 3.9), u5(-.2, 3.9)], 57.85, 58.0, t.far)
+    t.pilar(white, u5(23.5, 2.6), 2.0, 55.4, 58.2, 14, t.mid, True)                     # round white tank
     west = ccw([lerp(V, g1, .1), lerp(V, g1, .97), lerp(g1, g2, .8), (-61.5, -1726)])
     t.prisma(teal, west, 52.4, 56.6, ROOF)
     t.montantes(FRAME, west, 52.4, 56.6, 1.5, .07, .05, closed=True)
@@ -1002,26 +1108,28 @@ def globus():
 
     # Two-storey glass drum between clay bands, radius 17.9 m.
     cx, cz, r = -57.5, -1733.5, 17.9
-    arc = [(cx+r*cos(w), cz+r*sin(w)) for w in [(-92-126*k/36)*pi/180 for k in range(37)]]
-    drum = ccw([*arc, g2, g3, g4, g5, E3])
-    line = visto(arc, (cx, cz))
-    t.prisma(teal, drum, 28.6, lo, False)
+    G, K = (-60.6, -1751.5), (-65.9, -1752.3)                    # flat glazing between clay wall and fold
+    arc = [(cx+r*cos(w), cz+r*sin(w)) for w in [(-131-87*k/26)*pi/180 for k in range(27)]]
+    arc = [K, *[lerp(K, arc[0], k/3) for k in (1, 2)], *arc]
+    drum = ccw([E2, G, *arc, g2, g3, g4, g5, E3])
+    line = visto([G, *arc], (cx, cz))
+    t.lienzo(teal, line, 28.6, lo)
     t.plano(('Concrete', 'cfcac0'), drum, 28.6, False)
     t.banda(clay, line, 28.6, 30.4, .5, lips=t.mid)
     t.banda(white, line, 28.3, 28.6, .65)
     t.banda(clay, line, 37.8, lo, .25, lips=t.mid)
-    plain = [q for q in line if q[0] > -66.5]                   # transoms on the north side, folded edges on the west
+    plain = visto([G, K], (cx, cz))                             # transoms on the north side, folded glazing on the west
     for y in (32.0, 32.6, 33.2, 33.9, 34.5):
         t.banda(FRAME, plain, y, y+.12, .08, lips=False, part=t.near, ends=False)
     t.montantes(FRAME, plain, 30.4, 37.8, 1.9, .07, .06)
-    line = [q for q in line if q[0] < -65]
+    line = visto(arc, (cx, cz))
     zig = []                                                    # folded edge below the upper clay band and above the lower one
     for k, (p, q) in enumerate(zip(line, line[1:])):
         u = fuera([p, q], .9)
         zig += [p, lerp(u[0], u[1], .5)]
     zig.append(line[-1])
     for k in range(len(zig)-1):                                 # glazing folded in plan, light and dark by turns
-        t.muro(('Glass', '5fb3a0') if k % 2 else ('Glass', '234f4a'), *[hacia(a, (cx, cz), -.02) if i % 2 == 0 else hacia(a, (cx, cz), .35) for i, a in ((k, zig[k]), (k+1, zig[k+1]))], 30.65, 37.5, t.mid)
+        t.muro(('Glass', '3a6b5b') if k % 2 else ('Glass', '1d3833'), *[hacia(a, (cx, cz), -.02) if i % 2 == 0 else hacia(a, (cx, cz), .35) for i, a in ((k, zig[k]), (k+1, zig[k+1]))], 30.65, 37.5, t.mid)
     for y in (30.4, 37.5):
         for k in range(0, len(zig)-1, 2):
             for up_ in (True, False):
@@ -1029,15 +1137,25 @@ def globus():
             t.muro(white, zig[k], zig[k+1], y, y+.25, t.near)
             t.muro(white, zig[k+1], zig[k+2], y, y+.25, t.near)
     # Side and rear walls.
-    rear = ('Concrete', 'cbc8c0')
-    for p, q, c_, a_, b_ in ((arc[-1], g2, clay, gnd, 39.0), (E3, g5, rear, gnd, 51.75), (arc[0], E3, clay, 28.6, 39.0)):
+    rear = ('Concrete', 'efede7')
+    flank = [(g2, g3), (g3, g4), (g4, g5)]                      # south faces: no photo shows them
+    for p, q, c_, a_, b_ in ((arc[-1], g2, clay, gnd, 39.0), (E2, G, clay, 28.6, 39.0), (E3, E2, clay, 28.6, 43.4), (E3, g5, rear, gnd, 55.4), *[(p, q, rear, gnd, 52.35) for p, q in flank]):
         f = t.cara(p, q)
-        f.quad(c_, 0, f.width, a_, b_, .4 if c_ == rear else .05)
-        if c_ == rear:                                         # balconies on the north-east rear wall
-            for y in (31.5, 35.3, 39.1, 42.9, 46.7):
-                for u in (4.5, 12.5, 20.5):
-                    f.quad(NIGHT, u, u+3.2, y, y+2.2, .45, f.mid)
-                    f.box(('Concrete', 'f3f0e9'), u-.3, u+3.5, y-.2, y+.9, .4, 1.5, f.mid, True)
+        o = .4 if c_ == rear else 0                             # thick walls meet at the corners
+        f.quad(c_, -o*((p, q) != (E3, g5)), f.width+o*((p, q) != (E3, E2)), a_, b_, .4 if o or b_ == 43.4 else .05)
+        if (p, q) == (E2, G):                                   # returns that close the corners
+            f.quad(clay, -.42, 0, a_, 43.4, .05)
+            f.quad(clay, -.42, 0, 39.0, 43.4, .37)
+        if (p, q) == (E3, E2):
+            f.quad(rear, -.42, 0, gnd, 55.4, .06)
+        if b_ == 55.4:                                          # two columns of large balconies; the south end is blank
+            f.quad(rear, 0, f.width, 52.4, b_, .1, Vuelta(f.part))
+            for u, v, n in ((2.3, 8.0, 3), (10.5, 17.5, 5)):
+                for y in [51.6-3.9*k for k in range(n)]:
+                    f.quad(NIGHT, u+.1, v-.1, y+1.1, y+2.7, .45, f.mid)
+                    f.box(rear, u, v, y-.9, y+1.15, .4, 1.6, f.mid, True)
+                    f.quad(('Concrete', 'd8d5cd'), u+2.3, u+2.7, y+1.1, y+2.7, .5, f.near)
+
     # Double-height ground storey, recessed, with chrome columns.
     inner = ccw([(-69.5, -1738.2), (-68.5, -1746), (-60.2, -1748.2), (-57.0, -1746.0), g5, g4, g3, (-66.5, -1716.5)])
     t.prisma(('Glass', '23403c'), inner, gnd, 28.6, False)
@@ -1050,8 +1168,76 @@ def globus():
         t.pilar(white, c, .34, 26.3, 28.6, 10)
 
 
+def columnas():
+    """w1466778033, the building on round columns beside P.H. Omega. Four cameras: underside 20.3 ± 0.5, top 31.1 ± 1.1, corners
+    within 2 m of the outline. Openings read on the street face, ± 0.5 m. Estimated: depth of the shade below, pierced panel."""
+    a, b, c, d = foot('w1466778033')
+    m = Marco(d, a, c)                                          # u from the south end of the street face
+    W, H = m.w, dist(a, b)
+    cream, brown, shade_ = ('Concrete', 'cdc8bb'), ('Concrete', '5f4a40'), ('Concrete', '26231f')
+    t = Obra('w1466778033', 'Edificio de columnas', m(W/2, H/2))
+    lo, top = 20.3, 31.1
+    ring = [d, a, b, c]
+    gnd = t.suelo(*ring)-.3
+    f = t.cara(m(0, 0), m(W, 0))
+    # u0, u1, foot and head of the opening, kind: louvres, stepped pierced panel, long slot
+    bays = [(0, 10.2, 0, 0), (10.2, 19.0, 21.0, 22.2), (19.0, 19.8, 0, 0), (19.8, 21.8, 20.55, 21.9), (21.8, 28.9, 20.55, 24.5),
+            (28.9, 30.7, 20.55, 26.7), (30.7, 32.1, 26.1, 26.7), (32.1, 37.8, 26.0, 26.7), (37.8, W, 0, 0)]
+    last = (0, 0)
+    for u, v, y0, y1 in bays:
+        if not y1:
+            f.quad(cream, u, v, lo, top)
+        else:
+            f.quad(cream, u, v, lo, y0)
+            f.quad(cream, u, v, y1, top)
+            panel = 19.5 < u < 32
+            f.quad(brown if panel else shade_, u, v, y0, y1, -.3)
+            t.plano(cream, [m(u, 0), m(v, 0), m(v, .3), m(u, .3)], y0, True, t.mid)
+            t.plano(cream, [m(u, 0), m(v, 0), m(v, .3), m(u, .3)], y1, False, t.mid)
+            if panel:
+                n, k = round((v-u)/.34), round((y1-y0)/.34)
+                for i in range(n):
+                    for j in range(k):
+                        x, y = u+(v-u)*(i+.2)/n, y0+(y1-y0)*(j+.2)/k
+                        f.quad(shade_, x, x+.2, y, y+.2, -.27, f.near)
+        for p, q, away in ((last, (y0, y1), -9), ((y0, y1), last, 9)):       # jambs where an opening starts, ends or steps
+            for s0, s1 in ((q[0], min(q[1], p[0])), (max(q[0], p[1]), q[1])) if p[1] and q[1] else (q,):
+                if s1 > s0+.01:
+                    t.cara(m(u, 0), m(u, .3), m(u+away, 0)).quad(cream, 0, .3, s0, s1, 0, t.mid)
+        last = (y0, y1)
+    for k in range(1, 9):                                       # fins and rail of the long opening
+        u = 10.2+8.8*k/9
+        f.box(cream, u, u+.1, 21.0, 22.2, -.28, -.05, f.mid)
+    for y in (21.3, 21.6, 21.9):
+        f.quad(('Concrete', 'a9a498'), 10.2, 19.0, y, y+.08, -.16, f.near)
+    for u, v in ((35.5, 36.7), (33.3, 34.4), (30.95, 32.1)):    # small vents
+        for y in (25.25, 25.4, 25.55):
+            f.quad(shade_, u, v, y, y+.07, .02, f.near)
+    f = t.cara(c, d)                                            # blank south end, open below for its first 6 m
+    w = f.width
+    f.quad(cream, 0, w-6, gnd, top)
+    f.quad(cream, w-6, w, lo, top)
+    t.muro(cream, *visto([b, c], m(W/2, 5)), gnd, top)           # rear and north side: no photo shows them
+    t.muro(cream, *visto([a, b], m(W/2, 5)), lo, top)
+    t.plano(ROOF, ring, top-.05)
+    t.plano(('Concrete', 'a39f95'), ring, lo, False)
+    inner = [m(7.4, 8), m(W-3, 8), m(W-3, H-.5), m(7.4, H-.5)]
+    t.prisma(('Concrete', 'b9b3a5'), inner, gnd, lo, False)
+    t.muro(cream, *visto([m(.3, 6), m(.3, H-.1)], m(5, 9)), gnd, lo, t.mid)
+    g = t.cara(m(7.4, 8), m(W-3, 8))
+    for u, v in ((1.0, 4.4), (8.6, 12.4), (14.2, 18.0), (20.5, 23.6)):
+        y = scene.ground(*m(7.4+u, 8))+.2
+        g.quad(NIGHT, u, v, y, y+2.6, .05, g.mid)
+        g.quad(FRAME, (u+v)/2-.05, (u+v)/2+.05, y, y+2.6, .09, g.near)
+    for u in (8.4, 12.5, 18.8, 25.0, 30.3, 34.1):
+        p = m(u, 2.8)
+        t.pilar(cream, p, .45, scene.ground(*p)-.2, lo, 14)
+    t.pilar(cream, m(W-.1, 1.0), .42, lo, 29.4, 12, caps=True)    # round upright on the north corner
+
+
 beige()
 oscura()
+columnas()
 anexo()
 omega()
 generali()

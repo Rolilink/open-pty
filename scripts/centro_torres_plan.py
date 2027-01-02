@@ -86,11 +86,14 @@ SCENES = {
         window=[-450, -1780, -20, -1490], feature='w382498100', streets=['w37959103'],
         replaces=['w416481794', 'w382489831', 'w382493740', 'w416481795', 'w382498098', 'w416481796',
                   'w382498100', 'w382498101', 'w382498102', 'w382498103', 'w382498104',
-                  'w382498105', 'w382498106', 'w1466778039', 'w382493737']),
+                  'w382498105', 'w382498106', 'w1466778039', 'w1466778033', 'w382493737']),
     'santuarionacional': dict(
         title='Obarrio · Santuario Nacional del Corazón de María', issue=1604, base=[-285, -1580],
         window=[-370, -1670, -200, -1510], feature='w382498099', streets=['w37959103'],
         replaces=['w382498099']),
+    'cruzherrera': dict(
+        title='Obarrio · Calle José de la Cruz Herrera', issue=1604, base=[-130, -1420],
+        window=[-310, -1690, 70, -1150], feature='w38023863', streets=['w368474378', 'w38023863']),
     'samuellewis': dict(
         title='Obarrio · Avenida Samuel Lewis', issue=1604, base=[-260, -1650],
         window=[-490, -1810, -20, -1470], feature='w37959103', streets=['w37959103']),
