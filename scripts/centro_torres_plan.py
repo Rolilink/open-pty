@@ -63,6 +63,14 @@ SCENES = {
         title='Punta Paitilla · Calles Winston Churchill y Roberto Lewis', issue=1607, base=[430, -240],
         window=[240, -440, 640, 20], feature='w147607964',
         streets=['w147607964', 'w179816286', 'w380389666', 'w180575163', 'w180575162']),
+    'marbellaaltas': dict(
+        title='Marbella · Torres altas', issue=1604, base=[0, -860],
+        window=[-260, -1040, 260, -700], feature='w146827880', streets=[],
+        replaces=['w146827880', 'w383697949', 'w660911127', 'w1282265766', 'w1212654377']),
+    'viaespanaaltas': dict(
+        title='Vía España · Torres altas', issue=657, base=[-950, -1420],
+        window=[-1130, -1700, -560, -1160], feature='w1352628723', streets=[],
+        replaces=['w1352628723', 'w383809414', 'w383833366', 'w1360228298']),
 }
 
 if __name__ == '__main__':
