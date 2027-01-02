@@ -4,6 +4,9 @@ import assert from 'node:assert/strict'
 import {readdirSync,readFileSync} from 'node:fs'
 import {read} from './credit_inventory.mjs'
 
+// Cameras of the area scenes sit in their own generated file.
+const cameraSource=()=>readFileSync('src/main.js','utf8')+readFileSync('src/area_views.js','utf8')
+
 export function streetViews(rows=read('models/street_views.json')){
   const {sites}=read('models/streets.json')
   assert.deepEqual(Object.keys(rows).sort(),Object.keys(sites).sort(),'Link each street building to its cameras')
@@ -11,7 +14,7 @@ export function streetViews(rows=read('models/street_views.json')){
   const {name,ref,tile,views}=read('models/frontages/hilton.json')
   assert(!sites[ref]&&!rows[ref],'A partial frontage cannot have a second owner')
   const entries={...rows,[ref]:{name,above:views}}
-  const used=new Set(),source=readFileSync('src/main.js','utf8')
+  const used=new Set(),source=cameraSource()
   const result=new Map()
   for(const [ref,{name,above}] of Object.entries(entries)){
     assert(typeof name==='string'&&name.trim()===name&&name.length>1&&name.length<=95)
@@ -32,7 +35,7 @@ export function streetViews(rows=read('models/street_views.json')){
 // cameras on their credit card and in the offline engine. Append in registry
 // order so adding a scene leaves the original street tour intact.
 export function sceneViews(){
-  const source=readFileSync('src/main.js','utf8'),held=read('models/held.json')
+  const source=cameraSource(),held=read('models/held.json')
   const result=new Map()
   // The visitor centre predates the numbered engine tour. Its first
   // authored stops belong beside the chambers. Keep every earlier
@@ -71,7 +74,7 @@ export function sceneViews(){
 
 // Only add stops with matched photos. Keep all older poses in their original order.
 export function blockViews(){
-  const source=readFileSync('src/main.js','utf8')
+  const source=cameraSource()
   const out=new Map(),books=new Map()
   for(const [ref,{area,name,above,owner}] of Object.entries(read('models/block_views.json'))){
     assert(/^[a-z][a-z-]+$/.test(area)&&/^[A-Z][1-4]-[a-z0-9-]+$/.test(above))
@@ -98,7 +101,7 @@ function roadGroups(){
 
 export function engineViews(groups=roadGroups()){
   const rows=[...streetViews().values(),...sceneViews().values(),...blockViews().values()]
-  const source=readFileSync('src/main.js','utf8')
+  const source=cameraSource()
   for(const {districtPass,zone,ref,name=ref,roadViews,x,z} of groups){
     if(districtPass!==true||!/^[SN][1-4]$/.test(zone))continue
     assert(Number.isFinite(x)&&Number.isFinite(z),ref+' needs a road stop position')

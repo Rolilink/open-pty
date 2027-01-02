@@ -26,7 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = '1edbd8f46cd30d4edc30226e229505e09a407c47c96eb37adcc298516842ed55'
 # Tenths survive every export format. Keep in step with src/street_finish.js.
 GROUND = dict(plain=1, asphalt=.9, slab=.8, paver=.7, block=.6, broom=.5,
-              grass=.4, soil=.3, tactile=.2, grate=.1, lane=0)
+              grass=.4, soil=.3, tactile=.2, grate=.1, lane=0,
+              # Half steps: herringbone brick, clay tiles, corrugated sheet and rubble masonry.
+              brick=.65, teja=.55, zinc=.45, stone=.35)
 FOLIAGE = dict(plain=1, leaf=.9, feather=.8, palm=.7, blade=.6, bark=.5)
 # Above the viewer's street ribbons, which sit .35 to .43 m over the grade.
 ROAD, WALK = .47, .61
@@ -281,15 +283,37 @@ class Scene:
             self.sheet(part, color, bar, height, offset=.012)
 
     # Export ---------------------------------------------------------------
+    def _distant_ground(self):
+        """Coarse street and sidewalk surfaces for area floors, hidden below the near paving."""
+        layout, count = self.plan.get('layout') or {}, 0
+        for key, name, code, height in (('road', 'Base de calzadas', '8a5a4c', self.road_y), ('walk', 'Base de aceras', 'a8a49a', self.walk_y)):
+            shape = union_all([Polygon(rings[0], rings[1:]).buffer(0) for rings in layout.get(key, [])])
+            if shape.area > 1:
+                part = self.part('Base lejana', name)
+                self.sheet(part, ('Concrete', code), shape.simplify(.35).buffer(-.02), height, offset=-.22, size=10)
+                count += len(part.faces)
+        return count
+
     def build(self, scope, limit=90000, far_limit=6000, distant=0):
         """Save the scene. distant: how many of the tallest middle parts also stay in the far mesh."""
         guard()
+        # The shared street base comes on top of the scene's own budget.
+        far_limit += self._distant_ground()
         tops = {p.name: max(q[2] for f in p.faces for q in f[1]) for p in self.parts if p.faces}
+        if not any(p.faces and p.name.startswith('Mid ') for p in self.parts):
+            # A scene without middle parts shows its lightest close detail there.
+            light = min((p for p in self.parts if p.faces and p.name.startswith('Near ')), key=lambda p: len(p.faces))
+            tops['Mid '+light.name[5:]] = tops.pop(light.name)
+            light.name = 'Mid '+light.name[5:]
         middle = sorted((p for p in self.parts if p.faces and p.name.startswith('Mid ')), key=lambda p: -tops[p.name])
+        # Keep the lightest part back, so the middle mesh always adds something.
+        light = min(middle, key=lambda p: len(p.faces))
+        middle.remove(light)
+        middle.append(light)
         reach = max(h for name, h in tops.items() if not name.startswith(('Near ', 'Mid ')))
         for i, part in enumerate(middle):
             # The far silhouette ends within a metre of the real top.
-            if i >= distant and reach > max(tops.values())-1:
+            if i >= min(distant, len(middle)-1) and reach > max(tops.values())-1:
                 break
             reach = max(reach, tops[part.name])
             part.name = part.name[4:]

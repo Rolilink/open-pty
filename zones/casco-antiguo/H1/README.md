@@ -18,6 +18,16 @@ Walk the four sides of Plaza Mayor. Match church towers, corner doors and balcon
 
 
 
+## Street scenes
+
+Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
+
+- [Casco Antiguo · Calles de Plaza Mayor](https://rolilink.github.io/open-pty/map/#street-centro-cspmayor) · [from above](https://rolilink.github.io/open-pty/map/#H1-cspmayor) · [notes](../../../models/skyline/cspmayor.md)
+- [Casco Antiguo · Frentes de Plaza Mayor](https://rolilink.github.io/open-pty/map/#street-centro-cfplazamayor) · [from above](https://rolilink.github.io/open-pty/map/#H1-cfplazamayor) · [notes](../../../models/skyline/cfplazamayor.md)
+- [Casco Antiguo · Palacio de las Garzas](https://rolilink.github.io/open-pty/map/#street-centro-cfgarzas) · [from above](https://rolilink.github.io/open-pty/map/#H1-cfgarzas) · [notes](../../../models/skyline/cfgarzas.md)
+- [San Felipe · Calle 5a Oeste y Av. Central](https://rolilink.github.io/open-pty/map/#street-centro-cf02) · [from above](https://rolilink.github.io/open-pty/map/#H1-cf02) · [notes](../../../models/skyline/cf02.md)
+- [San Felipe · Av. B y Calle 8 Este](https://rolilink.github.io/open-pty/map/#street-centro-cf03) · [from above](https://rolilink.github.io/open-pty/map/#H1-cf03) · [notes](../../../models/skyline/cf03.md)
+
 ## Plaza de la Independencia
 
 Start [above the cathedral](https://rolilink.github.io/open-pty/map/#H1-cascocatedral). Look up at [the doors](https://rolilink.github.io/open-pty/map/#street-centro-cascoumbral) and walk back through [the square](https://rolilink.github.io/open-pty/map/#street-centro-cascoplaza).

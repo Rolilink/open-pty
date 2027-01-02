@@ -1,0 +1,1704 @@
+{
+ "cspmayor": {
+  "area": "casco",
+  "title": "Casco Antiguo · Calles de Plaza Mayor",
+  "issue": 1598,
+  "streets": [
+   "w45788517",
+   "w45788520",
+   "w49703439",
+   "w82930616",
+   "w140590579",
+   "w140590581",
+   "w147097594",
+   "w299168016",
+   "w387438771",
+   "w1169334587",
+   "w1194029726",
+   "w1256096112",
+   "w1582298381"
+  ],
+  "window": [
+   -1810,
+   1830,
+   -1500,
+   2065
+  ],
+  "base": [
+   -1625,
+   1915
+  ],
+  "feature": "w299168016",
+  "avoid": [
+   "w1571507728"
+  ],
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1606.0,
+    "z": 1979.0,
+    "bearing": 275.0,
+    "pitch": -8.0,
+    "label": "Calles de Plaza Mayor",
+    "caption": "Old tram rails curve through the red pavers on the south side of Plaza Mayor, beside the slate walk and its brick edge.\" Load the neighbour floors csavb, csbolivar, cssur and csherrera for this view"
+   },
+   {
+    "x": -1768.0,
+    "z": 1844.5,
+    "bearing": 345.0,
+    "pitch": 0.0,
+    "label": "Calles de Plaza Mayor · detalle",
+    "caption": "The paved apron on Avenida B, with block planters, young palms, ball bollards and a high white wall with coiled wire"
+   },
+   {
+    "x": -1531.9,
+    "z": 1870.8,
+    "bearing": 320.0,
+    "pitch": 8.0,
+    "label": "Calles de Plaza Mayor · esquina",
+    "caption": "A roofless front of thin brick and rubble on Avenida B, its doorways closed with block and its stone portal still standing"
+   }
+  ],
+  "suppressed": [
+   49703439,
+   82930616,
+   140590579,
+   140590581,
+   299168016,
+   1194029726,
+   1256096112,
+   1582298381,
+   1169334573,
+   1169334577,
+   1169334588,
+   1169334589,
+   1169334595,
+   1272613856,
+   1590457512,
+   1590457514,
+   1272613855
+  ],
+  "limits": [
+   -1794.08,
+   -1512.07,
+   1829.51,
+   2048.29,
+   -0.79,
+   10.53
+  ]
+ },
+ "csbolivar": {
+  "area": "casco",
+  "title": "Casco Antiguo · Plaza Bolívar y Calle 3a",
+  "issue": 1598,
+  "streets": [
+   "w28878032",
+   "w45788503",
+   "w72630910",
+   "w140348503",
+   "w141627730",
+   "w147098889",
+   "w147098891",
+   "w223188918",
+   "w299168015",
+   "w1256096111",
+   "w1544802301"
+  ],
+  "plazas": [
+   "w696176200"
+  ],
+  "window": [
+   -1535,
+   1745,
+   -1375,
+   1990
+  ],
+  "base": [
+   -1480,
+   1840
+  ],
+  "feature": "w45788503",
+  "zone": "H2"
+ },
+ "csherrera": {
+  "area": "casco",
+  "title": "Casco Antiguo · Plaza Herrera y Calle 9a",
+  "issue": 1598,
+  "streets": [
+   "w45788454",
+   "w45788514",
+   "w82930703",
+   "w140590582",
+   "w147098939",
+   "w147099689",
+   "w179808010",
+   "w180594089",
+   "w380068734",
+   "w387436515",
+   "w387436516",
+   "w387436518",
+   "w387444163"
+  ],
+  "plazas": [
+   "w1328293765"
+  ],
+  "window": [
+   -1915,
+   1900,
+   -1720,
+   2110
+  ],
+  "base": [
+   -1830,
+   2000
+  ],
+  "feature": "w147098939",
+  "zone": "H1"
+ },
+ "csavb": {
+  "area": "casco",
+  "title": "Casco Antiguo · Avenida B y Calle 8a",
+  "issue": 1598,
+  "streets": [
+   "w45788485",
+   "w45788489",
+   "w45788512",
+   "w147097593",
+   "w147097596",
+   "w147098890",
+   "w147110511",
+   "w176099329",
+   "w234196428",
+   "w337459681",
+   "w380068735",
+   "w388102693",
+   "w616989734",
+   "w1229705347",
+   "w1567028278",
+   "w1590457518"
+  ],
+  "window": [
+   -1870,
+   1585,
+   -1635,
+   1965
+  ],
+  "base": [
+   -1775,
+   1785
+  ],
+  "feature": "w1229705347",
+  "zone": "H1"
+ },
+ "csalfaro": {
+  "area": "casco",
+  "title": "Casco Antiguo · Avenida Eloy Alfaro",
+  "issue": 1598,
+  "streets": [
+   "w45788581",
+   "w140590573",
+   "w140590577",
+   "w140590580",
+   "w147110151",
+   "w147110152",
+   "w337459679",
+   "w380086659"
+  ],
+  "plazas": [
+   "w650709418"
+  ],
+  "window": [
+   -1795,
+   1575,
+   -1495,
+   1880
+  ],
+  "base": [
+   -1680,
+   1765
+  ],
+  "feature": "w45788581",
+  "zone": "H1"
+ },
+ "csava": {
+  "area": "casco",
+  "title": "Casco Antiguo · Avenida A y Demetrio Brid",
+  "issue": 1598,
+  "streets": [
+   "w45788335",
+   "w140461891",
+   "w140631646",
+   "w140631648",
+   "w140631649",
+   "w147098938"
+  ],
+  "window": [
+   -1765,
+   1950,
+   -1585,
+   2130
+  ],
+  "base": [
+   -1650,
+   2055
+  ],
+  "feature": "w147098938",
+  "zone": "H1"
+ },
+ "csfrancia": {
+  "area": "casco",
+  "title": "Casco Antiguo · Avenida Central y Calle 1a",
+  "issue": 1598,
+  "streets": [
+   "w45788352",
+   "w49703445",
+   "w82106817",
+   "w140631644",
+   "w147109403",
+   "w179808016",
+   "w604648782"
+  ],
+  "plazas": [
+   "w1572515623"
+  ],
+  "window": [
+   -1435,
+   1960,
+   -1290,
+   2210
+  ],
+  "base": [
+   -1370,
+   2050
+  ],
+  "feature": "w45788352",
+  "zone": "H2"
+ },
+ "cssur": {
+  "area": "casco",
+  "title": "Casco Antiguo · Calles 3a a 5a Oeste",
+  "issue": 1598,
+  "streets": [
+   "w49696342",
+   "w49703438",
+   "w140590578",
+   "w140590584",
+   "w140631647",
+   "w140631653"
+  ],
+  "window": [
+   -1765,
+   1945,
+   -1380,
+   2115
+  ],
+  "base": [
+   -1550,
+   2030
+  ],
+  "feature": "w49696342",
+  "zone": "H1"
+ },
+ "cspuerta": {
+  "area": "casco",
+  "title": "Casco Antiguo · Calle 11 y Calle 12",
+  "issue": 1598,
+  "streets": [
+   "w42935993",
+   "w45788410",
+   "w45788463",
+   "w45788466",
+   "w147099688",
+   "w147099692",
+   "w147099697",
+   "w387436517",
+   "w387444164",
+   "w387444165",
+   "w388280556",
+   "w555281616",
+   "w696184766",
+   "w1229705345",
+   "w1229705346"
+  ],
+  "window": [
+   -2050,
+   1865,
+   -1840,
+   2170
+  ],
+  "base": [
+   -1990,
+   2005
+  ],
+  "feature": "w45788410",
+  "zone": "H1"
+ },
+ "cscentral": {
+  "area": "casco",
+  "title": "Casco Antiguo · Avenida Central y Calle 10a",
+  "issue": 1598,
+  "streets": [
+   "w28878042",
+   "w45788451",
+   "w82106834",
+   "w82930663",
+   "w82930671",
+   "w140631650",
+   "w147099694",
+   "w147100765",
+   "w178312156",
+   "w179808022",
+   "w387887161",
+   "w555281606",
+   "w618628606",
+   "w834032654",
+   "w860374886",
+   "w1256096113"
+  ],
+  "plazas": [
+   "w650710800"
+  ],
+  "window": [
+   -2090,
+   1655,
+   -1780,
+   1950
+  ],
+  "base": [
+   -1925,
+   1805
+  ],
+  "feature": "w82106834",
+  "zone": "H1"
+ },
+ "cfplazamayor": {
+  "area": "casco",
+  "title": "Casco Antiguo · Frentes de Plaza Mayor",
+  "issue": 1598,
+  "base": [
+   -1580,
+   1960
+  ],
+  "window": [
+   -1670,
+   1895,
+   -1490,
+   2055
+  ],
+  "feature": "r21800994",
+  "streets": [],
+  "replaces": [
+   "r2389829",
+   "w301268537",
+   "r21800994",
+   "r18453898",
+   "w301269005"
+  ],
+  "zone": "H1",
+  "supersedes": [
+   "w301268537",
+   "r2389829"
+  ],
+  "views": [
+   {
+    "x": -1631.8,
+    "z": 1967.2,
+    "bearing": 149.0,
+    "pitch": 18.4,
+    "label": "Frentes de Plaza Mayor",
+    "caption": "Museo del Canal from the corner of Calle 6a: five-arch gallery, long iron balcony and tiled mansard with dormers, caught halfway through its repaint from grey to taupe"
+   },
+   {
+    "x": -1603.0,
+    "z": 1966.0,
+    "bearing": 55.0,
+    "pitch": 16.0,
+    "label": "Frentes de Plaza Mayor · detalle",
+    "caption": "Hotel Central at the plaza corner: the white balcony turns from Calle 5a into Avenida Central under paired arched windows, a metal mansard and the bell-shaped gable"
+   },
+   {
+    "x": -1526.0,
+    "z": 1966.0,
+    "bearing": 45.0,
+    "pitch": 8.0,
+    "label": "Frentes de Plaza Mayor · esquina",
+    "caption": "Casa Gongora on Calle 4a: green timber gallery on dark joists above arched louvred doors with mustard surrounds.\" For public use, load the street floor scenes of Avenida Central and Calle 4a with view 3, because the ground there is bare when only this scene and the plaza are loaded"
+   }
+  ],
+  "limits": [
+   -1658.54,
+   -1505.51,
+   1910.27,
+   2042.54,
+   -2.47,
+   29.65
+  ]
+ },
+ "cfpalacionacional": {
+  "area": "casco",
+  "title": "Casco Antiguo · Palacio Nacional y Teatro Nacional",
+  "issue": 1598,
+  "base": [
+   -1445,
+   1935
+  ],
+  "window": [
+   -1485,
+   1870,
+   -1405,
+   1980
+  ],
+  "feature": "w140348512",
+  "streets": [],
+  "replaces": [
+   "w140348512"
+  ],
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1411.7,
+    "z": 1984.0,
+    "bearing": 316.0,
+    "pitch": 15.0,
+    "label": "Palacio Nacional y Teatro Nacional",
+    "caption": "Palacio Nacional from Avenida Central and Calle 2 Este: cream channelled ground floor, arched pavilion windows, giant corner pilasters and the segmental crest"
+   },
+   {
+    "x": -1472.0,
+    "z": 1878.0,
+    "bearing": 133.0,
+    "pitch": 11.0,
+    "label": "Palacio Nacional y Teatro Nacional · detalle",
+    "caption": "Teatro Nacional from the north-west: white arcade with its balustrade and globe lamps, the iron canopy, the stage tower and the palace behind"
+   },
+   {
+    "x": -1452.0,
+    "z": 1975.0,
+    "bearing": 28.0,
+    "pitch": 18.0,
+    "label": "Palacio Nacional y Teatro Nacional · esquina",
+    "caption": "The south doors of the Palacio Nacional: three arched doorways over rounded stone steps with potted palms, and carved window heads between engaged columns.\" All eye heights are metres above the map terrain. Step counts and the tall bases are adapted to the map's terrain"
+   }
+  ],
+  "limits": [
+   -1470.8,
+   -1417.06,
+   1882.29,
+   1967.57,
+   -5.26,
+   31.55
+  ],
+  "supersedes": [
+   "w140348512"
+  ]
+ },
+ "cfpalaciobolivar": {
+  "area": "casco",
+  "title": "Casco Antiguo · Palacio Bolívar",
+  "issue": 1598,
+  "base": [
+   -1410,
+   1810
+  ],
+  "window": [
+   -1475,
+   1750,
+   -1345,
+   1860
+  ],
+  "feature": "r17595349",
+  "streets": [],
+  "replaces": [
+   "r17595349"
+  ],
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1470.1,
+    "z": 1841.9,
+    "bearing": 46.0,
+    "pitch": 17.0,
+    "label": "Palacio Bolívar",
+    "caption": "Palacio Bolívar from the plaza corner: the crowned south front and the long west front on Calle 3ra, with its mint portal and row of small arched windows"
+   },
+   {
+    "x": -1462.5,
+    "z": 1832.0,
+    "bearing": 20.0,
+    "pitch": 20.0,
+    "label": "Palacio Bolívar · detalle",
+    "caption": "Along Calle 3ra at the south portal: blue-grey columns, a carved balcony shelf and wall lanterns, with the bay at the end of the street"
+   },
+   {
+    "x": -1444.0,
+    "z": 1786.0,
+    "bearing": 145.0,
+    "pitch": 8.0,
+    "label": "Palacio Bolívar · esquina",
+    "caption": "Inside the patio: white arcades, a double stair and the compass medallion, with the sea visible through the east side. The east side and the light roof frame are partly inferred"
+   }
+  ],
+  "limits": [
+   -1460.27,
+   -1357.35,
+   1766.82,
+   1844.88,
+   -4.76,
+   18.0
+  ]
+ },
+ "cfgarzas": {
+  "area": "casco",
+  "title": "Casco Antiguo · Palacio de las Garzas",
+  "issue": 1598,
+  "base": [
+   -1590,
+   1790
+  ],
+  "window": [
+   -1620,
+   1750,
+   -1560,
+   1825
+  ],
+  "feature": "w301268776",
+  "streets": [],
+  "replaces": [
+   "w301268776"
+  ],
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1657.3,
+    "z": 1745.6,
+    "bearing": 113.5,
+    "pitch": 8.0,
+    "label": "Palacio de las Garzas",
+    "caption": "Northwest tower of the Palacio de las Garzas: curved gable, twisted-column loggia with its varnished wood door, and the first oval window on Calle 6ta"
+   },
+   {
+    "x": -1608.9,
+    "z": 1758.7,
+    "bearing": 128.0,
+    "pitch": 19.0,
+    "label": "Palacio de las Garzas · detalle",
+    "caption": "The iron balcony curves round the corner of Avenida Eloy Alfaro and Calle 6ta, above the triple arcade and the barred windows"
+   },
+   {
+    "x": -1589.5,
+    "z": 1750.5,
+    "bearing": 181.0,
+    "pitch": 17.0,
+    "label": "Palacio de las Garzas · esquina",
+    "caption": "The north front: two gabled towers, a deep tiled eave over the balustraded balcony, and the portico in front of the three arches.\" All three cameras were rendered and checked in this review"
+   }
+  ],
+  "limits": [
+   -1606.61,
+   -1576.22,
+   1764.45,
+   1812.41,
+   -5.4,
+   17.79
+  ]
+ },
+ "cfiglesiasan": {
+  "area": "casco",
+  "title": "Casco Antiguo · La Merced, San José y San Felipe Neri",
+  "issue": 1598,
+  "base": [
+   -1745,
+   1945
+  ],
+  "window": [
+   -1870,
+   1855,
+   -1500,
+   2095
+  ],
+  "feature": "r18208304",
+  "streets": [],
+  "replaces": [
+   "w301268556",
+   "w1590457489",
+   "w157401240",
+   "r18208304"
+  ],
+  "zone": "H1",
+  "supersedes": [
+   "w301268556",
+   "w1590457489",
+   "w157401240"
+  ]
+ },
+ "cfcompania": {
+  "area": "casco",
+  "title": "Casco Antiguo · Compañía de Jesús y Arco Chato",
+  "issue": 1598,
+  "base": [
+   -1535,
+   2030
+  ],
+  "window": [
+   -1700,
+   1985,
+   -1430,
+   2075
+  ],
+  "feature": "w301268840",
+  "streets": [],
+  "replaces": [
+   "w666335620",
+   "w301268840",
+   "w301268554"
+  ],
+  "zone": "H1"
+ },
+ "cfamericantrade": {
+  "area": "casco",
+  "title": "Casco Antiguo · Plaza Herrera norte",
+  "issue": 1598,
+  "base": [
+   -1905,
+   1935
+  ],
+  "window": [
+   -1980,
+   1845,
+   -1820,
+   1995
+  ],
+  "feature": "w301268622",
+  "streets": [],
+  "replaces": [
+   "w301268565",
+   "w301268622",
+   "w301269036",
+   "w301268947",
+   "w301268957"
+  ],
+  "zone": "H1"
+ },
+ "cf01": {
+  "area": "casco",
+  "title": "San Felipe · Calle 7a Oeste y Av. Central",
+  "issue": 1598,
+  "base": [
+   -1680,
+   1995
+  ],
+  "window": [
+   -1755,
+   1935,
+   -1615,
+   2050
+  ],
+  "feature": "w1590509523",
+  "streets": [],
+  "replaces": [
+   "r19098990",
+   "w1272583931",
+   "w1590509524",
+   "w1591810824",
+   "w1592932986",
+   "w301268866",
+   "w1590509523",
+   "w301268795",
+   "w301268913",
+   "w301268921"
+  ],
+  "zone": "H1"
+ },
+ "cf02": {
+  "area": "casco",
+  "title": "San Felipe · Calle 5a Oeste y Av. Central",
+  "issue": 1598,
+  "base": [
+   -1570,
+   2010
+  ],
+  "window": [
+   -1615,
+   1945,
+   -1510,
+   2085
+  ],
+  "feature": "w301268963",
+  "streets": [],
+  "replaces": [
+   "w1274701161",
+   "w301269025",
+   "w301268929",
+   "w1274701160",
+   "w301268654",
+   "w301268848",
+   "w1274701162",
+   "w1272613852",
+   "w1272613853",
+   "w301268963",
+   "w301268657",
+   "r22788850",
+   "w301268756",
+   "w1273363238"
+  ],
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1608.0,
+    "z": 1962.0,
+    "bearing": 112.0,
+    "pitch": 8.0,
+    "label": "Calle 5a Oeste y Av. Central",
+    "caption": "The weathered corner house on the cathedral plaza: six arched balcony doors, small sheet canopies and lost plaster, as photographed in 2026"
+   },
+   {
+    "x": -1522.5,
+    "z": 1960.5,
+    "bearing": 222.0,
+    "pitch": 13.0,
+    "label": "Calle 5a Oeste y Av. Central · detalle",
+    "caption": "Av. Central at Calle 4a: grey stone arches, boarded doors and a scrolled iron balcony that turns the corner"
+   },
+   {
+    "x": -1598.0,
+    "z": 2051.0,
+    "bearing": 80.0,
+    "pitch": 12.0,
+    "label": "Calle 5a Oeste y Av. Central · esquina",
+    "caption": "Down Avenida A towards the sea: the rough stone base of Casa 007, then the yellow house with white balustrades.\"\nI rendered all three from these exact cameras"
+   }
+  ],
+  "limits": [
+   -1601.15,
+   -1525.5,
+   1960.12,
+   2068.36,
+   -2.83,
+   17.73
+  ]
+ },
+ "cf03": {
+  "area": "casco",
+  "title": "San Felipe · Av. B y Calle 8 Este",
+  "issue": 1598,
+  "base": [
+   -1685,
+   1875
+  ],
+  "window": [
+   -1740,
+   1840,
+   -1635,
+   1905
+  ],
+  "feature": "w1273934775",
+  "streets": [],
+  "replaces": [
+   "w1273934775",
+   "w301268605",
+   "w301268640",
+   "w301268759",
+   "w301268884",
+   "w301268887",
+   "w301268918",
+   "w301268937"
+  ],
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1668.0,
+    "z": 1899.0,
+    "bearing": 20.0,
+    "pitch": 14.0,
+    "label": "Av. B y Calle 8 Este",
+    "caption": "Calle Pedro J. Sosa: the white building with iron balconies and pedimented doors beside the orange corner house with its three white arches"
+   },
+   {
+    "x": -1729.0,
+    "z": 1849.5,
+    "bearing": 130.0,
+    "pitch": 12.0,
+    "label": "Av. B y Calle 8 Este · detalle",
+    "caption": "Avenida B and Calle 8 Este: the mauve corner house, its arches and maroon boarded canopy under the dark shade mesh"
+   },
+   {
+    "x": -1731.0,
+    "z": 1889.0,
+    "bearing": 60.0,
+    "pitch": 10.0,
+    "label": "Av. B y Calle 8 Este · esquina",
+    "caption": "The rounded corner of the San Felipe health centre, with its teal base and barred arched windows running toward the plaza"
+   }
+  ],
+  "limits": [
+   -1728.48,
+   -1647.24,
+   1851.11,
+   1892.06,
+   -1.21,
+   17.66
+  ]
+ },
+ "cf04": {
+  "area": "casco",
+  "title": "San Felipe · Calle 7a Oeste y Calle 6ta Este",
+  "issue": 1598,
+  "base": [
+   -1620,
+   1835
+  ],
+  "window": [
+   -1660,
+   1745,
+   -1565,
+   1915
+  ],
+  "feature": "w1169334578",
+  "streets": [],
+  "replaces": [
+   "w1273934776",
+   "w301268710",
+   "w301268832",
+   "w301268837",
+   "w301268931",
+   "w301268943",
+   "w301269004",
+   "w852441265",
+   "w1169334578",
+   "w1272583927",
+   "w1272607842",
+   "w301268897",
+   "w301268607",
+   "w301268757",
+   "w301268808",
+   "w301268934",
+   "w301268958"
+  ],
+  "zone": "H1"
+ },
+ "cf05": {
+  "area": "casco",
+  "title": "San Felipe · Calle 4a Este y Calle 3a Este",
+  "issue": 1598,
+  "base": [
+   -1515,
+   1920
+  ],
+  "window": [
+   -1600,
+   1855,
+   -1460,
+   1980
+  ],
+  "feature": "w301269013",
+  "streets": [],
+  "replaces": [
+   "w1272613850",
+   "w1272613851",
+   "w301268829",
+   "w301269026",
+   "w1174762550",
+   "w1272613857",
+   "w1272613858",
+   "w1272613859",
+   "w1272613860",
+   "w1272613861",
+   "w301268659",
+   "w301268770",
+   "w301269013",
+   "w301269022",
+   "w387441875"
+  ],
+  "zone": "H2"
+ },
+ "cf06": {
+  "area": "casco",
+  "title": "San Felipe · Calle 6a Oeste y Calle 7a Oeste",
+  "issue": 1598,
+  "base": [
+   -1635,
+   2075
+  ],
+  "window": [
+   -1680,
+   2030,
+   -1590,
+   2120
+  ],
+  "feature": "w301268552",
+  "streets": [],
+  "replaces": [
+   "w1272607829",
+   "w1272607832",
+   "w1272607833",
+   "w1272607836",
+   "w1272607837",
+   "w1272607838",
+   "w301268552",
+   "w301268956",
+   "w301268578",
+   "w301268950",
+   "w301268969",
+   "w301268976",
+   "w301269007",
+   "w301269041",
+   "w301269048"
+  ],
+  "zone": "H1"
+ },
+ "cf07": {
+  "area": "casco",
+  "title": "San Felipe · Calle 4a Oeste y Calle 3a Oeste",
+  "issue": 1598,
+  "base": [
+   -1505,
+   2020
+  ],
+  "window": [
+   -1545,
+   1950,
+   -1465,
+   2085
+  ],
+  "feature": "w301268751",
+  "streets": [],
+  "replaces": [
+   "w301268923",
+   "w301268811",
+   "w301268751",
+   "w301268902",
+   "w301268893",
+   "w1275167321",
+   "w1275167319",
+   "w301268901",
+   "w301269012",
+   "w301268889",
+   "w301269029",
+   "w1275167316",
+   "w301268682"
+  ],
+  "zone": "H2"
+ },
+ "cf08": {
+  "area": "casco",
+  "title": "San Felipe · Calle Boquete y Calle 8va Este",
+  "issue": 1598,
+  "base": [
+   -1760,
+   1895
+  ],
+  "window": [
+   -1815,
+   1830,
+   -1700,
+   1955
+  ],
+  "feature": "r18207067",
+  "streets": [],
+  "replaces": [
+   "r18207067",
+   "w301268697",
+   "w301268876",
+   "w301268949",
+   "w301268994",
+   "w1272583929",
+   "w301268938",
+   "w1273934778",
+   "w247298193",
+   "w301268599",
+   "w301268717",
+   "w301268729",
+   "w301268766",
+   "w301268862",
+   "w301268915",
+   "w301268946"
+  ],
+  "zone": "H1"
+ },
+ "cf09": {
+  "area": "casco",
+  "title": "San Felipe · Calle 5a Oeste y Av. A",
+  "issue": 1598,
+  "base": [
+   -1595,
+   2085
+  ],
+  "window": [
+   -1660,
+   2035,
+   -1520,
+   2165
+  ],
+  "feature": "w301269038",
+  "streets": [],
+  "replaces": [
+   "w301268651",
+   "w301268851",
+   "w301268993",
+   "w1273363237",
+   "w388285264",
+   "w301269015",
+   "w1273363253",
+   "w301269038",
+   "w301268575",
+   "w1273363254",
+   "w301268959",
+   "w1315956189",
+   "w696955475",
+   "w1273363240",
+   "w852451671"
+  ],
+  "zone": "H1"
+ },
+ "cf10": {
+  "area": "casco",
+  "title": "San Felipe · Calle Obaldía y Calle 8va Oeste",
+  "issue": 1598,
+  "base": [
+   -1775,
+   1985
+  ],
+  "window": [
+   -1825,
+   1925,
+   -1725,
+   2045
+  ],
+  "feature": "r17969881",
+  "streets": [],
+  "replaces": [
+   "w301268638",
+   "w301268888",
+   "w693820284",
+   "w1273233963",
+   "w1273233965",
+   "w301268731",
+   "w301268852",
+   "w696955463",
+   "w696955464",
+   "r17969881",
+   "r17969882",
+   "w1273233964",
+   "w301268782",
+   "w301268872",
+   "w301268914",
+   "w301268933",
+   "w388282637"
+  ],
+  "zone": "H1"
+ },
+ "cf11": {
+  "area": "casco",
+  "title": "San Felipe · Av. Eloy Alfaro y Calle 8 Este",
+  "issue": 1598,
+  "base": [
+   -1705,
+   1805
+  ],
+  "window": [
+   -1790,
+   1750,
+   -1630,
+   1870
+  ],
+  "feature": "w301268586",
+  "streets": [],
+  "replaces": [
+   "w1273838697",
+   "w1273838698",
+   "w301268569",
+   "w301268859",
+   "w301268864",
+   "w301268975",
+   "w852441263",
+   "w1272613863",
+   "w1272613864",
+   "w1272613865",
+   "w1273838702",
+   "w1273838703",
+   "w247297977",
+   "w301268586",
+   "w301268705",
+   "w301268803",
+   "w301268939",
+   "w945300901",
+   "w945300902",
+   "w945300904"
+  ],
+  "zone": "H1"
+ },
+ "cf12": {
+  "area": "casco",
+  "title": "San Felipe · Av. A y Av. Demetrio H. Brid",
+  "issue": 1598,
+  "base": [
+   -1740,
+   2070
+  ],
+  "window": [
+   -1830,
+   2015,
+   -1650,
+   2145
+  ],
+  "feature": "w301268542",
+  "streets": [],
+  "replaces": [
+   "w301268540",
+   "w301268559",
+   "w301268574",
+   "w301268614",
+   "w301268714",
+   "w301268725",
+   "w301268941",
+   "w1273219977",
+   "w301268542",
+   "w301268595",
+   "w301268694",
+   "w301268728",
+   "w301268733",
+   "w301268801",
+   "w301268879",
+   "w301268916",
+   "w301268945",
+   "w301268954",
+   "w301268747",
+   "w301268987"
+  ],
+  "zone": "H1"
+ },
+ "cf13": {
+  "area": "casco",
+  "title": "San Felipe · Av. Eloy Alfaro y Calle 5a Oeste",
+  "issue": 1598,
+  "base": [
+   -1515,
+   1800
+  ],
+  "window": [
+   -1595,
+   1710,
+   -1420,
+   1885
+  ],
+  "feature": "w301269027",
+  "streets": [],
+  "replaces": [
+   "w1273838695",
+   "w301268720",
+   "w301268726",
+   "w301268741",
+   "w301268765",
+   "w301268800",
+   "w301268981",
+   "w301268997",
+   "w301269011",
+   "w301269027",
+   "w1344806983",
+   "w1344806984",
+   "w301268637",
+   "w301268643",
+   "w301268762",
+   "w301268833",
+   "w301268896",
+   "w301268968",
+   "w301268989",
+   "w301268995",
+   "w852441271",
+   "w301268563",
+   "w301269044"
+  ],
+  "zone": "H2"
+ },
+ "cf14": {
+  "area": "casco",
+  "title": "San Felipe · Av. A y Calle 3ra Oeste",
+  "issue": 1598,
+  "base": [
+   -1485,
+   2080
+  ],
+  "window": [
+   -1550,
+   2045,
+   -1410,
+   2115
+  ],
+  "feature": "w301268571",
+  "streets": [],
+  "replaces": [
+   "w301268617",
+   "w301268670",
+   "w301268856",
+   "w301268930",
+   "w1273971067",
+   "w1273363246",
+   "w1273363247",
+   "w1273363244",
+   "w301268571",
+   "w1273363241",
+   "w1273363242",
+   "w1273363255",
+   "w1273363250",
+   "w1273363245"
+  ],
+  "zone": "H2"
+ },
+ "cf15": {
+  "area": "casco",
+  "title": "San Felipe · Av. Central y Calle 2 Oeste",
+  "issue": 1598,
+  "base": [
+   -1435,
+   2015
+  ],
+  "window": [
+   -1495,
+   1960,
+   -1375,
+   2080
+  ],
+  "feature": "w301269040",
+  "streets": [],
+  "replaces": [
+   "w1273550657",
+   "w1582003789",
+   "w301268789",
+   "w301268874",
+   "w301268878",
+   "w301269016",
+   "w301269021",
+   "r17691127",
+   "w1273550658",
+   "w1273550660",
+   "w301268744",
+   "w301268854",
+   "w301268861",
+   "w301269039",
+   "w301269040"
+  ],
+  "zone": "H2"
+ },
+ "cf16": {
+  "area": "casco",
+  "title": "San Felipe · Calle 10ma Este y Av. Central",
+  "issue": 1598,
+  "base": [
+   -1855,
+   1890
+  ],
+  "window": [
+   -1955,
+   1820,
+   -1780,
+   1985
+  ],
+  "feature": "w301268985",
+  "streets": [],
+  "replaces": [
+   "w1327939198",
+   "w1327939200",
+   "w301268539",
+   "w301268591",
+   "w301268616",
+   "w301268763",
+   "w301268891",
+   "w301268908",
+   "w301268953",
+   "w301268985",
+   "w384036475",
+   "w301268760",
+   "w301268886",
+   "w301269001",
+   "w301269019",
+   "w382526660",
+   "w1590457490",
+   "w301268674",
+   "w301268699",
+   "w301268703",
+   "w301268932",
+   "w301268973",
+   "w650069458"
+  ],
+  "zone": "H1",
+  "supersedes": [
+   "w1590457490"
+  ]
+ },
+ "cf17": {
+  "area": "casco",
+  "title": "San Felipe · Calle 11 Este y Av. B",
+  "issue": 1598,
+  "base": [
+   -1830,
+   1805
+  ],
+  "window": [
+   -1905,
+   1735,
+   -1775,
+   1855
+  ],
+  "feature": "w301269042",
+  "streets": [],
+  "replaces": [
+   "r18208303",
+   "w1327955258",
+   "w301268688",
+   "w301268695",
+   "w301268792",
+   "w301268797",
+   "w301268849",
+   "w301268970",
+   "w301268977",
+   "w301269031",
+   "w301269042",
+   "w696955455",
+   "w696955457"
+  ],
+  "zone": "H1"
+ },
+ "cf18": {
+  "area": "casco",
+  "title": "San Felipe · Calle Central y Calle 2 Oeste",
+  "issue": 1598,
+  "base": [
+   -1370,
+   2035
+  ],
+  "window": [
+   -1410,
+   1970,
+   -1250,
+   2085
+  ],
+  "feature": "w852451675",
+  "streets": [],
+  "replaces": [
+   "w1273912973",
+   "w1273912974",
+   "w301268613",
+   "w301268634",
+   "w301268779",
+   "w301268843",
+   "w301268978",
+   "w301268999",
+   "w301269034",
+   "w387438279",
+   "w852451675"
+  ],
+  "zone": "H2"
+ },
+ "cf19": {
+  "area": "casco",
+  "title": "San Felipe · Calle 10ma B Oeste y Jardín Comunitario de Casco Viejo",
+  "issue": 1598,
+  "base": [
+   -1895,
+   2045
+  ],
+  "window": [
+   -1990,
+   2000,
+   -1800,
+   2105
+  ],
+  "feature": "w701108893",
+  "streets": [],
+  "replaces": [
+   "w1273219979",
+   "w1273219980",
+   "w1273219989",
+   "w1273219991",
+   "w1590553432",
+   "w301268558",
+   "w301268647",
+   "w301268754",
+   "w301268873",
+   "w301269003",
+   "w301269035",
+   "w1273219986",
+   "w301268668",
+   "w301268739",
+   "w301268860",
+   "w301268960",
+   "w701108893"
+  ],
+  "zone": "H1"
+ },
+ "cf20": {
+  "area": "casco",
+  "title": "San Felipe · Calle 1ra Oeste y Calle 2da Oeste",
+  "issue": 1598,
+  "base": [
+   -1370,
+   2110
+  ],
+  "window": [
+   -1420,
+   2055,
+   -1295,
+   2165
+  ],
+  "feature": "w301268544",
+  "streets": [],
+  "replaces": [
+   "w301268544",
+   "w301268610",
+   "w301268723",
+   "w301268825",
+   "w301268944",
+   "w301268955",
+   "w301268972",
+   "w388287737",
+   "w388287738",
+   "w301268666",
+   "w301268734",
+   "w301268826",
+   "w301268935"
+  ],
+  "zone": "H3"
+ },
+ "cf21": {
+  "area": "casco",
+  "title": "San Felipe · Calle 11 Este y Calle 12 Este",
+  "issue": 1598,
+  "base": [
+   -1900,
+   1775
+  ],
+  "window": [
+   -1970,
+   1690,
+   -1815,
+   1840
+  ],
+  "feature": "w382699372",
+  "streets": [],
+  "replaces": [
+   "r18212911",
+   "w1328419690",
+   "w1328419695",
+   "w301268581",
+   "w301268768",
+   "w301268857",
+   "w301268868",
+   "w301268870",
+   "w301268899",
+   "w301268900",
+   "w301268942",
+   "w301269030",
+   "w301269047",
+   "w382699372",
+   "w388102694"
+  ],
+  "zone": "H1"
+ },
+ "cf22": {
+  "area": "casco",
+  "title": "San Felipe · Calle 11 Este y Calle B",
+  "issue": 1598,
+  "base": [
+   -1985,
+   1915
+  ],
+  "window": [
+   -2045,
+   1870,
+   -1890,
+   1980
+  ],
+  "feature": "w301268907",
+  "streets": [],
+  "replaces": [
+   "w1123450668",
+   "w1123450669",
+   "w1328043797",
+   "w301268749",
+   "w301268550",
+   "w301268584",
+   "w301268846",
+   "w301268855",
+   "w301268951",
+   "w1273550650",
+   "w1273550651",
+   "w1273550652",
+   "w1273550653",
+   "w301268907"
+  ],
+  "zone": "H1"
+ },
+ "cf23": {
+  "area": "casco",
+  "title": "San Felipe · Av. Central y Av. B",
+  "issue": 1598,
+  "base": [
+   -1985,
+   1835
+  ],
+  "window": [
+   -2040,
+   1770,
+   -1915,
+   1895
+  ],
+  "feature": "w301269008",
+  "streets": [],
+  "replaces": [
+   "w1123450670",
+   "w301268875",
+   "w301268885",
+   "w243241620",
+   "w301268645",
+   "w301268680",
+   "w301268692",
+   "w301268998",
+   "w1123435357",
+   "w1123435358",
+   "w1123435359",
+   "w301268588",
+   "w301268883",
+   "w301268894",
+   "w301268906",
+   "w301268919",
+   "w301268920",
+   "w301268979",
+   "w301268980",
+   "w301268988",
+   "w301269006",
+   "w301269008",
+   "w1123435356"
+  ],
+  "zone": "H1"
+ },
+ "cf24": {
+  "area": "casco",
+  "title": "San Felipe · Calle Victoriano Lorenzo y Calle 11 Oeste",
+  "issue": 1598,
+  "base": [
+   -1960,
+   2105
+  ],
+  "window": [
+   -2040,
+   2055,
+   -1895,
+   2170
+  ],
+  "feature": "r2389831",
+  "streets": [],
+  "replaces": [
+   "w1273219982",
+   "w696955470",
+   "w696955471",
+   "w696955472",
+   "r2389831",
+   "w1309151985",
+   "w157528693",
+   "w179079688"
+  ],
+  "zone": "H1"
+ },
+ "cf25": {
+  "area": "casco",
+  "title": "San Felipe · Calle 13 Este y Calle 12 Este",
+  "issue": 1598,
+  "base": [
+   -1925,
+   1710
+  ],
+  "window": [
+   -1985,
+   1655,
+   -1845,
+   1780
+  ],
+  "feature": "w301268838",
+  "streets": [],
+  "replaces": [
+   "r17956758",
+   "r17956759",
+   "r18212910",
+   "r18212912",
+   "w301268557",
+   "w301268677",
+   "w301268718",
+   "w301268838",
+   "w301268898",
+   "w386569942",
+   "w386569944",
+   "w386569945"
+  ],
+  "zone": "H1"
+ },
+ "cf26": {
+  "area": "casco",
+  "title": "San Felipe · Calle 11 Oeste y Calle 12 Oeste",
+  "issue": 1598,
+  "base": [
+   -2005,
+   2000
+  ],
+  "window": [
+   -2045,
+   1920,
+   -1945,
+   2085
+  ],
+  "feature": "w1273219993",
+  "streets": [],
+  "replaces": [
+   "w1123457788",
+   "w301268583",
+   "w301268600",
+   "w301268611",
+   "w301268845",
+   "r17970162",
+   "w301268737",
+   "w301268816",
+   "w301269017",
+   "w1273219997",
+   "w1273219998",
+   "w301268743",
+   "w382351553",
+   "w1273219993",
+   "w1273219994",
+   "w1590555754",
+   "w382351551"
+  ],
+  "zone": "H1"
+ },
+ "cf27": {
+  "area": "casco",
+  "title": "San Felipe · Calle 13 Este y Av. Central",
+  "issue": 1598,
+  "base": [
+   -2015,
+   1735
+  ],
+  "window": [
+   -2085,
+   1680,
+   -1950,
+   1820
+  ],
+  "feature": "w301269000",
+  "streets": [],
+  "replaces": [
+   "w301268713",
+   "w301268867",
+   "w301268917",
+   "w301268986",
+   "w301268589",
+   "w301268625",
+   "w301268665",
+   "w301268686",
+   "w301268805",
+   "w301268817",
+   "w301268841",
+   "w301269000",
+   "w697005762"
+  ],
+  "zone": "H1"
+ }
+}
