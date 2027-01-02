@@ -112,6 +112,10 @@ In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://
 
 Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)
 
+On Vía España, see [Metropolis and Centrum](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas), [the glass front of Centrum and the ribbed deck](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas-detail), [Hilton Garden Inn](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltashotel) with [its porch and garden](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasporche), and [Molon Tower](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasmolon).
+
+Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

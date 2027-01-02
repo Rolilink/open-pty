@@ -10948,5 +10948,63 @@
       "https://www.mapillary.com/app/?pKey=373642154008138",
       "https://www.mapillary.com/app/?pKey=310913517258450"
     ]
+  },
+  {
+    "id": "viaespanaaltas",
+    "name": "Vía España · Metropolis, Centrum, Hilton y Molon",
+    "native": "models/skyline/viaespanaaltas.blend",
+    "export": "models/skyline/viaespanaaltas.glb",
+    "generator": "models/skyline/viaespanaaltas.py",
+    "exportOnlyInSource": [],
+    "lat": 8.98283894359,
+    "lon": -79.52863895532,
+    "x": -950,
+    "z": -1420,
+    "groundM": 14.909620000000002,
+    "heightM": 76.49038,
+    "heightBasis": "Model estimate",
+    "terrainFollowing": true,
+    "inspection": [
+      "C2-viaespanaaltas",
+      "street-centro-viaespanaaltas"
+    ],
+    "featureRef": "w1352628723",
+    "detail": "quick",
+    "modelNote": "P.H. Metropolis, P.H. Centrum Tower, Hilton Garden Inn and P.H. Molon Tower beside Vía España. Outlines are mapped. Heights, balconies, decks and the hotel garden are estimated from street photos. Molon Tower shows about 16 storeys in photos and has 14 in the map data. Faces that no photo shows are plain. See #657.",
+    "replaces": [
+      "w1352628723",
+      "w383809414",
+      "w383833366",
+      "w1360228298"
+    ],
+    "suppressedRoads": [],
+    "evidenceDate": "2026-12-26",
+    "sources": [
+      "https://download.geofabrik.de/central-america/panama/panama-261226.osm.pbf",
+      "https://www.openstreetmap.org/way/1352628723/history/1",
+      "https://www.openstreetmap.org/way/383809414/history/4",
+      "https://www.openstreetmap.org/way/383833366/history/6",
+      "https://www.openstreetmap.org/way/1360228298/history/3",
+      "https://www.mapillary.com/app/?pKey=306383019084483",
+      "https://www.mapillary.com/app/?pKey=1188649635816354",
+      "https://www.mapillary.com/app/?pKey=1107672136994239",
+      "https://www.mapillary.com/app/?pKey=1757075114702068",
+      "https://www.mapillary.com/app/?pKey=1470036160294851",
+      "https://www.mapillary.com/app/?pKey=1181903429482427",
+      "https://www.mapillary.com/app/?pKey=866009538681481",
+      "https://www.mapillary.com/app/?pKey=1190679122068196",
+      "https://www.mapillary.com/app/?pKey=413700528154501",
+      "https://www.mapillary.com/app/?pKey=1396779707691846",
+      "https://www.mapillary.com/app/?pKey=416198627596112",
+      "https://www.mapillary.com/app/?pKey=1528302317751290",
+      "https://www.mapillary.com/app/?pKey=1012376053632125",
+      "https://www.mapillary.com/app/?pKey=2496215887238913",
+      "https://www.mapillary.com/app/?pKey=1376526076344240",
+      "https://www.mapillary.com/app/?pKey=487818083577321",
+      "https://www.mapillary.com/app/?pKey=956920486214476",
+      "https://www.mapillary.com/app/?pKey=448148064847992",
+      "https://www.mapillary.com/app/?pKey=268644008321011",
+      "https://www.mapillary.com/app/?pKey=2261169570882414"
+    ]
   }
 ]
