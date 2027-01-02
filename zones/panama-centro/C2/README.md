@@ -66,6 +66,68 @@ In Bella Vista, see [Calle Uruguay at Calle 48](https://rolilink.github.io/open-
 
 Sources and estimates: [Vía Argentina](../../../models/skyline/argentina.md) · [its fronts](../../../models/skyline/argentinafrentes.md) · [more fronts](../../../models/skyline/argentinaeste.md) · [Parque Andrés Bello](../../../models/skyline/andresbello.md) · [Calle Uruguay](../../../models/skyline/uruguay.md) · [its fronts](../../../models/skyline/uruguayfrentes.md) · [Calles 47 to 49](../../../models/skyline/uruguayeste.md)
 
+## Calle 50 and the high-rises
+
+Walk Calle 50 from [the yellow dividers](https://rolilink.github.io/open-pty/map/#street-centro-callecincuenta) to [the worn crossing](https://rolilink.github.io/open-pty/map/#street-centro-callecincuenta-detail) and [the shade trees](https://rolilink.github.io/open-pty/map/#street-centro-callecincuentaarboles). Look up at [the gold seam](https://rolilink.github.io/open-pty/map/#street-centro-cincuentaoeste), [the rounded bands](https://rolilink.github.io/open-pty/map/#street-centro-cincuentaoeste-detail), [the arched window](https://rolilink.github.io/open-pty/map/#street-centro-cincuentaeste), [the black podium](https://rolilink.github.io/open-pty/map/#street-centro-cincuentatorres) and [the corner of towers](https://rolilink.github.io/open-pty/map/#street-centro-cincuentalocales-detail).
+
+Turn into Calle Aquilino de la Guardia at [the round planters](https://rolilink.github.io/open-pty/map/#street-centro-aquilinomaceteros) and follow [the checkered sidewalk](https://rolilink.github.io/open-pty/map/#street-centro-aquilino-detail) to [the whitewashed tree](https://rolilink.github.io/open-pty/map/#street-centro-aquilinoarboles) on Calle 47. In Obarrio, see [the Soho terraces](https://rolilink.github.io/open-pty/map/#street-centro-obarriolocales) under three towers, [the paving on Avenida Nicanor de Obarrio](https://rolilink.github.io/open-pty/map/#street-centro-sohocalles) and [the mall corner on Calle 54](https://rolilink.github.io/open-pty/map/#street-centro-sohocallesesquina). Near Calle Aquilino, look up at [Torre Banco General](https://rolilink.github.io/open-pty/map/#street-centro-aquilinotorres), [The Seawaves](https://rolilink.github.io/open-pty/map/#street-centro-aquilinotorres-detail) and [the Hyatt](https://rolilink.github.io/open-pty/map/#street-centro-aquilinotorreshyatt). Toward the bay, compare [the stacked balconies](https://rolilink.github.io/open-pty/map/#street-centro-uruguaytorres), [the yellow apartments](https://rolilink.github.io/open-pty/map/#street-centro-uruguaylocales) and [the stepped tower](https://rolilink.github.io/open-pty/map/#street-centro-bellavistatorres). In El Cangrejo, see [the waving balconies](https://rolilink.github.io/open-pty/map/#street-centro-cangrejotorres) and [the yellow terrace](https://rolilink.github.io/open-pty/map/#street-centro-argentinalocales).
+
+Sources and estimates: [Calle 50](../../../models/skyline/callecincuenta.md) · [west towers](../../../models/skyline/cincuentaoeste.md) · [east fronts](../../../models/skyline/cincuentaeste.md) · [more towers](../../../models/skyline/cincuentatorres.md) · [Soho](../../../models/skyline/obarriolocales.md) · [Soho streets](../../../models/skyline/sohocalles.md) · [Aquilino towers](../../../models/skyline/aquilinotorres.md) · [Calle 47 and Aquilino](../../../models/skyline/aquilino.md) · [smaller buildings](../../../models/skyline/cincuentalocales.md) · [Calle Uruguay towers](../../../models/skyline/uruguaytorres.md) · [Calle Uruguay fronts](../../../models/skyline/uruguaylocales.md) · [towers toward the bay](../../../models/skyline/bellavistatorres.md) · [El Cangrejo towers](../../../models/skyline/cangrejotorres.md) · [Vía Argentina fronts](../../../models/skyline/argentinalocales.md)
+
+## More high-rises and Calle 52
+
+Near Avenida Balboa, look up at [Costanera](https://rolilink.github.io/open-pty/map/#street-centro-balboaaltas), [The Palace](https://rolilink.github.io/open-pty/map/#street-centro-balboaaltas-detail), [Blue Park and Prestige](https://rolilink.github.io/open-pty/map/#street-centro-balboaaltasbluepark) and [Dynasty Residences](https://rolilink.github.io/open-pty/map/#street-centro-balboaaltasdynasty). In Punta Paitilla, start at [Bayshore](https://rolilink.github.io/open-pty/map/#street-centro-paitillaaltas), then see [the turquoise tower](https://rolilink.github.io/open-pty/map/#street-centro-paitillaaltas-detail), [the curved towers](https://rolilink.github.io/open-pty/map/#street-centro-paitillaaltascurvas) and [the stepped front](https://rolilink.github.io/open-pty/map/#street-centro-paitillaaltasescalonado).
+
+In western El Cangrejo, see [Van Gogh](https://rolilink.github.io/open-pty/map/#street-centro-cangrejooeste) on Vía Argentina, [Miró and Vitro Loft](https://rolilink.github.io/open-pty/map/#street-centro-cangrejooeste-detail) and [the curved podium of Del Caribe](https://rolilink.github.io/open-pty/map/#street-centro-cangrejooestecaribe). Walk Calle 52 from [the Hyatt](https://rolilink.github.io/open-pty/map/#street-centro-calledos) past [the rubble wall](https://rolilink.github.io/open-pty/map/#street-centro-calledos-detail) to Calle Aquilino, and return along [Avenida 3 A Sur](https://rolilink.github.io/open-pty/map/#street-centro-calledosavenida).
+
+Sources and estimates: [Avenida Balboa towers](../../../models/skyline/balboaaltas.md) · [Punta Paitilla towers](../../../models/skyline/paitillaaltas.md) · [western El Cangrejo](../../../models/skyline/cangrejooeste.md) · [Calle 52](../../../models/skyline/calledos.md)
+
+### Western Bella Vista, El Cangrejo and the bay
+
+In western Bella Vista, see [Signature Point](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltas), [Creta Palace and El Alcázar](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltas-detail), [Azurre 42](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltasazurre) and [Bella Vista Gardens](https://rolilink.github.io/open-pty/map/#street-centro-bellavistaaltasgardens). In El Cangrejo, start at [the podium of P.H. Marquis](https://rolilink.github.io/open-pty/map/#street-centro-cangrejoaltas), then see [Sky Swiss and Aurora](https://rolilink.github.io/open-pty/map/#street-centro-cangrejoaltasswiss).
+
+In western Punta Paitilla, walk [Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillasurlewis) past Regent, Crillón and Maresias, and compare [the two round towers](https://rolilink.github.io/open-pty/map/#street-centro-paitillasurredondas).
+
+Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)
+
+### Upper Vía Argentina
+
+Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteargentina) to [the curved podium of Cristal Park](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte-detail). Look back for [Terrazas and the tiled spires](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteterrazas), and see [Mont Royale and Astoria](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte) from the west.
+
+Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)
+
+### La Cresta and Calle 44
+
+See [the entrance of El Botánico](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltas) and [its planted garage](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltas-detail), then [P.H. Miranda](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltasmiranda), [Lemon Tower](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltaslemon), [44 & Park](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltaspark) and [P.H. Republic](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltasrepublic).
+
+Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
+
+### Obarrio
+
+Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
+
+In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
+
+Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)
+
+On Vía España, see [Metropolis and Centrum](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas), [the glass front of Centrum and the ribbed deck](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas-detail), [Hilton Garden Inn](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltashotel) with [its porch and garden](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasporche), and [Molon Tower](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasmolon).
+
+Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)
+
+In Marbella, look up at [Ultramar Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas) and its two balcony bays, then see [Royal Center](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas-detail), [Solimar](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltassolimar), [Alfil](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasalfil) and [Vista Bella Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasvista). The parking podium of Vista Bella Plaza has no outline in the map, so its plan is an estimate.
+
+Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)
+
+### Western Avenida Argentina
+
+Start at [the striped crossing of Calle Motta](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste) and follow [the path and garden of the median](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste-detail). Compare [the bollards and block sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestebolardos), cross at [Calle 49B Oeste](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestefranjas), and continue along [the median by the hotel](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestemediana) to [the royal palms](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestepalmas). West of Avenida 49A the only close photos are from 2015, so that part is simpler.
+
+Beside the avenue, look up at [Edificio Vía Argentina](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltas), then see [the corner balconies of Edificio 71 and the glass-cornered tower](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltas-detail). From the west, compare [Dali and Atrium](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltasdali) with [Vita Bella](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltasvita).
+
+Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md) · [its towers](../../../models/skyline/argentinaaltas.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)

@@ -1,0 +1,73 @@
+{
+  "key": "cangrejo-via-argentina-norte",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Nine high-rises around upper Vía Argentina, from Mont Royale to Torre El Cangrejo. Heights, balconies and crowns are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the nine towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviews of the nine towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/cangrejonorte": {
+      "before": null,
+      "after": "f76fbb27a0261ceeb544d5d8bede25489dbaaf81bc10075ef08b64298f399319"
+    },
+    "district/w1348634165": {
+      "before": "963f10bacaf209934e119a583702b8356fe922bce0c25cae6fc1ad84ea057f70",
+      "after": null
+    },
+    "district/w1348568210": {
+      "before": "7600385346659041e602595ed0d8a7cf34b919311c4a4a6961942b018a8c96b6",
+      "after": null
+    },
+    "district/w1348568216": {
+      "before": "ae3ff01a8e15b5e1b4db9e5cc985801c16c1a740f74063debe20d1c7d85c3d7a",
+      "after": null
+    },
+    "district/w1348714261": {
+      "before": "5609d4c05721c3ab602a450bc63f36f59ae8e940d9264da799958b6471465622",
+      "after": null
+    },
+    "district/w1348714260": {
+      "before": "767c76c03ef95a5bef7d1d7422f0746c8d8e02285792190fa81b5cc8ecdf8e2b",
+      "after": null
+    },
+    "district/w1348408661": {
+      "before": "a1da2b1f8d3dd4d3a6b37d35845cc6825eca56941786df6970d7913c88ead3a8",
+      "after": null
+    },
+    "district/w383872375": {
+      "before": "2bc10fc0f68714bbd2554f3b86d790439d72f92ea0be39d960cd8d984648bfa4",
+      "after": null
+    },
+    "district/w383876263": {
+      "before": "ad08ac0fd002585ef5102db52f73e3336fda6dbaaeb0e971c5324fb7b4b93e4c",
+      "after": null
+    },
+    "district/w383876265": {
+      "before": "3b0e7ff97457aabeb8ed95e9c4e0664d82e224e853e8ac8cd240100e7232d5ef",
+      "after": null
+    }
+  }
+}

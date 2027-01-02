@@ -11,7 +11,7 @@ Start with a street corner. Walk past the entrance, look back along the pavement
 Study | Provisional buildings | New tiles in this layer | Area photos | Next review
 ---|---:|---:|---|---
 San Felipe | 373 | 4 | [12 frames](evidence/blocks/san-felipe.json) | [#1598](https://github.com/Rolilink/open-pty/issues/1598)
-Santa Ana | 860 | 2 | [8 frames](evidence/blocks/santa-ana.json) | [#1599](https://github.com/Rolilink/open-pty/issues/1599)
+Santa Ana | 857 | 2 | [8 frames](evidence/blocks/santa-ana.json) | [#1599](https://github.com/Rolilink/open-pty/issues/1599)
 Ciudad del Saber | 253 | 2 | [10 frames](evidence/blocks/saber.json) | [#1600](https://github.com/Rolilink/open-pty/issues/1600)
 Santa María | 365 | 5 | [8 frames](evidence/blocks/santa-maria.json) | [#1601](https://github.com/Rolilink/open-pty/issues/1601)
 
@@ -67,10 +67,10 @@ Use the [single-area rebuild](#rebuild-one-area) with `perico-flamenco`, `amador
 
 | District | Already modeled, 3+ | New, 3+ | New context | Other prior models without levels | Unresolved | Below 3 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Calidonia | 144 | 320 | 19 | 3 | 40 | 466 |
-| Bella Vista | 416 | 369 | 621 | 34 | 59 | 839 |
+| Calidonia | 174 | 290 | 19 | 3 | 40 | 466 |
+| Bella Vista | 421 | 364 | 587 | 69 | 58 | 839 |
 
-All 1,249 distinct outlines with at least three tagged levels have a model in the two districts. The 640 context models use estimated heights. They are outside that count. Neither this result nor the count of references measures how many real buildings in the city have been identified. The 99 unresolved outlines still use the base map. Most are low, small or specialized structures, or have insufficient height information.
+All 1,249 distinct outlines with at least three tagged levels have a model in the two districts. The 606 context models use estimated heights. They are outside that count. Neither this result nor the count of references measures how many real buildings in the city have been identified. The 98 unresolved outlines still use the base map. Most are low, small or specialized structures, or have insufficient height information.
 
 The [batch ledger](models/blocks/centro.json) gives the OSM version of each selected building and its parts. The two Calidonia views of Edificio Medallón show the continuous gallery from opposite corners. On the approach from the southeast, the car camera points along the street even though its reported compass direction does not. The nearby intersection, roof form, end wall and successive camera positions establish the match. A second street shows a green building with a yellow end wall below a raised canopy. Five street fronts have [matched evidence](evidence/blocks/centro.json). Other faces are illustrative. Balcony depth, windows, colors and rail details are estimates.
 
@@ -229,7 +229,7 @@ node --test scripts/costa_este.test.js scripts/blocks.test.js
 [Walk the streets](zones/panama-centro/C1/) · [Blender library](models/studies/calidonia.blend) · [Portable GLB](models/studies/calidonia.glb) · [Evidence](evidence/blocks/calidonia.json) · [Inventory](models/blocks/calidonia.json)
 
 The pinned Calidonia boundary contains 992 distinct building footprints in the
-project. This pass adds 494 alongside 498 earlier assets. Of the additions, 454
+project. This pass adds 477 alongside 515 individual or earlier assets. Of the additions, 437
 have one or two mapped levels, ten have low height tags and 30 use context
 heights. The four streaming tiles include 26 buildings with mapped steps.
 Coverage counts footprints once, even when a building has multiple parts.
@@ -244,7 +244,7 @@ The dome's 9.14 m peak is an estimate. At the museum the projecting cornice
 fits within the two-level envelope. The four Metro entrances leave a clear
 path beneath the canopy. Underground structures are outside the study.
 
-The remaining 478 use the footprint, part and height rules with two local
+The remaining 461 use the footprint, part and height rules with two local
 sets of finishes. The larger service streets around La Exposición have
 light overhangs, louvers and screened workshops. Older shopping streets
 mix narrower shutters, shaded entrances and warmer plaster. The split at
@@ -270,9 +270,9 @@ a facade. Keep the Centro release in place as the first layer.
 
 [Walk the streets](zones/panama-centro/C2/) · [Blender library](models/studies/bella-vista.blend) · [Portable GLB](models/studies/bella-vista.glb) · [Evidence](evidence/blocks/bella-vista.json) · [Inventory](models/blocks/bella-vista.json)
 
-The 883 additions join 1,456 earlier buildings in the pinned Bella Vista
-boundary. The four streamed tiles have 824 low buildings with level counts,
-11 low buildings with height tags, 46 height defaults and two photo-based
+The 870 additions join 1,469 individual or earlier buildings in the pinned Bella Vista
+boundary. The four streamed tiles have 812 low buildings with level counts,
+11 low buildings with height tags, 45 height defaults and two photo-based
 height estimates. Forty-one lots have stepped sections. The resulting
 2,339 footprints are a count of the eligible snapshot. Buildings missing
 from that source, newer construction and hidden facade details need a

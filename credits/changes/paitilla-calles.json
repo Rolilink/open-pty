@@ -1,0 +1,41 @@
+{
+  "key": "paitilla-calles",
+  "issue": 1607,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Calle Winston Churchill and Calle Roberto Lewis in Punta Paitilla, with sidewalks, curbs, walls, planting, poles and wires. Widths and planting are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the street section with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the street section. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/paitillaaltas": {
+      "before": "21cdaba452935cb879686f926eaf33ea75449b633bb288ba3b437186bc5df4eb",
+      "after": "d1c95c253d486e305c19c74307bd4fa2c24b34afcd9348006460f6dead69a95e"
+    },
+    "scene/paitillacalles": {
+      "before": null,
+      "after": "8ece6adb0c80f1e4f4f95bdb58a8be8c6ed5bea1e51770009962c0670a99f864"
+    }
+  }
+}

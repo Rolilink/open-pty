@@ -1,0 +1,53 @@
+{
+  "key": "via-espana-torres",
+  "issue": 657,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "P.H. Metropolis, P.H. Centrum Tower, Hilton Garden Inn and P.H. Molon Tower on Vía España. Heights, balconies, decks and the hotel garden are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the four towers with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the four towers. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/viaespanaaltas": {
+      "before": null,
+      "after": "1e4d84f994dcc3b0099e0687e3cae55d8f8572b2c04c16a6c009878aa310b722"
+    },
+    "district/w1352628723": {
+      "before": "aba2ade9a07ecc7af0e5ac0e05aeb43afecbc80a796a8d6c6ba4356546323fff",
+      "after": null
+    },
+    "district/w383809414": {
+      "before": "84a6cc4d4be22d4b42fe0e5ec35171b7d15bef44b75d010647458ca563c18916",
+      "after": null
+    },
+    "district/w383833366": {
+      "before": "5c145a292c219faeab6091c072462c5feda996ba5d499798c0d9d1e42b842811",
+      "after": null
+    },
+    "district/w1360228298": {
+      "before": "4c46352cbf6b3a3171aa76907d87b70971ca64cbe7c523422414e9fd7fd2ded7",
+      "after": null
+    }
+  }
+}

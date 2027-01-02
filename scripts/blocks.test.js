@@ -153,7 +153,7 @@ test('San Francisco includes small and uncounted footprints, with one owner per 
   const {sites,counts}=read('models/blocks/'+area+'.json')
   const rows=Object.values(sites)
   const total=counts['San Francisco']
-  assert.equal(rows.length,2144)
+  assert.equal(rows.length,2143)
   assert.equal(total.priorOther+total.priorTagged+rows.length,2276)
   assert.equal(rows.filter(r=>r.levels>0&&r.levels<=2).length,427)
   assert.equal(rows.filter(r=>r.category==='observed'&&r.levels==null&&r.basis==='visual estimate').length,24)

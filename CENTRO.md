@@ -8,15 +8,15 @@ the source of the height and the outline or part that you hit.
 
 | Corregimiento | Six or more levels | Height only | Individual scenes | Generated in Blender | Other outlines without a usable count |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Calidonia | 125 | 0 | 39 | 86 | 62 |
-| Bella Vista | 379 | 1 | 38 | 342 | 713 |
+| Calidonia | 125 | 0 | 45 | 80 | 62 |
+| Bella Vista | 379 | 1 | 79 | 301 | 713 |
 | San Francisco | 105 | 7 | 3 | 109 | 1,601 |
 | Curundú | 10 | 0 | 0 | 10 | 60 |
 | Bethania | 147 | 0 | 0 | 147 | 251 |
 | Pueblo Nuevo | 82 | 0 | 0 | 82 | 53 |
 | Río Abajo | 37 | 0 | 0 | 37 | 105 |
 | Parque Lefevre | 79 | 0 | 0 | 79 | 894 |
-| **Total** | **964** | **8** | **80** | **892** | **3,739** |
+| **Total** | **964** | **8** | **127** | **845** | **3,739** |
 
 The first two columns describe eligibility. The next two describe the
 same 972 sites by representation. A site may have multiple tower shafts.
