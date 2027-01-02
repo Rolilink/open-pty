@@ -1,0 +1,64 @@
+{
+  "key": "casco-san-felipe-3",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "San Felipe streets, plazas and building fronts from open photographs. Sizes are estimates and unseen sides are inferred from the block.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the order, prepared the open photos, checked every paired view, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Read the open photographs of each building and street and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built each scene, its street floor or its façades, and applied the review notes."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviewers compared photographs and renders in rounds. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/r18208304": {
+      "before": "37ac6d3712d6b06e3210da53b5ec553d3c3c44056515b9d73d35c1e8b42b1274",
+      "after": null
+    },
+    "district/w157401240": {
+      "before": "52aac20352ae220239f1597256e47ba9356f6d10ac2ccd01ccbb20a1385122f8",
+      "after": null
+    },
+    "district/w1590457489": {
+      "before": "863d5b9a5eb5fc156730e77f03f9fed3bd80ca5429a7d15d19afa106b0bb6f57",
+      "after": null
+    },
+    "district/w301268556": {
+      "before": "75582b4045c642cc54badeafbc345f84ce509c10d6cf6104a0f09a21cebf71dc",
+      "after": null
+    },
+    "district/w301268703": {
+      "before": "07530ed15a2ed9addee445414eca3e850e2f984fb96af470a6a7a6aae5612990",
+      "after": "413ba9b60d3144aa61d0b3e71a0017a82e48c59cc7cd689491238fc8cbf693c1"
+    },
+    "scene/cfiglesiasan": {
+      "before": null,
+      "after": "e74d73d8111e99b243eb07ec6a351240c0dc69ec8e91b156dbf4be5b08138ac3"
+    }
+  }
+}

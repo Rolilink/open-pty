@@ -674,6 +674,40 @@
    "w301268556",
    "w1590457489",
    "w157401240"
+  ],
+  "views": [
+   {
+    "x": -1872.0,
+    "z": 1930.5,
+    "bearing": 68.0,
+    "pitch": 9.0,
+    "label": "La Merced, San José y San Felipe Neri",
+    "caption": "La Merced from the corner of Avenida Central and Calle 10a: the brown stone front between two white towers of different height, with the small Capilla de la Virgen del Campanario at the corner"
+   },
+   {
+    "x": -1745.0,
+    "z": 2030.0,
+    "bearing": 212.0,
+    "pitch": 25.0,
+    "label": "La Merced, San José y San Felipe Neri · detalle",
+    "caption": "San José on Avenida A: the bell tower with its dark stone toothing beside the nave, the round window and the carved brown door"
+   },
+   {
+    "x": -1508.0,
+    "z": 1867.0,
+    "bearing": 228.0,
+    "pitch": 20.0,
+    "label": "La Merced, San José y San Felipe Neri · esquina",
+    "caption": "San Felipe Neri at Avenida B and Calle 4a Este: a wide tile eave on dark rafters, projecting iron grilles and the curved bell gable behind"
+   }
+  ],
+  "limits": [
+   -1855.06,
+   -1514.97,
+   1870.53,
+   2078.58,
+   -3.33,
+   27.77
   ]
  },
  "cfcompania": {
