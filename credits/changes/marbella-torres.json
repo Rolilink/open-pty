@@ -1,0 +1,57 @@
+{
+  "key": "marbella-torres",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Ultramar Plaza, Solimar, Alfil, Royal Center and Vista Bella Plaza in Marbella. Heights, balconies and the podium of Vista Bella Plaza are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the five sites with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the five sites. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/marbellaaltas": {
+      "before": null,
+      "after": "58633f59869eb4dd2ada1035a6903c49b45425dc9f3b6154d38f37bac309e191"
+    },
+    "district/w146827880": {
+      "before": "8b300a48ee5e0b3731cdb352abf58a2a3744443c62820fabe62e2ca7271bb04e",
+      "after": null
+    },
+    "district/w383697949": {
+      "before": "4cfbf7d1904af486a7a27a10330e6c6c58f77d161063a81626ebd96affd39589",
+      "after": null
+    },
+    "district/w660911127": {
+      "before": "a907b97e7500f59cb56d786077c8fe9ff850dd66ae144f01445c2fe6f625c5fe",
+      "after": null
+    },
+    "district/w1282265766": {
+      "before": "6be7595e23975af69f8a818f6fd124d8c5a7e70365ab9de1177f4dd2d3930574",
+      "after": null
+    },
+    "district/w1212654377": {
+      "before": "53d52d5fa74a9b9875d049904a7c056e3d6711c1ec442dbb8bbee2dbbac64169",
+      "after": null
+    }
+  }
+}

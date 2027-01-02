@@ -136,15 +136,15 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         ? ['Concrete','Leaf','Trunk','Turf']
         : m.id==='naosbosque' ? ['Bark','Blossoms','Ground','Vegetation']
         // Street scenes group floors and planting for src/street_finish.js.
-        : ['argentina','andresbello','uruguay','callecincuenta','calidoniacentral','cincodemayo','aquilino','sohocalles','calledos'].includes(m.id)
+        : ['argentina','andresbello','uruguay','callecincuenta','calidoniacentral','cincodemayo','aquilino','sohocalles','calledos','paitillacalles'].includes(m.id)
           ? ['Concrete','Foliage','Ground','Metal']
         : m.id==='viaductocinco' ? ['Concrete','Ground','Metal']
-        : ['cincodemayofrentes','cincuentaeste','cangrejotorres'].includes(m.id) ? ['Concrete','Glass','Metal']
+        : ['cincodemayofrentes','cincuentaeste','cangrejotorres','cangrejonorte'].includes(m.id) ? ['Concrete','Glass','Metal']
         : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste','cincuentaoeste','cincuentalocales','cincuentatorres','calidonialocales',
           'uruguaylocales','obarriolocales','argentinalocales','uruguaytorres',
           'bellavistatorres','aquilinotorres',
           'calidoniafrentes','balboaaltas','paitillaaltas','cangrejooeste',
-          'bellavistaaltas','cangrejoaltas','paitillasur'].includes(m.id)
+          'bellavistaaltas','cangrejoaltas','paitillasur','crestaaltas','obarrioaltas','viaespanaaltas','marbellaaltas'].includes(m.id)
           ? ['Concrete','Foliage','Glass','Metal']
         : ['Concrete','Glass','Metal','Paint']
     assert.deepEqual(names,finishes.sort())

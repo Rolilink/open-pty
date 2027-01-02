@@ -298,7 +298,22 @@ for(const z of zones){
         '### Western Bella Vista, El Cangrejo and the bay','',
         'In western Bella Vista, see [Signature Point]('+view('street-centro-bellavistaaltas')+'), [Creta Palace and El Alcázar]('+view('street-centro-bellavistaaltas-detail')+'), [Azurre 42]('+view('street-centro-bellavistaaltasazurre')+') and [Bella Vista Gardens]('+view('street-centro-bellavistaaltasgardens')+'). In El Cangrejo, start at [the podium of P.H. Marquis]('+view('street-centro-cangrejoaltas')+'), then see [Sky Swiss and Aurora]('+view('street-centro-cangrejoaltasswiss')+').','',
         'In western Punta Paitilla, walk [Calle Roberto Lewis]('+view('street-centro-paitillasurlewis')+') past Regent, Crillón and Maresias, and compare [the two round towers]('+view('street-centro-paitillasurredondas')+').','',
-        'Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)',''
+        'Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)','',
+        '### Upper Vía Argentina','',
+        'Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower]('+view('street-centro-cangrejonorteargentina')+') to [the curved podium of Cristal Park]('+view('street-centro-cangrejonorte-detail')+'). Look back for [Terrazas and the tiled spires]('+view('street-centro-cangrejonorteterrazas')+'), and see [Mont Royale and Astoria]('+view('street-centro-cangrejonorte')+') from the west.','',
+        'Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)','',
+        '### La Cresta and Calle 44','',
+        'See [the entrance of El Botánico]('+view('street-centro-crestaaltas')+') and [its planted garage]('+view('street-centro-crestaaltas-detail')+'), then [P.H. Miranda]('+view('street-centro-crestaaltasmiranda')+'), [Lemon Tower]('+view('street-centro-crestaaltaslemon')+'), [44 & Park]('+view('street-centro-crestaaltaspark')+') and [P.H. Republic]('+view('street-centro-crestaaltasrepublic')+').','',
+        'Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)','',
+        '### Obarrio','',
+        'Start across from [the round tower and Edificio Central]('+view('street-centro-obarrioaltas')+'). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower]('+view('street-centro-obarrioaltasbusiness')+'), [Fortune Plaza]('+view('street-centro-obarrioaltasfortune')+') and [both towers together]('+view('street-centro-obarrioaltastorres')+').','',
+        'Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)','',
+        'In Punta Paitilla, walk [the round entrance on Calle Winston Churchill]('+view('street-centro-paitillacalles')+'), then [the palms of the loop]('+view('street-centro-paitillacalles-detail')+'), [the white planter and its sidewalks]('+view('street-centro-paitillacallesjardinera')+') and [the climb of Calle Roberto Lewis]('+view('street-centro-paitillacalleslewis')+'). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.','',
+        'Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)','',
+        'On Vía España, see [Metropolis and Centrum]('+view('street-centro-viaespanaaltas')+'), [the glass front of Centrum and the ribbed deck]('+view('street-centro-viaespanaaltas-detail')+'), [Hilton Garden Inn]('+view('street-centro-viaespanaaltashotel')+') with [its porch and garden]('+view('street-centro-viaespanaaltasporche')+'), and [Molon Tower]('+view('street-centro-viaespanaaltasmolon')+').','',
+        'Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)','',
+        'In Marbella, look up at [Ultramar Plaza]('+view('street-centro-marbellaaltas')+') and its two balcony bays, then see [Royal Center]('+view('street-centro-marbellaaltas-detail')+'), [Solimar]('+view('street-centro-marbellaaltassolimar')+'), [Alfil]('+view('street-centro-marbellaaltasalfil')+') and [Vista Bella Plaza]('+view('street-centro-marbellaaltasvista')+'). The parking podium of Vista Bella Plaza has no outline in the map, so its plan is an estimate.','',
+        'Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',

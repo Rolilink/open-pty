@@ -90,6 +90,36 @@ In western Punta Paitilla, walk [Calle Roberto Lewis](https://rolilink.github.io
 
 Sources and estimates: [western Bella Vista](../../../models/skyline/bellavistaaltas.md) · [El Cangrejo towers](../../../models/skyline/cangrejoaltas.md) · [western Punta Paitilla](../../../models/skyline/paitillasur.md)
 
+### Upper Vía Argentina
+
+Walk Vía Argentina past [Torre El Cangrejo and Argentina Tower](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteargentina) to [the curved podium of Cristal Park](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte-detail). Look back for [Terrazas and the tiled spires](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorteterrazas), and see [Mont Royale and Astoria](https://rolilink.github.io/open-pty/map/#street-centro-cangrejonorte) from the west.
+
+Sources and estimates: [upper Vía Argentina](../../../models/skyline/cangrejonorte.md)
+
+### La Cresta and Calle 44
+
+See [the entrance of El Botánico](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltas) and [its planted garage](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltas-detail), then [P.H. Miranda](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltasmiranda), [Lemon Tower](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltaslemon), [44 & Park](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltaspark) and [P.H. Republic](https://rolilink.github.io/open-pty/map/#street-centro-crestaaltasrepublic).
+
+Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
+
+### Obarrio
+
+Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
+
+In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
+
+Sources and estimates: [Punta Paitilla streets](../../../models/skyline/paitillacalles.md)
+
+On Vía España, see [Metropolis and Centrum](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas), [the glass front of Centrum and the ribbed deck](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltas-detail), [Hilton Garden Inn](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltashotel) with [its porch and garden](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasporche), and [Molon Tower](https://rolilink.github.io/open-pty/map/#street-centro-viaespanaaltasmolon).
+
+Sources and estimates: [Vía España towers](../../../models/skyline/viaespanaaltas.md)
+
+In Marbella, look up at [Ultramar Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas) and its two balcony bays, then see [Royal Center](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltas-detail), [Solimar](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltassolimar), [Alfil](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasalfil) and [Vista Bella Plaza](https://rolilink.github.io/open-pty/map/#street-centro-marbellaaltasvista). The parking podium of Vista Bella Plaza has no outline in the map, so its plan is an estimate.
+
+Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)
+
 ## Bella Vista blocks
 
 [From above](https://rolilink.github.io/open-pty/map/#C2-trama) · [El Cangrejo balconies](https://rolilink.github.io/open-pty/map/#street-centro-mariadelcarmen) · [Commercial corner](https://rolilink.github.io/open-pty/map/#street-centro-comercios) · [Sources and coverage](../../../BLOCKS.md#calidonia-and-bella-vista)
