@@ -505,6 +505,17 @@ hides the seat. Record which furniture positions are estimates and keep
 modeled widths separate from any claim about real-world access. See the
 [Santa Ana example](../../../models/skyline/peatonal.md).
 
+### Many small scenes in one old town
+
+For a dense barrio, keep one row per block or street group in [area_scenes.json](../../../scripts/area_scenes.json). [The plan script](../../../scripts/area_plan.py) writes each outline, and [the register script](../../../scripts/area_register.py) adds the accepted scene, its cameras and its measured bounds. Compose fronts with [the old town kit](../../../scripts/casco_kit.py).
+
+* Build kerbs only where a walk meets a road along a street. A kerb on a scene seam closes the street mouth. Test each centre line for kerb hits.
+* Draw damp as one low band that follows the sidewalk, and rain marks as thin streaks. Rows of pointed patches read as bunting. Exposed brick needs courses.
+* Carry openings, colour and wear around the corner. Reviewers rejected most first versions for a blank side wall, a floating door or a roof that cuts a gable.
+* Keep roofs, patios and street surfaces in parts without a prefix, so the block still covers its footprint from far away.
+* If an earlier landmark owns the outline, name its OSM reference in `supersedes`.
+* Mapillary can serve one image under two capture IDs. Cite one of them everywhere.
+
 ### Floor materials on a street section
 
 Settle the paving before modeling it. In a single dashcam frame,
