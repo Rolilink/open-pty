@@ -316,7 +316,8 @@ for(const z of zones){
         'Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.md)','',
         '### Western Avenida Argentina','',
         'Start at [the striped crossing of Calle Motta]('+view('street-centro-argentinaoeste')+') and follow [the path and garden of the median]('+view('street-centro-argentinaoeste-detail')+'). Compare [the bollards and block sidewalks]('+view('street-centro-argentinaoestebolardos')+'), cross at [Calle 49B Oeste]('+view('street-centro-argentinaoestefranjas')+'), and continue along [the median by the hotel]('+view('street-centro-argentinaoestemediana')+') to [the royal palms]('+view('street-centro-argentinaoestepalmas')+'). West of Avenida 49A the only close photos are from 2015, so that part is simpler.','',
-        'Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md)',''
+        'Beside the avenue, look up at [Edificio Vía Argentina]('+view('street-centro-argentinaaltas')+'), then see [the corner balconies of Edificio 71 and the glass-cornered tower]('+view('street-centro-argentinaaltas-detail')+'). From the west, compare [Dali and Atrium]('+view('street-centro-argentinaaltasdali')+') with [Vita Bella]('+view('street-centro-argentinaaltasvita')+').','',
+        'Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md) · [its towers](../../../models/skyline/argentinaaltas.md)',''
       ]:[]),
       ...(id==='C2'?[
         '## Bella Vista blocks','',

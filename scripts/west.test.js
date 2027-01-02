@@ -139,7 +139,7 @@ test('native sites resist small zoom reversals and preserve named colour groups'
         : ['argentina','andresbello','uruguay','callecincuenta','calidoniacentral','cincodemayo','aquilino','sohocalles','calledos','paitillacalles','argentinaoeste'].includes(m.id)
           ? ['Concrete','Foliage','Ground','Metal']
         : m.id==='viaductocinco' ? ['Concrete','Ground','Metal']
-        : ['cincodemayofrentes','cincuentaeste','cangrejotorres','cangrejonorte'].includes(m.id) ? ['Concrete','Glass','Metal']
+        : ['cincodemayofrentes','cincuentaeste','cangrejotorres','cangrejonorte','argentinaaltas'].includes(m.id) ? ['Concrete','Glass','Metal']
         : ['argentinafrentes','argentinaeste','uruguayfrentes','uruguayeste','cincuentaoeste','cincuentalocales','cincuentatorres','calidonialocales',
           'uruguaylocales','obarriolocales','argentinalocales','uruguaytorres',
           'bellavistatorres','aquilinotorres',

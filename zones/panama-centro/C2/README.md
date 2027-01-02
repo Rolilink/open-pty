@@ -124,7 +124,9 @@ Sources and estimates: [Marbella towers](../../../models/skyline/marbellaaltas.m
 
 Start at [the striped crossing of Calle Motta](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste) and follow [the path and garden of the median](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoeste-detail). Compare [the bollards and block sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestebolardos), cross at [Calle 49B Oeste](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestefranjas), and continue along [the median by the hotel](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestemediana) to [the royal palms](https://rolilink.github.io/open-pty/map/#street-centro-argentinaoestepalmas). West of Avenida 49A the only close photos are from 2015, so that part is simpler.
 
-Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md)
+Beside the avenue, look up at [Edificio Vía Argentina](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltas), then see [the corner balconies of Edificio 71 and the glass-cornered tower](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltas-detail). From the west, compare [Dali and Atrium](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltasdali) with [Vita Bella](https://rolilink.github.io/open-pty/map/#street-centro-argentinaaltasvita).
+
+Sources and estimates: [western Avenida Argentina](../../../models/skyline/argentinaoeste.md) · [its towers](../../../models/skyline/argentinaaltas.md)
 
 ## Bella Vista blocks
 
