@@ -1,0 +1,68 @@
+{
+  "key": "casco-san-felipe-2",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "San Felipe streets, plazas and building fronts from open photographs. Sizes are estimates and unseen sides are inferred from the block.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the order, prepared the open photos, checked every paired view, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Read the open photographs of each building and street and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built each scene, its street floor or its façades, and applied the review notes."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviewers compared photographs and renders in rounds. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/w1273550658": {
+      "before": "a47cde00de9ba3a6c0eba554be0c4d729c641010cc3b7fbe2fd54d602a9475b2",
+      "after": "a716afa4e1a49a4f379cfdda5484e234b20efa4bc285cdb8d434627133ece92f"
+    },
+    "district/w1590509523": {
+      "before": "2ce31acb5b296299cb5c222056718a0227e0b76231dd936abc49ab45e7dec3f9",
+      "after": "ba1d8743fd6130f10a9bea197fe2b1d6ab41c05f30335a51e513ca62582f6062"
+    },
+    "district/w301268554": {
+      "before": "1d9d93cd91ec69d0457d0f44ba72452cfd8692380318533f29d1636a938bbb42",
+      "after": null
+    },
+    "district/w301268840": {
+      "before": "2b0a7b956a59811fe0666525d1d0b57349dbc716b70b1422eaf45edf4908584e",
+      "after": null
+    },
+    "district/w301269016": {
+      "before": "07ad00699bdb4930df1a01dd5b64234f622dc7bad539150d34fa73d10ba6f2b3",
+      "after": "5a24f0dd05214f6a75ef38cf1bc57e27c504462353fcec4d038f5f03a470691f"
+    },
+    "district/w666335620": {
+      "before": "b83b28b4b68ad0c3c89acf095c887bbeb1d53e40569d5095d18eeb767ff9756c",
+      "after": null
+    },
+    "scene/cfcompania": {
+      "before": null,
+      "after": "9a44f7d7b37fe72ba6dbd080f58249f4124816723d652987ab97bb6fb595e4a0"
+    }
+  }
+}

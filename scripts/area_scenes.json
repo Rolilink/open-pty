@@ -652,7 +652,41 @@
    "w301268840",
    "w301268554"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1492.0,
+    "z": 2063.0,
+    "bearing": 48.0,
+    "pitch": 13.0,
+    "label": "Compañía de Jesús y Arco Chato",
+    "caption": "Santo Domingo from the corner of Avenida A and Calle 3a: the lime-washed brick front with its free-standing ring, and the white chapel of the museum of religious art beside it"
+   },
+   {
+    "x": -1470.5,
+    "z": 2022.0,
+    "bearing": 184.0,
+    "pitch": 11.0,
+    "label": "Compañía de Jesús y Arco Chato · detalle",
+    "caption": "Inside the roofless nave of Santo Domingo: the Arco Chato, a very low brick arch, spans the nave below the three open windows of the front"
+   },
+   {
+    "x": -1680.0,
+    "z": 2041.5,
+    "bearing": 30.0,
+    "pitch": 20.0,
+    "label": "Compañía de Jesús y Arco Chato · esquina",
+    "caption": "La Compañía de Jesús on Avenida A: paired columns on two levels, shell niches, the curved gable with its round opening, and the stout corner tower.\"\nAll three were rendered and checked with the floor scenes csava and cssur loaded. For view 3 do not move west to x -1681, z 2042, because a lamp post then blocks the front"
+   }
+  ],
+  "limits": [
+   -1684.91,
+   -1441.76,
+   1996.96,
+   2062.45,
+   -2.31,
+   17.83
+  ]
  },
  "cfamericantrade": {
   "area": "casco",

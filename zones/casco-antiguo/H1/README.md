@@ -25,6 +25,7 @@ Each link opens at eye level. Parts that no open photo shows are inferred from t
 - [Casco Antiguo · Calles de Plaza Mayor](https://rolilink.github.io/open-pty/map/#street-centro-cspmayor) · [from above](https://rolilink.github.io/open-pty/map/#H1-cspmayor) · [notes](../../../models/skyline/cspmayor.md)
 - [Casco Antiguo · Frentes de Plaza Mayor](https://rolilink.github.io/open-pty/map/#street-centro-cfplazamayor) · [from above](https://rolilink.github.io/open-pty/map/#H1-cfplazamayor) · [notes](../../../models/skyline/cfplazamayor.md)
 - [Casco Antiguo · Palacio de las Garzas](https://rolilink.github.io/open-pty/map/#street-centro-cfgarzas) · [from above](https://rolilink.github.io/open-pty/map/#H1-cfgarzas) · [notes](../../../models/skyline/cfgarzas.md)
+- [Casco Antiguo · Compañía de Jesús y Arco Chato](https://rolilink.github.io/open-pty/map/#street-centro-cfcompania) · [from above](https://rolilink.github.io/open-pty/map/#H1-cfcompania) · [notes](../../../models/skyline/cfcompania.md)
 - [San Felipe · Calle 5a Oeste y Av. Central](https://rolilink.github.io/open-pty/map/#street-centro-cf02) · [from above](https://rolilink.github.io/open-pty/map/#H1-cf02) · [notes](../../../models/skyline/cf02.md)
 - [San Felipe · Av. B y Calle 8 Este](https://rolilink.github.io/open-pty/map/#street-centro-cf03) · [from above](https://rolilink.github.io/open-pty/map/#H1-cf03) · [notes](../../../models/skyline/cf03.md)
 
