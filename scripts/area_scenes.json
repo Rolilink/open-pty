@@ -790,7 +790,41 @@
    "w301268947",
    "w301268957"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1842.0,
+    "z": 1990.0,
+    "bearing": 335.0,
+    "pitch": 16.0,
+    "label": "Plaza Herrera norte",
+    "caption": "American Trade Hotel from Plaza Herrera: box oriels, iron balconies, loggia and the long white balustrade"
+   },
+   {
+    "x": -1950.0,
+    "z": 1880.0,
+    "bearing": 140.0,
+    "pitch": 16.0,
+    "label": "Plaza Herrera norte · detalle",
+    "caption": "The rounded corner of P.H. Plaza Central, with its orange fins and curved visors. The blue pilasters of the Lotería, the American Trade Hall and the hotel follow along Avenida Central"
+   },
+   {
+    "x": -1907.6,
+    "z": 2013.6,
+    "bearing": 14.0,
+    "pitch": 8.0,
+    "label": "Plaza Herrera norte · esquina",
+    "caption": "The Art Deco south front of the American Trade Hall beside the netted shell of the Mansión Baluarte and its curved crest"
+   }
+  ],
+  "limits": [
+   -1967.35,
+   -1831.37,
+   1859.13,
+   1982.53,
+   -2.63,
+   24.72
+  ]
  },
  "cf01": {
   "area": "casco",
