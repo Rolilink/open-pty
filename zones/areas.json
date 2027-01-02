@@ -103,7 +103,8 @@
       {
         "id": "H3",
         "title": "Las Bóvedas",
-        "camera": "H3-bovedas",
+        "camera": "H3-plazafrancia",
+        "preview": "Plaza de Francia",
         "task": "Photograph the drop from Paseo Esteban Huertas to the rocks, with something of known height beside the wall.",
         "districts": [
           147

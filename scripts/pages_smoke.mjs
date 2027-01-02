@@ -11,6 +11,7 @@ const host=online?null:await preview({configFile:false,root:process.cwd(),base:'
 const base=online?'https://rolilink.github.io/open-pty/':host.resolvedUrls.local[0]
 assert(base.endsWith('/open-pty/'),base)
 const zones=JSON.parse(readFileSync('zones/areas.json'))
+const feature=JSON.parse(readFileSync('site/city-film.json'))
 const cameras=zones.flatMap(z=>z.places.filter(p=>p.preview))
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 try{
@@ -33,6 +34,39 @@ try{
     await page.screenshot({path:'.cache/'+name+'.jpg',type:'jpeg',quality:91,fullPage:mobile})
     assert.deepEqual(failures,[])
     assert(!files.some(p=>p.startsWith('map/')||p.endsWith('.mp4')))
+    assert.equal(await page.locator('.routes a').first().getAttribute('data-id'),feature.id)
+    assert.equal(await page.locator('.routes a[aria-current=true]').getAttribute('data-id'),feature.id)
+    assert.equal(await page.locator('#title').innerText(),feature.short.title)
+    assert.equal(await page.locator('#image').getAttribute('alt'),feature.alt)
+    assert.equal(await page.locator('#enter').getAttribute('href'),'./map/#'+feature.short.camera)
+    assert.equal(await page.locator('header .watch').getAttribute('href'),'#film')
+    assert.equal(await page.locator('#tour').getAttribute('href'),'#film')
+    await page.locator('#tour').click()
+    await page.locator('dialog[open]').waitFor()
+    assert.equal(await page.locator('video').getAttribute('src'),'./media/open-pty.mp4')
+    assert.equal(await page.locator('#film-title').textContent(),feature.title+' · 1:56')
+    const chapterButtons=page.locator('#chapters button')
+    assert.equal(await chapterButtons.count(),5)
+    const player=page.locator('video')
+    await player.evaluate(async v=>{v.muted=true;await v.play();v.pause()})
+    for(const [i,seconds] of [0,18,38,78,96].entries()){
+      await chapterButtons.nth(i).click()
+      await page.waitForFunction(t=>{
+        const v=document.querySelector('video')
+        return !v.seeking&&v.readyState>=2&&Math.abs(v.currentTime-t)<1.5
+      },seconds)
+      assert.equal(await chapterButtons.nth(i).getAttribute('aria-current'),'true')
+    }
+    await page.locator('#alternate').click()
+    await page.waitForFunction(()=>document.querySelector('video').getAttribute('src')==='./media/plaza-de-francia.mp4')
+    assert.equal(page.url(),base+'#plaza-film')
+    assert(await page.locator('#chapters').isHidden())
+    assert.equal(await page.locator('#download').getAttribute('href'),'./media/plaza-de-francia.mp4')
+    assert.equal(await page.locator('#alternate').getAttribute('href'),'#film')
+    await page.locator('#alternate').click()
+    await page.locator('#chapters').waitFor()
+    await page.keyboard.press('Escape')
+    assert.equal(page.url(),base+'#show-'+feature.id)
     const bridge=page.locator('#bridge-watch')
     await bridge.scrollIntoViewIfNeeded()
     await bridge.locator('img').evaluate(img=>img.decode())
@@ -44,6 +78,8 @@ try{
     await page.locator('video').evaluate(v=>v.play().catch(()=>{}))
     await page.locator('#film-error').waitFor({state:'visible'})
     assert(filmRequests>0)
+    assert(await page.locator('#chapters').isHidden())
+    assert(await page.locator('#alternate').isHidden())
     assert.equal(await page.locator('#download').getAttribute('href'),'https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715')
     assert.equal(await page.locator('#download').getAttribute('download'),null)
     assert.equal(await page.locator('#transcript').getAttribute('href'),base+'map/#Z2-arch')
@@ -56,6 +92,8 @@ try{
       await page.locator('[data-id="'+p.id+'"]').click()
       assert.equal(await page.locator('#title').textContent(),p.preview)
       assert.equal(await page.locator('#enter').getAttribute('href'),'./map/#'+p.camera)
+      const zone=zones.find(z=>z.places.some(place=>place.id===p.id))
+      assert.equal(await page.locator('#tour').getAttribute('href'),p.id===feature.id?'#film':'#tour-'+zone.slug)
       await page.locator('#image').evaluate(img=>img.decode())
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     }
@@ -65,7 +103,7 @@ try{
       assert.equal(await page.locator('#epic').getAttribute('href'),'https://github.com/Rolilink/open-pty/issues/'+z.epic)
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     }
-    const shots=mobile?['film']:['film',...zones.filter(z=>z.details.length).map(z=>'tour-'+z.slug)]
+    const shots=mobile?['film','plaza-film']:['film','plaza-film',...zones.filter(z=>z.details.length).map(z=>'tour-'+z.slug)]
     for(const hash of shots){
       await page.goto(base+'#'+hash)
       const v=page.locator('video')
@@ -77,13 +115,13 @@ try{
         await video.play()
         return video.duration
       })
-      assert(Math.abs(duration-(hash==='film'?36:zones.find(z=>'tour-'+z.slug===hash).details.length*3))<.1)
+      assert(Math.abs(duration-(hash==='film'?feature.seconds:hash==='plaza-film'?feature.short.seconds:zones.find(z=>'tour-'+z.slug===hash).details.length*3))<.1)
       await page.waitForFunction(()=>document.querySelector('video').currentTime>.16)
       await page.keyboard.press('Escape')
       assert.equal(await page.locator('dialog[open]').count(),0)
     }
     await page.locator('[data-id="C1"]').click()
-    console.log(name,'five views, six epics and 37 corregimientos,',shots.length,'videos, no preloaded video or 3D')
+    console.log(name,cameras.length,'views, six epics and 37 corregimientos,',shots.length,'videos, no preloaded video or 3D')
     const siteRequests=files.length
     await page.locator('#enter').click()
     await page.waitForURL('**/map/#sky-balboa')

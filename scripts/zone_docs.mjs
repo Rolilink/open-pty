@@ -4,7 +4,9 @@ import {readFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const read=path=>readFileSync(path,'utf8')
 const zones=JSON.parse(read('zones/areas.json'))
-const film=JSON.parse(read('site/film.json'))
+const film=JSON.parse(read('site/city-film.json'))
+const vesselList=new Intl.ListFormat('en').format(film.vessels.map(v=>'['+v.name+']('+v.source+')'))
+const relief=JSON.parse(read('public/relief/grid.json'))
 const points=JSON.parse(read('inspections.json'))
 const gh='https://github.com/Rolilink/open-pty'
 const base='https://rolilink.github.io/open-pty/'
@@ -16,8 +18,12 @@ const plan=new Map(read('NEIGHBORHOODS.md').split('\n').filter(row=>/^\| [A-Z]\d
   .map(row=>{const [,id,area,focus,url]=row.split('|').map(s=>s.trim());return [id,{area,focus,url}]}))
 const credits='Render from the public 3D model. Measurements and finishes may be estimated. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · ODbL 1.0.'
 const clock=s=>'0:'+String(s).padStart(2,'0')
-const shot=(p)=>'!['+p.title+' in Open PTY]('+media(p.id+'.jpg')+')'
-const zoom=p=>p.preview?'['+shot(p)+']('+view(p.camera)+')':''
+const shot=p=>'!['+(p.id===film.id?film.alt:p.title+' in Open PTY')+']('+media(p.id+'.jpg')+')'
+const runningTime=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0')
+const filmLink='[Watch '+film.title+' · '+runningTime(film.seconds)+']('+base+'#film)'
+const plazaLink='[Watch '+film.short.title+' · '+runningTime(film.short.seconds)+']('+base+'#plaza-film)'
+const zoom=p=>p.id===film.id?'['+shot(p)+']('+base+'#plaza-film)\n\n'+plazaLink+' · [Explore the original model]('+view(p.camera)+')\n\n*Film artwork. Street life and weather are imagined. [Scene guide and credits]('+gh+'/blob/main/zones/FILM.md).*'
+  :p.preview?'['+shot(p)+']('+view(p.camera)+')':''
 const directory=JSON.parse(read('research/areas.json')).corregimientos
 const issue=p=>{
   const found=directory.filter(d=>d.packages.includes(p.id))
@@ -68,7 +74,7 @@ for(const z of zones){
       modes[mode]+' Check Metro entrances individually wherever present.','',
       firstCheck,'',
       '[Modeling strategy](../../../STRATEGY.md) · [Estrategia en español](../../../docs/estrategia.md) · [Find a block](../../../research/field/)','',
-      '[Open in 3D]('+view(camera)+')'+(p.preview?' · '+clip(z):'')+' · '+epic(z),'','**Corregimientos** · '+issue(p),'',zoom(p),'',
+      '[Open in 3D]('+view(camera)+')'+(p.id===film.id?' · [Las Bóvedas]('+view('H3-bovedas')+')':p.preview?' · '+clip(z):'')+' · '+epic(z),'','**Corregimientos** · '+issue(p),'',zoom(p),'',
       ...(id==='C1'?[
         '## Calidonia','',
         'Start with [Jama from above]('+view('C1-jama-cal')+') and [the three entrance arches]('+view('street-centro-jama-cal')+'). Walk past [the museum stair tower]('+view('street-centro-museo-naturales')+') and [the Methodist entrance]('+view('street-centro-resurreccion-cal-detail')+').','',
@@ -406,16 +412,28 @@ page('zones/README.md',[
   '| Zone | View packages | Tour |','| --- | --- | --- |',
   ...zones.map(z=>'| ['+z.name+']('+z.slug+'/) · '+epic(z)+' | '+z.places.map(p=>'['+p.id+']('+z.slug+'/'+p.id+'/)').join(' · ')+' | '+clip(z)+' |'),'',
   'All building heights are in scope. The earlier Balboa, Calle 50, Paitilla and Ocean Reef studies kept a three-floor sample for comparison. Use the [district inventories](../BLOCKS.md) for current footprint coverage and mark unknown heights as estimates.','',
-  '[Film transcript](FILM.md) · [How the public gallery is built](../site/)'])
+  '[Film guide and credits](FILM.md) · [How the public gallery is built](../site/)'])
 page('zones/FILM.md',[
-  '# Panama City in 3D','',
-  '[Watch the film]('+base+'#film) · [Download 1080p]('+media('open-pty.mp4')+') · [View the map]('+base+'map/)','',
-  'This film pairs real camera movements in Open PTY with an original instrumental of nylon-string guitar, soft keys, bass and brushed percussion created for this release with OpenAI Sound. It has no speech. Select a timestamp to open its starting view.','',
-  '| Time | View | On-screen text |','| --- | --- | --- |',
-  ...film.map((p,i)=>'| ['+clock(i*4)+']('+view(p.camera)+') | '+p.kicker+' | **'+p.head+'**. '+p.body+' |'),'',
-  'The footage shows detailed buildings only. The map itself also includes areas in progress.','',
-  'Final link — [rolilink.github.io/open-pty/](https://rolilink.github.io/open-pty/).','',
-  credits+' [Full credits and adjustments](../GUIDE.md#coverage-and-attribution).'])
+  '# '+film.title,'',
+  filmLink+' · [Download 1080p]('+media('open-pty.mp4')+') · [Explore in 3D]('+view(film.scenes[0].camera)+')','',
+  'The day starts on Paseo del Mar in Costa del Este. Follow a cyclist along Avenida Balboa, stop for a raspado in Plaza de Francia, then follow a ship through the Miraflores locks and beneath Puente de las Américas at sunset.','',
+  plazaLink+' · [Download the short]('+media('plaza-de-francia.mp4')+') · [Explore the plaza in 3D]('+view(film.short.camera)+')','',
+  '[![A frame from '+film.title+']('+media('film-cover.jpg')+')]('+base+'#film)','',
+  '## Follow the film','',
+  'Both films have music and sound effects throughout. The links open nearby views in the 3D map. The standalone short begins at '+runningTime(film.short.start)+' in the full film.','',
+  '| Time | Picture and sound |','| --- | --- |',
+  ...film.scenes.map(p=>'| ['+p.time+']('+view(p.camera)+') | '+(p.chapter?'**'+p.chapter+'** · ':'')+p.text+' |'),'',
+  '## Model and film credits','',
+  '- Open PTY contributors created the [Paseo del Mar crossing](../models/skyline/paseomar.md), [Vitri](../models/skyline/vitri.md), [Cinta Costera](../models/skyline/cinta_east.md), [Balboa skyline](../models/skyline/bicsa68.md) and [Miraflores locks](../models/skyline/miracanal.md). See the [model register](../models/native.json) and [layer licenses](../LICENSING.md) for individual credits and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) terms.',
+  '- [Gilberto Ramos (cpu-16)](https://github.com/cpu-16) created the [Puente de las Américas model](../models/skyline/americas.md#terms) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open PTY relit the model and added moving traffic, water, ships and port scenery. [His own film](https://github.com/Rolilink/open-pty/pull/532#issuecomment-8272757715) is a separate production.',
+  '- [cababa’s Plaza de Francia and Las Bóvedas](https://github.com/Rolilink/open-pty/pull/104) supplies the ten connected Blender scenes. The [model notes](../models/casco/bovedas.md) describe the evidence, estimates and [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) grant for the original work.',
+  '- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [Plaza source records](../models/casco/plazafrancia.sources.json) · [Vaults and surroundings](../models/casco/bovedas.sources.json).',
+  '- Open PTY rendered these scenes in Blender. The film adds illustrative façades, plants, people, vehicles, wildlife, materials, lighting and weather. Time is compressed during the lock cycle. Vessel movements, water levels and industrial activity are staged for the film. The 3D map and evidence records are unchanged.',
+  '- The terrain uses the elevation grid and the island profiles use the N08 W080 cell from the [Open PTY terrain register](../public/relief/grid.json). See [terrain sources and terms](../TERRAIN.md#credits).',
+  '- The '+vesselList+' are by tevy under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The film adds motion and wakes. The [asset list](../site/city-film.json) records the exact versions and file hashes.',
+  '- The instrumental cumbia score, ambience and sound effects were created for these films with OpenAI Sound.', '',
+  relief.credit, '', relief.disclaimer,'',
+  '[Contribute to Casco Antiguo](casco-antiguo/H3/) · [Project credits](../GUIDE.md#coverage-and-attribution)'])
 for(const [path,content] of pages){
   if(process.argv.includes('--write')){
     mkdirSync(path.slice(0,path.lastIndexOf('/')),{recursive:true})

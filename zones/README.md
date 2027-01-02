@@ -17,4 +17,4 @@ Detailed previews cover selected landmarks. All six zones are open to contributo
 
 All building heights are in scope. The earlier Balboa, Calle 50, Paitilla and Ocean Reef studies kept a three-floor sample for comparison. Use the [district inventories](../BLOCKS.md) for current footprint coverage and mark unknown heights as estimates.
 
-[Film transcript](FILM.md) · [How the public gallery is built](../site/)
+[Film guide and credits](FILM.md) · [How the public gallery is built](../site/)

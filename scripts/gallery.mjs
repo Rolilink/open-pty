@@ -109,7 +109,9 @@ function compose(canvas,camera,target,renderer,scene,T) {
   }
 }
 
+// The original launch montage is archived. Its renderer must never replace the Blender feature.
 const launch=JSON.parse(readFileSync('site/film.json'))
+const feature=JSON.parse(readFileSync('site/city-film.json'))
 
 const server=await createServer({logLevel:'error',server:{port:0,host:'127.0.0.1',hmr:false,watch:null},
   plugins:[{name:'gallery',enforce:'pre',transform(code,id){
@@ -119,7 +121,7 @@ await server.listen()
 const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
 async function capture(page,zone) {
   const {slug,name}=zone
-  const places=promo?zone.places:stills?zone.places.filter(p=>p.preview):zone.details
+  const places=promo?zone.places:stills?zone.places.filter(p=>p.preview&&p.id!==feature.id):zone.details
   const file=root+'/'+slug
   if(!places.length)return
   const track=process.env.PTY_SCORE||'.cache/score.wav'
@@ -151,7 +153,7 @@ async function capture(page,zone) {
         }),'base64')
         if(promo&&index===0&&i===Math.floor(frames/2)&&!stills){
           const still=await page.evaluate(place=>window.drawGallery({place,index:0,count:9,t:.5,poster:true,promo:true}),place)
-          writeFileSync(root+'/film-cover.jpg',Buffer.from(still,'base64'))
+          writeFileSync(root+'/launch-cover.jpg',Buffer.from(still,'base64'))
         }
         if(stills)writeFileSync(root+'/'+(promo?'draft-'+index:place.id)+'.jpg',buf)
         else {
@@ -182,7 +184,7 @@ try{
   const page=await browser.newPage({viewport:{width:W,height:H},reducedMotion:'reduce'})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message.slice(0,185)))
-  if(promo)await capture(page,{name:'Open PTY',slug:'open-pty',places:launch})
+  if(promo)await capture(page,{name:'Open PTY',slug:'open-pty-launch',places:launch})
   else for(const zone of zones)if(!wanted.length||wanted.includes(zone.slug))await capture(page,zone)
   assert.deepEqual(errors,[])
 }finally{await browser.close();await server.close()}

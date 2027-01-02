@@ -2,13 +2,15 @@
 
 Explore Panama City in 3D, from the waterfront towers to the streets of Casco Antiguo. Help build it one neighborhood at a time.
 
-[**Explore in 3D**](https://rolilink.github.io/open-pty/map/#sky-balboa) · [**Watch the 36-second film**](https://rolilink.github.io/open-pty/#film) · [**Contributor map**](https://rolilink.github.io/open-pty/contributors/) · [**Choose a neighborhood**](zones/)
+[**Explore in 3D**](https://rolilink.github.io/open-pty/map/#sky-balboa) · [**Watch Panamá en movimiento · 1:56**](https://rolilink.github.io/open-pty/#film) · [**Contributor map**](https://rolilink.github.io/open-pty/contributors/) · [**Choose a neighborhood**](zones/)
 
 [![Avenida Balboa skyline and the curve of the Cinta Costera seen from the bay in Open PTY](https://rolilink.github.io/open-pty/media/balboa-skyline.jpg)](https://rolilink.github.io/open-pty/map/#sky-balboa)
 
 *Avenida Balboa from Panamá Bay. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). [Terrain and credits](TERRAIN.md#credits).*
 
 ## Made with Open PTY
+
+[**Panamá en movimiento**](https://rolilink.github.io/open-pty/#film) follows a morning walk in Costa del Este, a ride along Avenida Balboa, a raspado in Plaza de Francia and a ship from Miraflores to Puente de las Américas. [Plaza short · 0:40](https://rolilink.github.io/open-pty/#plaza-film) · [Scenes and credits](zones/FILM.md)
 
 [**Watch Puente de las Américas · 53 seconds**](https://rolilink.github.io/open-pty/#bridge-film)
 
