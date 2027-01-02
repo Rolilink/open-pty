@@ -369,6 +369,63 @@ class Front(Wall):
             self.near.face(('Ground', rng.choice(colors), 'plain'), *[self.at(*p, e+(.05 if k == 1 else 0)) for k, p in enumerate(pts)])
 
 
+    # Wear --------------------------------------------------------------------
+
+    def damp(self, wall, u0, u1, rng, height=.45, d=0, foot=None, tint=.86):
+        """Rising damp: one low band with a soft uneven top that follows the sidewalk.
+
+        foot(u) gives the lower edge, for example the sidewalk level on a slope.
+        """
+        foot = foot or (lambda u: 0)
+        n = max(2, round((u1-u0)/.35))
+        tops, v = [], height*rng.uniform(.7, 1)
+        for _ in range(n+1):
+            v = min(height*1.25, max(height*.45, v+rng.uniform(-.16, .16)*height))
+            tops.append(v)
+        for k, part in enumerate((1, .62)):
+            color = (wall[0], shade(wall[1], tint**(k+1)), *wall[2:])
+            for i in range(n):
+                a, b = u0+(u1-u0)*i/n, u0+(u1-u0)*(i+1)/n
+                self.shape(color, [(b, foot(b)-.05), (a, foot(a)-.05), (a, foot(a)+tops[i]*part), (b, foot(b)+tops[i+1]*part)],
+                           d+.006+.004*k, self.near)
+
+    def streaks(self, wall, u0, u1, y, rng, n=5, drop=1.1, d=0, tint=.88):
+        """Thin rain marks below a sill, slab or cornice at height y."""
+        color = (wall[0], shade(wall[1], tint), *wall[2:])
+        for _ in range(n):
+            u, w, h = rng.uniform(u0, u1), rng.uniform(.025, .07), drop*rng.uniform(.35, 1)
+            self.shape(color, [(u+w*.3, y-h), (u-w*.3, y-h), (u-w, y-h*.5), (u-w, y), (u+w, y), (u+w, y-h*.5)], d+.007, self.near)
+
+    def masonry(self, u0, u1, y0, y1, rng, color=('Concrete', '9c5f48'), mortar=('Concrete', 'a99c86'), d=0, brick=(.27, .075)):
+        """Lost plaster: a patch of coursed brick with a broken, stepped edge."""
+        rows, w = max(2, round((y1-y0)/brick[1])), brick[0]
+        for r in range(rows):
+            t = (r+.5)/rows*2-1
+            reach = (1-abs(t)**3*.55)*(u1-u0)/2
+            a, b = (u0+u1)/2-reach+rng.uniform(0, w*.7), (u0+u1)/2+reach-rng.uniform(0, w*.7)
+            y, top = y0+r*brick[1], y0+(r+1)*brick[1]
+            self.quad(mortar, a-.02, b+.02, y, top, d+.005, self.near)
+            u = a-(w/2 if r % 2 else 0)
+            while u < b:
+                lo, hi = max(a, u+.006), min(b, u+w-.006)
+                if hi-lo > .03:
+                    self.quad((color[0], shade(color[1], rng.uniform(.84, 1.12))), lo, hi, y+.006, top-.006, d+.011, self.near)
+                u += w
+
+    def hanging(self, u0, u1, y, d, rng, colors=('4d7a33', '6b9440', '3c6230'), drop=.7, density=4):
+        """Trailing plants with stems and overlapping leaves, rooted at height y."""
+        for _ in range(max(1, round((u1-u0)*density))):
+            u, v, e, h = rng.uniform(u0, u1), y, d+rng.uniform(.04, .1), drop*rng.uniform(.4, 1)
+            n, lean = max(3, round(h/.09)), rng.uniform(-.25, .25)
+            self.near.face(('Ground', colors[2], 'plain'), self.at(u-.012, v, e), self.at(u+.012, v, e), self.at(u+lean*h+.008, v-h, e), self.at(u+lean*h-.008, v-h, e))
+            for k in range(n):
+                s, r = k/n, rng.uniform(.06, .1)
+                c, w = u+lean*h*s, v-h*s
+                side = (-1)**k*r*.6
+                self.near.face(('Ground', rng.choice(colors), 'plain'), self.at(c+side+r*.55, w-r*.4, e+.03), self.at(c+side, w-r, e+.05),
+                               self.at(c+side-r*.55, w-r*.4, e+.03), self.at(c+side, w+r*.5, e+.01))
+
+
 class Building(Plain):
     """Plain building with Casco fronts and pitched roofs."""
     def __init__(self, *args, **kw):
@@ -394,7 +451,8 @@ class Building(Plain):
 
         All long edges gives a hip, two opposite edges a gable, one edge a shed.
         Walls rise to meet the roof on the other edges. Height is the lowest of
-        the planes that start at the eaves, so any outline works.
+        the planes that start at the eaves, so the outline must be convex. Split an
+        L or U into convex wings and pass each as shape.
         """
         base = self.floor+(self.height if y is None else y)
         body = shape or self.shape

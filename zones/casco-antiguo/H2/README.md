@@ -18,6 +18,12 @@ Connect Plaza Bolívar to the theater approaches. Resolve arcades, balcony proje
 
 [![San Francisco de Asís in Open PTY](https://rolilink.github.io/open-pty/media/H2.jpg)](https://rolilink.github.io/open-pty/map/#H2-francisco)
 
+## Street scenes
+
+Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
+
+- [Casco Antiguo · Palacio Nacional y Teatro Nacional](https://rolilink.github.io/open-pty/map/#street-centro-cfpalacionacional) · [from above](https://rolilink.github.io/open-pty/map/#H2-cfpalacionacional) · [notes](../../../models/skyline/cfpalacionacional.md)
+
 ## One task to try
 
 Check one courtyard or side wall on the approach to the theatre.

@@ -362,7 +362,41 @@
   "replaces": [
    "w140348512"
   ],
-  "zone": "H2"
+  "zone": "H2",
+  "views": [
+   {
+    "x": -1411.7,
+    "z": 1984.0,
+    "bearing": 316.0,
+    "pitch": 15.0,
+    "label": "Palacio Nacional y Teatro Nacional",
+    "caption": "Palacio Nacional from Avenida Central and Calle 2 Este: cream channelled ground floor, arched pavilion windows, giant corner pilasters and the segmental crest"
+   },
+   {
+    "x": -1472.0,
+    "z": 1878.0,
+    "bearing": 133.0,
+    "pitch": 11.0,
+    "label": "Palacio Nacional y Teatro Nacional · detalle",
+    "caption": "Teatro Nacional from the north-west: white arcade with its balustrade and globe lamps, the iron canopy, the stage tower and the palace behind"
+   },
+   {
+    "x": -1452.0,
+    "z": 1975.0,
+    "bearing": 28.0,
+    "pitch": 18.0,
+    "label": "Palacio Nacional y Teatro Nacional · esquina",
+    "caption": "The south doors of the Palacio Nacional: three arched doorways over rounded stone steps with potted palms, and carved window heads between engaged columns.\" All eye heights are metres above the map terrain. Step counts and the tall bases are adapted to the map's terrain"
+   }
+  ],
+  "limits": [
+   -1470.8,
+   -1417.06,
+   1882.29,
+   1967.57,
+   -5.26,
+   31.55
+  ]
  },
  "cfpalaciobolivar": {
   "area": "casco",
@@ -568,7 +602,41 @@
    "w301268918",
    "w301268937"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1668.0,
+    "z": 1899.0,
+    "bearing": 20.0,
+    "pitch": 14.0,
+    "label": "Av. B y Calle 8 Este",
+    "caption": "Calle Pedro J. Sosa: the white building with iron balconies and pedimented doors beside the orange corner house with its three white arches"
+   },
+   {
+    "x": -1729.0,
+    "z": 1849.5,
+    "bearing": 130.0,
+    "pitch": 12.0,
+    "label": "Av. B y Calle 8 Este · detalle",
+    "caption": "Avenida B and Calle 8 Este: the mauve corner house, its arches and maroon boarded canopy under the dark shade mesh"
+   },
+   {
+    "x": -1731.0,
+    "z": 1889.0,
+    "bearing": 60.0,
+    "pitch": 10.0,
+    "label": "Av. B y Calle 8 Este · esquina",
+    "caption": "The rounded corner of the San Felipe health centre, with its teal base and barred arched windows running toward the plaza"
+   }
+  ],
+  "limits": [
+   -1728.48,
+   -1647.24,
+   1851.11,
+   1892.06,
+   -1.21,
+   17.66
+  ]
  },
  "cf04": {
   "area": "casco",

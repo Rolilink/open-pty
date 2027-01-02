@@ -1,0 +1,88 @@
+{
+  "key": "casco-san-felipe",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "San Felipe streets, plazas and building fronts from open photographs. Sizes are estimates and unseen sides are inferred from the block.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the order, prepared the open photos, checked every paired view, set cameras and ran the checks."
+    },
+    {
+      "role": "research",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Read the open photographs of each building and street and wrote the evidence notes."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built each scene, its street floor or its façades, and applied the review notes."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent reviewers compared photographs and renders in rounds. Feedback only."
+    }
+  ],
+  "changes": {
+    "district/w1273934775": {
+      "before": "3312048baac974d7b31c2dbeb587a70de4c2e728911cda1cb8ffc609c0197960",
+      "after": null
+    },
+    "district/w140348512": {
+      "before": "dc7550acbc90a9ea7c7bf047227286e884ae07f9c1c898109c668fdac300c502",
+      "after": null
+    },
+    "district/w301268605": {
+      "before": "321b975adddbe5e41845e7bb2c512d2e84e5921d40ab378653089056be84cdd2",
+      "after": null
+    },
+    "district/w301268640": {
+      "before": "4033905e11f8fc7d451e0780e2eb749870e43382b973e87e8b63d779318ce2cc",
+      "after": null
+    },
+    "district/w301268759": {
+      "before": "1f12845fa7aa8f240a52fca6fab8e77efac2f327d251c1acf27485def8a0cc6b",
+      "after": null
+    },
+    "district/w301268826": {
+      "before": "291127cecffb92d1fe81c4ff4f33a048b931a27afb2db38f1c077fdcbf6435f8",
+      "after": "2f0debd49445a57bacf026f9eff35875b8808b2af2ac0f09f589bcb121d5e341"
+    },
+    "district/w301268884": {
+      "before": "05a3b4dae0f92a5a59f2370f0c89ee5c7ec99aecf8dca9bc754fab85db1dd0fc",
+      "after": null
+    },
+    "district/w301268887": {
+      "before": "8b137638fa29015635292eeea0be7cf2b6da7d25f69d7f089efd986f0b1db8d3",
+      "after": null
+    },
+    "district/w301268918": {
+      "before": "dfeaea17a7eb9d9d42d0b8b9eb0e000b1fdcb3618e927d2de9267d163ca606a9",
+      "after": null
+    },
+    "district/w301268937": {
+      "before": "c7a4c1706f9391aab471ab818938654b7ee1fb5d6f577f7789ccbed6cbaf0999",
+      "after": null
+    },
+    "scene/cf03": {
+      "before": null,
+      "after": "e72d9745bee772f7ab040411cab896a187001a26ed15c76f7edbd53010c83091"
+    },
+    "scene/cfpalacionacional": {
+      "before": null,
+      "after": "2ba7ad343b0d4aca6a456f881c1cd58646aca11368594f88d5f194d80f1911c9"
+    }
+  }
+}

@@ -18,6 +18,12 @@ Walk the four sides of Plaza Mayor. Match church towers, corner doors and balcon
 
 
 
+## Street scenes
+
+Each link opens at eye level. Parts that no open photo shows are inferred from the block and listed in the notes.
+
+- [San Felipe · Av. B y Calle 8 Este](https://rolilink.github.io/open-pty/map/#street-centro-cf03) · [from above](https://rolilink.github.io/open-pty/map/#H1-cf03) · [notes](../../../models/skyline/cf03.md)
+
 ## Plaza de la Independencia
 
 Start [above the cathedral](https://rolilink.github.io/open-pty/map/#H1-cascocatedral). Look up at [the doors](https://rolilink.github.io/open-pty/map/#street-centro-cascoumbral) and walk back through [the square](https://rolilink.github.io/open-pty/map/#street-centro-cascoplaza).
