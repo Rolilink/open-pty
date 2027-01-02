@@ -14,7 +14,11 @@ import {grade as displayGrade} from './display_grade.mjs'
 
 // Bounds in metres. Check every near vertex against the rendered grade,
 // including the ends of the sloping approaches and the buried footings.
+// Area scenes keep their measured bounds beside their plan.
+const areaLimits=Object.fromEntries(Object.entries(JSON.parse(readFileSync('scripts/area_scenes.json')))
+  .filter(([,r])=>r.limits).map(([id,r])=>[id,r.limits]))
 const canalLimits={
+  ...areaLimits,
   biomuseo:[-2764,-2683,4155.9,4265.3,-1.88,22.57],
   amadorlocal:[-2838,-2779,3766,3918,-2.1,11.66],
   biojardin:[-2887.2,-2571.5,3978,4447.3,-.44,13.94],

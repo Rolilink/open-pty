@@ -1,0 +1,123 @@
+{
+  "key": "casco-acabados",
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "issue": 1598,
+  "summary": "Shared street finishes gain herringbone brick, clay tile, corrugated sheet and rubble. These scenes keep their geometry and colours.",
+  "detail": "quick",
+  "agents": [
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Shared ground shader and finish codes"
+    }
+  ],
+  "changes": {
+    "scene/andresbello": {
+      "before": "80aac8a8d70790629f8b0185dd8efed2f143af371c600ed035caaab824bbcbcd",
+      "after": "2869b1a236dd95725ddda0fca6e987d1cb024ade2f21afa82f6119942578c12e"
+    },
+    "scene/aquilino": {
+      "before": "efa44de65786ca2886e4e20b7df89b4e53b8739873ad32e344d303c7a863ea09",
+      "after": "3e554508b45a2ef69e6b7c6a164534f15c446d69bd0f93dec52322eb61513849"
+    },
+    "scene/aquilinotorres": {
+      "before": "2b5a685383d887ec507e96e1569d91a27d7dc24b467ad9dde418171ae687456b",
+      "after": "1a624dba7b4927fa4c4cc1c55a133519d3f3687b6eb09425b8e4998303e841bd"
+    },
+    "scene/argentina": {
+      "before": "c25d9579fa631b9ef85a08ee0eaf78149e0aafddd09a50093f6966035e0bc29e",
+      "after": "a12e3fbc9b5c70cc7ef673bf6a6d122626e94ffe749748c5e09ad1ce44481010"
+    },
+    "scene/argentinaeste": {
+      "before": "5067427da6d06d0887c961023e7c64c9faa60d3720209b2a61ed93c06513c1d2",
+      "after": "a24baf2e3a5b5cdd8b49525c8bce63148fe0a8bb06cbddbfd9837db537de4278"
+    },
+    "scene/argentinafrentes": {
+      "before": "214f78f5813f353cbfe1a7046ec1d6c9c0c1fb8c79759e908490b015a7e7d900",
+      "after": "ba18bb2911f7ad30a2e59554f4ff4a939d2d76791d271721b6bab454d4cdd5c8"
+    },
+    "scene/argentinalocales": {
+      "before": "89e335c2546705aa1c95e339feeef9ebf91a95652911abc91a800db21653c56e",
+      "after": "78e49196c2fe9bd7be96b3a8262c889cd70eb31d58d80b19fcd10c5f3b6b8bc5"
+    },
+    "scene/bellavistatorres": {
+      "before": "416d374c2cdc08ea4bb867deeaf8b638cf5a5deaa7fd2b2f493f4df13961410c",
+      "after": "b40a90a80a20ae27c5c6c7c100c5c7e7369e9d7504a2b2682cadd44987a5ed7c"
+    },
+    "scene/calidoniacentral": {
+      "before": "77dcf9d7f29dd2ecc0f79cc03cdceaf53f2d0e7ee6edc306dfe08da21dae457d",
+      "after": "b4c82fac8ab8f523f63e305ae53f3fba8bb79bd6d3fabcb00b292b4f0be4182d"
+    },
+    "scene/calidoniafrentes": {
+      "before": "b38e18290b450f088399d076c9af51df3e3f9cba50b61a98aeb4d8e86c720cde",
+      "after": "454b3d77570e3b4a5a1570da80928a9bfd370c2eea987657a2ebc5d1b04044d6"
+    },
+    "scene/calidonialocales": {
+      "before": "5ae3b6c326625d0c58c56703291f3df07783b82a39821cc6889d2b3bdbe64658",
+      "after": "f0059e98a6956b2938796a4f32e86d5fe246855225426ffffe3ff4dcdac8b8d4"
+    },
+    "scene/callecincuenta": {
+      "before": "f502ee29a0746f5ac244a88d603b7cf378da3ba00b593fb7a9d350a566de651b",
+      "after": "0f0d8131fd1ad9144ced65dd2eb079fda528e3e4302f20f869a070e2ff71ede9"
+    },
+    "scene/cangrejotorres": {
+      "before": "6af952c28e827f072de2aaa51d8fc05919d9f231eba31fa6d2bf66558a86157c",
+      "after": "71fd224ac9e1a551bf7f8cdf7072967e6c5b10fb3ca0a89d4aa841af832b6c5c"
+    },
+    "scene/cincodemayo": {
+      "before": "a2b4e4faeee08b514df116a5b06f916246fbcd5a3995f4ab58253f04d65c0f03",
+      "after": "7079ecc88c617e7b66943964ddfbf40379f91312ac6c95dace5c55e53b5ee0ff"
+    },
+    "scene/cincodemayofrentes": {
+      "before": "e48d35d80e146bdb3d591f4720c85d4ee23d31a14dea76c41e09d92fe0d4ca90",
+      "after": "acc91e30a98b3fde5bda1a683117947a61a57493f17765323ea9cd24dd8b4fc2"
+    },
+    "scene/cincuentaeste": {
+      "before": "b1592a74f10a68510d96541ca1f6f8d5faba8ee31f6acd84adfc67b448f98482",
+      "after": "de6afe90701d04a85fce9af9d2635d3918db934245cba7a4bfa787bbb0593236"
+    },
+    "scene/cincuentalocales": {
+      "before": "54a825f105a920e22da95f00f872681242cfc309ee204bf4c314e73b4cfa8f55",
+      "after": "e6b1ebef3210a3820659206e554859c1c5254dcafb36f97a9caaa612a05deebd"
+    },
+    "scene/cincuentaoeste": {
+      "before": "6a8d2da0ceaa6892ed9cb39105f33842bbf2df5b7ac61965d6a190170149359b",
+      "after": "c95f3ce9f778f3ea301e47b21acf95fb6df77956c87ddbe2a1a750b17fa7e8f9"
+    },
+    "scene/cincuentatorres": {
+      "before": "eeaf431dc163e56a9a8051683c9002fce0980b7d52d38833ac34558ba65af1d0",
+      "after": "77a8457372ac149eb1ec06dab6b302c11059a6066131785b2980d735e6a56191"
+    },
+    "scene/obarriolocales": {
+      "before": "26a116276a83e27d74857978baa2c573797b6b3ad7cbcb40a3ec24779ea4b74a",
+      "after": "e76966c49d70b93f7a80b5088ce10e8e93a5aa8780716b1f6950a199f4863a05"
+    },
+    "scene/uruguay": {
+      "before": "fb25d016604b56663bba84aa59df93b5281abe8fa3022a65b904bbcced2a8d7f",
+      "after": "b5444deeb9adae83d85f79a4c7ea5781f84a97ad0185cde21e59e002726c5a16"
+    },
+    "scene/uruguayeste": {
+      "before": "904ad7b67a8499b9587ca0fcd79ca4d29babdb18d435c7c409eaac7364f48fba",
+      "after": "7314105babe4dd1f9eeef33ea0732738e503aaff925185ae7d3d389b4bfb5ff0"
+    },
+    "scene/uruguayfrentes": {
+      "before": "f429c5b3adf32fd8d094cc900f032f79510d986c2eb135a8ba8dc4042b84caa6",
+      "after": "5b02e128bf1b382d45c11e02ae2b0190e10a9422078d1d00fab1568add90d9c0"
+    },
+    "scene/uruguaylocales": {
+      "before": "c96373d1f4e3ac4ac4108146111d872de2acfe4692aa1afb257271537fed26de",
+      "after": "b1823c6e3378247e8e91dab2004d5e9ccf4f90cf6213809fc090945d8c3adffd"
+    },
+    "scene/uruguaytorres": {
+      "before": "9df964fa0924e24961cb14ad0ba707aaef1741b0d4bdeea9be6467c84abbbf21",
+      "after": "52876f6c9d3469b7688d7b61cfecab7c4bb3c26ab8f9a4b602aa9d7748186ca3"
+    },
+    "scene/viaductocinco": {
+      "before": "1d1154039390c0e849a79d40bdfecd357ad1ad66b31647fbab2900f15364af1a",
+      "after": "96035abe24c0662226c38ab3e066b624b5002d9fe914f81ff1d79bec2c328a06"
+    }
+  }
+}

@@ -17,7 +17,7 @@ import {build as tocumen} from '../models/tocumen/index.js'
 
 // The frozen collections are also used for historical checks. Retired
 // records cannot claim a footprint or enter the live scene.
-const superseded=new Set(registry.map(s=>s.supersedes).filter(Boolean))
+const superseded=new Set(registry.flatMap(s=>s.supersedes??[]))
 export function landmarks(THREE) {
   return [skyline,casco,americas,centenario,amador,pacifico,arraijan,locks,viejo,tocumen,villaZaita,sanMiguelito,baseball,football]
     .flatMap(build=>build(THREE).map(m=>({...m,
