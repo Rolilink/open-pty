@@ -741,7 +741,41 @@
    "w301268913",
    "w301268921"
   ],
-  "zone": "H1"
+  "zone": "H1",
+  "views": [
+   {
+    "x": -1650.0,
+    "z": 1940.0,
+    "bearing": 228.0,
+    "pitch": 13.0,
+    "label": "Calle 7a Oeste y Av. Central",
+    "caption": "Av. Central at Calle 7a: the chamfered corner of Casa Preciado, with the arches and dark balconies of Casa Dawson behind it"
+   },
+   {
+    "x": -1684.0,
+    "z": 2038.7,
+    "bearing": 312.0,
+    "pitch": 14.0,
+    "label": "Calle 7a Oeste y Av. Central · detalle",
+    "caption": "Avenida A: the long Miles de Arias front, with slate door frames, white lattice doors and two levels of planted iron balconies"
+   },
+   {
+    "x": -1628.0,
+    "z": 2046.5,
+    "bearing": 305.0,
+    "pitch": 13.0,
+    "label": "Calle 7a Oeste y Av. Central · esquina",
+    "caption": "Casa Testa at Avenida A and Calle 6a: a white balustrade turns the corner under a tiled canopy and roof dormers.\" All three are shown in /Users/m1/open-pty/.cache/work/cf01/review4_sheet14.jpg as b1, b2 and b3"
+   }
+  ],
+  "limits": [
+   -1742.37,
+   -1628.56,
+   1948.02,
+   2037.84,
+   -5.57,
+   21.13
+  ]
  },
  "cf02": {
   "area": "casco",
