@@ -54,14 +54,14 @@ float bump=0.;
     bump=-line*.006*soft+fine*.004;
   } else if(code>7.5&&code<8.5) {
     // Poured roadway: transverse tining, slab joints and tyre polish.
-    float groove=sin(p.x*157.)*(1.-smoothstep(.008,.022,px));
+    float groove=sin(p.x*157.)*(1.-smoothstep(.004,.012,px));
     vec2 j=abs(fract(p/vec2(4.5,3.4)+.5)-.5)*vec2(4.5,3.4);
     float line=1.-smoothstep(.006,.006+max(px,.006),min(j.x,j.y));
-    tint*=1.+wear*1.3+damp+spots+fine*.7+groove*.035+(hash21(floor(p/vec2(4.5,3.4)+.5))-.5)*.10;
+    tint*=1.+wear*1.3+damp+spots+fine*.7+groove*.02+(hash21(floor(p/vec2(4.5,3.4)+.5))-.5)*.10;
     // Tyre tracks polish the middle of each lane.
     tint*=1.-.07*smoothstep(.55,.95,cos(p.y*3.7))*(1.-smoothstep(.4,1.2,px));
     tint*=mix(1.,.70,line*min(1.,.016/max(px,.001)));
-    bump=groove*.0012-line*.004;
+    bump=groove*.0004-line*.004;
   } else if(code>8.5&&code<9.5) {
     float stone=grain(p,.012,px)*.34+grain(p+3.,.03,px)*.2;
     tint*=1.+wear+damp+spots+stone;
@@ -81,7 +81,10 @@ float bump=0.;
   } else if(code>3.5&&code<4.5) {
     // Lawn: clumps, mown blades and thin dry patches.
     float clump=grain(p,.34,px)*.36+grain(p+11.,1.9,px)*.30;
-    float blade=(value(vec2(p.x*130.+value(p*6.)*5.,p.y*45.+value(p*11.)*4.))-.5)*(1.-smoothstep(.006,.028,px));
+    // Two crossed sets of blades and a coarser tuft, each gone before it reaches pixel size.
+    vec2 q1=mat2(.87,.49,-.49,.87)*p,q2=mat2(.77,-.64,.64,.77)*p;
+    float blade=(value(q1*vec2(120.,30.))+value(q2*vec2(110.,28.)+19.)-1.)*(1.-smoothstep(.002,.007,px))
+      +(value(q1*vec2(34.,15.)+5.)+value(q2*vec2(30.,13.)+41.)-1.)*.6*(1.-smoothstep(.008,.026,px));
     float dry=smoothstep(.60,.86,value(p*.43+5.)*.7+value(p*1.7)*.3);
     tint*=1.+clump+blade*.62;
     tint=mix(tint,vec3(.27,.24,.10),dry*.40);
