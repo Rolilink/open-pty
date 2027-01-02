@@ -1,0 +1,37 @@
+{
+  "key": "avenida-samuel-lewis",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Avenida Samuel Lewis in Obarrio, about 500 m from Avenida 3 A Sur, with lanes, sidewalks, fences, trees, poles and wires. Widths and planting are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the street section with the shared street toolkit."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the street section. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/samuellewis": {
+      "before": null,
+      "after": "5619445d75c11bebc7e3ef30e72e088b04cb013011441075d1e5cead3abc3550"
+    }
+  }
+}

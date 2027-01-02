@@ -836,6 +836,61 @@ for x, z, tall, wide in ((-394.3, -859.6, 11, 5), (-383.5, -861, 11.6, 5.3), (-3
     flora.feathery_tree(scene, near, near, x+.06, z-.04, acera(x, z)-.04, height=tall-.6, spread=wide*1.05)
 scene.rng = rng
 
+# The corners of Calles 47, 48 and 49 on Avenida Federico Boyd belong to the scene federicoboyd. The floor ends on a straight line there.
+# It is cut last, on the finished faces, so that nothing else changes.
+CORNERS = merge(*[Polygon(ring) for ring in (
+    [(-739.75, -684), (-745.78, -711.96), (-738.75, -713.47), (-732.72, -685.52)],
+    [(-761.13, -783.12), (-764.86, -799.96), (-757.81, -801.42), (-754.08, -784.59)],
+    [(-781.87, -874.78), (-786.35, -894.92), (-779.31, -896.46), (-774.85, -876.37)])])
+prepare(CORNERS)
+
+
+def cut(color, face, uv):
+    """The pieces of a flat face outside the corners. Kerb faces are cut along their own length."""
+    if not CORNERS.intersects(LineString([p[:2] for p in face])):
+        return [(color, face, uv)]
+    (x0, z0, _), ends = face[0], max(((p, q) for p in face for q in face), key=lambda e: abs(e[0][0]-e[1][0])+abs(e[0][1]-e[1][1]))
+    upright = Polygon([p[:2] for p in face]).area < 1e-5
+    size = ((ends[1][0]-ends[0][0])**2+(ends[1][1]-ends[0][1])**2)**.5
+    ax, az = (ends[1][0]-ends[0][0])/size, (ends[1][1]-ends[0][1])/size
+    if upright:
+        flat = [((x-x0)*ax+(z-z0)*az, h) for x, z, h in face]
+        gone = LineString([p[:2] for p in ends]).intersection(CORNERS)
+        kept = Polygon(flat)
+        for g in get_parts(gone):
+            if g.length > 1e-4:
+                along = [(x-x0)*ax+(z-z0)*az for x, z in g.coords]
+                kept = kept.difference(Polygon([(min(along), -99), (max(along), -99), (max(along), 999), (min(along), 999)]))
+    else:
+        flat = [p[:2] for p in face]
+        kept = Polygon(flat).difference(CORNERS)
+    # Heights and joints follow from three corners of the flat face.
+    p, q, r = flat[:3]
+    k = (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
+
+    def mix(x, y, values):
+        s, t = ((x-p[0])*(r[1]-p[1])-(y-p[1])*(r[0]-p[0]))/k, ((q[0]-p[0])*(y-p[1])-(q[1]-p[1])*(x-p[0]))/k
+        return tuple(a+(b-a)*s+(c-a)*t for a, b, c in zip(*values[:3]))
+
+    out = []
+    for piece in polygons(kept):
+        for tri in get_parts(constrained_delaunay_triangles(piece)):
+            a, b, c = tri.exterior.coords[:3]
+            turn = (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+            if abs(turn) > 4e-4:
+                ring = (a, b, c) if turn*k > 0 else (a, c, b)
+                out.append((color, tuple(mix(*w, face) for w in ring), [mix(*w, uv) for w in ring] if uv else None))
+    return out
+
+
+for part in scene.parts:
+    if part.collection == 'Suelo':
+        part.faces = [piece for face in part.faces for piece in cut(*face)]
+
+# The kit keeps the lightest middle part out of the far silhouette. That must not be a tall lamp, so a piece of the lowest one is its own part.
+low = min((p for p in scene.parts if p.name.startswith('Mid Luminaria')), key=lambda p: max(q[2] for f in p.faces for q in f[1]))
+scene.part('Mobiliario', 'Mid Pie de luminaria').faces, low.faces = low.faces[:4], low.faces[4:]
+
 if __name__ == '__main__':
     scene.build('Calle Uruguay between Avenida Balboa and Avenida Nicanor de Obarrio with Calles 47, 48 and 49 Este. '
                 'Surfaces follow mapped centre lines. Widths, finishes, planting and furniture are estimates.',

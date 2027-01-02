@@ -102,11 +102,27 @@ See [the entrance of El Botánico](https://rolilink.github.io/open-pty/map/#stre
 
 Sources and estimates: [La Cresta](../../../models/skyline/crestaaltas.md)
 
+### Avenida Federico Boyd
+
+Walk north from [the crossing by Avenida Balboa](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydbalboa), past [the blue wall at Calle 48](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydazul) and [the black stone wall and railings](https://rolilink.github.io/open-pty/map/#street-centro-federicoboyd), to [the stone retaining wall](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydmuro). Continue by [the red brick court](https://rolilink.github.io/open-pty/map/#street-centro-federicoboyd-detail) to [the bust at Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydbusto), follow [the trees and grass strip](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydarboles) past Calle 51, and end at [the obelisk by Vía España](https://rolilink.github.io/open-pty/map/#street-centro-federicoboydobelisco).
+
+Sources and estimates: [Avenida Federico Boyd](../../../models/skyline/federicoboyd.md)
+
 ### Obarrio
 
 Start across from [the round tower and Edificio Central](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltas). The map has no outline for the round tower, so its position and size are estimates. Then see [the portico of Panama Business Tower](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasbusiness), [Fortune Plaza](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltasfortune) and [both towers together](https://rolilink.github.io/open-pty/map/#street-centro-obarrioaltastorres).
 
-Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md)
+Walk Avenida Samuel Lewis from [the corner of Avenida 3 A Sur](https://rolilink.github.io/open-pty/map/#street-centro-samuellewis), past [the forecourt with the yellow pole guard](https://rolilink.github.io/open-pty/map/#street-centro-samuellewis-detail) and [the church gates](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisiglesia), to [the brick paving by Calle 54 Este](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisadoquines) and [the flowering shrubs](https://rolilink.github.io/open-pty/map/#street-centro-samuellewisflores).
+
+Stand before the [Santuario Nacional](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacional) and look up at [its portal and shell balcony](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacional-detail). Then see [the nave and apse](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacionalnave) and [the convent wing](https://rolilink.github.io/open-pty/map/#street-centro-santuarionacionalconvento).
+
+Walk Calle José de la Cruz Herrera from [the grass strip by Calle 50](https://rolilink.github.io/open-pty/map/#street-centro-cruzherreragrama), past [the garden with palms](https://rolilink.github.io/open-pty/map/#street-centro-cruzherrerajardin) and [the blue wall](https://rolilink.github.io/open-pty/map/#street-centro-cruzherrera), to [the iron fence of the church](https://rolilink.github.io/open-pty/map/#street-centro-cruzherrera-detail).
+
+North of the avenue, look up at [the Banco Aliado tower](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorte), then see [Plaza 54](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorte-detail), [Plaza Obarrio](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorteobarrio), [Tesoros de Panamá](https://rolilink.github.io/open-pty/map/#street-centro-samuelnortetesoros) and [Plaza Isora](https://rolilink.github.io/open-pty/map/#street-centro-samuelnorteisora).
+
+South of the avenue, see [P.H. Omega](https://rolilink.github.io/open-pty/map/#street-centro-samuelsur) with [Torre Generali](https://rolilink.github.io/open-pty/map/#street-centro-samuelsur-detail), [the corner of AFRA](https://rolilink.github.io/open-pty/map/#street-centro-samuelsurafra), [Plaza Globus](https://rolilink.github.io/open-pty/map/#street-centro-samuelsurglobus) and [the western towers](https://rolilink.github.io/open-pty/map/#street-centro-samuelsuroeste).
+
+Sources and estimates: [Obarrio towers](../../../models/skyline/obarrioaltas.md) · [Avenida Samuel Lewis](../../../models/skyline/samuellewis.md) · [Santuario Nacional](../../../models/skyline/santuarionacional.md) · [north side of Samuel Lewis](../../../models/skyline/samuelnorte.md) · [south side of Samuel Lewis](../../../models/skyline/samuelsur.md) · [Calle José de la Cruz Herrera](../../../models/skyline/cruzherrera.md)
 
 In Punta Paitilla, walk [the round entrance on Calle Winston Churchill](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles), then [the palms of the loop](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalles-detail), [the white planter and its sidewalks](https://rolilink.github.io/open-pty/map/#street-centro-paitillacallesjardinera) and [the climb of Calle Roberto Lewis](https://rolilink.github.io/open-pty/map/#street-centro-paitillacalleslewis). Photos and building outlines disagree by up to 15 m around the loop, so sidewalk widths are estimates.
 

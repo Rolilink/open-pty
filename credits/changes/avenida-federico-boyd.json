@@ -1,0 +1,45 @@
+{
+  "key": "avenida-federico-boyd",
+  "issue": 1604,
+  "day": "2027-01-02",
+  "by": "Rolilink",
+  "detail": "quick",
+  "summary": "Avenida Federico Boyd in Bella Vista, from Avenida Balboa to Vía España, and its joints with Calle Uruguay and Calle 52. Widths, walls and planting are estimates from open photos.",
+  "agents": [
+    {
+      "role": "coordination",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Chose the places, reviewed the open photos, compared each model with them, applied the review notes and ran the checks."
+    },
+    {
+      "role": "modeling",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Built the street section and corrected its joints with two neighbours."
+    },
+    {
+      "role": "review",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "openWeights": "no",
+      "scope": "Independent review of the street section. Feedback only."
+    }
+  ],
+  "changes": {
+    "scene/federicoboyd": {
+      "before": null,
+      "after": "cb9cc16e8829fdcbcd27685a8b606c32fca0ae86aed4471b14dc91ec34068cea"
+    },
+    "scene/uruguay": {
+      "before": "b5444deeb9adae83d85f79a4c7ea5781f84a97ad0185cde21e59e002726c5a16",
+      "after": "fd2f1fb0602396e78be34cd44a0e033a86fd865ff273bac0e55ce744da16a173"
+    },
+    "scene/calledos": {
+      "before": "98252f71f4f645f5d33e2e467f92e4f4362d6ccd5f4fdf50209a6d3c4777e6b2",
+      "after": "1da0046c85aa41cb5f931198ace613c5ea59b78d82809e04cd354d2a0f71aeaa"
+    }
+  }
+}
